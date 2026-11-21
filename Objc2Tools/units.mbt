@@ -489,7 +489,7 @@ pub fn render_target_moon_pkg(
         }
       } else {
         for b in block {
-          if !b.has_prefix("objc2/") && !extra_imports.contains(b) {
+          if !b.has_prefix("opraying/objc2/") && !b.has_prefix("objc2/") && !extra_imports.contains(b) {
             extra_imports.push(b)
           }
         }
@@ -535,12 +535,12 @@ pub fn render_target_moon_pkg(
   // A package the library itself now references moves out of the
   // `for "test"` block into the main imports.
   let test_only = test_imports.filter(fn(t) {
-    !lib_refs.iter().any(fn(imp) { t == "objc2/\{imp}" })
+    !lib_refs.iter().any(fn(imp) { t == "opraying/objc2/\{imp}" })
   })
   buf.write_string("\nimport {\n")
   for imp in imports {
-    if !test_only.contains("objc2/\{imp}") {
-      buf.write_string("  \"objc2/\{imp}\",\n")
+    if !test_only.contains("opraying/objc2/\{imp}") {
+      buf.write_string("  \"opraying/objc2/\{imp}\",\n")
     }
   }
   for imp in extra_imports {

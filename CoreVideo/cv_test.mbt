@@ -86,23 +86,26 @@ fn pb_attrs(
   height : Int64,
   format : UInt,
 ) -> @Objc2Runtime.CFRetained[@Objc2Runtime.CFType] {
-  let surface = need(@CoreFoundation.cf_mutable_dictionary(), "dict")
-  need(
-    @CoreFoundation.cf_dictionary_from_pairs([
-      (cf_key(@CoreVideo.k_cv_pixel_buffer_width_key()), cf_num(width).raw()),
-      (cf_key(@CoreVideo.k_cv_pixel_buffer_height_key()), cf_num(height).raw()),
-      (
-        cf_key(@CoreVideo.k_cv_pixel_buffer_pixel_format_type_key()),
-        cf_num(format.to_int64()).raw(),
-      ),
-      (cf_key(@CoreVideo.k_cv_pixel_buffer_io_surface_properties_key()), surface.raw()),
-      (
-        cf_key(@CoreVideo.k_cv_pixel_buffer_metal_compatibility_key()),
-        @CoreFoundation.cf_boolean(true),
-      ),
-    ]),
-    "attrs",
-  )
+  let pairs : Array[(@Objc2Runtime.CFType, @Objc2Runtime.CFType)] = [
+    (cf_key(@CoreVideo.k_cv_pixel_buffer_width_key()), cf_num(width).raw()),
+    (cf_key(@CoreVideo.k_cv_pixel_buffer_height_key()), cf_num(height).raw()),
+    (
+      cf_key(@CoreVideo.k_cv_pixel_buffer_pixel_format_type_key()),
+      cf_num(format.to_int64()).raw(),
+    ),
+  ]
+  match @CoreVideo.k_cv_pixel_buffer_io_surface_properties_key() {
+    Some(k) => {
+      let surface = need(@CoreFoundation.cf_mutable_dictionary(), "dict")
+      pairs.push((k, surface.raw()))
+    }
+    None => ()
+  }
+  match @CoreVideo.k_cv_pixel_buffer_metal_compatibility_key() {
+    Some(k) => pairs.push((k, @CoreFoundation.cf_boolean(true)))
+    None => ()
+  }
+  need(@CoreFoundation.cf_dictionary_from_pairs(pairs), "attrs")
 }
 
 ///|
@@ -158,10 +161,15 @@ test "CVPixelBuffer getters (generated create)" {
     @CoreVideo.cv_image_buffer_get_clean_rect(image),
     @CoreFoundation.CGRect::new(0.0, 0.0, 48.0, 20.0),
   )
-  // IOSurface-backed because of kCVPixelBufferIOSurfacePropertiesKey.
-  let surf = @CoreVideo.cv_pixel_buffer_get_io_surface(Some(pb))
-  assert_false(@Objc2Runtime.ptr_is_null(surf.as_ptr()))
-  assert_eq(@CoreVideo.cv_iosurface_plane_size(surf.as_cftype(), 0L), (48L, 20L))
+  // IOSurface-backed because of kCVPixelBufferIOSurfacePropertiesKey
+  // (IOSurface does not exist on watchOS).
+  if @Objc2Runtime.target_os() is @Objc2Runtime.WatchOS {
+    ()
+  } else {
+    let surf = @CoreVideo.cv_pixel_buffer_get_io_surface(Some(pb))
+    assert_false(@Objc2Runtime.ptr_is_null(surf.as_ptr()))
+    assert_eq(@CoreVideo.cv_iosurface_plane_size(surf.as_cftype(), 0L), (48L, 20L))
+  }
   // Mismatched width is not compatible; our own attributes are.
   let same = pb_attrs(48L, 20L, @CoreVideo.kCVPixelFormatType_32BGRA)
   assert_true(@CoreVideo.cv_pixel_buffer_is_compatible_with_attributes(pb, Some(same.raw())))
@@ -218,9 +226,13 @@ test "CVPixelBuffer 420YpCbCr8BiPlanarFullRange planes" {
     ),
     0,
   )
-  let surf = @CoreVideo.cv_pixel_buffer_get_io_surface(Some(pb)).as_cftype()
-  assert_eq(@CoreVideo.cv_iosurface_plane_size(surf, 0L), (64L, 32L))
-  assert_eq(@CoreVideo.cv_iosurface_plane_size(surf, 1L), (32L, 16L))
+  if @Objc2Runtime.target_os() is @Objc2Runtime.WatchOS {
+    ()
+  } else {
+    let surf = @CoreVideo.cv_pixel_buffer_get_io_surface(Some(pb)).as_cftype()
+    assert_eq(@CoreVideo.cv_iosurface_plane_size(surf, 0L), (64L, 32L))
+    assert_eq(@CoreVideo.cv_iosurface_plane_size(surf, 1L), (32L, 16L))
+  }
 }
 
 ///|
@@ -348,9 +360,9 @@ test "CVPixelBufferPool create and vend pixel buffers" {
 }
 
 ///|
-/// System Metal device (`MTLCreateSystemDefaultDevice`, test-only Metal import).
-fn metal_device() -> @Metal.MTLDevice {
-  need(@Metal.mtl_create_system_default_device(), "Metal device")
+/// System Metal device (`None` on watchOS where Metal is unavailable).
+fn metal_device() -> @Metal.MTLDevice? {
+  @CoreVideo.cv_default_metal_device()
 }
 
 ///|
@@ -363,7 +375,10 @@ fn texture_size(tex : @Objc2Runtime.Object) -> (Int64, Int64) {
 
 ///|
 test "CVMetalTextureCache texture from pixel buffer" {
-  let device = metal_device()
+  let device = match metal_device() {
+    None => return
+    Some(d) => d
+  }
   let cache = need(
     @CoreVideo.adopt_cvmetaltexturecache_retained(
       @CoreVideo.cv_metal_texture_cache_create(
@@ -421,7 +436,10 @@ test "CVMetalTextureCache texture from pixel buffer" {
 
 ///|
 test "CVMetalTextureCache bi-planar luma / chroma textures" {
-  let device = metal_device()
+  let device = match metal_device() {
+    None => return
+    Some(d) => d
+  }
   let cache = need(
     @CoreVideo.adopt_cvmetaltexturecache_retained(
       @CoreVideo.cv_metal_texture_cache_create(

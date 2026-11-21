@@ -3,8 +3,8 @@
 # binaries inside a booted Simulator via `xcrun simctl spawn`.
 #
 # Usage:
-#   ./scripts/test-ios-sim.sh [objc2/UIKit objc2/Foundation ...]
-#   OBJC2_TARGET=tvos-sim ./scripts/test-ios-sim.sh objc2/TVServices
+#   ./scripts/test-ios-sim.sh [opraying/objc2/UIKit opraying/objc2/Foundation ...]
+#   OBJC2_TARGET=tvos-sim ./scripts/test-ios-sim.sh opraying/objc2/TVServices
 #
 # OBJC2_TARGET: ios-sim (default) | tvos-sim | watchos-sim | visionos-sim.
 # The Simulator is picked from the matching runtime: OBJC2_SIM_UDID, else a
@@ -17,7 +17,7 @@ REPO_ROOT="$(cd "${SCRIPT_DIR}/.." && pwd)"
 cd "${REPO_ROOT}"
 
 if [[ $# -eq 0 ]]; then
-  PKGS=("objc2/UIKit")
+  PKGS=("opraying/objc2/UIKit")
 else
   PKGS=("$@")
 fi
@@ -109,12 +109,13 @@ TOTAL_PASS=0
 TOTAL_FAIL=0
 
 for pkg in "${PKGS[@]}"; do
-  rel_pkg="${pkg#objc2/}"
+  rel_pkg="${pkg#opraying/objc2/}"
+  rel_pkg="${rel_pkg#objc2/}"
   echo "==> Building ${pkg} for ${SIM_TARGET} (${TARGET_DIR})"
   moon test --build-only -p "${pkg}" --target native --target-dir "${TARGET_DIR}"
 
   # moon lays test artifacts out under the full package path
-  # (`test/objc2/Foundation`); older moon used `test/Foundation`. Prefer the
+  # (`test/opraying/objc2/Foundation`); older moon used `test/Foundation`. Prefer the
   # full path so a stale tree from an older moon is never run.
   pkg_test_dir="${REPO_ROOT}/${TARGET_DIR}/native/debug/test/${pkg}"
   if [[ ! -d "${pkg_test_dir}" ]]; then

@@ -117,7 +117,9 @@ while [[ $# -gt 0 ]]; do
       exit 0
       ;;
     *)
-      PKGS+=("${1#objc2/}")
+      pkg_arg="${1#opraying/objc2/}"
+      pkg_arg="${pkg_arg#objc2/}"
+      PKGS+=("${pkg_arg}")
       shift
       ;;
   esac
@@ -304,28 +306,28 @@ run_test() {
   case "${TARGET}" in
     macos)
       for pkg in "${test_pkgs[@]}"; do
-        echo "==> Testing objc2/${pkg} on macOS"
-        moon test -p "objc2/${pkg}" --target native
+        echo "==> Testing opraying/objc2/${pkg} on macOS"
+        moon test -p "opraying/objc2/${pkg}" --target native
       done
       ;;
     maccatalyst)
       for pkg in "${test_pkgs[@]}"; do
-        echo "==> Testing objc2/${pkg} on Mac Catalyst (${TARGET_DIR})"
-        moon test -p "objc2/${pkg}" --target native --target-dir "${TARGET_DIR}"
+        echo "==> Testing opraying/objc2/${pkg} on Mac Catalyst (${TARGET_DIR})"
+        moon test -p "opraying/objc2/${pkg}" --target native --target-dir "${TARGET_DIR}"
       done
       ;;
     ios-sim|tvos-sim|watchos-sim|visionos-sim)
       # Built for the slice, run inside a booted Simulator of that platform.
       local qualified=()
       for pkg in "${test_pkgs[@]}"; do
-        qualified+=("objc2/${pkg}")
+        qualified+=("opraying/objc2/${pkg}")
       done
       OBJC2_SIM_TARGET_DIR="${TARGET_DIR}" "${REPO_ROOT}/scripts/test-ios-sim.sh" "${qualified[@]}"
       ;;
     ios|visionos|tvos|watchos)
       for pkg in "${test_pkgs[@]}"; do
-        echo "==> Cross-building tests for objc2/${pkg} (target=${TARGET}, dir=${TARGET_DIR})"
-        moon test --build-only -p "objc2/${pkg}" --target native --target-dir "${TARGET_DIR}"
+        echo "==> Cross-building tests for opraying/objc2/${pkg} (target=${TARGET}, dir=${TARGET_DIR})"
+        moon test --build-only -p "opraying/objc2/${pkg}" --target native --target-dir "${TARGET_DIR}"
       done
       ;;
     *)

@@ -92,7 +92,7 @@ Do not `moon run` native on Cloud.
 
 ObjC methods from B4 allowlist v1 (`NSObject` / `NSString` / `NSData` /
 `NSArray`). Stubs call A1 typed sends (no `objc_msgSend` from MoonBit).
-`Object` is `pub using` from `objc2/Objc2Runtime`. Create-style class methods
+`Object` is `pub using` from `opraying/objc2/Objc2Runtime`. Create-style class methods
 use family Other (+0 then retain).
 
 Package: `Foundation/` (`@Foundation`, symlink to `generated/Foundation/` +
@@ -126,7 +126,7 @@ on Cloud.
 ObjC methods from allowlist v1 (`MTLDevice.name` /
 `MTLDevice.newCommandQueue` / `MTLTexture.width` / `height` /
 `pixelFormat`). Stubs call A1 typed sends (no `objc_msgSend` from
-MoonBit). `Object` is `pub using` from `objc2/Objc2Runtime`. Pixel format
+MoonBit). `Object` is `pub using` from `opraying/objc2/Objc2Runtime`. Pixel format
 enum is hand constants in `metal/mtl.mbt`, not generated.
 
 Package: `metal/` (symlink to `generated/Metal/` + handwritten
@@ -154,7 +154,7 @@ Do not `moon run` native on Cloud.
 
 ```bash
 moon check --target native
-moon test --target native -p objc2/Objc2Tools
+moon test --target native -p opraying/objc2/Objc2Tools
 ```
 
 ## Regenerating goldens

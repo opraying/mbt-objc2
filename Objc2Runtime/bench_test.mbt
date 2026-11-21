@@ -3,7 +3,7 @@
 /// iteration count so `moon test` stays fast; set `OBJC2_BENCH=1` to run
 /// 200k iterations per case and print ns/op:
 ///
-///   OBJC2_BENCH=1 moon test -p objc2/Objc2Runtime --target native -F "bench*"
+///   OBJC2_BENCH=1 moon test -p opraying/objc2/Objc2Runtime --target native -F "bench*"
 
 ///|
 extern "C" fn bench_clock_ns(clock : Int32) -> UInt64 = "clock_gettime_nsec_np"

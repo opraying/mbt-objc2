@@ -60,7 +60,7 @@ logs them. To exercise them, wrap the
 binary in a minimal bundle:
 
 ```bash
-exe=_build/native/debug/build/objc2/examples/menubar/menubar.exe
+exe=_build/native/debug/build/opraying/objc2/examples/menubar/menubar.exe
 app=/tmp/ObjC2Menubar.app
 mkdir -p $app/Contents/MacOS && cp $exe $app/Contents/MacOS/menubar
 cat > $app/Contents/Info.plist <<'EOF'

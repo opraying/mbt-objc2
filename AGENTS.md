@@ -11,6 +11,7 @@ MoonBit bindings to Apple's Objective-C runtime. **No Rust as a dependency.** li
 | `Objc2Tools/` | clang → `.generated.m` stub + `.mbt`; `moon run Objc2Tools` writes `generated/` (union of SDK slices) |
 | `scripts/prebuild.py` | moon prebuild: per-`OBJC2_TARGET` framework link flags |
 | `scripts/apple-cc/`, `scripts/objc2-build.sh` | `MOON_CC` cross compiler; per-target check / test / build front end |
+| `scripts/check-tree.sh`, `scripts/test-sdk-consumer.sh`, `scripts/new-app.sh` | Tree invariant check (symlinks + imports), packed-SDK consumer test, example app scaffold |
 | `Foundation/` `AppKit/` `AccessoryAccess/` … | Apple frameworks. Directory and `@` alias are the Apple name (`@AppKit`). Every pkg has `moon.pkg`. |
 | `generated/` | Translator output. Gitignored. `moon run Objc2Tools`. |
 | `examples/hello/` | macOS smoke (prints and exits; CI) |
@@ -31,12 +32,15 @@ Tests are black-box `*_test.mbt` and white-box `*_wbtest.mbt`. Do not add a whit
 
 ```bash
 direnv allow          # flake.nix → moon + LIBCLANG_PATH
-moon test -p objc2/Objc2Encode --target native
-moon test -p objc2/Objc2Tools --target native
-moon test -p objc2/Foundation --target native   # macOS; one package, not all SDKs
+./scripts/check-tree.sh
+moon test -p opraying/objc2/Objc2Encode --target native
+moon test -p opraying/objc2/Objc2Tools --target native
+moon test -p opraying/objc2/Foundation --target native   # macOS; one package, not all SDKs
 ./scripts/objc2-build.sh generate Foundation --with-deps   # incremental regenerate
 moon run examples/hello --target native
 moon run examples/showcase --target native  # window; not for CI
+./scripts/new-app.sh my-app                 # scaffold examples/my-app/
+./scripts/test-sdk-consumer.sh              # unpack tarball + run consumer app
 ./scripts/objc2-build.sh test --target ios-sim Foundation UIKit   # simulator
 # Full union only when every package must refresh — see BUILD.md
 # moon run Objc2Tools --target native
@@ -51,7 +55,7 @@ moon run Objc2Tools --target native -- --readmes   # refresh <Pkg>/README.md onl
 
 Cloud agents are Ubuntu. They get MoonBit + clang + libclang from `.cursor/Dockerfile` and `.cursor/install.sh`.
 
-- Verify with `moon version`, `moon test -p objc2/Objc2Encode --target native`, and `moon test -p objc2/Objc2Tools --target native`.
+- Verify with `moon version`, `moon test -p opraying/objc2/Objc2Encode --target native`, and `moon test -p opraying/objc2/Objc2Tools --target native`.
 - Do **not** whole-module `moon check` / `moon test`, and do **not** `moon run examples/hello --target native`. Those compile or link every Apple package (AppKit, UIKit, …) and need the Xcode SDK. Encode and tools have no Apple frameworks.
 - `scripts/prebuild.py` runs on every moon command; without an Apple SDK it emits no link flags (encode / tools need none).
 - `LIBCLANG_PATH` is set for the later clang translator. There is no Apple SDK and no GNUstep in this image.

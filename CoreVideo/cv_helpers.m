@@ -25,6 +25,12 @@
 #import <Metal/Metal.h>
 
 MOONBIT_FFI_EXPORT
+void *objc2_cv_default_metal_device(void) {
+  id device = MTLCreateSystemDefaultDevice();
+  return objc2_wrap_returned(device, OBJC2_FAMILY_COPY);
+}
+
+MOONBIT_FFI_EXPORT
 void *objc2_cv_cache_create(void *metalDeviceObject) {
   id device = objc2_unwrap(metalDeviceObject);
   if (device == nil) {
@@ -121,6 +127,14 @@ int64_t objc2_cv_iosurface_height_of_plane(void *buffer, int64_t planeIndex) {
 
 #else /* no Metal / IOSurface (watchOS) */
 
+#import <CoreFoundation/CoreFoundation.h>
+#import <CoreVideo/CoreVideo.h>
+
+MOONBIT_FFI_EXPORT
+void *objc2_cv_default_metal_device(void) {
+  return NULL;
+}
+
 MOONBIT_FFI_EXPORT
 void *objc2_cv_cache_create(void *metalDeviceObject) {
   (void)metalDeviceObject;
@@ -129,9 +143,14 @@ void *objc2_cv_cache_create(void *metalDeviceObject) {
 
 MOONBIT_FFI_EXPORT
 void *objc2_cv_pixel_buffer_create(int64_t width, int64_t height) {
-  (void)width;
-  (void)height;
-  return NULL;
+  CVPixelBufferRef pb = NULL;
+  CVReturn status = CVPixelBufferCreate(kCFAllocatorDefault, (size_t)width,
+                                        (size_t)height,
+                                        kCVPixelFormatType_32BGRA, NULL, &pb);
+  if (status != kCVReturnSuccess) {
+    return NULL;
+  }
+  return (void *)pb;
 }
 
 MOONBIT_FFI_EXPORT

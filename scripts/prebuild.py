@@ -92,7 +92,7 @@ def module_name(mod_path):
                     return m.group(1)
     except OSError:
         pass
-    return "objc2"
+    return "opraying/objc2"
 
 
 def sdk_path(sdk):

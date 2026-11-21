@@ -169,7 +169,7 @@ test "union: parse_cli_slices" {
 }
 ///|
 test "partial generate: --only / --with-deps / owned classes" {
-  let (only, deps) = parse_cli_only(["Objc2Tools", "--only", "objc2/WebKit,AppKit", "-p", "UIKit", "--with-deps"])
+  let (only, deps) = parse_cli_only(["Objc2Tools", "--only", "opraying/objc2/WebKit,AppKit", "-p", "UIKit", "--with-deps"])
   inspect(joined(only), content="WebKit | AppKit | UIKit")
   inspect(deps, content="true")
   let (none, nodeps) = parse_cli_only(["Objc2Tools", "--target", "macos"])

@@ -147,21 +147,21 @@ members = [
 name = "demo/hello-app"
 version = "0.1.0"
 import {
-  "objc2@${VERSION}",
+  "opraying/objc2@${VERSION}",
 }
 preferred_target = "native"
 supported_targets = "native"
 \`\`\`
 
-Import packages from \`hello-app/moon.pkg\` (\`"objc2/Foundation"\`, …).
-See \`examples/sdk-consumer/\` and \`scripts/demo-sdk-consumer.sh\`.
+Import packages from \`hello-app/moon.pkg\` (\`"opraying/objc2/Foundation"\`, …).
+See \`examples/sdk-consumer/\` and \`scripts/test-sdk-consumer.sh\`.
 
 ## Verify
 
 \`\`\`bash
 cd ${NAME}
 ./scripts/objc2-build.sh publish-check
-moon test -p objc2/Foundation --target native
+moon test -p opraying/objc2/Foundation --target native
 \`\`\`
 EOF
 

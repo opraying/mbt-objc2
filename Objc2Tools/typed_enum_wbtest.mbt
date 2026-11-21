@@ -143,9 +143,9 @@ test "NSOperatingSystemVersion is a named Foundation struct" {
 }
 ///|
 test "enum newtypes pull in the debug import" {
-  let existing = "import {\n  \"objc2/Objc2Runtime\",\n}\n"
+  let existing = "import {\n  \"opraying/objc2/Objc2Runtime\",\n}\n"
   let out = render_target_moon_pkg("X", existing, "x.generated.m", ["Objc2Runtime"], debug=true)
-  inspect(out.contains("  \"objc2/Objc2Runtime\",\n  \"moonbitlang/core/debug\",\n}"), content="true")
+  inspect(out.contains("  \"opraying/objc2/Objc2Runtime\",\n  \"moonbitlang/core/debug\",\n}"), content="true")
   let again = render_target_moon_pkg("X", out, "x.generated.m", ["Objc2Runtime"], debug=true)
   inspect(again == out, content="true")
 }

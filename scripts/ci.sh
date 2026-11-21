@@ -13,6 +13,8 @@ SIM_PKGS=(Objc2Runtime Foundation CoreFoundation Dispatch CoreGraphics CoreText 
 TV_SIM_PKGS=(Foundation UIKit TVServices TVUIKit TVMLKit DeviceDiscoveryUI)
 WATCH_SIM_PKGS=(Foundation WatchKit)
 
+echo "==> check-tree"
+./scripts/check-tree.sh
 echo "==> check (all packages)"
 ./scripts/objc2-build.sh check --target macos
 echo "==> native stubs compile (macOS, iOS/tvOS/visionOS Simulator, Mac Catalyst)"
@@ -21,7 +23,7 @@ fail_stubs=0
 
 fail=0
 for p in "${MAC_PKGS[@]}"; do
-  out="$(moon test -p "objc2/${p}" --target native 2>&1 || true)"
+  out="$(moon test -p "opraying/objc2/${p}" --target native 2>&1 || true)"
   line="$(echo "${out}" | grep -E 'Total tests' | tail -1)"
   echo "macos ${p}: ${line:-ERROR}"
   if [[ -z "${line}" || "${line}" != *"failed: 0."* ]]; then
@@ -40,7 +42,7 @@ LINK_PKGS=(Objc2Runtime Foundation CoreFoundation Dispatch CoreGraphics QuartzCo
 echo "==> Mac Catalyst tests"
 for p in "${CAT_PKGS[@]}"; do
   out="$(OBJC2_TARGET=maccatalyst MOON_CC="$PWD/scripts/apple-cc/cc" \
-    moon test -p "objc2/${p}" --target native --target-dir _build/maccatalyst 2>&1 || true)"
+    moon test -p "opraying/objc2/${p}" --target native --target-dir _build/maccatalyst 2>&1 || true)"
   line="$(echo "${out}" | grep -E 'Total tests' | tail -1)"
   echo "maccatalyst ${p}: ${line:-ERROR}"
   [[ -z "${line}" || "${line}" != *"failed: 0."* ]] && { echo "${out}" | tail -20; fail=1; }
@@ -49,7 +51,7 @@ echo "==> tvOS / visionOS Simulator link"
 for t in tvos-sim visionos-sim; do
   for p in "${LINK_PKGS[@]}"; do
     out="$(OBJC2_TARGET=$t MOON_CC="$PWD/scripts/apple-cc/cc" \
-      moon test --build-only -p "objc2/${p}" --target native --target-dir "_build/$t" 2>&1 || true)"
+      moon test --build-only -p "opraying/objc2/${p}" --target native --target-dir "_build/$t" 2>&1 || true)"
     if ! echo "${out}" | grep -q artifacts_path; then
       echo "$t ${p}: LINK FAIL"; echo "${out}" | grep -E 'error|Undefined' | head -10; fail=1
     fi

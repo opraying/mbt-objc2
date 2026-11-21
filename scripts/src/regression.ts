@@ -26,17 +26,17 @@ export async function runRegression(opts: {
   }
 
   floor.push(
-    await runMoon(opts.repoRoot, ["test", "--target", "native", "-p", "objc2/Objc2Encode"], "moon test -p objc2/Objc2Encode --target native"),
+    await runMoon(opts.repoRoot, ["test", "--target", "native", "-p", "opraying/objc2/Objc2Encode"], "moon test -p opraying/objc2/Objc2Encode --target native"),
   );
   floor.push(
-    await runMoon(opts.repoRoot, ["test", "--target", "native", "-p", "objc2/Objc2Tools"], "moon test -p objc2/Objc2Tools --target native"),
+    await runMoon(opts.repoRoot, ["test", "--target", "native", "-p", "opraying/objc2/Objc2Tools"], "moon test -p opraying/objc2/Objc2Tools --target native"),
   );
   if (opts.darwin) {
     floor.push(
       await runMoon(
         opts.repoRoot,
-        ["test", "--target", "native", "-p", "objc2/Objc2Runtime"],
-        "moon test -p objc2/Objc2Runtime --target native",
+        ["test", "--target", "native", "-p", "opraying/objc2/Objc2Runtime"],
+        "moon test -p opraying/objc2/Objc2Runtime --target native",
       ),
     );
   }
@@ -89,10 +89,10 @@ export function regressionPackages(inv: Inventory, extraPkgs: string[] = []): st
 export function regressionCommands(packages: string[], darwin: boolean): string {
   const lines = [
     "# floor — these stay green after a tools/runtime lift",
-    "moon test -p objc2/Objc2Encode --target native",
-    "moon test -p objc2/Objc2Tools --target native",
+    "moon test -p opraying/objc2/Objc2Encode --target native",
+    "moon test -p opraying/objc2/Objc2Tools --target native",
   ];
-  if (darwin) lines.push("moon test -p objc2/Objc2Runtime --target native");
+  if (darwin) lines.push("moon test -p opraying/objc2/Objc2Runtime --target native");
   lines.push("moon run Objc2Tools --target native   # if Objc2Tools changed");
   if (packages.length === 0) {
     lines.push("# no already-ported Apple packages yet");

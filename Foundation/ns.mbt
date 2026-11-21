@@ -1,7 +1,7 @@
 ///|
 /// Runtime `Object` so generated stubs typecheck in this package.
 /// `Class` / `Sel` are `#external` (no unwrap). CFType is from
-/// `objc2/CoreFoundation` (objc2-foundation uses CF types).
+/// `opraying/objc2/CoreFoundation` (objc2-foundation uses CF types).
 ///
 /// Handwritten vs objc2 `src/*.rs` (28 files):
 /// - Cover: string, array, set, data, dictionary, number, error, range,

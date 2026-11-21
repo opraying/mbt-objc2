@@ -1,7 +1,7 @@
 ///|
 /// IOSurface allowlist v1: import plane (`IOSurfaceGetWidthOfPlane` /
 /// `IOSurfaceGetHeightOfPlane`). Wrappers call those C symbols.
-/// `CFType` is shared from `objc2/CoreFoundation`.
+/// `CFType` is shared from `opraying/objc2/CoreFoundation`.
 
 ///|
 pub const IO_SURFACE_PLANE_0 : Int64 = 0

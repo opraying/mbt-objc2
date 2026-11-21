@@ -33,7 +33,7 @@ function walkUp(start: string): string[] {
 }
 
 export function moonPackageName(pkg: string): string {
-  return `objc2/${pkg}`;
+  return `opraying/objc2/${pkg}`;
 }
 
 /** Package-scoped. Never omit the path / `-p` — bare moon check/test is the whole module. */

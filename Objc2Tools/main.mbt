@@ -494,7 +494,13 @@ pub fn parse_cli_only(args : Array[String]) -> (Array[String], Bool) {
       Some(list) =>
         for part in list.split(",") {
           let p = part.trim().to_owned()
-          let p = if p.has_prefix("objc2/") { p[6:].to_owned() } else { p }
+          let p = if p.has_prefix("opraying/objc2/") {
+            p[15:].to_owned()
+          } else if p.has_prefix("objc2/") {
+            p[6:].to_owned()
+          } else {
+            p
+          }
           if !p.is_empty() && !out.contains(p) {
             out.push(p)
           }

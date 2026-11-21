@@ -66,7 +66,7 @@ function buildVars(ctx: PromptContext): Record<string, string> {
 }
 
 export function moonImports(pkg: FrameworkPackage): string[] {
-  const out = new Set<string>(["objc2/Objc2Runtime"]);
+  const out = new Set<string>(["opraying/objc2/Objc2Runtime"]);
   for (const dep of pkg.requiredApple) out.add(moonPackageName(dep));
   return [...out];
 }
@@ -122,7 +122,7 @@ export function acceptanceChecklist(pkg: FrameworkPackage, darwin: boolean): str
 export function acceptanceCommands(pkg: FrameworkPackage, darwin: boolean): string {
   const lines = [
     "# this package only — do not run bare moon check / moon test",
-    "# moon check takes the directory; moon test takes -p objc2/<Pkg>",
+    "# moon check takes the directory; moon test takes -p opraying/objc2/<Pkg>",
     moonCheckCommand(pkg.pkg),
   ];
   if (darwin) lines.push(moonTestCommand(pkg.pkg));

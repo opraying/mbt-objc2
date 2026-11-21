@@ -1042,7 +1042,7 @@ hundreds of skips is not “broken generate”; it is a list of **Not yet** /
 
 ## Decision tree (when covering a crate)
 
-1. **Does `moon test -p objc2/<Framework>` compile?**
+1. **Does `moon test -p opraying/objc2/<Framework>` compile?**
    - Unbound `extern "C"` in handwritten `.mbt` → that symbol moved to a
      trampoline. Call the public `Class::method` instead (see
      `Foundation/ns.mbt`, `Metal/mtl.mbt`).
@@ -1082,9 +1082,9 @@ hundreds of skips is not “broken generate”; it is a list of **Not yet** /
 4. **Does objc2 have handwritten `src/*.rs`?**
    - Port on demand as `.mbt` next to `moon.pkg`. Do not translate Rust.
 5. **After any translator change:**
-   - `moon test -p objc2/Objc2Tools --target native` (goldens + wbtests).
-   - `moon test -p objc2/Objc2Encode --target native`.
-   - macOS: `moon test -p objc2/Foundation` and `moon run examples/hello`
+   - `moon test -p opraying/objc2/Objc2Tools --target native` (goldens + wbtests).
+   - `moon test -p opraying/objc2/Objc2Encode --target native`.
+   - macOS: `moon test -p opraying/objc2/Foundation` and `moon run examples/hello`
      if you touched emit or runtime.
    - Only then `moon run Objc2Tools` so `generated/` matches.
 
@@ -1194,7 +1194,7 @@ Why this is safe at run time and link time:
 
 ```bash
 moon run Objc2Tools --target native                       # once, all platforms
-moon test -p objc2/Foundation --target native              # macOS
+moon test -p opraying/objc2/Foundation --target native              # macOS
 ./scripts/objc2-build.sh test --target ios-sim Foundation UIKit WebKit
 ./scripts/objc2-build.sh check --target ios-sim             # every package
 eval "$(./scripts/objc2-build.sh env --target ios-sim)"     # raw moon from here

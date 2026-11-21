@@ -8,9 +8,9 @@ Translator internals: `Objc2Tools/TRANSLATOR.md`.
 | Job | Command surface | What it does | Cost |
 | --- | --- | --- | --- |
 | **Generate** | `objc2-build.sh generate …` / `moon run Objc2Tools` | clang → `.hir` cache → emit `generated/<Fw>/*.{m,mbt}` | See table below |
-| **Compile / test** | `moon test -p objc2/<Pkg>` / `objc2-build.sh test` | Build **one** package’s `moon.pkg` import closure | Seconds–tens of s |
+| **Compile / test** | `moon test -p opraying/objc2/<Pkg>` / `objc2-build.sh test` | Build **one** package’s `moon.pkg` import closure | Seconds–tens of s |
 
-`moon test -p objc2/Foundation` does **not** compile AppKit/UIKit.  
+`moon test -p opraying/objc2/Foundation` does **not** compile AppKit/UIKit.  
 A bare `moon run Objc2Tools` **does** walk every framework (use `-j` or `--only`).
 
 Link flags: `scripts/prebuild.py` + `OBJC2_TARGET` (default `macos`). Switching platforms does **not** require regenerating.
@@ -74,12 +74,15 @@ rm -rf _cache               # full cold rebuild next generate
 ## Test / check
 
 ```bash
+# Tree invariants (generated symlinks + moon.pkg imports)
+./scripts/check-tree.sh
+
 # Floor (no Apple frameworks)
-moon test -p objc2/Objc2Encode --target native
-moon test -p objc2/Objc2Tools --target native
+moon test -p opraying/objc2/Objc2Encode --target native
+moon test -p opraying/objc2/Objc2Tools --target native
 
 # One Apple package
-moon test -p objc2/Foundation --target native
+moon test -p opraying/objc2/Foundation --target native
 ./scripts/objc2-build.sh test Foundation
 
 # Simulator (same generated/; different link + cc)
@@ -88,6 +91,7 @@ moon test -p objc2/Foundation --target native
 ./scripts/objc2-build.sh check Foundation   # 0-warning moon check
 moon run examples/hello --target native     # macOS smoke (exits)
 moon run examples/showcase --target native  # macOS window + Metal shader
+./scripts/new-app.sh my-app                 # scaffold examples/my-app/
 ```
 
 Do **not** whole-module `moon check` / `moon test` until every crate is ported.
@@ -96,14 +100,14 @@ Do **not** whole-module `moon check` / `moon test` until every crate is ported.
 
 ### How an app uses it
 
-One MoonBit module (`objc2`), many packages. Depend once; import the packages you need.
+One MoonBit module (`opraying/objc2`), many packages. Depend once; import the packages you need.
 
 ```bash
 # in-repo demo
 moon run examples/sdk-consumer --target native
 
 # against a packed tarball
-./scripts/demo-sdk-consumer.sh
+./scripts/test-sdk-consumer.sh
 ```
 
 See `examples/sdk-consumer/`. `moon.work` resolves the local module (new `moon.mod` path deps are deprecated).
@@ -130,21 +134,20 @@ Packed artifact (`objc2-0.1.0.tar.gz`): **~17MB compressed / ~240MB unpacked**. 
 | Gate | `publish-check` [Pkg…] (default = CI tier) |
 | Consumer artifact | `pack [--generate] [--check]` |
 
-### Registry metadata (written vs TODO)
+### Registry metadata (written vs remaining)
 
 Written now:
 
+- `name = "opraying/objc2"` and `repository = "https://github.com/opraying/mbt-objc2"` in `moon.mod`.
 - `supported_targets = "native"` on the module (`preferred_target` still selects the default).
 - `.moonignore` replaces `.gitignore` for `moon package` / `moon publish`. It repeats the junk and Rust-port exclusions and **includes** `generated/**` and `*.generated.{c,m,mbt}`. Git continues to ignore those stubs.
 
-TODO — do not do these until a real publish:
+Remaining before a public registry release:
 
-| TODO | Why it waits |
+| Item | Notes |
 | --- | --- |
-| `name = "author/objc2"` | Registry requires `author/module`. Renaming rewrites every `"objc2/..."` import. |
-| `repository = "<public git URL>"` | `moon package` rejects an empty repository. No public URL is set yet. |
-| `moon login` then `moon publish` | Needs the two fields above. Not run. |
-| `moon package --list` | Fails on name + repository before `.moonignore` is applied. Re-check the file list then. |
+| `moon package --list` | Verify the archived file list against `.moonignore`. |
+| `moon login` then `moon publish` | Run when ready to publish to mooncakes.io. |
 | Release notes for the smoke tier | Most packages are still smoke, not accepted. |
 | Docs site / hosted CI | Not started. |
 
@@ -152,12 +155,12 @@ Non-macOS still cannot link Apple frameworks. The pack is a macOS source SDK.
 
 ### Cut a release
 
-Bump `version` in `moon.mod`. Generate (`generate -j 8`), `publish-check`, then `pack --check`. Tag:
+Bump `version` in `moon.mod`. Generate (`generate -j 8`), `publish-check`, then `pack --check` and `./scripts/test-sdk-consumer.sh`. Tag:
 
 ```bash
-git tag -a "v$(python3 -c 'import re;print(re.search(r"version\s*=\s*\"([^\"]+)\"",open("moon.mod").read()).group(1))')" -m "objc2 release"
+git tag -a "v$(python3 -c 'import re;print(re.search(r"version\s*=\s*\"([^\"]+)\"",open("moon.mod").read()).group(1))')" -m "opraying/objc2 release"
 ```
 
-Attach `_release/objc2-*.tar.gz` to the release. `moon publish` stays a TODO until the module name is `author/objc2` and `repository` is a public URL (see the table above). That rename changes every import.
+Attach `_release/objc2-*.tar.gz` to the release.
 
 Skip triage: `Objc2Tools/TRANSLATOR.md`. A package is `accepted` only when its test says so.

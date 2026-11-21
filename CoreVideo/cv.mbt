@@ -1,6 +1,6 @@
 ///|
 /// CoreVideo allowlist v1 plus hand-written helpers. Out-params stay on
-/// the C stack. `CFType` is shared from `objc2/CoreFoundation`.
+/// the C stack. `CFType` is shared from `opraying/objc2/CoreFoundation`.
 /// objc2 `error.rs` is a `Result` wrapper; we keep the C `CVReturn` codes.
 pub const CV_RETURN_SUCCESS : Int32 = 0
 
@@ -32,6 +32,18 @@ pub using @Objc2Runtime { type Object, type NullableObject, type Class, type Sel
 
 ///|
 pub using @CoreFoundation { type CFType }
+
+///|
+pub extern "C" fn objc2_cv_default_metal_device() -> NullableObject = "objc2_cv_default_metal_device"
+
+///|
+/// System default Metal device (`MTLCreateSystemDefaultDevice`), or `None` on
+/// platforms without Metal (watchOS). Keeps `CoreVideo` linkable on watchOS.
+pub fn cv_default_metal_device() -> @Metal.MTLDevice? {
+  @Objc2Runtime.adopt_object(objc2_cv_default_metal_device()).map(fn(o) {
+    @Objc2Runtime.ObjCObject::from_object(o)
+  })
+}
 
 ///|
 #borrow(device)

@@ -204,8 +204,8 @@ test "scan_mbt_pkg_refs and platform-aware moon.pkg rewriting" {
     #|// Network — hand-maintained C stub for dispatch/nw functions.
     #|
     #|import {
-    #|  "objc2/Objc2Runtime",
-    #|  "objc2/Foundation",
+    #|  "opraying/objc2/Objc2Runtime",
+    #|  "opraying/objc2/Foundation",
     #|}
     #|
     #|supported_targets = "native"
@@ -239,7 +239,7 @@ test "scan_mbt_pkg_refs and platform-aware moon.pkg rewriting" {
   // Link flags are per-platform and come from scripts/prebuild.py
   // (link_configs), so the rendered moon.pkg is identical on every target.
   inspect(rendered_nw.contains("cc-link-flags"), content="false")
-  inspect(rendered_nw.contains("  \"objc2/CoreAudioTypes\",\n"), content="true")
+  inspect(rendered_nw.contains("  \"opraying/objc2/CoreAudioTypes\",\n"), content="true")
   let rendered_wk = render_target_moon_pkg(
     "WebKit", "", "web-kit.generated.m", ios_imports,
   )
@@ -356,11 +356,11 @@ test "render_target_moon_pkg keeps test-only imports" {
     #|// CoreVideo.
     #|
     #|import {
-    #|  "objc2/Objc2Runtime",
+    #|  "opraying/objc2/Objc2Runtime",
     #|}
     #|
     #|import {
-    #|  "objc2/Metal",
+    #|  "opraying/objc2/Metal",
     #|} for "test"
     #|
     #|options(
@@ -375,12 +375,12 @@ test "render_target_moon_pkg keeps test-only imports" {
       #|// CoreVideo.
       #|
       #|import {
-      #|  "objc2/Objc2Runtime",
-      #|  "objc2/CoreFoundation",
+      #|  "opraying/objc2/Objc2Runtime",
+      #|  "opraying/objc2/CoreFoundation",
       #|}
       #|
       #|import {
-      #|  "objc2/Metal",
+      #|  "opraying/objc2/Metal",
       #|} for "test"
       #|
       #|supported_targets = "native"
@@ -399,6 +399,6 @@ test "render_target_moon_pkg keeps test-only imports" {
     ["Objc2Runtime", "CoreFoundation", "Metal"],
     lib_refs=["CoreFoundation", "Metal"],
   )
-  assert_true(moved.contains("  \"objc2/Metal\",\n}"))
+  assert_true(moved.contains("  \"opraying/objc2/Metal\",\n}"))
   assert_false(moved.contains("for \"test\""))
 }

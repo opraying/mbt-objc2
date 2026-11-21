@@ -186,7 +186,7 @@ Acceptance (this package only — never whole-module moon check/test):
   moon.pkg, live black-box *_test.mbt (not abort("not ported"), no *_wbtest.mbt),
   // port-status: accepted (hello/smoke cover is not a loop accept),
   generated symlink, moon check --target native <Pkg>
-  macOS also: moon test --target native -p objc2/<Pkg>
+  macOS also: moon test --target native -p opraying/objc2/<Pkg>
 
 If the worker changed Objc2Tools / Objc2Runtime / Objc2Encode / generated:
   regenerate when tools changed, then re-run the floor and every compile-green

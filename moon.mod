@@ -2,16 +2,12 @@
 // framework facades come from Objc2Tools. No Rust dependency.
 //
 // Shipping: BUILD.md ("Shipping"). Packaging filter: .moonignore.
-//
-// TODO(publish): registry name must become `author/objc2` before
-// `moon publish` or `moon add`. Do not rename yet — every `"objc2/..."`
-// import changes with it.
-// TODO(publish): set `repository` to the public git URL. `moon package`
-// rejects an empty repository. Do not invent a URL.
 
-name = "objc2"
+name = "opraying/objc2"
 
 version = "0.1.0"
+
+repository = "https://github.com/opraying/mbt-objc2"
 
 readme = "README.md"
 
