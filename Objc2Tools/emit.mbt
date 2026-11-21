@@ -254,7 +254,13 @@ let active_method_selectors : Ref[Map[String, String]] = { val: Map([]) }
 ///|
 pub fn reset_method_selectors() -> Unit {
   active_method_selectors.val = Map([])
+  active_fn_irs.val = Map([])
 }
+
+///|
+/// C functions of the unit being translated by name (read by
+/// `add_object_handles`); every emitted slice adds to it.
+let active_fn_irs : Ref[Map[String, FnIr]] = { val: Map([]) }
 
 ///|
 pub fn HeaderIr::emit_with_config(
@@ -269,6 +275,9 @@ pub fn HeaderIr::emit_with_config(
   let cf_opaques : Map[String, Bool] = Map([])
   note_named_opaques(self, cf_opaques)
   active_cf_opaques.val = cf_opaques
+  for f in applied.functions {
+    active_fn_irs.val.set(f.name, f)
+  }
   set_active_struct_tails(applied)
   let t_apply = @env.now()
   // Categories declared here on a class from another framework

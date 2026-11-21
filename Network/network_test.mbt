@@ -153,22 +153,22 @@ fn concat_bytes(a : Bytes, b : Bytes) -> Bytes {
 }
 
 ///|
-test "NWListener::tcp_loopback and 4 concurrent NWConnection::connect_tcp clients echo binary payloads" {
-  assert_true(@Network.NWListener::tcp_loopback(port=-1) is None)
-  assert_true(@Network.NWListener::tcp_loopback(port=70000) is None)
-  assert_true(@Network.NWConnection::connect_tcp("", 80) is None)
-  assert_true(@Network.NWConnection::connect_tcp("127.0.0.1", 0) is None)
+test "NWAsyncListener::tcp_loopback and 4 concurrent NWAsyncConnection::connect_tcp clients echo binary payloads" {
+  assert_true(@Network.NWAsyncListener::tcp_loopback(port=-1) is None)
+  assert_true(@Network.NWAsyncListener::tcp_loopback(port=70000) is None)
+  assert_true(@Network.NWAsyncConnection::connect_tcp("", 80) is None)
+  assert_true(@Network.NWAsyncConnection::connect_tcp("127.0.0.1", 0) is None)
 
   @Objc2Runtime.run_async(() => {
     let listener = need(
-      @Network.NWListener::tcp_loopback(),
-      "NWListener::tcp_loopback",
+      @Network.NWAsyncListener::tcp_loopback(),
+      "NWAsyncListener::tcp_loopback",
     )
     defer listener.cancel()
 
     let port = match listener.start_async() {
       Ok(p) => p
-      Err(code) => abort("NWListener::start_async failed with code \{code}")
+      Err(code) => abort("NWAsyncListener::start_async failed with code \{code}")
     }
     assert_true(port > 0)
     assert_eq(listener.port(), port)
@@ -185,9 +185,9 @@ test "NWListener::tcp_loopback and 4 concurrent NWConnection::connect_tcp client
 
     // Task 0: accept 4 inbound TCP connections and echo `pong:<payload>` concurrently.
     tasks.push(() => {
-      let peers : Array[@Network.NWConnection] = []
+      let peers : Array[@Network.NWAsyncConnection] = []
       while peers.length() < 4 {
-        let peer = need(listener.accept_async(), "NWListener::accept_async")
+        let peer = need(listener.accept_async(), "NWAsyncListener::accept_async")
         peers.push(peer)
       }
       let echo_tasks : Array[async () -> Unit] = []
@@ -214,8 +214,8 @@ test "NWListener::tcp_loopback and 4 concurrent NWConnection::connect_tcp client
       let idx = i
       tasks.push(() => {
         let client = need(
-          @Network.NWConnection::connect_tcp("127.0.0.1", port),
-          "NWConnection::connect_tcp",
+          @Network.NWAsyncConnection::connect_tcp("127.0.0.1", port),
+          "NWAsyncConnection::connect_tcp",
         )
         defer client.cancel()
         assert_eq(client.start_async(), Ok(()))
@@ -260,17 +260,17 @@ test "NWListener::tcp_loopback and 4 concurrent NWConnection::connect_tcp client
 }
 
 ///|
-test "NWListener::udp_loopback and NWConnection::connect_udp datagram echo" {
+test "NWAsyncListener::udp_loopback and NWAsyncConnection::connect_udp datagram echo" {
   @Objc2Runtime.run_async(() => {
     let listener = need(
-      @Network.NWListener::udp_loopback(),
-      "NWListener::udp_loopback",
+      @Network.NWAsyncListener::udp_loopback(),
+      "NWAsyncListener::udp_loopback",
     )
     defer listener.cancel()
 
     let port = match listener.start_async() {
       Ok(p) => p
-      Err(code) => abort("UDP NWListener::start_async failed: \{code}")
+      Err(code) => abort("UDP NWAsyncListener::start_async failed: \{code}")
     }
     assert_true(port > 0)
 
@@ -295,8 +295,8 @@ test "NWListener::udp_loopback and NWConnection::connect_udp datagram echo" {
           },
           () => {
             let client = need(
-              @Network.NWConnection::connect_udp("127.0.0.1", port),
-              "NWConnection::connect_udp",
+              @Network.NWAsyncConnection::connect_udp("127.0.0.1", port),
+              "NWAsyncConnection::connect_udp",
             )
             defer client.cancel()
             assert_eq(client.start_async(), Ok(()))
@@ -320,4 +320,106 @@ test "NWListener::udp_loopback and NWConnection::connect_udp datagram echo" {
     assert_eq(done[1], b"udp-ack:datagram-42")
     listener.cancel()
   })
+}
+///|
+test "typed NWEndpoint / NWParameters / NWConnection handles offline" {
+  let ep = need(@Network.NWEndpoint::host("example.com", "443"), "NWEndpoint::host")
+  assert_eq(ep.type_().reinterpret_as_uint(), @Network.nw_endpoint_type_host)
+  assert_eq(ep.port(), 443)
+  assert_eq(ep.hostname(), b"example.com")
+  let url = need(@Network.NWEndpoint::url("https://example.com:8443/p"), "NWEndpoint::url")
+  assert_eq(url.port(), 8443)
+  let params = need(@Network.NWParameters::new(), "NWParameters::new")
+  params.set_prohibit_expensive(true)
+  assert_true(params.prohibit_expensive())
+  let copy = need(params.copy(), "NWParameters::copy")
+  assert_true(copy.prohibit_expensive())
+  let conn = need(@Network.NWConnection::new(ep, params), "NWConnection::new")
+  let back = need(conn.endpoint(), "NWConnection::endpoint")
+  assert_eq(back.hostname(), b"example.com")
+  assert_true(need(conn.parameters(), "parameters").prohibit_expensive())
+  // The handle is the same object as the Object-typed free functions take.
+  assert_eq(@Network.nw_endpoint_get_port(ep.as_object()), 443)
+  let monitor = need(@Network.NWPathMonitor::new(), "NWPathMonitor::new")
+  monitor.cancel()
+  assert_eq(@Network.nw_data_to_bytes(@Network.nw_data_of_bytes(b"abc")), b"abc")
+  assert_eq(@Network.nw_data_to_bytes(@Network.nw_data_of_bytes(b"")), b"")
+}
+
+///|
+fn pump_until(done : () -> Bool, what : String) -> Unit {
+  for _ in 0..<2000 {
+    if done() {
+      return
+    }
+    @Objc2Runtime.pump_main_run_loop_ms(5)
+  }
+  abort("timed out waiting for \{what}")
+}
+
+///|
+test "typed NWListener / NWConnection: send and receive with main-queue callbacks" {
+  let q = @Network.main_queue()
+  let params = @Network.NWParameters::from_object(
+    need(@Network.nw_tcp_plain_parameters(), "tcp params"),
+  )
+  let local_ep = need(@Network.NWEndpoint::host("127.0.0.1", "0"), "local endpoint")
+  params.set_local_endpoint(Some(local_ep))
+  let listener = need(@Network.NWListener::new(params), "NWListener::new")
+  listener.set_queue(q)
+  let ready = Ref(false)
+  let received : Ref[Bytes] = Ref(b"")
+  let accepted : Array[@Network.NWConnection] = []
+  listener.set_state_changed_handler(fn(state, err) {
+    if state.reinterpret_as_uint() == @Network.nw_listener_state_ready {
+      ready.val = true
+    }
+    ignore(err)
+  })
+  listener.set_new_connection_handler(fn(conn) {
+    accepted.push(conn)
+    conn.set_queue(q)
+    conn.start()
+    conn.receive(1, 1024, fn(content, ctx, is_complete, err) {
+      ignore(ctx)
+      ignore(is_complete)
+      assert_true(err is None) catch { _ => abort("receive error") }
+      match content {
+        Some(d) => received.val = @Network.nw_data_to_bytes(d)
+        None => ()
+      }
+    })
+  })
+  listener.start()
+  pump_until(fn() { ready.val }, "listener ready")
+  let port = listener.port()
+  assert_true(port > 0)
+  let ep = need(@Network.NWEndpoint::host("127.0.0.1", port.to_string()), "endpoint")
+  let client = need(@Network.NWConnection::new(ep, params.copy().unwrap()), "client")
+  client.set_queue(q)
+  let client_ready = Ref(false)
+  let sent = Ref(false)
+  client.set_state_changed_handler(fn(state, err) {
+    if state.reinterpret_as_uint() == @Network.nw_connection_state_ready {
+      client_ready.val = true
+    }
+    ignore(err)
+  })
+  client.start()
+  pump_until(fn() { client_ready.val }, "client ready")
+  client.send(
+    Some(@Network.nw_data_of_bytes(b"hello typed nw")),
+    @Network.NWContentContext::default_message(),
+    true,
+    fn(err) { sent.val = err is None },
+  )
+  pump_until(fn() { sent.val && received.val.length() > 0 }, "send + receive")
+  assert_eq(received.val, b"hello typed nw")
+  assert_eq(need(client.endpoint(), "client endpoint").port(), port)
+  client.cancel()
+  for c in accepted {
+    c.cancel()
+  }
+  listener.cancel()
+  @Objc2Runtime.pump_main_run_loop_ms(20)
 }

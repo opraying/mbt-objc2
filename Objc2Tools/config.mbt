@@ -131,6 +131,9 @@ pub struct TranslationConfig {
   /// a framework without an umbrella header is imported header by header.
   module_skipped : Map[String, Bool]
   method_renamed : Map[String, String]
+  /// `typedef.<name>.renamed`: objc2's type name for a C typedef
+  /// (`nw_connection_t` → `NWConnection`), used by `add_object_handles`.
+  typedef_renamed : Map[String, String]
   method_unsafe : Map[String, Bool]
   return_nullability : Map[String, String]
   arg_nullability : Map[String, String]
@@ -176,6 +179,7 @@ pub fn TranslationConfig::empty() -> TranslationConfig {
     fn_skipped: {},
     module_skipped: {},
     method_renamed: {},
+    typedef_renamed: {},
     method_unsafe: {},
     return_nullability: {},
     arg_nullability: {},
@@ -952,6 +956,14 @@ fn apply_key(
       }
       _ => Ok(())
     }
+  } else if segs[0] == "typedef" {
+    if segs.length() == 3 && segs[2] == "renamed" {
+      match value {
+        Str(s) => cfg.typedef_renamed.set(segs[1], s)
+        _ => ()
+      }
+    }
+    Ok(())
   } else if segs[0] == "struct" {
     apply_struct_key(cfg, segs, value)
   } else if segs[0] == "class" {

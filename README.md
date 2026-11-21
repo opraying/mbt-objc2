@@ -46,6 +46,11 @@ moon run examples/hello --target native
 - CF-style functions on a framework's own opaque types also have method
   forms: `@CoreGraphics.cg_context_fill_rect(Some(ctx), r)` is
   `ctx.fill_rect(r)`, `cg_image_get_width(Some(img))` is `img.width()`.
+- Network's C objects are distinct handles with methods:
+  `NWConnection::new(ep, params)`, `conn.set_queue(@Network.main_queue())`,
+  `conn.send(Some(data), NWContentContext::default_message(), true, fn(err) { … })`,
+  `listener.set_new_connection_handler(fn(c : NWConnection) { … })`; the
+  `Object`-typed `nw_*` functions stay.
 - CoreFoundation's own types are distinct (`@CoreFoundation.CFString`,
   `CFArray`, `CFDictionary`, …, with methods: `s.length()`); `CFTypeRef`
   parameters take any CF value, `CFArrayRef` ones also a `CFMutableArray`.

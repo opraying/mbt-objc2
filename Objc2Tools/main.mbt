@@ -489,6 +489,7 @@ fn translate_sdk_unit(
   }
   let mbt_text = rewrite_error_methods(mbt_text, handwritten)
   let mbt_text = rewrite_completion_names(mbt_text, handwritten)
+  let mbt_text = add_object_handles(mbt_text, handwritten, cfg.typedef_renamed)
   let mbt_text = rewrite_trailing_optionals(mbt_text)
   let mbt_text = add_labelled_forms(mbt_text, handwritten)
   let mbt_text = add_cf_receiver_methods(pkg, mbt_text, handwritten)

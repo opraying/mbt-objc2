@@ -1062,6 +1062,23 @@ Run by `translate_unit` on the finished package text, before
   27400 (15361 of the rest have ≤ 1 argument). The wrappers cost +6.4 %
   generated size (176.4 → 187.5 MB) and +6 % cold `moon check` user time
   (90.1 → 95.8 s); without them the pass is size / time neutral.
+- `add_object_handles` (`idiom_handles.mbt`, before
+  `rewrite_trailing_optionals`): Objective-C object typedefs the package
+  config renames (`typedef.nw_connection_t.renamed = "NWConnection"`, read
+  into `typedef_renamed`) become distinct handles,
+  `pub struct NWConnection(Object)` with `as_object` / `from_object`, when
+  a C function of the unit spells one (`nw_connection_t` or its ObjC
+  expansion `NSObject<OS_nw_connection> *`, encode `@`; the emitter keeps
+  the unit's `FnIr`s in `active_fn_irs`). Each `pub fn` / `pub extern "C"
+  fn nw_<x>_…` whose non-null first argument is `nw_<x>_t` gets a receiver
+  method (`get_` / `copy_` dropped unless taken: `e.port()`,
+  `c.endpoint()`); `nw_<x>_create[_y]` returning `nw_<x>_t` is
+  `NWX::new` / `NWX::y`. Handle arguments / returns and Block arguments are
+  typed (`completion : (NWError?) -> Unit` wraps the `Object` closure); the
+  methods forward to the `Object` free functions, which stay. Handwritten
+  types / methods are never shadowed (the async `NWAsyncListener` /
+  `NWAsyncConnection` layer was renamed for this). Network: 32 types, 316
+  methods. Tests: `idiom_handles_wbtest.mbt`. `EMIT_SCHEMA` `114`–`115`.
 - Tests: `idiom_error_wbtest.mbt`. `EMIT_SCHEMA` `99`–`106`. Whole tree
   (349k `pub fn`): raising `…_error` names 1432 → 70, `T? raise` sync methods
   878 → 0 (8 CF receiver methods keep `T?`), completion-suffixed names 3650 →
