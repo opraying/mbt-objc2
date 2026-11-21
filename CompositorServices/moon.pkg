@@ -1,0 +1,14 @@
+// CompositorServices. Failures on unported crates are expected.
+
+import {
+  "objc2/Objc2Runtime",
+  "objc2/Metal",
+  "objc2/Foundation",
+  "objc2/CoreFoundation",
+}
+
+supported_targets = "native"
+
+options(
+  "native-stub": [ "compositor-services.generated.m" ],
+)

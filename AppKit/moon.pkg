@@ -1,0 +1,23 @@
+// AppKit. Failures on unported crates are expected.
+
+import {
+  "objc2/Objc2Runtime",
+  "objc2/Foundation",
+  "objc2/OpenGL",
+  "objc2/Symbols",
+  "objc2/CloudKit",
+  "objc2/CoreData",
+  "objc2/CoreText",
+  "objc2/CoreImage",
+  "objc2/QuartzCore",
+  "objc2/CoreGraphics",
+  "objc2/CoreFoundation",
+  "objc2/UniformTypeIdentifiers",
+  "moonbitlang/core/debug",
+}
+
+supported_targets = "native"
+
+options(
+  "native-stub": [ "app-kit.generated.m" ],
+)

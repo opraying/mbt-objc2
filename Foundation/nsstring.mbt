@@ -1,0 +1,99 @@
+///|
+/// Handwritten NSString / NSMutableString entry points. Generated
+/// selectors stay `string_with_utf8_string` / `init_with_bytes_length_encoding`;
+/// this is the language-side API (objc2 `string.rs`). `NSUTF8StringEncoding`
+/// comes from generate (enum const).
+
+///|
+/// `initWithBytes:length:encoding:` — copies `utf8`, including interior NUL.
+/// Prefer this over `stringWithUTF8String:` (C string, stops at NUL).
+pub fn NSString::from_str(utf8 : Bytes) -> NSString? {
+  match NSString::alloc() {
+    None => None
+    Some(s) =>
+      s.init_with_bytes_length_encoding(
+        utf8,
+        utf8.length().to_uint64(),
+        NSUTF8StringEncoding,
+      )
+  }
+}
+
+///|
+/// Same as `from_str`. Kept as the short name used by tests / hello.
+pub fn NSString::from_utf8(utf8 : Bytes) -> NSString? {
+  NSString::from_str(utf8)
+}
+
+///|
+/// UTF-8 code units (`lengthOfBytesUsingEncoding:`). Not UTF-16 `length`.
+pub fn NSString::len(self : NSString) -> Int64 {
+  self.length_of_bytes_using_encoding(NSUTF8StringEncoding).reinterpret_as_int64()
+}
+
+///|
+/// UTF-16 code units (`-[NSString length]`).
+pub fn NSString::len_utf16(self : NSString) -> Int64 {
+  self.length().reinterpret_as_int64()
+}
+
+///|
+pub fn NSString::is_empty(self : NSString) -> Bool {
+  self.len() == 0L
+}
+
+///|
+/// Copy of `UTF8String`. Interior NUL in the NSString is not representable
+/// in a C string; use `len` / `len_utf16` to observe those.
+pub fn NSString::to_bytes(self : NSString) -> Bytes {
+  self.utf8_string()
+}
+
+///|
+/// `-[NSString isEqualToString:]`.
+pub fn NSString::is_equal(self : NSString, other : NSString) -> Bool {
+  self.is_equal_to_string(other)
+}
+
+///|
+/// `-[NSObject isKindOfClass:]`.
+pub fn NSString::is_kind_of(self : NSString, cls : Class) -> Bool {
+  self.as_nsobject().is_kind_of_class(cls)
+}
+
+///|
+/// `-[NSString lowercaseString]`. Family Other. Nil → None.
+pub fn NSString::lowercase(self : NSString) -> NSString? {
+  self.lowercase_string()
+}
+
+///|
+pub fn NSMutableString::from_str(utf8 : Bytes) -> NSMutableString? {
+  match NSString::from_str(utf8) {
+    None => None
+    Some(s) => NSMutableString::string_with_string(s)
+  }
+}
+
+///|
+/// Zero-transcode UTF-16 MoonBit `String` → `NSString`. Infallible; preserves
+/// CJK, supplementary-plane emoji, and interior `\u{0000}`.
+pub fn NSString::of(s : String) -> NSString {
+  NSString::from_object(@Objc2Runtime.nsstring_from_string(s))
+}
+
+///|
+/// Zero-transcode UTF-16 `NSString` → MoonBit `String`. Preserves interior NUL.
+pub fn NSString::to_str(self : NSString) -> String {
+  @Objc2Runtime.nsstring_to_string(self.as_object())
+}
+
+///|
+pub fn NSMutableString::of(s : String) -> NSMutableString? {
+  NSMutableString::string_with_string(NSString::of(s))
+}
+
+///|
+pub fn NSMutableString::to_str(self : NSMutableString) -> String {
+  self.as_nsstring().to_str()
+}

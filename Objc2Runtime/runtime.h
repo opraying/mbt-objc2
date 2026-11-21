@@ -1,0 +1,476 @@
+#ifndef OBJC2_RUNTIME_H
+#define OBJC2_RUNTIME_H
+
+#include <stdint.h>
+
+enum {
+  OBJC2_FAMILY_ALLOC = 0,
+  OBJC2_FAMILY_NEW = 1,
+  OBJC2_FAMILY_COPY = 2,
+  OBJC2_FAMILY_MUTABLE_COPY = 3,
+  OBJC2_FAMILY_INIT = 4,
+  OBJC2_FAMILY_OTHER = 5,
+};
+
+/*
+ * Wrap an ObjC `id` return for MoonBit.
+ * Nil → NULL (never wrap). +1 families wrap as-is; Other retains then wraps.
+ * `result` is void* so this header does not require objc.h.
+ */
+void *objc2_wrap_returned(void *result, int32_t family);
+
+/*
+ * Wrap a returned Block. Nil → NULL. `_Block_copy` then the Block
+ * finalizer (`_Block_release`). Not `objc2_wrap_returned` (objc retain).
+ */
+void *objc2_wrap_block_returned(void *block);
+
+/*
+ * Unwrap a MoonBit `Object` / `Block` payload to the inner `id`.
+ * NULL / empty payload → NULL. Not for `#external` Class/Sel.
+ */
+void *objc2_unwrap(void *p);
+
+/*
+ * Stash a caught ObjC exception (+1) into TLS for `objc2_take_exception`.
+ * `e` is `id`. Shared by runtime.m and send.m trampolines.
+ */
+void objc2_catch_store(void *e);
+
+/*
+ * MoonBit lock ("GIL"). MoonBit's native RC is single-threaded, so at most one
+ * thread runs MoonBit code at a time. The main thread holds the lock while it
+ * runs MoonBit and releases it for the duration of every ObjC send
+ * (`OBJC2_TRY`, send.m trampolines); callbacks into MoonBit (Blocks,
+ * define_class IMPs) take it on whatever thread they run. Helpers that touch
+ * the MoonBit heap take it themselves (`OBJC2_GIL_HOLD_SCOPE`).
+ */
+int32_t objc2_gil_release(void);
+void objc2_gil_restore(int32_t token);
+void objc2_gil_restore_ptr(int32_t *token);
+int32_t objc2_gil_enter(void);
+void objc2_gil_exit(int32_t acquired);
+void objc2_gil_exit_ptr(int32_t *acquired);
+#define OBJC2_GIL_RELEASE_SCOPE                                                \
+  int32_t objc2_gil_tok_ __attribute__((cleanup(objc2_gil_restore_ptr),       \
+                                        unused)) = objc2_gil_release()
+#define OBJC2_GIL_HOLD_SCOPE                                                   \
+  int32_t objc2_gil_acq_ __attribute__((cleanup(objc2_gil_exit_ptr),          \
+                                        unused)) = objc2_gil_enter()
+
+#ifdef __OBJC__
+#define OBJC2_CATCH_RET(zero)                                                  \
+  @catch (id objc2_caught) {                                                   \
+    objc2_catch_store(objc2_caught);                                           \
+    return zero;                                                               \
+  }
+/* `…_error` trampolines: an exception is also a failure (`Err`). */
+#define OBJC2_CATCH_ERR_RET(zero)                                              \
+  @catch (id objc2_caught) {                                                   \
+    objc2_catch_store(objc2_caught);                                           \
+    objc2_stash_nserror_failed(0, 1);                                          \
+    return zero;                                                               \
+  }
+#define OBJC2_CATCH_VOID                                                       \
+  @catch (id objc2_caught) {                                                   \
+    objc2_catch_store(objc2_caught);                                           \
+  }
+#define OBJC2_TRY OBJC2_GIL_RELEASE_SCOPE; @try {
+#define OBJC2_END_CATCH_RET(zero) } OBJC2_CATCH_RET(zero)
+#define OBJC2_END_CATCH_ERR_RET(zero)                                          \
+  }                                                                            \
+  @catch (id objc2_caught) {                                                   \
+    objc2_catch_store(objc2_caught);                                           \
+    objc2_stash_nserror_failed(0, 1);                                          \
+    return zero;                                                               \
+  }
+#define OBJC2_END_CATCH_ERR_VOID                                               \
+  }                                                                            \
+  @catch (id objc2_caught) {                                                   \
+    objc2_catch_store(objc2_caught);                                           \
+    objc2_stash_nserror_failed(0, 1);                                          \
+  }
+#define OBJC2_END_CATCH_ZERO(ty)                                               \
+  }                                                                            \
+  @catch (id objc2_caught) {                                                   \
+    objc2_catch_store(objc2_caught);                                           \
+    ty objc2_zero;                                                             \
+    __builtin_memset(&objc2_zero, 0, sizeof(objc2_zero));                      \
+    return objc2_zero;                                                         \
+  }
+#define OBJC2_END_CATCH_VOID } OBJC2_CATCH_VOID
+#else
+#define OBJC2_TRY {
+#define OBJC2_END_CATCH_RET(zero) }
+#define OBJC2_END_CATCH_ERR_RET(zero) }
+#define OBJC2_END_CATCH_ERR_VOID }
+#define OBJC2_END_CATCH_ZERO(ty) }
+#define OBJC2_END_CATCH_VOID }
+#endif
+
+/* NullableObject FFI: Object? has no C ABI. NULL or a wrapped Object. */
+void *objc2_unwrap(void *p);
+void *objc2_unwrap_init(void *p);
+int32_t objc2_is_null(void *p);
+int32_t objc2_ptr_eq(void *a, void *b);
+void *objc2_assume_object(void *p);
+void *objc2_clone_gc_handle(void *p);
+void *objc2_null_object(void);
+void *objc2_null_sentinel(void);
+void *objc2_sel_name(void *sel);
+void *objc2_class_name(void *cls);
+
+/* Interior Ptr memory access (`NSData.bytes`, `MTLBuffer.contents`, etc.). */
+void *objc2_ptr_read_bytes(void *p, int32_t len);
+void objc2_ptr_write_bytes(void *dst, void *src);
+
+/* Copy a C string into MoonBit Bytes. NULL → empty. Used by generated
+ * `-UTF8String` stubs and C-string free functions; `_free` frees malloc'd
+ * `_copy` C strings (`nw_endpoint_copy_port_string`, etc.). */
+void *objc2_cstr_to_bytes(const char *utf8);
+void *objc2_bytes_or_null(void *b);
+void *objc2_cstr_to_bytes_free(char *utf8);
+void *objc2_mbt_string_to_cstring(void *s);
+
+/*
+ * Run f(ctx) inside @try/@catch. 0 = ok, 1 = ObjC exception.
+ * On catch, *error is a +1 id (retained exception); caller owns it.
+ * Does not wrap for MoonBit. Generated stubs should call this around
+ * objc_msgSend so an exception does not unwind into MoonBit.
+ */
+int32_t objc2_try(void (*f)(void *), void *ctx, void **error);
+
+/*
+ * Wrap an NSError * from an NSError ** stack slot (Cocoa +0).
+ * Nil → NULL. Generated stubs: NSError *slot = nil; msg(..., &slot);
+ * then objc2_nserror_take(slot). Last-arg marker is a translator concern.
+ */
+void *objc2_nserror_take(void *error);
+
+/*
+ * Stash an NSError ** slot into TLS for the following MoonBit
+ * `take_nserror`. `error` is Cocoa +0. `failed` non-zero with a nil
+ * slot synthesizes `__objc2.missingError` (objc2 issue 653).
+ */
+void objc2_stash_nserror_failed(void *error, int32_t failed);
+void objc2_clear_exception(void);
+void objc2_set_last_status(int32_t status);
+int32_t objc2_last_status(void);
+
+/*
+ * Blocks use Apple's C ABI: isa = _NSConcreteStackBlock, then
+ * _Block_copy / _Block_release. Invoke is a C trampoline; MoonBit
+ * FuncRef cannot capture. Copy/dispose moonbit_incref/decref the
+ * captured MoonBit closure. Constructors are MoonBit FFI in runtime.m.
+ */
+
+/*
+ * define_class: objc_allocateClassPair / class_addMethod /
+ * objc_registerClassPair. One ivar `_mbt` (void *) holds a MoonBit
+ * object (incref). IMPs are C trampolines that jump to C-callable
+ * MoonBit `objc2_mbt_imp_void` / `_id` / `_bool` (`link.native.exports`;
+ * `#export_name` needs foreign_library).
+ */
+
+/*
+ * Extra typed sends used by generated Foundation facades (B4/C2).
+ * Instance helpers unwrap Object. Class-receiver helpers take id.
+ * cstr copies UTF-8 into MoonBit Bytes. ptr is an interior pointer
+ * (not wrapped). MoonBit never calls objc_msgSend.
+ */
+int32_t objc2_msg_send_bool_id(void *obj, void *sel, void *arg);
+void *objc2_msg_send_cstr(void *obj, void *sel);
+void *objc2_msg_send_ptr(void *obj, void *sel);
+void *objc2_msg_send_id_cstr(void *receiver, void *sel, void *bytes,
+                            int32_t family);
+void *objc2_msg_send_id_u64(void *obj, void *sel, int64_t index,
+                           int32_t family);
+void *objc2_msg_send_id_ptr_u64(void *receiver, void *sel, void *bytes,
+                               int64_t len, int32_t family);
+
+/*
+ * Class-receiver `id` send with one object argument
+ * (`+[NSArray arrayWithObject:]`). Receiver is already `id` (Class).
+ * Arg is a wrapped Object.
+ */
+void *objc2_msg_send_id_id_class(void *receiver, void *sel, void *arg,
+                                int32_t family);
+
+/*
+ * MoonBit-closure Blocks (Apple Block ABI). Shared by the hand-written
+ * `objc2_block_*` builders in runtime.m and the per-package builders the
+ * translator emits into `.generated.m` (`Objc2Tools/emit_block_gen.mbt`;
+ * those files include no headers and repeat these declarations).
+ * `call` is a MoonBit `FuncRef`, `closure` the MoonBit closure it is
+ * handed; copy/dispose keep `closure` alive for the Block's lifetime.
+ */
+struct objc2_block_descriptor {
+  unsigned long reserved;
+  unsigned long size;
+  void (*copy)(void *dst, void *src);
+  void (*dispose)(void *src);
+  const char *signature;
+  const char *layout;
+};
+
+struct objc2_mbt_block {
+  void *isa;
+  int flags;
+  int reserved;
+  void (*invoke)(void *, ...);
+  struct objc2_block_descriptor *descriptor;
+  void *call;
+  void *closure;
+};
+
+void objc2_block_copy_helper(void *dst, void *src);
+void objc2_block_dispose_helper(void *src);
+/* Heap Block (wrapped as a MoonBit `Block`) for `desc` / `invoke`. */
+void *objc2_block_from_closure(struct objc2_block_descriptor *desc,
+                               void (*invoke)(void *, ...), void *call,
+                               void *closure);
+/* A MoonBit `Object` result (owned) → its `id`, retained (+1). */
+void *objc2_block_take_result(void *wrapped);
+/* `[obj autorelease]` (nil-safe). */
+void *objc2_autorelease_ptr(void *obj);
+/* `moonbit_incref` / `moonbit_decref` of a Block's closure. */
+void objc2_block_closure_incref(void *closure);
+void objc2_block_closure_decref(void *closure);
+
+/*
+ * Invoke typed Blocks. Used by runtime tests and callers holding returned
+ * Blocks; generated facades send Blocks as arguments via `id`/Block slots.
+ */
+void objc2_block_call_void(void *block);
+void objc2_block_call_id(void *block, void *arg);
+void objc2_block_call_id_id(void *block, void *a, void *b);
+void objc2_block_call_bool_id(void *block, int32_t ok, void *err);
+void objc2_block_call_bool(void *block, int32_t v);
+void objc2_block_call_i64(void *block, int64_t v);
+void objc2_block_call_id_id_id(void *block, void *a, void *b, void *c);
+int64_t objc2_block_call_comparator(void *block, void *a, void *b);
+int32_t objc2_block_call_predicate(void *block, void *arg);
+void objc2_block_call_id_bool(void *block, void *arg, int32_t flag);
+int32_t objc2_block_call_id_id_stop(void *block, void *k, void *v);
+
+/*
+ * `void (^)(id, NSUInteger, BOOL *)` (NSArray
+ * `enumerateObjectsUsingBlock:`). MoonBit returns non-zero to stop.
+ */
+void *objc2_block_id_idx_stop(int32_t (*invoke)(void *, void *, int64_t),
+                              void *closure);
+
+/*
+ * Common completion, predicate, comparator, and enumeration Blocks:
+ *   `void (^)(id, id)` (`NSError *` is `id`)
+ *   `void (^)(BOOL, id)`
+ *   `void (^)(BOOL)`
+ *   `void (^)(NSInteger)`
+ *   `void (^)(id, id, id)` (NSURLSession data/response/error)
+ *   `NSComparisonResult (^)(id, id)` (`NSComparator`)
+ *   `BOOL (^)(id)` (predicate)
+ *   `void (^)(id, BOOL)`
+ *   `void (^)(id, id, BOOL *)` (NSDictionary enumerateKeysAndObjectsUsingBlock:)
+ *   `void (^)(NSInteger, id)` (`(NSInteger, NSError *)` completions)
+ */
+void *objc2_block_id_id(void (*invoke)(void *, void *, void *), void *closure);
+void *objc2_block_bool_id(void (*invoke)(void *, int32_t, void *),
+                          void *closure);
+void *objc2_block_bool(void (*invoke)(void *, int32_t), void *closure);
+void *objc2_block_i64(void (*invoke)(void *, int64_t), void *closure);
+void *objc2_block_id_id_id(void (*invoke)(void *, void *, void *, void *),
+                           void *closure);
+void *objc2_block_comparator(int64_t (*invoke)(void *, void *, void *),
+                             void *closure);
+void *objc2_block_predicate(int32_t (*invoke)(void *, void *), void *closure);
+void *objc2_block_id_bool(void (*invoke)(void *, void *, int32_t),
+                          void *closure);
+void *objc2_block_id_id_stop(int32_t (*invoke)(void *, void *, void *),
+                             void *closure);
+void *objc2_block_i64_id(void (*invoke)(void *, int64_t, void *),
+                         void *closure);
+
+/* Protocol lookup / conformance and `objc_msgSendSuper` helpers. */
+void *objc2_protocol_get(void *name);
+int32_t objc2_class_add_protocol(void *cls, void *proto);
+int32_t objc2_class_conforms_to_protocol(void *cls, void *proto);
+void objc2_msg_send_super_void(void *obj, void *superclass, void *sel);
+void *objc2_msg_send_super_id(void *obj, void *superclass, void *sel,
+                              int32_t family);
+int32_t objc2_msg_send_super_bool(void *obj, void *superclass, void *sel);
+int64_t objc2_msg_send_super_i64(void *obj, void *superclass, void *sel);
+
+/* Universal NSObject traits (`isEqual:`, `hash`, `description`, `isKindOfClass:`). */
+int32_t objc2_object_is_equal(void *a, void *b);
+int32_t objc2_object_hash(void *a);
+void *objc2_object_description_str(void *a);
+int32_t objc2_object_is_kind_of(void *a, void *cls);
+
+/* Zero-transcode UTF-16 MoonBit `String` (`uint16_t *`) ↔ `NSString` / `CFString`. */
+void *objc2_nsstring_from_mbt_string(void *s);
+void *objc2_nsstring_to_mbt_string(void *obj);
+void *objc2_cfstring_from_mbt_string(void *s);
+void *objc2_cfstring_to_mbt_string(void *cf);
+
+/* CoreFoundation GC box (`CFRetained[T]`) with idempotent early `release_now`. */
+void *objc2_cf_box_adopt(void *cf);
+void *objc2_cf_box_retain(void *cf);
+void *objc2_cf_box_raw(void *box);
+void *objc2_cf_box_peek(void *box);
+void objc2_cf_box_release_now(void *box);
+void objc2_keep_alive(void *p);
+int64_t objc2_autorelease_pool_push(void);
+void objc2_autorelease_pool_pop(int64_t token);
+int32_t objc2_cf_equal(void *a, void *b);
+void objc2_cf_raw_release(void *cf);
+
+/* Dynamic extern constant lookup (`NSString * const`, `CFStringRef`, `double`). */
+void *objc2_symbol_id(void *name);
+void *objc2_symbol_cf(void *name);
+double objc2_symbol_f64(void *name);
+void *objc2_weak_symbol(void **cache, const char *name, void *fallback);
+int32_t objc2_symbol_available(void *name);
+
+/* TLS slots (0..3) for ObjC `out` / `inout` `id *` (`^@`) parameters. */
+void objc2_stash_out_id(int32_t idx, void *obj);
+void *objc2_take_out_id(int32_t idx);
+
+/* TLS scalar lanes (0..15) for single-call struct tuple returns. */
+void objc2_set_lane_f64(int32_t idx, double v);
+double objc2_lane_f64(int32_t idx);
+void objc2_set_lane_i64(int32_t idx, int64_t v);
+int64_t objc2_lane_i64(int32_t idx);
+/* Raw pointer parked in an i64 lane (multi out-param C functions). */
+void *objc2_lane_ptr(int32_t idx);
+
+/*
+ * Main-queue hopping Blocks (`block_main_*`).
+ * When invoked on a background pthread (`pthread_main_np() == 0`), retains raw
+ * ObjC `id` arguments in pure C and dispatches onto `dispatch_get_main_queue()`
+ * before wrapping MoonBit `Object`s or touching MoonBit RC.
+ */
+void *objc2_block_main_void(void (*invoke)(void *), void *closure);
+void *objc2_block_main_bool(void (*invoke)(void *, int32_t), void *closure);
+void *objc2_block_main_i64(void (*invoke)(void *, int64_t), void *closure);
+void *objc2_block_main_id(void (*invoke)(void *, void *), void *closure);
+void *objc2_block_main_id_id(void (*invoke)(void *, void *, void *),
+                             void *closure);
+void *objc2_block_main_id_id_id(void (*invoke)(void *, void *, void *, void *),
+                                void *closure);
+void *objc2_block_main_bool_id(void (*invoke)(void *, int32_t, void *),
+                               void *closure);
+void *objc2_block_main_id_bool(void (*invoke)(void *, void *, int32_t),
+                               void *closure);
+void *objc2_block_main_i64_id(void (*invoke)(void *, int64_t, void *),
+                              void *closure);
+
+/*
+ * Main-queue hop of translator-generated completion Blocks
+ * (`objc2_<pkg>_blk_main_*`, Objc2Tools/emit_block_gen.mbt). Their invoke,
+ * called off the main thread, copies its arguments into a packet in pure C
+ * (`objc2_hop_alloc`; ids retained, CF refs CFRetained, C strings
+ * duplicated) and hands it here: the Block is copied and `run(block, pkt)`
+ * runs on the main queue, where it invokes the closure (taking the MoonBit
+ * lock), releases what it retained and frees `pkt`. `run(NULL, pkt)` only
+ * releases (allocation failure).
+ */
+void objc2_block_main_hop(void *block, void *pkt,
+                          void (*run)(void *block, void *pkt));
+void *objc2_hop_alloc(int64_t size);
+void objc2_hop_free(void *p);
+void *objc2_hop_retain(void *obj);
+void objc2_hop_release(void *obj);
+void *objc2_hop_cf_retain(void *cf);
+void objc2_hop_cf_release(void *cf);
+void *objc2_hop_strdup(const char *s);
+
+/*
+ * Thread-safe one-shot completion slot (`AsyncBox`) for bridging Apple
+ * completion handlers and background GCD work into MoonBit `async` coroutines
+ * with zero MoonBit RC / heap operations on worker threads.
+ */
+void *objc2_async_box_new(void);
+int32_t objc2_async_box_is_ready(void *box);
+int32_t objc2_async_box_arm_fd(void *box, int32_t fd);
+void objc2_async_box_disarm_fd(void *box);
+int64_t objc2_async_box_get_i0(void *box);
+int64_t objc2_async_box_get_i1(void *box);
+void *objc2_async_box_take_id0(void *box);
+void *objc2_async_box_take_id1(void *box);
+void *objc2_async_box_take_error(void *box);
+void *objc2_async_box_take_cf0(void *box);
+
+void *objc2_async_box_block_void(void *box);
+void *objc2_async_box_block_bool(void *box);
+void *objc2_async_box_block_i32(void *box);
+void *objc2_async_box_block_i64(void *box);
+void *objc2_async_box_block_id(void *box);
+void *objc2_async_box_block_id_bool(void *box);
+void *objc2_async_box_block_id_id(void *box);
+void *objc2_async_box_block_error(void *box);
+void *objc2_async_box_block_bool_error(void *box);
+void *objc2_async_box_block_i64_error(void *box);
+void *objc2_async_box_block_id_error(void *box);
+void *objc2_async_box_block_id_id_error(void *box);
+void *objc2_async_box_block_av_cgimage(void *box);
+
+/* Offload `-[target sel:arg error:&err]` onto a GCD global queue, completing `box`. */
+void objc2_dispatch_bg_bool_id_error(void *target, void *sel, void *arg,
+                                     void *box);
+
+/* CFRunLoop driver & main-thread pump helpers for `@async` integration. */
+int32_t objc2_is_main_thread(void);
+int32_t objc2_cfrunloop_driver_init(void);
+void objc2_cfrunloop_driver_destroy(void);
+void objc2_cfrunloop_driver_wakeup(void);
+void objc2_cfrunloop_driver_poll(int32_t timeout_ms);
+
+/* Raw handle C hooks on `AsyncBox` for framework C stubs (e.g., Network.framework). */
+void *objc2_async_box_retain_handle(void *box);
+void objc2_async_box_release_handle(void *raw_handle);
+void objc2_async_box_complete_handle(void *raw_handle, int64_t i0, int64_t i1,
+                                     void *obj0, void *obj1, void *err);
+
+/*
+ * Thread-safe multi-event MPSC `AsyncStream` for bridging continuous Apple
+ * callbacks (notifications, Network connections, progress/location streams)
+ * into MoonBit `async` coroutines with zero worker-thread MoonBit RC.
+ */
+void *objc2_async_stream_new(void);
+void objc2_async_stream_close(void *stream);
+int32_t objc2_async_stream_is_closed(void *stream);
+int32_t objc2_async_stream_arm_fd(void *stream, int32_t fd);
+void objc2_async_stream_disarm_fd(void *stream);
+/* Returns 1 if popped into TLS consumer slots, 0 if empty+open, -1 if empty+closed. */
+int32_t objc2_async_stream_try_pop(void *stream);
+int64_t objc2_async_stream_popped_i0(void);
+int64_t objc2_async_stream_popped_i1(void);
+void *objc2_async_stream_take_popped_id0(void);
+void *objc2_async_stream_take_popped_id1(void);
+void *objc2_async_stream_take_popped_error(void);
+
+void *objc2_async_stream_block_void(void *stream);
+void *objc2_async_stream_block_i64(void *stream);
+void *objc2_async_stream_block_id(void *stream);
+void *objc2_async_stream_block_id_id(void *stream);
+
+void *objc2_async_stream_retain_handle(void *stream);
+void objc2_async_stream_release_handle(void *raw_handle);
+void objc2_async_stream_push_handle(void *raw_handle, int64_t i0, int64_t i1,
+                                     void *obj0, void *obj1, void *err);
+void objc2_async_stream_close_handle(void *raw_handle);
+
+/*
+ * NSFastEnumeration cursor (`FastEnumerator`). advance: 1 item, 0 done,
+ * -1 mutation detected, -2 itemsPtr NULL, -3 ObjC exception (TLS).
+ */
+void *objc2_fast_enum_new(void *collection);
+int32_t objc2_fast_enum_advance(void *e);
+void *objc2_fast_enum_current(void *e);
+
+/* Root classes (no superclass) with stock C IMPs (`RootImp`). */
+void *objc2_root_class_allocate(void *name);
+int32_t objc2_root_class_add_stock(void *cls, void *sel, int32_t which);
+void *objc2_class_create_instance(void *cls);
+
+#endif

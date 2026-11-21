@@ -1,0 +1,16 @@
+// macOS window: AppKit controls + a Metal shader view.
+// Link flags come from scripts/prebuild.py (imported packages).
+
+import {
+  "objc2/Objc2Runtime",
+  "objc2/Foundation",
+  "objc2/CoreGraphics",
+  "objc2/AppKit",
+  "objc2/QuartzCore",
+  "objc2/Metal",
+  "objc2/Dispatch",
+}
+
+pkgtype(kind: "executable")
+
+supported_targets = "native"

@@ -1,0 +1,1039 @@
+///|
+extern "C" fn objc2_is_main_thread_ffi() -> Int32 = "objc2_is_main_thread"
+
+///|
+extern "C" fn objc2_cfrunloop_driver_init_ffi() -> Int32 = "objc2_cfrunloop_driver_init"
+
+///|
+extern "C" fn objc2_cfrunloop_driver_destroy_ffi() -> Unit = "objc2_cfrunloop_driver_destroy"
+
+///|
+extern "C" fn objc2_cfrunloop_driver_wakeup_ffi() -> Unit = "objc2_cfrunloop_driver_wakeup"
+
+///|
+extern "C" fn objc2_cfrunloop_driver_poll_ffi(timeout_ms : Int32) -> Unit = "objc2_cfrunloop_driver_poll"
+
+///|
+/// Returns `true` when executing on the process main thread (`pthread_main_np() != 0`).
+pub fn is_main_thread() -> Bool {
+  objc2_is_main_thread_ffi() != (0 : Int32)
+}
+
+///|
+/// Pump `CFRunLoopGetMain()` in `kCFRunLoopDefaultMode` for at most `timeout_ms` milliseconds
+/// and drain any deferred background MoonBit decrefs.
+pub fn pump_main_run_loop_ms(timeout_ms : Int32) -> Unit {
+  objc2_cfrunloop_driver_poll_ffi(timeout_ms)
+}
+
+///|
+/// `@external_loop_integration.ExternalEventLoop` adapter driving Apple's main `CFRunLoop`
+/// (`NSRunLoop.mainRunLoop`) on the main thread while `@async` polls kqueue on a waiter thread.
+pub struct CFRunLoopDriver {
+  priv _unit : Unit
+}
+
+///|
+pub fn CFRunLoopDriver::new() -> CFRunLoopDriver {
+  { _unit: () }
+}
+
+///|
+pub impl @external_loop_integration.ExternalEventLoop for CFRunLoopDriver with poll(
+  _self,
+  timeout?,
+) {
+  let ms : Int32 = match timeout {
+    Some(t) => t
+    None => -1
+  }
+  objc2_cfrunloop_driver_poll_ffi(ms)
+}
+
+///|
+pub impl @external_loop_integration.ExternalEventLoop for CFRunLoopDriver with get_wakeup_callback_for_foreign_thread(
+  _self,
+) {
+  fn() { objc2_cfrunloop_driver_wakeup_ffi() }
+}
+
+///|
+pub impl @external_loop_integration.ExternalEventLoop for CFRunLoopDriver with terminate(
+  _self,
+) {
+  objc2_cfrunloop_driver_destroy_ffi()
+}
+
+///|
+pub extend CFRunLoopDriver with @external_loop_integration.ExternalEventLoop::{
+  poll,
+  get_wakeup_callback_for_foreign_thread,
+  terminate,
+}
+
+///|
+/// Install `CFRunLoopDriver` as `@async`'s external event loop before starting the async runtime.
+pub fn install_cfrunloop_driver() -> Unit {
+  if objc2_cfrunloop_driver_init_ffi() == (0 : Int32) {
+    @async.set_external_event_loop(CFRunLoopDriver::new())
+  }
+}
+
+///|
+/// Run a MoonBit `async` entry point on `@async`'s native event loop, automatically integrating
+/// Apple's main `CFRunLoop` / `dispatch_get_main_queue()` when invoked on the main thread.
+/// Downstream packages can call this without importing experimental `@async` packages directly.
+pub fn run_async(main : async () -> Unit) -> Unit {
+  if is_main_thread() {
+    install_cfrunloop_driver()
+  }
+  @async.run_async_main(main)
+}
+
+///|
+/// Run a MoonBit `async` entry point integrated with Apple's main `CFRunLoop` / `dispatch_get_main_queue()`.
+pub fn run_async_with_runloop(main : async () -> Unit) -> Unit {
+  install_cfrunloop_driver()
+  @async.run_async_main(main)
+}
+
+///|
+/// Suspend the current coroutine for `ms` milliseconds.
+pub async fn sleep_ms(ms : Int32) -> Unit noraise {
+  @async.sleep(ms)
+}
+
+///|
+/// Yield execution of the current coroutine to other ready tasks.
+pub async fn yield_now() -> Unit noraise {
+  @async.pause()
+}
+
+///|
+/// Run `f` with a timeout of `ms` milliseconds, returning `None` if cancelled by timeout.
+pub async fn[X] with_timeout_ms(ms : Int32, f : async () -> X) -> X? {
+  @async.with_timeout_opt(ms, f)
+}
+
+///|
+/// Run all async tasks concurrently (optionally bounded by `max_concurrent`) and collect results in order.
+pub async fn[X] all_async(
+  tasks : ArrayView[async () -> X],
+  max_concurrent? : Int32,
+) -> Array[X] {
+  @async.all(tasks, max_concurrent?)
+}
+
+///|
+/// Run async tasks concurrently and return the first successful result, cancelling remaining tasks.
+pub async fn[X] any_async(
+  tasks : ArrayView[async () -> X],
+  max_concurrent? : Int32,
+  allow_failure~ : Bool = false,
+) -> X {
+  @async.any(tasks, max_concurrent?, allow_failure~)
+}
+
+///|
+/// Main-queue hopping `void (^)(void)`. If invoked on a background pthread, C hops onto
+/// `dispatch_get_main_queue()` before touching MoonBit closures or RC.
+#borrow(closure)
+extern "C" fn objc2_block_main_void(
+  invoke : FuncRef[(() -> Unit) -> Unit],
+  closure : () -> Unit,
+) -> NullableObject = "objc2_block_main_void"
+
+///|
+#borrow(closure)
+extern "C" fn objc2_block_main_bool(
+  invoke : FuncRef[(((Bool) -> Unit), Int32) -> Unit],
+  closure : (Bool) -> Unit,
+) -> NullableObject = "objc2_block_main_bool"
+
+///|
+#borrow(closure)
+extern "C" fn objc2_block_main_i64(
+  invoke : FuncRef[(((Int64) -> Unit), Int64) -> Unit],
+  closure : (Int64) -> Unit,
+) -> NullableObject = "objc2_block_main_i64"
+
+///|
+#borrow(closure)
+extern "C" fn objc2_block_main_id(
+  invoke : FuncRef[(((Object?) -> Unit), NullableObject) -> Unit],
+  closure : (Object?) -> Unit,
+) -> NullableObject = "objc2_block_main_id"
+
+///|
+#borrow(closure)
+extern "C" fn objc2_block_main_id_id(
+  invoke : FuncRef[
+    (((Object?, Object?) -> Unit), NullableObject, NullableObject) -> Unit,
+  ],
+  closure : (Object?, Object?) -> Unit,
+) -> NullableObject = "objc2_block_main_id_id"
+
+///|
+#borrow(closure)
+extern "C" fn objc2_block_main_id_id_id(
+  invoke : FuncRef[
+    (
+      (Object?, Object?, Object?) -> Unit,
+      NullableObject,
+      NullableObject,
+      NullableObject,
+    ) -> Unit,
+  ],
+  closure : (Object?, Object?, Object?) -> Unit,
+) -> NullableObject = "objc2_block_main_id_id_id"
+
+///|
+#borrow(closure)
+extern "C" fn objc2_block_main_bool_id(
+  invoke : FuncRef[(((Bool, Object?) -> Unit), Int32, NullableObject) -> Unit],
+  closure : (Bool, Object?) -> Unit,
+) -> NullableObject = "objc2_block_main_bool_id"
+
+///|
+#borrow(closure)
+extern "C" fn objc2_block_main_id_bool(
+  invoke : FuncRef[(((Object?, Bool) -> Unit), NullableObject, Int32) -> Unit],
+  closure : (Object?, Bool) -> Unit,
+) -> NullableObject = "objc2_block_main_id_bool"
+
+///|
+#borrow(closure)
+extern "C" fn objc2_block_main_i64_id(
+  invoke : FuncRef[(((Int64, Object?) -> Unit), Int64, NullableObject) -> Unit],
+  closure : (Int64, Object?) -> Unit,
+) -> NullableObject = "objc2_block_main_i64_id"
+
+///|
+/// Main-queue hopping `void (^)(NSInteger, id)`.
+pub fn block_main_i64_id(f : (Int64, Object?) -> Unit) -> Block? {
+  adopt_block(objc2_block_main_i64_id(fn(g, v, x) { g(v, adopt_object(x)) }, f))
+}
+
+///|
+pub fn block_main_void(f : () -> Unit) -> Block? {
+  adopt_block(objc2_block_main_void(fn(g) { g() }, f))
+}
+
+///|
+pub fn block_main_bool(f : (Bool) -> Unit) -> Block? {
+  adopt_block(objc2_block_main_bool(fn(g, v) { g(v != (0 : Int32)) }, f))
+}
+
+///|
+pub fn block_main_i64(f : (Int64) -> Unit) -> Block? {
+  adopt_block(objc2_block_main_i64(fn(g, v) { g(v) }, f))
+}
+
+///|
+pub fn block_main_id(f : (Object?) -> Unit) -> Block? {
+  adopt_block(objc2_block_main_id(fn(g, x) { g(adopt_object(x)) }, f))
+}
+
+///|
+pub fn block_main_id_id(f : (Object?, Object?) -> Unit) -> Block? {
+  adopt_block(
+    objc2_block_main_id_id(fn(g, a, b) { g(adopt_object(a), adopt_object(b)) }, f),
+  )
+}
+
+///|
+pub fn block_main_id_id_id(f : (Object?, Object?, Object?) -> Unit) -> Block? {
+  adopt_block(
+    objc2_block_main_id_id_id(
+      fn(g, a, b, c) { g(adopt_object(a), adopt_object(b), adopt_object(c)) },
+      f,
+    ),
+  )
+}
+
+///|
+pub fn block_main_bool_id(f : (Bool, Object?) -> Unit) -> Block? {
+  adopt_block(
+    objc2_block_main_bool_id(
+      fn(g, ok, err) { g(ok != (0 : Int32), adopt_object(err)) },
+      f,
+    ),
+  )
+}
+
+///|
+pub fn block_main_id_bool(f : (Object?, Bool) -> Unit) -> Block? {
+  adopt_block(
+    objc2_block_main_id_bool(
+      fn(g, x, flag) { g(adopt_object(x), flag != (0 : Int32)) },
+      f,
+    ),
+  )
+}
+
+///|
+/// Thread-safe one-shot completion slot (`objc2_async_box_raw`) whose ObjC completion Blocks
+/// execute in pure C on any worker thread (retaining raw `id` / `CFTypeRef` results and writing
+/// 1 wakeup byte to a `@pipe.Pipe`), performing MoonBit object wrapping strictly on the awaiting
+/// main-thread coroutine.
+pub type AsyncBox
+
+///|
+extern "C" fn objc2_async_box_new_ffi() -> AsyncBox = "objc2_async_box_new"
+
+///|
+#borrow(box)
+extern "C" fn objc2_async_box_is_ready_ffi(box : AsyncBox) -> Int32 = "objc2_async_box_is_ready"
+
+///|
+#borrow(box)
+extern "C" fn objc2_async_box_arm_fd_ffi(box : AsyncBox, fd : Int32) -> Int32 = "objc2_async_box_arm_fd"
+
+///|
+#borrow(box)
+extern "C" fn objc2_async_box_disarm_fd_ffi(box : AsyncBox) -> Unit = "objc2_async_box_disarm_fd"
+
+///|
+#borrow(box)
+extern "C" fn objc2_async_box_get_i0_ffi(box : AsyncBox) -> Int64 = "objc2_async_box_get_i0"
+
+///|
+#borrow(box)
+extern "C" fn objc2_async_box_get_i1_ffi(box : AsyncBox) -> Int64 = "objc2_async_box_get_i1"
+
+///|
+#borrow(box)
+extern "C" fn objc2_async_box_take_id0_ffi(box : AsyncBox) -> NullableObject = "objc2_async_box_take_id0"
+
+///|
+#borrow(box)
+extern "C" fn objc2_async_box_take_id1_ffi(box : AsyncBox) -> NullableObject = "objc2_async_box_take_id1"
+
+///|
+#borrow(box)
+extern "C" fn objc2_async_box_take_error_ffi(box : AsyncBox) -> NullableObject = "objc2_async_box_take_error"
+
+///|
+#borrow(box)
+extern "C" fn objc2_async_box_take_cf0_ffi(box : AsyncBox) -> CFType = "objc2_async_box_take_cf0"
+
+///|
+#borrow(box)
+extern "C" fn objc2_async_box_block_void_ffi(box : AsyncBox) -> NullableObject = "objc2_async_box_block_void"
+
+///|
+#borrow(box)
+extern "C" fn objc2_async_box_block_bool_ffi(box : AsyncBox) -> NullableObject = "objc2_async_box_block_bool"
+
+///|
+#borrow(box)
+extern "C" fn objc2_async_box_block_i32_ffi(box : AsyncBox) -> NullableObject = "objc2_async_box_block_i32"
+
+///|
+#borrow(box)
+extern "C" fn objc2_async_box_block_i64_ffi(box : AsyncBox) -> NullableObject = "objc2_async_box_block_i64"
+
+///|
+#borrow(box)
+extern "C" fn objc2_async_box_block_id_ffi(box : AsyncBox) -> NullableObject = "objc2_async_box_block_id"
+
+///|
+#borrow(box)
+extern "C" fn objc2_async_box_block_id_bool_ffi(box : AsyncBox) -> NullableObject = "objc2_async_box_block_id_bool"
+
+///|
+#borrow(box)
+extern "C" fn objc2_async_box_block_id_id_ffi(box : AsyncBox) -> NullableObject = "objc2_async_box_block_id_id"
+
+///|
+#borrow(box)
+extern "C" fn objc2_async_box_block_error_ffi(box : AsyncBox) -> NullableObject = "objc2_async_box_block_error"
+
+///|
+#borrow(box)
+extern "C" fn objc2_async_box_block_bool_error_ffi(box : AsyncBox) -> NullableObject = "objc2_async_box_block_bool_error"
+
+///|
+#borrow(box)
+extern "C" fn objc2_async_box_block_i64_error_ffi(box : AsyncBox) -> NullableObject = "objc2_async_box_block_i64_error"
+
+///|
+#borrow(box)
+extern "C" fn objc2_async_box_block_id_error_ffi(box : AsyncBox) -> NullableObject = "objc2_async_box_block_id_error"
+
+///|
+#borrow(box)
+extern "C" fn objc2_async_box_block_id_id_error_ffi(box : AsyncBox) -> NullableObject = "objc2_async_box_block_id_id_error"
+
+///|
+#borrow(box)
+extern "C" fn objc2_async_box_block_av_cgimage_ffi(box : AsyncBox) -> NullableObject = "objc2_async_box_block_av_cgimage"
+
+///|
+#borrow(target, sel, arg, box)
+extern "C" fn objc2_dispatch_bg_bool_id_error_ffi(
+  target : Object,
+  sel : Sel,
+  arg : Object,
+  box : AsyncBox,
+) -> Unit = "objc2_dispatch_bg_bool_id_error"
+
+///|
+pub fn AsyncBox::new() -> AsyncBox {
+  objc2_async_box_new_ffi()
+}
+
+///|
+/// Generated `*_async` wrappers call this right after the send that takes
+/// the completion Block. If that send raised (caught by the trampoline /
+/// `OBJC2_TRY`, so the Block was never scheduled), raise `CocoaError::Thrown`
+/// instead of waiting forever. `AsyncBox::new` clears the exception slot.
+pub fn AsyncBox::raise_if_thrown(_self : AsyncBox) -> Unit raise CocoaError {
+  match take_exception() {
+    Some(exc) => raise Thrown(exc)
+    None => ()
+  }
+}
+
+///|
+pub fn AsyncBox::is_ready(self : AsyncBox) -> Bool {
+  objc2_async_box_is_ready_ffi(self) != (0 : Int32)
+}
+
+///|
+pub fn AsyncBox::block_void(self : AsyncBox) -> Block {
+  adopt_block(objc2_async_box_block_void_ffi(self)).unwrap()
+}
+
+///|
+pub fn AsyncBox::block_bool(self : AsyncBox) -> Block {
+  adopt_block(objc2_async_box_block_bool_ffi(self)).unwrap()
+}
+
+///|
+pub fn AsyncBox::block_i32(self : AsyncBox) -> Block {
+  adopt_block(objc2_async_box_block_i32_ffi(self)).unwrap()
+}
+
+///|
+pub fn AsyncBox::block_i64(self : AsyncBox) -> Block {
+  adopt_block(objc2_async_box_block_i64_ffi(self)).unwrap()
+}
+
+///|
+pub fn AsyncBox::block_id(self : AsyncBox) -> Block {
+  adopt_block(objc2_async_box_block_id_ffi(self)).unwrap()
+}
+
+///|
+pub fn AsyncBox::block_id_bool(self : AsyncBox) -> Block {
+  adopt_block(objc2_async_box_block_id_bool_ffi(self)).unwrap()
+}
+
+///|
+pub fn AsyncBox::block_id_id(self : AsyncBox) -> Block {
+  adopt_block(objc2_async_box_block_id_id_ffi(self)).unwrap()
+}
+
+///|
+pub fn AsyncBox::block_error(self : AsyncBox) -> Block {
+  adopt_block(objc2_async_box_block_error_ffi(self)).unwrap()
+}
+
+///|
+pub fn AsyncBox::block_bool_error(self : AsyncBox) -> Block {
+  adopt_block(objc2_async_box_block_bool_error_ffi(self)).unwrap()
+}
+
+///|
+pub fn AsyncBox::block_i64_error(self : AsyncBox) -> Block {
+  adopt_block(objc2_async_box_block_i64_error_ffi(self)).unwrap()
+}
+
+///|
+pub fn AsyncBox::block_id_error(self : AsyncBox) -> Block {
+  adopt_block(objc2_async_box_block_id_error_ffi(self)).unwrap()
+}
+
+///|
+pub fn AsyncBox::block_id_id_error(self : AsyncBox) -> Block {
+  adopt_block(objc2_async_box_block_id_id_error_ffi(self)).unwrap()
+}
+
+///|
+/// `AVAssetImageGeneratorCompletionHandler` (`void (^)(CMTime, CGImageRef, CMTime, AVAssetImageGeneratorResult, NSError *)`).
+pub fn AsyncBox::block_av_cgimage(self : AsyncBox) -> Block {
+  adopt_block(objc2_async_box_block_av_cgimage_ffi(self)).unwrap()
+}
+
+///|
+/// Suspend until the completion Block fired. `noraise`: in
+/// `moonbitlang/core/async` cancellation is a separate signal, not an
+/// `Error` (`catch` cannot see it; `defer` still runs), so it propagates
+/// through here untouched. The wake-up pipe is private transport: if it
+/// cannot be created or read (fd exhaustion, I/O error), fall back to
+/// polling `is_ready` with the (cancellable) scheduler sleep instead of
+/// surfacing a non-Cocoa error from a Cocoa call.
+async fn AsyncBox::wait_ready(self : AsyncBox) -> Unit noraise {
+  if self.is_ready() {
+    return
+  }
+  let armed = try {
+    let (r, w) = @pipe.pipe()
+    defer {
+      objc2_async_box_disarm_fd_ffi(self)
+      w.close()
+      r.close()
+    }
+    if objc2_async_box_arm_fd_ffi(self, w.fd()) == (0 : Int32) {
+      ignore(r.read_exactly(1))
+    }
+    true
+  } catch {
+    _ => false
+  }
+  if !armed {
+    poll_until_ready(() => self.is_ready())
+  }
+}
+
+///|
+/// Fallback wait: re-check `ready` every millisecond. Cancellable (the
+/// scheduler sleep is a suspension point).
+async fn poll_until_ready(ready : () -> Bool) -> Unit noraise {
+  while !ready() {
+    @async.sleep(1)
+  }
+}
+
+///|
+async fn AsyncBox::wait_runloop_ready(self : AsyncBox) -> Unit noraise {
+  while !self.is_ready() {
+    pump_main_run_loop_ms(2)
+    if !self.is_ready() {
+      @async.sleep(1)
+    }
+  }
+}
+
+///|
+pub async fn AsyncBox::wait_void(self : AsyncBox) -> Unit noraise {
+  self.wait_ready()
+}
+
+///|
+pub async fn AsyncBox::wait_runloop_void(self : AsyncBox) -> Unit noraise {
+  self.wait_runloop_ready()
+}
+
+///|
+pub async fn AsyncBox::wait_bool(self : AsyncBox) -> Bool noraise {
+  self.wait_ready()
+  objc2_async_box_get_i0_ffi(self) != 0L
+}
+
+///|
+pub async fn AsyncBox::wait_runloop_bool(self : AsyncBox) -> Bool noraise {
+  self.wait_runloop_ready()
+  objc2_async_box_get_i0_ffi(self) != 0L
+}
+
+///|
+pub async fn AsyncBox::wait_i32(self : AsyncBox) -> Int32 noraise {
+  self.wait_ready()
+  objc2_async_box_get_i0_ffi(self).to_int()
+}
+
+///|
+pub async fn AsyncBox::wait_runloop_i32(self : AsyncBox) -> Int32 noraise {
+  self.wait_runloop_ready()
+  objc2_async_box_get_i0_ffi(self).to_int()
+}
+
+///|
+pub async fn AsyncBox::wait_i64(self : AsyncBox) -> Int64 noraise {
+  self.wait_ready()
+  objc2_async_box_get_i0_ffi(self)
+}
+
+///|
+pub async fn AsyncBox::wait_runloop_i64(self : AsyncBox) -> Int64 noraise {
+  self.wait_runloop_ready()
+  objc2_async_box_get_i0_ffi(self)
+}
+
+///|
+pub async fn AsyncBox::wait_id(self : AsyncBox) -> Object? noraise {
+  self.wait_ready()
+  adopt_object(objc2_async_box_take_id0_ffi(self))
+}
+
+///|
+pub async fn AsyncBox::wait_runloop_id(self : AsyncBox) -> Object? noraise {
+  self.wait_runloop_ready()
+  adopt_object(objc2_async_box_take_id0_ffi(self))
+}
+
+///|
+pub async fn AsyncBox::wait_id_bool(self : AsyncBox) -> (Object?, Bool) noraise {
+  self.wait_ready()
+  (
+    adopt_object(objc2_async_box_take_id0_ffi(self)),
+    objc2_async_box_get_i0_ffi(self) != 0L,
+  )
+}
+
+///|
+pub async fn AsyncBox::wait_runloop_id_bool(self : AsyncBox) -> (Object?, Bool) noraise {
+  self.wait_runloop_ready()
+  (
+    adopt_object(objc2_async_box_take_id0_ffi(self)),
+    objc2_async_box_get_i0_ffi(self) != 0L,
+  )
+}
+
+///|
+pub async fn AsyncBox::wait_id_id(self : AsyncBox) -> (Object?, Object?) noraise {
+  self.wait_ready()
+  (
+    adopt_object(objc2_async_box_take_id0_ffi(self)),
+    adopt_object(objc2_async_box_take_id1_ffi(self)),
+  )
+}
+
+///|
+pub async fn AsyncBox::wait_runloop_id_id(self : AsyncBox) -> (Object?, Object?) noraise {
+  self.wait_runloop_ready()
+  (
+    adopt_object(objc2_async_box_take_id0_ffi(self)),
+    adopt_object(objc2_async_box_take_id1_ffi(self)),
+  )
+}
+
+///|
+pub async fn AsyncBox::wait_error(self : AsyncBox) -> Unit raise CocoaError {
+  self.wait_ready()
+  match adopt_nserror(objc2_async_box_take_error_ffi(self)) {
+    Some(err) => raise Failed(err)
+    None => ()
+  }
+}
+
+///|
+pub async fn AsyncBox::wait_runloop_error(self : AsyncBox) -> Unit raise CocoaError {
+  self.wait_runloop_ready()
+  match adopt_nserror(objc2_async_box_take_error_ffi(self)) {
+    Some(err) => raise Failed(err)
+    None => ()
+  }
+}
+
+///|
+/// Wait for a `(BOOL, NSError *)` completion: a non-nil error raises
+/// `CocoaError::Failed`, otherwise the BOOL is returned (`granted`,
+/// `success`; `false` with no error is a normal answer, not a failure).
+pub async fn AsyncBox::wait_bool_error(self : AsyncBox) -> Bool raise CocoaError {
+  self.wait_ready()
+  match adopt_nserror(objc2_async_box_take_error_ffi(self)) {
+    Some(err) => raise Failed(err)
+    None => objc2_async_box_get_i0_ffi(self) != 0L
+  }
+}
+
+///|
+/// Wait for a `(BOOL, NSError *)` completion: a non-nil error raises
+/// `CocoaError::Failed`, otherwise the BOOL is returned (`granted`,
+/// `success`; `false` with no error is a normal answer, not a failure).
+pub async fn AsyncBox::wait_runloop_bool_error(self : AsyncBox) -> Bool raise CocoaError {
+  self.wait_runloop_ready()
+  match adopt_nserror(objc2_async_box_take_error_ffi(self)) {
+    Some(err) => raise Failed(err)
+    None => objc2_async_box_get_i0_ffi(self) != 0L
+  }
+}
+
+///|
+pub async fn AsyncBox::wait_i64_error(self : AsyncBox) -> Int64 raise CocoaError {
+  self.wait_ready()
+  match adopt_nserror(objc2_async_box_take_error_ffi(self)) {
+    Some(err) => raise Failed(err)
+    None => objc2_async_box_get_i0_ffi(self)
+  }
+}
+
+///|
+pub async fn AsyncBox::wait_runloop_i64_error(self : AsyncBox) -> Int64 raise CocoaError {
+  self.wait_runloop_ready()
+  match adopt_nserror(objc2_async_box_take_error_ffi(self)) {
+    Some(err) => raise Failed(err)
+    None => objc2_async_box_get_i0_ffi(self)
+  }
+}
+
+///|
+pub async fn AsyncBox::wait_id_error(self : AsyncBox) -> Object? raise CocoaError {
+  self.wait_ready()
+  match adopt_nserror(objc2_async_box_take_error_ffi(self)) {
+    Some(err) => raise Failed(err)
+    None => adopt_object(objc2_async_box_take_id0_ffi(self))
+  }
+}
+
+///|
+/// Wait for `(id, NSError *)` completion while pumping `CFRunLoopGetMain()` (for MainActor /
+/// `WKWebView` callbacks when running inside standard `run_async` without `CFRunLoopDriver`).
+pub async fn AsyncBox::wait_runloop_id_error(self : AsyncBox) -> Object? raise CocoaError {
+  self.wait_runloop_ready()
+  match adopt_nserror(objc2_async_box_take_error_ffi(self)) {
+    Some(err) => raise Failed(err)
+    None => adopt_object(objc2_async_box_take_id0_ffi(self))
+  }
+}
+
+///|
+pub async fn AsyncBox::wait_id_id_error(self : AsyncBox) -> (Object?, Object?) raise CocoaError {
+  self.wait_ready()
+  match adopt_nserror(objc2_async_box_take_error_ffi(self)) {
+    Some(err) => raise Failed(err)
+    None =>
+      (
+        adopt_object(objc2_async_box_take_id0_ffi(self)),
+        adopt_object(objc2_async_box_take_id1_ffi(self)),
+      )
+  }
+}
+
+///|
+pub async fn AsyncBox::wait_runloop_id_id_error(self : AsyncBox) -> (Object?, Object?) raise CocoaError {
+  self.wait_runloop_ready()
+  match adopt_nserror(objc2_async_box_take_error_ffi(self)) {
+    Some(err) => raise Failed(err)
+    None =>
+      (
+        adopt_object(objc2_async_box_take_id0_ffi(self)),
+        adopt_object(objc2_async_box_take_id1_ffi(self)),
+      )
+  }
+}
+
+///|
+/// Wait for a `(CF object, Int64, Int32, NSError *)` completion
+/// (`AVAssetImageGeneratorCompletionHandler`: image, actual time value /
+/// timescale). The CF object is non-null and +1: the caller adopts it at
+/// its real type (`CFRetained::adopt(@CoreGraphics.CGImage::from_cftype(cf))`).
+pub async fn AsyncBox::wait_cf_i64_i32_error(self : AsyncBox) -> (CFType, Int64, Int32) raise CocoaError {
+  self.wait_ready()
+  match adopt_nserror(objc2_async_box_take_error_ffi(self)) {
+    Some(err) => raise Failed(err)
+    None => {
+      let raw_cf = objc2_async_box_take_cf0_ffi(self)
+      let val = objc2_async_box_get_i0_ffi(self)
+      let scale = objc2_async_box_get_i1_ffi(self).to_int()
+      if cftype_is_null(raw_cf) {
+        abort("AsyncBox::wait_cf_i64_i32_error: no CF object and no NSError")
+      }
+      (raw_cf, val, scale)
+    }
+  }
+}
+
+///|
+/// Offload a synchronous `BOOL -[target sel:arg error:&err]` call onto a GCD global worker queue
+/// and suspend the current coroutine until completion.
+pub async fn dispatch_bg_bool_id_error_async(
+  target : Object,
+  sel : Sel,
+  arg : Object,
+) -> Unit raise CocoaError {
+  let box = AsyncBox::new()
+  objc2_dispatch_bg_bool_id_error_ffi(target, sel, arg, box)
+  ignore(box.wait_bool_error())
+}
+
+///|
+/// Zero-cost proof token witnessing that execution is currently on the process main thread
+/// (`@MainActor` / `NSWindow` / `NSView` / `UIView` / `WKWebView` safety token, analogous to
+/// `objc2::MainThreadMarker`).
+pub struct MainThreadMarker {
+  priv _unit : Unit
+}
+
+///|
+/// Obtain `Some(MainThreadMarker)` if and only if called on the main thread (`pthread_main_np() != 0`).
+pub fn MainThreadMarker::obtain() -> MainThreadMarker? {
+  if is_main_thread() {
+    Some({ _unit: () })
+  } else {
+    None
+  }
+}
+
+///|
+/// Obtain `MainThreadMarker` on the main thread or `abort` if called on a background thread.
+pub fn MainThreadMarker::assert_main() -> MainThreadMarker {
+  match MainThreadMarker::obtain() {
+    Some(m) => m
+    None => abort("MainThreadMarker::assert_main called off the main thread")
+  }
+}
+
+///|
+/// Execute synchronous `f` on the main thread with a verified `MainThreadMarker`.
+pub fn[X] MainThreadMarker::run_on_main(
+  f : (MainThreadMarker) -> X raise?,
+) -> X raise? {
+  f(MainThreadMarker::assert_main())
+}
+
+///|
+/// Execute async `f` with a verified `MainThreadMarker` (pumping the main RunLoop once beforehand).
+pub async fn[X] MainThreadMarker::run_on_main_async(
+  f : async (MainThreadMarker) -> X,
+) -> X {
+  pump_main_run_loop_ms(0)
+  f(MainThreadMarker::assert_main())
+}
+
+///|
+/// Marker trait for Objective-C classes whose instances must only be allocated,
+/// initialized, and mutated on the main thread (AppKit views/windows/responders,
+/// UIKit views/view controllers, WebKit `WKWebView`, or classes marked
+/// `main-thread-only = true` in `translation-config.toml`).
+pub(open) trait MainThreadOnly : ObjCObject {
+  /// Returns the `MainThreadMarker` witnessing that `self` lives on the main thread.
+  mtm(Self) -> MainThreadMarker
+}
+
+///|
+/// Allocate an uninitialized instance of a `MainThreadOnly` class `T` (`+alloc`),
+/// statically witnessing that the call happens on the main thread via `self`.
+#warnings("-type_param_method")
+pub fn[T : MainThreadOnly] MainThreadMarker::alloc(
+  _self : MainThreadMarker,
+) -> T? {
+  match T::static_class() {
+    None => None
+    Some(cls) =>
+      match msg_send_id(cls, sel_register(b"alloc"), Alloc) {
+        None => None
+        Some(o) => Some(ObjCObject::from_object(o))
+      }
+  }
+}
+
+///|
+/// Allocate and initialize an instance of a `MainThreadOnly` class `T` (`+new`),
+/// statically witnessing that the call happens on the main thread via `self`.
+#warnings("-type_param_method")
+pub fn[T : MainThreadOnly] MainThreadMarker::new_instance(
+  _self : MainThreadMarker,
+) -> T? {
+  match T::static_class() {
+    None => None
+    Some(cls) =>
+      match msg_send_id(cls, sel_register(b"new"), New) {
+        None => None
+        Some(o) => Some(ObjCObject::from_object(o))
+      }
+  }
+}
+
+///|
+/// Thread-safe multi-event MPSC stream (`objc2_async_stream_raw`) for bridging continuous Apple
+/// callbacks (`NSNotificationCenter`, `Network.framework` connections/receives, progress/location
+/// updates) into MoonBit `async` coroutines with zero worker-thread MoonBit RC.
+pub type AsyncStream
+
+///|
+extern "C" fn objc2_async_stream_new_ffi() -> AsyncStream = "objc2_async_stream_new"
+
+///|
+#borrow(stream)
+extern "C" fn objc2_async_stream_close_ffi(stream : AsyncStream) -> Unit = "objc2_async_stream_close"
+
+///|
+#borrow(stream)
+extern "C" fn objc2_async_stream_is_closed_ffi(stream : AsyncStream) -> Int32 = "objc2_async_stream_is_closed"
+
+///|
+#borrow(stream)
+extern "C" fn objc2_async_stream_arm_fd_ffi(
+  stream : AsyncStream,
+  fd : Int32,
+) -> Int32 = "objc2_async_stream_arm_fd"
+
+///|
+#borrow(stream)
+extern "C" fn objc2_async_stream_disarm_fd_ffi(stream : AsyncStream) -> Unit = "objc2_async_stream_disarm_fd"
+
+///|
+#borrow(stream)
+extern "C" fn objc2_async_stream_try_pop_ffi(stream : AsyncStream) -> Int32 = "objc2_async_stream_try_pop"
+
+///|
+extern "C" fn objc2_async_stream_popped_i0_ffi() -> Int64 = "objc2_async_stream_popped_i0"
+
+///|
+extern "C" fn objc2_async_stream_popped_i1_ffi() -> Int64 = "objc2_async_stream_popped_i1"
+
+///|
+extern "C" fn objc2_async_stream_take_popped_id0_ffi() -> NullableObject = "objc2_async_stream_take_popped_id0"
+
+///|
+extern "C" fn objc2_async_stream_take_popped_id1_ffi() -> NullableObject = "objc2_async_stream_take_popped_id1"
+
+///|
+extern "C" fn objc2_async_stream_take_popped_error_ffi() -> NullableObject = "objc2_async_stream_take_popped_error"
+
+///|
+#borrow(stream)
+extern "C" fn objc2_async_stream_block_void_ffi(
+  stream : AsyncStream,
+) -> NullableObject = "objc2_async_stream_block_void"
+
+///|
+#borrow(stream)
+extern "C" fn objc2_async_stream_block_i64_ffi(
+  stream : AsyncStream,
+) -> NullableObject = "objc2_async_stream_block_i64"
+
+///|
+#borrow(stream)
+extern "C" fn objc2_async_stream_block_id_ffi(
+  stream : AsyncStream,
+) -> NullableObject = "objc2_async_stream_block_id"
+
+///|
+#borrow(stream)
+extern "C" fn objc2_async_stream_block_id_id_ffi(
+  stream : AsyncStream,
+) -> NullableObject = "objc2_async_stream_block_id_id"
+
+///|
+pub fn AsyncStream::new() -> AsyncStream {
+  objc2_async_stream_new_ffi()
+}
+
+///|
+/// Mark the stream closed and wake any coroutine awaiting `next_*`.
+/// Buffered items already pushed before `close()` are still yielded in FIFO order before `None`.
+pub fn AsyncStream::close(self : AsyncStream) -> Unit {
+  objc2_async_stream_close_ffi(self)
+}
+
+///|
+pub fn AsyncStream::is_closed(self : AsyncStream) -> Bool {
+  objc2_async_stream_is_closed_ffi(self) != (0 : Int32)
+}
+
+///|
+pub fn AsyncStream::block_void(self : AsyncStream) -> Block {
+  adopt_block(objc2_async_stream_block_void_ffi(self)).unwrap()
+}
+
+///|
+pub fn AsyncStream::block_i64(self : AsyncStream) -> Block {
+  adopt_block(objc2_async_stream_block_i64_ffi(self)).unwrap()
+}
+
+///|
+pub fn AsyncStream::block_id(self : AsyncStream) -> Block {
+  adopt_block(objc2_async_stream_block_id_ffi(self)).unwrap()
+}
+
+///|
+pub fn AsyncStream::block_id_id(self : AsyncStream) -> Block {
+  adopt_block(objc2_async_stream_block_id_id_ffi(self)).unwrap()
+}
+
+///|
+/// `noraise` like `AsyncBox::wait_ready`: cancellation propagates as the
+/// scheduler signal; a failed wake-up pipe degrades to polling.
+async fn AsyncStream::wait_pop(self : AsyncStream) -> Bool noraise {
+  while true {
+    let st = objc2_async_stream_try_pop_ffi(self)
+    if st > (0 : Int32) {
+      return true
+    }
+    if st < (0 : Int32) {
+      return false
+    }
+    let armed = try {
+      let (r, w) = @pipe.pipe()
+      defer {
+        objc2_async_stream_disarm_fd_ffi(self)
+        w.close()
+        r.close()
+      }
+      if objc2_async_stream_arm_fd_ffi(self, w.fd()) == (0 : Int32) {
+        ignore(r.read_exactly(1))
+      }
+      true
+    } catch {
+      _ => false
+    }
+    if !armed {
+      @async.sleep(1)
+    }
+  }
+  false
+}
+
+///|
+pub async fn AsyncStream::next_void(self : AsyncStream) -> Unit? noraise {
+  if self.wait_pop() {
+    Some(())
+  } else {
+    None
+  }
+}
+
+///|
+pub async fn AsyncStream::next_i64(self : AsyncStream) -> Int64? noraise {
+  if self.wait_pop() {
+    Some(objc2_async_stream_popped_i0_ffi())
+  } else {
+    None
+  }
+}
+
+///|
+pub async fn AsyncStream::next_id(self : AsyncStream) -> Object?? noraise {
+  if self.wait_pop() {
+    Some(adopt_object(objc2_async_stream_take_popped_id0_ffi()))
+  } else {
+    None
+  }
+}
+
+///|
+pub async fn AsyncStream::next_id_id(self : AsyncStream) -> (Object?, Object?)? noraise {
+  if self.wait_pop() {
+    Some(
+      (
+        adopt_object(objc2_async_stream_take_popped_id0_ffi()),
+        adopt_object(objc2_async_stream_take_popped_id1_ffi()),
+      ),
+    )
+  } else {
+    None
+  }
+}
+
+///|
+/// Low-level multi-field pop `(i0, i1, obj0, obj1, err)` for framework C stubs (`Network`, etc.).
+pub async fn AsyncStream::next_item(self : AsyncStream) -> (Int64, Int64, Object?, Object?, NSError?)? noraise {
+  if self.wait_pop() {
+    Some(
+      (
+        objc2_async_stream_popped_i0_ffi(),
+        objc2_async_stream_popped_i1_ffi(),
+        adopt_object(objc2_async_stream_take_popped_id0_ffi()),
+        adopt_object(objc2_async_stream_take_popped_id1_ffi()),
+        adopt_nserror(objc2_async_stream_take_popped_error_ffi()),
+      ),
+    )
+  } else {
+    None
+  }
+}

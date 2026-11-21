@@ -1,0 +1,21 @@
+///|
+/// Black-box MediaSetup. The framework exists only in the iOS *device* SDK
+/// (no macOS, no iOS Simulator headers). Generate binds it from an extra iOS
+/// device slice for device-only units (Objc2Tools `with_device_fallback`),
+/// but nothing is runnable here: off-device every class lookup is `None`.
+/// Covers `pub using` Class.
+/// Test binaries also cross-link for the iOS device slice
+/// (`objc2-build.sh test --target ios`, build-only); running them on a paired
+/// device needs an app bundle + development signing, which the harness does
+/// not do, so no live round-trip exists yet.
+// port-status: smoke
+
+test "using Class" {
+  let cls : @MediaSetup.Class = @Foundation.NSObject::class_cls()
+  assert_true(@Foundation.NSObject::is_subclass_of_class(cls))
+}
+///|
+test "MediaSetup classes are bound but absent off-device" {
+  assert_true(@MediaSetup.MSSetupSession::static_class() is None)
+  assert_true(@MediaSetup.MSServiceAccount::static_class() is None)
+}

@@ -1,0 +1,15 @@
+// that import this package must repeat -framework IOSurface
+// -framework CoreFoundation.
+
+import {
+  "objc2/Objc2Runtime",
+  "objc2/Foundation",
+  "objc2/CoreFoundation",
+  "moonbitlang/core/debug",
+}
+
+supported_targets = "native"
+
+options(
+  "native-stub": [ "iosurface.generated.m", "iosurface_keys.c" ],
+)

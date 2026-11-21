@@ -1,0 +1,16 @@
+// clang translator + CLI. `moon run Objc2Tools --target native`
+
+import {
+  "moonbitlang/core/env",
+  "moonbitlang/core/json",
+  "moonbitlang/core/encoding/utf8",
+  "objc2/Objc2Encode",
+}
+
+pkgtype(kind: "executable")
+
+supported_targets = "native"
+
+options(
+  "native-stub": [ "clang_ir.c" ],
+)

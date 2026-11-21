@@ -1,0 +1,16 @@
+// Intents. Failures on unported crates are expected.
+
+import {
+  "objc2/Objc2Runtime",
+  "objc2/Foundation",
+  "objc2/Contacts",
+  "objc2/CoreGraphics",
+  "objc2/CoreLocation",
+  "moonbitlang/core/debug",
+}
+
+supported_targets = "native"
+
+options(
+  "native-stub": [ "intents.generated.m" ],
+)

@@ -1,0 +1,16 @@
+// CoreWLAN. Failures on unported crates are expected.
+
+import {
+  "objc2/Objc2Runtime",
+  "objc2/Foundation",
+  "objc2/Security",
+  "objc2/SecurityFoundation",
+  "objc2/CoreFoundation",
+  "moonbitlang/core/debug",
+}
+
+supported_targets = "native"
+
+options(
+  "native-stub": [ "core-wlan.generated.m" ],
+)

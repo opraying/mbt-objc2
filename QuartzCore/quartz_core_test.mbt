@@ -1,0 +1,479 @@
+///|
+/// Black-box QuartzCore. No objc2 `src/tests`; one live round-trip per
+/// public area: CAMetalLayer drawable size, CALayer geometry / tree /
+/// scalar properties (float `f` such as opacity and shadowOpacity now
+/// emit), CATransform3D C functions (`CATransform3D` struct), CATransaction,
+/// CABasicAnimation, CAMediaTimingFunction, CAShapeLayer, and the
+/// CAFrameRateRange `{fff}` pack. Skipped: CGContext, NSZone, IMP.
+/// CGColor/CGPath are `@Objc2Runtime` named types; hello covers
+/// `set_background_color`. Gaps are listed at the end of this file.
+// port-status: accepted
+
+///|
+fn[T] need(value : T?, what : String) -> T {
+  match value {
+    Some(x) => x
+    None => abort(what)
+  }
+}
+
+///|
+test "CAMetalLayer drawable size round-trip" {
+  let layer = need(@QuartzCore.CAMetalLayer::new(), "CAMetalLayer")
+  layer.set_drawable_size(@CoreFoundation.CGSize::new(128.0, 64.0))
+  assert_eq(layer.drawable_size(), @CoreFoundation.CGSize::new(128.0, 64.0))
+  // Object-typed wrappers in ca.mbt.
+  @QuartzCore.cametallayer_set_drawable_size(
+    layer.as_object(),
+    @CoreFoundation.CGSize::new(32.0, 16.0),
+  )
+  assert_eq(
+    @QuartzCore.cametallayer_drawable_size(layer.as_object()),
+    @CoreFoundation.CGSize::new(32.0, 16.0),
+  )
+}
+
+///|
+test "CALayer new and bounds" {
+  let layer = need(@QuartzCore.CALayer::new(), "CALayer")
+  layer.set_bounds(@CoreFoundation.CGRect::new(1.0, 2.0, 120.0, 80.0))
+  assert_eq(layer.bounds(), @CoreFoundation.CGRect::new(1.0, 2.0, 120.0, 80.0))
+  assert_eq(layer.bounds().size.height, 80.0)
+  assert_true(@QuartzCore.ca_current_media_time() > 0.0)
+}
+
+///|
+test "CAFrameRateRange make and equal" {
+  // CAFrameRateRange is an unnamed-in-values struct: still a `{fff}` tuple.
+  let range = @QuartzCore.ca_frame_rate_range_make(24.0, 60.0, 30.0)
+  assert_eq(range, (24.0, 60.0, 30.0))
+  assert_true(
+    @QuartzCore.ca_frame_rate_range_is_equal_to_range(range, (24.0, 60.0, 30.0)),
+  )
+  assert_false(
+    @QuartzCore.ca_frame_rate_range_is_equal_to_range(range, (30.0, 60.0, 30.0)),
+  )
+}
+
+///|
+test "CAAnimation preferredFrameRateRange round-trip" {
+  let anim = need(@QuartzCore.CAAnimation::new(), "CAAnimation")
+  anim.set_preferred_frame_rate_range((24.0, 60.0, 30.0))
+  assert_eq(anim.preferred_frame_rate_range(), (24.0, 60.0, 30.0))
+  assert_true(anim.preferred_frame_rate_range().0 == 24.0)
+  assert_true(anim.preferred_frame_rate_range().1 == 60.0)
+  assert_true(anim.preferred_frame_rate_range().2 == 30.0)
+}
+///|
+fn ns(s : String) -> @Foundation.NSString {
+  need(@Foundation.NSString::string_with_utf8_string(s), "NSString")
+}
+
+///|
+fn near(a : Double, b : Double) -> Bool {
+  (a - b).abs() < 1.0e-9
+}
+
+///|
+fn layer_at(
+  arr : @Foundation.NSArrayOf[@QuartzCore.CALayer],
+  i : UInt64,
+) -> @QuartzCore.CALayer {
+  need(arr.object_at_index(i), "sublayer")
+}
+
+///|
+test "CALayer tree add / insert / remove" {
+  let parent = need(@QuartzCore.CALayer::new(), "parent")
+  let a = need(@QuartzCore.CALayer::new(), "a")
+  let b = need(@QuartzCore.CALayer::new(), "b")
+  let c = need(@QuartzCore.CALayer::new(), "c")
+  let d = need(@QuartzCore.CALayer::new(), "d")
+  assert_true(parent.sublayers() is None)
+  assert_true(a.superlayer() is None)
+  parent.add_sublayer(a)
+  parent.add_sublayer(b)
+  let subs = need(parent.sublayers(), "sublayers")
+  assert_eq(subs.count(), 2UL)
+  assert_true(layer_at(subs, 0UL) == a)
+  assert_true(layer_at(subs, 1UL) == b)
+  assert_true(need(a.superlayer(), "superlayer") == parent)
+  // insertSublayer:atIndex: 0 goes first; insertSublayer:above: a.
+  parent.insert_sublayer_at_index(c, 0)
+  parent.insert_sublayer_above(d, Some(a))
+  let subs = need(parent.sublayers(), "sublayers")
+  assert_eq(subs.count(), 4UL)
+  assert_true(layer_at(subs, 0UL) == c)
+  assert_true(layer_at(subs, 1UL) == a)
+  assert_true(layer_at(subs, 2UL) == d)
+  assert_true(layer_at(subs, 3UL) == b)
+  b.remove_from_superlayer()
+  assert_true(b.superlayer() is None)
+  let subs = need(parent.sublayers(), "sublayers")
+  assert_eq(subs.count(), 3UL)
+  assert_false(subs.contains_object(b))
+  // replaceSublayer:with: keeps the slot.
+  parent.replace_sublayer_with(d, b)
+  let subs = need(parent.sublayers(), "sublayers")
+  assert_true(layer_at(subs, 2UL) == b)
+  assert_true(d.superlayer() is None)
+  parent.set_name(Some(ns("root")))
+  assert_true(need(parent.name(), "name").is_equal_to_string(ns("root")))
+}
+
+///|
+test "CALayer scalar properties incl. float opacity" {
+  let layer = need(@QuartzCore.CALayer::new(), "CALayer")
+  assert_eq(layer.opacity(), 1.0)
+  layer.set_opacity(0.25)
+  assert_eq(layer.opacity(), 0.25)
+  layer.set_shadow_opacity(0.75)
+  assert_eq(layer.shadow_opacity(), 0.75)
+  layer.set_bounds(@CoreFoundation.CGRect::new(0.0, 0.0, 100.0, 50.0))
+  layer.set_position(@CoreFoundation.CGPoint::new(10.5, -3.0))
+  assert_eq(layer.position(), @CoreFoundation.CGPoint::new(10.5, -3.0))
+  assert_eq(layer.position().y, -3.0)
+  // Default anchor 0.5,0.5 -> frame origin = position - size/2.
+  assert_eq(layer.anchor_point(), @CoreFoundation.CGPoint::new(0.5, 0.5))
+  assert_eq(layer.frame(), @CoreFoundation.CGRect::new(-39.5, -28.0, 100.0, 50.0))
+  layer.set_anchor_point(@CoreFoundation.CGPoint::new(0.0, 1.0))
+  assert_eq(layer.anchor_point().x, 0.0)
+  assert_eq(layer.anchor_point().y, 1.0)
+  assert_eq(layer.frame(), @CoreFoundation.CGRect::new(10.5, -53.0, 100.0, 50.0))
+  layer.set_z_position(4.0)
+  assert_eq(layer.z_position(), 4.0)
+  layer.set_corner_radius(6.0)
+  assert_eq(layer.corner_radius(), 6.0)
+  layer.set_border_width(2.5)
+  assert_eq(layer.border_width(), 2.5)
+  layer.set_shadow_offset(@CoreFoundation.CGSize::new(1.0, -2.0))
+  assert_eq(layer.shadow_offset(), @CoreFoundation.CGSize::new(1.0, -2.0))
+  layer.set_contents_scale(2.0)
+  assert_eq(layer.contents_scale(), 2.0)
+  assert_false(layer.is_hidden())
+  layer.set_hidden(true)
+  assert_true(layer.is_hidden())
+  layer.set_masks_to_bounds(true)
+  assert_true(layer.masks_to_bounds())
+  assert_true(layer.contains_point(@CoreFoundation.CGPoint::new(50.0, 25.0)))
+  assert_false(layer.contains_point(@CoreFoundation.CGPoint::new(150.0, 25.0)))
+}
+
+///|
+test "CATransform3D make / concat / invert / equal" {
+  let scale = @QuartzCore.ca_transform3_d_make_scale(2.0, 4.0, 8.0)
+  assert_eq(scale, {
+    ..@QuartzCore.CATransform3D::identity(),
+    m11: 2.0,
+    m22: 4.0,
+    m33: 8.0,
+  })
+  assert_eq(scale.m22, 4.0)
+  let ident = @QuartzCore.ca_transform3_d_make_scale(1.0, 1.0, 1.0)
+  assert_eq(ident, @QuartzCore.CATransform3D::identity())
+  assert_true(@QuartzCore.ca_transform3_d_is_identity(ident))
+  assert_false(@QuartzCore.ca_transform3_d_is_identity(scale))
+  let tr = @QuartzCore.ca_transform3_d_make_translation(5.0, 6.0, 7.0)
+  assert_eq(tr.m41, 5.0)
+  assert_eq(tr.m42, 6.0)
+  assert_eq(tr.m43, 7.0)
+  // concat(a, b) = a * b (row vectors): scale first, then translate.
+  let st = @QuartzCore.ca_transform3_d_concat(scale, tr)
+  assert_eq(st.m11, 2.0)
+  assert_eq(st.m41, 5.0)
+  // translate first, then scale: translation is scaled.
+  let ts = @QuartzCore.ca_transform3_d_concat(tr, scale)
+  assert_eq(ts.m41, 10.0)
+  assert_eq(ts.m42, 24.0)
+  assert_eq(ts.m43, 56.0)
+  assert_false(@QuartzCore.ca_transform3_d_equal_to_transform(st, ts))
+  let inv = @QuartzCore.ca_transform3_d_invert(scale)
+  assert_eq(inv.m11, 0.5)
+  assert_eq(inv.m22, 0.25)
+  assert_eq(inv.m33, 0.125)
+  assert_true(
+    @QuartzCore.ca_transform3_d_is_identity(
+      @QuartzCore.ca_transform3_d_concat(
+        tr,
+        @QuartzCore.ca_transform3_d_invert(tr),
+      ),
+    ),
+  )
+  assert_true(
+    @QuartzCore.ca_transform3_d_equal_to_transform(
+      @QuartzCore.ca_transform3_d_concat(scale, inv),
+      ident,
+    ),
+  )
+  assert_eq(@QuartzCore.ca_transform3_d_invert(tr).m41, -5.0)
+  // Rotation pi/2 about z.
+  let rot = @QuartzCore.ca_transform3_d_make_rotation(
+    3.141592653589793 / 2.0,
+    0.0,
+    0.0,
+    1.0,
+  )
+  assert_true(near(rot.m11, 0.0))
+  assert_true(near(rot.m12, 1.0))
+  assert_true(near(rot.m21, -1.0))
+  assert_true(near(rot.m22, 0.0))
+  assert_eq(rot.m33, 1.0)
+  assert_true(
+    @QuartzCore.ca_transform3_d_equal_to_transform(
+      @QuartzCore.ca_transform3_d_rotate(
+        ident,
+        3.141592653589793 / 2.0,
+        0.0,
+        0.0,
+        1.0,
+      ),
+      rot,
+    ),
+  )
+}
+
+///|
+test "CATransform3D affine round trip" {
+  let affine : @CoreFoundation.CGAffineTransform = {
+    a: 1.0,
+    b: 2.0,
+    c: 3.0,
+    d: 4.0,
+    tx: 5.0,
+    ty: 6.0,
+  }
+  let m = @QuartzCore.ca_transform3_d_make_affine_transform(affine)
+  assert_eq(m.m11, 1.0)
+  assert_eq(m.m12, 2.0)
+  assert_eq(m.m21, 3.0)
+  assert_eq(m.m22, 4.0)
+  assert_eq(m.m41, 5.0)
+  assert_eq(m.m42, 6.0)
+  assert_eq(m.m33, 1.0)
+  assert_true(@QuartzCore.ca_transform3_d_is_affine(m))
+  assert_eq(@QuartzCore.ca_transform3_d_get_affine_transform(m), affine)
+  let s3 = @QuartzCore.ca_transform3_d_make_scale(1.0, 1.0, 3.0)
+  assert_false(@QuartzCore.ca_transform3_d_is_affine(s3))
+}
+
+///|
+test "CALayer transform / affineTransform / sublayerTransform round trip" {
+  let layer = need(@QuartzCore.CALayer::new(), "CALayer")
+  assert_true(@QuartzCore.ca_transform3_d_is_identity(layer.transform()))
+  let ts = @QuartzCore.ca_transform3_d_concat(
+    @QuartzCore.ca_transform3_d_make_translation(5.0, 6.0, 7.0),
+    @QuartzCore.ca_transform3_d_make_scale(2.0, 4.0, 8.0),
+  )
+  layer.set_transform(ts)
+  assert_eq(layer.transform(), ts)
+  assert_eq(layer.transform().m41, 10.0)
+  assert_eq(layer.transform().m44, 1.0)
+  let shift : @CoreFoundation.CGAffineTransform = {
+    ..@CoreFoundation.CGAffineTransform::identity(),
+    tx: 3.0,
+    ty: 4.0,
+  }
+  layer.set_affine_transform(shift)
+  assert_eq(layer.affine_transform(), shift)
+  assert_eq(layer.transform().m41, 3.0)
+  assert_eq(layer.transform().m11, 1.0)
+  layer.set_sublayer_transform(ts)
+  assert_eq(layer.sublayer_transform().m42, 24.0)
+}
+
+///|
+test "CATransaction begin / disable actions / duration / commit" {
+  @QuartzCore.CATransaction::begin()
+  @QuartzCore.CATransaction::set_disable_actions(true)
+  assert_true(@QuartzCore.CATransaction::disable_actions())
+  @QuartzCore.CATransaction::set_animation_duration(0.75)
+  assert_eq(@QuartzCore.CATransaction::animation_duration(), 0.75)
+  let key = need(@QuartzCore.k_ca_transaction_animation_duration(), "key")
+  let v = need(@QuartzCore.CATransaction::value_for_key(key), "value")
+  assert_eq(@Foundation.NSNumber::from_object(v.as_object()).double_value(), 0.75)
+  let f = need(
+    @QuartzCore.CAMediaTimingFunction::function_with_name(
+      need(@QuartzCore.k_ca_media_timing_function_linear(), "linear"),
+    ),
+    "timing function",
+  )
+  @QuartzCore.CATransaction::set_animation_timing_function(Some(f))
+  assert_true(
+    need(@QuartzCore.CATransaction::animation_timing_function(), "fn") == f,
+  )
+  let layer = need(@QuartzCore.CALayer::new(), "CALayer")
+  layer.set_opacity(0.5)
+  @QuartzCore.CATransaction::commit()
+  assert_eq(layer.opacity(), 0.5)
+  // Outside our transaction the defaults are back.
+  assert_false(@QuartzCore.CATransaction::disable_actions())
+  assert_eq(@QuartzCore.CATransaction::animation_duration(), 0.25)
+}
+
+///|
+test "CABasicAnimation key path, values, duration, add / remove" {
+  let anim = need(
+    @QuartzCore.CABasicAnimation::animation_with_key_path(Some(ns("opacity"))),
+    "CABasicAnimation",
+  )
+  assert_true(
+    need(anim.as_capropertyanimation().key_path(), "keyPath").is_equal_to_string(
+      ns("opacity"),
+    ),
+  )
+  assert_true(anim.from_value() is None)
+  anim.set_from_value(Some(need(@Foundation.NSNumber::number_with_double(0.0), "n").as_nsobject()))
+  anim.set_to_value(Some(need(@Foundation.NSNumber::number_with_double(1.0), "n").as_nsobject()))
+  let to = @Foundation.NSNumber::from_object(need(anim.to_value(), "toValue").as_object())
+  assert_eq(to.double_value(), 1.0)
+  let from = @Foundation.NSNumber::from_object(need(anim.from_value(), "fromValue").as_object())
+  assert_eq(from.double_value(), 0.0)
+  let timing = @QuartzCore.CAMediaTiming::from_object(anim.as_object())
+  assert_eq(timing.duration(), 0.0)
+  timing.set_duration(2.0)
+  timing.set_repeat_count(3.0)
+  timing.set_autoreverses(true)
+  assert_eq(timing.duration(), 2.0)
+  assert_eq(timing.repeat_count(), 3.0)
+  assert_true(timing.autoreverses())
+  let base = anim.as_caanimation()
+  assert_true(base.is_removed_on_completion())
+  base.set_removed_on_completion(false)
+  let layer = need(@QuartzCore.CALayer::new(), "CALayer")
+  assert_true(layer.animation_keys() is None)
+  layer.add_animation_for_key(base, Some(ns("fade")))
+  let keys = need(layer.animation_keys(), "animationKeys")
+  assert_eq(keys.count(), 1UL)
+  assert_true(
+    @Foundation.NSString::from_object(need(keys.first_object(), "key").as_object()).is_equal_to_string(
+      ns("fade"),
+    ),
+  )
+  // addAnimation:forKey: copies; the stored one keeps our settings.
+  let stored = need(layer.animation_for_key(ns("fade")), "animationForKey")
+  assert_false(stored == base)
+  assert_eq(@QuartzCore.CAMediaTiming::from_object(stored.as_object()).duration(), 2.0)
+  assert_false(stored.is_removed_on_completion())
+  let stored_basic = @QuartzCore.CABasicAnimation::from_object(stored.as_object())
+  assert_eq(
+    @Foundation.NSNumber::from_object(need(stored_basic.to_value(), "to").as_object()).double_value(),
+    1.0,
+  )
+  assert_true(layer.animation_for_key(ns("missing")) is None)
+  layer.add_animation_for_key(base, Some(ns("second")))
+  assert_eq(need(layer.animation_keys(), "keys").count(), 2UL)
+  layer.remove_animation_for_key(ns("second"))
+  assert_eq(need(layer.animation_keys(), "keys").count(), 1UL)
+  layer.remove_all_animations()
+  assert_true(layer.animation_keys() is None)
+  assert_true(layer.animation_for_key(ns("fade")) is None)
+}
+
+///|
+/// Two little-endian float32s, as `getControlPointAtIndex:values:` writes.
+fn control_point(f : @QuartzCore.CAMediaTimingFunction, i : UInt64) -> Bytes {
+  let buf = Bytes::make(8, b'\xFF')
+  f.get_control_point_at_index_values(i, buf)
+  buf
+}
+
+///|
+test "CAMediaTimingFunction name and control points" {
+  let ease_in = need(
+    @QuartzCore.CAMediaTimingFunction::function_with_name(
+      need(@QuartzCore.k_ca_media_timing_function_ease_in(), "easeIn"),
+    ),
+    "easeIn",
+  )
+  // easeIn is cubic-bezier(0.42, 0, 1, 1); points 0 and 3 are fixed.
+  assert_eq(control_point(ease_in, 0UL), b"\x00\x00\x00\x00\x00\x00\x00\x00")
+  assert_eq(control_point(ease_in, 2UL), b"\x00\x00\x80\x3F\x00\x00\x80\x3F")
+  assert_eq(control_point(ease_in, 3UL), b"\x00\x00\x80\x3F\x00\x00\x80\x3F")
+  // 0.42f = 0x3ED70A3D.
+  assert_eq(control_point(ease_in, 1UL), b"\x3D\x0A\xD7\x3E\x00\x00\x00\x00")
+  let custom = need(
+    @QuartzCore.CAMediaTimingFunction::function_with_control_points(0.42, 0.0, 1.0, 1.0),
+    "custom",
+  )
+  assert_eq(control_point(custom, 1UL), control_point(ease_in, 1UL))
+  let linear = need(
+    @QuartzCore.CAMediaTimingFunction::function_with_name(
+      need(@QuartzCore.k_ca_media_timing_function_linear(), "linear"),
+    ),
+    "linear",
+  )
+  assert_eq(control_point(linear, 1UL), b"\x00\x00\x00\x00\x00\x00\x00\x00")
+  let inited = need(
+    need(@QuartzCore.CAMediaTimingFunction::alloc(), "alloc").init_with_control_points(
+      0.25, 0.5, 0.75, 1.0,
+    ),
+    "initWithControlPoints",
+  )
+  // 0.25f = 0x3E800000, 0.5f = 0x3F000000.
+  assert_eq(control_point(inited, 1UL), b"\x00\x00\x80\x3E\x00\x00\x00\x3F")
+  let anim = need(@QuartzCore.CAAnimation::new(), "CAAnimation")
+  anim.set_timing_function(Some(ease_in))
+  assert_true(need(anim.timing_function(), "timingFunction") == ease_in)
+}
+
+///|
+test "CAShapeLayer path, line width, stroke range" {
+  let shape = need(@QuartzCore.CAShapeLayer::new(), "CAShapeLayer")
+  assert_true(@Objc2Runtime.ptr_is_null(shape.path().as_ptr()))
+  shape.set_path(None)
+  assert_true(@Objc2Runtime.ptr_is_null(shape.path().as_ptr()))
+  assert_eq(shape.line_width(), 1.0)
+  shape.set_line_width(3.5)
+  assert_eq(shape.line_width(), 3.5)
+  assert_eq(shape.stroke_start(), 0.0)
+  assert_eq(shape.stroke_end(), 1.0)
+  shape.set_stroke_start(0.25)
+  shape.set_stroke_end(0.75)
+  assert_eq(shape.stroke_start(), 0.25)
+  assert_eq(shape.stroke_end(), 0.75)
+  assert_eq(shape.miter_limit(), 10.0)
+  shape.set_miter_limit(4.0)
+  assert_eq(shape.miter_limit(), 4.0)
+  shape.set_line_dash_phase(1.5)
+  assert_eq(shape.line_dash_phase(), 1.5)
+  // Upcast keeps CALayer behaviour on the same object.
+  let layer = shape.as_calayer()
+  layer.set_opacity(0.5)
+  assert_eq(layer.opacity(), 0.5)
+  let parent = need(@QuartzCore.CALayer::new(), "parent")
+  parent.add_sublayer(layer)
+  assert_true(need(layer.superlayer(), "superlayer") == parent)
+}
+
+// gaps
+// - Subclass re-emits of inherited *instance* properties lose `Self` and
+//   send to the class object, e.g. `CABasicAnimation::timing_function()`,
+//   `CABasicAnimation::set_timing_function(f)`, `CABasicAnimation::delegate()`,
+//   `CAPropertyAnimation::set_timing_function`, `CAShapeLayer::mask()` /
+//   `set_mask(CALayer)`, `CAShapeLayer::contents()`, `layout_manager()`.
+//   Calling them would hit `+timingFunction` etc. Tests go through
+//   `as_caanimation()` / `as_calayer()` instead. Translator inheritance bug.
+// - `CAMediaTimingFunction::get_control_point_at_index_values` takes the
+//   `float *` (2 floats) out buffer as immutable `Bytes`; C writes into it.
+//   No typed `FixedArray[Float]` / `(Double, Double)` return shape yet.
+// - `CAMediaTiming` (duration, repeatCount, …) is only reachable through
+//   `CAMediaTiming::from_object`; CAAnimation/CALayer have no
+//   `as_camediatiming` upcast or direct `duration` accessors.
+// - CAShapeLayer `path` can only round-trip NULL here: QuartzCore does
+//   not import CoreGraphics, and `@Objc2Runtime` has no CGPath
+//   constructor, so a real `CGPathCreateWithRect` path cannot be built
+//   from this package's tests. (CoreGraphics' `cg_path_create_with_rect`
+//   also types its `const CGAffineTransform *` arg as `CFType`.)
+// - `CAMediaTimingFunction::function_with_name` / `set_fill_mode` etc. take
+//   `@Foundation.NSObject` for NSString typedefs (`CAMediaTimingFunctionName`)
+//   while the `k_ca_*` constants return `NSString`; callers must upcast.
+
+///|
+test "CALayer upcasts to its adopted CAMediaTiming protocol" {
+  let layer = need(@QuartzCore.CALayer::new(), "CALayer")
+  let timing = layer.as_camediatiming()
+  timing.set_speed(2.5)
+  assert_eq(timing.speed(), 2.5)
+  // Same object: reading back through a fresh upcast sees the write.
+  assert_eq(layer.as_camediatiming().speed(), 2.5)
+}

@@ -1,0 +1,18 @@
+// Cinematic. Failures on unported crates are expected.
+
+import {
+  "objc2/Objc2Runtime",
+  "objc2/Foundation",
+  "objc2/Metal",
+  "objc2/CoreMedia",
+  "objc2/CoreVideo",
+  "objc2/AVFoundation",
+  "objc2/CoreFoundation",
+  "moonbitlang/core/debug",
+}
+
+supported_targets = "native"
+
+options(
+  "native-stub": [ "cinematic.generated.m" ],
+)

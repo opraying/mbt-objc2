@@ -1,0 +1,133 @@
+///|
+/// Black-box UIKit tests (`objc2-ui-kit` port + ergonomic cover).
+/// On iOS Simulator / Mac Catalyst (`is_uikit_available() == true`), exercises
+/// live Objective-C round-trips for `UIDevice`, `UIColor`, `UIFont`, `UIImage`,
+/// `UIView`, and `UILabel`. On plain macOS (`is_uikit_available() == false`),
+/// verifies nil-safe stub behavior without linking `UIKit.framework`.
+/// Does not call `UIApplicationMain`.
+// port-status: accepted
+
+///|
+/// Minimal valid 1x1 transparent RGBA PNG (67 bytes).
+let png_1x1 : Bytes = b"\x89PNG\r\n\x1a\n\x00\x00\x00\rIHDR\x00\x00\x00\x01\x00\x00\x00\x01\x08\x06\x00\x00\x00\x1f\x15\xc4\x89\x00\x00\x00\nIDATx\x9cc\x00\x01\x00\x00\x05\x00\x01\r\n-\xb4\x00\x00\x00\x00IEND\xaeB`\x82"
+
+///|
+test "UIRectEdge, UIAxis, NSTextAlignment, and UIImageResizingMode constants" {
+  inspect(
+    @UIKit.UI_RECT_EDGE_TOP |
+      @UIKit.UI_RECT_EDGE_LEFT |
+      @UIKit.UI_RECT_EDGE_BOTTOM |
+      @UIKit.UI_RECT_EDGE_RIGHT,
+    content="15",
+  )
+  inspect(@UIKit.UI_RECT_EDGE_ALL, content="15")
+  inspect(@UIKit.UI_RECT_EDGE_NONE, content="0")
+  inspect(
+    @UIKit.UI_AXIS_HORIZONTAL | @UIKit.UI_AXIS_VERTICAL,
+    content="3",
+  )
+  inspect(@UIKit.UI_AXIS_BOTH, content="3")
+  inspect(@UIKit.NS_TEXT_ALIGNMENT_CENTER, content="1")
+  inspect(@UIKit.NS_TEXT_ALIGNMENT_RIGHT, content="2")
+  inspect(@UIKit.UI_IMAGE_RESIZING_MODE_STRETCH, content="0")
+  inspect(@UIKit.UI_IMAGE_RESIZING_MODE_TILE, content="1")
+}
+
+///|
+test "UIDevice currentDevice" {
+  if @UIKit.is_uikit_available() {
+    let dev = @UIKit.UIDevice::current().unwrap()
+    inspect(dev.system_name_string().is_empty(), content="false")
+    inspect(dev.model_string().is_empty(), content="false")
+  } else {
+    inspect(@UIKit.UIDevice::current() == None, content="true")
+  }
+}
+
+///|
+test "UIColor constructors and alpha component" {
+  if @UIKit.is_uikit_available() {
+    let red = @UIKit.UIColor::red().unwrap()
+    let blue = @UIKit.UIColor::blue().unwrap()
+    inspect(red == red, content="true")
+    inspect(red == blue, content="false")
+    let custom = @UIKit.UIColor::rgba(0.25, 0.5, 0.75, 1.0).unwrap()
+    let semi = custom.with_alpha(0.4).unwrap()
+    inspect(custom == semi, content="false")
+    inspect(@UIKit.UIColor::clear() != None, content="true")
+  } else {
+    inspect(@UIKit.UIColor::red() == None, content="true")
+    inspect(@UIKit.UIColor::rgba(0.25, 0.5, 0.75, 1.0) == None, content="true")
+  }
+}
+
+///|
+test "UIFont system and boldSystem pointSize and fontName" {
+  if @UIKit.is_uikit_available() {
+    let sys = @UIKit.UIFont::system(15.0).unwrap()
+    let bold = @UIKit.UIFont::bold_system(20.0).unwrap()
+    inspect(sys.point_size_value(), content="15")
+    inspect(bold.point_size_value(), content="20")
+    inspect(sys.font_name_string().is_empty(), content="false")
+    inspect(bold.font_name_string().is_empty(), content="false")
+  } else {
+    inspect(@UIKit.UIFont::system(15.0) == None, content="true")
+  }
+}
+
+///|
+test "UIImage PNG decode and size" {
+  if @UIKit.is_uikit_available() {
+    let img = @UIKit.UIImage::from_png_bytes(png_1x1).unwrap()
+    let (w, h) = img.pixel_size()
+    inspect(w, content="1")
+    inspect(h, content="1")
+  } else {
+    inspect(@UIKit.UIImage::from_png_bytes(png_1x1) == None, content="true")
+  }
+}
+
+///|
+test "UIView frame, bounds, hierarchy, alpha, hidden, tag, and UILabel text" {
+  if @UIKit.is_uikit_available() {
+    let root = @UIKit.UIView::with_frame(10.0, 20.0, 240.0, 120.0).unwrap()
+    let (fx, fy, fw, fh) = root.frame_rect()
+    inspect((fx, fy, fw, fh) == (10.0, 20.0, 240.0, 120.0), content="true")
+    let (bx, by, bw, bh) = root.bounds_rect()
+    inspect((bx, by, bw, bh) == (0.0, 0.0, 240.0, 120.0), content="true")
+
+    root.set_frame_rect(4.0, 8.0, 300.0, 160.0)
+    inspect(
+      root.frame_rect() == (4.0, 8.0, 300.0, 160.0),
+      content="true",
+    )
+
+    root.set_alpha_value(0.75)
+    inspect(root.alpha_value(), content="0.75")
+    inspect(root.is_hidden_flag(), content="false")
+    root.set_hidden_flag(true)
+    inspect(root.is_hidden_flag(), content="true")
+    root.set_tag_value(42L)
+    inspect(root.tag_value(), content="42")
+
+    let resp : @UIKit.UIResponder? = @Objc2Runtime.cast(root)
+    inspect(resp != None, content="true")
+
+    let label = @UIKit.UILabel::with_text("Hello UIKit").unwrap()
+    inspect(label.text_string().unwrap(), content="Hello UIKit")
+    label.set_text_string("MoonBit iOS Simulator")
+    inspect(label.text_string().unwrap(), content="MoonBit iOS Simulator")
+
+    let label_as_view : @UIKit.UIView? = @Objc2Runtime.cast(label)
+    let child_view = label_as_view.unwrap()
+    inspect(root.subview_count(), content="0")
+    root.add_child(child_view)
+    inspect(root.subview_count(), content="1")
+  } else {
+    inspect(
+      @UIKit.UIView::with_frame(10.0, 20.0, 240.0, 120.0) == None,
+      content="true",
+    )
+    inspect(@UIKit.UILabel::with_text("Hello UIKit") == None, content="true")
+  }
+}

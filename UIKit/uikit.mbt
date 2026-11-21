@@ -1,0 +1,541 @@
+///|
+/// Ergonomic MoonBit cover for UIKit (`UIColor`, `UIFont`, `UIImage`,
+/// `UIDevice`, `UIView`, `UILabel`, and geometry/text/image constants from
+/// upstream `objc2-ui-kit`). Works seamlessly with both full `--target ios-sim`
+/// bindings and `--target macos` stub shells. Does not call `UIApplicationMain`.
+
+///|
+/// True when the `UIKit` Objective-C runtime classes are loaded in the current
+/// process (`true` on iOS / Simulator / visionOS / tvOS / Mac Catalyst, `false`
+/// on plain macOS without `UIKit.framework`).
+pub fn is_uikit_available() -> Bool {
+  match UIView::static_class() {
+    Some(_) => true
+    None => false
+  }
+}
+
+///|
+/// `UIRectEdge` (`objc2-ui-kit/src/geometry.rs`).
+pub const UI_RECT_EDGE_NONE : UInt64 = 0UL
+
+///|
+pub const UI_RECT_EDGE_TOP : UInt64 = 1UL
+
+///|
+pub const UI_RECT_EDGE_LEFT : UInt64 = 2UL
+
+///|
+pub const UI_RECT_EDGE_BOTTOM : UInt64 = 4UL
+
+///|
+pub const UI_RECT_EDGE_RIGHT : UInt64 = 8UL
+
+///|
+pub const UI_RECT_EDGE_ALL : UInt64 = 15UL
+
+///|
+/// `UIAxis` (`objc2-ui-kit/src/geometry.rs`).
+pub const UI_AXIS_NEITHER : UInt64 = 0UL
+
+///|
+pub const UI_AXIS_HORIZONTAL : UInt64 = 1UL
+
+///|
+pub const UI_AXIS_VERTICAL : UInt64 = 2UL
+
+///|
+pub const UI_AXIS_BOTH : UInt64 = 3UL
+
+///|
+/// `NSTextAlignment` iOS ABI values (`objc2-ui-kit/src/text.rs`).
+pub const NS_TEXT_ALIGNMENT_LEFT : Int64 = 0L
+
+///|
+pub const NS_TEXT_ALIGNMENT_CENTER : Int64 = 1L
+
+///|
+pub const NS_TEXT_ALIGNMENT_RIGHT : Int64 = 2L
+
+///|
+pub const NS_TEXT_ALIGNMENT_JUSTIFIED : Int64 = 3L
+
+///|
+pub const NS_TEXT_ALIGNMENT_NATURAL : Int64 = 4L
+
+///|
+/// `UIImageResizingMode` iOS ABI values (`objc2-ui-kit/src/image.rs`).
+pub const UI_IMAGE_RESIZING_MODE_STRETCH : Int64 = 0L
+
+///|
+pub const UI_IMAGE_RESIZING_MODE_TILE : Int64 = 1L
+
+///|
+/// `[UIColor redColor]`.
+pub fn UIColor::red() -> UIColor? {
+  match
+    @Objc2Runtime.msg_send_id(
+      @Objc2Runtime.class_get(b"UIColor"),
+      @Objc2Runtime.sel_register(b"redColor"),
+      @Objc2Runtime.Other,
+    ) {
+    None => None
+    Some(o) => Some(UIColor::from_object(o))
+  }
+}
+
+///|
+/// `[UIColor greenColor]`.
+pub fn UIColor::green() -> UIColor? {
+  match
+    @Objc2Runtime.msg_send_id(
+      @Objc2Runtime.class_get(b"UIColor"),
+      @Objc2Runtime.sel_register(b"greenColor"),
+      @Objc2Runtime.Other,
+    ) {
+    None => None
+    Some(o) => Some(UIColor::from_object(o))
+  }
+}
+
+///|
+/// `[UIColor blueColor]`.
+pub fn UIColor::blue() -> UIColor? {
+  match
+    @Objc2Runtime.msg_send_id(
+      @Objc2Runtime.class_get(b"UIColor"),
+      @Objc2Runtime.sel_register(b"blueColor"),
+      @Objc2Runtime.Other,
+    ) {
+    None => None
+    Some(o) => Some(UIColor::from_object(o))
+  }
+}
+
+///|
+/// `[UIColor whiteColor]`.
+pub fn UIColor::white() -> UIColor? {
+  match
+    @Objc2Runtime.msg_send_id(
+      @Objc2Runtime.class_get(b"UIColor"),
+      @Objc2Runtime.sel_register(b"whiteColor"),
+      @Objc2Runtime.Other,
+    ) {
+    None => None
+    Some(o) => Some(UIColor::from_object(o))
+  }
+}
+
+///|
+/// `[UIColor blackColor]`.
+pub fn UIColor::black() -> UIColor? {
+  match
+    @Objc2Runtime.msg_send_id(
+      @Objc2Runtime.class_get(b"UIColor"),
+      @Objc2Runtime.sel_register(b"blackColor"),
+      @Objc2Runtime.Other,
+    ) {
+    None => None
+    Some(o) => Some(UIColor::from_object(o))
+  }
+}
+
+///|
+/// `[UIColor clearColor]`.
+pub fn UIColor::clear() -> UIColor? {
+  match
+    @Objc2Runtime.msg_send_id(
+      @Objc2Runtime.class_get(b"UIColor"),
+      @Objc2Runtime.sel_register(b"clearColor"),
+      @Objc2Runtime.Other,
+    ) {
+    None => None
+    Some(o) => Some(UIColor::from_object(o))
+  }
+}
+
+///|
+/// `[UIColor colorWithRed:green:blue:alpha:]`.
+pub fn UIColor::rgba(
+  red : Double,
+  green : Double,
+  blue : Double,
+  alpha : Double,
+) -> UIColor? {
+  match
+    @Objc2Runtime.msg_send_id_f64_f64_f64_f64_class(
+      @Objc2Runtime.class_get(b"UIColor"),
+      @Objc2Runtime.sel_register(b"colorWithRed:green:blue:alpha:"),
+      red,
+      green,
+      blue,
+      alpha,
+      @Objc2Runtime.Other,
+    ) {
+    None => None
+    Some(o) => Some(UIColor::from_object(o))
+  }
+}
+
+///|
+/// `-[UIColor colorWithAlphaComponent:]`.
+pub fn UIColor::with_alpha(self : UIColor, alpha : Double) -> UIColor? {
+  match
+    @Objc2Runtime.msg_send_id_f64(
+      self.as_object(),
+      @Objc2Runtime.sel_register(b"colorWithAlphaComponent:"),
+      alpha,
+      @Objc2Runtime.Other,
+    ) {
+    None => None
+    Some(o) => Some(UIColor::from_object(o))
+  }
+}
+
+///|
+/// `[UIFont systemFontOfSize:]`.
+pub fn UIFont::system(size : Double) -> UIFont? {
+  // macOS ships a private `UIFont` (UIFoundation) whose class methods
+  // assert without UIKit; only use it where UIKit itself is present.
+  guard is_uikit_available() else { return None }
+  match
+    @Objc2Runtime.msg_send_id_f64_class(
+      @Objc2Runtime.class_get(b"UIFont"),
+      @Objc2Runtime.sel_register(b"systemFontOfSize:"),
+      size,
+      @Objc2Runtime.Other,
+    ) {
+    None => None
+    Some(o) => Some(UIFont::from_object(o))
+  }
+}
+
+///|
+/// `[UIFont boldSystemFontOfSize:]`.
+pub fn UIFont::bold_system(size : Double) -> UIFont? {
+  guard is_uikit_available() else { return None }
+  match
+    @Objc2Runtime.msg_send_id_f64_class(
+      @Objc2Runtime.class_get(b"UIFont"),
+      @Objc2Runtime.sel_register(b"boldSystemFontOfSize:"),
+      size,
+      @Objc2Runtime.Other,
+    ) {
+    None => None
+    Some(o) => Some(UIFont::from_object(o))
+  }
+}
+
+///|
+/// `-[UIFont pointSize]`.
+pub fn UIFont::point_size_value(self : UIFont) -> Double {
+  @Objc2Runtime.msg_send_f64(
+    self.as_object(),
+    @Objc2Runtime.sel_register(b"pointSize"),
+  )
+}
+
+///|
+/// `-[UIFont fontName]` as a MoonBit `String`.
+pub fn UIFont::font_name_string(self : UIFont) -> String {
+  match
+    @Objc2Runtime.msg_send_id_object(
+      self.as_object(),
+      @Objc2Runtime.sel_register(b"fontName"),
+      @Objc2Runtime.Other,
+    ) {
+    None => ""
+    Some(o) => @Foundation.NSString::from_object(o).to_str()
+  }
+}
+
+///|
+/// `[UIImage imageWithData:]`.
+pub fn UIImage::from_data(data : @Foundation.NSData) -> UIImage? {
+  match
+    @Objc2Runtime.msg_send_id_id_class(
+      @Objc2Runtime.class_get(b"UIImage"),
+      @Objc2Runtime.sel_register(b"imageWithData:"),
+      data.as_object(),
+      @Objc2Runtime.Other,
+    ) {
+    None => None
+    Some(o) => Some(UIImage::from_object(o))
+  }
+}
+
+///|
+/// Decode an in-memory PNG/JPEG `Bytes` buffer via `[UIImage imageWithData:]`.
+pub fn UIImage::from_png_bytes(bytes : Bytes) -> UIImage? {
+  match @Foundation.NSData::from_bytes(bytes) {
+    None => None
+    Some(data) => UIImage::from_data(data)
+  }
+}
+
+///|
+/// `-[UIImage size]` (`(width, height)` in points).
+pub fn UIImage::pixel_size(self : UIImage) -> (Double, Double) {
+  @Objc2Runtime.msg_send_d2_tuple(
+    self.as_object(),
+    @Objc2Runtime.sel_register(b"size"),
+  )
+}
+
+///|
+/// `[UIDevice currentDevice]` (`objc2-ui-kit/src/tests/device.rs`).
+pub fn UIDevice::current() -> UIDevice? {
+  match
+    @Objc2Runtime.msg_send_id(
+      @Objc2Runtime.class_get(b"UIDevice"),
+      @Objc2Runtime.sel_register(b"currentDevice"),
+      @Objc2Runtime.Other,
+    ) {
+    None => None
+    Some(o) => Some(UIDevice::from_object(o))
+  }
+}
+
+///|
+/// `-[UIDevice systemName]` as a MoonBit `String`.
+pub fn UIDevice::system_name_string(self : UIDevice) -> String {
+  match
+    @Objc2Runtime.msg_send_id_object(
+      self.as_object(),
+      @Objc2Runtime.sel_register(b"systemName"),
+      @Objc2Runtime.Other,
+    ) {
+    None => ""
+    Some(o) => @Foundation.NSString::from_object(o).to_str()
+  }
+}
+
+///|
+/// `-[UIDevice model]` as a MoonBit `String`.
+pub fn UIDevice::model_string(self : UIDevice) -> String {
+  match
+    @Objc2Runtime.msg_send_id_object(
+      self.as_object(),
+      @Objc2Runtime.sel_register(b"model"),
+      @Objc2Runtime.Other,
+    ) {
+    None => ""
+    Some(o) => @Foundation.NSString::from_object(o).to_str()
+  }
+}
+
+///|
+/// `[UIView new]`.
+pub fn UIView::create() -> UIView? {
+  match
+    @Objc2Runtime.msg_send_id(
+      @Objc2Runtime.class_get(b"UIView"),
+      @Objc2Runtime.sel_register(b"new"),
+      @Objc2Runtime.New,
+    ) {
+    None => None
+    Some(o) => Some(UIView::from_object(o))
+  }
+}
+
+///|
+/// Allocate and initialize a `UIView` with `CGRectMake(x, y, width, height)`.
+pub fn UIView::with_frame(
+  x : Double,
+  y : Double,
+  width : Double,
+  height : Double,
+) -> UIView? {
+  let raw = match
+    @Objc2Runtime.msg_send_id(
+      @Objc2Runtime.class_get(b"UIView"),
+      @Objc2Runtime.sel_register(b"alloc"),
+      @Objc2Runtime.Alloc,
+    ) {
+    None => return None
+    Some(o) => o
+  }
+  match
+    @Objc2Runtime.msg_send_id_d4(
+      raw,
+      @Objc2Runtime.sel_register(b"initWithFrame:"),
+      x,
+      y,
+      width,
+      height,
+      @Objc2Runtime.Init,
+    ) {
+    None => None
+    Some(o) => Some(UIView::from_object(o))
+  }
+}
+
+///|
+/// `-[UIView frame]` (`(x, y, width, height)`).
+pub fn UIView::frame_rect(self : UIView) -> (Double, Double, Double, Double) {
+  @Objc2Runtime.msg_send_d4_tuple(
+    self.as_object(),
+    @Objc2Runtime.sel_register(b"frame"),
+  )
+}
+
+///|
+/// `-[UIView setFrame:]`.
+pub fn UIView::set_frame_rect(
+  self : UIView,
+  x : Double,
+  y : Double,
+  width : Double,
+  height : Double,
+) -> Unit {
+  @Objc2Runtime.msg_send_void_d4(
+    self.as_object(),
+    @Objc2Runtime.sel_register(b"setFrame:"),
+    x,
+    y,
+    width,
+    height,
+  )
+}
+
+///|
+/// `-[UIView bounds]` (`(x, y, width, height)`).
+pub fn UIView::bounds_rect(self : UIView) -> (Double, Double, Double, Double) {
+  @Objc2Runtime.msg_send_d4_tuple(
+    self.as_object(),
+    @Objc2Runtime.sel_register(b"bounds"),
+  )
+}
+
+///|
+/// `-[UIView addSubview:]`.
+pub fn UIView::add_child(self : UIView, child : UIView) -> Unit {
+  @Objc2Runtime.msg_send_void_id(
+    self.as_object(),
+    @Objc2Runtime.sel_register(b"addSubview:"),
+    child.as_object(),
+  )
+}
+
+///|
+/// Count of `-[UIView subviews]`.
+pub fn UIView::subview_count(self : UIView) -> Int64 {
+  match
+    @Objc2Runtime.msg_send_id_object(
+      self.as_object(),
+      @Objc2Runtime.sel_register(b"subviews"),
+      @Objc2Runtime.Other,
+    ) {
+    None => 0L
+    Some(arr) =>
+      @Objc2Runtime.msg_send_i64(arr, @Objc2Runtime.sel_register(b"count"))
+  }
+}
+
+///|
+/// `-[UIView alpha]`.
+pub fn UIView::alpha_value(self : UIView) -> Double {
+  @Objc2Runtime.msg_send_f64(
+    self.as_object(),
+    @Objc2Runtime.sel_register(b"alpha"),
+  )
+}
+
+///|
+/// `-[UIView setAlpha:]`.
+pub fn UIView::set_alpha_value(self : UIView, alpha : Double) -> Unit {
+  @Objc2Runtime.msg_send_void_f64(
+    self.as_object(),
+    @Objc2Runtime.sel_register(b"setAlpha:"),
+    alpha,
+  )
+}
+
+///|
+/// `-[UIView isHidden]`.
+pub fn UIView::is_hidden_flag(self : UIView) -> Bool {
+  @Objc2Runtime.msg_send_bool(
+    self.as_object(),
+    @Objc2Runtime.sel_register(b"isHidden"),
+  )
+}
+
+///|
+/// `-[UIView setHidden:]`.
+pub fn UIView::set_hidden_flag(self : UIView, hidden : Bool) -> Unit {
+  @Objc2Runtime.msg_send_void_bool(
+    self.as_object(),
+    @Objc2Runtime.sel_register(b"setHidden:"),
+    hidden,
+  )
+}
+
+///|
+/// `-[UIView tag]`.
+pub fn UIView::tag_value(self : UIView) -> Int64 {
+  @Objc2Runtime.msg_send_i64(
+    self.as_object(),
+    @Objc2Runtime.sel_register(b"tag"),
+  )
+}
+
+///|
+/// `-[UIView setTag:]`.
+pub fn UIView::set_tag_value(self : UIView, tag : Int64) -> Unit {
+  @Objc2Runtime.msg_send_void_i64(
+    self.as_object(),
+    @Objc2Runtime.sel_register(b"setTag:"),
+    tag,
+  )
+}
+
+///|
+/// `[UILabel new]`.
+pub fn UILabel::create() -> UILabel? {
+  match
+    @Objc2Runtime.msg_send_id(
+      @Objc2Runtime.class_get(b"UILabel"),
+      @Objc2Runtime.sel_register(b"new"),
+      @Objc2Runtime.New,
+    ) {
+    None => None
+    Some(o) => Some(UILabel::from_object(o))
+  }
+}
+
+///|
+/// Construct a `UILabel` initialized with a MoonBit `String`.
+pub fn UILabel::with_text(text : String) -> UILabel? {
+  match UILabel::create() {
+    None => None
+    Some(lbl) => {
+      lbl.set_text_string(text)
+      Some(lbl)
+    }
+  }
+}
+
+///|
+/// `-[UILabel text]` as a MoonBit `String?`.
+pub fn UILabel::text_string(self : UILabel) -> String? {
+  match
+    @Objc2Runtime.msg_send_id_object(
+      self.as_object(),
+      @Objc2Runtime.sel_register(b"text"),
+      @Objc2Runtime.Other,
+    ) {
+    None => None
+    Some(o) => Some(@Foundation.NSString::from_object(o).to_str())
+  }
+}
+
+///|
+/// `-[UILabel setText:]` from a MoonBit `String`.
+pub fn UILabel::set_text_string(self : UILabel, text : String) -> Unit {
+  let ns = @Foundation.NSString::of(text)
+  @Objc2Runtime.msg_send_void_id(
+    self.as_object(),
+    @Objc2Runtime.sel_register(b"setText:"),
+    ns.as_object(),
+  )
+}

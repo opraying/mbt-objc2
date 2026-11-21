@@ -1,0 +1,12 @@
+// DiskArbitration. Failures on unported crates are expected.
+
+import {
+  "objc2/Objc2Runtime",
+  "objc2/CoreFoundation",
+}
+
+supported_targets = "native"
+
+options(
+  "native-stub": [ "disk-arbitration.generated.m" ],
+)

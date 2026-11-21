@@ -1,0 +1,13 @@
+// ScriptingBridge. Failures on unported crates are expected.
+
+import {
+  "objc2/Objc2Runtime",
+  "objc2/Foundation",
+  "objc2/CoreServices",
+}
+
+supported_targets = "native"
+
+options(
+  "native-stub": [ "scripting-bridge.generated.m" ],
+)

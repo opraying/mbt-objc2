@@ -1,0 +1,20 @@
+// Quartz. Failures on unported crates are expected.
+
+import {
+  "objc2/Objc2Runtime",
+  "objc2/Foundation",
+  "objc2/AppKit",
+  "objc2/OpenGL",
+  "objc2/CoreImage",
+  "objc2/QuartzCore",
+  "objc2/CoreGraphics",
+  "objc2/CoreFoundation",
+  "objc2/ImageCaptureCore",
+  "moonbitlang/core/debug",
+}
+
+supported_targets = "native"
+
+options(
+  "native-stub": [ "quartz.generated.m" ],
+)

@@ -1,0 +1,42 @@
+# Filter for `moon package` / `moon publish`.
+#
+# In this directory `.moonignore` replaces `.gitignore` (they are not merged).
+# Git still ignores generated FFI stubs. This file must not, or a registry
+# archive would ship a module that cannot link.
+#
+# Dotfiles (`.git`, `.cursor`, `.direnv`, …) and `/_build/` are dropped by
+# moon itself. A leading `/` anchors to the repo root.
+#
+# TODO(publish): confirm with `moon package --list` after `moon.mod` name is
+# `author/objc2` and `repository` is set. Until then `moon package` fails
+# before this file is applied.
+
+# Build products and tool caches
+/_cache/
+/_release/
+/target/
+.build/
+**/.moon/
+*.o
+*.a
+*.dSYM/
+**/pkg.generated.mbti
+/scripts/logs/
+/scratchpad/**
+
+# Rust port reference. Not part of the MoonBit module.
+**/src/**/*.rs
+**/tests/**/*.rs
+**/src/generated
+**/Cargo.toml
+**/Cargo.lock
+**/build.rs
+
+# Generated FFI ships. Negatives are here so a later exclude cannot drop them
+# by accident: re-including a directory does not re-include its children.
+!/generated/
+!/generated/**
+!**/*.generated.c
+!**/*.generated.m
+!**/*.generated.mbt
+/Objc2Tools/doc-links.tsv

@@ -1,0 +1,17 @@
+// macOS smoke. Framework link flags come from scripts/prebuild.py
+// (link_configs propagate from each imported package).
+
+import {
+  "objc2/Objc2Runtime",
+  "objc2/Foundation",
+  "objc2/CoreFoundation",
+  "objc2/CoreGraphics",
+  "objc2/QuartzCore",
+  "objc2/Metal",
+  "objc2/CoreVideo",
+  "objc2/IOSurface",
+}
+
+pkgtype(kind: "executable")
+
+supported_targets = "native"

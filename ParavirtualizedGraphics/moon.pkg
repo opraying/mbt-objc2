@@ -1,0 +1,16 @@
+// ParavirtualizedGraphics. Failures on unported crates are expected.
+
+import {
+  "objc2/Objc2Runtime",
+  "objc2/Foundation",
+  "objc2/Metal",
+  "objc2/AppKit",
+  "objc2/CoreFoundation",
+  "moonbitlang/core/debug",
+}
+
+supported_targets = "native"
+
+options(
+  "native-stub": [ "paravirtualized-graphics.generated.m" ],
+)

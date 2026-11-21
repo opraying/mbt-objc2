@@ -1,0 +1,82 @@
+///|
+/// Black-box CoreAudio. No objc2 `src/tests`. Host-time conversions,
+/// FourCC enum values against the SDK headers, and the HAL property-info
+/// calls whose out-params are scalar pointers (`Bytes`). The
+/// `AudioObjectPropertyAddress *` family (`AudioObjectGetPropertyData`, …)
+/// is still typed `CFType` (struct-pointer hole) and is not exercised.
+/// Aggregate devices / IOProcs touch hardware and stay out.
+// port-status: accepted
+
+///|
+fn fourcc(s : String) -> UInt {
+  let mut v = 0U
+  for c in s {
+    v = (v << 8) | c.to_int().reinterpret_as_uint()
+  }
+  v
+}
+
+
+
+///|
+test "host time nanos round-trip" {
+  let host = @CoreAudio.audio_get_current_host_time()
+  assert_true(host > 0UL)
+  assert_true(@CoreAudio.audio_get_host_clock_frequency() > 0.0)
+  assert_true(@CoreAudio.audio_get_host_clock_minimum_time_delta() >= 0)
+  let nanos = @CoreAudio.audio_convert_host_time_to_nanos(host)
+  assert_true(nanos > 0UL)
+  let back = @CoreAudio.audio_convert_nanos_to_host_time(nanos)
+  let delta = if back >= host { back - host } else { host - back }
+  assert_true(delta <= 1UL)
+  // One second of nanos converts to frequency host ticks.
+  let one_s = @CoreAudio.audio_convert_nanos_to_host_time(1_000_000_000UL)
+  let freq = @CoreAudio.audio_get_host_clock_frequency()
+  let diff = one_s.to_double() - freq
+  assert_true(diff < 2.0 && diff > -2.0)
+  // Monotonic.
+  assert_true(@CoreAudio.audio_get_current_host_time() >= host)
+}
+
+///|
+test "AudioHardware FourCC constants match AudioHardwareBase.h" {
+  assert_eq(@CoreAudio.kAudioObjectSystemObject, 1U)
+  assert_eq(@CoreAudio.kAudioObjectUnknown, 0U)
+  assert_eq(@CoreAudio.kAudioHardwareNoError, 0)
+  assert_eq(@CoreAudio.kAudioObjectPropertyScopeGlobal, fourcc("glob"))
+  assert_eq(@CoreAudio.kAudioObjectPropertyElementMain, 0U)
+  assert_eq(@CoreAudio.kAudioObjectClassID, fourcc("aobj"))
+  assert_eq(@CoreAudio.kAudioObjectPropertyClass, fourcc("clas"))
+  assert_eq(@CoreAudio.kAudioObjectPropertyName, fourcc("lnam"))
+  assert_eq(@CoreAudio.kAudioDeviceClassID, fourcc("adev"))
+  assert_eq(@CoreAudio.kAudioDevicePropertyNominalSampleRate, fourcc("nsrt"))
+  assert_eq(@CoreAudio.kAudioHardwarePropertyDevices, fourcc("dev#"))
+  assert_eq(@CoreAudio.kAudioHardwarePropertyDefaultOutputDevice, fourcc("dOut"))
+  assert_eq(@CoreAudio.kAudioHardwareUnknownPropertyError, fourcc("who?").reinterpret_as_int())
+  assert_eq(@CoreAudio.kAudioHardwareBadObjectError, fourcc("!obj").reinterpret_as_int())
+}
+
+///|
+test "AudioHardwareGetPropertyInfo(kAudioHardwarePropertyDevices) size is a list of AudioObjectID" {
+  let (status, size, writable) = @CoreAudio.audio_hardware_get_property_info(
+    @CoreAudio.kAudioHardwarePropertyDevices,
+  )
+  assert_eq(status, @CoreAudio.kAudioHardwareNoError)
+  let n = size.to_uint64().reinterpret_as_int64()
+  // 0xffffffff sentinel was overwritten with n * sizeof(AudioObjectID).
+  assert_true(n != 0xffffffffL)
+  assert_eq(n % 4L, 0L)
+  // The device list is read-only.
+  assert_false(writable)
+}
+
+///|
+test "AudioDeviceGetPropertyInfo on kAudioObjectUnknown fails" {
+  let (status, _size, _writable) = @CoreAudio.audio_device_get_property_info(
+    @CoreAudio.kAudioObjectUnknown,
+    0U,
+    false,
+    @CoreAudio.kAudioDevicePropertyNominalSampleRate,
+  )
+  assert_true(status != @CoreAudio.kAudioHardwareNoError)
+}

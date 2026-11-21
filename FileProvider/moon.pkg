@@ -1,0 +1,15 @@
+// FileProvider. Failures on unported crates are expected.
+
+import {
+  "objc2/Objc2Runtime",
+  "objc2/Foundation",
+  "objc2/CoreFoundation",
+  "objc2/UniformTypeIdentifiers",
+  "moonbitlang/core/debug",
+}
+
+supported_targets = "native"
+
+options(
+  "native-stub": [ "file-provider.generated.m" ],
+)

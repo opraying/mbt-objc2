@@ -1,0 +1,12 @@
+// CoreAudioTypes. Failures on unported crates are expected.
+
+import {
+  "objc2/Objc2Runtime",
+  "moonbitlang/core/debug",
+}
+
+supported_targets = "native"
+
+options(
+  "native-stub": [ "core-audio-types.generated.m" ],
+)

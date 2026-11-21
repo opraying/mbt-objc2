@@ -1,0 +1,456 @@
+///|
+/// Apple Grand Central Dispatch (`libdispatch`) bindings for `objc2`.
+///
+/// On Apple platforms (`OS_OBJECT_USE_OBJC=1`), `dispatch_queue_t` and
+/// `dispatch_group_t` are Objective-C `NSObject` instances (`OS_dispatch_queue`,
+/// `OS_dispatch_group`) managed by MoonBit GC via `@Objc2Runtime.Object`.
+
+///|
+extern "C" fn objc2_dispatch_main_queue_ffi() -> @Objc2Runtime.NullableObject = "objc2_dispatch_main_queue"
+
+///|
+extern "C" fn objc2_dispatch_global_queue_ffi(
+  qos : Int64,
+) -> @Objc2Runtime.NullableObject = "objc2_dispatch_global_queue"
+
+///|
+#borrow(label)
+extern "C" fn objc2_dispatch_queue_create_ffi(
+  label : Bytes,
+  concurrent : Int32,
+  qos : Int64,
+) -> @Objc2Runtime.NullableObject = "objc2_dispatch_queue_create"
+
+///|
+#borrow(queue)
+extern "C" fn objc2_dispatch_queue_label_ffi(
+  queue : @Objc2Runtime.Object,
+) -> Bytes = "objc2_dispatch_queue_label"
+
+///|
+#borrow(queue, block)
+extern "C" fn objc2_dispatch_async_block_ffi(
+  queue : @Objc2Runtime.Object,
+  block : @Objc2Runtime.Block,
+) -> Unit = "objc2_dispatch_async_block"
+
+///|
+#borrow(queue, block)
+extern "C" fn objc2_dispatch_sync_block_ffi(
+  queue : @Objc2Runtime.Object,
+  block : @Objc2Runtime.Block,
+) -> Unit = "objc2_dispatch_sync_block"
+
+///|
+#borrow(queue, block)
+extern "C" fn objc2_dispatch_barrier_async_block_ffi(
+  queue : @Objc2Runtime.Object,
+  block : @Objc2Runtime.Block,
+) -> Unit = "objc2_dispatch_barrier_async_block"
+
+///|
+#borrow(queue, block)
+extern "C" fn objc2_dispatch_after_ns_block_ffi(
+  queue : @Objc2Runtime.Object,
+  delay_ns : Int64,
+  block : @Objc2Runtime.Block,
+) -> Unit = "objc2_dispatch_after_ns_block"
+
+///|
+extern "C" fn objc2_dispatch_group_create_ffi() -> @Objc2Runtime.NullableObject = "objc2_dispatch_group_create"
+
+///|
+#borrow(group)
+extern "C" fn objc2_dispatch_group_enter_ffi(
+  group : @Objc2Runtime.Object,
+) -> Unit = "objc2_dispatch_group_enter"
+
+///|
+#borrow(group)
+extern "C" fn objc2_dispatch_group_leave_ffi(
+  group : @Objc2Runtime.Object,
+) -> Unit = "objc2_dispatch_group_leave"
+
+///|
+#borrow(group, queue, block)
+extern "C" fn objc2_dispatch_group_async_block_ffi(
+  group : @Objc2Runtime.Object,
+  queue : @Objc2Runtime.Object,
+  block : @Objc2Runtime.Block,
+) -> Unit = "objc2_dispatch_group_async_block"
+
+///|
+#borrow(group, queue, block)
+extern "C" fn objc2_dispatch_group_notify_block_ffi(
+  group : @Objc2Runtime.Object,
+  queue : @Objc2Runtime.Object,
+  block : @Objc2Runtime.Block,
+) -> Unit = "objc2_dispatch_group_notify_block"
+
+///|
+fn dispatch_string_to_utf8(s : String) -> Bytes {
+  let buf : Array[Byte] = []
+  for ch in s {
+    let cp = ch.to_int()
+    if cp <= 0x7F {
+      buf.push(cp.to_byte())
+    } else if cp <= 0x7FF {
+      buf.push((0xC0 | (cp >> 6)).to_byte())
+      buf.push((0x80 | (cp & 0x3F)).to_byte())
+    } else if cp <= 0xFFFF {
+      buf.push((0xE0 | (cp >> 12)).to_byte())
+      buf.push((0x80 | ((cp >> 6) & 0x3F)).to_byte())
+      buf.push((0x80 | (cp & 0x3F)).to_byte())
+    } else {
+      buf.push((0xF0 | (cp >> 18)).to_byte())
+      buf.push((0x80 | ((cp >> 12) & 0x3F)).to_byte())
+      buf.push((0x80 | ((cp >> 6) & 0x3F)).to_byte())
+      buf.push((0x80 | (cp & 0x3F)).to_byte())
+    }
+  }
+  Bytes::from_array(buf[:])
+}
+
+///|
+fn dispatch_utf8_to_string(bytes : Bytes) -> String {
+  if bytes.length() == 0 {
+    ""
+  } else {
+    @Objc2Runtime.nsstring_to_string(@Objc2Runtime.nsstring_from_utf8(bytes))
+  }
+}
+
+///|
+/// Quality-of-service (`qos_class_t`) tiers for Grand Central Dispatch queues.
+pub(all) enum DispatchQoS {
+  UserInteractive
+  UserInitiated
+  Default
+  Utility
+  Background
+}
+
+///|
+fn DispatchQoS::to_code(self : DispatchQoS) -> Int64 {
+  match self {
+    UserInteractive => 0L
+    UserInitiated => 1L
+    Default => 2L
+    Utility => 3L
+    Background => 4L
+  }
+}
+
+///|
+pub impl Eq for DispatchQoS with equal(self, other) {
+  self.to_code() == other.to_code()
+}
+
+///|
+pub extend DispatchQoS with Eq::{ equal, not_equal }
+
+///|
+pub impl Show for DispatchQoS with output(self, logger) {
+  let name = match self {
+    UserInteractive => "UserInteractive"
+    UserInitiated => "UserInitiated"
+    Default => "Default"
+    Utility => "Utility"
+    Background => "Background"
+  }
+  logger.write_string(name)
+}
+
+///|
+pub extend DispatchQoS with Show::{ output, to_string }
+
+///|
+/// Grand Central Dispatch queue (`dispatch_queue_t` / `OS_dispatch_queue`).
+pub struct DispatchQueue {
+  priv obj : @Objc2Runtime.Object
+}
+
+///|
+pub impl @Objc2Runtime.ObjCObject for DispatchQueue with as_object(self) {
+  self.obj
+}
+
+///|
+pub impl @Objc2Runtime.ObjCObject for DispatchQueue with from_object(obj) {
+  { obj, }
+}
+
+///|
+pub impl @Objc2Runtime.ObjCObject for DispatchQueue with static_class() {
+  @Objc2Runtime.adopt_class(@Objc2Runtime.class_get(b"OS_dispatch_queue"))
+}
+
+///|
+pub extend DispatchQueue with @Objc2Runtime.ObjCObject::{
+  as_object,
+  from_object,
+  static_class,
+}
+
+///|
+pub impl Eq for DispatchQueue with equal(self, other) {
+  @Objc2Runtime.object_is_equal(self.obj, other.obj)
+}
+
+///|
+pub extend DispatchQueue with Eq::{ equal, not_equal }
+
+///|
+pub impl Hash for DispatchQueue with hash_combine(self, hasher) {
+  hasher.combine_int(@Objc2Runtime.object_hash(self.obj))
+}
+
+///|
+pub extend DispatchQueue with Hash::{ hash_combine, hash }
+
+///|
+pub impl Show for DispatchQueue with output(self, logger) {
+  logger.write_string(@Objc2Runtime.object_description_string(self.obj))
+}
+
+///|
+pub extend DispatchQueue with Show::{ output, to_string }
+
+///|
+/// Return the serial main dispatch queue (`dispatch_get_main_queue()`).
+pub fn DispatchQueue::main() -> DispatchQueue {
+  match @Objc2Runtime.adopt_object(objc2_dispatch_main_queue_ffi()) {
+    Some(o) => { obj: o }
+    None => abort("dispatch_get_main_queue returned nil")
+  }
+}
+
+///|
+/// Return a system global concurrent queue for `qos` (`dispatch_get_global_queue`).
+pub fn DispatchQueue::global(qos? : DispatchQoS = Default) -> DispatchQueue {
+  match
+    @Objc2Runtime.adopt_object(objc2_dispatch_global_queue_ffi(qos.to_code())) {
+    Some(o) => { obj: o }
+    None => abort("dispatch_get_global_queue returned nil")
+  }
+}
+
+///|
+/// Create a new serial dispatch queue with `label` and `qos`.
+pub fn DispatchQueue::serial(
+  label : String,
+  qos? : DispatchQoS = Default,
+) -> DispatchQueue {
+  let raw = objc2_dispatch_queue_create_ffi(
+    dispatch_string_to_utf8(label),
+    0,
+    qos.to_code(),
+  )
+  match @Objc2Runtime.adopt_object(raw) {
+    Some(o) => { obj: o }
+    None => abort("dispatch_queue_create(serial) returned nil")
+  }
+}
+
+///|
+/// Create a new concurrent dispatch queue with `label` and `qos`.
+pub fn DispatchQueue::concurrent(
+  label : String,
+  qos? : DispatchQoS = Default,
+) -> DispatchQueue {
+  let raw = objc2_dispatch_queue_create_ffi(
+    dispatch_string_to_utf8(label),
+    1,
+    qos.to_code(),
+  )
+  match @Objc2Runtime.adopt_object(raw) {
+    Some(o) => { obj: o }
+    None => abort("dispatch_queue_create(concurrent) returned nil")
+  }
+}
+
+///|
+/// Return the queue's UTF-8 label (`dispatch_queue_get_label`).
+pub fn DispatchQueue::label(self : DispatchQueue) -> String {
+  dispatch_utf8_to_string(objc2_dispatch_queue_label_ffi(self.obj))
+}
+
+///|
+/// Enqueue `block` asynchronously on `self` (`dispatch_async`).
+pub fn DispatchQueue::async_block(
+  self : DispatchQueue,
+  block : @Objc2Runtime.Block,
+) -> Unit {
+  objc2_dispatch_async_block_ffi(self.obj, block)
+}
+
+///|
+/// Execute `block` synchronously on `self` (`dispatch_sync`).
+pub fn DispatchQueue::sync_block(
+  self : DispatchQueue,
+  block : @Objc2Runtime.Block,
+) -> Unit {
+  objc2_dispatch_sync_block_ffi(self.obj, block)
+}
+
+///|
+/// Enqueue a barrier `block` asynchronously on `self` (`dispatch_barrier_async`).
+pub fn DispatchQueue::barrier_async_block(
+  self : DispatchQueue,
+  block : @Objc2Runtime.Block,
+) -> Unit {
+  objc2_dispatch_barrier_async_block_ffi(self.obj, block)
+}
+
+///|
+/// Schedule `block` on `self` after `delay_ns` nanoseconds (`dispatch_after`).
+pub fn DispatchQueue::after_ns_block(
+  self : DispatchQueue,
+  delay_ns : Int64,
+  block : @Objc2Runtime.Block,
+) -> Unit {
+  objc2_dispatch_after_ns_block_ffi(self.obj, delay_ns, block)
+}
+
+///|
+/// Enqueue MoonBit closure `f` onto `DispatchQueue::main()` via `block_main_void`.
+pub fn DispatchQueue::async_main(f : () -> Unit) -> Unit {
+  match @Objc2Runtime.block_main_void(f) {
+    Some(b) => DispatchQueue::main().async_block(b)
+    None => ()
+  }
+}
+
+///|
+/// Schedule MoonBit closure `f` onto `DispatchQueue::main()` after `ms` milliseconds.
+pub fn DispatchQueue::after_ms_main(ms : Int64, f : () -> Unit) -> Unit {
+  let ns = if ms <= 0L { 0L } else { ms * 1_000_000L }
+  match @Objc2Runtime.block_main_void(f) {
+    Some(b) => DispatchQueue::main().after_ns_block(ns, b)
+    None => ()
+  }
+}
+
+///|
+/// Suspend the current coroutine until `ms` milliseconds have elapsed on `self`.
+pub async fn DispatchQueue::after_ms_async(
+  self : DispatchQueue,
+  ms : Int64,
+) -> Unit {
+  let ns = if ms <= 0L { 0L } else { ms * 1_000_000L }
+  let box = @Objc2Runtime.AsyncBox::new()
+  self.after_ns_block(ns, box.block_void())
+  box.wait_void()
+}
+
+///|
+/// Submit an asynchronous barrier on `self` and suspend until all prior work finishes.
+pub async fn DispatchQueue::barrier_async(self : DispatchQueue) -> Unit {
+  let box = @Objc2Runtime.AsyncBox::new()
+  self.barrier_async_block(box.block_void())
+  box.wait_void()
+}
+
+///|
+/// Grand Central Dispatch group (`dispatch_group_t` / `OS_dispatch_group`).
+pub struct DispatchGroup {
+  priv obj : @Objc2Runtime.Object
+}
+
+///|
+pub impl @Objc2Runtime.ObjCObject for DispatchGroup with as_object(self) {
+  self.obj
+}
+
+///|
+pub impl @Objc2Runtime.ObjCObject for DispatchGroup with from_object(obj) {
+  { obj, }
+}
+
+///|
+pub impl @Objc2Runtime.ObjCObject for DispatchGroup with static_class() {
+  @Objc2Runtime.adopt_class(@Objc2Runtime.class_get(b"OS_dispatch_group"))
+}
+
+///|
+pub extend DispatchGroup with @Objc2Runtime.ObjCObject::{
+  as_object,
+  from_object,
+  static_class,
+}
+
+///|
+pub impl Eq for DispatchGroup with equal(self, other) {
+  @Objc2Runtime.object_is_equal(self.obj, other.obj)
+}
+
+///|
+pub extend DispatchGroup with Eq::{ equal, not_equal }
+
+///|
+pub impl Hash for DispatchGroup with hash_combine(self, hasher) {
+  hasher.combine_int(@Objc2Runtime.object_hash(self.obj))
+}
+
+///|
+pub extend DispatchGroup with Hash::{ hash_combine, hash }
+
+///|
+pub impl Show for DispatchGroup with output(self, logger) {
+  logger.write_string(@Objc2Runtime.object_description_string(self.obj))
+}
+
+///|
+pub extend DispatchGroup with Show::{ output, to_string }
+
+///|
+/// Create a new dispatch group (`dispatch_group_create`).
+pub fn DispatchGroup::new() -> DispatchGroup {
+  match @Objc2Runtime.adopt_object(objc2_dispatch_group_create_ffi()) {
+    Some(o) => { obj: o }
+    None => abort("dispatch_group_create returned nil")
+  }
+}
+
+///|
+/// Manually indicate a block has entered the group (`dispatch_group_enter`).
+pub fn DispatchGroup::enter(self : DispatchGroup) -> Unit {
+  objc2_dispatch_group_enter_ffi(self.obj)
+}
+
+///|
+/// Manually indicate a block in the group has completed (`dispatch_group_leave`).
+pub fn DispatchGroup::leave(self : DispatchGroup) -> Unit {
+  objc2_dispatch_group_leave_ffi(self.obj)
+}
+
+///|
+/// Submit `block` to `queue` and associate it with `self` (`dispatch_group_async`).
+pub fn DispatchGroup::async_block(
+  self : DispatchGroup,
+  queue : DispatchQueue,
+  block : @Objc2Runtime.Block,
+) -> Unit {
+  objc2_dispatch_group_async_block_ffi(self.obj, queue.obj, block)
+}
+
+///|
+/// Schedule `block` on `queue` when all work in `self` has completed (`dispatch_group_notify`).
+pub fn DispatchGroup::notify_block(
+  self : DispatchGroup,
+  queue : DispatchQueue,
+  block : @Objc2Runtime.Block,
+) -> Unit {
+  objc2_dispatch_group_notify_block_ffi(self.obj, queue.obj, block)
+}
+
+///|
+/// Suspend the current coroutine until all work associated with `self` completes.
+pub async fn DispatchGroup::wait_async(
+  self : DispatchGroup,
+  queue? : DispatchQueue = DispatchQueue::global(),
+) -> Unit {
+  let box = @Objc2Runtime.AsyncBox::new()
+  self.notify_block(queue, box.block_void())
+  box.wait_void()
+}

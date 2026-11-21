@@ -1,0 +1,16 @@
+// AVFAudio. Failures on unported crates are expected.
+
+import {
+  "objc2/Objc2Runtime",
+  "objc2/Foundation",
+  "objc2/CoreMedia",
+  "objc2/AudioToolbox",
+  "objc2/CoreAudioTypes",
+  "moonbitlang/core/debug",
+}
+
+supported_targets = "native"
+
+options(
+  "native-stub": [ "avf-audio.generated.m" ],
+)

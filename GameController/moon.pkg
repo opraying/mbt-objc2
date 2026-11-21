@@ -1,0 +1,17 @@
+// GameController. Failures on unported crates are expected.
+
+import {
+  "objc2/Objc2Runtime",
+  "objc2/Foundation",
+  "objc2/UIKit",
+  "objc2/AppKit",
+  "objc2/CoreHaptics",
+  "objc2/CoreFoundation",
+  "moonbitlang/core/debug",
+}
+
+supported_targets = "native"
+
+options(
+  "native-stub": [ "game-controller.generated.m" ],
+)

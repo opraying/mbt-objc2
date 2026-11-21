@@ -1,0 +1,17 @@
+// MediaExtension. Failures on unported crates are expected.
+
+import {
+  "objc2/Objc2Runtime",
+  "objc2/Foundation",
+  "objc2/CoreMedia",
+  "objc2/CoreVideo",
+  "objc2/CoreFoundation",
+  "objc2/UniformTypeIdentifiers",
+  "moonbitlang/core/debug",
+}
+
+supported_targets = "native"
+
+options(
+  "native-stub": [ "media-extension.generated.m" ],
+)

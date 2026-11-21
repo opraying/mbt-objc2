@@ -1,0 +1,18 @@
+// QuickLookUI. Failures on unported crates are expected.
+
+import {
+  "objc2/Objc2Runtime",
+  "objc2/Foundation",
+  "objc2/AppKit",
+  "objc2/PDFKit",
+  "objc2/CoreGraphics",
+  "objc2/CoreFoundation",
+  "objc2/UniformTypeIdentifiers",
+  "moonbitlang/core/debug",
+}
+
+supported_targets = "native"
+
+options(
+  "native-stub": [ "quick-look-ui.generated.m" ],
+)

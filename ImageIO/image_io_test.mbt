@@ -1,0 +1,187 @@
+///|
+/// Black-box ImageIO. No objc2 `src/tests`; round-trip type identifiers
+/// and in-memory PNG / TIFF decode + encode through `CGImageSource` and
+/// `CGImageDestination`.
+// port-status: accepted
+
+///|
+fn[T] need(value : T?, what : String) -> T {
+  match value {
+    Some(x) => x
+    None => abort(what)
+  }
+}
+
+///|
+/// 1×1 RGB PNG.
+fn png_1x1() -> Bytes {
+  b"\x89PNG\r\n\x1a\n\x00\x00\x00\x0dIHDR\x00\x00\x00\x01\x00\x00\x00\x01\x08\x02\x00\x00\x00\x90wS\xde\x00\x00\x00\x0cIDAT\x78\x9c\x63\xf8\xcf\xc0\x00\x00\x03\x01\x01\x00\xc9\xfe\x92\xef\x00\x00\x00\x00IEND\xaeB\x60\x82"
+}
+
+///|
+test "CGImageSource type identifiers" {
+  let ids = need(@ImageIO.cg_image_source_copy_type_identifiers(), "ids")
+  assert_true(@CoreFoundation.cf_array_get_count(ids.raw()) > 0L)
+}
+
+///|
+test "CGImageSource 1x1 PNG" {
+  let data = need(@CoreFoundation.cf_data_from_bytes(png_1x1()), "png")
+  let src = need(@ImageIO.cg_image_source_from_data(data.raw()), "source")
+  assert_eq(@ImageIO.cg_image_source_get_count(src.raw()), 1UL)
+  let img = need(
+    @CoreGraphics.adopt_cgimage_retained(
+      @ImageIO.cg_image_source_create_image_at_index(
+        src.raw(),
+        0UL,
+        None,
+      ),
+    ),
+    "image",
+  )
+  assert_eq(@CoreGraphics.cg_image_get_width(Some(img.raw())), 1UL)
+}
+
+///|
+test "in-memory PNG decode properties and CGImageDestination PNG/TIFF round-trip" {
+  // 1. Decode 1x1 PNG via CFRetained[CGImageSource]
+  let cf_data = need(@CoreFoundation.cf_data_from_bytes(png_1x1()), "cf_data")
+  let src = need(
+    @Objc2Runtime.CFRetained::adopt(
+      @ImageIO.cg_image_source_create_with_data(
+        cf_data.raw(),
+        None,
+      ),
+    ),
+    "CGImageSource",
+  )
+  assert_eq(@ImageIO.cg_image_source_get_count(src.raw()), 1UL)
+
+  let uti = need(@ImageIO.cg_image_source_type_str(src.raw()), "source UTI")
+  assert_eq(uti, "public.png")
+
+  // Verify CGImageSourceCopyPropertiesAtIndex width == 1, height == 1
+  let props = need(
+    @ImageIO.cg_image_source_properties_at(src.raw(), 0UL),
+    "properties at index 0",
+  )
+  let width_key = need(
+    @ImageIO.k_cg_image_property_pixel_width(),
+    "kCGImagePropertyPixelWidth",
+  )
+  let height_key = need(
+    @ImageIO.k_cg_image_property_pixel_height(),
+    "kCGImagePropertyPixelHeight",
+  )
+  let w_cf = need(
+    @CoreFoundation.cf_dictionary_get(props.raw(), width_key),
+    "pixelWidth value",
+  )
+  let h_cf = need(
+    @CoreFoundation.cf_dictionary_get(props.raw(), height_key),
+    "pixelHeight value",
+  )
+  assert_eq(@CoreFoundation.cf_number_get_i64(w_cf), 1L)
+  assert_eq(@CoreFoundation.cf_number_get_i64(h_cf), 1L)
+
+  let (dim_w, dim_h) = need(
+    @ImageIO.cg_image_source_pixel_dimensions_at(src.raw(), 0UL),
+    "pixel_dimensions_at",
+  )
+  assert_eq(dim_w, 1L)
+  assert_eq(dim_h, 1L)
+
+  // Decode CGImage wrapped in CFRetained[CGImage]
+  let img = need(@ImageIO.cg_image_source_image_at(src.raw(), 0UL), "CGImage")
+
+  // 2. Re-encode CGImage into CFMutableData as PNG via CGImageDestinationCreateWithData
+  let out_png_data = need(
+    @CoreFoundation.cf_data_create_mutable(@CoreFoundation.cf_null(), 0L),
+    "CFMutableData",
+  )
+  let png_uti = need(
+    @CoreFoundation.cfstring_from_string("public.png"),
+    "public.png CFString",
+  )
+  let dest = need(
+    @Objc2Runtime.CFRetained::adopt(
+      @ImageIO.cg_image_destination_create_with_data(
+        out_png_data.raw(),
+        png_uti.raw(),
+        1UL,
+        None,
+      ),
+    ),
+    "CGImageDestination",
+  )
+  @ImageIO.cg_image_destination_add_image(
+    dest.raw(),
+    img.raw(),
+    None,
+  )
+  assert_true(@ImageIO.cg_image_destination_finalize(dest.raw()))
+
+  let encoded_png = @CoreFoundation.cf_data_to_bytes(out_png_data.raw())
+  assert_true(encoded_png.length() > 8)
+  // Verify PNG 8-byte signature (\x89PNG\r\n\x1a\n)
+  assert_eq(encoded_png[0], b'\x89')
+  assert_eq(encoded_png[1], b'P')
+  assert_eq(encoded_png[2], b'N')
+  assert_eq(encoded_png[3], b'G')
+
+  // Re-decode the newly encoded PNG bytes and verify round-trip
+  let rt_png_src = need(
+    @ImageIO.cg_image_source_from_bytes(encoded_png),
+    "re-decoded PNG source",
+  )
+  assert_eq(@ImageIO.cg_image_source_get_count(rt_png_src.raw()), 1UL)
+  assert_eq(
+    need(@ImageIO.cg_image_source_type_str(rt_png_src.raw()), "rt PNG UTI"),
+    "public.png",
+  )
+  assert_eq(
+    need(
+      @ImageIO.cg_image_source_pixel_dimensions_at(rt_png_src.raw(), 0UL),
+      "rt PNG dims",
+    ),
+    (1L, 1L),
+  )
+  let rt_png_img = need(
+    @ImageIO.cg_image_source_image_at(rt_png_src.raw(), 0UL),
+    "rt PNG CGImage",
+  )
+
+  // 3. Also round-trip transcode to TIFF via cg_image_encode_to_bytes
+  let encoded_tiff = need(
+    @ImageIO.cg_image_encode_to_bytes(rt_png_img.raw(), "public.tiff"),
+    "encode TIFF",
+  )
+  assert_true(encoded_tiff.length() > 8)
+  let rt_tiff_src = need(
+    @ImageIO.cg_image_source_from_bytes(encoded_tiff),
+    "re-decoded TIFF source",
+  )
+  assert_eq(@ImageIO.cg_image_source_get_count(rt_tiff_src.raw()), 1UL)
+  assert_eq(
+    need(@ImageIO.cg_image_source_type_str(rt_tiff_src.raw()), "rt TIFF UTI"),
+    "public.tiff",
+  )
+  assert_eq(
+    need(
+      @ImageIO.cg_image_source_pixel_dimensions_at(rt_tiff_src.raw(), 0UL),
+      "rt TIFF dims",
+    ),
+    (1L, 1L),
+  )
+
+  // Deterministic cleanup check
+  rt_tiff_src.release_now()
+  rt_png_img.release_now()
+  rt_png_src.release_now()
+  dest.release_now()
+  out_png_data.release_now()
+  img.release_now()
+  props.release_now()
+  src.release_now()
+  cf_data.release_now()
+}

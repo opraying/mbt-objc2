@@ -1,0 +1,17 @@
+// MediaAccessibility. Failures on unported crates are expected.
+
+import {
+  "objc2/Objc2Runtime",
+  "objc2/CoreFoundation",
+  "objc2/CoreText",
+  "objc2/IOSurface",
+  "objc2/Foundation",
+  "objc2/CoreGraphics",
+  "moonbitlang/core/debug",
+}
+
+supported_targets = "native"
+
+options(
+  "native-stub": [ "media-accessibility.generated.m" ],
+)

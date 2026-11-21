@@ -1,0 +1,14 @@
+// CoreMedia. Failures on unported crates are expected.
+
+import {
+  "objc2/Objc2Runtime",
+  "objc2/CoreFoundation",
+  "objc2/CoreVideo",
+  "moonbitlang/core/debug",
+}
+
+supported_targets = "native"
+
+options(
+  "native-stub": [ "core-media.generated.m" ],
+)

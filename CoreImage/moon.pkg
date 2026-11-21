@@ -1,0 +1,21 @@
+// CoreImage. Failures on unported crates are expected.
+
+import {
+  "objc2/Objc2Runtime",
+  "objc2/Foundation",
+  "objc2/Metal",
+  "objc2/OpenGL",
+  "objc2/ImageIO",
+  "objc2/OpenGLES",
+  "objc2/CoreVideo",
+  "objc2/IOSurface",
+  "objc2/CoreGraphics",
+  "objc2/CoreFoundation",
+  "moonbitlang/core/debug",
+}
+
+supported_targets = "native"
+
+options(
+  "native-stub": [ "core-image.generated.m" ],
+)

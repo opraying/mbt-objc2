@@ -1,0 +1,17 @@
+// DataDetection. Failures on unported crates are expected.
+
+import {
+  "objc2/Objc2Runtime",
+  "objc2/Foundation",
+}
+
+import {
+  "objc2/AppKit",
+  "objc2/UIKit",
+} for "test"
+
+supported_targets = "native"
+
+options(
+  "native-stub": [ "data-detection.generated.m" ],
+)

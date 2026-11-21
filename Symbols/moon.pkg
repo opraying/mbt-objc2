@@ -1,0 +1,12 @@
+// Symbols. Failures on unported crates are expected.
+
+import {
+  "objc2/Objc2Runtime",
+  "objc2/Foundation",
+}
+
+supported_targets = "native"
+
+options(
+  "native-stub": [ "symbols.generated.m" ],
+)

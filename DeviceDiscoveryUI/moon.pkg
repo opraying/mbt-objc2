@@ -1,0 +1,17 @@
+// DeviceDiscoveryUI. Failures on unported crates are expected.
+
+import {
+  "objc2/Objc2Runtime",
+  "objc2/Foundation",
+  "objc2/UIKit",
+}
+
+import {
+  "objc2/Network",
+} for "test"
+
+supported_targets = "native"
+
+options(
+  "native-stub": [ "device-discovery-ui.generated.m" ],
+)

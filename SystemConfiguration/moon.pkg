@@ -1,0 +1,14 @@
+// SystemConfiguration. Failures on unported crates are expected.
+
+import {
+  "objc2/Objc2Runtime",
+  "objc2/CoreFoundation",
+  "objc2/Security",
+  "moonbitlang/core/debug",
+}
+
+supported_targets = "native"
+
+options(
+  "native-stub": [ "system-configuration.generated.m" ],
+)

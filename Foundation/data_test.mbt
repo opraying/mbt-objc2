@@ -1,0 +1,88 @@
+// Data buffers.
+// Upstream cases are named "<rust file>: <rust test>".
+
+///|
+test "data: test_bytes" {
+  let bytes = b"\x03\x07\x10\x34\x70\x13"
+  let data = need(@Foundation.NSData::from_bytes(bytes), "data")
+  assert_eq(data.len(), 6L)
+  assert_eq(data.to_bytes(), bytes)
+}
+
+///|
+test "data: test_no_bytes" {
+  let data = need(@Foundation.NSData::new(), "new")
+  assert_eq(data.len(), 0L)
+  assert_eq(data.to_bytes(), b"")
+}
+
+// --------------------------------------------------------- mutable_data.rs
+
+///|
+test "mutable_data: test_bytes_mut" {
+  let data = port_mdata(b"\x07\x10")
+  @Objc2Runtime.ptr_write_bytes(data.__mutableBytes(), b"\x03")
+  assert_eq(data.as_nsdata().to_bytes(), b"\x03\x10")
+}
+
+///|
+test "mutable_data: test_set_len" {
+  let data = port_mdata(b"\x07\x10")
+  data.set_length(4UL)
+  assert_eq(data.as_nsdata().len(), 4L)
+  assert_eq(data.as_nsdata().to_bytes(), b"\x07\x10\x00\x00")
+  data.set_length(1UL)
+  assert_eq(data.as_nsdata().len(), 1L)
+  assert_eq(data.as_nsdata().to_bytes(), b"\x07")
+}
+
+///|
+test "mutable_data: test_append" {
+  let data = port_mdata(b"\x07\x10")
+  data.append_bytes_length(b"\x03\x34", 2UL)
+  assert_eq(data.as_nsdata().len(), 4L)
+  assert_eq(data.as_nsdata().to_bytes(), b"\x07\x10\x03\x34")
+}
+
+///|
+test "mutable_data: test_replace" {
+  let data = port_mdata(b"\x07\x10")
+  data.replace_bytes_in_range_with_bytes_length(@Foundation.NSRange::new(0UL, 0UL), b"\x03", 1UL)
+  assert_eq(data.as_nsdata().to_bytes(), b"\x03\x07\x10")
+  data.replace_bytes_in_range_with_bytes_length(@Foundation.NSRange::new(1UL, 1UL), b"\x34\x0d", 2UL)
+  assert_eq(data.as_nsdata().to_bytes(), b"\x03\x34\x0d\x10")
+  data.replace_bytes_in_range_with_bytes_length(@Foundation.NSRange::new(2UL, 2UL), b"\x06", 1UL)
+  assert_eq(data.as_nsdata().to_bytes(), b"\x03\x34\x06")
+  data.set_data(need(@Foundation.NSData::from_bytes(b"\x08\x11"), "set"))
+  assert_eq(data.as_nsdata().to_bytes(), b"\x08\x11")
+}
+
+///|
+test "mutable_data: test_from_data" {
+  let data = need(@Foundation.NSData::from_bytes(b"\x01\x02"), "data")
+  let mut_data = need(@Foundation.NSMutableData::data_with_data(data), "mut")
+  assert_true(data.is_equal_to_data(mut_data.as_nsdata()))
+  mut_data.append_bytes_length(b"\x03", 1UL)
+  assert_false(data.is_equal_to_data(mut_data.as_nsdata()))
+}
+
+///|
+test "mutable_data: test_with_capacity" {
+  let data = need(@Foundation.NSMutableData::data_with_capacity(5UL), "cap")
+  assert_eq(data.as_nsdata().to_bytes(), b"")
+  data.append_bytes_length(b"\x01\x02\x03\x04\x05", 5UL)
+  assert_eq(data.as_nsdata().to_bytes(), b"\x01\x02\x03\x04\x05")
+  data.append_bytes_length(b"\x06\x07", 2UL)
+  assert_eq(data.as_nsdata().to_bytes(), b"\x01\x02\x03\x04\x05\x06\x07")
+}
+
+///|
+test "mutable_data: test_extend" {
+  let data = port_mdata(b"\x01\x02")
+  data.append_bytes_length(b"\x03\x04\x05", 3UL)
+  assert_eq(data.as_nsdata().to_bytes(), b"\x01\x02\x03\x04\x05")
+  data.append_data(need(@Foundation.NSData::from_bytes(b"\x06\x07"), "67"))
+  assert_eq(data.as_nsdata().to_bytes(), b"\x01\x02\x03\x04\x05\x06\x07")
+}
+
+// ----------------------------------------------------- attributed_string.rs

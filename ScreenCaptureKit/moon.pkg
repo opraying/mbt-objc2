@@ -1,0 +1,19 @@
+// ScreenCaptureKit. Failures on unported crates are expected.
+
+import {
+  "objc2/Objc2Runtime",
+  "objc2/Foundation",
+  "objc2/AppKit",
+  "objc2/CoreMedia",
+  "objc2/AVFoundation",
+  "objc2/CoreGraphics",
+  "objc2/CoreFoundation",
+  "objc2/UniformTypeIdentifiers",
+  "moonbitlang/core/debug",
+}
+
+supported_targets = "native"
+
+options(
+  "native-stub": [ "screen-capture-kit.generated.m" ],
+)

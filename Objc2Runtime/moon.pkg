@@ -1,0 +1,43 @@
+supported_targets = "native"
+
+import {
+  "moonbitlang/core/async",
+  "moonbitlang/core/async/pipe",
+  "moonbitlang/core/async/external_loop_integration",
+  "moonbitlang/core/debug",
+}
+
+options(
+  "allow-experimental-packages": true,
+  "native-stub": [ "runtime.m", "send.m" ],
+  link: {
+    "native": {
+      "exports": [
+        "objc2_mbt_imp_void",
+        "objc2_mbt_imp_void_id",
+        "objc2_mbt_imp_void_id_id",
+        "objc2_mbt_imp_void_id_id_id",
+        "objc2_mbt_imp_void_id_i64",
+        "objc2_mbt_imp_void_id_id_i64",
+        "objc2_mbt_imp_void_id_id_id_i64",
+        "objc2_mbt_imp_void_id_f64",
+        "objc2_mbt_imp_void_d4",
+        "objc2_mbt_imp_void_id_d4",
+        "objc2_mbt_imp_void_d2",
+        "objc2_mbt_imp_void_id_d2",
+        "objc2_mbt_imp_id",
+        "objc2_mbt_imp_id_id",
+        "objc2_mbt_imp_id_id_id",
+        "objc2_mbt_imp_id_id_i64",
+        "objc2_mbt_imp_id_id_id_i64",
+        "objc2_mbt_imp_bool",
+        "objc2_mbt_imp_bool_id",
+        "objc2_mbt_imp_bool_id_id",
+        "objc2_mbt_imp_i64",
+        "objc2_mbt_imp_i64_id",
+        "objc2_mbt_imp_i64_id_i64",
+        "objc2_mbt_imp_f64_id_i64",
+      ],
+    },
+  },
+)

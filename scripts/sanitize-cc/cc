@@ -1,0 +1,4 @@
+#!/usr/bin/env bash
+# MOON_CC wrapper: Xcode clang with a sanitizer (OBJC2_SANITIZE=address|thread).
+san="${OBJC2_SANITIZE:-address}"
+exec /usr/bin/clang -fsanitize="$san" -fno-omit-frame-pointer -g "$@"

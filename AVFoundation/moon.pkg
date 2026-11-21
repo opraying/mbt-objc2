@@ -1,0 +1,24 @@
+// AVFoundation. Failures on unported crates are expected.
+
+import {
+  "objc2/Objc2Runtime",
+  "objc2/Foundation",
+  "objc2/ImageIO",
+  "objc2/AVFAudio",
+  "objc2/CoreImage",
+  "objc2/CoreMedia",
+  "objc2/CoreVideo",
+  "objc2/QuartzCore",
+  "objc2/CoreGraphics",
+  "objc2/MediaToolbox",
+  "objc2/VideoToolbox",
+  "objc2/CoreFoundation",
+  "objc2/UniformTypeIdentifiers",
+  "moonbitlang/core/debug",
+}
+
+supported_targets = "native"
+
+options(
+  "native-stub": [ "av-foundation.generated.m" ],
+)

@@ -1,0 +1,16 @@
+// HomeKit. Failures on unported crates are expected.
+
+import {
+  "objc2/Objc2Runtime",
+  "objc2/Foundation",
+  "objc2/UIKit",
+  "objc2/CoreLocation",
+  "objc2/CoreFoundation",
+  "moonbitlang/core/debug",
+}
+
+supported_targets = "native"
+
+options(
+  "native-stub": [ "home-kit.generated.m" ],
+)

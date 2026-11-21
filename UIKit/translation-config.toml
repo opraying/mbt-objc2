@@ -1,0 +1,279 @@
+framework = "UIKit"
+crate = "objc2-ui-kit"
+required-crates = ["objc2", "objc2-foundation"]
+custom-lib-rs = true
+maccatalyst = "13.0"
+ios = "2.0"
+tvos = "9.0"
+watchos = "2.0"
+visionos = "1.0"
+
+external.INIntent.module = "Intents.INIntent"
+external.INIntentResponse.module = "Intents.INIntentResponse"
+external.UTType.module = "UniformTypeIdentifiers.UTType"
+external.CKContainer.module = "CloudKit.CKContainer"
+external.CKShare.module = "CloudKit.CKShare"
+external.CKShareMetadata.module = "CloudKit.CKShareMetadata"
+external.NSManagedObjectContext.module = "CoreData.NSManagedObjectContext"
+external.NSManagedObjectModel.module = "CoreData.NSManagedObjectModel"
+external.CLRegion.module = "CoreLocation.CLRegion"
+
+class.UIFont.bridged-to = "CoreText.CTFont.CTFont"
+class.UIFontDescriptor.bridged-to = "CoreText.CTFontDescriptor.CTFontDescriptor"
+
+# Both property and method
+class.NSDiffableDataSourceSectionSnapshot.methods.items.skipped = true
+
+# Duplicated static
+static.UIKeyInputF1.skipped = true
+
+# These protocol impls would return the wrong types
+class.NSTextStorage.skipped-protocols = ["NSCopying", "NSMutableCopying"]
+
+# Set counterparts
+class.NSParagraphStyle.counterpart.mutable-subclass = "UIKit.NSParagraphStyle.NSMutableParagraphStyle"
+class.NSMutableParagraphStyle.counterpart.immutable-superclass = "UIKit.NSParagraphStyle.NSParagraphStyle"
+class.UIApplicationShortcutItem.counterpart.mutable-subclass = "UIKit.UIApplicationShortcutItem.UIMutableApplicationShortcutItem"
+class.UIMutableApplicationShortcutItem.counterpart.immutable-superclass = "UIKit.UIApplicationShortcutItem.UIApplicationShortcutItem"
+class.UIUserNotificationCategory.counterpart.mutable-subclass = "UIKit.UIUserNotificationSettings.UIMutableUserNotificationCategory"
+class.UIMutableUserNotificationCategory.counterpart.immutable-superclass = "UIKit.UIUserNotificationSettings.UIUserNotificationCategory"
+class.UIUserNotificationAction.counterpart.mutable-subclass = "UIKit.UIUserNotificationSettings.UIMutableUserNotificationAction"
+class.UIMutableUserNotificationAction.counterpart.immutable-superclass = "UIKit.UIUserNotificationSettings.UIUserNotificationAction"
+
+# These subclass a generic struct, and hence the type parameter defaults to
+# `AnyObject`, which is not PartialEq, Eq nor Hash.
+class.NSLayoutXAxisAnchor.derives = "Debug"
+class.NSLayoutYAxisAnchor.derives = "Debug"
+class.NSLayoutDimension.derives = "Debug"
+
+# Different definitions depending on target.
+const.UIImageResizingModeTile.skipped = true
+const.UIImageResizingModeStretch.skipped = true
+const.NSTextAlignmentCenter.skipped = true
+const.NSTextAlignmentRight.skipped = true
+
+# Duplicated parameter name
+class.UIStepper.methods."dividerImageForLeftSegmentState:rightSegmentState:".skipped = true
+
+# `UITrait` is kinda weird, it's a typedef to a generic on `AnyClass`
+class.UITraitCollection.methods."changedTraitsFromTraitCollection:".skipped = true
+class.UITraitCollection.methods.systemTraitsAffectingColorAppearance.skipped = true
+class.UITraitCollection.methods.systemTraitsAffectingImageLookup.skipped = true
+protocol.UITraitChangeObservable.methods."registerForTraitChanges:withHandler:".skipped = true
+protocol.UITraitChangeObservable.methods."registerForTraitChanges:withTarget:action:".skipped = true
+protocol.UITraitChangeObservable.methods."registerForTraitChanges:withAction:".skipped = true
+
+# Duplicate properties
+class.UIApplication.methods.statusBarStyle.skipped = true
+class.UIApplication.methods.isStatusBarHidden.skipped = true
+class.UIApplication.methods.statusBarOrientation.skipped = true
+class.UIGestureRecognizer.methods.state.skipped = true
+
+# Not allowed by orphan rules
+class.NSAttributedString.skipped-protocols = ["NSItemProviderReading", "NSItemProviderWriting"]
+class.NSUserActivity.skipped-protocols = ["NSItemProviderReading", "NSItemProviderWriting"]
+
+# Requires MainThreadOnly, which I'm not sure UIImage is?
+class.UIImage.skipped-protocols = ["UIItemProviderPresentationSizeProviding", "UIAccessibilityIdentification"]
+
+# Requires MainThreadOnly, which I'm not sure NSTextAttachment is?
+class.NSTextAttachment.skipped-protocols = ["UIAccessibilityContentSizeCategoryImageAdjusting"]
+
+# Typedef to an enum, which our values handle wrong
+typedef.UITextWritingDirection.skipped = true
+static.UITextWritingDirectionNatural.skipped = true
+static.UITextWritingDirectionLeftToRight.skipped = true
+static.UITextWritingDirectionRightToLeft.skipped = true
+
+# Needs `AVAudioSession` (undesired dependency)
+class.UIScene.methods."getDefaultAudioSessionWithCompletionHandler:".skipped = true
+
+# Needs `INIntent`
+protocol.UIApplicationDelegate.methods."application:handlerForIntent:".skipped = true
+protocol.UIApplicationDelegate.methods."application:handleIntent:completionHandler:".skipped = true
+
+# Needs `CTTextAlignment`
+fn.NSTextAlignmentToCTTextAlignment.skipped = true
+fn.NSTextAlignmentFromCTTextAlignment.skipped = true
+
+# Needs LinkPresentation, which itself depends on UIKit
+protocol.UIActivityItemSource.methods."activityViewControllerLinkMetadata:".skipped = true
+class.UIDocumentProperties.methods."initWithMetadata:".skipped = true
+class.UIDocumentProperties.methods.metadata.skipped = true
+class.UIDocumentProperties.methods."setMetadata:".skipped = true
+
+# Unclear how error handling is done for methods returning integers
+class.UIApplication.methods."defaultStatusForCategory:error:".skipped = true
+
+# Protocols require that these are main thread only
+class.UIDocumentBrowserTransitionController.main-thread-only = true
+class.UIDocumentInteractionController.main-thread-only = true
+class.UIToolTipInteraction.main-thread-only = true
+class.UIWindowSceneActivationInteraction.main-thread-only = true
+class.UITraitUserInterfaceIdiom.main-thread-only = true
+class.UITraitUserInterfaceStyle.main-thread-only = true
+class.UITraitLayoutDirection.main-thread-only = true
+class.UITraitDisplayScale.main-thread-only = true
+class.UITraitHorizontalSizeClass.main-thread-only = true
+class.UITraitVerticalSizeClass.main-thread-only = true
+class.UITraitForceTouchCapability.main-thread-only = true
+class.UITraitPreferredContentSizeCategory.main-thread-only = true
+class.UITraitDisplayGamut.main-thread-only = true
+class.UITraitAccessibilityContrast.main-thread-only = true
+class.UITraitUserInterfaceLevel.main-thread-only = true
+class.UITraitLegibilityWeight.main-thread-only = true
+class.UITraitActiveAppearance.main-thread-only = true
+class.UITraitToolbarItemPresentationSize.main-thread-only = true
+class.UITraitImageDynamicRange.main-thread-only = true
+class.UITraitTypesettingLanguage.main-thread-only = true
+class.UITraitSceneCaptureState.main-thread-only = true
+class.UITraitListEnvironment.main-thread-only = true
+class.UITraitSplitViewControllerLayoutEnvironment.main-thread-only = true
+class.UITraitHDRHeadroomUsageLimit.main-thread-only = true
+class.UITraitResolvesNaturalAlignmentWithBaseWritingDirection.main-thread-only = true
+class.UIDocument.main-thread-only = true
+class.UILookToScrollInteraction.main-thread-only = true
+class.UITraitSystemPrefersReducedResourceUsage.main-thread-only = true
+
+# We don't really want objc2-ui-kit to depend on objc2-core-text
+class.NSAdaptiveImageGlyph.skipped-protocols = ["CTAdaptiveImageProviding"]
+
+# Needs `INPerson`
+protocol.UIActivityItemSource.methods."activityViewControllerShareRecipients:".skipped = true
+
+# Custom-defined.
+fn.UIApplicationMain.renamed = "__main"
+
+# TODO: Is it actually allowed to reset the view to NULL?
+class.UIViewController.methods."setView:".arguments.0.nullability = "nullable"
+
+# This returns NULL before `UIApplicationMain` runs, which is usually not
+# something Objective-C / Swift apps care about, but we do, because a lot of
+# Rust code is often run before `UIApplicationMain`.
+class.UIApplication.methods.sharedApplication.return.nullability = "nullable"
+
+###
+### Fixing pointer bounds.
+###
+
+fn.UIApplicationMain.arguments.1.bounds.counted-by = "argc"
+
+class.UIBezierPath.methods."getLineDash:count:phase:".arguments.0.bounds = "unsafe" # call method twice to get size of this
+class.UIBezierPath.methods."getLineDash:count:phase:".arguments.1.bounds = "single"
+class.UIBezierPath.methods."getLineDash:count:phase:".arguments.2.bounds = "single"
+class.UIBezierPath.methods."setLineDash:count:phase:".arguments.0.bounds.counted-by = "count"
+
+class.UIColor.methods."getWhite:alpha:".arguments.0.bounds = "single"
+class.UIColor.methods."getWhite:alpha:".arguments.1.bounds = "single"
+class.UIColor.methods."getHue:saturation:brightness:alpha:".arguments.0.bounds = "single"
+class.UIColor.methods."getHue:saturation:brightness:alpha:".arguments.1.bounds = "single"
+class.UIColor.methods."getHue:saturation:brightness:alpha:".arguments.2.bounds = "single"
+class.UIColor.methods."getHue:saturation:brightness:alpha:".arguments.3.bounds = "single"
+class.UIColor.methods."getRed:green:blue:alpha:".arguments.0.bounds = "single"
+class.UIColor.methods."getRed:green:blue:alpha:".arguments.1.bounds = "single"
+class.UIColor.methods."getRed:green:blue:alpha:".arguments.2.bounds = "single"
+class.UIColor.methods."getRed:green:blue:alpha:".arguments.3.bounds = "single"
+
+protocol.UINavigationItemRenameDelegate.methods."navigationItem:willBeginRenamingWithSuggestedTitle:selectedRange:".arguments.2.bounds = "single"
+
+protocol.UIPopoverControllerDelegate.methods."popoverController:willRepositionPopoverToRect:inView:".arguments.1.bounds = "single"
+protocol.UIPopoverPresentationControllerDelegate.methods."popoverPresentationController:willRepositionPopoverToRect:inView:".arguments.1.bounds = "single"
+
+protocol.UIScrollViewDelegate.methods."scrollViewWillEndDragging:withVelocity:targetContentOffset:".arguments.2.bounds = "single"
+
+class.UITextDragPreviewRenderer.methods."adjustFirstLineRect:bodyRect:lastLineRect:textOrigin:".arguments.0.bounds = "single"
+class.UITextDragPreviewRenderer.methods."adjustFirstLineRect:bodyRect:lastLineRect:textOrigin:".arguments.1.bounds = "single"
+class.UITextDragPreviewRenderer.methods."adjustFirstLineRect:bodyRect:lastLineRect:textOrigin:".arguments.2.bounds = "single"
+
+
+class.NSLayoutManager.methods."setGlyphs:properties:characterIndexes:font:forGlyphRange:".arguments.0.bounds = "unsafe" # Possibly font.numberOfGlyphs()?
+class.NSLayoutManager.methods."setGlyphs:properties:characterIndexes:font:forGlyphRange:".arguments.1.bounds = "unsafe" # Possibly font.numberOfGlyphs()?
+class.NSLayoutManager.methods."setGlyphs:properties:characterIndexes:font:forGlyphRange:".arguments.2.bounds = "unsafe" # Possibly font.numberOfGlyphs()?
+class.NSLayoutManager.methods."CGGlyphAtIndex:isValidIndex:".arguments.1.bounds = "single"
+class.NSLayoutManager.methods."getGlyphsInRange:glyphs:properties:characterIndexes:bidiLevels:".arguments.1.bounds.counted-by = "glyphRange.length"
+class.NSLayoutManager.methods."getGlyphsInRange:glyphs:properties:characterIndexes:bidiLevels:".arguments.2.bounds.counted-by = "glyphRange.length"
+class.NSLayoutManager.methods."getGlyphsInRange:glyphs:properties:characterIndexes:bidiLevels:".arguments.3.bounds.counted-by = "glyphRange.length"
+class.NSLayoutManager.methods."getGlyphsInRange:glyphs:properties:characterIndexes:bidiLevels:".arguments.4.bounds.counted-by = "glyphRange.length"
+class.NSLayoutManager.methods."getFirstUnlaidCharacterIndex:glyphIndex:".arguments.0.bounds = "single"
+class.NSLayoutManager.methods."getFirstUnlaidCharacterIndex:glyphIndex:".arguments.1.bounds = "single"
+class.NSLayoutManager.methods."glyphIndexForPoint:inTextContainer:fractionOfDistanceThroughGlyph:".arguments.2.bounds = "single"
+class.NSLayoutManager.methods."characterIndexForPoint:inTextContainer:fractionOfDistanceBetweenInsertionPoints:".arguments.2.bounds = "single"
+class.NSLayoutManager.methods."getLineFragmentInsertionPointsForCharacterAtIndex:alternatePositions:inDisplayOrder:positions:characterIndexes:".arguments.3.bounds = "unsafe" # Unclear?
+class.NSLayoutManager.methods."getLineFragmentInsertionPointsForCharacterAtIndex:alternatePositions:inDisplayOrder:positions:characterIndexes:".arguments.4.bounds = "unsafe" # Unclear?
+class.NSLayoutManager.methods."showCGGlyphs:positions:count:font:textMatrix:attributes:inContext:".arguments.0.bounds.counted-by = "glyph_count"
+class.NSLayoutManager.methods."showCGGlyphs:positions:count:font:textMatrix:attributes:inContext:".arguments.1.bounds.counted-by = "glyph_count"
+class.NSLayoutManager.methods."fillBackgroundRectArray:count:forCharacterRange:color:".arguments.0.bounds.counted-by = "rect_count"
+class.NSLayoutManager.methods."glyphAtIndex:isValidIndex:".arguments.1.bounds = "single"
+class.NSLayoutManager.methods."showCGGlyphs:positions:count:font:matrix:attributes:inContext:".arguments.0.bounds.counted-by = "glyph_count"
+class.NSLayoutManager.methods."showCGGlyphs:positions:count:font:matrix:attributes:inContext:".arguments.1.bounds.counted-by = "glyph_count"
+protocol.NSLayoutManagerDelegate.methods."layoutManager:shouldGenerateGlyphs:properties:characterIndexes:font:forGlyphRange:".arguments.1.bounds = "unsafe" # Possibly font.numberOfGlyphs()?
+protocol.NSLayoutManagerDelegate.methods."layoutManager:shouldGenerateGlyphs:properties:characterIndexes:font:forGlyphRange:".arguments.2.bounds = "unsafe" # Possibly font.numberOfGlyphs()?
+protocol.NSLayoutManagerDelegate.methods."layoutManager:shouldGenerateGlyphs:properties:characterIndexes:font:forGlyphRange:".arguments.3.bounds = "unsafe" # Possibly font.numberOfGlyphs()?
+protocol.NSLayoutManagerDelegate.methods."layoutManager:shouldSetLineFragmentRect:lineFragmentUsedRect:baselineOffset:inTextContainer:forGlyphRange:".arguments.1.bounds = "single"
+protocol.NSLayoutManagerDelegate.methods."layoutManager:shouldSetLineFragmentRect:lineFragmentUsedRect:baselineOffset:inTextContainer:forGlyphRange:".arguments.2.bounds = "single"
+protocol.NSLayoutManagerDelegate.methods."layoutManager:shouldSetLineFragmentRect:lineFragmentUsedRect:baselineOffset:inTextContainer:forGlyphRange:".arguments.3.bounds = "single"
+
+class.NSTextContainer.methods."lineFragmentRectForProposedRect:atIndex:writingDirection:remainingRect:".arguments.3.bounds = "single"
+
+class.NSString.methods."sizeWithFont:minFontSize:actualFontSize:forWidth:lineBreakMode:".arguments.2.bounds = "single"
+class.NSString.methods."drawAtPoint:forWidth:withFont:minFontSize:actualFontSize:lineBreakMode:baselineAdjustment:".arguments.4.bounds = "single"
+
+###
+### Safety
+###
+
+# UIKit's is huge, so I (madsmtm) have only skimmed it while reviewing.
+# It is surprisingly well-behaved though!
+#
+# (At least assuming we got the main thread safety stuff right above).
+unsafe-default-safety.documentation-is-reviewed = true
+# UIKit is bounds-checked and throw exceptions.
+unsafe-default-safety.bounds-checked-internally = true
+
+# TODO(breaking): Are these actually safe, even though they're nonatomic?
+# Maybe we need to mark the classes themselves as MainThreadOnly?
+class.UIScreenMode.methods.size.unsafe = false
+class.UITraitCollection.methods.forceTouchCapability.unsafe = false
+
+# Breaks type-safety, you must check encodings before accessing a value.
+class.NSValue.unsafe = true
+
+# The documentation says:
+# > If the transform property is not the identity transform, the value of
+# > this property is undefined and therefore should be ignored.
+# But this not gonna lead to memory safety, so we mark it safe regardless.
+class.UIView.methods."frame".unsafe = false
+
+# TODO: Might be a soundness requirement that these are balanced?
+class.UIApplication.methods.extendStateRestoration.unsafe = true
+class.UIApplication.methods.completeStateRestoration.unsafe = true
+fn.UIGraphicsPushContext.unsafe = true
+fn.UIGraphicsPopContext.unsafe = true
+
+# Unlike for objc2-quartz-core, getting and modifying subviews is safe, since
+# all the methods that modify make sure to first remove the view from its
+# superview.
+
+# This is safe, but note that it's unsafe to override.
+class.UIPrintFormatter.methods.requiresMainThread.unsafe = false
+
+# Incorrectly overwritten, breaks type-safety.
+class.UIKeyCommand.methods.action.unsafe = true
+class.UICommand.methods.action.unsafe = true
+class.UICollectionView.methods."setDelegate:".unsafe = true
+class.UITableView.methods."setDelegate:".unsafe = true
+class.UIScrollView.methods."setDelegate:".unsafe = true
+class.UITextView.methods."setDelegate:".unsafe = true
+class.UIPageControlTimerProgress.methods."setDelegate:".unsafe = true
+class.UIPageControlProgress.methods."setDelegate:".unsafe = true
+class.UIVideoEditorController.methods."setDelegate:".unsafe = true
+class.UINavigationController.methods."setDelegate:".unsafe = true
+class.UISheetPresentationController.methods."setDelegate:".unsafe = true
+class.UIPopoverPresentationController.methods."setDelegate:".unsafe = true
+class.UIPresentationController.methods."setDelegate:".unsafe = true
+class.NSTextContentStorage.methods."setDelegate:".unsafe = true
+class.NSTextContentManager.methods."setDelegate:".unsafe = true
+class.UITargetedDragPreview.methods."retargetedPreviewWithTarget:".unsafe = true
+class.UITargetedPreview.methods."retargetedPreviewWithTarget:".unsafe = true
+class.UIPointerStyle.methods."styleWithEffect:shape:".unsafe = true
+class.UIHoverStyle.methods."styleWithEffect:shape:".unsafe = true

@@ -1,0 +1,14 @@
+// CoreHaptics. Failures on unported crates are expected.
+
+import {
+  "objc2/Objc2Runtime",
+  "objc2/Foundation",
+  "objc2/AVFAudio",
+  "moonbitlang/core/debug",
+}
+
+supported_targets = "native"
+
+options(
+  "native-stub": [ "core-haptics.generated.m" ],
+)

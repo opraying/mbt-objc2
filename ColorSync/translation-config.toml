@@ -1,0 +1,94 @@
+framework = "ColorSync"
+crate = "objc2-color-sync"
+required-crates = ["objc2-core-foundation"]
+macos = "10.13"
+maccatalyst = "13.0"
+ios = "16.0"
+tvos = "16.0"
+watchos = "9.0"
+visionos = "1.0"
+
+# Emit these.
+const.icVersion4Number.skipped = false
+const.COLORSYNC_PROFILE_INSTALL_ENTITLEMENT.skipped = false
+const.COLORSYNC_MD5_LENGTH.skipped = false
+
+##
+## Generics
+##
+
+# ColorSyncProfile
+fn.ColorSyncProfileCreateWithURLAndOptions.arguments.1.generics = [
+  "CoreFoundation.CFString.CFString",
+  "CoreFoundation.CFType",
+]
+fn.ColorSyncProfileCreateLink.arguments.0.generics = [
+  "CoreFoundation.CFDictionary.CFDictionary<CoreFoundation.CFString.CFString, CoreFoundation.CFType>",
+]
+fn.ColorSyncProfileCreateLink.arguments.1.generics = [
+  "CoreFoundation.CFString.CFString",
+  "CoreFoundation.CFType",
+]
+fn.ColorSyncProfileCopyTagSignatures.return.generics = ["CoreFoundation.CFString.CFString"]
+fn.ColorSyncIterateInstalledProfilesWithOptions.arguments.3.generics = [
+  "CoreFoundation.CFString.CFString",
+  "CoreFoundation.CFType",
+]
+
+# ColorSyncTransform
+fn.ColorSyncTransformCreate.arguments.0.generics = [
+  "CoreFoundation.CFDictionary.CFDictionary<CoreFoundation.CFString.CFString, CoreFoundation.CFType>",
+]
+fn.ColorSyncTransformCreate.arguments.1.generics = [
+  "CoreFoundation.CFString.CFString",
+  "CoreFoundation.CFType",
+]
+fn.ColorSyncTransformCopyProperty.arguments.2.generics = [
+  "CoreFoundation.CFString.CFString",
+  "CoreFoundation.CFType",
+] # Probably
+fn.ColorSyncTransformGetProfileSequence.return.generics = [
+  "CoreFoundation.CFDictionary.CFDictionary<CoreFoundation.CFString.CFString, CoreFoundation.CFType>",
+]
+fn.ColorSyncTransformConvert.arguments.11.generics = [
+  "CoreFoundation.CFString.CFString",
+  "CoreFoundation.CFType",
+] # Probably
+fn.ColorSyncCreateCodeFragment.arguments.0.generics = [
+  "CoreFoundation.CFDictionary.CFDictionary<CoreFoundation.CFString.CFString, CoreFoundation.CFType>",
+]
+fn.ColorSyncCreateCodeFragment.arguments.1.generics = [
+  "CoreFoundation.CFString.CFString",
+  "CoreFoundation.CFType",
+] # Same as ColorSyncTransformCreate
+
+# ColorSyncDevice
+fn.ColorSyncRegisterDevice.arguments.2.generics = [
+  "CoreFoundation.CFString.CFString",
+  "CoreFoundation.CFType",
+]
+fn.ColorSyncDeviceSetCustomProfiles.arguments.2.generics = [
+  "CoreFoundation.CFString.CFString",
+  "CoreFoundation.CFType",
+]
+fn.ColorSyncDeviceCopyDeviceInfo.return.generics = [
+  "CoreFoundation.CFString.CFString",
+  "CoreFoundation.CFType",
+]
+
+##
+## Pointer bounds
+##
+
+fn.ColorSyncProfileGetDisplayTransferFormulaFromVCGT.arguments.1.bounds = "single"
+fn.ColorSyncProfileGetDisplayTransferFormulaFromVCGT.arguments.2.bounds = "single"
+fn.ColorSyncProfileGetDisplayTransferFormulaFromVCGT.arguments.3.bounds = "single"
+fn.ColorSyncProfileGetDisplayTransferFormulaFromVCGT.arguments.4.bounds = "single"
+fn.ColorSyncProfileGetDisplayTransferFormulaFromVCGT.arguments.5.bounds = "single"
+fn.ColorSyncProfileGetDisplayTransferFormulaFromVCGT.arguments.6.bounds = "single"
+fn.ColorSyncProfileGetDisplayTransferFormulaFromVCGT.arguments.7.bounds = "single"
+fn.ColorSyncProfileGetDisplayTransferFormulaFromVCGT.arguments.8.bounds = "single"
+fn.ColorSyncProfileGetDisplayTransferFormulaFromVCGT.arguments.9.bounds = "single"
+fn.ColorSyncProfileCreateDisplayTransferTablesFromVCGT.arguments.1.bounds = "single"
+fn.ColorSyncIterateInstalledProfiles.arguments.1.bounds = "single"
+fn.ColorSyncIterateInstalledProfilesWithOptions.arguments.1.bounds = "single"

@@ -1,0 +1,21 @@
+// AVKit. Failures on unported crates are expected.
+
+import {
+  "objc2/Objc2Runtime",
+  "objc2/Foundation",
+  "objc2/UIKit",
+  "objc2/AppKit",
+  "objc2/AVFAudio",
+  "objc2/AVRouting",
+  "objc2/CoreMedia",
+  "objc2/AVFoundation",
+  "objc2/CoreFoundation",
+  "objc2/UniformTypeIdentifiers",
+  "moonbitlang/core/debug",
+}
+
+supported_targets = "native"
+
+options(
+  "native-stub": [ "av-kit.generated.m" ],
+)

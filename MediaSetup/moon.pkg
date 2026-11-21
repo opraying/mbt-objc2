@@ -1,0 +1,13 @@
+// MediaSetup. Failures on unported crates are expected.
+
+import {
+  "objc2/Objc2Runtime",
+  "objc2/Foundation",
+  "objc2/UIKit",
+}
+
+supported_targets = "native"
+
+options(
+  "native-stub": [ "media-setup.generated.m" ],
+)

@@ -1,0 +1,439 @@
+///|
+/// Black-box CoreGraphics. Spec: `src/{error,image}.rs` plus generated
+/// CGColor / CGPath / DeviceRGB that leak into CA as named runtime
+/// types. Geometry is CF. Skip: PDF opaque types, Send/Sync, bitmap
+/// context out-params.
+// port-status: accepted
+
+///|
+fn[T] need(value : T?, what : String) -> T {
+  match value {
+    Some(x) => x
+    None => abort(what)
+  }
+}
+
+///|
+test "CGError constants" {
+  assert_eq(@CoreGraphics.CG_ERROR_SUCCESS, 0)
+  assert_eq(@CoreGraphics.CG_ERROR_FAILURE, 1000)
+  assert_eq(@CoreGraphics.CG_ERROR_NONE_AVAILABLE, 1011)
+}
+
+///|
+test "CGBitmapInfo host and make" {
+  assert_eq(@CoreGraphics.CG_BITMAP_BYTE_ORDER_32_HOST, 8192)
+  let info = @CoreGraphics.cg_bitmap_info_new(
+    @CoreGraphics.CG_IMAGE_ALPHA_NONE_SKIP_FIRST,
+    0,
+    @CoreGraphics.CG_BITMAP_BYTE_ORDER_32_LITTLE,
+    0,
+  )
+  assert_eq(info, 6 | 8192)
+}
+
+///|
+test "CGColorSpace DeviceRGB" {
+  let space = need(@CoreGraphics.cg_color_space_device_rgb(), "DeviceRGB")
+  assert_eq(
+    @CoreGraphics.cg_color_space_get_number_of_components(Some(space.raw())),
+    3UL,
+  )
+}
+
+///|
+test "CGColor generic RGB" {
+  let c = need(@CoreGraphics.cg_color_generic_rgb(1.0, 0.0, 0.0, 0.5), "color")
+  assert_true(@CoreGraphics.cg_color_get_alpha(Some(c.raw())) == 0.5)
+}
+
+///|
+test "CGPath mutable and rect" {
+  let empty = need(@CoreGraphics.cg_path_mutable(), "mutable")
+  assert_true(@CoreGraphics.cg_path_is_empty(Some(empty.raw().as_cgpath())))
+  let r = @CoreGraphics.CGRect::new(0.0, 0.0, 10.0, 20.0)
+  let rect = need(@CoreGraphics.cg_path_with_rect(r), "rect")
+  assert_false(@CoreGraphics.cg_path_is_empty(Some(rect.raw())))
+  assert_true(@CoreGraphics.cg_rect_get_width(r) == 10.0)
+  assert_true(@CoreGraphics.cg_rect_get_height(r) == 20.0)
+}
+
+///|
+test "single-call cg_rect_intersection and CGMutablePath triangle bounding box" {
+  let inter = @CoreGraphics.cg_rect_intersection(
+    @CoreGraphics.CGRect::new(0.0, 0.0, 20.0, 20.0),
+    @CoreGraphics.CGRect::new(5.0, 10.0, 30.0, 40.0),
+  )
+  assert_eq(inter, @CoreGraphics.CGRect::new(5.0, 10.0, 15.0, 10.0))
+
+  let mpath = need(@CoreGraphics.cg_path_mutable(), "mpath")
+  @CoreGraphics.cg_path_move_to_point(Some(mpath.raw()), None, 2.0, 4.0)
+  @CoreGraphics.cg_path_add_line_to_point(Some(mpath.raw()), None, 12.0, 4.0)
+  @CoreGraphics.cg_path_add_line_to_point(Some(mpath.raw()), None, 7.0, 19.0)
+  @CoreGraphics.cg_path_close_subpath(Some(mpath.raw()))
+  let bbox = @CoreGraphics.cg_path_get_bounding_box(
+    Some(mpath.raw().as_cgpath()),
+  )
+  assert_eq(bbox, @CoreGraphics.CGRect::new(2.0, 4.0, 10.0, 15.0))
+}
+
+///|
+test "CFRetained CGBitmapContext offscreen draw and CGImage snapshot" {
+  let srgb_name = need(@CoreGraphics.k_cg_color_space_srgb(), "kCGColorSpaceSRGB")
+  assert_true(@Objc2Runtime.cfstring_to_string(srgb_name).length() > 0)
+
+  let ctx = need(@CoreGraphics.cg_bitmap_context_rgba8(32, 16), "bitmap ctx")
+  let fill = need(@CoreGraphics.cg_color_srgb(0.2, 0.4, 0.8, 1.0), "srgb")
+  @CoreGraphics.cg_context_set_fill_color_with_color(Some(ctx.raw()), Some(fill.raw()))
+  @CoreGraphics.cg_context_fill_rect(
+    Some(ctx.raw()),
+    @CoreGraphics.CGRect::new(0.0, 0.0, 32.0, 16.0),
+  )
+  let img = need(@CoreGraphics.cg_bitmap_to_image(ctx.raw()), "snapshot")
+  assert_eq(@CoreGraphics.cg_image_get_width(Some(img.raw())), 32UL)
+  assert_eq(@CoreGraphics.cg_image_get_height(Some(img.raw())), 16UL)
+}
+
+
+///|
+fn approx_eq(a : Double, b : Double, eps : Double) -> Bool {
+  let d = if a >= b { a - b } else { b - a }
+  d <= eps
+}
+
+///|
+test "CGAffineTransform identity, translation, rotation, and point/invert round-trip" {
+  let ident = @CoreGraphics.cg_affine_transform_make(
+    1.0, 0.0, 0.0, 1.0, 0.0, 0.0,
+  )
+  assert_eq(ident, @CoreGraphics.CGAffineTransform::identity())
+  assert_true(@CoreGraphics.cg_affine_transform_is_identity(ident))
+
+  let moved = @CoreGraphics.cg_affine_transform_translate(ident, 15.0, -25.0)
+  assert_false(@CoreGraphics.cg_affine_transform_is_identity(moved))
+  assert_eq(moved, { a: 1.0, b: 0.0, c: 0.0, d: 1.0, tx: 15.0, ty: -25.0 })
+
+  let made = @CoreGraphics.cg_affine_transform_make_translation(15.0, -25.0)
+  assert_true(
+    @CoreGraphics.cg_affine_transform_equal_to_transform(moved, made),
+  )
+
+  let half_pi = 1.5707963267948966
+  let rot = @CoreGraphics.cg_affine_transform_rotate(ident, half_pi)
+  assert_true(approx_eq(rot.a, 0.0, 1.0e-9))
+  assert_true(approx_eq(rot.b, 1.0, 1.0e-9))
+  assert_true(approx_eq(rot.c, -1.0, 1.0e-9))
+  assert_true(approx_eq(rot.d, 0.0, 1.0e-9))
+  assert_eq(rot.tx, 0.0)
+  assert_eq(rot.ty, 0.0)
+
+  let p = @CoreGraphics.cg_point_apply_affine_transform(
+    @CoreGraphics.CGPoint::new(10.0, 0.0),
+    rot,
+  )
+  assert_true(approx_eq(p.x, 0.0, 1.0e-9))
+  assert_true(approx_eq(p.y, 10.0, 1.0e-9))
+
+  let inv = @CoreGraphics.cg_affine_transform_invert(moved)
+  let round_trip = @CoreGraphics.cg_affine_transform_concat(moved, inv)
+  assert_true(@CoreGraphics.cg_affine_transform_is_identity(round_trip))
+}
+
+///|
+test "CGContext save/restore GState, stroke line drawing, and image output" {
+  let ctx = need(@CoreGraphics.cg_bitmap_context_rgba8(64, 48), "bitmap ctx")
+
+  @CoreGraphics.cg_context_save_g_state(Some(ctx.raw()))
+  @CoreGraphics.cg_context_translate_ctm(Some(ctx.raw()), 10.0, 12.0)
+  @CoreGraphics.cg_context_clip_to_rect(
+    Some(ctx.raw()),
+    @CoreGraphics.CGRect::new(0.0, 0.0, 20.0, 15.0),
+  )
+  let ctm_in = @CoreGraphics.cg_context_get_ctm(Some(ctx.raw()))
+  assert_eq(ctm_in.tx, 10.0)
+  assert_eq(ctm_in.ty, 12.0)
+  let clip = @CoreGraphics.cg_context_get_clip_bounding_box(Some(ctx.raw()))
+  assert_eq(clip.size, @CoreGraphics.CGSize::new(20.0, 15.0))
+
+  @CoreGraphics.cg_context_restore_g_state(Some(ctx.raw()))
+  let ctm_out = @CoreGraphics.cg_context_get_ctm(Some(ctx.raw()))
+  assert_eq(ctm_out.tx, 0.0)
+  assert_eq(ctm_out.ty, 0.0)
+  let full = @CoreGraphics.cg_context_get_clip_bounding_box(Some(ctx.raw()))
+  assert_eq(full.size, @CoreGraphics.CGSize::new(64.0, 48.0))
+
+  let stroke = need(@CoreGraphics.cg_color_srgb(0.9, 0.2, 0.1, 1.0), "stroke")
+  @CoreGraphics.cg_context_set_stroke_color_with_color(Some(ctx.raw()), Some(stroke.raw()))
+  @CoreGraphics.cg_context_set_line_width(Some(ctx.raw()), 2.5)
+  @CoreGraphics.cg_context_begin_path(Some(ctx.raw()))
+  assert_true(@CoreGraphics.cg_context_is_path_empty(Some(ctx.raw())))
+  @CoreGraphics.cg_context_move_to_point(Some(ctx.raw()), 4.0, 6.0)
+  @CoreGraphics.cg_context_add_line_to_point(Some(ctx.raw()), 60.0, 42.0)
+  assert_false(@CoreGraphics.cg_context_is_path_empty(Some(ctx.raw())))
+  let cur = @CoreGraphics.cg_context_get_path_current_point(Some(ctx.raw()))
+  assert_eq(cur, @CoreGraphics.CGPoint::new(60.0, 42.0))
+  @CoreGraphics.cg_context_stroke_path(Some(ctx.raw()))
+  assert_true(@CoreGraphics.cg_context_is_path_empty(Some(ctx.raw())))
+
+  let img = need(@CoreGraphics.cg_bitmap_to_image(ctx.raw()), "stroked image")
+  assert_eq(@CoreGraphics.cg_image_get_width(Some(img.raw())), 64UL)
+  assert_eq(@CoreGraphics.cg_image_get_height(Some(img.raw())), 48UL)
+  assert_eq(@CoreGraphics.cg_image_get_bits_per_component(Some(img.raw())), 8UL)
+  assert_eq(@CoreGraphics.cg_image_get_bits_per_pixel(Some(img.raw())), 32UL)
+}
+
+///|
+test "CGPath arcs, curves, rounded rect, contains_point, and copy equality" {
+  let mpath = need(@CoreGraphics.cg_path_mutable(), "mpath")
+  let two_pi = 6.283185307179586
+  @CoreGraphics.cg_path_add_arc(
+    Some(mpath.raw()),
+    None,
+    50.0,
+    50.0,
+    25.0,
+    0.0,
+    two_pi,
+    false,
+  )
+  @CoreGraphics.cg_path_close_subpath(Some(mpath.raw()))
+
+  let circle = mpath.raw().as_cgpath()
+  assert_true(
+    @CoreGraphics.cg_path_contains_point(
+      Some(circle),
+      None,
+      @CoreGraphics.CGPoint::new(50.0, 50.0),
+      false,
+    ),
+  )
+  assert_true(
+    @CoreGraphics.cg_path_contains_point(
+      Some(circle),
+      None,
+      @CoreGraphics.CGPoint::new(65.0, 50.0),
+      false,
+    ),
+  )
+  assert_false(
+    @CoreGraphics.cg_path_contains_point(
+      Some(circle),
+      None,
+      @CoreGraphics.CGPoint::new(10.0, 10.0),
+      false,
+    ),
+  )
+
+  let curve_path = need(@CoreGraphics.cg_path_mutable(), "curve_path")
+  @CoreGraphics.cg_path_move_to_point(Some(curve_path.raw()), None, 0.0, 0.0)
+  @CoreGraphics.cg_path_add_curve_to_point(
+    Some(curve_path.raw()),
+    None,
+    0.0,
+    40.0,
+    40.0,
+    40.0,
+    40.0,
+    0.0,
+  )
+  @CoreGraphics.cg_path_add_quad_curve_to_point(
+    Some(curve_path.raw()),
+    None,
+    20.0,
+    -20.0,
+    0.0,
+    0.0,
+  )
+  @CoreGraphics.cg_path_close_subpath(Some(curve_path.raw()))
+  let closed_curve = curve_path.raw().as_cgpath()
+  assert_true(
+    @CoreGraphics.cg_path_contains_point(
+      Some(closed_curve),
+      None,
+      @CoreGraphics.CGPoint::new(20.0, 15.0),
+      false,
+    ),
+  )
+  assert_false(
+    @CoreGraphics.cg_path_contains_point(
+      Some(closed_curve),
+      None,
+      @CoreGraphics.CGPoint::new(100.0, 100.0),
+      false,
+    ),
+  )
+
+  let copy : @Objc2Runtime.CFRetained[@CoreGraphics.CGPath] = need(
+    @Objc2Runtime.CFRetained::adopt(@CoreGraphics.cg_path_create_copy(Some(closed_curve))),
+    "path copy",
+  )
+  assert_true(@CoreGraphics.cg_path_equal_to_path(Some(closed_curve), Some(copy.raw())))
+
+  let rrect : @Objc2Runtime.CFRetained[@CoreGraphics.CGPath] = need(
+    @Objc2Runtime.CFRetained::adopt(
+      @CoreGraphics.cg_path_create_with_rounded_rect(
+        @CoreGraphics.CGRect::new(0.0, 0.0, 100.0, 100.0),
+        20.0,
+        20.0,
+        None,
+      ),
+    ),
+    "rounded rect",
+  )
+  assert_true(
+    @CoreGraphics.cg_path_contains_point(
+      Some(rrect.raw()),
+      None,
+      @CoreGraphics.CGPoint::new(50.0, 50.0),
+      false,
+    ),
+  )
+  assert_false(
+    @CoreGraphics.cg_path_contains_point(
+      Some(rrect.raw()),
+      None,
+      @CoreGraphics.CGPoint::new(0.5, 0.5),
+      false,
+    ),
+  )
+}
+
+///|
+test "CGGradient linear gradient creation and bitmap rendering" {
+  assert_true(@CoreGraphics.cg_gradient_get_type_id() > 0UL)
+  let space = need(@CoreGraphics.cg_color_space_device_rgb(), "rgb space")
+  let c1 = need(@CoreGraphics.cg_color_srgb(1.0, 0.0, 0.0, 1.0), "red")
+  let c2 = need(@CoreGraphics.cg_color_srgb(0.0, 0.0, 1.0, 1.0), "blue")
+  let colors = need(
+    @CoreFoundation.cf_array_from_values([
+      c1.raw().as_cftype(),
+      c2.raw().as_cftype(),
+    ]),
+    "colors array",
+  )
+  let grad : @Objc2Runtime.CFRetained[@CoreGraphics.CGGradient] = need(
+    @Objc2Runtime.CFRetained::adopt(
+      @CoreGraphics.cg_gradient_create_with_colors(
+        Some(space.raw()),
+        Some(colors.raw()),
+        None, // NULL locations: evenly spaced
+      ),
+    ),
+    "linear gradient",
+  )
+  let ctx = need(@CoreGraphics.cg_bitmap_context_rgba8(32, 32), "gradient ctx")
+  @CoreGraphics.cg_context_draw_linear_gradient(
+    Some(ctx.raw()),
+    Some(grad.raw()),
+    @CoreGraphics.CGPoint::new(0.0, 0.0),
+    @CoreGraphics.CGPoint::new(32.0, 32.0),
+    @Objc2Runtime.Bitflags::new(0L),
+  )
+  let img = need(@CoreGraphics.cg_bitmap_to_image(ctx.raw()), "gradient snapshot")
+  assert_eq(@CoreGraphics.cg_image_get_width(Some(img.raw())), 32UL)
+  assert_eq(@CoreGraphics.cg_image_get_height(Some(img.raw())), 32UL)
+}
+
+///|
+test "struct pointer args: CGPathAddRect transform vs NULL, CGRectDivide outs" {
+  // `const CGAffineTransform *m`: Some(transform) packs a real transform, None is NULL.
+  let plain = need(@CoreGraphics.cg_path_mutable(), "plain")
+  let unit = @CoreGraphics.CGRect::new(1.0, 2.0, 10.0, 20.0)
+  @CoreGraphics.cg_path_add_rect(Some(plain.raw()), None, unit)
+  assert_eq(
+    @CoreGraphics.cg_path_get_bounding_box(Some(plain.raw().as_cgpath())),
+    unit,
+  )
+  let moved = need(@CoreGraphics.cg_path_mutable(), "moved")
+  let scale_translate : @CoreGraphics.CGAffineTransform = {
+    a: 2.0,
+    b: 0.0,
+    c: 0.0,
+    d: 3.0,
+    tx: 100.0,
+    ty: 200.0,
+  }
+  @CoreGraphics.cg_path_add_rect(Some(moved.raw()), Some(scale_translate), unit)
+  assert_eq(
+    @CoreGraphics.cg_path_get_bounding_box(Some(moved.raw().as_cgpath())),
+    @CoreGraphics.CGRect::new(102.0, 206.0, 20.0, 60.0),
+  )
+  // Same transform through CGPathCreateCopyByTransformingPath.
+  let copy = @CoreGraphics.cg_path_create_copy_by_transforming_path(
+    Some(plain.raw().as_cgpath()),
+    Some(scale_translate),
+  )
+  assert_eq(
+    @CoreGraphics.cg_path_get_bounding_box(Some(copy)),
+    @CoreGraphics.CGRect::new(102.0, 206.0, 20.0, 60.0),
+  )
+  @CoreGraphics.cg_path_release(Some(copy))
+  // `CGRect *slice, CGRect *remainder` outs come back as a tuple of CGRects.
+  let (slice, remainder) = @CoreGraphics.cg_rect_divide(
+    @CoreGraphics.CGRect::new(0.0, 0.0, 100.0, 50.0),
+    30.0,
+    0, // CGRectMinXEdge
+  )
+  assert_eq(slice, @CoreGraphics.CGRect::new(0.0, 0.0, 30.0, 50.0))
+  assert_eq(remainder, @CoreGraphics.CGRect::new(30.0, 0.0, 70.0, 50.0))
+}
+///|
+test "struct array args: CGPathAddLines / CGPathAddRects take Arrays, count from length" {
+  let p = need(@CoreGraphics.cg_path_mutable(), "lines")
+  @CoreGraphics.cg_path_add_lines(Some(p.raw()), None, [
+    @CoreGraphics.CGPoint::new(1.0, 2.0),
+    @CoreGraphics.CGPoint::new(11.0, 2.0),
+    @CoreGraphics.CGPoint::new(11.0, 22.0),
+  ])
+  assert_eq(
+    @CoreGraphics.cg_path_get_bounding_box(Some(p.raw().as_cgpath())),
+    @CoreGraphics.CGRect::new(1.0, 2.0, 10.0, 20.0),
+  )
+  let r = need(@CoreGraphics.cg_path_mutable(), "rects")
+  let shift = @CoreGraphics.cg_affine_transform_make_translation(5.0, 5.0)
+  @CoreGraphics.cg_path_add_rects(Some(r.raw()), Some(shift), [
+    @CoreGraphics.CGRect::new(0.0, 0.0, 10.0, 10.0),
+    @CoreGraphics.CGRect::new(20.0, 30.0, 5.0, 5.0),
+  ])
+  assert_eq(
+    @CoreGraphics.cg_path_get_bounding_box(Some(r.raw().as_cgpath())),
+    @CoreGraphics.CGRect::new(5.0, 5.0, 25.0, 35.0),
+  )
+  // Empty array: count 0, path unchanged.
+  let e = need(@CoreGraphics.cg_path_mutable(), "empty")
+  @CoreGraphics.cg_path_add_rects(Some(e.raw()), None, [])
+  assert_true(@CoreGraphics.cg_path_is_empty(Some(e.raw().as_cgpath())))
+}
+
+///|
+test "checked CF downcasts: try_from_cftype compares CFGetTypeID" {
+  let p = need(@CoreGraphics.cg_path_mutable(), "path")
+  let cf = p.raw().as_cftype()
+  assert_true(@CoreGraphics.CGPath::try_from_cftype(cf) is Some(_))
+  assert_true(@CoreGraphics.CGMutablePath::try_from_cftype(cf) is Some(_))
+  assert_true(@CoreGraphics.CGColor::try_from_cftype(cf) is None)
+  assert_true(@CoreGraphics.CGImage::try_from_cftype(cf) is None)
+}
+///|
+test "scalar array args: CGColorCreate components, gradient component lists" {
+  let space = need(@CoreGraphics.cg_color_space_device_rgb(), "rgb")
+  let c = @CoreGraphics.cg_color_create(Some(space.raw()), Some([0.25, 0.5, 0.75, 1.0]))
+  assert_eq(@CoreGraphics.cg_color_get_number_of_components(Some(c)), 4UL)
+  assert_eq(@CoreGraphics.cg_color_get_alpha(Some(c)), 1.0)
+  @CoreGraphics.cg_color_release(Some(c))
+  // Two arrays sharing `count`: components (4 per stop) and locations.
+  let g = @CoreGraphics.cg_gradient_create_with_color_components(
+    Some(space.raw()),
+    Some([1.0, 0.0, 0.0, 1.0, 0.0, 0.0, 1.0, 1.0]),
+    Some([0.0, 1.0]),
+    2UL,
+  )
+  @CoreGraphics.cg_gradient_release(Some(g))
+}
+///|
+test "CoreGraphics defines its opaques (CGColor, CGContext) with their helpers" {
+  let c : @CoreGraphics.CGColor = @CoreGraphics.null_cgcolor()
+  inspect(@CoreGraphics.adopt_cgcolor(c) is None, content="true")
+  let ctx : @CoreGraphics.CGContext = @CoreGraphics.null_cgcontext()
+  inspect(@CoreGraphics.adopt_cgcontext(ctx) is None, content="true")
+}

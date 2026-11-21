@@ -1,0 +1,13 @@
+// that import this package must repeat -framework CoreFoundation.
+// objc2-core-foundation depends on objc2 → `objc2/Objc2Runtime`.
+
+import {
+  "objc2/Objc2Runtime",
+  "moonbitlang/core/debug",
+}
+
+supported_targets = "native"
+
+options(
+  "native-stub": [ "cf.generated.m", "cf_null.c" ],
+)

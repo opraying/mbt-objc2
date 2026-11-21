@@ -1,0 +1,88 @@
+framework = "VideoToolbox"
+crate = "objc2-video-toolbox"
+required-crates = ["objc2-core-foundation"]
+custom-lib-rs = true
+macos = "10.8"
+maccatalyst = "13.0"
+ios = "6.0"
+tvos = "10.2"
+visionos = "1.0"
+
+# Wrongly renamed (Swift's renaming algorithm is insufficient)
+const.kVTDecodeFrame_EnableAsynchronousDecompression.renamed = "Frame_EnableAsynchronousDecompression"
+const.kVTDecodeFrame_DoNotOutputFrame.renamed = "Frame_DoNotOutputFrame"
+const.kVTDecodeFrame_1xRealTimePlayback.renamed = "Frame_1xRealTimePlayback"
+const.kVTDecodeFrame_EnableTemporalProcessing.renamed = "Frame_EnableTemporalProcessing"
+
+# Redefined to avoid encoding error when used in `AVPlannedVideoSegmentWritingRequest`
+typedef.VTCompressionOutputCallback.skipped = true
+
+##
+## Pointer bounds
+##
+
+fn.VTCompressionSessionEncodeFrame.arguments.6.bounds = "single"
+fn.VTCompressionSessionEncodeFrameWithOutputHandler.arguments.5.bounds = "single"
+fn.VTCompressionSessionEncodeMultiImageFrame.arguments.6.bounds = "single"
+fn.VTCompressionSessionEncodeMultiImageFrameWithOutputHandler.arguments.5.bounds = "single"
+fn.VTCompressionSessionBeginPass.arguments.2.bounds = "unsafe" # Reserved
+fn.VTCompressionSessionEndPass.arguments.1.bounds = "single"
+fn.VTCompressionSessionEndPass.arguments.2.bounds = "unsafe" # Reserved
+fn.VTCompressionSessionGetTimeRangesForNextPass.arguments.1.bounds = "single"
+fn.VTCompressionSessionGetTimeRangesForNextPass.arguments.2.bounds = "single"
+
+fn.VTDecompressionSessionCreate.arguments.4.bounds = "single"
+fn.VTDecompressionSessionDecodeFrame.arguments.4.bounds = "single"
+fn.VTDecompressionSessionDecodeFrameWithOutputHandler.arguments.3.bounds = "single"
+fn.VTDecompressionSessionDecodeFrameWithMultiImageCapableOutputHandler.arguments.3.bounds = "single"
+fn.VTDecompressionSessionDecodeFrameWithOptions.arguments.5.bounds = "single"
+fn.VTDecompressionSessionDecodeFrameWithOptionsAndOutputHandler.arguments.4.bounds = "single"
+
+fn.VTFrameSiloSetTimeRangesForNextPass.arguments.2.bounds.counted-by = "time_range_count"
+fn.VTFrameSiloGetProgressOfCurrentPass.arguments.1.bounds = "single"
+
+
+##
+## Generics
+##
+
+fn.VTSessionCopySupportedPropertyDictionary.arguments.1.generics = ["CoreFoundation.CFString.CFString", "CoreFoundation.CFType"]
+fn.VTSessionSetProperties.arguments.1.generics = ["CoreFoundation.CFString.CFString", "CoreFoundation.CFType"]
+fn.VTSessionCopySerializableProperties.arguments.2.generics = ["CoreFoundation.CFString.CFString", "CoreFoundation.CFType"]
+
+fn.VTCompressionSessionCreate.arguments.4.generics = ["CoreFoundation.CFString.CFString", "CoreFoundation.CFType"]
+fn.VTCompressionSessionCreate.arguments.5.generics = ["CoreFoundation.CFString.CFString", "CoreFoundation.CFType"]
+fn.VTCompressionSessionEncodeFrame.arguments.4.generics = ["CoreFoundation.CFString.CFString", "CoreFoundation.CFType"]
+fn.VTCompressionSessionEncodeFrameWithOutputHandler.arguments.4.generics = ["CoreFoundation.CFString.CFString", "CoreFoundation.CFType"]
+fn.VTCompressionSessionEncodeMultiImageFrame.arguments.4.generics = ["CoreFoundation.CFString.CFString", "CoreFoundation.CFType"]
+fn.VTCompressionSessionEncodeMultiImageFrameWithOutputHandler.arguments.4.generics = ["CoreFoundation.CFString.CFString", "CoreFoundation.CFType"]
+
+fn.VTDecompressionSessionCreate.arguments.2.generics = ["CoreFoundation.CFString.CFString", "CoreFoundation.CFType"]
+fn.VTDecompressionSessionCreate.arguments.3.generics = ["CoreFoundation.CFString.CFString", "CoreFoundation.CFType"]
+fn.VTDecompressionSessionDecodeFrameWithOptions.arguments.3.generics = ["CoreFoundation.CFString.CFString", "CoreFoundation.CFType"]
+fn.VTDecompressionSessionDecodeFrameWithOptionsAndOutputHandler.arguments.3.generics = ["CoreFoundation.CFString.CFString", "CoreFoundation.CFType"]
+
+fn.VTFrameSiloCreate.arguments.3.generics = ["CoreFoundation.CFString.CFString", "CoreFoundation.CFType"] # Reserved
+
+fn.VTMultiPassStorageCreate.arguments.3.generics = ["CoreFoundation.CFString.CFString", "CoreFoundation.CFType"]
+
+fn.VTCopyVideoEncoderList.arguments.0.generics = ["CoreFoundation.CFString.CFString", "CoreFoundation.CFType"]
+fn.VTCopyVideoEncoderList.arguments.1.generics = ["CoreFoundation.CFDictionary.CFDictionary<CoreFoundation.CFString.CFString, CoreFoundation.CFType>"]
+fn.VTCopySupportedPropertyDictionaryForEncoder.arguments.3.generics = ["CoreFoundation.CFString.CFString", "CoreFoundation.CFType"]
+fn.VTCopySupportedPropertyDictionaryForEncoder.arguments.5.generics = ["CoreFoundation.CFString.CFString", "CoreFoundation.CFType"]
+
+fn.VTCreateCGImageFromCVPixelBuffer.arguments.1.generics = ["CoreFoundation.CFString.CFString", "CoreFoundation.CFType"] # Pass NULL
+fn.VTCopyVideoDecoderExtensionProperties.arguments.1.generics = ["VideoToolbox.VTUtilities.VTExtensionPropertiesKey", "CoreFoundation.CFType"]
+fn.VTCopyRAWProcessorExtensionProperties.arguments.1.generics = ["VideoToolbox.VTUtilities.VTExtensionPropertiesKey", "CoreFoundation.CFType"]
+
+fn.VTRAWProcessingSessionCreate.arguments.2.generics = ["CoreFoundation.CFString.CFString", "CoreFoundation.CFType"]
+fn.VTRAWProcessingSessionCreate.arguments.3.generics = ["CoreFoundation.CFString.CFString", "CoreFoundation.CFType"]
+fn.VTRAWProcessingSessionProcessFrame.arguments.2.generics = ["CoreFoundation.CFString.CFString", "CoreFoundation.CFType"] # Pass NULL
+fn.VTRAWProcessingSessionCopyProcessingParameters.arguments.1.generics = ["CoreFoundation.CFDictionary.CFDictionary<CoreFoundation.CFString.CFString, CoreFoundation.CFType>"]
+fn.VTRAWProcessingSessionSetProcessingParameters.arguments.1.generics = ["CoreFoundation.CFString.CFString", "CoreFoundation.CFType"]
+
+fn.VTHDRPerFrameMetadataGenerationSessionCreate.arguments.2.generics = ["CoreFoundation.CFString.CFString", "CoreFoundation.CFType"]
+
+fn.VTMotionEstimationSessionCreate.arguments.1.generics = ["CoreFoundation.CFString.CFString", "CoreFoundation.CFType"]
+fn.VTMotionEstimationSessionCopySourcePixelBufferAttributes.arguments.1.generics = ["CoreFoundation.CFString.CFString", "CoreFoundation.CFType"]
+fn.VTMotionEstimationSessionEstimateMotionVectors.arguments.4.generics = ["CoreFoundation.CFString.CFString", "CoreFoundation.CFType"] # Future

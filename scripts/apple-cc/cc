@@ -1,0 +1,142 @@
+#!/usr/bin/env bash
+# MOON_CC cross-compilation wrapper for Apple SDK slices.
+# Note: `moon` resolves `ar` in `dirname($MOON_CC)`, so `scripts/apple-cc/ar` sits beside this script.
+#
+# Environment variables:
+#   OBJC2_TARGET     macos (default) | ios | ios-sim | visionos | visionos-sim | tvos | tvos-sim | watchos | watchos-sim | maccatalyst
+#                    Same variable scripts/prebuild.py reads for link flags.
+#   OBJC2_CC_TARGET  legacy override; used only when OBJC2_TARGET is unset
+#   OBJC2_CC_ARCH    arm64 | x86_64 (defaults to host `uname -m`)
+set -euo pipefail
+
+SCRIPT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
+REPO_ROOT="$(cd "${SCRIPT_DIR}/../.." && pwd)"
+SHIMS_DIR="${REPO_ROOT}/scripts/ios-shims"
+
+TARGET="${OBJC2_TARGET:-${OBJC2_CC_TARGET:-macos}}"
+HOST_ARCH="${OBJC2_CC_ARCH:-$(uname -m)}"
+
+EXTRA_FLAGS=()
+IS_CATALYST=0
+case "${TARGET}" in
+  macos|macosx)
+    SDK_NAME="macosx"
+    TRIPLE="${HOST_ARCH}-apple-macos11.0"
+    ;;
+  ios|iphoneos)
+    SDK_NAME="iphoneos"
+    TRIPLE="arm64-apple-ios17.0"
+    EXTRA_FLAGS+=("-isystem" "${SHIMS_DIR}")
+    ;;
+  ios-sim|iphonesimulator|ios-simulator)
+    SDK_NAME="iphonesimulator"
+    TRIPLE="${HOST_ARCH}-apple-ios17.0-simulator"
+    EXTRA_FLAGS+=("-isystem" "${SHIMS_DIR}")
+    ;;
+  visionos|xros)
+    SDK_NAME="xros"
+    TRIPLE="arm64-apple-xros2.0"
+    EXTRA_FLAGS+=("-isystem" "${SHIMS_DIR}")
+    ;;
+  visionos-sim|xrsimulator|visionos-simulator)
+    SDK_NAME="xrsimulator"
+    TRIPLE="${HOST_ARCH}-apple-xros2.0-simulator"
+    EXTRA_FLAGS+=("-isystem" "${SHIMS_DIR}")
+    ;;
+  tvos|appletvos)
+    SDK_NAME="appletvos"
+    TRIPLE="arm64-apple-tvos17.0"
+    EXTRA_FLAGS+=("-isystem" "${SHIMS_DIR}")
+    ;;
+  tvos-sim|appletvsimulator|tvos-simulator)
+    SDK_NAME="appletvsimulator"
+    TRIPLE="${HOST_ARCH}-apple-tvos17.0-simulator"
+    EXTRA_FLAGS+=("-isystem" "${SHIMS_DIR}")
+    ;;
+  watchos)
+    SDK_NAME="watchos"
+    TRIPLE="arm64_32-apple-watchos10.0"
+    EXTRA_FLAGS+=("-isystem" "${SHIMS_DIR}")
+    ;;
+  watchos-sim|watchsimulator|watchos-simulator)
+    SDK_NAME="watchsimulator"
+    TRIPLE="${HOST_ARCH}-apple-watchos10.0-simulator"
+    EXTRA_FLAGS+=("-isystem" "${SHIMS_DIR}")
+    ;;
+  maccatalyst|catalyst|macabi)
+    SDK_NAME="macosx"
+    TRIPLE="${HOST_ARCH}-apple-ios17.0-macabi"
+    IS_CATALYST=1
+    # macOS SDK headers (sys/vnode.h, sys/random.h) exist; only spawn.h needs a shim.
+    EXTRA_FLAGS+=("-isystem" "${REPO_ROOT}/scripts/catalyst-shims")
+    ;;
+  *)
+    echo "apple-cc: unknown OBJC2_TARGET='${TARGET}'" >&2
+    exit 1
+    ;;
+esac
+
+SDK_PATH="$(xcrun --sdk "${SDK_NAME}" --show-sdk-path)"
+DEV_FW_DIR=""
+if [[ -d "${SDK_PATH}/../../Library/Frameworks" ]]; then
+  DEV_FW_DIR="$(cd "${SDK_PATH}/../../Library/Frameworks" && pwd)"
+fi
+
+if [[ "${IS_CATALYST}" -eq 1 ]]; then
+  EXTRA_FLAGS+=(
+    "-isystem" "${SDK_PATH}/System/iOSSupport/usr/include"
+    "-iframework" "${SDK_PATH}/System/iOSSupport/System/Library/Frameworks"
+    "-F" "${SDK_PATH}/System/iOSSupport/System/Library/Frameworks"
+  )
+fi
+
+if [[ -n "${DEV_FW_DIR}" ]]; then
+  EXTRA_FLAGS+=("-F" "${DEV_FW_DIR}")
+fi
+
+framework_exists_in_sdk() {
+  local fw="$1"
+  local sys_dir="${SDK_PATH}/System/Library/Frameworks/${fw}.framework"
+  if [[ -f "${sys_dir}/${fw}.tbd" || -f "${sys_dir}/Versions/Current/${fw}.tbd" || -f "${sys_dir}/${fw}" ]]; then
+    return 0
+  fi
+  if [[ "${IS_CATALYST}" -eq 1 ]]; then
+    local cat_dir="${SDK_PATH}/System/iOSSupport/System/Library/Frameworks/${fw}.framework"
+    if [[ -f "${cat_dir}/${fw}.tbd" || -f "${cat_dir}/Versions/Current/${fw}.tbd" || -f "${cat_dir}/${fw}" ]]; then
+      return 0
+    fi
+  fi
+  if [[ -n "${DEV_FW_DIR}" ]]; then
+    local dev_dir="${DEV_FW_DIR}/${fw}.framework"
+    if [[ -f "${dev_dir}/${fw}.tbd" || -f "${dev_dir}/Versions/Current/${fw}.tbd" || -f "${dev_dir}/${fw}" ]]; then
+      return 0
+    fi
+  fi
+  return 1
+}
+
+FILTERED_ARGS=()
+skip_next=0
+for ((i = 1; i <= $#; i++)); do
+  if [[ "${skip_next}" -eq 1 ]]; then
+    skip_next=0
+    continue
+  fi
+  arg="${!i}"
+  if [[ "${arg}" == "-framework" && $((i + 1)) -le $# ]]; then
+    next_idx=$((i + 1))
+    fw_name="${!next_idx}"
+    if framework_exists_in_sdk "${fw_name}"; then
+      FILTERED_ARGS+=("-framework" "${fw_name}")
+    fi
+    skip_next=1
+    continue
+  fi
+  FILTERED_ARGS+=("${arg}")
+done
+
+exec xcrun --sdk "${SDK_NAME}" clang \
+  -target "${TRIPLE}" \
+  -isysroot "${SDK_PATH}" \
+  "${EXTRA_FLAGS[@]}" \
+  "${FILTERED_ARGS[@]}"

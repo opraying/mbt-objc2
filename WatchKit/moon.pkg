@@ -1,0 +1,22 @@
+// WatchKit. Failures on unported crates are expected.
+
+import {
+  "objc2/Objc2Runtime",
+  "objc2/Foundation",
+  "objc2/UIKit",
+  "objc2/HomeKit",
+  "objc2/Intents",
+  "objc2/CloudKit",
+  "objc2/SceneKit",
+  "objc2/HealthKit",
+  "objc2/CoreLocation",
+  "objc2/CoreFoundation",
+  "objc2/UserNotifications",
+  "moonbitlang/core/debug",
+}
+
+supported_targets = "native"
+
+options(
+  "native-stub": [ "watch-kit.generated.m" ],
+)
