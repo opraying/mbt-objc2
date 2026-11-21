@@ -1924,7 +1924,8 @@ static int emit_typedef_opaque(tu_ctx_t *ctx, CXCursor cursor) {
   }
   name = cx_dup(p_getCursorSpelling(cursor));
   if (name == NULL || name[0] == '\0' || name[0] == '_' ||
-      strncmp(name, "CF", 2) == 0 || strlen(name) > 200) {
+      strcmp(name, "CFTypeRef") == 0 || strcmp(name, "CFPropertyListRef") == 0 ||
+      strcmp(name, "CFAllocatorRef") == 0 || strlen(name) > 200) {
     free(name);
     return 1;
   }

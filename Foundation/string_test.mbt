@@ -278,7 +278,7 @@ test "copying: copy and copy_mutable" {
 test "string: toll_free_bridging" {
   let string = port_ns("foo")
   let cf_string = @Objc2Runtime.bridge_to_cf(string)
-  assert_eq(@CoreFoundation.cfstring_to_string(cf_string.raw()), "foo")
+  assert_eq(@Objc2Runtime.cfstring_to_string(cf_string.raw()), "foo")
   let back : @Foundation.NSString = need(
     @Objc2Runtime.bridge_from_cf(cf_string.raw()),
     "CFString as NSString",

@@ -100,7 +100,7 @@ test "CTLine string range, typographic bounds, carets, and CTRun inspection" {
     "attrs",
   )
   let text = need(@CoreFoundation.cfstring_from_string("Hello CoreText"), "text")
-  let attr_str : @Objc2Runtime.CFRetained[@CoreFoundation.CFType] = need(
+  let attr_str : @Objc2Runtime.CFRetained[@CoreFoundation.CFAttributedString] = need(
     @CoreFoundation.cf_attributed_string_create(
         @CoreFoundation.cf_null(),
         text.raw(),

@@ -11,12 +11,12 @@
 // port-status: accepted
 
 ///|
-fn port_str(s : String) -> @Objc2Runtime.CFRetained[@Objc2Runtime.CFType] {
+fn port_str(s : String) -> @Objc2Runtime.CFRetained[@CoreFoundation.CFString] {
   need(@CoreFoundation.cfstring_from_string(s), s)
 }
 
 ///|
-fn port_utf8_cf(utf8 : Bytes) -> @Objc2Runtime.CFRetained[@Objc2Runtime.CFType] {
+fn port_utf8_cf(utf8 : Bytes) -> @Objc2Runtime.CFRetained[@CoreFoundation.CFString] {
   need(
     @CoreFoundation.cf_string_create_with_bytes(
       @CoreFoundation.cf_null(),
@@ -29,13 +29,13 @@ fn port_utf8_cf(utf8 : Bytes) -> @Objc2Runtime.CFRetained[@Objc2Runtime.CFType] 
 }
 
 ///|
-fn port_to_string(cf : @Objc2Runtime.CFType) -> String {
+fn port_to_string(cf : @CoreFoundation.CFString) -> String {
   @CoreFoundation.cfstring_to_string(cf)
 }
 
 ///|
 /// Zero-filled scratch memory owned by a CFMutableData.
-fn port_scratch(size : Int) -> (@Objc2Runtime.CFRetained[@Objc2Runtime.CFType], @Objc2Runtime.Ptr) {
+fn port_scratch(size : Int) -> (@Objc2Runtime.CFRetained[@CoreFoundation.CFMutableData], @Objc2Runtime.Ptr) {
   let data = need(
     @CoreFoundation.cf_data_create_mutable(@CoreFoundation.cf_null(), 0L),
     "scratch")
@@ -55,7 +55,7 @@ fn port_le(v : Int64, n : Int) -> Bytes {
 
 ///|
 /// CFNumberCreate(theType, &value) where value is the given raw bytes.
-fn port_number(ty : Int64, raw : Bytes) -> @Objc2Runtime.CFRetained[@Objc2Runtime.CFType] {
+fn port_number(ty : Int64, raw : Bytes) -> @Objc2Runtime.CFRetained[@CoreFoundation.CFNumber] {
   let (buf, p) = port_scratch(16)
   @Objc2Runtime.ptr_write_bytes(p, raw)
   let n = need(
@@ -72,7 +72,7 @@ fn port_number(ty : Int64, raw : Bytes) -> @Objc2Runtime.CFRetained[@Objc2Runtim
 ///|
 /// CFNumberGetValue(theType) as raw bytes; None when CF reports a lossy
 /// conversion (objc2 as_* returning None).
-fn port_number_value(n : @Objc2Runtime.CFType, ty : Int64, size : Int) -> Bytes? {
+fn port_number_value(n : @CoreFoundation.CFNumber, ty : Int64, size : Int) -> Bytes? {
   // `void *valuePtr` is a caller buffer (`Bytes`).
   let buf = Bytes::make(16, b'\x00')
   let ok = @CoreFoundation.cf_number_get_value(n, ty, buf)
@@ -123,7 +123,7 @@ fn port_strip_slash(b : Bytes) -> Bytes {
 ///|
 /// objc2 CFURL::to_file_path (CFURLGetFileSystemRepresentation, resolve
 /// against base, PATH_MAX buffer).
-fn port_file_path(url : @Objc2Runtime.CFType) -> Bytes? {
+fn port_file_path(url : @CoreFoundation.CFURL) -> Bytes? {
   let buf = Bytes::make(1024, b'\x00')
   if @CoreFoundation.cfurl_get_file_system_representation(url, true, buf, 1024L) {
     Some(port_until_nul(buf))
@@ -134,13 +134,13 @@ fn port_file_path(url : @Objc2Runtime.CFType) -> Bytes? {
 
 ///|
 /// objc2 CFURL::from_file_path / from_directory_path.
-fn port_url_path(path : Bytes, dir? : Bool = false) -> @Objc2Runtime.CFRetained[@Objc2Runtime.CFType]? {
+fn port_url_path(path : Bytes, dir? : Bool = false) -> @Objc2Runtime.CFRetained[@CoreFoundation.CFURL]? {
   @CoreFoundation.cf_url_from_file_path(path, is_directory=dir)
 }
 
 ///|
 /// objc2 CFURL::path (CFURLCopyPath).
-fn port_url_copy_path(url : @Objc2Runtime.CFType) -> String? {
+fn port_url_copy_path(url : @CoreFoundation.CFURL) -> String? {
   match @CoreFoundation.cfurl_copy_path(url) {
     Some(s) => Some(port_to_string(s.raw()))
     None => None
@@ -149,7 +149,7 @@ fn port_url_copy_path(url : @Objc2Runtime.CFType) -> String? {
 
 ///|
 /// objc2 CFURL::file_system_path (CFURLCopyFileSystemPath).
-fn port_fs_path(url : @Objc2Runtime.CFType, style : Int64) -> String? {
+fn port_fs_path(url : @CoreFoundation.CFURL, style : Int64) -> String? {
   match
     @CoreFoundation.cfurl_copy_file_system_path(url, style) {
     Some(s) => Some(port_to_string(s.raw()))
@@ -159,25 +159,25 @@ fn port_fs_path(url : @Objc2Runtime.CFType, style : Int64) -> String? {
 
 ///|
 /// objc2 CFURL::from_str_unchecked (CFURLCreateWithBytes, UTF-8).
-fn port_url_unchecked(s : Bytes) -> @Objc2Runtime.CFRetained[@Objc2Runtime.CFType]? {
+fn port_url_unchecked(s : Bytes) -> @Objc2Runtime.CFRetained[@CoreFoundation.CFURL]? {
   @CoreFoundation.cfurl_create_with_bytes(
       @CoreFoundation.cf_null(),
       s,
       s.length().to_int64(),
       @CoreFoundation.kCFStringEncodingUTF8,
-      @CoreFoundation.cf_null(),
+      @CoreFoundation.null_cfurl(),
     )
 }
 
 ///|
-fn port_absolute(url : @Objc2Runtime.CFType) -> @Objc2Runtime.CFRetained[@Objc2Runtime.CFType] {
+fn port_absolute(url : @CoreFoundation.CFURL) -> @Objc2Runtime.CFRetained[@CoreFoundation.CFURL] {
   need(@CoreFoundation.cfurl_copy_absolute_url(url), "absolute url")
 }
 
 // ---------------------------------------------------------------- array.rs
 
 ///|
-fn port_dir_url(path : String) -> @Objc2Runtime.CFRetained[@Objc2Runtime.CFType] {
+fn port_dir_url(path : String) -> @Objc2Runtime.CFRetained[@CoreFoundation.CFURL] {
   need(
     @CoreFoundation.cfurl_create_with_file_system_path(
       @CoreFoundation.cf_null(),
@@ -195,7 +195,7 @@ const PORT_F32_442 : Int64 = 0x43DD0000L
 const PORT_F64_442 : Int64 = 0x407BA00000000000L
 
 ///|
-fn port_url_relative(path : Bytes, base : @Objc2Runtime.CFType) -> @Objc2Runtime.CFRetained[@Objc2Runtime.CFType] {
+fn port_url_relative(path : Bytes, base : @CoreFoundation.CFURL) -> @Objc2Runtime.CFRetained[@CoreFoundation.CFURL] {
   need(
     @CoreFoundation.cfurl_create_from_file_system_representation_relative_to_base(
       @CoreFoundation.cf_null(),
@@ -208,7 +208,7 @@ fn port_url_relative(path : Bytes, base : @Objc2Runtime.CFType) -> @Objc2Runtime
 }
 
 ///|
-fn port_uuid_filled(v : Byte) -> @Objc2Runtime.CFRetained[@Objc2Runtime.CFType] {
+fn port_uuid_filled(v : Byte) -> @Objc2Runtime.CFRetained[@CoreFoundation.CFUUID] {
   need(
     @CoreFoundation.cfuuid_create_from_uuid_bytes(
       @CoreFoundation.cf_null(),

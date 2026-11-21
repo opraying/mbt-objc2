@@ -207,7 +207,7 @@ test "CoreMIDI string constants" {
     "_apple-midi._udp",
   )
   match @CoreMIDI.k_midi_property_name() {
-    Some(cf) => assert_eq(@Objc2Runtime.cfstring_to_string(cf), "name")
+    Some(cf) => assert_eq(@CoreFoundation.cfstring_to_string(cf), "name")
     None => abort("kMIDIPropertyName")
   }
 }

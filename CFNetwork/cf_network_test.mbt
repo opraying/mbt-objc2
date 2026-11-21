@@ -21,7 +21,7 @@ fn[T] need(value : T?, what : String) -> T {
 }
 
 ///|
-fn cfstr(s : String) -> @Objc2Runtime.CFRetained[@Objc2Runtime.CFType] {
+fn cfstr(s : String) -> @Objc2Runtime.CFRetained[@CoreFoundation.CFString] {
   need(@CoreFoundation.cfstring_from_string(s), "cfstring")
 }
 
@@ -136,7 +136,7 @@ test "CFHTTPMessage request build, serialize, and parse back" {
     "all headers",
   )
   let x = need(@CoreFoundation.cf_dictionary_get(headers.raw(), cfstr("X-Moon").raw()), "X-Moon")
-  assert_eq(@CoreFoundation.cfstring_to_string(x), "bit")
+  assert_eq(@Objc2Runtime.cfstring_to_string(x), "bit")
   let pbody = need(
     @CFNetwork.cfhttp_message_copy_body(parsed.raw()),
     "parsed body",
@@ -233,7 +233,7 @@ test "CFNetService accessors and TXT record round-trip" {
   )
   assert_eq(@CoreFoundation.cf_dictionary_count(back.raw()), 1L)
   let v = need(@CoreFoundation.cf_dictionary_get(back.raw(), cfstr("path").raw()), "path")
-  assert_eq(@CoreFoundation.cf_data_to_bytes(v), b"/index.html")
+  assert_eq(@CoreFoundation.cf_data_to_bytes(@CoreFoundation.CFData::from_cftype(v)), b"/index.html")
 }
 
 ///|
@@ -248,7 +248,7 @@ test "CFNetworkCopyProxiesForURL with empty settings is direct" {
   let first = need(@CoreFoundation.cf_array_get_value(proxies.raw(), 0L), "proxy[0]")
   let ty = need(
     @CoreFoundation.cf_dictionary_get(
-      first,
+      @CoreFoundation.CFDictionary::from_cftype(first),
       need(@CFNetwork.k_cf_proxy_type_key(), "kCFProxyTypeKey"),
     ),
     "type",
@@ -300,7 +300,9 @@ test "CFHost blocking resolution of localhost yields loopback addresses" {
   // Each entry is a CFData sockaddr: AF_INET 127.0.0.1 or AF_INET6 ::1.
   let mut loopback = false
   for i in 0L..<n {
-    let sa = @CoreFoundation.cf_data_to_bytes(need(@CoreFoundation.cf_array_get_value(addrs, i), "addr"))
+    let sa = @CoreFoundation.cf_data_to_bytes(
+      @CoreFoundation.CFData::from_cftype(need(@CoreFoundation.cf_array_get_value(addrs, i), "addr")),
+    )
     let family = sa[1].to_int()
     if family == 2 && sa.length() >= 8 {
       // sockaddr_in: len, family, port(2), addr(4)

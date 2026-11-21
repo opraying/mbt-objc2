@@ -331,6 +331,15 @@ pub fn add_cf_receiver_methods(
     }
     let line_doc = doc.copy()
     doc.clear()
+    // A direct `pub extern "C" fn` binding forwards like a `pub fn`.
+    let line = match parse_pub_extern(line) {
+      Some((name, params, tail)) =>
+        match tail.split_once(" = ") {
+          Some((ret, _)) => "pub fn \{name}(\{params})\{ret.to_owned()} {"
+          None => line
+        }
+      None => line
+    }
     if !line.has_prefix("pub fn") {
       continue
     }
@@ -434,4 +443,205 @@ pub fn add_cf_receiver_methods(
   } else {
     "\{text}\{added.to_string()}"
   }
+}
+
+///|
+fn is_cftype_param_ty(ty : String) -> Bool {
+  ty == "CFType" || ty == "@Objc2Runtime.CFType"
+}
+
+///|
+/// CoreFoundation types with a `CFMutable…` subtype (`CoreFoundation/upcast.mbt`
+/// defines `AsCFArray`, … for both).
+let cf_mutable_bases : Array[String] = [
+  "Array", "Bag", "Set", "Data", "String", "BitVector", "Dictionary", "CharacterSet",
+  "AttributedString",
+]
+
+///|
+/// `(bound, conversion method)` for a parameter type the CF passes generalize.
+fn cf_param_bound(ty : String) -> (String, String)? {
+  if is_cftype_param_ty(ty) {
+    return Some(("@Objc2Runtime.IsCFType", "as_cftype"))
+  }
+  let (q, bare) = if ty.has_prefix("@CoreFoundation.") {
+    ("@CoreFoundation.", ty["@CoreFoundation.".length():].to_owned())
+  } else {
+    ("", ty)
+  }
+  if bare.has_prefix("CF") && cf_mutable_bases.contains(bare[2:].to_owned()) {
+    Some(("\{q}As\{bare}", "as_\{bare.to_lower()}"))
+  } else {
+    None
+  }
+}
+
+///|
+/// Rewritten header plus re-binding lines when the `pub fn` header has a
+/// non-optional `CFType` parameter (not `self`).
+fn cftype_header(line : String) -> String? {
+  if !line.contains("CF") {
+    return None
+  }
+  let h = match parse_fn_header(line) {
+    None => return None
+    Some(h) => h
+  }
+  let taken = tparam_names(h.tparams)
+  let bounds : Array[String] = []
+  let params : Array[String] = []
+  let lets : Array[String] = []
+  for p in h.params {
+    match split_param(p) {
+      Some((name, ty)) if name != "self" && cf_param_bound(ty) is Some(_) => {
+        let (bound, conv) = cf_param_bound(ty).unwrap()
+        let tv = fresh_tparam(taken)
+        bounds.push("\{tv} : \{bound}")
+        params.push("\{name} : \{tv}")
+        lets.push("  let \{name} = \{name}.\{conv}()")
+      }
+      _ => params.push(p)
+    }
+  }
+  if bounds.is_empty() {
+    return None
+  }
+  let tp = if h.tparams.is_empty() {
+    bounds.join(", ")
+  } else {
+    "\{h.tparams}, \{bounds.join(", ")}"
+  }
+  Some(
+    "\{h.kw}[\{tp}] \{h.name}(\{params.join(", ")})\{h.tail}\n\{lets.join("\n")}",
+  )
+}
+
+///|
+/// `pub extern "C" fn name(params) -> R = "sym"` split into
+/// `(name, params, ret_tail_before_eq)`; `None` for other lines.
+fn parse_pub_extern(line : String) -> (String, String, String)? {
+  let pre = "pub extern \"C\" fn "
+  if !line.has_prefix(pre) {
+    return None
+  }
+  let rest = line[pre.length():].to_owned()
+  let (name, after) = match rest.split_once("(") {
+    None => return None
+    Some((a, b)) => (a.to_owned(), b.to_owned())
+  }
+  if !is_plain_ident(name) {
+    return None
+  }
+  // Find the matching close paren of the parameter list.
+  let chars = after.to_array()
+  let mut depth = 1
+  let mut i = 0
+  while i < chars.length() {
+    let c = chars[i]
+    if c == '(' || c == '[' {
+      depth = depth + 1
+    } else if c == ')' || c == ']' {
+      depth = depth - 1
+      if depth == 0 {
+        break
+      }
+    }
+    i = i + 1
+  }
+  if i >= chars.length() {
+    return None
+  }
+  let params = chars_slice(chars, 0, i)
+  let tail = chars_slice(chars, i + 1, chars.length())
+  Some((name, params, tail))
+}
+
+///|
+/// Non-optional `CFType` parameters of emitted `pub fn`s (and `pub extern
+/// "C" fn`s, which get a private extern plus a `pub fn` wrapper) become
+/// type parameters bounded by `@Objc2Runtime.IsCFType`, so every typed CF
+/// value (`CFString`, `CGImage`, `CVPixelBuffer`, …) passes where C takes
+/// a `CFTypeRef` (`cf_get_type_id(s)`, `cf_equal(a, b)`) without
+/// `as_cftype()`. `CFType?` stays (a bare `None` would leave the type
+/// parameter unresolved).
+pub fn rewrite_cftype_params(text : String) -> String {
+  if !text.contains("CF") {
+    return text
+  }
+  let lines = text.split("\n").map(fn(s) { s.to_owned() }).collect()
+  let out : Array[String] = []
+  for k, line in lines {
+    match cftype_header(line) {
+      Some(s) => {
+        out.push(s)
+        continue
+      }
+      None => ()
+    }
+    match parse_pub_extern(line) {
+      None => out.push(line)
+      Some((name, params, tail)) => {
+        let ps = split_top_commas(params)
+        let has_cf = ps.iter().any(fn(p) {
+          match split_param(p) {
+            Some((n, ty)) => n != "self" && cf_param_bound(ty) is Some(_)
+            None => false
+          }
+        })
+        let ret = match tail.split_once(" = ") {
+          Some((r, _)) => r.trim().to_owned()
+          None => ""
+        }
+        if !has_cf || ps.iter().any(fn(p) { split_param(p) is None }) {
+          out.push(line)
+          continue
+        }
+        // Move the doc block above (and any attributes) to the wrapper.
+        let docs : Array[String] = []
+        let mut j = out.length() - 1
+        let attrs : Array[String] = []
+        while j >= 0 && out[j].has_prefix("#") {
+          attrs.push(out[j])
+          j = j - 1
+        }
+        while j >= 0 && out[j].has_prefix("///") && out[j] != "///|" {
+          docs.push(out[j])
+          j = j - 1
+        }
+        if docs.length() > 0 {
+          // Drop the docs from `out`, keep the attributes.
+          for _ in 0..<(docs.length() + attrs.length()) {
+            out.pop() |> ignore
+          }
+          attrs.rev_in_place()
+          for a in attrs {
+            out.push(a)
+          }
+          docs.rev_in_place()
+        }
+        let inner = "objc2_cfp_\{name}"
+        out.push("extern \"C\" fn \{inner}(\{params})\{tail}")
+        out.push("")
+        out.push("///|")
+        for d in docs {
+          out.push(d)
+        }
+        let args = ps.map(fn(p) {
+          match split_param(p) {
+            Some((n, _)) => n
+            None => p
+          }
+        })
+        let ret_s = if ret.is_empty() { "" } else { " \{ret}" }
+        match cftype_header("pub fn \{name}(\{params})\{ret_s} {") {
+          Some(h) => out.push(h)
+          None => out.push("pub fn \{name}(\{params})\{ret_s} {")
+        }
+        out.push("  \{inner}(\{args.join(", ")})")
+        out.push("}")
+        ignore(k)
+      }
+    }
+  }
+  out.join("\n")
 }

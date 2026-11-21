@@ -2,7 +2,7 @@
 test "scalar extern constants and trailing scalar out runs" {
   let out = emit(parse_header_file("Objc2Tools/testdata/ScalarOut.h").unwrap(), "so.generated.m").unwrap()
   // `Boolean *` is a truth-value out, not a C string.
-  inspect(out.mbt.contains("pub fn cf_host_get_addressing(the_host : CFType) -> (CFType, Bool)"), content="true")
+  inspect(out.mbt.contains("pub fn cf_host_get_addressing(the_host : @Objc2Runtime.CFHost) -> (@Objc2Runtime.CFArray, Bool)"), content="true")
   // Two trailing plain scalar pointers: results.
   inspect(out.mbt.contains("pub fn eagl_get_version() -> (UInt, UInt)"), content="true")
   // Sizes and single pointers stay caller buffers.

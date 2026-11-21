@@ -16,7 +16,7 @@ fn[T] need(value : T?, what : String) -> T {
 }
 
 ///|
-fn cf_str(cf : @Objc2Runtime.CFType?, what : String) -> String {
+fn cf_str(cf : @CoreFoundation.CFString?, what : String) -> String {
   @CoreFoundation.cfstring_to_string(need(cf, what))
 }
 
@@ -97,7 +97,9 @@ test "MACaptionAppearance languages and profiles" {
   assert_true(@CoreFoundation.cfstring_length(active.raw()) > 0L)
   let first = need(@CoreFoundation.cf_array_get_value(ids.raw(), 0L), "profile 0")
   let name = need(
-    @MediaAccessibility.ma_caption_appearance_copy_profile_name(first),
+    @MediaAccessibility.ma_caption_appearance_copy_profile_name(
+      @CoreFoundation.CFString::from_cftype(first),
+    ),
     "MACaptionAppearanceCopyProfileName",
   )
   assert_true(@CoreFoundation.cfstring_length(name.raw()) > 0L)

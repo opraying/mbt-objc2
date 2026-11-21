@@ -68,7 +68,7 @@ test "non-const struct pointer: zeroed local, tuple result via TLS lanes" {
   // Status return + out struct: `(Bool, (x, y, w, h))`.
   inspect(
     out.mbt.contains(
-      "pub fn cg_rect_make_with_dictionary_representation(dict : CFType?) -> (Bool, @CoreFoundation.CGRect) {",
+      "pub fn cg_rect_make_with_dictionary_representation(dict : @Objc2Runtime.CFDictionary?) -> (Bool, @CoreFoundation.CGRect) {",
     ),
     content="true",
   )
@@ -126,11 +126,11 @@ test "nullable CF arguments take an Option; allocators stay CFType" {
   let out = sp_out()
   inspect(
     out.mbt.contains(
-      "pub fn cf_copy_maybe(allocator : CFType, s : CFType?, other : CFType) -> @Objc2Runtime.CFRetained[CFType]? {",
+      "pub fn cf_copy_maybe(allocator : CFType, s : @Objc2Runtime.CFString?, other : @Objc2Runtime.CFString) -> @Objc2Runtime.CFRetained[@Objc2Runtime.CFString]? {",
     ),
     content="true",
   )
-  inspect(out.mbt.contains("None => @Objc2Runtime.null_cftype()"), content="true")
+  inspect(out.mbt.contains("None => @Objc2Runtime.null_cfstring()"), content="true")
   inspect(
     out.mbt.contains("pub fn cg_color_maybe(color : @Objc2Runtime.CGColor?) -> Unit {"),
     content="true",

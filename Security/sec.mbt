@@ -115,7 +115,9 @@ pub fn sec_policy_ssl(
 
 ///|
 /// Copy the property dictionary (`CFDictionaryRef`) of a `SecPolicy` into a
-/// GC-managed `CFRetained[CFType]` (`SecPolicyCopyProperties`).
-pub fn sec_policy_properties(policy : SecPolicy) -> CFRetained[CFType]? {
+/// GC-managed `CFRetained[CFDictionary]` (`SecPolicyCopyProperties`).
+pub fn sec_policy_properties(
+  policy : SecPolicy,
+) -> CFRetained[@CoreFoundation.CFDictionary]? {
   sec_policy_copy_properties(policy)
 }

@@ -110,3 +110,33 @@ test "add_cf_receiver_methods: method forms for owned CF opaques" {
     ),
   )
 }
+
+///|
+test "rewrite_cftype_params: CFType and CF base types take any matching CF value" {
+  let text =
+    #|pub fn cf_get_type_id(cf : CFType) -> UInt64 {
+    #|  objc2_ffi_cf_get_type_id(cf)
+    #|}
+    #|///|
+    #|/// Length.
+    #|#borrow(the_string)
+    #|pub extern "C" fn cf_string_get_length(the_string : @CoreFoundation.CFString) -> Int64 = "CFStringGetLength"
+    #|pub fn f(x : CFType?, self : CFType) -> Unit {
+    #|}
+  let out = rewrite_cftype_params(text)
+  inspect(
+    out.contains("pub fn[S : @Objc2Runtime.IsCFType] cf_get_type_id(cf : S) -> UInt64 {\n  let cf = cf.as_cftype()"),
+    content="true",
+  )
+  // Externs become a private extern plus a generic wrapper carrying the docs.
+  inspect(
+    out.contains("#borrow(the_string)\nextern \"C\" fn objc2_cfp_cf_string_get_length(the_string : @CoreFoundation.CFString) -> Int64 = \"CFStringGetLength\""),
+    content="true",
+  )
+  inspect(
+    out.contains("/// Length.\npub fn[S : @CoreFoundation.AsCFString] cf_string_get_length(the_string : S) -> Int64 {\n  let the_string = the_string.as_cfstring()\n  objc2_cfp_cf_string_get_length(the_string)\n}"),
+    content="true",
+  )
+  // Optional and self parameters stay.
+  inspect(out.contains("pub fn f(x : CFType?, self : CFType) -> Unit {"), content="true")
+}

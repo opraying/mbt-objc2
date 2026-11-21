@@ -15,7 +15,7 @@ fn[T] need(value : T?, what : String) -> T {
 }
 
 ///|
-fn named(name : @CoreFoundation.CFType?) -> @Objc2Runtime.CFRetained[
+fn named(name : @CoreFoundation.CFString?) -> @Objc2Runtime.CFRetained[
   @ColorSync.ColorSyncProfile,
 ] {
   need(
@@ -111,7 +111,7 @@ test "mutable profile copy: set, copy, contains, and remove a tag" {
   let mut found = false
   for i in 0L..<@CoreFoundation.cf_array_count(sigs.raw()) {
     let s = need(@CoreFoundation.cf_array_get_value(sigs.raw(), i), "sig[i]")
-    if @CoreFoundation.cfstring_to_string(s) == "mbt0" {
+    if @Objc2Runtime.cfstring_to_string(s) == "mbt0" {
       found = true
     }
   }
@@ -134,16 +134,16 @@ test "ColorSyncTransformCreate keeps its profile sequence" {
   let src = need(
     @CoreFoundation.cf_dictionary_from_pairs([
       (key_profile, srgb.raw().as_cftype()),
-      (key_intent, need(@ColorSync.k_color_sync_rendering_intent_perceptual(), "perc")),
-      (key_tag, need(@ColorSync.k_color_sync_transform_device_to_pcs(), "d2p")),
+      (key_intent, need(@ColorSync.k_color_sync_rendering_intent_perceptual(), "perc").as_cftype()),
+      (key_tag, need(@ColorSync.k_color_sync_transform_device_to_pcs(), "d2p").as_cftype()),
     ]),
     "src dict",
   )
   let dst = need(
     @CoreFoundation.cf_dictionary_from_pairs([
       (key_profile, p3.raw().as_cftype()),
-      (key_intent, need(@ColorSync.k_color_sync_rendering_intent_perceptual(), "perc")),
-      (key_tag, need(@ColorSync.k_color_sync_transform_pcs_to_device(), "p2d")),
+      (key_intent, need(@ColorSync.k_color_sync_rendering_intent_perceptual(), "perc").as_cftype()),
+      (key_tag, need(@ColorSync.k_color_sync_transform_pcs_to_device(), "p2d").as_cftype()),
     ]),
     "dst dict",
   )

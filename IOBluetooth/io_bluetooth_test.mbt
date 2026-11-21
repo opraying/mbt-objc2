@@ -103,12 +103,12 @@ test "IOBluetoothSDPDataElement typed values" {
 test "OBEX headers serialise to bytes and parse back" {
   let dict = need(@CoreFoundation.cf_mutable_dictionary(), "dict")
   let name = need(@CoreFoundation.cf_string_from_utf8(ascii("photo.jpg")), "name")
-  assert_eq(@IOBluetooth.obex_add_name_header(name.raw(), dict.as_cftype()), 0)
-  assert_eq(@IOBluetooth.obex_add_count_header(3, dict.as_cftype()), 0)
-  assert_eq(@IOBluetooth.obex_add_length_header(1024, dict.as_cftype()), 0)
-  assert_eq(@CoreFoundation.cf_dictionary_count(dict.as_cftype()), 3L)
+  assert_eq(@IOBluetooth.obex_add_name_header(name.raw(), dict.raw()), 0)
+  assert_eq(@IOBluetooth.obex_add_count_header(3, dict.raw()), 0)
+  assert_eq(@IOBluetooth.obex_add_length_header(1024, dict.raw()), 0)
+  assert_eq(@CoreFoundation.cf_dictionary_count(dict.raw()), 3L)
 
-  let raw = @IOBluetooth.obex_headers_to_bytes(dict.as_cftype())
+  let raw = @IOBluetooth.obex_headers_to_bytes(dict.raw())
   assert_false(@Objc2Runtime.cftype_is_null(raw))
   let bytes = @CoreFoundation.cf_data_to_bytes(raw)
   // Count (0xC0) and Length (0xC3) are 4-byte headers: 5 bytes each; Name
@@ -124,16 +124,20 @@ test "OBEX headers serialise to bytes and parse back" {
   let key_count = need(@IOBluetooth.k_obex_header_id_key_count(), "kOBEXHeaderIDKeyCount")
   let key_len = need(@IOBluetooth.k_obex_header_id_key_length(), "kOBEXHeaderIDKeyLength")
   assert_eq(
-    @CoreFoundation.cfstring_to_string(need(@CoreFoundation.cf_dictionary_get(parsed, key_name), "name")),
+    @Objc2Runtime.cfstring_to_string(need(@CoreFoundation.cf_dictionary_get(parsed, key_name), "name")),
     "photo.jpg",
   )
   // 4-byte headers come back as host-order (little-endian) CFData.
   assert_eq(
-    @CoreFoundation.cf_data_to_bytes(need(@CoreFoundation.cf_dictionary_get(parsed, key_count), "count")),
+    @CoreFoundation.cf_data_to_bytes(
+      @CoreFoundation.CFData::from_cftype(need(@CoreFoundation.cf_dictionary_get(parsed, key_count), "count")),
+    ),
     b"\x03\x00\x00\x00",
   )
   assert_eq(
-    @CoreFoundation.cf_data_to_bytes(need(@CoreFoundation.cf_dictionary_get(parsed, key_len), "length")),
+    @CoreFoundation.cf_data_to_bytes(
+      @CoreFoundation.CFData::from_cftype(need(@CoreFoundation.cf_dictionary_get(parsed, key_len), "length")),
+    ),
     b"\x00\x04\x00\x00",
   )
   @CoreFoundation.cf_release_now(parsed)

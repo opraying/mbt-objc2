@@ -30,12 +30,12 @@ test "integer Ref handles are Int32; XRef * outs are typed results" {
     ),
   )
   assert_true(
-    out.mbt.contains("pub fn midi_client_create_status(name : CFType) -> (Int32, UInt) {"),
+    out.mbt.contains("pub fn midi_client_create_status(name : @Objc2Runtime.CFString) -> (Int32, UInt) {"),
   )
   // Leading status of a scalar-out tuple: raise, return the rest.
   assert_true(
     out.mbt.contains(
-      "pub fn midi_client_create(name : CFType) -> UInt raise @Objc2Runtime.StatusError {",
+      "pub fn midi_client_create(name : @Objc2Runtime.CFString) -> UInt raise @Objc2Runtime.StatusError {",
     ),
   )
   assert_true(out.c.contains("objc2_struct_scalar_u32 out_client;"))
@@ -66,7 +66,7 @@ test "void * data buffers are Bytes; void *…Out in Copy is a CF result" {
     ),
   )
   assert_true(
-    out.mbt.contains("vt_session_copy_property(session : CFType, key : CFType) -> CFType"),
+    out.mbt.contains("vt_session_copy_property(session : CFType, key : @Objc2Runtime.CFString) -> CFType"),
   )
   // CF collection values keep CFType.
   assert_true(out.mbt.contains("cf_array_append_value(array : CFType, value : CFType)"))
@@ -104,8 +104,8 @@ test "id<P>, object typedefs, init-family id, CF refs in methods" {
       "pub fn Thing::init_with_device_type(self : Thing, device : MTLDevice, type_ : NSString) -> Thing? {",
     ),
   )
-  assert_true(out.mbt.contains("pub fn Thing::color_matrix(self : Thing) -> @Objc2Runtime.CFType {"))
-  assert_true(out.mbt.contains("pub fn Thing::thing_with_uuid(uuid : @Objc2Runtime.CFType) -> Thing? {"))
+  assert_true(out.mbt.contains("pub fn Thing::color_matrix(self : Thing) -> @Objc2Runtime.CFString {"))
+  assert_true(out.mbt.contains("pub fn Thing::thing_with_uuid(uuid : @Objc2Runtime.CFUUID) -> Thing? {"))
 }
 
 ///|

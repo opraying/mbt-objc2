@@ -35,20 +35,19 @@ test "array: correct_retain_count" {
   // CFRetained::raw() hands out an autoreleased +1 and the test thread never
   // drains a pool, so absolute counts drift; take each raw handle once and
   // assert the same transitions as objc2 as deltas from that baseline.
-  let rc = @CoreFoundation.cf_get_retain_count
   let s0 = port_str("some long string that doesn't get small-string optimized")
   let s1 = port_str(
     "another long string that doesn't get small-string optimized",
   )
   let r0 = s0.raw()
   let r1 = s1.raw()
-  let base0 = rc(r0)
-  let base1 = rc(r1)
+  let base0 = @CoreFoundation.cf_get_retain_count(r0)
+  let base1 = @CoreFoundation.cf_get_retain_count(r1)
   let array = need(@CoreFoundation.cf_array_from_values([r0, r1]), "array")
   let arr = array.raw()
-  let arr_base = rc(arr)
+  let arr_base = @CoreFoundation.cf_get_retain_count(arr)
   let count = fn(i : Int64) {
-    rc(need(@CoreFoundation.cf_array_get_value(arr, i), "elem"))
+    @CoreFoundation.cf_get_retain_count(need(@CoreFoundation.cf_array_get_value(arr, i), "elem"))
   }
   // Creating array retains elements.
   assert_eq(count(0L), base0 + 1L)
@@ -60,7 +59,7 @@ test "array: correct_retain_count" {
   assert_eq(count(1L), base1)
   // Retaining array doesn't affect retain count of elements.
   let array2 = @CoreFoundation.cf_retain(arr)
-  assert_eq(rc(arr), arr_base + 1L)
+  assert_eq(@CoreFoundation.cf_get_retain_count(arr), arr_base + 1L)
   assert_eq(count(0L), base0)
   assert_eq(count(1L), base1)
   // Using retaining API changes retain count.
@@ -69,7 +68,7 @@ test "array: correct_retain_count" {
   got.release_now()
   assert_eq(count(0L), base0)
   @CoreFoundation.cf_release(array2)
-  assert_eq(rc(arr), arr_base)
+  assert_eq(@CoreFoundation.cf_get_retain_count(arr), arr_base)
   array.release_now()
 }
 
@@ -84,7 +83,7 @@ test "array: iter" {
   let got : Array[String] = []
   for i in 0L..<@CoreFoundation.cf_array_count(array.raw()) {
     let v = need(@CoreFoundation.cf_array_get_retained(array.raw(), i), "v")
-    got.push(port_to_string(v.raw()))
+    got.push(port_to_string(@CoreFoundation.CFString::from_cftype(v.raw())))
     v.release_now()
   }
   assert_eq(got, ["a", "b", "a"])
@@ -110,8 +109,8 @@ test "array: iter_fused" {
   )
   let v0 = need(@CoreFoundation.cf_array_get_retained(array.raw(), 0L), "0")
   let v1 = need(@CoreFoundation.cf_array_get_retained(array.raw(), 1L), "1")
-  assert_true(v0 == s1)
-  assert_true(v1 == s2)
+  assert_true(v0 == s1.cast_unchecked())
+  assert_true(v1 == s2.cast_unchecked())
   for _ in 0..<7 {
     assert_true(@CoreFoundation.cf_array_get_retained(array.raw(), 2L) is None)
     assert_true(@CoreFoundation.cf_array_get_value(array.raw(), 2L) is None)
@@ -139,7 +138,9 @@ test "array: mutate" {
   let got : Array[String] = []
   for i in 0L..<3L {
     got.push(
-      port_to_string(need(@CoreFoundation.cf_array_get_value(array.raw(), i), "v")),
+      port_to_string(
+        @CoreFoundation.CFString::from_cftype(need(@CoreFoundation.cf_array_get_value(array.raw(), i), "v")),
+      ),
     )
   }
   assert_eq(got, ["a", "b", "c"])

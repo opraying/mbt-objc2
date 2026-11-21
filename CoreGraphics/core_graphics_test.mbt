@@ -80,7 +80,7 @@ test "single-call cg_rect_intersection and CGMutablePath triangle bounding box" 
 ///|
 test "CFRetained CGBitmapContext offscreen draw and CGImage snapshot" {
   let srgb_name = need(@CoreGraphics.k_cg_color_space_srgb(), "kCGColorSpaceSRGB")
-  assert_true(@Objc2Runtime.cfstring_to_string(srgb_name).length() > 0)
+  assert_true(@CoreFoundation.cfstring_to_string(srgb_name).length() > 0)
 
   let ctx = need(@CoreGraphics.cg_bitmap_context_rgba8(32, 16), "bitmap ctx")
   let fill = need(@CoreGraphics.cg_color_srgb(0.2, 0.4, 0.8, 1.0), "srgb")

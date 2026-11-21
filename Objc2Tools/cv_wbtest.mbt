@@ -113,7 +113,7 @@ test "CoreVideo generated C/.mbt/native-stub goldens" {
     Some(_) => {
       let golden_mbt = read_utf8_file("CoreVideo/cv.generated.mbt").unwrap()
       inspect(
-        golden_mbt.contains("fn cv_metal_texture_cache_create"),
+        golden_mbt.contains("cv_metal_texture_cache_create("),
         content="true",
       )
       inspect(golden_mbt.contains("pub struct NSString"), content="false")

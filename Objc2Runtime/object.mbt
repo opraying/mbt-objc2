@@ -504,14 +504,24 @@ pub type CFType
 pub extern "C" fn null_cftype() -> CFType = "objc2_null_object"
 
 ///|
-/// `true` if `p` is NULL.
 #borrow(p)
-pub extern "C" fn cftype_is_null(p : CFType) -> Bool = "objc2_is_null"
+extern "C" fn objc2_ffi_cftype_is_null(p : CFType) -> Bool = "objc2_is_null"
+
+///|
+/// `true` if `p` is NULL.
+pub fn[C : IsCFType] cftype_is_null(p : C) -> Bool {
+  objc2_ffi_cftype_is_null(p.as_cftype())
+}
+
+///|
+#borrow(p)
+extern "C" fn objc2_ffi_cftype_as_ptr(p : CFType) -> Ptr = "objc2_assume_object"
 
 ///|
 /// Reinterpret a `CFType` as a raw `Ptr` (no retain).
-#borrow(p)
-pub extern "C" fn cftype_as_ptr(p : CFType) -> Ptr = "objc2_assume_object"
+pub fn[C : IsCFType] cftype_as_ptr(p : C) -> Ptr {
+  objc2_ffi_cftype_as_ptr(p.as_cftype())
+}
 
 ///|
 /// Reinterpret a raw `Ptr` as a `CFType` (no retain).
@@ -542,22 +552,37 @@ pub fn adopt_cftype(p : CFType) -> CFType? {
 }
 
 ///|
+#borrow(a, b)
+extern "C" fn objc2_ffi_cf_equal(a : CFType, b : CFType) -> Bool = "objc2_cf_equal"
+
+///|
 /// CoreFoundation `CFEqual(a, b)`. Null-safe: two NULLs are equal, NULL and
 /// non-NULL are not. Runs with the MoonBit lock released.
-#borrow(a, b)
-pub extern "C" fn cf_equal(a : CFType, b : CFType) -> Bool = "objc2_cf_equal"
+pub fn[C : IsCFType, C2 : IsCFType] cf_equal(a : C, b : C2) -> Bool {
+  objc2_ffi_cf_equal(a.as_cftype(), b.as_cftype())
+}
+
+///|
+#borrow(cf)
+extern "C" fn objc2_ffi_cf_hash(cf : CFType) -> UInt64 = "objc2_cf_hash"
 
 ///|
 /// CoreFoundation `CFHash(cf)` (`0` for NULL). Consistent with `cf_equal`:
 /// values that are `CFEqual` hash the same.
+pub fn[C : IsCFType] cf_hash(cf : C) -> UInt64 {
+  objc2_ffi_cf_hash(cf.as_cftype())
+}
+
+///|
 #borrow(cf)
-pub extern "C" fn cf_hash(cf : CFType) -> UInt64 = "objc2_cf_hash"
+extern "C" fn objc2_ffi_cf_description(cf : CFType) -> String = "objc2_cf_description"
 
 ///|
 /// CoreFoundation `CFCopyDescription(cf)` converted to a MoonBit `String`
 /// (empty for NULL), e.g. `<CFString 0x… [0x…]>{contents = "abc"}`.
-#borrow(cf)
-pub extern "C" fn cf_description(cf : CFType) -> String = "objc2_cf_description"
+pub fn[C : IsCFType] cf_description(cf : C) -> String {
+  objc2_ffi_cf_description(cf.as_cftype())
+}
 
 ///|
 /// `CFRelease(cf)` (no-op for NULL). Prefer `CFRetained[T]`, which releases
@@ -699,6 +724,18 @@ pub fn[T : IsCFType, R] CFRetained::with_raw(
 /// already called).
 pub fn[T] CFRetained::as_cftype(self : CFRetained[T]) -> CFType {
   objc2_cf_box_raw(self.box)
+}
+
+///|
+/// The same owned reference viewed as another CF type, without a check
+/// (`CFRetained[CFMutableString]` → `CFRetained[CFString]`,
+/// `CFRetained[CFType]` → `CFRetained[CFString]` for a known string).
+/// objc2 `CFRetained::cast_unchecked`. Use `try_from_cftype` on the raw
+/// handle for a checked view.
+pub fn[T, U : IsCFType] CFRetained::cast_unchecked(
+  self : CFRetained[T],
+) -> CFRetained[U] {
+  { box: self.box, raw_ty: U::from_cftype(objc2_cf_box_peek(self.box)) }
 }
 
 ///|
@@ -3281,10 +3318,15 @@ pub fn target_simulator() -> Bool {
 }
 
 ///|
+#borrow(cf, type_id_fn)
+extern "C" fn objc2_ffi_cf_is_type(cf : CFType, type_id_fn : Bytes) -> Bool = "objc2_cf_is_type"
+
+///|
 /// `CFGetTypeID(cf) == <type_id_fn>()` (`b"CGColorGetTypeID"`), the type-ID
 /// function resolved by name. Backs the generated `T::try_from_cftype(cf)`.
-#borrow(cf, type_id_fn)
-pub extern "C" fn cf_is_type(cf : CFType, type_id_fn : Bytes) -> Bool = "objc2_cf_is_type"
+pub fn[C : IsCFType] cf_is_type(cf : C, type_id_fn : Bytes) -> Bool {
+  objc2_ffi_cf_is_type(cf.as_cftype(), type_id_fn)
+}
 
 ///|
 /// Drain TLS slot `idx` (0..3) filled by an ObjC `id *` out/inout stub.

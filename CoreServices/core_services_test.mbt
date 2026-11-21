@@ -29,7 +29,7 @@ fn ascii(s : String) -> Bytes {
 }
 
 ///|
-fn cfstr(s : String) -> @Objc2Runtime.CFRetained[@CoreFoundation.CFType] {
+fn cfstr(s : String) -> @Objc2Runtime.CFRetained[@CoreFoundation.CFString] {
   need(@CoreFoundation.cf_string_from_utf8(ascii(s)), s)
 }
 

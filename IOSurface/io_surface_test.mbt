@@ -125,7 +125,7 @@ test "IOSurface attachments set / copy / remove" {
     @IOSurface.io_surface_copy_value(surf, key.raw()),
     "copy_value",
   )
-  assert_eq(@CoreFoundation.cfnumber_as_i64(got.raw()), 42L)
+  assert_eq(@CoreFoundation.cfnumber_as_i64(@CoreFoundation.CFNumber::from_cftype(got.raw())), 42L)
   let all = need(
     @IOSurface.io_surface_copy_all_values(surf),
     "copy_all_values",

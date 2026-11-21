@@ -17,7 +17,8 @@ fn cf_out() -> Emitted {
 test "CoreFoundation sdk-stubs parse CFRetain/CFRelease/CFString" {
   let ir = cf_ir()
   inspect(ir.classes.length(), content="0")
-  inspect(ir.functions.length(), content="5")
+  // Five functions plus the `@opaque:CFStringRef` typedef record.
+  inspect(ir.functions.length(), content="6")
   inspect(ir.function("CFRetain").unwrap().name, content="CFRetain")
   inspect(ir.function("CFRelease").unwrap().name, content="CFRelease")
   inspect(ir.function("CFStringGetLength").unwrap().name, content="CFStringGetLength")
@@ -56,7 +57,7 @@ test "CoreFoundation IR encodings for allowlist types" {
 test "CoreFoundation skiplist default emits stub symbols" {
   let ir = cf_ir()
   let applied = cf_cfg().apply(ir)
-  inspect(applied.functions.length(), content="5")
+  inspect(applied.functions.length(), content="6")
   inspect(applied.function("CFNotAllowlisted").unwrap().name, content="CFNotAllowlisted")
   let out = cf_out()
   inspect(out.c.contains("objc2_CFRetain"), content="false")
@@ -90,8 +91,8 @@ test "CoreFoundation generated C/.mbt/native-stub goldens" {
     Some(_) => {
       let golden_mbt = read_utf8_file("CoreFoundation/cf.generated.mbt")
         .unwrap()
-      inspect(golden_mbt.contains("fn cf_retain"), content="true")
-      inspect(golden_mbt.contains("fn cf_string_get_length"), content="true")
+      inspect(golden_mbt.contains("cf_retain("), content="true")
+      inspect(golden_mbt.contains("cf_string_get_length("), content="true")
     }
   }
 }

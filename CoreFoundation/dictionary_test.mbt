@@ -13,7 +13,7 @@ test "cf_dictionary: duplicate_keys" {
   )
   assert_eq(@CoreFoundation.cf_dictionary_count(dict.raw()), 1L)
   let got = need(@CoreFoundation.cf_dictionary_get(dict.raw(), foo.raw()), "foo")
-  assert_true(@CoreFoundation.cf_string_has_prefix(got, port_str("bar").raw()))
+  assert_true(@CoreFoundation.cf_string_has_prefix(@CoreFoundation.CFString::from_cftype(got), port_str("bar").raw()))
   dict.release_now()
 }
 
@@ -47,7 +47,7 @@ test "dictionary: mutable_dictionary" {
   let d = dict.raw()
   let get = fn(k : String) {
     match @CoreFoundation.cf_dictionary_get(d, port_str(k).raw()) {
-      Some(v) => Some(port_to_string(v))
+      Some(v) => Some(port_to_string(@CoreFoundation.CFString::from_cftype(v)))
       None => None
     }
   }
@@ -121,16 +121,16 @@ test "dictionary: heterogenous" {
   let f = @CoreFoundation.cf_boolean(false)
   let dict = need(
     @CoreFoundation.cf_dictionary_from_pairs([
-      (port_str("string key").raw(), port_str("a string value").raw()),
-      (num(4L).raw(), num(2L).raw()),
-      (t, f),
+      (port_str("string key").raw().as_cftype(), port_str("a string value").raw().as_cftype()),
+      (num(4L).raw().as_cftype(), num(2L).raw().as_cftype()),
+      (t.as_cftype(), f.as_cftype()),
     ]),
     "dict",
   )
   let d = dict.raw()
   assert_eq(@CoreFoundation.cf_dictionary_count(d), 3L)
   let s = need(@CoreFoundation.cf_dictionary_get(d, port_str("string key").raw()), "s")
-  assert_eq(port_to_string(s), "a string value")
+  assert_eq(port_to_string(@CoreFoundation.CFString::from_cftype(s)), "a string value")
   let n = need(@CoreFoundation.cf_dictionary_get(d, num(4L).raw()), "n")
   assert_true(@CoreFoundation.cf_equal(n, num(2L).raw()))
   let b = need(@CoreFoundation.cf_dictionary_get(d, t), "b")

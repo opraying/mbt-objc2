@@ -20,7 +20,7 @@ fn[T] need(value : T?, what : String) -> T {
 const AVC1 : UInt = 0x61766331 // kCMVideoCodecType_H264
 
 ///|
-fn key(k : @Objc2Runtime.CFType?, what : String) -> @Objc2Runtime.CFType {
+fn key(k : @CoreFoundation.CFString?, what : String) -> @CoreFoundation.CFString {
   need(k, what)
 }
 
@@ -36,11 +36,13 @@ test "VTCopyVideoEncoderList" {
   let id_key = key(@VideoToolbox.k_vt_video_encoder_list_encoder_id(), "EncoderID")
   let mut h264 = false
   for i in 0L..<n {
-    let entry = need(@CoreFoundation.cf_array_get_value(list.raw(), i), "entry")
+    let entry = @CoreFoundation.CFDictionary::from_cftype(
+      need(@CoreFoundation.cf_array_get_value(list.raw(), i), "entry"),
+    )
     let codec = need(@CoreFoundation.cf_dictionary_get(entry, codec_key), "codec")
     let id = need(@CoreFoundation.cf_dictionary_get(entry, id_key), "id")
-    assert_true(@CoreFoundation.cfstring_length(id) > 0L)
-    if @CoreFoundation.cf_number_get_i64(codec) == AVC1.to_int64() {
+    assert_true(@CoreFoundation.cfstring_length(@CoreFoundation.CFString::from_cftype(id)) > 0L)
+    if @CoreFoundation.cf_number_get_i64(@CoreFoundation.CFNumber::from_cftype(codec)) == AVC1.to_int64() {
       h264 = true
     }
   }
@@ -110,19 +112,19 @@ test "VTCompressionSession configure and prepare" {
   assert_true(@CoreFoundation.cf_dictionary_get(supported.raw(), realtime) is Some(_))
   supported.release_now()
 
-  @VideoToolbox.vt_session_set_property(vt, realtime, Some(@CoreFoundation.cf_boolean(true)))
+  @VideoToolbox.vt_session_set_property(vt, realtime, Some(@CoreFoundation.cf_boolean(true).as_cftype()))
   let rate = need(@CoreFoundation.cf_number_i32(1_000_000), "rate")
   @VideoToolbox.vt_session_set_property(
     vt,
     key(@VideoToolbox.k_vt_compression_property_key_average_bit_rate(), "AverageBitRate"),
-    Some(rate.raw()),
+    Some(rate.raw().as_cftype()),
   )
   // A read-only / unknown key is rejected with a VT error code.
   let pending = key(
     @VideoToolbox.k_vt_compression_property_key_number_of_pending_frames(),
     "NumberOfPendingFrames",
   )
-  let status = @VideoToolbox.vt_session_set_property_status(vt, pending, Some(rate.raw()))
+  let status = @VideoToolbox.vt_session_set_property_status(vt, pending, Some(rate.raw().as_cftype()))
   assert_true(
     status == @VideoToolbox.kVTPropertyReadOnlyErr ||
     status == @VideoToolbox.kVTPropertyNotSupportedErr,

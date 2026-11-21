@@ -138,7 +138,7 @@ test "TISCopyCurrentKeyboardInputSource input source id" {
     ),
     "TISGetInputSourceProperty",
   )
-  let s = @CoreFoundation.cfstring_to_string(id)
+  let s = @Objc2Runtime.cfstring_to_string(id)
   assert_true(s.length() > 0)
   assert_true(s.contains("."))
   src.release_now()

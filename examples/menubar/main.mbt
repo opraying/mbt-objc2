@@ -118,8 +118,8 @@ fn thermal_text(state : @Foundation.NSProcessInfoThermalState) -> String {
 }
 
 ///|
-fn cf_is_null(cf : @Objc2Runtime.CFType) -> Bool {
-  @Objc2Runtime.ptr_is_null(cf.as_ptr())
+fn[C : @Objc2Runtime.IsCFType] cf_is_null(cf : C) -> Bool {
+  @Objc2Runtime.cftype_is_null(cf)
 }
 
 ///|
@@ -135,7 +135,7 @@ fn power_info() -> String {
   let source = if cf_is_null(providing) {
     "?"
   } else {
-    @Objc2Runtime.cfstring_to_string(providing)
+    @CoreFoundation.cfstring_to_string(providing)
   }
   let parts = []
   if @IOKit.iops_copy_power_sources_list(blob) is Some(owned_list) {

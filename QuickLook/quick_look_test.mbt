@@ -40,7 +40,7 @@ test "QLThumbnail create from system plist" {
       @CoreFoundation.cf_null(),
       url.raw(),
       @CoreFoundation.CGSize::new(32.0, 32.0),
-      @CoreFoundation.cf_null(),
+      @CoreFoundation.null_cfdictionary(),
     ),
     "QLThumbnailCreate",
   )
@@ -74,7 +74,7 @@ test "QLThumbnailImageCreate renders a PNG thumbnail" {
     @CoreFoundation.cf_null(),
     url.raw(),
     @CoreFoundation.CGSize::new(64.0, 64.0),
-    @CoreFoundation.cf_null(),
+    @CoreFoundation.null_cfdictionary(),
   )
   assert_true(img is Some(_))
   // A missing file yields no thumbnail.
@@ -87,7 +87,7 @@ test "QLThumbnailImageCreate renders a PNG thumbnail" {
       @CoreFoundation.cf_null(),
       missing.raw(),
       @CoreFoundation.CGSize::new(64.0, 64.0),
-      @CoreFoundation.cf_null(),
+      @CoreFoundation.null_cfdictionary(),
     )
     is None,
   )

@@ -309,7 +309,7 @@ test "array: toll_free_bridging" {
   let before = @Objc2Runtime.retain_count(array)
   let cf_array = @Objc2Runtime.bridge_to_cf(array)
   assert_eq(@Objc2Runtime.retain_count(array), before + 1L)
-  assert_eq(@CoreFoundation.cf_array_count(cf_array.raw()), 1L)
+  assert_eq(@CoreFoundation.cf_array_count(@CoreFoundation.CFArray::from_cftype(cf_array.raw())), 1L)
   let back : @Foundation.NSArray = need(
     @Objc2Runtime.bridge_from_cf(cf_array.raw()),
     "CFArray as NSArray",

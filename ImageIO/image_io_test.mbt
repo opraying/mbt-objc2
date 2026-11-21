@@ -77,8 +77,8 @@ test "in-memory PNG decode properties and CGImageDestination PNG/TIFF round-trip
     @CoreFoundation.cf_dictionary_get(props.raw(), height_key),
     "pixelHeight value",
   )
-  assert_eq(@CoreFoundation.cf_number_get_i64(w_cf), 1L)
-  assert_eq(@CoreFoundation.cf_number_get_i64(h_cf), 1L)
+  assert_eq(@CoreFoundation.cf_number_get_i64(@CoreFoundation.CFNumber::from_cftype(w_cf)), 1L)
+  assert_eq(@CoreFoundation.cf_number_get_i64(@CoreFoundation.CFNumber::from_cftype(h_cf)), 1L)
 
   let (dim_w, dim_h) = need(
     @ImageIO.cg_image_source_pixel_dimensions_at(src.raw(), 0UL),

@@ -27,8 +27,8 @@ pub fn[T : ObjCObject] bridge_to_cf(obj : T) -> CFRetained[CFType] {
 ///|
 /// The Foundation view of a CF object, checked against `T`'s class
 /// (`None` for a NULL `cf` or a class mismatch, e.g. a CFArray as NSString).
-pub fn[T : ObjCObject] bridge_from_cf(cf : CFType) -> T? {
-  match adopt_object(objc2_bridge_from_cf(cf)) {
+pub fn[C : IsCFType, T : ObjCObject] bridge_from_cf(cf : C) -> T? {
+  match adopt_object(objc2_bridge_from_cf(cf.as_cftype())) {
     None => None
     Some(o) => cast(o)
   }
@@ -46,8 +46,8 @@ pub fn[T : ObjCObject] retain_count(obj : T) -> Int64 {
 
 ///|
 /// `CFGetRetainCount` (diagnostics and tests only).
-pub fn cf_retain_count(cf : CFType) -> Int64 {
-  objc2_cf_retain_count(cf)
+pub fn[C : IsCFType] cf_retain_count(cf : C) -> Int64 {
+  objc2_cf_retain_count(cf.as_cftype())
 }
 
 ///|

@@ -4,7 +4,9 @@
 
 ///|
 /// GC-managed `CGImageSource` over a `CFData` (`CGImageSourceCreateWithData`).
-pub fn cg_image_source_from_data(data : CFType) -> CFRetained[CGImageSource]? {
+pub fn[D : @CoreFoundation.AsCFData] cg_image_source_from_data(
+  data : D,
+) -> CFRetained[CGImageSource]? {
   cg_image_source_create_with_data(data, None)
 }
 
@@ -27,16 +29,12 @@ pub fn cg_image_source_type_str(src : CGImageSource) -> String? {
 }
 
 ///|
-/// Copy image properties dictionary at `index` into a GC-managed `CFRetained[CFType]`.
+/// Copy image properties dictionary at `index` into a GC-managed `CFRetained[CFDictionary]`.
 pub fn cg_image_source_properties_at(
   src : CGImageSource,
   index : UInt64,
-) -> CFRetained[CFType]? {
-  cg_image_source_copy_properties_at_index(
-      src,
-      index,
-      None,
-    )
+) -> CFRetained[@CoreFoundation.CFDictionary]? {
+  cg_image_source_copy_properties_at_index(src, index, None)
 }
 
 ///|
@@ -60,8 +58,12 @@ pub fn cg_image_source_pixel_dimensions_at(
         (Some(w_num), Some(h_num)) =>
           Some(
             (
-              @CoreFoundation.cf_number_get_i64(w_num),
-              @CoreFoundation.cf_number_get_i64(h_num),
+              @CoreFoundation.cf_number_get_i64(
+                @CoreFoundation.CFNumber::from_cftype(w_num),
+              ),
+              @CoreFoundation.cf_number_get_i64(
+                @CoreFoundation.CFNumber::from_cftype(h_num),
+              ),
             ),
           )
         _ => None

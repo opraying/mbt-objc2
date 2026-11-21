@@ -57,12 +57,12 @@ test "CVPixelBuffer lock, base address write/read, bytes per row" {
   @CoreVideo.cv_pixel_buffer_unlock_base_address(named, @Objc2Runtime.Bitflags::new(0L))
 }
 ///|
-fn cf_key(k : @Objc2Runtime.CFType?) -> @Objc2Runtime.CFType {
+fn cf_key(k : @CoreFoundation.CFString?) -> @CoreFoundation.CFString {
   need(k, "CoreVideo key")
 }
 
 ///|
-fn cf_num(v : Int64) -> @Objc2Runtime.CFRetained[@Objc2Runtime.CFType] {
+fn cf_num(v : Int64) -> @Objc2Runtime.CFRetained[@CoreFoundation.CFNumber] {
   need(@CoreFoundation.cf_number_i64(v), "CFNumber")
 }
 
@@ -73,24 +73,24 @@ fn pb_attrs(
   width : Int64,
   height : Int64,
   format : UInt,
-) -> @Objc2Runtime.CFRetained[@Objc2Runtime.CFType] {
-  let pairs : Array[(@Objc2Runtime.CFType, @Objc2Runtime.CFType)] = [
-    (cf_key(@CoreVideo.k_cv_pixel_buffer_width_key()), cf_num(width).raw()),
-    (cf_key(@CoreVideo.k_cv_pixel_buffer_height_key()), cf_num(height).raw()),
+) -> @Objc2Runtime.CFRetained[@CoreFoundation.CFDictionary] {
+  let pairs : Array[(@CoreFoundation.CFString, @Objc2Runtime.CFType)] = [
+    (cf_key(@CoreVideo.k_cv_pixel_buffer_width_key()), cf_num(width).raw().as_cftype()),
+    (cf_key(@CoreVideo.k_cv_pixel_buffer_height_key()), cf_num(height).raw().as_cftype()),
     (
       cf_key(@CoreVideo.k_cv_pixel_buffer_pixel_format_type_key()),
-      cf_num(format.to_int64()).raw(),
+      cf_num(format.to_int64()).raw().as_cftype(),
     ),
   ]
   match @CoreVideo.k_cv_pixel_buffer_io_surface_properties_key() {
     Some(k) => {
       let surface = need(@CoreFoundation.cf_mutable_dictionary(), "dict")
-      pairs.push((k, surface.raw()))
+      pairs.push((k, surface.raw().as_cftype()))
     }
     None => ()
   }
   match @CoreVideo.k_cv_pixel_buffer_metal_compatibility_key() {
-    Some(k) => pairs.push((k, @CoreFoundation.cf_boolean(true)))
+    Some(k) => pairs.push((k, @CoreFoundation.cf_boolean(true).as_cftype()))
     None => ()
   }
   need(@CoreFoundation.cf_dictionary_from_pairs(pairs), "attrs")
@@ -251,10 +251,10 @@ test "CVBuffer attachments set / get / propagate / remove" {
   // `CVAttachmentMode *` is `Ref[CVAttachmentMode]?` (`None` passes NULL).
   let mode = Ref(@CoreVideo.CVAttachmentMode(0xFFFFFFFFU))
   let got = @CoreVideo.cv_buffer_get_attachment(buf, key_p.raw(), Some(mode)).unwrap()
-  assert_eq(@CoreFoundation.cf_number_get_i64(got), 42L)
+  assert_eq(@CoreFoundation.cf_number_get_i64(@CoreFoundation.CFNumber::from_cftype(got)), 42L)
   assert_eq(mode.val, @CoreVideo.CVAttachmentMode::should_propagate())
   let got7 = @CoreVideo.cv_buffer_get_attachment(buf, key_n.raw(), Some(mode)).unwrap()
-  assert_eq(@CoreFoundation.cf_number_get_i64(got7), 7L)
+  assert_eq(@CoreFoundation.cf_number_get_i64(@CoreFoundation.CFNumber::from_cftype(got7)), 7L)
   assert_eq(mode.val, @CoreVideo.CVAttachmentMode::should_not_propagate())
   // Mode dictionaries split by propagation.
   let prop = @CoreVideo.cv_buffer_get_attachments(
@@ -270,7 +270,7 @@ test "CVBuffer attachments set / get / propagate / remove" {
   assert_true(@CoreFoundation.cf_dictionary_get(noprop, key_n.raw()) is Some(_))
   // Copy variant is +1.
   let copied = @CoreVideo.cv_buffer_copy_attachment(buf, key_p.raw(), None).unwrap()
-  assert_eq(@CoreFoundation.cf_number_get_i64(copied.raw()), 42L)
+  assert_eq(@CoreFoundation.cf_number_get_i64(@CoreFoundation.CFNumber::from_cftype(copied.raw())), 42L)
   // Only ShouldPropagate attachments travel.
   let dbuf = dst.raw().as_cvbuffer()
   @CoreVideo.cv_buffer_propagate_attachments(buf, dbuf)
@@ -311,7 +311,7 @@ test "CVPixelBufferPool create and vend pixel buffers" {
     ),
     "width attr",
   )
-  assert_eq(@CoreFoundation.cf_number_get_i64(w), 32L)
+  assert_eq(@CoreFoundation.cf_number_get_i64(@CoreFoundation.CFNumber::from_cftype(w)), 32L)
   let a = need(
     @CoreVideo.cv_pixel_buffer_pool_create_pixel_buffer(
       @Objc2Runtime.null_cftype(),

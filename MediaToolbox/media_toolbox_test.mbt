@@ -26,7 +26,7 @@ fn fourcc(s : Bytes) -> UInt {
 ///|
 /// Copy rule: the CFString is owned (`CFRetained`); read it as a `String`.
 fn take_string(
-  cf : @Objc2Runtime.CFRetained[@CoreFoundation.CFType]?,
+  cf : @Objc2Runtime.CFRetained[@CoreFoundation.CFString]?,
   what : String,
 ) -> String {
   @CoreFoundation.cfstring_to_string(need(cf, what).raw())

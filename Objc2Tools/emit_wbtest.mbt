@@ -1998,7 +1998,7 @@ test "out-param Create returns named opaque not CFType" {
 }
 
 ///|
-test "non-CF opaque pointers are named; CFString stays CFType" {
+test "opaque pointers are named, CFString included" {
   let ir : HeaderIr = {
     classes: [
       {
@@ -2140,8 +2140,8 @@ test "non-CF opaque pointers are named; CFString stays CFType" {
 }
   let out2 = emit(annotated, "x.c").unwrap()
   inspect(out2.mbt.contains("-> @Objc2Runtime.CVPixelBuffer"), content="true")
-  inspect(out.mbt.contains("str : CFType"), content="true")
-  inspect(out.mbt.contains("@Objc2Runtime.CFString"), content="false")
+  // CoreFoundation's own types are named opaques too.
+  inspect(out.mbt.contains("str : @Objc2Runtime.CFString"), content="true")
   // `CGRect *r` is a struct out-param: no parameter, fields come back.
   inspect(
     out.mbt.contains(
@@ -2159,7 +2159,7 @@ test "non-CF opaque pointers are named; CFString stays CFType" {
   inspect(catalog.contains("pub type CVPixelBuffer"), content="true")
   inspect(catalog.contains("pub type CGFont"), content="true")
   inspect(catalog.contains("pub type CGColor"), content="false")
-  inspect(catalog.contains("pub type CFString"), content="false")
+  inspect(catalog.contains("pub type CFString"), content="true")
   inspect(catalog.contains("pub type CGRect"), content="false")
   inspect(catalog.contains("pub type FS"), content="false")
 }
@@ -2641,7 +2641,7 @@ test "optional T** with pointer return is passed NULL" {
     content="true",
   )
   inspect(out.mbt.contains("actualLanguage"), content="false")
-  inspect(out.mbt.contains("-> CFType"), content="true")
+  inspect(out.mbt.contains("-> @Objc2Runtime.CFRetained[@Objc2Runtime.CFString]?"), content="true")
 }
 
 ///|
@@ -3415,7 +3415,7 @@ test "parse_header extracts exported @ d and CF extern constants via @sym:" {
     content="true",
   )
   inspect(
-    out.mbt.contains("pub fn k_cf_demo_key() -> @Objc2Runtime.CFType?"),
+    out.mbt.contains("pub fn k_cf_demo_key() -> @Objc2Runtime.CFString?"),
     content="true",
   )
   inspect(
@@ -3849,7 +3849,7 @@ test "snake_case OS_OBJECT retain family and C-string vs raw UInt8* free-fn retu
   )
   inspect(
     out.mbt.contains(
-      "pub extern \"C\" fn cf_data_get_byte_ptr(the_data : CFType) -> @Objc2Runtime.Ptr = \"CFDataGetBytePtr\"",
+      "pub extern \"C\" fn cf_data_get_byte_ptr(the_data : @Objc2Runtime.CFData) -> @Objc2Runtime.Ptr = \"CFDataGetBytePtr\"",
     ),
     content="true",
   )

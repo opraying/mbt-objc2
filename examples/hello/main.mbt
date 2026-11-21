@@ -71,7 +71,7 @@ fn smoke_foundation() -> Unit {
 
 ///|
 fn smoke_cf() -> Unit {
-  let s = expect(@Objc2Runtime.cfstring_from_string("hello, objc2"), "CFString")
+  let s = expect(@CoreFoundation.cfstring_from_string("hello, objc2"), "CFString")
   println("CFString length=\{@CoreFoundation.cfstring_length(s.raw())}")
 }
 

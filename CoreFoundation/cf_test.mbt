@@ -278,9 +278,9 @@ test "CFRetained CFArray count get_value get_retained" {
   )
   assert_eq(@CoreFoundation.cf_array_count(arr.raw()), 2L)
   let v0 = need(@CoreFoundation.cf_array_get_value(arr.raw(), 0L), "v0")
-  assert_eq(@CoreFoundation.cfstring_to_string(v0), "alpha")
+  assert_eq(@Objc2Runtime.cfstring_to_string(v0), "alpha")
   let v1 = need(@CoreFoundation.cf_array_get_retained(arr.raw(), 1L), "v1")
-  assert_eq(@CoreFoundation.cfstring_to_string(v1.raw()), "beta")
+  assert_eq(@Objc2Runtime.cfstring_to_string(v1.raw()), "beta")
   assert_true(@CoreFoundation.cf_array_get_value(arr.raw(), -1L) is None)
   assert_true(@CoreFoundation.cf_array_get_value(arr.raw(), 2L) is None)
   v1.release_now()
@@ -297,8 +297,8 @@ test "CFRetained CFDictionary count get get_retained with value equality" {
   let v2 = need(@CoreFoundation.cfstring_from_string("http"), "v2")
   let dict = need(
     @CoreFoundation.cf_dictionary_from_pairs([
-      (k1.raw(), v1.raw()),
-      (k2.raw(), v2.raw()),
+      (k1.raw().as_cftype(), v1.raw().as_cftype()),
+      (k2.raw().as_cftype(), v2.raw().as_cftype()),
     ]),
     "cf_dict",
   )
@@ -311,12 +311,12 @@ test "CFRetained CFDictionary count get get_retained with value equality" {
     @CoreFoundation.cf_dictionary_get(dict.raw(), lookup_k1.raw()),
     "got1",
   )
-  assert_eq(@CoreFoundation.cfstring_to_string(got1), "localhost")
+  assert_eq(@Objc2Runtime.cfstring_to_string(got1), "localhost")
   let got2 = need(
     @CoreFoundation.cf_dictionary_get_retained(dict.raw(), k2.raw()),
     "got2",
   )
-  assert_eq(@CoreFoundation.cfstring_to_string(got2.raw()), "http")
+  assert_eq(@Objc2Runtime.cfstring_to_string(got2.raw()), "http")
   let missing = need(@CoreFoundation.cfstring_from_string("missing"), "missing")
   assert_true(
     @CoreFoundation.cf_dictionary_get(dict.raw(), missing.raw()) is None,

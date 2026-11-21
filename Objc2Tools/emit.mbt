@@ -1289,7 +1289,7 @@ fn opaque_struct_tag(encode : String) -> String? {
 /// `Objc2Tools/opaque-owners.tsv`), else in `Objc2Runtime`. Only **empty**
 /// `@encode` bodies (`^{CGContext=}`, not `^{CGRect=dddd}` / `FSRef`).
 /// Spelling `TRef` wins over encode (`CVPixelBufferRef` vs
-/// `^{__CVBuffer=}`). `CF*` stays `CFType`.
+/// `^{__CVBuffer=}`). `CFAllocatorRef` stays `CFType`.
 fn named_opaque_mbt(ty : TypeIr) -> String? {
   if is_block_encode(ty.encode) {
     return None
@@ -1434,9 +1434,12 @@ fn map_opaque_bare(name : String?) -> String? {
 }
 
 ///|
-/// PascalCase C identifier, not the `CF*` family, not runtime builtins.
+/// PascalCase C identifier, not runtime builtins. CoreFoundation's own
+/// types are named opaques too (`CFStringRef` → `@CoreFoundation.CFString`),
+/// except `CFAllocatorRef` (almost always the default NULL allocator) and
+/// `CFPropertyListRef` (any plist value), which stay `CFType`.
 fn is_opaque_type_name(name : String) -> Bool {
-  if name.is_empty() || name.has_prefix("CF") {
+  if name.is_empty() || name == "CFAllocator" || name == "CFPropertyList" {
     return false
   }
   let chars = name.to_array()
@@ -1548,7 +1551,9 @@ fn opaque_tag_base(ty : TypeIr) -> String? {
 
 ///|
 fn note_opaque_name(n : String, into : Map[String, Bool]) -> Unit {
-  if into.get("@cf:\{n}") == Some(true) {
+  // `CF…` types are CFRelease-able CF objects even without a public
+  // `GetTypeID` (`CFNetDiagnosticRef`).
+  if into.get("@cf:\{n}") == Some(true) || (n.has_prefix("CF") && n.length() > 2) {
     into.set(n, true)
   } else if !into.contains(n) {
     into.set(n, false)
@@ -2447,6 +2452,11 @@ fn is_known_cf_opaque_mbt(
     return false
   }
   let raw = opaque_raw(ident)
+  // CoreFoundation's own types are all genuine CF types (`CFAllocator` stays
+  // `CFType`), whether or not this IR has their `GetTypeID`.
+  if raw.has_prefix("CF") && raw.length() > 2 {
+    return true
+  }
   if cf_opaques.get(raw) == Some(true) || cf_opaques.get("@cf:\{raw}") == Some(true) {
     return true
   }
@@ -4249,11 +4259,16 @@ fn emit_mbt_free_fn(
     buf.write_string("}\n")
     return Ok(buf.to_string())
   }
-  // `CFTypeRef _Nullable` results at +0: `CFType?`.
+  // `CFTypeRef _Nullable` results at +0: `CFType?` (and `CFString?`, …
+  // for CoreFoundation's own types, which were `CFType?` before they were
+  // named).
   if outs.length() == 0 &&
     plan.out_tys.length() == 0 &&
     uret is None &&
-    mbt_ret == "CFType" &&
+    (
+      mbt_ret == "CFType" ||
+      (is_cf_family_ptr(f.return_ty) && is_known_cf_opaque_mbt(mbt_ret, cf_opaques))
+    ) &&
     is_cf_ref_type(f.return_ty) &&
     !f.return_ty.spelling.has_prefix("void") &&
     !f.return_ty.spelling.has_prefix("const void") &&
@@ -4263,10 +4278,10 @@ fn emit_mbt_free_fn(
       buf.write_string("#borrow(\{join_comma(borrows)})\n")
     }
     buf.write_string(
-      "extern \"C\" fn \{ffi_fn}(\{join_comma(params)}) -> CFType = \"\{cname}\"\n\n",
+      "extern \"C\" fn \{ffi_fn}(\{join_comma(params)}) -> \{mbt_ret} = \"\{cname}\"\n\n",
     )
     buf.write_string(
-      "pub fn \{snake}(\{join_comma(plan.pub_params)}) -> CFType? {\n",
+      "pub fn \{snake}(\{join_comma(plan.pub_params)}) -> \{mbt_ret}? {\n",
     )
     buf.write_string(plan.pre)
     buf.write_string(

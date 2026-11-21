@@ -994,8 +994,41 @@ Run by `translate_unit` on the finished package text, before
   prefix wins (`cg_color_space_*` → `CGColorSpace`). Never shadows a
   generated / hand-written method or an opaque builtin (`as_*`, `from_*`,
   `equal`, …); `retain` / `release` stay free functions. CoreFoundation's
-  own types are erased to `@Objc2Runtime.CFType`, so they get none.
+  own types are named opaques too (`s.length()`, `arr.count()`), since
+  `EMIT_SCHEMA` `93`. `_status` raw forms whose raising function exists are
+  skipped.
 - Test: `idiom_wbtest.mbt`. `EMIT_SCHEMA` `87`.
+
+- `rewrite_cftype_params` (after the two above): a non-optional parameter of
+  type `CFType` becomes `[S : @Objc2Runtime.IsCFType]` (any typed CF value:
+  `cf_get_type_id(s)`, `cf_equal(a, b)`), and one of type `CFArray`,
+  `CFDictionary`, `CFString`, `CFData`, `CFSet`, `CFBag`, `CFBitVector`,
+  `CFCharacterSet`, `CFAttributedString` becomes `[S : @CoreFoundation.AsCFX]`
+  (hand-written in `CoreFoundation/upcast.mbt`, implemented by `CFX` and
+  `CFMutableX`), so a mutable value passes where C takes the immutable ref.
+  The body re-binds (`let p = p.as_cftype()`). `pub extern "C" fn`s with such
+  parameters become a private `objc2_cfp_<name>` extern plus a `pub fn`
+  wrapper that keeps the docs. Optional parameters stay concrete
+  (`Some(x.as_cftype())`): a bare `None` would leave `S` unresolved.
+
+### CoreFoundation types (`EMIT_SCHEMA` 93–98)
+
+`CFStringRef` / `CFArrayRef` / … are named opaques owned by CoreFoundation
+(`@CoreFoundation.CFString`; 60 names incl. CFNetwork's `CFHost`, …) like
+every other CF-style typedef: `clang_ir.c` records their `@opaque:` typedefs
+(`IR_CACHE_SCHEMA` `hir24`), `is_opaque_type_name` no longer excludes the
+`CF` prefix. Exceptions that stay `CFType`: `CFTypeRef`, `CFPropertyListRef`
+(any value) and `CFAllocatorRef` (almost always the NULL default). Every
+`CF…` opaque is a genuine CF type (`IsCFType`, `CFRetained` for Create /
+Copy) even without a public `GetTypeID` (`CFNetDiagnostic`). Nullable +0
+returns are `CFString?` (as `CFType?` before). Typedefs spelled without
+`Ref` (`CFErrorDomain`, `CFRunLoopMode`, `CFNotificationName`) stay `CFType`.
+Runtime helpers that took `CFType` (`cftype_is_null`, `cf_equal`,
+`cf_hash`, `cf_description`, `cf_is_type`, `bridge_from_cf`,
+`cf_retain_count`) are generic over `IsCFType`; `CFRetained::cast_unchecked`
+re-types an owned reference. Foundation's `cfbridge.mbt` adds
+`NSString::to_cf` / `NSString::from_cf` (and 24 more toll-free pairs) and
+`ToNSString for CFString`.
 
 ### Error model (`error_model.mbt`)
 

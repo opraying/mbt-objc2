@@ -35,7 +35,7 @@ fn ascii(s : String, nul : Bool) -> Bytes {
 
 
 ///|
-fn cfs(s : String) -> @Objc2Runtime.CFRetained[@CoreFoundation.CFType] {
+fn cfs(s : String) -> @Objc2Runtime.CFRetained[@CoreFoundation.CFString] {
   need(@CoreFoundation.cf_string_from_utf8(ascii(s, false)), s)
 }
 
@@ -237,7 +237,7 @@ test "SCDynamicStoreCopyConsoleUser links on every platform" {
   let (raw_user, _uid, _gid) = @SystemConfiguration.sc_dynamic_store_copy_console_user(
     None,
   )
-  let user = @CoreFoundation.adopt_cftype(raw_user)
+  let user = @CoreFoundation.adopt_cfstring(raw_user)
   if @Objc2Runtime.symbol_available(b"SCDynamicStoreCopyConsoleUser") {
     assert_true(is_macos())
     match user {

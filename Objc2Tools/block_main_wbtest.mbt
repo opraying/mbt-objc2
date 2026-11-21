@@ -157,7 +157,7 @@ test "completion handlers with generated shapes hop to the main queue" {
   )
   // C strings are duplicated and CF refs retained for the hop.
   inspect(
-    mbt.contains("completion_handler : (Bytes, @Objc2Runtime.CFType, Int) -> Unit) -> Unit {\n  Host::name_with_completion_handler_raw(self, objc2_blk_main_v_of_cstr_cf_i32(completion_handler).unwrap())"),
+    mbt.contains("completion_handler : (Bytes, @Objc2Runtime.CFString, Int) -> Unit) -> Unit {\n  Host::name_with_completion_handler_raw(self, objc2_blk_main_v_of_cstr_oCFString_i32(completion_handler).unwrap())"),
     content="true",
   )
   inspect(

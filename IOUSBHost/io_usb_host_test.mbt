@@ -21,13 +21,13 @@ fn num(v : Int64) -> @Foundation.NSNumber {
 }
 
 ///|
-fn dict_i64(dict : @CoreFoundation.CFType, key : @Foundation.NSString?) -> Int64 {
+fn[D : @CoreFoundation.AsCFDictionary] dict_i64(dict : D, key : @Foundation.NSString?) -> Int64 {
   let key = need(key, "matching key")
   let v = need(
     @CoreFoundation.cf_dictionary_get(dict, @Objc2Runtime.bridge_to_cf(key).raw()),
     "dict[key]",
   )
-  @CoreFoundation.cf_number_get_i64(v)
+  @CoreFoundation.cf_number_get_i64(@CoreFoundation.CFNumber::from_cftype(v))
 }
 
 ///|

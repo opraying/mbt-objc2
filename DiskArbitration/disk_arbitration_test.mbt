@@ -117,13 +117,13 @@ test "DADisk for root volume: BSD name, whole disk, description" {
     "kDADiskDescriptionVolumePathKey",
   )
   let path = need(@CoreFoundation.cf_dictionary_get(desc.raw(), path_key), "volume path")
-  assert_eq(@CoreFoundation.cf_url_string(path), "file:///")
+  assert_eq(@CoreFoundation.cf_url_string(@CoreFoundation.CFURL::from_cftype(path)), "file:///")
   let bsd_key = need(
     @DiskArbitration.k_da_disk_description_media_bsd_name_key(),
     "kDADiskDescriptionMediaBSDNameKey",
   )
   let bsd_val = need(@CoreFoundation.cf_dictionary_get(desc.raw(), bsd_key), "bsd name")
-  assert_eq(@CoreFoundation.cfstring_to_string(bsd_val), bsd)
+  assert_eq(@Objc2Runtime.cfstring_to_string(bsd_val), bsd)
   whole.release_now()
   again.release_now()
   disk.release_now()

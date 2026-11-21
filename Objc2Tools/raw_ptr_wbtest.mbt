@@ -148,7 +148,7 @@ test "scalar outs next to several pointer outs: lanes after the slots" {
   let out = rp_out()
   inspect(
     out.mbt.contains(
-      "pub fn rp_copy_status(op : @Objc2Runtime.RPObject) -> (@Objc2Runtime.CFRetained[CFType]?, CFType, UInt, Int32) {",
+      "pub fn rp_copy_status(op : @Objc2Runtime.RPObject) -> (@Objc2Runtime.CFRetained[@Objc2Runtime.CFDictionary]?, CFType, UInt, Int32) {",
     ),
     content="true",
   )

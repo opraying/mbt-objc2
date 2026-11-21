@@ -97,7 +97,7 @@ test "SecPolicyCreateBasicX509 and SecPolicyCreateSSL lifecycle and properties" 
     @CoreFoundation.cf_dictionary_get(ssl_props.raw(), name_key),
     "SSL hostname",
   )
-  assert_eq(@CoreFoundation.cfstring_to_string(got_name), "example.com")
+  assert_eq(@Objc2Runtime.cfstring_to_string(got_name), "example.com")
 
   ssl_props.release_now()
   ssl.release_now()
