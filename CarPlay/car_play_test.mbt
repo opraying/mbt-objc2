@@ -49,8 +49,8 @@ test "CPListItem properties round-trip" {
   guard on_carplay() else { return }
   let item = need(
     need(@CarPlay.CPListItem::alloc(), "alloc").init_with_text_detail_text(
-      Some(ns("Track 1")),
-      Some(ns("Artist")),
+      text=ns("Track 1"),
+      detail_text=ns("Artist"),
     ),
     "initWithText:detailText:",
   )
@@ -88,23 +88,21 @@ test "CPListSection and CPListTemplate structure" {
   guard on_carplay() else { return }
   let a = need(
     need(@CarPlay.CPListItem::alloc(), "alloc").init_with_text_detail_text(
-      Some(ns("A")),
-      None,
+      text=ns("A"),
     ),
     "item A",
   )
   let b = need(
     need(@CarPlay.CPListItem::alloc(), "alloc").init_with_text_detail_text(
-      Some(ns("B")),
-      None,
+      text=ns("B"),
     ),
     "item B",
   )
   let section = need(
     need(@CarPlay.CPListSection::alloc(), "alloc").init_with_items_header_section_index_title(
       @Foundation.NSArrayOf::from_array([a.as_cpselectablelistitem().as_cplisttemplateitem(), b.as_cpselectablelistitem().as_cplisttemplateitem()]),
-      Some(ns("Header")),
-      Some(ns("H")),
+      header=ns("Header"),
+      section_index_title=ns("H"),
     ),
     "CPListSection",
   )
@@ -141,8 +139,8 @@ test "CPInformationItem, CPTextButton, CPBarButton, CPAlertAction" {
   guard on_carplay() else { return }
   let info = need(
     need(@CarPlay.CPInformationItem::alloc(), "alloc").init_with_title_detail(
-      Some(ns("Speed")),
-      Some(ns("88 mph")),
+      title=ns("Speed"),
+      detail=ns("88 mph"),
     ),
     "CPInformationItem",
   )

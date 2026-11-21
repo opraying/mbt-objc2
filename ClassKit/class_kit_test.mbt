@@ -94,7 +94,7 @@ test "CLSContext activity and progress capabilities" {
   let cap = need(
     need(@ClassKit.CLSProgressReportingCapability::alloc(), "alloc").init_with_kind_details(
       @ClassKit.CLSProgressReportingCapabilityKindScore,
-      Some(ns("out of 10")),
+      details=ns("out of 10"),
     ),
     "CLSProgressReportingCapability",
   )

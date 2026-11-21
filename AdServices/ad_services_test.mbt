@@ -33,7 +33,7 @@ test "AAAttributionErrorDomain and error codes match AAAttribution.h" {
 
 ///|
 test "attributionTokenWithError: returns a token or an AAAttribution error" {
-  try @AdServices.AAAttribution::attribution_token_with_error() catch {
+  try @AdServices.AAAttribution::attribution_token_with() catch {
     @Objc2Runtime.Failed(e) => {
       let err = @Foundation.NSError::from_runtime(e)
       assert_eq(
@@ -44,10 +44,9 @@ test "attributionTokenWithError: returns a token or an AAAttribution error" {
     }
     e => fail("unexpected \{e}")
   } noraise {
-    Some(token) => {
+    token => {
       let s = token.to_str()
       assert_true(s.length() > 0)
     }
-    None => abort("token nil without error")
   }
 }

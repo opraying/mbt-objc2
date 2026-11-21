@@ -38,7 +38,7 @@ test "MTKView configuration with default Metal device" {
       let view = need(
         raw_view.init_with_frame_device(
           @CoreFoundation.CGRect::new(0.0, 0.0, 256.0, 128.0),
-          Some(dev_ns),
+          device=dev_ns,
         ),
         "MTKView::init_with_frame_device",
       )

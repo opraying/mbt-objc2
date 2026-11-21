@@ -25,7 +25,6 @@ test "PHFetchOptions predicate, sort, limits, flags" {
   let pred = need(
     @Foundation.NSPredicate::predicate_with_format_argument_array(
       @Foundation.NSString::of("mediaType == 1"),
-      None,
     ),
     "NSPredicate",
   )

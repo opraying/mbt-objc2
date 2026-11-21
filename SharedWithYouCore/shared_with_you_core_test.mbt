@@ -141,20 +141,14 @@ test "SWCollaborationMetadata properties and secure-coding round-trip" {
     need(need(meta.initiator_name_components(), "name").given_name(), "given").to_str(),
     "Ada",
   )
-  let data = need(
-    @Foundation.NSKeyedArchiver::archived_data_with_root_object_requiring_secure_coding_error(
-      meta.as_nsobject(),
-      true,
-    ),
-    "archive SWCollaborationMetadata",
+  let data = @Foundation.NSKeyedArchiver::archived_data_with_root_object_requiring_secure_coding(
+    meta.as_nsobject(),
+    true,
   )
   let back = @SharedWithYouCore.SWCollaborationMetadata::from_object(
-    need(
-      @Foundation.NSKeyedUnarchiver::unarchived_object_of_class_from_data_error(
-        @SharedWithYouCore.SWCollaborationMetadata::class(),
-        data,
-      ),
-      "unarchive SWCollaborationMetadata",
+    @Foundation.NSKeyedUnarchiver::unarchived_object_of_class_from_data(
+      @SharedWithYouCore.SWCollaborationMetadata::class(),
+      data,
     ).as_object(),
   )
   assert_eq(need(back.title(), "decoded title").to_str(), "Trip plan")
@@ -187,7 +181,6 @@ test "SWPersonIdentity, SWPerson, coordinator, and constants" {
       Some(ns(b"ada@example.com")),
       Some(identity),
       ns(b"Ada"),
-      None,
     ),
     "SWPerson",
   )

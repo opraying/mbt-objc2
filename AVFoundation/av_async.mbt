@@ -157,7 +157,7 @@ pub async fn AVAsset::load_values_for_keys_async(
       self.cancel_loading()
     }
   }
-  AVAsynchronousKeyValueLoading::from_object(self.as_object()).load_values_asynchronously_for_keys_completion_handler_raw(
+  AVAsynchronousKeyValueLoading::from_object(self.as_object()).load_values_asynchronously_for_keys_raw(
     key_array,
     box.block_void(),
   )
@@ -185,7 +185,7 @@ pub async fn AVAssetImageGenerator::generate_cg_image_async(
   let times = @Foundation.NSArrayOf::from_array([cm_val])
   let box = @Objc2Runtime.AsyncBox::new()
   defer self.cancel_all_cg_image_generation()
-  self.generate_cg_images_asynchronously_for_times_completion_handler_raw(
+  self.generate_cg_images_asynchronously_for_times_raw(
     times,
     box.block_av_cgimage(),
   )

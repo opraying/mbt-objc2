@@ -76,23 +76,15 @@ test "AXCustomContent NSSecureCoding round-trip" {
     "customContentWithLabel:value:",
   )
   c.set_importance(@Accessibility.AXCustomContentImportanceHigh)
-  let data = match
-    @Foundation.NSKeyedArchiver::archived_data_with_root_object_requiring_secure_coding_error(
+  let data = @Foundation.NSKeyedArchiver::archived_data_with_root_object_requiring_secure_coding(
       c.as_nsobject(),
       true,
-    ) {
-    Some(d) => d
-    None => abort("archive returned nil")
-  }
+    )
   assert_true(data.length() > 0UL)
-  let obj = match
-    @Foundation.NSKeyedUnarchiver::unarchived_object_of_class_from_data_error(
+  let obj = @Foundation.NSKeyedUnarchiver::unarchived_object_of_class_from_data(
       @Accessibility.AXCustomContent::class(),
       data,
-    ) {
-    Some(o) => o
-    None => abort("unarchive returned nil")
-  }
+    )
   let back : @Accessibility.AXCustomContent = need(
     @Objc2Runtime.cast(obj),
     "cast AXCustomContent",
@@ -133,16 +125,15 @@ test "AXChartDescriptor with categorical axis and series" {
   let p1 = need(
     need(@Accessibility.AXDataPoint::alloc(), "alloc").init_with_x_y_additional_values_label(
       q1,
-      @Accessibility.AXDataPointValue::value_with_number(10.0),
-      None,
-      Some(ns("first")),
+      y_value?=@Accessibility.AXDataPointValue::value_with_number(10.0),
+      label=ns("first"),
     ),
     "AXDataPoint p1",
   )
   let p2 = need(
     need(@Accessibility.AXDataPoint::alloc(), "alloc").init_with_x_y(
       q2,
-      @Accessibility.AXDataPointValue::value_with_number(20.0),
+      y_value?=@Accessibility.AXDataPointValue::value_with_number(20.0),
     ),
     "AXDataPoint p2",
   )

@@ -35,7 +35,7 @@ test "MDLMesh procedural box and sphere with SIMD args, MDLAsset, and MDLCamera"
       (1, 1, 1),
       @ModelIO.MDLGeometryTypeTriangles,
       false,
-      Some(@ModelIO.MDLMeshBufferAllocator::from_object(allocator.as_object())),
+      allocator=@ModelIO.MDLMeshBufferAllocator::from_object(allocator.as_object()),
     ),
     "MDLMesh box",
   )
@@ -109,7 +109,7 @@ test "MDLVoxelArray voxelizing mesh and MDLVoxelIndex simd_int4 methods" {
       (1, 1, 1),
       @ModelIO.MDLGeometryTypeTriangles,
       false,
-      Some(@ModelIO.MDLMeshBufferAllocator::from_object(allocator.as_object())),
+      allocator=@ModelIO.MDLMeshBufferAllocator::from_object(allocator.as_object()),
     ),
     "MDLMesh box",
   )
@@ -140,7 +140,11 @@ test "MDLMesh boundingBox: struct of simd_float3 fields returned by value" {
   let alloc = need(@ModelIO.MDLMeshBufferDataAllocator::new(), "allocator")
   let mesh = need(
     @ModelIO.MDLMesh::new_box_with_dimensions_segments_geometry_type_inward_normals_allocator(
-      (2.0, 4.0, 6.0), (1, 1, 1), 2L, false, Some(@ModelIO.MDLMeshBufferAllocator::from_object(alloc.as_object())),
+      (2.0, 4.0, 6.0),
+      (1, 1, 1),
+      2L,
+      false,
+      allocator=@ModelIO.MDLMeshBufferAllocator::from_object(alloc.as_object()),
     ),
     "box",
   )

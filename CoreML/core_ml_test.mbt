@@ -30,14 +30,10 @@ test "MLMultiArray 2x3 Double and Float32 indexed and keyed subscripts" {
   let shape = @Foundation.NSArrayOf::from_array([d0, d1])
 
   let raw = need(@CoreML.MLMultiArray::alloc(), "MLMultiArray alloc")
-  let arr = match
-    raw.init_with_shape_data_type_error(
+  let arr = raw.init_with_shape_data_type(
       shape,
       @CoreML.MLMultiArrayDataTypeDouble,
-    ) {
-    Some(a) => a
-    None => abort("MLMultiArray nil")
-  }
+    )
 
   assert_eq(arr.count(), 6L)
   assert_eq(arr.data_type(), @CoreML.MLMultiArrayDataTypeDouble)
@@ -59,11 +55,10 @@ test "MLMultiArray 2x3 Double and Float32 indexed and keyed subscripts" {
   assert_eq(arr.get_f64(1L), Some(42.25))
 
   // Also verify Float32 cover construction
-  let f32_arr = match
-    @CoreML.MLMultiArray::with_shape([2L, 3L], @CoreML.MLMultiArrayDataTypeFloat32) {
-    Some(a) => a
-    None => abort("Float32 MLMultiArray nil")
-  }
+  let f32_arr = @CoreML.MLMultiArray::with_shape(
+    [2L, 3L],
+    @CoreML.MLMultiArrayDataTypeFloat32,
+  )
   assert_eq(f32_arr.count(), 6L)
   assert_eq(f32_arr.data_type(), @CoreML.MLMultiArrayDataTypeFloat32)
   f32_arr.set_f64(3L, -7.5)
@@ -105,11 +100,10 @@ test "MLFeatureValue int64, double, string, multiArray, and undefined round-trip
   let sv2 = need(@CoreML.MLFeatureValue::of_str("日本語テスト"), "of_str")
   assert_eq(sv2.str_value(), Some("日本語テスト"))
 
-  let arr = match
-    @CoreML.MLMultiArray::with_shape([2L, 3L], @CoreML.MLMultiArrayDataTypeDouble) {
-    Some(a) => a
-    None => abort("MLMultiArray::with_shape")
-  }
+  let arr = @CoreML.MLMultiArray::with_shape(
+    [2L, 3L],
+    @CoreML.MLMultiArrayDataTypeDouble,
+  )
   arr.set_f64(0L, 10.0)
   arr.set_f64(5L, 60.0)
 

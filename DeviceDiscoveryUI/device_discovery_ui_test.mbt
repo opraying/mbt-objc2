@@ -51,14 +51,16 @@ test "DDDevicePickerViewController support query and construction (tvOS)" {
   }
   let params = @Network.nw_parameters_create_application_service()
   let supported = @DeviceDiscoveryUI.DDDevicePickerViewController::is_supported_for_browse_descriptor_parameters(
-    desc, params,
+    desc,
+    parameters?=params,
   )
   // The test binary's Info.plist declares no NSApplicationServices, so the
   // service is not supported (a real answer from DeviceDiscoveryUI).
   assert_false(supported)
   let picker = match
     @DeviceDiscoveryUI.DDDevicePickerViewController::alloc_on_main(mtm).bind(a => a.init_with_browse_descriptor_parameters(
-      desc, params,
+      desc,
+      parameters?=params,
     )) {
     Some(p) => p
     None => abort("initWithBrowseDescriptor:parameters:")
@@ -72,5 +74,5 @@ test "DDDevicePickerViewController support query and construction (tvOS)" {
   // Completion handler: void (^)(nw_endpoint_t, NSError *). Not invoked
   // without user interaction; setting it must not throw.
   let box = @Objc2Runtime.AsyncBox::new()
-  picker.set_device_picker_completion_handler_raw(box.block_id_error())
+  picker.set_device_picker_raw(box.block_id_error())
 }

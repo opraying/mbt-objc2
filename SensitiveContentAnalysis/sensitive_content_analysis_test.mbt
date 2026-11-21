@@ -70,7 +70,7 @@ test "analyzeImageFile on a missing file completes with an NSError" {
       "NSURL",
     )
     let box = @Objc2Runtime.AsyncBox::new()
-    analyzer.analyze_image_file_completion_handler_raw(url, box.block_id_error())
+    analyzer.analyze_image_file_raw(url, box.block_id_error())
     try
       @Objc2Runtime.with_timeout_ms(10000, () => box.wait_runloop_id_error())
     catch {
@@ -94,7 +94,7 @@ test "SCVideoStreamAnalyzer init fails without entitlement (iOS)" {
   }
   let alloc = need(@SensitiveContentAnalysis.SCVideoStreamAnalyzer::alloc(), "alloc")
   try
-    alloc.init_with_participant_uuid_stream_direction_error(
+    alloc.init_with_participant_uuid_stream_direction(
       @Foundation.NSString::of("participant-1"),
       @SensitiveContentAnalysis.SCVideoStreamAnalyzerStreamDirectionIncoming,
     )
@@ -103,7 +103,6 @@ test "SCVideoStreamAnalyzer init fails without entitlement (iOS)" {
       assert_eq(e.domain(), "com.apple.SensitiveContentAnalysis")
     e => fail("unexpected \{e}")
   } noraise {
-    Some(_) => fail("video analyzer created without entitlement")
-    None => fail("nil without error")
+    _ => fail("video analyzer created without entitlement")
   }
 }

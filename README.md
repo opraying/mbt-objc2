@@ -51,6 +51,16 @@ moon run examples/hello --target native
   parameters take any CF value, `CFArrayRef` ones also a `CFMutableArray`.
   Toll-free bridging: `ns.to_cf()` / `NSString::from_cf(cf)` (no copy), and
   a `CFString` passes where an `NSString` is expected.
+- Trailing nullable and option-set arguments of Objective-C methods are
+  optional and labelled: `win.make_key_and_order_front()`,
+  `dev.new_buffer_with_length_options(64UL, options=opts)`,
+  `view.foo(x, sender?=maybe)`. C functions stay positional.
+- Cocoa `error:` methods drop the suffix and return the object:
+  `fm.remove_item_at_url(url)`, `NSJSONSerialization::json_object_with_data_options(d)
+  -> NSObject raise CocoaError` (nil without an error raises
+  `__objc2.missingError`). Closure forms drop `_completion_handler`:
+  `ws.open_url_configuration(url, cfg, fn(app, err) { … })`, matching
+  `open_url_configuration_async`.
 - Status-returning C functions (`OSStatus`, `CVReturn`, `IOReturn`,
   `kern_return_t`, `CGError`, `CGLError`) raise
   `@Objc2Runtime.StatusError` (code + platform message, e.g.

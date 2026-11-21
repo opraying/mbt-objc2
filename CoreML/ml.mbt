@@ -42,11 +42,11 @@ fn ml_nsarray_to_i64(arr : @Foundation.NSArray?) -> Array[Int64] {
 pub fn MLMultiArray::with_shape(
   shape : Array[Int64],
   data_type : Int64,
-) -> MLMultiArray? raise @Objc2Runtime.CocoaError {
+) -> MLMultiArray raise @Objc2Runtime.CocoaError {
   match MLMultiArray::alloc() {
-    None => None
+    None => @Objc2Runtime.nil_result(None)
     Some(raw) =>
-      raw.init_with_shape_data_type_error(ml_i64_nsarray(shape), data_type)
+      raw.init_with_shape_data_type(ml_i64_nsarray(shape), data_type)
   }
 }
 

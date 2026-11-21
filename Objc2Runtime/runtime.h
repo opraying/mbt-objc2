@@ -153,6 +153,7 @@ void *objc2_nserror_take(void *error);
  * slot synthesizes `__objc2.missingError` (objc2 issue 653).
  */
 void objc2_stash_nserror_failed(void *error, int32_t failed);
+void *objc2_missing_nserror(void);
 /* `CFErrorRef *` slot for generated C stubs (drained by `take_cferror`). */
 void **objc2_cferror_slot(void);
 void objc2_clear_exception(void);

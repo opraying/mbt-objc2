@@ -150,8 +150,8 @@ test "NSButton creation, title, checkbox state, and NSAlert buttons" {
   let checkbox = need(
     @AppKit.NSButton::checkbox_with_title_target_action(
       @Foundation.NSString::of("Enable Logs"),
-      Some(target),
-      Some(action),
+      target=target,
+      action=action,
     ),
     "checkbox",
   )

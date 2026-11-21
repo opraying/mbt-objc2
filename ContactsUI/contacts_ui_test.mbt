@@ -124,7 +124,6 @@ test "CNContactPickerViewController keys and predicates (iOS)" {
   let enabling = need(
     @Foundation.NSPredicate::predicate_with_format_argument_array(
       @Foundation.NSString::of("emailAddresses.@count > 0"),
-      None,
     ),
     "NSPredicate",
   )

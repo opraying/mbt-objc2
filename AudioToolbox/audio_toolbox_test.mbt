@@ -38,10 +38,7 @@ fn make_param(id : String, name : String, address : UInt64) -> @AudioToolbox.AUP
       0.0,
       10.0,
       @AudioToolbox.kAudioUnitParameterUnit_Seconds,
-      None,
-      rw_flags(),
-      None,
-      None,
+      flags=rw_flags(),
     ),
     "createParameterWithIdentifier:",
   )
@@ -136,8 +133,7 @@ test "AUGraphNodeInfo returns the node's AudioUnit slot and description" {
 
 ///|
 test "AUAudioUnit instantiates Apple AUDelay in-process" {
-  let au = match
-    need(@AudioToolbox.AUAudioUnit::alloc(), "alloc").init_with_component_description_error(
+  let au = need(@AudioToolbox.AUAudioUnit::alloc(), "alloc").init_with_component_description(
       (
         @AudioToolbox.kAudioUnitType_Effect,
         @AudioToolbox.kAudioUnitSubType_Delay,
@@ -145,10 +141,7 @@ test "AUAudioUnit instantiates Apple AUDelay in-process" {
         0,
         0,
       ),
-    ) {
-    Some(u) => u
-    None => abort("AUAudioUnit nil")
-  }
+    )
   let (ty, sub, manu, _, _) = au.component_description()
   assert_eq(ty, @AudioToolbox.kAudioUnitType_Effect)
   assert_eq(sub, @AudioToolbox.kAudioUnitSubType_Delay)

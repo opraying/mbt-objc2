@@ -51,7 +51,7 @@ test "QLThumbnailGenerationRequest properties round-trip" {
       url,
       @CoreFoundation.CGSize::new(64.0, 48.0),
       2.0,
-      @QuickLookThumbnailing.QLThumbnailGenerationRequestRepresentationTypes::thumbnail(),
+      representation_types=@QuickLookThumbnailing.QLThumbnailGenerationRequestRepresentationTypes::thumbnail(),
     ),
     "initWithFileAtURL:size:scale:representationTypes:",
   )
@@ -87,7 +87,7 @@ test "QLThumbnailGenerator renders and saves a thumbnail for a PNG" {
         url,
         @CoreFoundation.CGSize::new(32.0, 32.0),
         1.0,
-        @QuickLookThumbnailing.QLThumbnailGenerationRequestRepresentationTypes::all(),
+        representation_types=@QuickLookThumbnailing.QLThumbnailGenerationRequestRepresentationTypes::all(),
       ),
       "request",
     )
@@ -115,7 +115,7 @@ test "QLThumbnailGenerator renders and saves a thumbnail for a PNG" {
     )
   })
   assert_true(fm.file_exists_at_path(out_path))
-  try ignore(fm.remove_item_at_path_error(out_path)) catch {
+  try ignore(fm.remove_item_at_path(out_path)) catch {
     _ => ()
   }
 }

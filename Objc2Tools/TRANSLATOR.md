@@ -556,8 +556,8 @@ call keep `Bytes`. `Boolean *` flags skip the array rules.
   enum newtype / option set / class.
 - C functions whose name contains `Create` / `Copy` (or `_create` /
   `_copy`) and whose result is spelled `…Ref` / `CF…` publish
-  `CFRetained[CFType]?` (adopted at +1); `CFTypeRef _Nullable` Get results
-  are `CFType?`. `void *` results are untouched.
+  `CFRetained[T]?` (adopted at +1; `T` the named opaque, `CFType` for
+  `CFTypeRef`); nullable Get results are `T?`. `void *` results are untouched.
 - `SEL _Nullable` arguments are `Sel?` (IR keeps `:` argument nullability).
 - Every published `init…` (on a class that publishes `alloc()`) gets
   `Cls::new_with_…(args) -> Cls?` = `alloc` + `init…` (`emit_new_with.mbt`).
@@ -1011,6 +1011,41 @@ Run by `translate_unit` on the finished package text, before
   wrapper that keeps the docs. Optional parameters stay concrete
   (`Some(x.as_cftype())`): a bare `None` would leave `S` unresolved.
 
+- `rewrite_error_methods` (`idiom_error.mbt`, first): sync Cocoa
+  `NSError **` methods. A nullable object result follows Swift's
+  `null_result` rule: `-> T raise CocoaError` instead of `T? raise` (the body
+  ends `@Objc2Runtime.nil_result(value)`; a nil without an `NSError` raises
+  `__objc2.missingError`). The macOS / iOS SDKs mark no nullable-object method
+  `swift_error(nonnull_error)`, so there is no exception list. `new_with_…`
+  and `_raw` / closure wrappers whose result is such a call follow. Then
+  `Type::m_error` / `Type::m_and_return_error` is renamed `Type::m` when no
+  generated or hand-written `Type::m` exists (29 keep the suffix:
+  `AVAudioEngine::connect_to_format` vs `connect_to_format_error`), and every
+  `Type::m` token in the package follows. CF `CFErrorRef *` functions
+  (`error_model.mbt`) keep `T?`.
+- `rewrite_completion_names` (second): a sync `Type::m_completion_handler` /
+  `_with_completion_handler` / `_completion` / `_reply` … whose last argument
+  is a closure becomes `Type::m` (its `_raw` Block form `Type::m_raw`), the
+  same stem as the `m_async` companion (`strip_completion_suffix`). Kept when
+  `Type::m` (or `m_raw`) is taken.
+- `rewrite_trailing_optionals` (`idiom_optional.mbt`, third): the trailing run
+  of nullable (`p : T?` → `p? : T`) and option-set (`p : Bitflags[X]` →
+  `p? : Bitflags[X] = Bitflags::empty()`) parameters of `Type::` methods
+  becomes optional labelled arguments: `win.make_key_and_order_front()`,
+  `dev.new_buffer_with_length_options(64UL)`, `f(url, cfg=c)` /
+  `f(url, cfg?=maybe)`. Free (C) functions stay positional (Swift gives C no
+  defaults either), as does a lone argument that is an option set
+  (`attrs.is_valid(attr)`), a setter's (`set_*`), or one the name ends with
+  (`init_with_url(url)`, `request_authorization_with_options_async(opts)`).
+  `((A) -> B)?` is a nullable closure; `(A) -> B?` is not. Calls inside the
+  package (`Cls::init_…(objc2_allocated, …)` from `new_with_…`, `_raw`
+  forwarding) are rewritten to `p?=arg` / `p=arg`. `rewrite_nsstring_params`
+  and `rewrite_cftype_params` skip `p? :` parameters.
+- Tests: `idiom_error_wbtest.mbt`. `EMIT_SCHEMA` `99`–`106`. Whole tree
+  (349k `pub fn`): raising `…_error` names 1432 → 70, `T? raise` sync methods
+  878 → 0 (8 CF receiver methods keep `T?`), completion-suffixed names 3650 →
+  1217, functions with optional arguments 0 → 10184.
+
 ### CoreFoundation types (`EMIT_SCHEMA` 93–98)
 
 `CFStringRef` / `CFArrayRef` / … are named opaques owned by CoreFoundation
@@ -1094,7 +1129,7 @@ That is the usual gap a port hits.
 | leftover `#define` (aliases, floats, function-like) | integer object-like macros emit `pub const` / `pub let` | `kAliasMacro` / `256.0` / `PLUS(x)` stay out | typed bitflags later |
 | typedefs as distinct MoonBit types | — | spelling is only used to name classes | optional |
 | typed `DispatchQueue` | `@` args already unwrap as `Object` | spelling is not a distinct type | optional rename / package later |
-| leftover anonymous / `CF*` opaques | non-`CF*` `TRef` / `^{T=}` are `@Owner.T` (declaring framework package; else `@Objc2Runtime.T`) | `CFString` and friends stay `CFType`; `{?=}` / `_NSZone` stay `Ptr` | only add a handwritten spine name if runtime must compile it without generate |
+| leftover anonymous opaques | `TRef` / `^{T=}` are `@Owner.T` (declaring framework package; else `@Objc2Runtime.T`), `CFString` and friends included (`@CoreFoundation.CFString`) | `CFTypeRef` / `CFPropertyListRef` / `CFAllocatorRef` stay `CFType`; `{?=}` / `_NSZone` stay `Ptr` | only add a handwritten spine name if runtime must compile it without generate |
 | `NSArray<T>` / lightweight generics | `NSArrayOf[T]`, `NSMutableArrayOf[T]`, `NSDictionaryOf[K, V]`, `NSMutableDictionaryOf[K, V]`, `NSSetOf[T]`, `NSMutableSetOf[T]` in `Foundation` | generated arguments / returns use `NSArrayOf` / `NSDictionaryOf` / `NSSetOf` when every element is nameable; `id` elements, nested generics and mutable collections stay erased | wrap with `NSArrayOf::from_nsarray` / `NSDictionaryOf::from_nsdictionary` / `NSSetOf::from_nsset` |
 | protocols as MoonBit traits | protocol methods merge as a class | no `trait` | handwritten if a crate needs “is a Delegate” |
 | categories as separate types | own-framework categories are merged; foreign-framework categories are free functions (see IR) | — | done |

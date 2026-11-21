@@ -59,15 +59,10 @@ test "SRStateReporter reports do not raise" {
   ])
   ignore(@Objc2Runtime.take_exception())
   r.report_transition_to_state_label_stable_metadata_volatile_metadata(
-    Some(ns("running")),
-    Some(stable),
-    None,
+    state_label=ns("running"),
+    stable_metadata=stable,
   )
-  r.report_volatile_metadata_update(Some(stable))
-  r.report_transition_to_state_label_stable_metadata_volatile_metadata(
-    None,
-    None,
-    None,
-  )
+  r.report_volatile_metadata_update(updated_metadata=stable)
+  r.report_transition_to_state_label_stable_metadata_volatile_metadata()
   assert_true(@Objc2Runtime.take_exception() is None)
 }

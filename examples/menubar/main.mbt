@@ -349,7 +349,6 @@ fn make_request(
   @UserNotifications.UNNotificationRequest::request_with_identifier_content_trigger(
     ns("objc2.menubar.\{process_info().system_uptime()}"),
     content.as_unnotificationcontent(),
-    None,
   )
 }
 
@@ -364,7 +363,7 @@ fn post_notification(app : App, title : String, body : String) -> Unit {
         @UserNotifications.UNAuthorizationOptions::sound()
       // Typed completion closures: (Bool, CocoaError?) and (CocoaError?).
       // Completion handlers land on the main queue.
-      center.request_authorization_with_options_completion_handler(
+      center.request_authorization_with_options(
         opts,
         fn(granted, err) {
           if !granted || err is Some(_) {
@@ -374,7 +373,7 @@ fn post_notification(app : App, title : String, body : String) -> Unit {
           match make_request(title, body) {
             None => log(app, "notify: could not build request")
             Some(req) =>
-              center.add_notification_request_with_completion_handler(
+              center.add_notification_request(
                 req,
                 fn(err) {
                   let status = match err {
@@ -451,19 +450,15 @@ async fn smoke_notification(app : App) -> Unit {
 ///|
 fn list_dir(path : String) -> Result[Array[String], String] {
   let fm = expect(@Foundation.NSFileManager::default_manager(), "NSFileManager")
-  let arr = try fm.contents_of_directory_at_path_error(path) catch {
+  let arr = try fm.contents_of_directory_at_path(path) catch {
     e => return Err(e.message())
   }
-  match arr {
-    None => Err("nil listing")
-    Some(a) =>
-      Ok(
-        a
-        .iter()
-        .map(fn(o) { @Foundation.NSString::from_object(o.as_object()).to_str() })
-        .collect(),
-      )
-  }
+  Ok(
+    arr
+    .iter()
+    .map(fn(o) { @Foundation.NSString::from_object(o.as_object()).to_str() })
+    .collect(),
+  )
 }
 
 ///|
@@ -584,7 +579,7 @@ fn open_activity_monitor(app : App) -> Unit {
         None => false
       }
       // Typed completion: (NSRunningApplication?, CocoaError?), on main.
-      ws.open_application_at_url_configuration_completion_handler(
+      ws.open_application_at_url_configuration(
         url,
         config,
         fn(running, err) {
@@ -629,7 +624,7 @@ fn quit(app : App) -> Unit {
     return
   }
   match @AppKit.ns_app() {
-    Some(nsapp) => nsapp.terminate(None)
+    Some(nsapp) => nsapp.terminate()
     None => ()
   }
 }
@@ -896,10 +891,9 @@ async fn smoke_run(app : App, controller : @Foundation.NSObject) -> Int {
   )
   let fm = expect(@Foundation.NSFileManager::default_manager(), "NSFileManager")
   let made = try
-    fm.create_directory_at_path_with_intermediate_directories_attributes_error(
+    fm.create_directory_at_path_with_intermediate_directories_attributes(
       ns(dir),
       true,
-      None,
     ) catch {
     e => {
       println("mkdir failed: \{e.message()}")
@@ -917,7 +911,7 @@ async fn smoke_run(app : App, controller : @Foundation.NSObject) -> Int {
     dir + "/report.pdf",
   )
   let wrote = try
-    ns("objc2 menubar smoke").write_to_file_atomically_encoding_error(
+    ns("objc2 menubar smoke").write_to_file_atomically_encoding(
       ns(file),
       true,
       @Foundation.NSUTF8StringEncoding,
@@ -939,7 +933,7 @@ async fn smoke_run(app : App, controller : @Foundation.NSObject) -> Int {
   let title = "Watching \{dir}"
   check(failures, "perform stop watch", perform(app, title))
   check(failures, "watch source cancelled", app.watch_source.val is None)
-  try fm.remove_item_at_path_error(dir) catch {
+  try fm.remove_item_at_path(dir) catch {
     e => println("cleanup failed: \{e.message()}")
   }
   println("== notifications")

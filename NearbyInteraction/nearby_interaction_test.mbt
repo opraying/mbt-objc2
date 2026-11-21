@@ -107,14 +107,13 @@ test "NINearbyAccessoryConfiguration rejects garbage data (iOS)" {
   guard !on_macos() else { return }
   let alloc = need(@NearbyInteraction.NINearbyAccessoryConfiguration::alloc(), "alloc")
   let junk = need(@Foundation.NSData::from_bytes(b"\x01\x02\x03\x04"), "NSData")
-  try alloc.init_with_data_error(junk) catch {
+  try alloc.init_with_data(junk) catch {
     @Objc2Runtime.Failed(_) as e => {
       assert_eq(e.domain(), "com.apple.NearbyInteraction")
       assert_true(e.code() <= -5880L && e.code() >= -5889L)
     }
     e => fail("unexpected \{e}")
   } noraise {
-    Some(_) => fail("garbage accessory data accepted")
-    None => fail("nil without error")
+    _ => fail("garbage accessory data accepted")
   }
 }

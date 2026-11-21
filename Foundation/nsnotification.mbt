@@ -15,7 +15,7 @@ pub fn NSNotificationCenter::post_name(
   name : String,
   object : NSObject?,
 ) -> Unit {
-  self.post_notification_name_object(name, object)
+  self.post_notification_name_object(name, an_object?=object)
 }
 
 ///|

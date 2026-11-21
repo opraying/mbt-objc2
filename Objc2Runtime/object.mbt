@@ -285,6 +285,21 @@ pub fn check_nserror() -> Unit raise CocoaError {
 }
 
 ///|
+extern "C" fn objc2_missing_nserror() -> NullableObject = "objc2_missing_nserror"
+
+///|
+/// The result of a Cocoa `…error:` method that returns an object, after
+/// `check_nserror()`: `nil` means failure (Swift's `null_result`
+/// convention), so generated methods return `T raise CocoaError` rather than
+/// `T? raise`. A `nil` with no `NSError` raises `__objc2.missingError`.
+pub fn[T] nil_result(value : T?) -> T raise CocoaError {
+  match value {
+    Some(v) => v
+    None => raise Failed(adopt_nserror(objc2_missing_nserror()).unwrap())
+  }
+}
+
+///|
 /// `objc_getClass(name)` through a lock-free lookup cache. `name` is the
 /// class name as bytes (`b"NSString"`); a missing class is a NULL `Class`
 /// (use `adopt_class`).

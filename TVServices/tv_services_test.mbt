@@ -89,12 +89,12 @@ test "TVTopShelfSectionedItem, actions, image URLs, collection, sectioned conten
     "moonapp://show/1",
   )
   base.set_image_url_for_traits(
-    Some(url("https://example.com/1x.png")),
-    @TVServices.TVTopShelfItemImageTraits::screen_scale1x(),
+    image_url=url("https://example.com/1x.png"),
+    traits=@TVServices.TVTopShelfItemImageTraits::screen_scale1x(),
   )
   base.set_image_url_for_traits(
-    Some(url("https://example.com/2x.png")),
-    @TVServices.TVTopShelfItemImageTraits::screen_scale2x(),
+    image_url=url("https://example.com/2x.png"),
+    traits=@TVServices.TVTopShelfItemImageTraits::screen_scale2x(),
   )
   assert_eq(
     need(
@@ -209,14 +209,13 @@ test "TVContentIdentifier / TVContentItem and TVAppProfileDescriptor" {
   let show = need(
     need(@TVServices.TVContentIdentifier::alloc(), "alloc").init_with_identifier_container(
       ns("show"),
-      None,
     ),
     "show id",
   )
   let ep = need(
     need(@TVServices.TVContentIdentifier::alloc(), "alloc").init_with_identifier_container(
       ns("ep-1"),
-      Some(show),
+      container=show,
     ),
     "episode id",
   )

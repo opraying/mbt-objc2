@@ -190,7 +190,7 @@ test "stress: real NSURLSession data + file download + NSOperationQueue async" {
   let tmp_path = "/tmp/objc2_wave3_stress_download.txt"
   let payload = @Foundation.NSString::of("wave3-download-temp-file-ok")
   let ok_write = try {
-    payload.write_to_file_atomically_encoding_error(
+    payload.write_to_file_atomically_encoding(
       @Foundation.NSString::of(tmp_path),
       true,
       @Foundation.NSStringEncoding(@Foundation.NSUTF8StringEncoding),

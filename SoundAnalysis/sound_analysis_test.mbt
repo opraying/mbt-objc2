@@ -52,10 +52,7 @@ test "SNClassifySoundRequest version1 knownClassifications, overlapFactor, and i
   )
   let err_domain = need(@SoundAnalysis.sn_error_domain(), "sn_error_domain")
   assert_true(err_domain.length() > 0UL)
-  let req = need(
-    raw.init_with_classifier_identifier_error(v1),
-    "SNClassifySoundRequest returned nil",
-  )
+  let req = raw.init_with_classifier_identifier(v1)
 
   let known = need(req.known_classifications(), "known_classifications")
   assert_true(known.count() >= 100UL)
@@ -80,7 +77,7 @@ test "SNClassifySoundRequest version1 knownClassifications, overlapFactor, and i
     "SNClassifySoundRequest::alloc bad",
   )
   let bad_id = @Foundation.NSString::of("com.invalid.nonexistent.classifier")
-  try bad_raw.init_with_classifier_identifier_error(bad_id) catch {
+  try bad_raw.init_with_classifier_identifier(bad_id) catch {
     @Objc2Runtime.Failed(_) as e => assert_true(e.domain().length() > 0)
     e => fail("unexpected \{e}")
   } noraise {
@@ -120,7 +117,7 @@ test "SNAudioStreamAnalyzer with AVAudioFormat and SNAudioFileAnalyzer invalid U
     ),
     "missing_url",
   )
-  try file_alloc.init_with_url_error(missing_url) catch {
+  try file_alloc.init_with_url(missing_url) catch {
     @Objc2Runtime.Failed(_) as e => assert_true(e.domain().length() > 0)
     e => fail("unexpected \{e}")
   } noraise {

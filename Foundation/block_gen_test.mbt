@@ -82,7 +82,7 @@ test "generated Block: NSPredicate predicate_with_block (BOOL return)" {
 test "generated Block: NSExpression expression_for_block (id return)" {
   let arg = need(
     @Foundation.NSExpression::expression_for_constant_value(
-      Some(port_i32(5).as_nsobject()),
+      obj=port_i32(5).as_nsobject(),
     ),
     "arg",
   )
@@ -100,11 +100,11 @@ test "generated Block: NSExpression expression_for_block (id return)" {
           ).as_object(),
         )
       },
-      Some(@Foundation.NSArrayOf::from_array([arg])),
+      arguments=@Foundation.NSArrayOf::from_array([arg]),
     ),
     "expr",
   )
-  let v = need(e.expression_value_with_object_context(None, None), "value")
+  let v = need(e.expression_value_with_object_context(), "value")
   assert_eq(@Foundation.NSNumber::from_object(v.as_object()).long_long_value(), 35L)
 }
 ///|
@@ -131,7 +131,7 @@ test "generated Block: NSArray index_of_object_passing_test (BOOL return + stop)
 test "generated main-queue Block: NSItemProvider in-place load completion runs on the main thread" {
   assert_true(@Objc2Runtime.is_main_thread())
   let path = port_ns("/tmp/objc2-blk-main-test.txt")
-  port_ns("hello").write_to_file_atomically_encoding_error(path, true, 4UL) // UTF-8
+  port_ns("hello").write_to_file_atomically_encoding(path, true, 4UL) // UTF-8
   let url = need(@Foundation.NSURL::file_url_with_path(path), "url")
   let provider = need(@Foundation.NSItemProvider::new_with_contents_of_url(url), "provider")
   let uti = port_ns("public.plain-text")
@@ -146,7 +146,7 @@ test "generated main-queue Block: NSItemProvider in-place load completion runs o
     }),
     "raw block",
   )
-  let _ = provider.load_in_place_file_representation_for_type_identifier_completion_handler_raw(
+  let _ = provider.load_in_place_file_representation_for_type_identifier_raw(
     uti, raw,
   )
   let mut spins = 0
@@ -161,7 +161,7 @@ test "generated main-queue Block: NSItemProvider in-place load completion runs o
   let done = Ref(false)
   let on_main = Ref(false)
   let got_url = Ref("")
-  let _ = provider.load_in_place_file_representation_for_type_identifier_completion_handler(
+  let _ = provider.load_in_place_file_representation_for_type_identifier(
     uti,
     fn(u, _in_place, err) {
       on_main.val = @Objc2Runtime.is_main_thread()

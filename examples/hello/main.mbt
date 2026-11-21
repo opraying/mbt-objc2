@@ -52,7 +52,7 @@ fn smoke_foundation() -> Unit {
     @Foundation.NSError::error_with_domain_code_user_info(
       hello,
       42,
-      Some(dict),
+      dict=dict,
     ),
     "NSError",
   )

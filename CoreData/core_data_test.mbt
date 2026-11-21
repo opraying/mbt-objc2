@@ -77,7 +77,7 @@ test "in-memory CoreData stack: model, store, insert, save, and fetch round-trip
     @CoreData.NSPersistentStoreCoordinator::new_with_model(model),
     "NSPersistentStoreCoordinator",
   )
-  let store = need(psc.add_persistent_store(store_type), "NSPersistentStore")
+  let store = psc.add_persistent_store(store_type)
   let stores = need(psc.persistent_stores(), "persistent_stores")
   assert_eq(stores.count(), 1UL)
   let _ = store
@@ -133,10 +133,7 @@ test "in-memory CoreData stack: model, store, insert, save, and fetch round-trip
     ),
     "NSFetchRequest",
   )
-  let results = need(
-    reader_ctx.execute_fetch_request_error(req),
-    "fetch results array",
-  )
+  let results = reader_ctx.execute_fetch_request(req)
   assert_eq(results.count(), 2UL)
 
   let fetched : Array[@CoreData.NSManagedObject] = results.to_array()

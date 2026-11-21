@@ -19,11 +19,8 @@ fn[T] need(value : T?, what : String) -> T {
 fn archive(
   o : @Foundation.NSObject,
 ) -> @Foundation.NSData raise @Objc2Runtime.CocoaError {
-  need(
-    @Foundation.NSKeyedArchiver::archived_data_with_root_object_requiring_secure_coding_error(
-      o, true,
-    ),
-    "archive returned nil",
+  @Foundation.NSKeyedArchiver::archived_data_with_root_object_requiring_secure_coding(
+    o, true,
   )
 }
 
@@ -32,10 +29,7 @@ fn unarchive(
   cls : @Objc2Runtime.Class,
   d : @Foundation.NSData,
 ) -> @Foundation.NSObject raise @Objc2Runtime.CocoaError {
-  need(
-    @Foundation.NSKeyedUnarchiver::unarchived_object_of_class_from_data_error(cls, d),
-    "unarchive returned nil",
-  )
+  @Foundation.NSKeyedUnarchiver::unarchived_object_of_class_from_data(cls, d)
 }
 
 ///|

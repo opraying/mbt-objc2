@@ -72,7 +72,7 @@ test "BAAssetPackManifest initFromData reports NSError without a bundle ID" {
   let json = @Foundation.NSString::of("{\"assetPacks\":[]}")
   let data = need(json.data_using_encoding(4UL), "UTF-8 data")
   try
-    need(@BackgroundAssets.BAAssetPackManifest::alloc(), "alloc").init_from_data_application_group_identifier_error(
+    need(@BackgroundAssets.BAAssetPackManifest::alloc(), "alloc").init_from_data_application_group_identifier(
       data,
       @Foundation.NSString::of("group.dev.objc2.test"),
     )
@@ -84,7 +84,6 @@ test "BAAssetPackManifest initFromData reports NSError without a bundle ID" {
     }
     e => fail("unexpected \{e}")
   } noraise {
-    Some(_) => abort("manifest without a main-bundle ID should fail")
-    None => abort("nil manifest without NSError")
+    _ => abort("manifest without a main-bundle ID should fail")
   }
 }

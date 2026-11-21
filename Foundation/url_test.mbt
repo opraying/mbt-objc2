@@ -17,7 +17,7 @@ test "NSURL get_resource_value_for_key_error with Out[NSObject] and @sym key" {
   let key = need(@Foundation.nsurl_is_directory_key(), "NSURLIsDirectoryKey")
   let dir_url = need(@Foundation.NSURL::dir_path("/private/tmp"), "/private/tmp url")
   let out : @Objc2Runtime.Out[@Foundation.NSObject] = @Objc2Runtime.Out::new()
-  dir_url.get_resource_value_for_key_error(out, key)
+  dir_url.get_resource_value_for_key(out, key)
   let val = need(out.val, "resource value")
   let num : @Foundation.NSNumber = need(@Objc2Runtime.cast(val), "NSNumber")
   assert_true(num.as_bool())
@@ -145,7 +145,7 @@ test "NSURLSession data_with_request_async file: URL" {
       Some(f) => f
       None => abort("NSFileManager::default")
     }
-    fm.remove_item_at_path_error(path_str) catch { _ => () }
+    fm.remove_item_at_path(path_str) catch { _ => () }
   })
 }
 

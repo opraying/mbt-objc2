@@ -79,7 +79,7 @@ test "OSSystemExtensionsWorkspace for an app without extensions" {
     None => () // macOS < 15
     Some(ws) =>
       try
-        ws.system_extensions_for_application_with_bundle_id_error(
+        ws.system_extensions_for_application_with_bundle_id(
           @Foundation.NSString::of("com.example.objc2.no-such-app"),
         )
       catch {
@@ -95,8 +95,7 @@ test "OSSystemExtensionsWorkspace for an app without extensions" {
         }
         e => fail("unexpected \{e}")
       } noraise {
-        Some(set) => assert_eq(set.len(), 0)
-        None => ()
+        set => assert_eq(set.len(), 0)
       }
   }
 }

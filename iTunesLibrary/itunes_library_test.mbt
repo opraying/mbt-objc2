@@ -86,7 +86,7 @@ test "iTunesLibrary class hierarchy and selector metadata" {
 test "ITLibrary library round-trip (needs Media & Apple Music access)" {
   guard @iTunesLibrary.ITLibrary::static_class() is Some(_) else { return }
   let lib = try
-    @iTunesLibrary.ITLibrary::library_with_api_version_error(
+    @iTunesLibrary.ITLibrary::library_with_api_version(
       @Foundation.NSString::of("1.0"),
     )
   catch {
@@ -98,8 +98,7 @@ test "ITLibrary library round-trip (needs Media & Apple Music access)" {
     }
     e => fail("unexpected \{e}")
   } noraise {
-    Some(lib) => lib
-    None => fail("libraryWithAPIVersion: nil without error")
+    lib => lib
   }
   assert_eq(lib.api_major_version(), 1UL)
   assert_true(need(lib.application_version(), "applicationVersion").to_str().length() > 0)

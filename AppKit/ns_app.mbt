@@ -143,7 +143,7 @@ pub fn app_delegate(
 /// never. Call on the main thread (from a timer, a main-queue Block or an
 /// action) while `run()` is running.
 pub fn NSApplication::stop_and_wake(self : NSApplication) -> Unit {
-  self.stop(None)
+  self.stop()
   match
     NSEvent::other_event_with_type_location_modifier_flags_timestamp_window_number_context_subtype_data1_data2(
       NSEventTypeApplicationDefined,

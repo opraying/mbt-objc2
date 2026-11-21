@@ -67,8 +67,8 @@ test "CMIOExtensionPropertyAttributes and PropertyState round-trip" {
 
   let state = need(
     @CoreMediaIO.CMIOExtensionPropertyState::property_state_with_value_attributes(
-      Some(num(15L).as_nsobject()),
-      Some(attrs),
+      value=num(15L).as_nsobject(),
+      attributes=attrs,
     ),
     "propertyState",
   )
@@ -215,6 +215,6 @@ test "CMIOExtensionDevice and CMIOExtensionStream construction" {
   assert_eq(stream.direction(), @CoreMediaIO.CMIOExtensionStreamDirectionSource)
   assert_eq(stream.clock_type(), 0L)
   assert_true(stream.custom_clock_configuration() is None)
-  device.add_stream_error(stream)
+  device.add_stream(stream)
   assert_eq(need(device.streams(), "streams").len(), 1)
 }

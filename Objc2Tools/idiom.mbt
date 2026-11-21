@@ -168,6 +168,7 @@ fn nsstring_header(line : String) -> String? {
   for p in h.params {
     match split_param(p) {
       Some((name, ty)) if name != "self" &&
+        !name.has_suffix("?") &&
         (ty == "NSString" || ty == "@Foundation.NSString") => {
         let tv = fresh_tparam(taken)
         let tr = if ty == "NSString" {
@@ -493,7 +494,9 @@ fn cftype_header(line : String) -> String? {
   let lets : Array[String] = []
   for p in h.params {
     match split_param(p) {
-      Some((name, ty)) if name != "self" && cf_param_bound(ty) is Some(_) => {
+      Some((name, ty)) if name != "self" &&
+        !name.has_suffix("?") &&
+        cf_param_bound(ty) is Some(_) => {
         let (bound, conv) = cf_param_bound(ty).unwrap()
         let tv = fresh_tparam(taken)
         bounds.push("\{tv} : \{bound}")

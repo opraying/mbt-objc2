@@ -192,7 +192,7 @@ test "CKQuery, CKNotificationInfo, CKQuerySubscription, and CKOperationConfigura
       @Foundation.NSString::of("Note"),
       pred,
       @Foundation.NSString::of("sub-notes-create"),
-      @CloudKit.CKQuerySubscriptionOptions::fires_on_record_creation(),
+      query_subscription_options=@CloudKit.CKQuerySubscriptionOptions::fires_on_record_creation(),
     ),
     "init_with_record_type_predicate_subscription_id_options",
   )
@@ -285,8 +285,8 @@ test "CKAsset, CKShare, and unexecuted CKModifyRecordsOperation / CKFetchRecords
   let b = record_id("b", zid)
   let modify = need(
     need(@CloudKit.CKModifyRecordsOperation::alloc(), "alloc").init_with_records_to_save_record_ids_to_delete(
-      Some(@Foundation.NSArrayOf::from_array([root])),
-      Some(@Foundation.NSArrayOf::from_array([a, b])),
+      records=@Foundation.NSArrayOf::from_array([root]),
+      record_ids=@Foundation.NSArrayOf::from_array([a, b]),
     ),
     "CKModifyRecordsOperation",
   )

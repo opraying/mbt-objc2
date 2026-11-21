@@ -138,7 +138,7 @@ test "AVAudioEngine offline attach, connect, and detach AVAudioPlayerNode" {
   engine.connect_to_format(
     player.as_avaudionode(),
     mixer.as_avaudionode(),
-    Some(fmt),
+    format=fmt,
   )
   let points = need(
     engine.output_connection_points_for_node_output_bus(

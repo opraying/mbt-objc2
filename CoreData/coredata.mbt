@@ -43,12 +43,12 @@ pub fn NSPersistentStoreCoordinator::add_persistent_store(
   configuration~ : @Foundation.NSString? = None,
   url~ : @Foundation.NSURL? = None,
   options~ : @Foundation.NSDictionary? = None,
-) -> NSPersistentStore? raise @Objc2Runtime.CocoaError {
-  self.add_persistent_store_with_type_configuration_url_options_error(
+) -> NSPersistentStore raise @Objc2Runtime.CocoaError {
+  self.add_persistent_store_with_type_configuration_url_options(
     store_type,
-    configuration,
-    url,
-    options,
+    configuration?=configuration,
+    store_url?=url,
+    options?=options,
   )
 }
 
@@ -56,7 +56,7 @@ pub fn NSPersistentStoreCoordinator::add_persistent_store(
 /// Attach an `NSInMemoryStoreType` persistent store with zero disk I/O.
 pub fn NSPersistentStoreCoordinator::add_in_memory_store(
   self : NSPersistentStoreCoordinator,
-) -> NSPersistentStore? raise @Objc2Runtime.CocoaError {
+) -> NSPersistentStore raise @Objc2Runtime.CocoaError {
   let store_type = match ns_in_memory_store_type() {
     Some(t) => t
     None => @Foundation.NSString::of("InMemory")

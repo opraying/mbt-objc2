@@ -11,7 +11,7 @@ test "init methods get an alloc+init new_with companion" {
       #|pub fn Host::new_with_tag_action(tag : Int32, action : Sel?) -> Host? {
       #|  match Host::alloc() {
       #|    None => None
-      #|    Some(objc2_allocated) => objc2_allocated.init_with_tag_action(tag, action)
+      #|    Some(objc2_allocated) => Host::init_with_tag_action(objc2_allocated, tag, action)
       #|  }
       #|}
     ),

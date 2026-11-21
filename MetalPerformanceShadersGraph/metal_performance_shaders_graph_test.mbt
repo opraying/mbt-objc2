@@ -109,7 +109,7 @@ test "MPSGraph placeholder + constant, multiply, reduce, run" {
     graph.placeholder_with_shape_data_type_name(
       Some(shape([4L])),
       f32,
-      Some(@Foundation.NSString::of("a")),
+      name=@Foundation.NSString::of("a"),
     ),
     "placeholder",
   )
@@ -118,12 +118,12 @@ test "MPSGraph placeholder + constant, multiply, reduce, run" {
   assert_eq(a_shape.len(), 1L)
   let ten = need(graph.constant_with_scalar_shape_data_type(10.0, shape([4L]), f32), "10")
   let two = need(graph.constant_with_scalar_data_type(2.0, f32), "2")
-  let sum = need(graph.addition_with_primary_tensor_secondary_tensor_name(a, ten, None), "add")
+  let sum = need(graph.addition_with_primary_tensor_secondary_tensor_name(a, ten), "add")
   let prod = need(
-    graph.multiplication_with_primary_tensor_secondary_tensor_name(sum, two, None),
+    graph.multiplication_with_primary_tensor_secondary_tensor_name(sum, two),
     "mul",
   )
-  let total = need(graph.reduction_sum_with_tensor_axis_name(prod, 0L, None), "sum")
+  let total = need(graph.reduction_sum_with_tensor_axis_name(prod, 0L), "sum")
   assert_eq(need(graph.placeholder_tensors(), "placeholders").len(), 1)
   if on_simulator() {
     return
@@ -151,7 +151,6 @@ test "MPSGraph placeholder + constant, multiply, reduce, run" {
       graph.run_with_feeds_target_tensors_target_operations(
         feeds.as_nsobject(),
         @Foundation.NSArrayOf::from_array([prod, total]),
-        None,
       ),
       "run",
     ).as_object(),

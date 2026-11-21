@@ -43,7 +43,7 @@ test "WCSession default session before activation" {
   let ctx = @Foundation.NSDictionary::of_pairs([
     (@Foundation.NSString::of("k"), @Foundation.NSString::of("v")),
   ])
-  try session.update_application_context_error(ctx) catch {
+  try session.update_application_context(ctx) catch {
     @Objc2Runtime.Failed(_) as e => {
       assert_eq(e.domain(), need(@WatchConnectivity.wc_error_domain(), "domain").to_str())
       assert_eq(e.code(), @WatchConnectivity.WCErrorCodeSessionNotActivated)

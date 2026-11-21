@@ -136,7 +136,7 @@ test "BGTaskScheduler submit fails without permitted identifiers" {
     alloc.init_with_identifier("com.objc2.unlisted"),
     "initWithIdentifier:",
   )
-  try sched.submit_task_request_error(req.as_bgtaskrequest()) catch {
+  try sched.submit_task_request(req.as_bgtaskrequest()) catch {
     @Objc2Runtime.Failed(raw) => {
       let err = @Foundation.NSError::from_runtime(raw)
       assert_eq(err.domain_str(), "BGTaskSchedulerErrorDomain")

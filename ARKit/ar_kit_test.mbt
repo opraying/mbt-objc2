@@ -88,23 +88,15 @@ test "ARAnchor NSSecureCoding round-trip" {
     ),
     "init_with_name_transform",
   )
-  let data = match
-    @Foundation.NSKeyedArchiver::archived_data_with_root_object_requiring_secure_coding_error(
+  let data = @Foundation.NSKeyedArchiver::archived_data_with_root_object_requiring_secure_coding(
       anchor.as_nsobject(),
       true,
-    ) {
-    Some(d) => d
-    None => abort("archive returned nil")
-  }
+    )
   assert_true(data.length() > 0UL)
-  let obj = match
-    @Foundation.NSKeyedUnarchiver::unarchived_object_of_class_from_data_error(
+  let obj = @Foundation.NSKeyedUnarchiver::unarchived_object_of_class_from_data(
       @ARKit.ARAnchor::class(),
       data,
-    ) {
-    Some(o) => o
-    None => abort("unarchive returned nil")
-  }
+    )
   let back : @ARKit.ARAnchor = need(@Objc2Runtime.cast(obj), "cast ARAnchor")
   assert_eq(need(back.name(), "name").to_str(), "lamp")
   assert_eq(

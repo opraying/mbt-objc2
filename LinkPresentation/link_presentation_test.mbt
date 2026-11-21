@@ -86,22 +86,14 @@ test "LPLinkMetadata copy keeps every field" {
 ///|
 test "LPLinkMetadata NSSecureCoding round-trip" {
   let meta = sample_metadata()
-  let data = match
-    @Foundation.NSKeyedArchiver::archived_data_with_root_object_requiring_secure_coding_error(
+  let data = @Foundation.NSKeyedArchiver::archived_data_with_root_object_requiring_secure_coding(
       meta.as_nsobject(),
       true,
-    ) {
-    Some(d) => d
-    None => abort("archive returned nil")
-  }
-  let obj = match
-    @Foundation.NSKeyedUnarchiver::unarchived_object_of_class_from_data_error(
+    )
+  let obj = @Foundation.NSKeyedUnarchiver::unarchived_object_of_class_from_data(
       @LinkPresentation.LPLinkMetadata::class(),
       data,
-    ) {
-    Some(o) => o
-    None => abort("unarchive returned nil")
-  }
+    )
   let back : @LinkPresentation.LPLinkMetadata = need(
     @Objc2Runtime.cast(obj),
     "cast LPLinkMetadata",

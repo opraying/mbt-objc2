@@ -95,34 +95,23 @@ test "CHHapticEvent and CHHapticPattern duration" {
     ),
   )
 
-  let pattern = match
-    need(@CoreHaptics.CHHapticPattern::alloc(), "alloc").init_with_events_parameters_error(
+  let pattern = need(@CoreHaptics.CHHapticPattern::alloc(), "alloc").init_with_events_parameters(
       @Foundation.NSArrayOf::from_array([transient, continuous]),
       @Foundation.NSArrayOf::from_array(([] : Array[@CoreHaptics.CHHapticDynamicParameter])),
-    ) {
-    Some(p) => p
-    None => abort("pattern nil")
-  }
+    )
   assert_eq(pattern.duration(), 1.75)
 
   // Export to an AHAP-style dictionary and rebuild from it.
-  let dict = match pattern.export_dictionary_and_return_error() {
-    Some(d) => d
-    None => abort("export nil")
-  }
+  let dict = pattern.export_dictionary()
   let events = need(
     dict.get(need(@CoreHaptics.ch_haptic_pattern_key_pattern(), "key")),
     "Pattern key",
   )
   let events_arr = @Foundation.NSArray::from_object(events.as_object())
   assert_eq(events_arr.len(), 2L)
-  let rebuilt = match
-    need(@CoreHaptics.CHHapticPattern::alloc(), "alloc").init_with_dictionary_error(
+  let rebuilt = need(@CoreHaptics.CHHapticPattern::alloc(), "alloc").init_with_dictionary(
       dict.as_nsdictionary(),
-    ) {
-    Some(p) => p
-    None => abort("initWithDictionary")
-  }
+    )
   assert_eq(rebuilt.duration(), 1.75)
 }
 
@@ -135,7 +124,7 @@ test "CHHapticPattern init from bad dictionary fails" {
     ),
   ])
   let alloc = need(@CoreHaptics.CHHapticPattern::alloc(), "alloc")
-  try alloc.init_with_dictionary_error(bad) catch {
+  try alloc.init_with_dictionary(bad) catch {
     @Objc2Runtime.Failed(_) => ()
     e => fail("unexpected \{e}")
   } noraise {

@@ -45,14 +45,9 @@ test "IOUSBHostObject class" {
 ///|
 test "IOUSBHostDevice createMatchingDictionary round-trips vendor / product / class" {
   let raw = @IOUSBHost.IOUSBHostDevice::create_matching_dictionary_with_vendor_id_product_id_bcd_device_device_class_device_subclass_device_protocol_speed_product_id_array(
-    Some(num(0x05ACL)),
-    Some(num(0x12A8L)),
-    None,
-    Some(num(9L)),
-    None,
-    None,
-    None,
-    None,
+    vendor_id=num(0x05ACL),
+    product_id=num(0x12A8L),
+    device_class=num(9L),
   )
   assert_false(@Objc2Runtime.cftype_is_null(raw))
   // Returned as CFMutableDictionaryRef (+1).
@@ -79,16 +74,10 @@ test "IOUSBHostDevice createMatchingDictionary round-trips vendor / product / cl
 ///|
 test "IOUSBHostInterface createMatchingDictionary carries interface fields" {
   let raw = @IOUSBHost.IOUSBHostInterface::create_matching_dictionary_with_vendor_id_product_id_bcd_device_interface_number_configuration_value_interface_class_interface_subclass_interface_protocol_speed_product_id_array(
-    Some(num(0x1234L)),
-    None,
-    None,
-    Some(num(2L)),
-    Some(num(1L)),
-    Some(num(3L)),
-    None,
-    None,
-    None,
-    None,
+    vendor_id=num(0x1234L),
+    interface_number=num(2L),
+    configuration_value=num(1L),
+    interface_class=num(3L),
   )
   let dict = need(
     @Objc2Runtime.CFRetained::adopt(raw),
@@ -122,8 +111,7 @@ test "IOUSBHostDevice initWithIOService:IO_OBJECT_NULL fails with an NSError" {
     }
     e => fail("unexpected \{e}")
   } noraise {
-    Some(_) => abort("IO_OBJECT_NULL produced a device")
-    None => abort("nil without error")
+    _ => abort("IO_OBJECT_NULL produced a device")
   }
 }
 

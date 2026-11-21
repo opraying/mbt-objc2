@@ -143,7 +143,7 @@ test "PDFDocument text extraction, search, and selections" {
   assert_true(need(page.document(), "page.document").page_count() == 1UL)
 
   // NSCaseInsensitiveSearch = 1
-  let hits = need(doc.find_string_with_options(ns("pdfkit"), case_insensitive()), "findString")
+  let hits = need(doc.find_string_with_options(ns("pdfkit"), options=case_insensitive()), "findString")
   assert_eq(hits.len(), 1)
   let hit = @PDFKit.PDFSelection::from_object(need(hits.get(0), "hit").as_object())
   assert_eq(need(hit.text(), "hit.string"), "PDFKit")
@@ -151,14 +151,14 @@ test "PDFDocument text extraction, search, and selections" {
   let hit_bounds = hit.bounds_for_page(page)
   assert_true(hit_bounds.size.width > 0.0 && hit_bounds.size.height > 0.0)
   assert_true(hit_bounds.origin.y > 650.0 && hit_bounds.origin.y < 760.0)
-  assert_eq(doc.find_string_with_options(ns("absent"), case_insensitive()).map(fn(a) { a.len() }).unwrap_or(0), 0)
+  assert_eq(doc.find_string_with_options(ns("absent"), options=case_insensitive()).map(fn(a) { a.len() }).unwrap_or(0), 0)
 
   let range = need(page.selection_for_range(@Foundation.NSRange::new(13UL, 5UL)), "selectionForRange")
   assert_eq(need(range.text(), "range.string"), "objc2")
   let all = need(doc.selection_for_entire_document(), "selectionForEntireDocument")
   assert_true(need(all.text(), "all.string").contains("Hello"))
   let next = need(
-    doc.find_string_from_selection_with_options(ns("objc2"), None, case_insensitive()),
+    doc.find_string_from_selection_with_options(ns("objc2"), options=case_insensitive()),
     "findString:fromSelection:",
   )
   assert_eq(need(next.text(), "next.string"), "objc2")
@@ -209,7 +209,6 @@ test "PDFAnnotation text note survives save and reload" {
     need(@PDFKit.PDFAnnotation::alloc(), "alloc").init_with_bounds_for_type_with_properties(
       @CoreFoundation.CGRect::new(100.0, 500.0, 24.0, 24.0),
       subtype,
-      None,
     ),
     "initWithBounds:forType:withProperties:",
   )

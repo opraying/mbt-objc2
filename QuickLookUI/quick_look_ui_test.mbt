@@ -36,21 +36,23 @@ test "QLPreviewPanel frame / content rect math" {
   assert_eq(
     @QuickLookUI.QLPreviewPanel::frame_rect_for_content_rect_style_mask(
       content,
-      @AppKit.NSWindowStyleMask::borderless(),
+      style=@AppKit.NSWindowStyleMask::borderless(),
     ),
     content,
   )
   // Titled: the frame grows by the title bar, and the inverse undoes it.
   let titled = @AppKit.NSWindowStyleMask::titled()
   let frame = @QuickLookUI.QLPreviewPanel::frame_rect_for_content_rect_style_mask(
-    content, titled,
+    content,
+    style=titled,
   )
   assert_eq(frame.origin, @CoreFoundation.CGPoint::new(10.0, 20.0))
   assert_eq(frame.size.width, 300.0)
   assert_true(frame.size.height > 200.0)
   assert_eq(
     @QuickLookUI.QLPreviewPanel::content_rect_for_frame_rect_style_mask(
-      frame, titled,
+      frame,
+      style=titled,
     ),
     content,
   )

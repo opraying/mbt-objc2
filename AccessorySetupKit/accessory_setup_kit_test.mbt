@@ -88,7 +88,7 @@ test "ASPropertyCompareString and Wi-Fi Aware matchers" {
   let cmp = need(
     alloc.init_with_string_compare_options(
       @Foundation.NSString::of("Acme"),
-      @Foundation.NSStringCompareOptions::case_insensitive_search(),
+      compare_options=@Foundation.NSStringCompareOptions::case_insensitive_search(),
     ),
     "initWithString:compareOptions:",
   )

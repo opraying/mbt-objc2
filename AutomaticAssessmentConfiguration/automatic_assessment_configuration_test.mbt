@@ -64,7 +64,7 @@ test "AEAssessmentApplication and per-application participant configuration" {
       "alloc",
     ).init_with_bundle_identifier_team_identifier(
       @Foundation.NSString::of("com.example.exam"),
-      Some(@Foundation.NSString::of("ABCDE12345")),
+      team_identifier=@Foundation.NSString::of("ABCDE12345"),
     ),
     "AEAssessmentApplication",
   )
@@ -110,7 +110,7 @@ test "AEAssessmentBinaryExecutable URL and team identifier" {
       "alloc",
     ).init_with_binary_executable_url_team_identifier(
       url,
-      Some(@Foundation.NSString::of("TEAM000001")),
+      team_identifier=@Foundation.NSString::of("TEAM000001"),
     ),
     "AEAssessmentBinaryExecutable",
   )

@@ -117,13 +117,9 @@ test "HKQuantityType, HKQuantitySample, and AppleWalkingSteadiness bounds" {
 
 ///|
 test "HKFHIRVersion and HKAudiogramSensitivityPoint round-trips and error paths" {
-  let v = match
-    @HealthKit.HKFHIRVersion::version_from_version_string_error(
+  let v = @HealthKit.HKFHIRVersion::version_from_version_string(
       @Foundation.NSString::of("4.0.1"),
-    ) {
-    Some(ver) => ver
-    None => abort("HKFHIRVersion nil")
-  }
+    )
   assert_eq(v.major_version(), 4L)
   assert_eq(v.minor_version(), 0L)
   assert_eq(v.patch_version(), 1L)
@@ -134,7 +130,7 @@ test "HKFHIRVersion and HKAudiogramSensitivityPoint round-trips and error paths"
 
   // Invalid FHIR version string raises Failed(NSError)
   try
-    @HealthKit.HKFHIRVersion::version_from_version_string_error(
+    @HealthKit.HKFHIRVersion::version_from_version_string(
       @Foundation.NSString::of("not-a-fhir-version"),
     )
   catch {
@@ -165,15 +161,11 @@ test "HKFHIRVersion and HKAudiogramSensitivityPoint round-trips and error paths"
     @HealthKit.HKQuantity::quantity_with_unit_double_value(dbhl, 20.0),
     "20 dBHL",
   )
-  let pt = match
-    @HealthKit.HKAudiogramSensitivityPoint::sensitivity_point_with_frequency_left_ear_sensitivity_right_ear_sensitivity_error(
+  let pt = @HealthKit.HKAudiogramSensitivityPoint::sensitivity_point_with_frequency_left_ear_sensitivity_right_ear_sensitivity(
       freq,
-      Some(left),
-      Some(right),
-    ) {
-    Some(p) => p
-    None => abort("HKAudiogramSensitivityPoint nil")
-  }
+      left_ear_sensitivity=left,
+      right_ear_sensitivity=right,
+    )
   assert_eq(
     need(pt.frequency(), "pt.frequency").double_value_for_unit(hz),
     1000.0,

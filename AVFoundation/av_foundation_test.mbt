@@ -29,7 +29,7 @@ test "AVAssetImageGenerator copy_cg_image_at_time_actual_time_error surfaces NSE
   )
   let opts = need(@Foundation.NSDictionary::new(), "NSDictionary")
   let asset = need(
-    @AVFoundation.AVURLAsset::url_asset_with_url_options(url, Some(opts)),
+    @AVFoundation.AVURLAsset::url_asset_with_url_options(url, options=opts),
     "AVURLAsset",
   )
   let gen = need(
@@ -41,7 +41,7 @@ test "AVAssetImageGenerator copy_cg_image_at_time_actual_time_error surfaces NSE
   gen.set_applies_preferred_track_transform(true)
   assert_true(gen.applies_preferred_track_transform())
   try
-    gen.copy_cg_image_at_time_actual_time_error(
+    gen.copy_cg_image_at_time_actual_time(
       @CoreMedia.CMTime::new(0L, 600),
     )
   catch {
@@ -76,7 +76,7 @@ test "AVAsset load_values_for_keys_async loads composition tracks and surfaces A
     )
     let opts = need(@Foundation.NSDictionary::new(), "NSDictionary")
     let missing = need(
-      @AVFoundation.AVURLAsset::url_asset_with_url_options(url, Some(opts)),
+      @AVFoundation.AVURLAsset::url_asset_with_url_options(url, options=opts),
       "AVURLAsset",
     )
     let missing_asset = missing.as_avasset()
@@ -104,7 +104,7 @@ test "AVAssetImageGenerator generate_cg_image_async propagates background NSErro
     )
     let opts = need(@Foundation.NSDictionary::new(), "NSDictionary")
     let missing = need(
-      @AVFoundation.AVURLAsset::url_asset_with_url_options(url, Some(opts)),
+      @AVFoundation.AVURLAsset::url_asset_with_url_options(url, options=opts),
       "AVURLAsset",
     )
     let gen = need(

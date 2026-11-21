@@ -151,14 +151,14 @@ test "MPSMatrixMultiplication computes a 2x3 * 3x2 float32 product on the GPU" {
   let b_bytes = f32_bytes([7.0, 8.0, 9.0, 10.0, 11.0, 12.0], rb2.to_int(), 2)
   let shared : @Objc2Runtime.Bitflags[@Metal.MTLResourceOptions] = @Objc2Runtime.Bitflags::new(0L)
   let a_buf = need(
-    device.new_buffer_with_bytes_length_options(a_bytes, a_bytes.length().to_uint64(), shared),
+    device.new_buffer_with_bytes_length_options(a_bytes, a_bytes.length().to_uint64(), options=shared),
     "A buffer",
   )
   let b_buf = need(
-    device.new_buffer_with_bytes_length_options(b_bytes, b_bytes.length().to_uint64(), shared),
+    device.new_buffer_with_bytes_length_options(b_bytes, b_bytes.length().to_uint64(), options=shared),
     "B buffer",
   )
-  let c_buf = need(device.new_buffer_with_length_options(2UL * rb2, shared), "C buffer")
+  let c_buf = need(device.new_buffer_with_length_options(2UL * rb2, options=shared), "C buffer")
   let a = need(
     need(@MetalPerformanceShaders.MPSMatrix::alloc(), "alloc").init_with_buffer_descriptor(a_buf, a_desc),
     "A",

@@ -27,7 +27,7 @@ pub fn MDLMesh::new_box(
     segments,
     geometry_type,
     inward_normals,
-    Some(MDLMeshBufferAllocator::from_object(allocator_or_nil(allocator).as_object())),
+    allocator=MDLMeshBufferAllocator::from_object(allocator_or_nil(allocator).as_object()),
   )
 }
 
@@ -49,7 +49,7 @@ pub fn MDLMesh::new_sphere(
     geometry_type,
     inward_normals,
     hemisphere,
-    Some(MDLMeshBufferAllocator::from_object(allocator_or_nil(allocator).as_object())),
+    allocator=MDLMeshBufferAllocator::from_object(allocator_or_nil(allocator).as_object()),
   )
 }
 

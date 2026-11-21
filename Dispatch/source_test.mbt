@@ -109,10 +109,9 @@ test "DispatchSource::watch_path reports DISPATCH_VNODE_WRITE when a file appear
   let dir = tmp +
     "/objc2-dispatch-vnode-\{@Foundation.NSProcessInfo::process_info().unwrap().process_identifier()}"
   try
-    fm.create_directory_at_path_with_intermediate_directories_attributes_error(
+    fm.create_directory_at_path_with_intermediate_directories_attributes(
       @Foundation.NSString::of(dir),
       true,
-      None,
     )
     |> ignore
   catch {
@@ -143,7 +142,7 @@ test "DispatchSource::watch_path reports DISPATCH_VNODE_WRITE when a file appear
   src.resume_()
   let file = dir + "/new-file.txt"
   try
-    @Foundation.NSString::of("hello vnode").write_to_file_atomically_encoding_error(
+    @Foundation.NSString::of("hello vnode").write_to_file_atomically_encoding(
       @Foundation.NSString::of(file),
       false,
       @Foundation.NSUTF8StringEncoding,
@@ -168,7 +167,7 @@ test "DispatchSource::watch_path reports DISPATCH_VNODE_WRITE when a file appear
   assert_true(events.length() > 0)
   assert_true((events[0] & @Dispatch.DISPATCH_VNODE_WRITE) != 0UL)
   assert_true(closed.val)
-  try fm.remove_item_at_path_error(dir) |> ignore catch {
+  try fm.remove_item_at_path(dir) |> ignore catch {
     _ => ()
   }
 }

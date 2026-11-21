@@ -58,7 +58,7 @@ test "MTLDevice buffer and texture" {
   let buf_obj = need(
     device.new_buffer_with_length_options(
       1024UL,
-      @Objc2Runtime.Bitflags::new(0L),
+      options=@Objc2Runtime.Bitflags::new(0L),
     ),
     "MTLBuffer",
   )
@@ -94,17 +94,14 @@ test "MTLBinaryArchive serializeToURL error" {
     @Metal.MTLBinaryArchiveDescriptor::new(),
     "MTLBinaryArchiveDescriptor",
   )
-  let archive_obj = need(
-    device.new_binary_archive_with_descriptor_error(desc),
-    "archive",
-  )
+  let archive_obj = device.new_binary_archive_with_descriptor(desc)
   let archive = @Metal.MTLBinaryArchive::from_object(archive_obj.as_object())
   let path = need(
     @Foundation.NSString::from_utf8(b"file://missing.metallib"),
     "path",
   )
   let url = need(@Foundation.NSURL::url_with_string(path), "NSURL")
-  try archive.serialize_to_url_error(url) catch {
+  try archive.serialize_to_url(url) catch {
     @Objc2Runtime.Failed(_) as e => {
       let domain = e.domain()
       assert_true(
@@ -134,7 +131,7 @@ test "MTL resource option mode constants" {
   let buf_obj = need(
     device.new_buffer_with_length_options(
       256UL,
-      @Objc2Runtime.Bitflags::new(
+      options=@Objc2Runtime.Bitflags::new(
         (
           @Metal.MTL_RESOURCE_STORAGE_MODE_SHARED |
           @Metal.MTL_RESOURCE_CPU_CACHE_MODE_DEFAULT_CACHE |

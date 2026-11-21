@@ -44,7 +44,7 @@ fn detect(patterns : Array[@Foundation.NSString]) -> @Foundation.NSDictionary {
         ) catch {
           _ => abort("set_string_for_type")
         }
-        pb.detect_values_for_patterns_completion_handler_raw(set, box.block_id_error())
+        pb.detect_values_for_patterns_raw(set, box.block_id_error())
       }
       None => {
         let pb = need(
@@ -52,7 +52,7 @@ fn detect(patterns : Array[@Foundation.NSString]) -> @Foundation.NSDictionary {
           "UIPasteboard unique",
         )
         pb.set_string(Some(@Foundation.NSString::of(sample)))
-        pb.detect_values_for_patterns_completion_handler_raw(set, box.block_id_error())
+        pb.detect_values_for_patterns_raw(set, box.block_id_error())
       }
     }
     let result = need(

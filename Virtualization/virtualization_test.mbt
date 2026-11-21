@@ -43,7 +43,7 @@ fn temp_file(name : String, size : Int) -> @Foundation.NSURL {
 ///|
 fn remove(url : @Foundation.NSURL) -> Unit {
   let fm = need(@Foundation.NSFileManager::default_manager(), "file manager")
-  try ignore(fm.remove_item_at_path_error(need(url.path(), "path"))) catch {
+  try ignore(fm.remove_item_at_path(need(url.path(), "path"))) catch {
     _ => ()
   }
 }
@@ -81,7 +81,7 @@ test "empty configuration fails validation with VZErrorDomain" {
   let cfg = need(@Virtualization.VZVirtualMachineConfiguration::new(), "cfg")
   cfg.set_label(Some(ns("objc2 test")))
   assert_eq(need(cfg.label(), "label").to_str(), "objc2 test")
-  try cfg.validate_with_error() catch {
+  try cfg.validate_with() catch {
     @Objc2Runtime.Failed(_) as e => {
       assert_eq(e.domain(), need(@Virtualization.vz_error_domain(), "domain").to_str())
       assert_eq(e.code(), @Virtualization.VZErrorInvalidVirtualMachineConfiguration)
@@ -121,12 +121,9 @@ test "full Linux configuration validates without starting" {
     Some(need(@Virtualization.VZNATNetworkDeviceAttachment::new(), "nat").as_vznetworkdeviceattachment()),
   )
   cfg.set_network_devices(@Foundation.NSArrayOf::from_array([net.as_vznetworkdeviceconfiguration()]))
-  let attachment = need(
-    need(@Virtualization.VZDiskImageStorageDeviceAttachment::alloc(), "alloc").init_with_url_read_only_error(
-      disk,
-      true,
-    ),
-    "initWithURL:readOnly:error:",
+  let attachment = need(@Virtualization.VZDiskImageStorageDeviceAttachment::alloc(), "alloc").init_with_url_read_only(
+    disk,
+    true,
   )
   assert_true(attachment.is_read_only())
   let block = need(
@@ -168,7 +165,7 @@ test "full Linux configuration validates without starting" {
   cfg.set_socket_devices(
     @Foundation.NSArrayOf::from_array([need(@Virtualization.VZVirtioSocketDeviceConfiguration::new(), "vsock").as_vzsocketdeviceconfiguration()]),
   )
-  let validated : Result[Unit, Error] = try Ok(cfg.validate_with_error()) catch {
+  let validated : Result[Unit, Error] = try Ok(cfg.validate_with()) catch {
     e => Err(e)
   }
   remove(kernel)
@@ -253,12 +250,8 @@ test "machine identifier, EFI variable store, and static validators" {
   let uuid = need(@Foundation.NSUUID::random(), "uuid").to_str()
   let store_path = "/tmp/objc2-vz-\{uuid}-efi.vars"
   let store_url = need(@Foundation.NSURL::file_path(store_path), "store url")
-  let store = need(
-    need(@Virtualization.VZEFIVariableStore::alloc(), "alloc").init_creating_variable_store_at_url_options_error(
-      store_url,
-      @Objc2Runtime.Bitflags::empty(),
-    ),
-    "initCreatingVariableStoreAtURL:options:error:",
+  let store = need(@Virtualization.VZEFIVariableStore::alloc(), "alloc").init_creating_variable_store_at_url_options(
+    store_url,
   )
   let boot = need(@Virtualization.VZEFIBootLoader::new(), "EFI boot loader")
   boot.set_variable_store(Some(store))
@@ -267,12 +260,12 @@ test "machine identifier, EFI variable store, and static validators" {
   )
   let fm = need(@Foundation.NSFileManager::default_manager(), "file manager")
   assert_true(fm.file_exists_at_path(ns(store_path)))
-  try ignore(fm.remove_item_at_path_error(ns(store_path))) catch {
+  try ignore(fm.remove_item_at_path(ns(store_path))) catch {
     _ => ()
   }
-  @Virtualization.VZVirtioFileSystemDeviceConfiguration::validate_tag_error(ns("share"))
+  @Virtualization.VZVirtioFileSystemDeviceConfiguration::validate_tag(ns("share"))
   let empty_tag_rejected = try
-    @Virtualization.VZVirtioFileSystemDeviceConfiguration::validate_tag_error(ns(""))
+    @Virtualization.VZVirtioFileSystemDeviceConfiguration::validate_tag(ns(""))
   catch {
     @Objc2Runtime.Failed(_) => true
     _ => false
@@ -280,9 +273,9 @@ test "machine identifier, EFI variable store, and static validators" {
     _ => false
   }
   assert_true(empty_tag_rejected)
-  @Virtualization.VZVirtioBlockDeviceConfiguration::validate_block_device_identifier_error(ns("disk0"))
+  @Virtualization.VZVirtioBlockDeviceConfiguration::validate_block_device_identifier(ns("disk0"))
   let long_id_rejected = try
-    @Virtualization.VZVirtioBlockDeviceConfiguration::validate_block_device_identifier_error(
+    @Virtualization.VZVirtioBlockDeviceConfiguration::validate_block_device_identifier(
       ns("this-block-device-identifier-is-far-too-long"),
     )
   catch {

@@ -4,7 +4,7 @@
 ///|
 /// `errorWithDomain:code:userInfo:` with an empty `userInfo`.
 pub fn NSError::new(code : Int64, domain : NSString) -> NSError? {
-  NSError::error_with_domain_code_user_info(domain, code, None)
+  NSError::error_with_domain_code_user_info(domain, code)
 }
 
 ///|

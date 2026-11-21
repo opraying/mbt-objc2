@@ -50,7 +50,7 @@ test "EKRecurrenceEnd, EKRecurrenceDayOfWeek, and EKRecurrenceRule round-trip" {
     "EKRecurrenceRule::alloc",
   )
   let rule = need(
-    rule_alloc.init_recurrence_with_frequency_interval_end(1L, 2L, Some(end_count)),
+    rule_alloc.init_recurrence_with_frequency_interval_end(1L, 2L, end=end_count),
     "init_recurrence_with_frequency_interval_end",
   )
   assert_eq(rule.frequency(), 1L)
@@ -148,7 +148,7 @@ test "EKVirtualConferenceDescriptor, URLDescriptor, RoomTypeDescriptor, and auth
     conf_alloc.init_with_title_url_descriptors_conference_details(
       Some(@Foundation.NSString::of("Team Sync")),
       @Foundation.NSArrayOf::from_array([url_desc]),
-      Some(@Foundation.NSString::of("Dial-in passcode: 1234")),
+      conference_details=@Foundation.NSString::of("Dial-in passcode: 1234"),
     ),
     "init_with_title_url_descriptors_conference_details",
   )

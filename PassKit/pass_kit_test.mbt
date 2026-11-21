@@ -20,7 +20,7 @@ fn ns(s : String) -> @Foundation.NSString {
 
 ///|
 fn dec(s : String) -> @Foundation.NSDecimalNumber {
-  need(@Foundation.NSDecimalNumber::decimal_number_with_string(Some(ns(s))), s)
+  need(@Foundation.NSDecimalNumber::decimal_number_with_string(number_value=ns(s)), s)
 }
 
 ///|
@@ -125,7 +125,7 @@ test "PKPaymentRequest error factories use PKPaymentErrorDomain" {
   let err = need(
     @PassKit.PKPaymentRequest::payment_contact_invalid_error_with_contact_field_localized_description(
       need(@PassKit.pk_contact_field_email_address(), "email field"),
-      Some(ns("bad email")),
+      localized_description=ns("bad email"),
     ),
     "contact invalid error",
   )
@@ -142,7 +142,7 @@ test "PKPaymentRequest error factories use PKPaymentErrorDomain" {
 ///|
 test "PKPass rejects data that is not a signed pass" {
   try
-    need(@PassKit.PKPass::alloc(), "alloc").init_with_data_error(
+    need(@PassKit.PKPass::alloc(), "alloc").init_with_data(
       need(@Foundation.NSData::from_bytes(b"not a pkpass archive"), "data"),
     )
   catch {
@@ -153,8 +153,7 @@ test "PKPass rejects data that is not a signed pass" {
       )
     e => fail("unexpected \{e}")
   } noraise {
-    Some(_) => fail("garbage accepted as PKPass")
-    None => ()
+    _ => fail("garbage accepted as PKPass")
   }
   assert_eq(@PassKit.PKPassTypeBarcode, 0UL)
 }

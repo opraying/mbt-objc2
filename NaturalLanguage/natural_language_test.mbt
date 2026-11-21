@@ -163,10 +163,7 @@ test "NLTagger request_assets_for_language_tag_scheme_async and NLGazetteer dict
     @NaturalLanguage.NLGazetteer::alloc(),
     "NLGazetteer::alloc",
   )
-  let gaz = need(
-    gaz_alloc.init_with_dictionary_language_error(dict, Some(en)),
-    "NLGazetteer nil",
-  )
+  let gaz = gaz_alloc.init_with_dictionary_language(dict, language=en)
   let got_lbl = need(
     gaz.label_for_string("MoonBit"),
     "label_for_string(MoonBit)",

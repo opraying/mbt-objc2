@@ -55,7 +55,6 @@ test "APActivationPayloadErrorDomain NSError round-trip" {
         @Foundation.NSError::error_with_domain_code_user_info(
           domain,
           @AppClip.APActivationPayloadErrorCodeDoesNotMatch,
-          None,
         ),
         "NSError",
       )

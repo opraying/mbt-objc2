@@ -38,7 +38,7 @@ test "SMAppService agent with missing plist" {
     status == @ServiceManagement.SMAppServiceStatusNotFound ||
     status == @ServiceManagement.SMAppServiceStatusNotRegistered,
   )
-  try svc.unregister_and_return_error() catch {
+  try svc.unregister() catch {
     @Objc2Runtime.Failed(_) as e => {
       assert_true(e.domain().length() > 0)
       assert_true(e.code() != 0L)

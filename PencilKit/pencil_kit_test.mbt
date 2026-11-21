@@ -72,7 +72,6 @@ fn sample_stroke() -> @PencilKit.PKStroke {
       ink,
       sample_path(),
       @CoreFoundation.CGAffineTransform::identity(),
-      None,
     ),
     "PKStroke",
   )
@@ -150,10 +149,7 @@ test "PKStroke and PKDrawing data representation round-trip" {
   assert_true(bounds.origin.x <= 0.0)
   let data = need(drawing.data_representation(), "dataRepresentation")
   assert_true(data.len() > 0L)
-  let back = need(
-    need(@PencilKit.PKDrawing::alloc(), "alloc").init_with_data_error(data),
-    "initWithData:error:",
-  )
+  let back = need(@PencilKit.PKDrawing::alloc(), "alloc").init_with_data(data)
   let strokes = need(back.strokes(), "decoded strokes")
   assert_eq(strokes.count(), 1UL)
   let decoded : @PencilKit.PKStroke = need(strokes.get_as(0), "decoded stroke")
@@ -161,7 +157,7 @@ test "PKStroke and PKDrawing data representation round-trip" {
   // Garbage is rejected with an NSError, not a crash.
   let junk = need(@Foundation.NSData::from_bytes(b"not a drawing"), "junk")
   let rejected = try
-    need(@PencilKit.PKDrawing::alloc(), "alloc").init_with_data_error(junk)
+    need(@PencilKit.PKDrawing::alloc(), "alloc").init_with_data(junk)
   catch {
     @Objc2Runtime.Failed(_) => true
     _ => false

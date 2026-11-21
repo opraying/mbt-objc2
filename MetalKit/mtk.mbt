@@ -25,7 +25,7 @@ pub fn MTKView::with_frame_device(
     Some(v) =>
       v.init_with_frame_device(
         frame,
-        Some(@Metal.MTLDevice::from_object(device)),
+        device=@Metal.MTLDevice::from_object(device),
       )
   }
 }

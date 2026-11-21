@@ -56,22 +56,14 @@ test "MEEncodedOutgoingMessage fields and secure coding" {
   assert_eq(need(msg.raw_data(), "rawData").to_bytes(), raw)
   assert_true(msg.is_signed())
   assert_true(!msg.is_encrypted())
-  let archived = match
-    @Foundation.NSKeyedArchiver::archived_data_with_root_object_requiring_secure_coding_error(
+  let archived = @Foundation.NSKeyedArchiver::archived_data_with_root_object_requiring_secure_coding(
       msg.as_nsobject(),
       true,
-    ) {
-    Some(d) => d
-    None => abort("archive nil")
-  }
-  let obj = match
-    @Foundation.NSKeyedUnarchiver::unarchived_object_of_class_from_data_error(
+    )
+  let obj = @Foundation.NSKeyedUnarchiver::unarchived_object_of_class_from_data(
       @MailKit.MEEncodedOutgoingMessage::class(),
       archived,
-    ) {
-    Some(o) => o
-    None => abort("unarchive nil")
-  }
+    )
   let back : @MailKit.MEEncodedOutgoingMessage = need(
     @Objc2Runtime.cast(obj),
     "cast",
@@ -82,9 +74,7 @@ test "MEEncodedOutgoingMessage fields and secure coding" {
 
   let result = need(
     need(@MailKit.MEMessageEncodingResult::alloc(), "alloc").init_with_encoded_message_signing_error_encryption_error(
-      Some(msg),
-      None,
-      None,
+      encoded_message=msg,
     ),
     "MEMessageEncodingResult",
   )
@@ -102,7 +92,7 @@ test "MEMessageSigner, MEMessageSecurityInformation, MEDecodedMessage" {
     need(@MailKit.MEMessageSigner::alloc(), "alloc").init_with_email_addresses_signature_label_context(
       @Foundation.NSArrayOf::from_array([need(@MailKit.MEEmailAddress::new_with_raw_string(ns("ada@example.com")), "address")]),
       ns("Ada Lovelace"),
-      Some(data(b"ctx")),
+      context=data(b"ctx"),
     ),
     "MEMessageSigner",
   )
@@ -117,7 +107,7 @@ test "MEMessageSigner, MEMessageSecurityInformation, MEDecodedMessage" {
       None,
       None,
       true,
-      Some(ns("Untrusted sender")),
+      localized_remote_content_blocking_reason=ns("Untrusted sender"),
     ),
     "MEMessageSecurityInformation",
   )
@@ -145,8 +135,7 @@ test "MEMessageSigner, MEMessageSecurityInformation, MEDecodedMessage" {
     need(@MailKit.MEDecodedMessage::alloc(), "alloc").init_with_data_security_information_context_banner(
       Some(data(b"plain")),
       info,
-      None,
-      Some(banner),
+      banner=banner,
     ),
     "MEDecodedMessage",
   )

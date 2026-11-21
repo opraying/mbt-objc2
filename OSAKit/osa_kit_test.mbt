@@ -26,7 +26,7 @@ fn script(src : String) -> @OSAKit.OSAScript {
   need(
     need(@OSAKit.OSAScript::alloc(), "alloc").init_with_source_language(
       @Foundation.NSString::of(src),
-      Some(applescript()),
+      language=applescript(),
     ),
     "OSAScript",
   )
@@ -130,13 +130,9 @@ test "OSAScript compiled data round-trip" {
     "compiledDataForType:",
   )
   assert_true(data.len() > 0L)
-  let back = need(
-    need(@OSAKit.OSAScript::alloc(), "alloc").init_with_compiled_data_from_url_using_storage_options_error(
-      data,
-      None,
-      @OSAKit.OSAStorageOptions::null(),
-    ),
-    "initWithCompiledData:",
+  let back = need(@OSAKit.OSAScript::alloc(), "alloc").init_with_compiled_data_from_url_using_storage_options(
+    data,
+    storage_options=@OSAKit.OSAStorageOptions::null(),
   )
   assert_true(back.is_compiled())
   assert_eq(need(back.execute_and_return_error(err), "execute").int32_value(), 99)

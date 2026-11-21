@@ -116,20 +116,12 @@ test "CNContactVCardSerialization round-trip (dataWithContacts and contactsWithD
   c.set_family_name("Hopper")
   c.set_organization_name("US Navy")
 
-  let vcard_data = match
-    @Contacts.CNContactVCardSerialization::data_with_contacts_error(
-      @Foundation.NSArrayOf::from_array([c.as_cncontact()]),
-    ) {
-    Some(d) => d
-    None => abort("data_with_contacts_error returned nil")
-  }
+  let vcard_data = @Contacts.CNContactVCardSerialization::data_with_contacts(
+    @Foundation.NSArrayOf::from_array([c.as_cncontact()]),
+  )
   assert_true(vcard_data.length() > 20UL)
 
-  let parsed = match
-    @Contacts.CNContactVCardSerialization::contacts_with_data_error(vcard_data) {
-    Some(arr) => arr
-    None => abort("contacts_with_data_error returned nil")
-  }
+  let parsed = @Contacts.CNContactVCardSerialization::contacts_with_data(vcard_data)
   assert_eq(parsed.count(), 1UL)
   let first_obj = need(parsed.object_at_index(0UL), "parsed[0]")
   let first_contact : @Contacts.CNContact = need(
@@ -152,10 +144,10 @@ test "CNSocialProfile, CNInstantMessageAddress, CNContactRelation, CNMutableGrou
   )
   let sp = need(
     sp_alloc.init_with_url_string_username_user_identifier_service(
-      Some(@Foundation.NSString::of("https://github.com/moonbitlang")),
-      Some(@Foundation.NSString::of("moonbitlang")),
-      Some(@Foundation.NSString::of("uid-1")),
-      Some(@Foundation.NSString::of("GitHub")),
+      url_string=@Foundation.NSString::of("https://github.com/moonbitlang"),
+      username=@Foundation.NSString::of("moonbitlang"),
+      user_identifier=@Foundation.NSString::of("uid-1"),
+      service=@Foundation.NSString::of("GitHub"),
     ),
     "init CNSocialProfile",
   )

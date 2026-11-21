@@ -36,7 +36,7 @@ test "addPolicyExceptionForURL returns Ok without an NSError" {
       @Foundation.NSURL::file_url_with_path(path),
       "NSURL",
     )
-    p.add_policy_exception_for_url_error(url) catch {
+    p.add_policy_exception_for_url(url) catch {
       e => fail("addPolicyExceptionForURL \{path}: \{e}")
     }
   }

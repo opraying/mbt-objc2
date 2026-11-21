@@ -85,20 +85,14 @@ test "WKPickerItem and WKImage secure-coding round-trip" {
   assert_eq(need(item.caption(), "caption").to_str(), "Coffee")
   assert_true(item.content_image() is None)
   assert_true(@WatchKit.WKPickerItem::supports_secure_coding())
-  let data = need(
-    @Foundation.NSKeyedArchiver::archived_data_with_root_object_requiring_secure_coding_error(
-      item.as_nsobject(),
-      true,
-    ),
-    "archive WKPickerItem",
+  let data = @Foundation.NSKeyedArchiver::archived_data_with_root_object_requiring_secure_coding(
+    item.as_nsobject(),
+    true,
   )
   let back = @WatchKit.WKPickerItem::from_object(
-    need(
-      @Foundation.NSKeyedUnarchiver::unarchived_object_of_class_from_data_error(
-        need(@WatchKit.WKPickerItem::static_class(), "WKPickerItem class"),
-        data,
-      ),
-      "unarchive WKPickerItem",
+    @Foundation.NSKeyedUnarchiver::unarchived_object_of_class_from_data(
+      need(@WatchKit.WKPickerItem::static_class(), "WKPickerItem class"),
+      data,
     ).as_object(),
   )
   assert_eq(need(back.title(), "title").to_str(), "Espresso")

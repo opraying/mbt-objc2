@@ -22,17 +22,10 @@ fn archive_round_trip(
   obj : @Foundation.NSObject,
   cls : @Objc2Runtime.Class,
 ) -> @Objc2Runtime.Object raise @Objc2Runtime.CocoaError {
-  let data = match
-    @Foundation.NSKeyedArchiver::archived_data_with_root_object_requiring_secure_coding_error(
-      obj, true,
-    ) {
-    Some(d) => d
-    None => abort("archive")
-  }
-  match @Foundation.NSKeyedUnarchiver::unarchived_object_of_class_from_data_error(cls, data) {
-    Some(o) => o.as_object()
-    None => abort("unarchive: nil")
-  }
+  let data = @Foundation.NSKeyedArchiver::archived_data_with_root_object_requiring_secure_coding(
+    obj, true,
+  )
+  @Foundation.NSKeyedUnarchiver::unarchived_object_of_class_from_data(cls, data).as_object()
 }
 
 ///|

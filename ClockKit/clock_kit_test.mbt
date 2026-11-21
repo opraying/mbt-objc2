@@ -52,7 +52,7 @@ test "CLKWatchFaceLibrary availability and error domain" {
         }),
         "block",
       )
-      lib.add_watch_face_at_url_completion_handler_raw(
+      lib.add_watch_face_at_url_raw(
         need(@Foundation.NSURL::parse("https://example.com/face.watchface"), "url"),
         handler,
       )
@@ -75,7 +75,7 @@ test "watchOS providers present in the iOS runtime round-trip" {
   let text = need(
     @ClockKit.CLKSimpleTextProvider::text_provider_with_text_short_text(
       @Foundation.NSString::of("Wednesday"),
-      Some(@Foundation.NSString::of("Wed")),
+      short_text=@Foundation.NSString::of("Wed"),
     ),
     "CLKSimpleTextProvider",
   )
@@ -95,7 +95,7 @@ test "watchOS providers present in the iOS runtime round-trip" {
   let dtp = need(
     @ClockKit.CLKDateTextProvider::text_provider_with_date_units(
       date,
-      @Foundation.NSCalendarUnit::day(),
+      calendar_units=@Foundation.NSCalendarUnit::day(),
     ),
     "CLKDateTextProvider",
   )

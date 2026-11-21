@@ -168,7 +168,8 @@ test "ISO15693 and VAS command configurations" {
   assert_eq(rb.as_nfctagcommandconfiguration().retry_interval(), 0.5)
   let cc = need(
     need(@CoreNFC.NFCISO15693CustomCommandConfiguration::alloc(), "alloc").init_with_manufacturer_code_custom_command_code_request_parameters(
-      0x04UL, 0xA0UL, None,
+      0x04UL,
+      0xA0UL,
     ),
     "CustomCommandConfiguration",
   )
@@ -177,7 +178,6 @@ test "ISO15693 and VAS command configurations" {
     need(@CoreNFC.NFCVASCommandConfiguration::alloc(), "alloc").init_with_vas_mode_pass_type_identifier_url(
       @CoreNFC.NFCVASModeNormal,
       @Foundation.NSString::of("pass.com.example"),
-      None,
     ),
     "NFCVASCommandConfiguration",
   )

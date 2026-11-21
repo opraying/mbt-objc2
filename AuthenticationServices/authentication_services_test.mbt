@@ -82,7 +82,7 @@ test "ASCredentialServiceIdentifier and ASPasswordCredentialIdentity" {
     @AuthenticationServices.ASPasswordCredentialIdentity::identity_with_service_identifier_user_record_identifier(
       sid,
       @Foundation.NSString::of("ada"),
-      Some(@Foundation.NSString::of("rec-42")),
+      record_identifier=@Foundation.NSString::of("rec-42"),
     ),
     "identity",
   )
@@ -98,7 +98,6 @@ test "ASCredentialServiceIdentifier and ASPasswordCredentialIdentity" {
     @AuthenticationServices.ASPasswordCredentialIdentity::identity_with_service_identifier_user_record_identifier(
       url_sid,
       @Foundation.NSString::of("grace"),
-      None,
     ),
     "identity without record",
   )
@@ -116,7 +115,6 @@ test "ASPasskeyCredentialIdentity and ASOneTimeCodeCredential" {
       @Foundation.NSString::of("ada@example.com"),
       cred_id,
       handle,
-      None,
     ),
     "passkey identity",
   )
@@ -273,7 +271,7 @@ test "ASWebAuthenticationSessionCallback matches URLs; session properties" {
   )
   let handler = need(@Objc2Runtime.block_id_id(fn(_, _) { () }), "block")
   let session = need(
-    need(@AuthenticationServices.ASWebAuthenticationSession::alloc(), "alloc").init_with_url_callback_completion_handler_raw(
+    need(@AuthenticationServices.ASWebAuthenticationSession::alloc(), "alloc").init_with_url_callback_raw(
       need(@Foundation.NSURL::parse("https://example.com/authorize"), "auth url"),
       cb,
       handler,

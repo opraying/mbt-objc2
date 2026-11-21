@@ -468,6 +468,13 @@ void objc2_stash_nserror_failed(void *error, int32_t failed) {
   }
 }
 
+/* +1 `__objc2.missingError` for a nil result with no NSError (`nil_result`). */
+void *objc2_missing_nserror(void) {
+  return objc2_wrap(
+      [[NSError errorWithDomain:@"__objc2.missingError" code:0 userInfo:nil]
+          retain]);
+}
+
 /* Scalar-pointer C arguments arrive as MoonBit `Bytes`; an empty buffer
  * stands for NULL (optional out-params, CGGradient default locations). */
 void *objc2_bytes_or_null(void *b) {

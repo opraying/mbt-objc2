@@ -486,6 +486,9 @@ fn translate_sdk_unit(
   } else {
     mbt_text
   }
+  let mbt_text = rewrite_error_methods(mbt_text, handwritten)
+  let mbt_text = rewrite_completion_names(mbt_text, handwritten)
+  let mbt_text = rewrite_trailing_optionals(mbt_text)
   let mbt_text = add_cf_receiver_methods(pkg, mbt_text, handwritten)
   let mbt_text = rewrite_nsstring_params(mbt_text)
   let mbt_text = rewrite_cftype_params(mbt_text)

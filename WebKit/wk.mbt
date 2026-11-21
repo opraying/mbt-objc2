@@ -84,7 +84,7 @@ pub async fn WKWebView::evaluate_javascript_async(
   script : String,
 ) -> @Objc2Runtime.Object? {
   let box = @Objc2Runtime.AsyncBox::new()
-  self.evaluate_java_script_completion_handler_raw(
+  self.evaluate_java_script_raw(
     @Foundation.NSString::of(script),
     box.block_id_error(),
   )

@@ -59,8 +59,6 @@ test "BEBrowserDataBookmark and BEBrowserDataReadingListItem round-trip" {
       true,
       @Foundation.NSString::of("Favorites"),
       @Foundation.NSString::of("f1"),
-      None,
-      None,
     ),
     "folder",
   )
@@ -72,8 +70,8 @@ test "BEBrowserDataBookmark and BEBrowserDataReadingListItem round-trip" {
       false,
       @Foundation.NSString::of("Example"),
       @Foundation.NSString::of("b1"),
-      Some(url),
-      Some(@Foundation.NSString::of("f1")),
+      url=url,
+      parent_identifier=@Foundation.NSString::of("f1"),
     ),
     "bookmark",
   )
@@ -91,7 +89,7 @@ test "BEBrowserDataBookmark and BEBrowserDataReadingListItem round-trip" {
     need(@BrowserKit.BEBrowserDataReadingListItem::alloc(), "alloc").init_with_title_url_date_of_last_visit(
       @Foundation.NSString::of("Later"),
       url,
-      Some(date),
+      date_of_last_visit=date,
     ),
     "reading list item",
   )
@@ -156,7 +154,8 @@ test "BEExportOptions and BEExportMetadata round-trip" {
     @BrowserKit.BEExportDataTypes::history()
   let opts = need(
     need(@BrowserKit.BEExportOptions::alloc(), "alloc").init_with_export_to_files_data_types(
-      true, types,
+      true,
+      data_types=types,
     ),
     "BEExportOptions",
   )

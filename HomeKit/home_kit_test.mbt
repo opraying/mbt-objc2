@@ -92,7 +92,7 @@ test "HMCalendarEvent and HMSignificantTimeEvent" {
   let sig = need(
     need(@HomeKit.HMSignificantTimeEvent::alloc(), "alloc").init_with_significant_event_offset(
       sunrise,
-      Some(offset),
+      offset=offset,
     ),
     "initWithSignificantEvent:offset:",
   )

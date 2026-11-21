@@ -92,8 +92,9 @@ test "UNNotificationAction, UNTextInputNotificationAction, and UNNotificationCat
     @UserNotifications.UNNotificationAction::action_with_identifier_title_options_icon(
       @Foundation.NSString::of("APPROVE_ACTION"),
       @Foundation.NSString::of("Approve"),
-      @Objc2Runtime.Bitflags::new(4L), // UNNotificationActionOptionForeground
-      Some(icon),
+      // UNNotificationActionOptionForeground
+      options=@Objc2Runtime.Bitflags::new(4L),
+      icon~,
     ),
     "UNNotificationAction",
   )
@@ -127,7 +128,7 @@ test "UNNotificationAction, UNTextInputNotificationAction, and UNNotificationCat
       @Foundation.NSArrayOf::from_array([act1, reply_act.as_unnotificationaction()]),
       @Foundation.NSArrayOf::from_array([@Foundation.NSString::of("INSendMessageIntent")]),
       @Foundation.NSString::of("New Message"),
-      @Objc2Runtime.Bitflags::new(1L),
+      options=@Objc2Runtime.Bitflags::new(1L),
     ),
     "UNNotificationCategory",
   )
@@ -179,7 +180,7 @@ test "UNTimeIntervalNotificationTrigger, UNCalendarNotificationTrigger, UNNotifi
     @UserNotifications.UNNotificationRequest::request_with_identifier_content_trigger(
       @Foundation.NSString::of("req-001"),
       content.as_unnotificationcontent(),
-      Some(trig.as_unnotificationtrigger()),
+      trigger=trig.as_unnotificationtrigger(),
     ),
     "UNNotificationRequest",
   )
@@ -202,10 +203,10 @@ test "UNTimeIntervalNotificationTrigger, UNCalendarNotificationTrigger, UNNotifi
     "empty NSDictionary",
   )
   try
-    @UserNotifications.UNNotificationAttachment::attachment_with_identifier_url_options_error(
+    @UserNotifications.UNNotificationAttachment::attachment_with_identifier_url_options(
       @Foundation.NSString::of("att-1"),
       bad_url,
-      Some(empty_opts),
+      options=empty_opts,
     )
   catch {
     @Objc2Runtime.Failed(_) as e => assert_true(e.domain().length() > 0)

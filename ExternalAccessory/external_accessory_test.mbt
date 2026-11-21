@@ -91,7 +91,7 @@ test "EAWiFiUnconfiguredAccessoryBrowser delegate without searching (iOS)" {
   )
   let delegate = need(@Foundation.NSObject::new(), "delegate")
   let browser = need(
-    alloc.init_with_delegate_queue(Some(@ExternalAccessory.EAWiFiUnconfiguredAccessoryBrowserDelegate::from_object(delegate.as_object())), None),
+    alloc.init_with_delegate_queue(delegate=@ExternalAccessory.EAWiFiUnconfiguredAccessoryBrowserDelegate::from_object(delegate.as_object())),
     "initWithDelegate:queue:",
   )
   assert_true(need(browser.delegate(), "delegate").as_object() == delegate.as_object())

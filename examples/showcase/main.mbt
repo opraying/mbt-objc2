@@ -184,10 +184,7 @@ fn compile_library(
   device : @Metal.MTLDevice,
   source : String,
 ) -> @Metal.MTLLibrary raise @Objc2Runtime.CocoaError {
-  expect(
-    device.new_library_with_source_options_error(source, None),
-    "newLibraryWithSource",
-  )
+  device.new_library_with_source_options(source)
 }
 
 ///|
@@ -207,10 +204,7 @@ fn make_pipeline(
     "color attachment 0",
   )
   attachment.set_pixel_format(@Metal.MTL_PIXEL_FORMAT_BGRA8_UNORM)
-  expect(
-    device.new_render_pipeline_state_with_descriptor_error(desc),
-    fragment,
-  )
+  device.new_render_pipeline_state_with_descriptor(desc)
 }
 
 ///|
@@ -300,7 +294,7 @@ fn stop_app() -> Unit {
   match @AppKit.ns_app() {
     None => ()
     Some(app) => {
-      app.stop(None)
+      app.stop()
       // `stop:` returns from `run` only after another event is dequeued.
       match @AppKit.NSEvent::other_event_with_type_location_modifier_flags_timestamp_window_number_context_subtype_data1_data2(
         @AppKit.NSEventTypeApplicationDefined,
@@ -471,7 +465,7 @@ fn cell_view(
   let text = names[row.to_int()]
   let field = match table.make_view_with_identifier_owner(
     ident,
-    Some(@Foundation.NSObject::from_object(me)),
+    owner=@Foundation.NSObject::from_object(me),
   ) {
     Some(view) => @AppKit.NSTextField::from_object(view.as_object())
     None => {
@@ -813,8 +807,7 @@ fn open_window(gpu : Gpu, budget : Int) -> Chrome {
       1.0,
       0.2,
       3.0,
-      None,
-      Some(@Objc2Runtime.sel_register(b"speedChanged:")),
+      action=@Objc2Runtime.sel_register(b"speedChanged:"),
     ),
     "slider",
   )
@@ -823,8 +816,7 @@ fn open_window(gpu : Gpu, budget : Int) -> Chrome {
   let animate = expect(
     @AppKit.NSButton::checkbox_with_title_target_action(
       ns("Animate"),
-      None,
-      Some(@Objc2Runtime.sel_register(b"animateChanged:")),
+      action=@Objc2Runtime.sel_register(b"animateChanged:"),
     ),
     "animate",
   )
@@ -833,8 +825,7 @@ fn open_window(gpu : Gpu, budget : Int) -> Chrome {
   let reset = expect(
     @AppKit.NSButton::button_with_title_target_action(
       ns("Reset time"),
-      None,
-      Some(@Objc2Runtime.sel_register(b"resetTime:")),
+      action=@Objc2Runtime.sel_register(b"resetTime:"),
     ),
     "reset",
   )
@@ -996,7 +987,7 @@ fn main {
   let chrome = open_window(gpu, budget)
   let controller = make_controller(chrome.demo)
   wire(chrome, controller)
-  chrome.demo.window.make_key_and_order_front(None)
+  chrome.demo.window.make_key_and_order_front()
   ignore(
     chrome.demo.window.make_first_responder(
       Some(chrome.demo.table.as_nsresponder()),

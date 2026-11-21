@@ -33,7 +33,7 @@ pub fn VNImageRequestHandler::perform(
   self : VNImageRequestHandler,
   requests : Array[VNRequest],
 ) -> Unit raise @Objc2Runtime.CocoaError {
-  self.perform_requests_error(@Foundation.NSArrayOf::from_array(requests))
+  self.perform_requests(@Foundation.NSArrayOf::from_array(requests))
 }
 
 ///|

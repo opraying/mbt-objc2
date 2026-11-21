@@ -53,9 +53,8 @@ test "CBMutableService, CBMutableCharacteristic, CBMutableDescriptor" {
   let chr = need(
     need(@CoreBluetooth.CBMutableCharacteristic::alloc(), "alloc").init_with_type_properties_value_permissions(
       uuid("2A37"),
-      props,
-      None,
-      perms,
+      properties=props,
+      permissions=perms,
     ),
     "characteristic",
   )
@@ -75,7 +74,7 @@ test "CBMutableService, CBMutableCharacteristic, CBMutableDescriptor" {
   let desc = need(
     need(@CoreBluetooth.CBMutableDescriptor::alloc(), "alloc").init_with_type_value(
       desc_uuid,
-      Some(@Foundation.NSString::of("Heart Rate").as_nsobject()),
+      value=@Foundation.NSString::of("Heart Rate").as_nsobject(),
     ),
     "descriptor",
   )

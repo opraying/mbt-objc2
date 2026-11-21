@@ -69,8 +69,8 @@ test "SFSpeechLanguageModelConfiguration and SFSpeechURLRecognitionRequest round
   let cfg = need(
     cfg_alloc.init_with_language_model_vocabulary_weight(
       lm_url,
-      Some(vocab_url),
-      Some(weight),
+      vocabulary=vocab_url,
+      weight=weight,
     ),
     "init_with_language_model_vocabulary_weight",
   )

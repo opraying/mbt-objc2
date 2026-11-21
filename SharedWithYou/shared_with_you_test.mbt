@@ -51,15 +51,14 @@ test "SWHighlightCenter new" {
 test "SWHighlightCenter rejects unknown collaboration identifiers" {
   let center = need(@SharedWithYou.SWHighlightCenter::new(), "SWHighlightCenter")
   try
-    center.collaboration_highlight_for_identifier_error(
+    center.collaboration_highlight_for_identifier(
       @Foundation.NSString::of("objc2-no-such-collaboration"),
     )
   catch {
     @Objc2Runtime.Failed(_) as e => assert_true(e.domain().length() > 0)
     e => fail("unexpected \{e}")
   } noraise {
-    Some(_) => fail("unexpected highlight")
-    None => ()
+    _ => fail("unexpected highlight")
   }
   assert_eq(@SharedWithYou.SWHighlightCenterErrorCodeInvalidURL, 2L)
   assert_eq(@SharedWithYou.SWHighlightCenterErrorCodeAccessDenied, 3L)

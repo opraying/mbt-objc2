@@ -89,7 +89,7 @@ test "NSOperation completion_block roundtrip" {
     "done",
   )
   let op = need(@Foundation.NSOperation::new(), "op")
-  op.set_completion_block_raw(done)
+  op.set_raw(done)
   match op.completion_block() {
     None => abort("nil completionBlock")
     Some(b) => @Objc2Runtime.block_call_void(b)
@@ -100,13 +100,11 @@ test "NSOperation completion_block roundtrip" {
 ///|
 test "NSKeyedArchiver archivedData requiringSecureCoding error trampoline" {
   let s = need(@Foundation.NSString::from_str(b"x"), "s")
-  match @Foundation.NSKeyedArchiver::archived_data_with_root_object_requiring_secure_coding_error(
+  let data = @Foundation.NSKeyedArchiver::archived_data_with_root_object_requiring_secure_coding(
     s.as_nsobject(),
     false,
-  ) {
-    None => abort("nil data")
-    Some(data) => assert_true(data.len() > 0L)
-  }
+  )
+  assert_true(data.len() > 0L)
 }
 
 ///|
@@ -228,22 +226,16 @@ test "NSJSONSerialization serialize and deserialize NSDictionary round-trip" {
   )
   assert_true(@Foundation.NSJSONSerialization::is_valid_json_object(dict.as_nsobject()))
 
-  let json_data = need(
-    @Foundation.NSJSONSerialization::data_with_json_object_options_error(
-      dict.as_nsobject(),
-      @Objc2Runtime.Bitflags::new(0L),
-    ),
-    "json data",
-  )
+  let json_data = @Foundation.NSJSONSerialization::data_with_json_object_options(
+     dict.as_nsobject(),
+     opt=@Objc2Runtime.Bitflags::new(0L),
+   )
   assert_true(json_data.len() > 0L)
 
-  let decoded_obj = need(
-    @Foundation.NSJSONSerialization::json_object_with_data_options_error(
-      json_data,
-      @Objc2Runtime.Bitflags::new(0L),
-    ),
-    "decoded json object",
-  )
+  let decoded_obj = @Foundation.NSJSONSerialization::json_object_with_data_options(
+     json_data,
+     opt=@Objc2Runtime.Bitflags::new(0L),
+   )
   let decoded : @Foundation.NSDictionary = need(
     @Objc2Runtime.cast(decoded_obj),
     "cast NSDictionary",
@@ -261,9 +253,9 @@ test "NSJSONSerialization serialize and deserialize NSDictionary round-trip" {
 
   let bad_json = need(@Foundation.NSData::from_bytes(b"{invalid json"), "bad json")
   try
-    @Foundation.NSJSONSerialization::json_object_with_data_options_error(
+    @Foundation.NSJSONSerialization::json_object_with_data_options(
       bad_json,
-      @Objc2Runtime.Bitflags::new(0L),
+      opt=@Objc2Runtime.Bitflags::new(0L),
     )
   catch {
     @Objc2Runtime.Failed(_) => ()
@@ -276,12 +268,9 @@ test "NSJSONSerialization serialize and deserialize NSDictionary round-trip" {
 ///|
 test "NSRegularExpression match count range and replacement" {
   let pattern = @Foundation.NSString::of("([a-z]+)=([0-9]+)")
-  let regex = need(
-    @Foundation.NSRegularExpression::regular_expression_with_pattern_options_error(
-      pattern,
-      @Objc2Runtime.Bitflags::new(0L),
-    ),
-    "regex",
+  let regex = @Foundation.NSRegularExpression::regular_expression_with_pattern_options(
+    pattern,
+    options=@Objc2Runtime.Bitflags::new(0L),
   )
   assert_eq(regex.number_of_capture_groups(), 2UL)
 
@@ -314,9 +303,9 @@ test "NSRegularExpression match count range and replacement" {
   assert_eq(replaced.to_str(), "foo:12 bar:345 baz:6")
 
   try
-    @Foundation.NSRegularExpression::regular_expression_with_pattern_options_error(
+    @Foundation.NSRegularExpression::regular_expression_with_pattern_options(
       @Foundation.NSString::of("[unclosed"),
-      @Objc2Runtime.Bitflags::new(0L),
+      options=@Objc2Runtime.Bitflags::new(0L),
     )
   catch {
     @Objc2Runtime.Failed(_) => ()

@@ -133,10 +133,7 @@ test "VNDetectBarcodesRequest symbologies and VNGenerateImageFeaturePrintRequest
     @Vision.VNDetectBarcodesRequest::new(),
     "VNDetectBarcodesRequest",
   )
-  let supported = need(
-    barcode_req.supported_symbologies_and_return_error(),
-    "supported_symbologies returned nil",
-  )
+  let supported = barcode_req.supported_symbologies_and_return_error()
   assert_true(supported.len() > 0)
 
   let qr = need(@Vision.vn_barcode_symbology_qr(), "VNBarcodeSymbologyQR")

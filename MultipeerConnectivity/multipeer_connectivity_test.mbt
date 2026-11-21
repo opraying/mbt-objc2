@@ -46,20 +46,14 @@ test "MCPeerID display name and NSSecureCoding round-trip" {
   assert_eq(need(alice.display_name(), "displayName").to_str(), "Alice")
   // Two peers with the same name are still distinct identities.
   assert_false(alice.as_nsobject().is_equal(peer("Alice").as_nsobject()))
-  let data = need(
-    @Foundation.NSKeyedArchiver::archived_data_with_root_object_requiring_secure_coding_error(
-      alice.as_nsobject(),
-      true,
-    ),
-    "archive MCPeerID",
+  let data = @Foundation.NSKeyedArchiver::archived_data_with_root_object_requiring_secure_coding(
+    alice.as_nsobject(),
+    true,
   )
   let cls = need(@MultipeerConnectivity.MCPeerID::static_class(), "class")
   let back = @MultipeerConnectivity.MCPeerID::from_object(
-    need(
-      @Foundation.NSKeyedUnarchiver::unarchived_object_of_class_from_data_error(
-        cls, data,
-      ),
-      "unarchive MCPeerID",
+    @Foundation.NSKeyedUnarchiver::unarchived_object_of_class_from_data(
+      cls, data,
     ).as_object(),
   )
   assert_eq(need(back.display_name(), "displayName").to_str(), "Alice")
@@ -83,7 +77,7 @@ test "MCSession configuration and sendData without connection" {
   assert_true(session.security_identity() is None)
   let payload = need(@Foundation.NSData::from_bytes(b"hi"), "NSData")
   try
-    session.send_data_to_peers_with_mode_error(
+    session.send_data_to_peers_with_mode(
       payload,
       @Foundation.NSArrayOf::from_array([peer("Stranger")]),
       @MultipeerConnectivity.MCSessionSendDataReliable,

@@ -12,10 +12,9 @@ test "FSEventWatcher reports a file created in a watched directory" {
   let dir = tmp +
     "/objc2-fsevents-\{@Foundation.NSProcessInfo::process_info().unwrap().process_identifier()}"
   try
-    fm.create_directory_at_path_with_intermediate_directories_attributes_error(
+    fm.create_directory_at_path_with_intermediate_directories_attributes(
       @Foundation.NSString::of(dir),
       true,
-      None,
     )
     |> ignore
   catch {
@@ -58,7 +57,7 @@ test "FSEventWatcher reports a file created in a watched directory" {
     // FSEvents can miss changes made in the first instant after start.
     @Objc2Runtime.sleep_ms(200)
     try
-      @Foundation.NSString::of("hello fsevents").write_to_file_atomically_encoding_error(
+      @Foundation.NSString::of("hello fsevents").write_to_file_atomically_encoding(
         @Foundation.NSString::of(file),
         false,
         @Foundation.NSUTF8StringEncoding,
@@ -93,7 +92,7 @@ test "FSEventWatcher reports a file created in a watched directory" {
   watcher.invalidate() // idempotent
   assert_false(watcher.is_valid())
   assert_false(watcher.start())
-  try fm.remove_item_at_path_error(dir) |> ignore catch {
+  try fm.remove_item_at_path(dir) |> ignore catch {
     _ => ()
   }
 }

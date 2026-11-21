@@ -37,7 +37,7 @@ fn silence_signature(
   )
   buf.set_frame_length(frames)
   let gen = need(@ShazamKit.SHSignatureGenerator::new(), "SHSignatureGenerator")
-  gen.append_buffer_at_time_error(@AVFAudio.AVAudioPCMBuffer::from_object(buf.as_object()), None)
+  gen.append_buffer_at_time(@AVFAudio.AVAudioPCMBuffer::from_object(buf.as_object()))
   need(gen.signature(), "signature")
 }
 
@@ -73,10 +73,7 @@ test "SHSignatureGenerator and data representation round-trip" {
   assert_true((sig.duration() - 3.0).abs() < 0.1)
   let data = need(sig.data_representation(), "dataRepresentation")
   assert_true(data.len() > 0L)
-  let back = need(
-    @ShazamKit.SHSignature::signature_with_data_representation_error(data),
-    "signatureWithDataRepresentation",
-  )
+  let back = @ShazamKit.SHSignature::signature_with_data_representation(data)
   assert_true((back.duration() - sig.duration()).abs() < 0.001)
   assert_eq(need(back.data_representation(), "data'").to_bytes(), data.to_bytes())
 }
@@ -84,7 +81,7 @@ test "SHSignatureGenerator and data representation round-trip" {
 ///|
 test "SHSignature from garbage data is an error" {
   let rejected = try
-    @ShazamKit.SHSignature::signature_with_data_representation_error(
+    @ShazamKit.SHSignature::signature_with_data_representation(
       need(@Foundation.NSData::from_bytes(b"not a signature"), "data"),
     )
   catch {
@@ -114,16 +111,13 @@ test "SHMediaItem properties" {
 test "SHCustomCatalog add, data round-trip, write and reload" {
   let catalog = need(@ShazamKit.SHCustomCatalog::new(), "SHCustomCatalog")
   let sig = silence_signature(4)
-  catalog.add_reference_signature_representing_media_items_error(
+  catalog.add_reference_signature_representing_media_items(
     sig,
     @Foundation.NSArrayOf::from_array([media_item("Moon Song", "The Bits")]),
   )
   let data = need(catalog.data_representation(), "dataRepresentation")
   assert_true(data.len() > 0L)
-  let copy = need(
-    need(@ShazamKit.SHCustomCatalog::alloc(), "alloc").init_with_data_representation_error(data),
-    "initWithDataRepresentation",
-  )
+  let copy = need(@ShazamKit.SHCustomCatalog::alloc(), "alloc").init_with_data_representation(data)
   assert_true(need(copy.data_representation(), "data'").len() > 0L)
 
   let url = need(
@@ -132,9 +126,9 @@ test "SHCustomCatalog add, data round-trip, write and reload" {
     ),
     "url",
   )
-  catalog.write_to_url_error(url)
+  catalog.write_to_url(url)
   let reloaded = need(@ShazamKit.SHCustomCatalog::new(), "SHCustomCatalog")
-  reloaded.add_custom_catalog_from_url_error(url)
+  reloaded.add_custom_catalog_from_url(url)
   assert_true(need(reloaded.data_representation(), "reloaded data").len() > 0L)
 }
 

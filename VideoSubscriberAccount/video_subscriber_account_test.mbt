@@ -133,7 +133,7 @@ test "VSUserAccount and VSAppleSubscription" {
   let url = need(@Foundation.NSURL::parse("https://example.com/account"), "url")
   let acct = need(@VideoSubscriberAccount.VSUserAccount::alloc(), "alloc").init_with_account_type_update_url(
     @VideoSubscriberAccount.VSUserAccountTypePaid,
-    Some(url),
+    url=url,
   )
   assert_true(acct is None)
 }

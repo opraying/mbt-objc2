@@ -49,7 +49,7 @@ test "BEAudioSession wraps AVAudioSession (iOS; absent on macOS)" {
       // Clearing the preference (nil) succeeds and reads back as nil.
       // The Simulator has no output routing: there the call answers NO
       // without an error.
-      session.set_preferred_output_error(None) catch {
+      session.set_preferred_output(None) catch {
         @Objc2Runtime.Failed(_) as e if @Objc2Runtime.target_simulator() &&
           e.domain() == "__objc2.missingError" => {
           println("skip: BEAudioSession preferred output not settable in the Simulator")

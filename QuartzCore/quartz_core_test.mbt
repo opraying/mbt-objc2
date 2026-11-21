@@ -100,7 +100,7 @@ test "CALayer tree add / insert / remove" {
   assert_true(need(a.superlayer(), "superlayer") == parent)
   // insertSublayer:atIndex: 0 goes first; insertSublayer:above: a.
   parent.insert_sublayer_at_index(c, 0)
-  parent.insert_sublayer_above(d, Some(a))
+  parent.insert_sublayer_above(d, sibling=a)
   let subs = need(parent.sublayers(), "sublayers")
   assert_eq(subs.count(), 4UL)
   assert_true(layer_at(subs, 0UL) == c)
@@ -341,7 +341,7 @@ test "CABasicAnimation key path, values, duration, add / remove" {
   base.set_removed_on_completion(false)
   let layer = need(@QuartzCore.CALayer::new(), "CALayer")
   assert_true(layer.animation_keys() is None)
-  layer.add_animation_for_key(base, Some(ns("fade")))
+  layer.add_animation_for_key(base, key=ns("fade"))
   let keys = need(layer.animation_keys(), "animationKeys")
   assert_eq(keys.count(), 1UL)
   assert_true(
@@ -360,7 +360,7 @@ test "CABasicAnimation key path, values, duration, add / remove" {
     1.0,
   )
   assert_true(layer.animation_for_key(ns("missing")) is None)
-  layer.add_animation_for_key(base, Some(ns("second")))
+  layer.add_animation_for_key(base, key=ns("second"))
   assert_eq(need(layer.animation_keys(), "keys").count(), 2UL)
   layer.remove_animation_for_key(ns("second"))
   assert_eq(need(layer.animation_keys(), "keys").count(), 1UL)

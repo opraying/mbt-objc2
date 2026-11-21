@@ -42,8 +42,8 @@ test "MKPointAnnotation coordinate and subtitle round-trip" {
   let pin = need(
     need(@MapKit.MKPointAnnotation::alloc(), "alloc").init_with_coordinate_title_subtitle(
       coord(35.6812, 139.7671),
-      Some(@Foundation.NSString::of("Tokyo Station")),
-      Some(@Foundation.NSString::of("Marunouchi")),
+      title=@Foundation.NSString::of("Tokyo Station"),
+      subtitle=@Foundation.NSString::of("Marunouchi"),
     ),
     "initWithCoordinate:title:subtitle:",
   )

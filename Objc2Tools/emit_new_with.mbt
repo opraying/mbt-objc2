@@ -122,7 +122,7 @@ fn new_with_chunks(
       used.set(new_name, true)
       let sig_params = params.join(", ")
       out.push(
-        "///|\n/// `\{cls}::alloc()` then `\{name}`.\npub fn \{cls}::\{new_name}(\{sig_params}) -> \{ret} {\n  match \{cls}::alloc() {\n    None => None\n    Some(objc2_allocated) => objc2_allocated.\{name}(\{args.join(", ")})\n  }\n}\n",
+        "///|\n/// `\{cls}::alloc()` then `\{cls}::\{name}`.\npub fn \{cls}::\{new_name}(\{sig_params}) -> \{ret} {\n  match \{cls}::alloc() {\n    None => None\n    Some(objc2_allocated) => \{cls}::\{name}(\{(["objc2_allocated"] + args).join(", ")})\n  }\n}\n",
       )
       break
     }

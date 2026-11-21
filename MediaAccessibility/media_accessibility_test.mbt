@@ -127,7 +127,7 @@ test "MAImageCaptioning set / copy caption on a PNG file" {
   )
   assert_eq(@CoreFoundation.cfstring_to_string(got.raw()), "A single red pixel")
   let fm = need(@Foundation.NSFileManager::default_manager(), "file manager")
-  ignore(fm.remove_item_at_path_error(path))
+  ignore(fm.remove_item_at_path(path))
 }
 
 ///|

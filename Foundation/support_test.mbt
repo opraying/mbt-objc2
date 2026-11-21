@@ -10,8 +10,8 @@ fn port_ns(s : String) -> @Foundation.NSString {
 /// Pointer identity through public API: `+[NSValue valueWithNonretainedObject:]`
 /// stores the object pointer, and `-isEqualToValue:` compares those bytes.
 fn port_same(a : @Foundation.NSObject, b : @Foundation.NSObject) -> Bool {
-  let va = need(@Foundation.NSValue::value_with_nonretained_object(Some(a)), "va")
-  let vb = need(@Foundation.NSValue::value_with_nonretained_object(Some(b)), "vb")
+  let va = need(@Foundation.NSValue::value_with_nonretained_object(an_object=a), "va")
+  let vb = need(@Foundation.NSValue::value_with_nonretained_object(an_object=b), "vb")
   va.is_equal_to_value(vb)
 }
 

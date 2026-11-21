@@ -35,7 +35,7 @@ test "OSLogStore is NSObject subclass" {
 
 ///|
 test "OSLogStore current process position" {
-  let store = need(@OSLog.OSLogStore::store_with_scope_error(1L), "OSLogStore")
+  let store = @OSLog.OSLogStore::store_with_scope(1L)
   ignore(
     need(store.position_with_time_interval_since_end(1.0), "OSLogPosition"),
   )
@@ -43,11 +43,8 @@ test "OSLogStore current process position" {
 
 ///|
 fn current_store() -> @OSLog.OSLogStore raise @Objc2Runtime.CocoaError {
-  need(
-    @OSLog.OSLogStore::store_with_scope_error(
-      @OSLog.OSLogStoreCurrentProcessIdentifier,
-    ),
-    "OSLogStore storeWithScope: current process",
+  @OSLog.OSLogStore::store_with_scope(
+    @OSLog.OSLogStoreCurrentProcessIdentifier,
   )
 }
 
@@ -56,7 +53,6 @@ fn predicate(format : String) -> @Foundation.NSPredicate {
   need(
     @Foundation.NSPredicate::predicate_with_format_argument_array(
       @Foundation.NSString::of(format),
-      None,
     ),
     "NSPredicate " + format,
   )
@@ -65,7 +61,7 @@ fn predicate(format : String) -> @Foundation.NSPredicate {
 ///|
 test "OSLogStore storeWithURL: rejects a missing log archive" {
   let url = need(@Foundation.NSURL::file_path("/tmp/objc2-no-such.logarchive"), "url")
-  try @OSLog.OSLogStore::store_with_url_error(url) catch {
+  try @OSLog.OSLogStore::store_with_url(url) catch {
     @Objc2Runtime.Failed(_) as e => {
       assert_eq(e.domain(), "OSLogErrorDomain")
       assert_eq(e.code(), 1L)
@@ -93,16 +89,16 @@ test "OSLogStore positions from date, end, and boot" {
 ///|
 test "OSLogStore enumerator options and predicate validation" {
   let store = current_store()
-  let supported = (try store.entries_enumerator_and_return_error() catch {
-    _ => None
+  let supported = (try store.entries_enumerator() catch {
+    _ => false
+  } noraise {
+    _ => true
   })
-    is Some(_)
   // A key OSLog does not know is always rejected.
   let rejected = try
-    store.entries_enumerator_with_options_position_predicate_error(
-      @Objc2Runtime.Bitflags::new(0L),
-      None,
-      Some(predicate("bogusKey == 1")),
+    store.entries_enumerator_with_options_position_predicate(
+      options=@Objc2Runtime.Bitflags::new(0L),
+      predicate=predicate("bogusKey == 1"),
     )
   catch {
     @Objc2Runtime.Failed(_) => true
@@ -113,13 +109,15 @@ test "OSLogStore enumerator options and predicate validation" {
   assert_true(rejected)
   let pos = store.position_with_time_interval_since_end(-60.0)
   let filtered = try
-    store.entries_enumerator_with_options_position_predicate_error(
-      @OSLog.OSLogEnumeratorOptions::reverse(),
-      pos,
-      Some(predicate("subsystem == 'dev.objc2.oslog.none'")),
+    store.entries_enumerator_with_options_position_predicate(
+      options=@OSLog.OSLogEnumeratorOptions::reverse(),
+      position?=pos,
+      predicate=predicate("subsystem == 'dev.objc2.oslog.none'"),
     )
   catch {
     _ => None
+  } noraise {
+    e => Some(e)
   }
   match filtered {
     Some(e) => {

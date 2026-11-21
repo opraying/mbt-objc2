@@ -32,11 +32,9 @@ fn make_person(handle : String, given : String) -> @Intents.INPerson {
   need(
     need(@Intents.INPerson::alloc(), "alloc").init_with_person_handle_name_components_display_name_image_contact_identifier_custom_identifier(
       h,
-      Some(names),
-      Some(ns(given + " Display")),
-      None,
-      None,
-      Some(ns("custom-" + given)),
+      name_components=names,
+      display_name=ns(given + " Display"),
+      custom_identifier=ns("custom-" + given),
     ),
     "INPerson",
   )
@@ -76,7 +74,7 @@ test "INSpeakableString via the INSpeakable protocol" {
     need(@Intents.INSpeakableString::alloc(), "alloc").init_with_vocabulary_identifier_spoken_phrase_pronunciation_hint(
       ns("vocab-1"),
       ns("Grocery List"),
-      Some(ns("grow-sir-ee")),
+      pronunciation_hint=ns("grow-sir-ee"),
     ),
     "INSpeakableString",
   )
@@ -121,11 +119,10 @@ test "INSendMessageIntent fields and NSSecureCoding round-trip" {
     need(@Intents.INSendMessageIntent::alloc(), "alloc").init_with_recipients_outgoing_message_type_content_speakable_group_name_conversation_identifier_service_name_sender(
       Some(@Foundation.NSArrayOf::from_array([bob])),
       @Intents.INOutgoingMessageTypeOutgoingMessageText,
-      Some(ns("Lunch at noon?")),
-      Some(group),
-      Some(ns("conv-42")),
-      None,
-      Some(alice),
+      content=ns("Lunch at noon?"),
+      speakable_group_name=group,
+      conversation_identifier=ns("conv-42"),
+      sender=alice,
     ),
     "INSendMessageIntent",
   )
@@ -142,23 +139,18 @@ test "INSendMessageIntent fields and NSSecureCoding round-trip" {
     "Team",
   )
 
-  let data = match
-    @Foundation.NSKeyedArchiver::archived_data_with_root_object_requiring_secure_coding_error(
+  let data = @Foundation.NSKeyedArchiver::archived_data_with_root_object_requiring_secure_coding(
       intent.as_nsobject(),
       true,
-    ) {
-    Some(d) => d
-    None => abort("archive INSendMessageIntent")
-  }
+    )
   assert_true(data.len() > 0L)
-  let back = match
-    @Foundation.NSKeyedUnarchiver::unarchived_object_of_class_from_data_error(
+  let back = {
+  let o = @Foundation.NSKeyedUnarchiver::unarchived_object_of_class_from_data(
       need(@Intents.INSendMessageIntent::static_class(), "class"),
       data,
-    ) {
-    Some(o) => @Intents.INSendMessageIntent::from_object(o.as_object())
-    None => abort("unarchive INSendMessageIntent")
-  }
+    )
+  @Intents.INSendMessageIntent::from_object(o.as_object())
+}
   assert_eq(need(back.content(), "content").to_str(), "Lunch at noon?")
   assert_eq(need(back.conversation_identifier(), "conv").to_str(), "conv-42")
   assert_eq(
@@ -178,18 +170,13 @@ test "INInteraction wraps an intent and response" {
     need(@Intents.INSendMessageIntent::alloc(), "alloc").init_with_recipients_outgoing_message_type_content_speakable_group_name_conversation_identifier_service_name_sender(
       None,
       @Intents.INOutgoingMessageTypeUnknown,
-      Some(ns("hi")),
-      None,
-      None,
-      None,
-      None,
+      content=ns("hi"),
     ),
     "intent",
   )
   let response = need(
     need(@Intents.INSendMessageIntentResponse::alloc(), "alloc").init_with_code_user_activity(
       @Intents.INSendMessageIntentResponseCodeSuccess,
-      None,
     ),
     "response",
   )
@@ -197,7 +184,7 @@ test "INInteraction wraps an intent and response" {
   let interaction = need(
     need(@Intents.INInteraction::alloc(), "alloc").init_with_intent_response(
       intent.as_inintent(),
-      Some(response.as_inintentresponse()),
+      response=response.as_inintentresponse(),
     ),
     "INInteraction",
   )
@@ -222,7 +209,7 @@ test "INInteraction wraps an intent and response" {
 test "INCurrencyAmount and INDateComponentsRange" {
   let amount = need(
     need(@Intents.INCurrencyAmount::alloc(), "alloc").init_with_amount_currency_code(
-      need(@Foundation.NSDecimalNumber::decimal_number_with_string(Some(ns("12.50"))), "decimal"),
+      need(@Foundation.NSDecimalNumber::decimal_number_with_string(number_value=ns("12.50")), "decimal"),
       ns("EUR"),
     ),
     "INCurrencyAmount",
@@ -235,8 +222,7 @@ test "INCurrencyAmount and INDateComponentsRange" {
   start.set_month(3L)
   let range = need(
     need(@Intents.INDateComponentsRange::alloc(), "alloc").init_with_start_date_components_end_date_components(
-      Some(start),
-      None,
+      start_date_components=start,
     ),
     "INDateComponentsRange",
   )

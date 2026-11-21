@@ -38,7 +38,7 @@ test "EXHostViewController placeholder view and delegate round-trip" {
 ///|
 test "EXHostViewController makeXPCConnection without an extension fails" {
   let vc = need(@ExtensionKit.EXHostViewController::new(), "EXHostViewController")
-  try vc.make_xpc_connection_with_error() catch {
+  try vc.make_xpc_connection_with() catch {
     @Objc2Runtime.Failed(raw) => {
       let err = @Foundation.NSError::from_runtime(raw)
       assert_true(err.domain_str().length() > 0)
@@ -46,8 +46,7 @@ test "EXHostViewController makeXPCConnection without an extension fails" {
     }
     e => fail("unexpected \{e}")
   } noraise {
-    Some(_) => abort("no extension is configured; connection must fail")
-    None => abort("nil connection without NSError")
+    _ => abort("no extension is configured; connection must fail")
   }
 }
 

@@ -138,7 +138,7 @@ test "CXStartCallAction and CXSetHeld / Muted / DTMF actions keep their call UUI
 
   let group = need(
     need(@CallKit.CXSetGroupCallAction::alloc(), "alloc").init_with_call_uuid_call_uuid_to_group_with(
-      uuid, None,
+      uuid,
     ),
     "CXSetGroupCallAction",
   )
@@ -186,22 +186,14 @@ test "CXStartCallAction NSSecureCoding round-trip" {
     "CXStartCallAction",
   )
   start.set_video(true)
-  let data = match
-    @Foundation.NSKeyedArchiver::archived_data_with_root_object_requiring_secure_coding_error(
+  let data = @Foundation.NSKeyedArchiver::archived_data_with_root_object_requiring_secure_coding(
       start.as_nsobject(),
       true,
-    ) {
-    Some(d) => d
-    None => abort("archive returned nil")
-  }
-  let obj = match
-    @Foundation.NSKeyedUnarchiver::unarchived_object_of_class_from_data_error(
+    )
+  let obj = @Foundation.NSKeyedUnarchiver::unarchived_object_of_class_from_data(
       @CallKit.CXStartCallAction::class(),
       data,
-    ) {
-    Some(o) => o
-    None => abort("unarchive returned nil")
-  }
+    )
   let back : @CallKit.CXStartCallAction = need(
     @Objc2Runtime.cast(obj),
     "cast CXStartCallAction",
