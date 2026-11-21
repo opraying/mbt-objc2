@@ -360,3 +360,12 @@ pub fn[T : @Objc2Runtime.ObjCObject] NSMutableSetOf::to_array(
 ) -> Array[T] {
   self.as_nsset_of().to_array()
 }
+
+///|
+/// Lazy `Iter[T]` over the elements (unordered, fast enumeration). Mutating
+/// `self` while the iterator is live aborts.
+pub fn[T : @Objc2Runtime.ObjCObject] NSMutableSetOf::iter(
+  self : NSMutableSetOf[T],
+) -> Iter[T] {
+  self.as_nsset_of().iter()
+}

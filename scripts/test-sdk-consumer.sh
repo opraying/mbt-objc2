@@ -10,7 +10,9 @@ trap 'rm -rf "${WORK}"' EXIT
 mkdir -p _release
 TARBALL="$(ls -1 "${ROOT}"/_release/objc2-*.tar.gz 2>/dev/null | tail -1 || true)"
 
-if [[ -z "${TARBALL}" || ! -f "${TARBALL}" ]]; then
+# Repack by default so the consumer sees the current tree (a stale tarball
+# would hide packaging regressions). OBJC2_SDK_REUSE=1 keeps an existing one.
+if [[ "${OBJC2_SDK_REUSE:-0}" != 1 || -z "${TARBALL}" || ! -f "${TARBALL}" ]]; then
   echo "==> packing SDK"
   ./scripts/pack-sdk.sh
   TARBALL="$(ls -1 "${ROOT}"/_release/objc2-*.tar.gz | tail -1)"
@@ -18,6 +20,12 @@ fi
 
 SDK="$(basename "${TARBALL}" .tar.gz)"
 tar -xzf "${TARBALL}" -C "${WORK}"
+for d in Objc2Tools examples; do
+  if [[ -e "${WORK}/${SDK}/${d}" ]]; then
+    echo "error: packed SDK contains ${d}/ (see .moonignore / pack-sdk.sh)" >&2
+    exit 1
+  fi
+done
 
 DEMO="${WORK}/hello-app"
 mkdir -p "${DEMO}"
@@ -58,6 +66,16 @@ fn main {
     Some(cf) => println("CF len=\{@CoreFoundation.cfstring_length(cf.raw())}")
   }
   ignore(@Objc2Runtime.class_get(b"NSObject"))
+  // CFRetained implements Eq / Hash / Show (CFEqual / CFHash / CFCopyDescription).
+  let a = @Objc2Runtime.cfstring_from_string("cf-show").unwrap()
+  let b = @Objc2Runtime.cfstring_from_string("cf-show").unwrap()
+  if a != b || a.hash() != b.hash() || !a.to_string().contains("cf-show") {
+    abort("CFRetained Eq / Hash / Show")
+  }
+  // Typed collections: lazy iter() and arr[i].
+  let arr = @Foundation.NSArrayOf::from_array([s, @Foundation.NSString::of("two")])
+  let joined = arr.iter().map(fn(x) { x.to_str() }).collect().join(",")
+  println("NSArrayOf iter=\{joined} first=\{arr[0].unwrap().to_str()}")
   println("demo: ok")
 }
 EOF

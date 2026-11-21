@@ -34,6 +34,8 @@ pub struct CFRunLoopDriver {
 }
 
 ///|
+/// Driver for `@async` programs whose main thread must keep running the
+/// main `CFRunLoop` (AppKit / UIKit, main-queue Blocks).
 pub fn CFRunLoopDriver::new() -> CFRunLoopDriver {
   { _unit: () }
 }
@@ -215,26 +217,41 @@ pub fn block_main_i64_id(f : (Int64, Object?) -> Unit) -> Block? {
 }
 
 ///|
+/// Heap ObjC Block `void (^)(void)` that re-dispatches to the main queue
+/// before calling `f` (for completion handlers that touch UI). `None` only if
+/// the Block cannot be allocated.
 pub fn block_main_void(f : () -> Unit) -> Block? {
   adopt_block(objc2_block_main_void(fn(g) { g() }, f))
 }
 
 ///|
+/// Heap ObjC Block `void (^)(BOOL)` that re-dispatches to the main queue
+/// before calling `f` (for completion handlers that touch UI). `None` only if
+/// the Block cannot be allocated.
 pub fn block_main_bool(f : (Bool) -> Unit) -> Block? {
   adopt_block(objc2_block_main_bool(fn(g, v) { g(v != (0 : Int32)) }, f))
 }
 
 ///|
+/// Heap ObjC Block `void (^)(NSInteger)` that re-dispatches to the main queue
+/// before calling `f` (for completion handlers that touch UI). `None` only if
+/// the Block cannot be allocated.
 pub fn block_main_i64(f : (Int64) -> Unit) -> Block? {
   adopt_block(objc2_block_main_i64(fn(g, v) { g(v) }, f))
 }
 
 ///|
+/// Heap ObjC Block `void (^)(id)` that re-dispatches to the main queue
+/// before calling `f` (for completion handlers that touch UI). `None` only if
+/// the Block cannot be allocated.
 pub fn block_main_id(f : (Object?) -> Unit) -> Block? {
   adopt_block(objc2_block_main_id(fn(g, x) { g(adopt_object(x)) }, f))
 }
 
 ///|
+/// Heap ObjC Block `void (^)(id, id)` that re-dispatches to the main queue
+/// before calling `f` (for completion handlers that touch UI). `None` only if
+/// the Block cannot be allocated.
 pub fn block_main_id_id(f : (Object?, Object?) -> Unit) -> Block? {
   adopt_block(
     objc2_block_main_id_id(fn(g, a, b) { g(adopt_object(a), adopt_object(b)) }, f),
@@ -242,6 +259,9 @@ pub fn block_main_id_id(f : (Object?, Object?) -> Unit) -> Block? {
 }
 
 ///|
+/// Heap ObjC Block `void (^)(id, id, id)` that re-dispatches to the main queue
+/// before calling `f` (for completion handlers that touch UI). `None` only if
+/// the Block cannot be allocated.
 pub fn block_main_id_id_id(f : (Object?, Object?, Object?) -> Unit) -> Block? {
   adopt_block(
     objc2_block_main_id_id_id(
@@ -252,6 +272,9 @@ pub fn block_main_id_id_id(f : (Object?, Object?, Object?) -> Unit) -> Block? {
 }
 
 ///|
+/// Heap ObjC Block `void (^)(BOOL, id)` that re-dispatches to the main queue
+/// before calling `f` (for completion handlers that touch UI). `None` only if
+/// the Block cannot be allocated.
 pub fn block_main_bool_id(f : (Bool, Object?) -> Unit) -> Block? {
   adopt_block(
     objc2_block_main_bool_id(
@@ -262,6 +285,9 @@ pub fn block_main_bool_id(f : (Bool, Object?) -> Unit) -> Block? {
 }
 
 ///|
+/// Heap ObjC Block `void (^)(id, BOOL)` that re-dispatches to the main queue
+/// before calling `f` (for completion handlers that touch UI). `None` only if
+/// the Block cannot be allocated.
 pub fn block_main_id_bool(f : (Object?, Bool) -> Unit) -> Block? {
   adopt_block(
     objc2_block_main_id_bool(
@@ -379,6 +405,8 @@ extern "C" fn objc2_dispatch_bg_bool_id_error_ffi(
 ) -> Unit = "objc2_dispatch_bg_bool_id_error"
 
 ///|
+/// Fresh one-shot completion slot (also clears the TLS exception slot; see
+/// `raise_if_thrown`). Completion Blocks come from the `block_*` methods.
 pub fn AsyncBox::new() -> AsyncBox {
   objc2_async_box_new_ffi()
 }
@@ -396,66 +424,91 @@ pub fn AsyncBox::raise_if_thrown(_self : AsyncBox) -> Unit raise CocoaError {
 }
 
 ///|
+/// `true` once a completion Block from this box has been called.
 pub fn AsyncBox::is_ready(self : AsyncBox) -> Bool {
   objc2_async_box_is_ready_ffi(self) != (0 : Int32)
 }
 
 ///|
+/// One-shot completion Block (`void` shape) that fills this box when the
+/// API calls it. Pass it as the completion handler, then `wait_*` on the box.
 pub fn AsyncBox::block_void(self : AsyncBox) -> Block {
   adopt_block(objc2_async_box_block_void_ffi(self)).unwrap()
 }
 
 ///|
+/// One-shot completion Block (`bool` shape) that fills this box when the
+/// API calls it. Pass it as the completion handler, then `wait_*` on the box.
 pub fn AsyncBox::block_bool(self : AsyncBox) -> Block {
   adopt_block(objc2_async_box_block_bool_ffi(self)).unwrap()
 }
 
 ///|
+/// One-shot completion Block (`i32` shape) that fills this box when the
+/// API calls it. Pass it as the completion handler, then `wait_*` on the box.
 pub fn AsyncBox::block_i32(self : AsyncBox) -> Block {
   adopt_block(objc2_async_box_block_i32_ffi(self)).unwrap()
 }
 
 ///|
+/// One-shot completion Block (`i64` shape) that fills this box when the
+/// API calls it. Pass it as the completion handler, then `wait_*` on the box.
 pub fn AsyncBox::block_i64(self : AsyncBox) -> Block {
   adopt_block(objc2_async_box_block_i64_ffi(self)).unwrap()
 }
 
 ///|
+/// One-shot completion Block (`id` shape) that fills this box when the
+/// API calls it. Pass it as the completion handler, then `wait_*` on the box.
 pub fn AsyncBox::block_id(self : AsyncBox) -> Block {
   adopt_block(objc2_async_box_block_id_ffi(self)).unwrap()
 }
 
 ///|
+/// One-shot completion Block (`id_bool` shape) that fills this box when the
+/// API calls it. Pass it as the completion handler, then `wait_*` on the box.
 pub fn AsyncBox::block_id_bool(self : AsyncBox) -> Block {
   adopt_block(objc2_async_box_block_id_bool_ffi(self)).unwrap()
 }
 
 ///|
+/// One-shot completion Block (`id_id` shape) that fills this box when the
+/// API calls it. Pass it as the completion handler, then `wait_*` on the box.
 pub fn AsyncBox::block_id_id(self : AsyncBox) -> Block {
   adopt_block(objc2_async_box_block_id_id_ffi(self)).unwrap()
 }
 
 ///|
+/// One-shot completion Block (`error` shape) that fills this box when the
+/// API calls it. Pass it as the completion handler, then `wait_*` on the box.
 pub fn AsyncBox::block_error(self : AsyncBox) -> Block {
   adopt_block(objc2_async_box_block_error_ffi(self)).unwrap()
 }
 
 ///|
+/// One-shot completion Block (`bool_error` shape) that fills this box when the
+/// API calls it. Pass it as the completion handler, then `wait_*` on the box.
 pub fn AsyncBox::block_bool_error(self : AsyncBox) -> Block {
   adopt_block(objc2_async_box_block_bool_error_ffi(self)).unwrap()
 }
 
 ///|
+/// One-shot completion Block (`i64_error` shape) that fills this box when the
+/// API calls it. Pass it as the completion handler, then `wait_*` on the box.
 pub fn AsyncBox::block_i64_error(self : AsyncBox) -> Block {
   adopt_block(objc2_async_box_block_i64_error_ffi(self)).unwrap()
 }
 
 ///|
+/// One-shot completion Block (`id_error` shape) that fills this box when the
+/// API calls it. Pass it as the completion handler, then `wait_*` on the box.
 pub fn AsyncBox::block_id_error(self : AsyncBox) -> Block {
   adopt_block(objc2_async_box_block_id_error_ffi(self)).unwrap()
 }
 
 ///|
+/// One-shot completion Block (`id_id_error` shape) that fills this box when the
+/// API calls it. Pass it as the completion handler, then `wait_*` on the box.
 pub fn AsyncBox::block_id_id_error(self : AsyncBox) -> Block {
   adopt_block(objc2_async_box_block_id_id_error_ffi(self)).unwrap()
 }
@@ -517,64 +570,86 @@ async fn AsyncBox::wait_runloop_ready(self : AsyncBox) -> Unit noraise {
 }
 
 ///|
+/// Suspend until the completion Block fired, then return its result (`Unit`).
+/// Waits on a private wake-up pipe; cancellation propagates untouched.
 pub async fn AsyncBox::wait_void(self : AsyncBox) -> Unit noraise {
   self.wait_ready()
 }
 
 ///|
+/// `wait_void` for main-thread code whose completion arrives through the
+/// main run loop: pumps `CFRunLoopGetMain()` in 2 ms slices between checks.
 pub async fn AsyncBox::wait_runloop_void(self : AsyncBox) -> Unit noraise {
   self.wait_runloop_ready()
 }
 
 ///|
+/// Suspend until the completion Block fired, then return its result (`Bool`).
+/// Waits on a private wake-up pipe; cancellation propagates untouched.
 pub async fn AsyncBox::wait_bool(self : AsyncBox) -> Bool noraise {
   self.wait_ready()
   objc2_async_box_get_i0_ffi(self) != 0L
 }
 
 ///|
+/// `wait_bool` for main-thread code whose completion arrives through the
+/// main run loop: pumps `CFRunLoopGetMain()` in 2 ms slices between checks.
 pub async fn AsyncBox::wait_runloop_bool(self : AsyncBox) -> Bool noraise {
   self.wait_runloop_ready()
   objc2_async_box_get_i0_ffi(self) != 0L
 }
 
 ///|
+/// Suspend until the completion Block fired, then return its result (`Int32`).
+/// Waits on a private wake-up pipe; cancellation propagates untouched.
 pub async fn AsyncBox::wait_i32(self : AsyncBox) -> Int32 noraise {
   self.wait_ready()
   objc2_async_box_get_i0_ffi(self).to_int()
 }
 
 ///|
+/// `wait_i32` for main-thread code whose completion arrives through the
+/// main run loop: pumps `CFRunLoopGetMain()` in 2 ms slices between checks.
 pub async fn AsyncBox::wait_runloop_i32(self : AsyncBox) -> Int32 noraise {
   self.wait_runloop_ready()
   objc2_async_box_get_i0_ffi(self).to_int()
 }
 
 ///|
+/// Suspend until the completion Block fired, then return its result (`Int64`).
+/// Waits on a private wake-up pipe; cancellation propagates untouched.
 pub async fn AsyncBox::wait_i64(self : AsyncBox) -> Int64 noraise {
   self.wait_ready()
   objc2_async_box_get_i0_ffi(self)
 }
 
 ///|
+/// `wait_i64` for main-thread code whose completion arrives through the
+/// main run loop: pumps `CFRunLoopGetMain()` in 2 ms slices between checks.
 pub async fn AsyncBox::wait_runloop_i64(self : AsyncBox) -> Int64 noraise {
   self.wait_runloop_ready()
   objc2_async_box_get_i0_ffi(self)
 }
 
 ///|
+/// Suspend until the completion Block fired, then return its result (`Object?`).
+/// Waits on a private wake-up pipe; cancellation propagates untouched.
 pub async fn AsyncBox::wait_id(self : AsyncBox) -> Object? noraise {
   self.wait_ready()
   adopt_object(objc2_async_box_take_id0_ffi(self))
 }
 
 ///|
+/// `wait_id` for main-thread code whose completion arrives through the
+/// main run loop: pumps `CFRunLoopGetMain()` in 2 ms slices between checks.
 pub async fn AsyncBox::wait_runloop_id(self : AsyncBox) -> Object? noraise {
   self.wait_runloop_ready()
   adopt_object(objc2_async_box_take_id0_ffi(self))
 }
 
 ///|
+/// Suspend until the completion Block fired, then return its result (`(Object?, Bool)`).
+/// Waits on a private wake-up pipe; cancellation propagates untouched.
 pub async fn AsyncBox::wait_id_bool(self : AsyncBox) -> (Object?, Bool) noraise {
   self.wait_ready()
   (
@@ -584,6 +659,8 @@ pub async fn AsyncBox::wait_id_bool(self : AsyncBox) -> (Object?, Bool) noraise 
 }
 
 ///|
+/// `wait_id_bool` for main-thread code whose completion arrives through the
+/// main run loop: pumps `CFRunLoopGetMain()` in 2 ms slices between checks.
 pub async fn AsyncBox::wait_runloop_id_bool(self : AsyncBox) -> (Object?, Bool) noraise {
   self.wait_runloop_ready()
   (
@@ -593,6 +670,8 @@ pub async fn AsyncBox::wait_runloop_id_bool(self : AsyncBox) -> (Object?, Bool) 
 }
 
 ///|
+/// Suspend until the completion Block fired, then return its result (`(Object?, Object?)`).
+/// Waits on a private wake-up pipe; cancellation propagates untouched.
 pub async fn AsyncBox::wait_id_id(self : AsyncBox) -> (Object?, Object?) noraise {
   self.wait_ready()
   (
@@ -602,6 +681,8 @@ pub async fn AsyncBox::wait_id_id(self : AsyncBox) -> (Object?, Object?) noraise
 }
 
 ///|
+/// `wait_id_id` for main-thread code whose completion arrives through the
+/// main run loop: pumps `CFRunLoopGetMain()` in 2 ms slices between checks.
 pub async fn AsyncBox::wait_runloop_id_id(self : AsyncBox) -> (Object?, Object?) noraise {
   self.wait_runloop_ready()
   (
@@ -611,6 +692,9 @@ pub async fn AsyncBox::wait_runloop_id_id(self : AsyncBox) -> (Object?, Object?)
 }
 
 ///|
+/// Suspend until the completion Block fired, then return its result (`Unit`). A non-nil `NSError` raises
+/// `CocoaError::Failed`.
+/// Waits on a private wake-up pipe; cancellation propagates untouched.
 pub async fn AsyncBox::wait_error(self : AsyncBox) -> Unit raise CocoaError {
   self.wait_ready()
   match adopt_nserror(objc2_async_box_take_error_ffi(self)) {
@@ -620,6 +704,9 @@ pub async fn AsyncBox::wait_error(self : AsyncBox) -> Unit raise CocoaError {
 }
 
 ///|
+/// `wait_error` for main-thread code whose completion arrives through the
+/// main run loop: pumps `CFRunLoopGetMain()` in 2 ms slices between checks. A non-nil `NSError` raises
+/// `CocoaError::Failed`.
 pub async fn AsyncBox::wait_runloop_error(self : AsyncBox) -> Unit raise CocoaError {
   self.wait_runloop_ready()
   match adopt_nserror(objc2_async_box_take_error_ffi(self)) {
@@ -653,6 +740,9 @@ pub async fn AsyncBox::wait_runloop_bool_error(self : AsyncBox) -> Bool raise Co
 }
 
 ///|
+/// Suspend until the completion Block fired, then return its result (`Int64`). A non-nil `NSError` raises
+/// `CocoaError::Failed`.
+/// Waits on a private wake-up pipe; cancellation propagates untouched.
 pub async fn AsyncBox::wait_i64_error(self : AsyncBox) -> Int64 raise CocoaError {
   self.wait_ready()
   match adopt_nserror(objc2_async_box_take_error_ffi(self)) {
@@ -662,6 +752,9 @@ pub async fn AsyncBox::wait_i64_error(self : AsyncBox) -> Int64 raise CocoaError
 }
 
 ///|
+/// `wait_i64_error` for main-thread code whose completion arrives through the
+/// main run loop: pumps `CFRunLoopGetMain()` in 2 ms slices between checks. A non-nil `NSError` raises
+/// `CocoaError::Failed`.
 pub async fn AsyncBox::wait_runloop_i64_error(self : AsyncBox) -> Int64 raise CocoaError {
   self.wait_runloop_ready()
   match adopt_nserror(objc2_async_box_take_error_ffi(self)) {
@@ -671,6 +764,9 @@ pub async fn AsyncBox::wait_runloop_i64_error(self : AsyncBox) -> Int64 raise Co
 }
 
 ///|
+/// Suspend until the completion Block fired, then return its result (`Object?`). A non-nil `NSError` raises
+/// `CocoaError::Failed`.
+/// Waits on a private wake-up pipe; cancellation propagates untouched.
 pub async fn AsyncBox::wait_id_error(self : AsyncBox) -> Object? raise CocoaError {
   self.wait_ready()
   match adopt_nserror(objc2_async_box_take_error_ffi(self)) {
@@ -691,6 +787,9 @@ pub async fn AsyncBox::wait_runloop_id_error(self : AsyncBox) -> Object? raise C
 }
 
 ///|
+/// Suspend until the completion Block fired, then return its result (`(Object?, Object?)`). A non-nil `NSError` raises
+/// `CocoaError::Failed`.
+/// Waits on a private wake-up pipe; cancellation propagates untouched.
 pub async fn AsyncBox::wait_id_id_error(self : AsyncBox) -> (Object?, Object?) raise CocoaError {
   self.wait_ready()
   match adopt_nserror(objc2_async_box_take_error_ffi(self)) {
@@ -704,6 +803,9 @@ pub async fn AsyncBox::wait_id_id_error(self : AsyncBox) -> (Object?, Object?) r
 }
 
 ///|
+/// `wait_id_id_error` for main-thread code whose completion arrives through the
+/// main run loop: pumps `CFRunLoopGetMain()` in 2 ms slices between checks. A non-nil `NSError` raises
+/// `CocoaError::Failed`.
 pub async fn AsyncBox::wait_runloop_id_id_error(self : AsyncBox) -> (Object?, Object?) raise CocoaError {
   self.wait_runloop_ready()
   match adopt_nserror(objc2_async_box_take_error_ffi(self)) {
@@ -910,6 +1012,8 @@ extern "C" fn objc2_async_stream_block_id_id_ffi(
 ) -> NullableObject = "objc2_async_stream_block_id_id"
 
 ///|
+/// Fresh, open multi-event stream. Handler Blocks come from the `block_*`
+/// methods; `close()` ends it.
 pub fn AsyncStream::new() -> AsyncStream {
   objc2_async_stream_new_ffi()
 }
@@ -922,26 +1026,35 @@ pub fn AsyncStream::close(self : AsyncStream) -> Unit {
 }
 
 ///|
+/// `true` after `close()`.
 pub fn AsyncStream::is_closed(self : AsyncStream) -> Bool {
   objc2_async_stream_is_closed_ffi(self) != (0 : Int32)
 }
 
 ///|
+/// Handler Block (`void` shape) that pushes each invocation as one event
+/// into this stream (multi-shot; safe from any thread).
 pub fn AsyncStream::block_void(self : AsyncStream) -> Block {
   adopt_block(objc2_async_stream_block_void_ffi(self)).unwrap()
 }
 
 ///|
+/// Handler Block (`i64` shape) that pushes each invocation as one event
+/// into this stream (multi-shot; safe from any thread).
 pub fn AsyncStream::block_i64(self : AsyncStream) -> Block {
   adopt_block(objc2_async_stream_block_i64_ffi(self)).unwrap()
 }
 
 ///|
+/// Handler Block (`id` shape) that pushes each invocation as one event
+/// into this stream (multi-shot; safe from any thread).
 pub fn AsyncStream::block_id(self : AsyncStream) -> Block {
   adopt_block(objc2_async_stream_block_id_ffi(self)).unwrap()
 }
 
 ///|
+/// Handler Block (`id_id` shape) that pushes each invocation as one event
+/// into this stream (multi-shot; safe from any thread).
 pub fn AsyncStream::block_id_id(self : AsyncStream) -> Block {
   adopt_block(objc2_async_stream_block_id_id_ffi(self)).unwrap()
 }
@@ -980,6 +1093,8 @@ async fn AsyncStream::wait_pop(self : AsyncStream) -> Bool noraise {
 }
 
 ///|
+/// Next event in FIFO order (as `Unit?`), or `None` once the stream is closed
+/// and drained. Suspends on a wake-up pipe; cancellable.
 pub async fn AsyncStream::next_void(self : AsyncStream) -> Unit? noraise {
   if self.wait_pop() {
     Some(())
@@ -989,6 +1104,8 @@ pub async fn AsyncStream::next_void(self : AsyncStream) -> Unit? noraise {
 }
 
 ///|
+/// Next event in FIFO order (as `Int64?`), or `None` once the stream is closed
+/// and drained. Suspends on a wake-up pipe; cancellable.
 pub async fn AsyncStream::next_i64(self : AsyncStream) -> Int64? noraise {
   if self.wait_pop() {
     Some(objc2_async_stream_popped_i0_ffi())
@@ -998,6 +1115,8 @@ pub async fn AsyncStream::next_i64(self : AsyncStream) -> Int64? noraise {
 }
 
 ///|
+/// Next event in FIFO order (as `Object??`), or `None` once the stream is closed
+/// and drained. Suspends on a wake-up pipe; cancellable.
 pub async fn AsyncStream::next_id(self : AsyncStream) -> Object?? noraise {
   if self.wait_pop() {
     Some(adopt_object(objc2_async_stream_take_popped_id0_ffi()))
@@ -1007,6 +1126,8 @@ pub async fn AsyncStream::next_id(self : AsyncStream) -> Object?? noraise {
 }
 
 ///|
+/// Next event in FIFO order (as `(Object?, Object?)?`), or `None` once the stream is closed
+/// and drained. Suspends on a wake-up pipe; cancellable.
 pub async fn AsyncStream::next_id_id(self : AsyncStream) -> (Object?, Object?)? noraise {
   if self.wait_pop() {
     Some(

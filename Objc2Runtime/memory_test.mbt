@@ -423,3 +423,32 @@ test "memory: Blocks run and disposed on worker threads release their closures" 
   }
   assert_eq(mem_rc(marker), 1L)
 }
+
+
+///|
+test "CFRetained Eq, Hash (Map key), and Show (CFCopyDescription)" {
+  let a = @Objc2Runtime.cfstring_from_string("objc2-cf-trait").unwrap()
+  let b = @Objc2Runtime.cfstring_from_string("objc2-cf-trait").unwrap()
+  let c = @Objc2Runtime.cfstring_from_string("different").unwrap()
+  assert_true(a == b)
+  assert_true(a != c)
+  assert_eq(a.hash(), b.hash())
+  let m : Map[@Objc2Runtime.CFRetained[@Objc2Runtime.CFType], Int] = Map([])
+  m.set(a, 42)
+  assert_eq(m.get(b), Some(42))
+  assert_eq(m.get(c), None)
+  let desc = a.to_string()
+  assert_true(desc.contains("objc2-cf-trait"))
+  assert_eq("\{a}", desc)
+  // A live handle always shows its CF description, never the released marker.
+  let e = @Objc2Runtime.cfstring_from_string("").unwrap()
+  assert_true(e.to_string().contains("CFString"))
+  e.release_now()
+  assert_eq(e.to_string(), "<released CFRetained>")
+  // Two released handles compare equal (NULL == NULL), like CFEqual's
+  // pointer fast path; a live one never equals a released one.
+  assert_true(e != b)
+  a.release_now()
+  b.release_now()
+  c.release_now()
+}

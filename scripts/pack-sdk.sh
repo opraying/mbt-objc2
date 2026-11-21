@@ -60,7 +60,11 @@ mkdir -p "${STAGE}"
 
 # Keep the repo layout: package *.generated.* stay symlinks into generated/.
 # Do NOT dereference — that would duplicate ~200MB of stubs.
+# Mirrors .moonignore (the registry archive filter): the generator toolchain
+# and the example apps are not part of the consumer SDK.
 rsync -a \
+  --exclude '/Objc2Tools/' \
+  --exclude '/examples/' \
   --exclude '.git/' \
   --exclude '.direnv/' \
   --exclude '_build/' \
@@ -154,7 +158,7 @@ supported_targets = "native"
 \`\`\`
 
 Import packages from \`hello-app/moon.pkg\` (\`"opraying/objc2/Foundation"\`, …).
-See \`examples/sdk-consumer/\` and \`scripts/test-sdk-consumer.sh\`.
+See \`scripts/test-sdk-consumer.sh\` for a complete consumer workspace.
 
 ## Verify
 

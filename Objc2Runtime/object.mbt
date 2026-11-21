@@ -43,6 +43,8 @@ pub fn adopt_object(p : NullableObject) -> Object? {
 extern "C" fn objc2_null_sentinel() -> Object = "objc2_null_sentinel"
 
 ///|
+/// `Object?` → the `Object` a trampoline expects: `None` becomes the immortal
+/// nil sentinel (C sees `nil`).
 pub fn object_or_none(o : Object?) -> Object {
   match o {
     Some(x) => x
@@ -54,11 +56,13 @@ pub fn object_or_none(o : Object?) -> Object {
 extern "C" fn objc2_null_object() -> NullableObject = "objc2_null_object"
 
 ///|
+/// The NULL `NullableObject` (`adopt_object(null_object())` is `None`).
 pub fn null_object() -> NullableObject {
   objc2_null_object()
 }
 
 ///|
+/// `NullableObject` → `Exception?` (NULL is `None`); takes ownership.
 pub fn adopt_exception(p : NullableObject) -> Exception? {
   if objc2_is_null(p) {
     None
@@ -68,6 +72,7 @@ pub fn adopt_exception(p : NullableObject) -> Exception? {
 }
 
 ///|
+/// `NullableObject` → `NSError?` (NULL is `None`); takes ownership.
 pub fn adopt_nserror(p : NullableObject) -> NSError? {
   if objc2_is_null(p) {
     None
@@ -93,6 +98,7 @@ pub fn take_exception() -> Exception? {
 extern "C" fn objc2_class_is_null(p : Class) -> Bool = "objc2_is_null"
 
 ///|
+/// `Class` → `Class?` (`Nil` is `None`).
 pub fn adopt_class(p : Class) -> Class? {
   if objc2_class_is_null(p) {
     None
@@ -120,10 +126,12 @@ extern "C" fn objc2_sel_eq(a : Sel, b : Sel) -> Bool = "objc2_ptr_eq"
 extern "C" fn objc2_class_eq(a : Class, b : Class) -> Bool = "objc2_ptr_eq"
 
 ///|
+/// `sel_getName(sel)` as NUL-free UTF-8 bytes (`b"length"`).
 #borrow(sel)
 pub extern "C" fn sel_name(sel : Sel) -> Bytes = "objc2_sel_name"
 
 ///|
+/// `class_getName(cls)` as NUL-free UTF-8 bytes (`b"NSObject"`).
 #borrow(cls)
 pub extern "C" fn class_name(cls : Class) -> Bytes = "objc2_class_name"
 
@@ -277,10 +285,14 @@ pub fn check_nserror() -> Unit raise CocoaError {
 }
 
 ///|
+/// `objc_getClass(name)` through a lock-free lookup cache. `name` is the
+/// class name as bytes (`b"NSString"`); a missing class is a NULL `Class`
+/// (use `adopt_class`).
 #borrow(name)
 pub extern "C" fn class_get(name : Bytes) -> Class = "objc2_class_get"
 
 ///|
+/// `sel_registerName(name)` through a lock-free lookup cache (`b"length"`).
 #borrow(name)
 pub extern "C" fn sel_register(name : Bytes) -> Sel = "objc2_sel_register"
 
@@ -366,9 +378,11 @@ extern "C" fn objc2_msg_send_id_id(
 pub type Ptr
 
 ///|
+/// The NULL `Ptr`.
 pub extern "C" fn null_ptr() -> Ptr = "objc2_null_object"
 
 ///|
+/// `true` if `p` is NULL.
 #borrow(p)
 pub extern "C" fn ptr_is_null(p : Ptr) -> Bool = "objc2_is_null"
 
@@ -486,31 +500,39 @@ pub fn Ptr::addr(self : Ptr) -> Int64 {
 pub type CFType
 
 ///|
+/// The NULL `CFType`.
 pub extern "C" fn null_cftype() -> CFType = "objc2_null_object"
 
 ///|
+/// `true` if `p` is NULL.
 #borrow(p)
 pub extern "C" fn cftype_is_null(p : CFType) -> Bool = "objc2_is_null"
 
 ///|
+/// Reinterpret a `CFType` as a raw `Ptr` (no retain).
 #borrow(p)
 pub extern "C" fn cftype_as_ptr(p : CFType) -> Ptr = "objc2_assume_object"
 
 ///|
+/// Reinterpret a raw `Ptr` as a `CFType` (no retain).
 #borrow(p)
 pub extern "C" fn cftype_from_ptr(p : Ptr) -> CFType = "objc2_assume_object"
 
 ///|
+/// Method form of `cftype_as_ptr`.
 pub fn CFType::as_ptr(self : CFType) -> Ptr {
   cftype_as_ptr(self)
 }
 
 ///|
+/// Method form of `cftype_from_ptr`.
 pub fn CFType::from_ptr(p : Ptr) -> CFType {
   cftype_from_ptr(p)
 }
 
 ///|
+/// `CFType` → `CFType?` (NULL is `None`). Does not retain; wrap +1 results
+/// in `CFRetained::adopt` instead to have them released.
 pub fn adopt_cftype(p : CFType) -> CFType? {
   if cftype_is_null(p) {
     None
@@ -520,10 +542,26 @@ pub fn adopt_cftype(p : CFType) -> CFType? {
 }
 
 ///|
+/// CoreFoundation `CFEqual(a, b)`. Null-safe: two NULLs are equal, NULL and
+/// non-NULL are not. Runs with the MoonBit lock released.
 #borrow(a, b)
 pub extern "C" fn cf_equal(a : CFType, b : CFType) -> Bool = "objc2_cf_equal"
 
 ///|
+/// CoreFoundation `CFHash(cf)` (`0` for NULL). Consistent with `cf_equal`:
+/// values that are `CFEqual` hash the same.
+#borrow(cf)
+pub extern "C" fn cf_hash(cf : CFType) -> UInt64 = "objc2_cf_hash"
+
+///|
+/// CoreFoundation `CFCopyDescription(cf)` converted to a MoonBit `String`
+/// (empty for NULL), e.g. `<CFString 0x… [0x…]>{contents = "abc"}`.
+#borrow(cf)
+pub extern "C" fn cf_description(cf : CFType) -> String = "objc2_cf_description"
+
+///|
+/// `CFRelease(cf)` (no-op for NULL). Prefer `CFRetained[T]`, which releases
+/// on drop or `release_now()`.
 #borrow(cf)
 pub extern "C" fn cf_raw_release(cf : CFType) -> Unit = "objc2_cf_raw_release"
 
@@ -564,6 +602,7 @@ pub extend CFType with IsCFType::{as_cftype, from_cftype}
 pub type CFBox
 
 ///|
+/// NULL-able `CFBox` across the FFI (C returns NULL for a NULL `CFType`).
 #external
 pub type NullableCFBox
 
@@ -656,6 +695,8 @@ pub fn[T : IsCFType, R] CFRetained::with_raw(
 }
 
 ///|
+/// Borrow the underlying raw `CFType` handle (`NULL` if `release_now` was
+/// already called).
 pub fn[T] CFRetained::as_cftype(self : CFRetained[T]) -> CFType {
   objc2_cf_box_raw(self.box)
 }
@@ -680,17 +721,53 @@ pub fn[T : IsCFType] CFRetained::into_raw(self : CFRetained[T]) -> T {
 }
 
 ///|
+/// `true` if `release_now()` or `into_raw()` has already cleared the handle.
 pub fn[T] CFRetained::is_released(self : CFRetained[T]) -> Bool {
   cftype_is_null(objc2_cf_box_peek(self.box))
 }
 
 ///|
+/// `CFEqual` on the two inner references (two released handles are equal).
+/// Reads the pointers with `objc2_cf_box_peek` + `keep_alive` rather than
+/// `as_cftype`, which would push a retain into the autorelease pool.
 pub impl[T] Eq for CFRetained[T] with equal(self, other) {
-  cf_equal(self.as_cftype(), other.as_cftype())
+  let r = cf_equal(objc2_cf_box_peek(self.box), objc2_cf_box_peek(other.box))
+  objc2_cf_box_keep_alive(self.box)
+  objc2_cf_box_keep_alive(other.box)
+  r
 }
 
 ///|
 pub extend CFRetained with Eq::{equal, not_equal}
+
+///|
+/// `CFHash` of the inner reference, so `CFRetained[T]` works as a `Map` /
+/// `HashSet` key with `CFEqual` semantics.
+pub impl[T] Hash for CFRetained[T] with hash_combine(self, hasher) {
+  let h = cf_hash(objc2_cf_box_peek(self.box))
+  objc2_cf_box_keep_alive(self.box)
+  hasher.combine_uint64(h)
+}
+
+///|
+pub extend CFRetained with Hash::{hash_combine, hash}
+
+///|
+/// `CFCopyDescription` of the inner reference (`"\{s}"`, `println`,
+/// `inspect`). A released handle prints `<released CFRetained>`.
+pub impl[T] Show for CFRetained[T] with output(self, logger) {
+  let p = objc2_cf_box_peek(self.box)
+  let d = if cftype_is_null(p) {
+    "<released CFRetained>"
+  } else {
+    cf_description(p)
+  }
+  objc2_cf_box_keep_alive(self.box)
+  logger.write_string(d)
+}
+
+///|
+pub extend CFRetained with Show::{output, to_string}
 
 ///|
 #borrow(receiver, sel, arg)
@@ -747,6 +824,12 @@ pub fn msg_send_id(
 }
 
 ///|
+/// Typed `objc_msgSend` `[receiver sel …]`:
+/// no arguments -> `Object?`. Generated facades call this instead of a
+/// per-selector C stub when the ABI matches. `family` is the ARC family
+/// of `sel` (`alloc`/`new`/`copy`/`init` return +1; `Other` is retained).
+/// Runs with the MoonBit lock released inside `@try`: an ObjC exception is
+/// stashed for `take_exception` and a zero / `None` result is returned.
 pub fn msg_send_id_object(
   receiver : Object,
   sel : Sel,
@@ -756,36 +839,72 @@ pub fn msg_send_id_object(
 }
 
 ///|
+/// Typed `objc_msgSend` `[receiver sel …]`:
+/// no arguments -> `Unit`. Generated facades call this instead of a
+/// per-selector C stub when the ABI matches.
+/// Runs with the MoonBit lock released inside `@try`: an ObjC exception is
+/// stashed for `take_exception` and a zero / `None` result is returned.
 pub fn msg_send_void(receiver : Object, sel : Sel) -> Unit {
   objc2_msg_send_void(receiver, sel)
 }
 
 ///|
+/// Typed `objc_msgSend` `[receiver sel …]`:
+/// no arguments -> `Bool`. Generated facades call this instead of a
+/// per-selector C stub when the ABI matches.
+/// Runs with the MoonBit lock released inside `@try`: an ObjC exception is
+/// stashed for `take_exception` and a zero / `None` result is returned.
 pub fn msg_send_bool(receiver : Object, sel : Sel) -> Bool {
   objc2_msg_send_bool(receiver, sel)
 }
 
 ///|
+/// Typed `objc_msgSend` `[receiver sel …]`:
+/// no arguments -> `Int32`. Generated facades call this instead of a
+/// per-selector C stub when the ABI matches.
+/// Runs with the MoonBit lock released inside `@try`: an ObjC exception is
+/// stashed for `take_exception` and a zero / `None` result is returned.
 pub fn msg_send_i32(receiver : Object, sel : Sel) -> Int32 {
   objc2_msg_send_i32(receiver, sel)
 }
 
 ///|
+/// Typed `objc_msgSend` `[receiver sel …]`:
+/// no arguments -> `Int64`. Generated facades call this instead of a
+/// per-selector C stub when the ABI matches.
+/// Runs with the MoonBit lock released inside `@try`: an ObjC exception is
+/// stashed for `take_exception` and a zero / `None` result is returned.
 pub fn msg_send_i64(receiver : Object, sel : Sel) -> Int64 {
   objc2_msg_send_i64(receiver, sel)
 }
 
 ///|
+/// Typed `objc_msgSend` `[receiver sel …]`:
+/// no arguments -> `Double`. Generated facades call this instead of a
+/// per-selector C stub when the ABI matches.
+/// Runs with the MoonBit lock released inside `@try`: an ObjC exception is
+/// stashed for `take_exception` and a zero / `None` result is returned.
 pub fn msg_send_f64(receiver : Object, sel : Sel) -> Double {
   objc2_msg_send_f64(receiver, sel)
 }
 
 ///|
+/// Typed `objc_msgSend` `[receiver sel …]`:
+/// no arguments -> `Double`. Generated facades call this instead of a
+/// per-selector C stub when the ABI matches.
+/// Runs with the MoonBit lock released inside `@try`: an ObjC exception is
+/// stashed for `take_exception` and a zero / `None` result is returned.
 pub fn msg_send_f32(receiver : Object, sel : Sel) -> Double {
   objc2_msg_send_f32(receiver, sel)
 }
 
 ///|
+/// Typed `objc_msgSend` `[receiver sel …]`:
+/// (`Object`) -> `Object?`. Generated facades call this instead of a
+/// per-selector C stub when the ABI matches. `family` is the ARC family
+/// of `sel` (`alloc`/`new`/`copy`/`init` return +1; `Other` is retained).
+/// Runs with the MoonBit lock released inside `@try`: an ObjC exception is
+/// stashed for `take_exception` and a zero / `None` result is returned.
 pub fn msg_send_id_id(
   receiver : Object,
   sel : Sel,
@@ -869,10 +988,13 @@ pub fn msg_send_id_ptr_u64(
 }
 
 ///|
+/// `NSString` (+1, owned) from UTF-8 bytes. Prefer `nsstring_from_string`
+/// for MoonBit `String`s (no transcoding).
 #borrow(utf8)
 pub extern "C" fn nsstring_from_utf8(utf8 : Bytes) -> Object = "objc2_nsstring_from_utf8"
 
 ///|
+/// `-[NSString length]` (UTF-16 code units).
 #borrow(obj)
 pub extern "C" fn nsstring_length(obj : Object) -> Int32 = "objc2_nsstring_length"
 
@@ -970,21 +1092,25 @@ pub fn exception_code(exc : Exception) -> Int32 {
 }
 
 ///|
+/// `name: reason` of an `NSException` as UTF-8 bytes.
 pub fn exception_message(exc : Exception) -> Bytes {
   objc2_exception_message(exc)
 }
 
 ///|
+/// `-[NSError code]` (truncated to `Int32`).
 pub fn nserror_code(err : NSError) -> Int32 {
   objc2_nserror_code(err)
 }
 
 ///|
+/// `-[NSError domain]` as UTF-8 bytes.
 pub fn nserror_domain(err : NSError) -> Bytes {
   objc2_nserror_domain(err)
 }
 
 ///|
+/// `-[NSError localizedDescription]` as UTF-8 bytes.
 pub fn nserror_message(err : NSError) -> Bytes {
   objc2_nserror_message(err)
 }
@@ -1001,6 +1127,8 @@ pub type Block
 extern "C" fn objc2_block_as_object(block : Block) -> Object = "objc2_clone_gc_handle"
 
 ///|
+/// The Block as an `Object` (same heap object, shared handle) so it can be
+/// passed to `id` trampolines (`@?` shares the `id` ABI).
 pub fn block_as_object(block : Block) -> Object {
   objc2_block_as_object(block)
 }
@@ -1010,6 +1138,8 @@ pub fn block_as_object(block : Block) -> Object {
 extern "C" fn objc2_assume_block(p : NullableObject) -> Block = "objc2_assume_object"
 
 ///|
+/// `NullableObject` → `Block?` (NULL is `None`); takes ownership of a
+/// copied (heap) Block.
 pub fn adopt_block(p : NullableObject) -> Block? {
   if objc2_is_null(p) {
     None
@@ -1064,16 +1194,25 @@ extern "C" fn objc2_msg_send_void_block(
 ) -> Unit = "objc2_msg_send_void_block"
 
 ///|
+/// Heap ObjC Block `void (^)(void)` that calls `f`. The closure is retained for
+/// the Block's lifetime and runs with the MoonBit lock held on whichever
+/// thread invokes the Block. `None` only if the Block cannot be allocated.
 pub fn block_void(f : () -> Unit) -> Block? {
   adopt_block(objc2_block_void(fn(g) { g() }, f))
 }
 
 ///|
+/// Heap ObjC Block `void (^)(id)` that calls `f`. The closure is retained for
+/// the Block's lifetime and runs with the MoonBit lock held on whichever
+/// thread invokes the Block. `None` only if the Block cannot be allocated.
 pub fn block_id(f : (Object?) -> Unit) -> Block? {
   adopt_block(objc2_block_id(fn(g, x) { g(adopt_object(x)) }, f))
 }
 
 ///|
+/// Heap ObjC Block `void (^)(id, id)` that calls `f`. The closure is retained for
+/// the Block's lifetime and runs with the MoonBit lock held on whichever
+/// thread invokes the Block. `None` only if the Block cannot be allocated.
 pub fn block_id_id(f : (Object?, Object?) -> Unit) -> Block? {
   adopt_block(
     objc2_block_id_id(fn(g, a, b) { g(adopt_object(a), adopt_object(b)) }, f),
@@ -1081,6 +1220,9 @@ pub fn block_id_id(f : (Object?, Object?) -> Unit) -> Block? {
 }
 
 ///|
+/// Heap ObjC Block `void (^)(BOOL, id)` that calls `f`. The closure is retained for
+/// the Block's lifetime and runs with the MoonBit lock held on whichever
+/// thread invokes the Block. `None` only if the Block cannot be allocated.
 pub fn block_bool_id(f : (Bool, Object?) -> Unit) -> Block? {
   adopt_block(
     objc2_block_bool_id(
@@ -1100,6 +1242,9 @@ extern "C" fn objc2_block_i64_id(
 ) -> NullableObject = "objc2_block_i64_id"
 
 ///|
+/// Heap ObjC Block `void (^)(NSInteger, id)` that calls `f`. The closure is retained for
+/// the Block's lifetime and runs with the MoonBit lock held on whichever
+/// thread invokes the Block. `None` only if the Block cannot be allocated.
 pub fn block_i64_id(f : (Int64, Object?) -> Unit) -> Block? {
   adopt_block(objc2_block_i64_id(fn(g, v, x) { g(v, adopt_object(x)) }, f))
 }
@@ -1113,6 +1258,10 @@ extern "C" fn objc2_block_id_idx_stop(
 ) -> NullableObject = "objc2_block_id_idx_stop"
 
 ///|
+/// Heap ObjC Block `void (^)(id, NSUInteger, BOOL *stop)` that calls `f`;
+/// `f` returns `true` to set `*stop`. The closure is retained for the Block's
+/// lifetime and runs with the MoonBit lock held on whichever
+/// thread invokes the Block. `None` only if the Block cannot be allocated.
 pub fn block_id_idx_stop(f : (Object?, UInt64) -> Bool) -> Block? {
   adopt_block(
     objc2_block_id_idx_stop(
@@ -1137,6 +1286,9 @@ extern "C" fn objc2_block_bool(
 ) -> NullableObject = "objc2_block_bool"
 
 ///|
+/// Heap ObjC Block `void (^)(BOOL)` that calls `f`. The closure is retained for
+/// the Block's lifetime and runs with the MoonBit lock held on whichever
+/// thread invokes the Block. `None` only if the Block cannot be allocated.
 pub fn block_bool(f : (Bool) -> Unit) -> Block? {
   adopt_block(objc2_block_bool(fn(g, v) { g(v != (0 : Int32)) }, f))
 }
@@ -1150,6 +1302,9 @@ extern "C" fn objc2_block_i64(
 ) -> NullableObject = "objc2_block_i64"
 
 ///|
+/// Heap ObjC Block `void (^)(NSInteger)` that calls `f`. The closure is retained for
+/// the Block's lifetime and runs with the MoonBit lock held on whichever
+/// thread invokes the Block. `None` only if the Block cannot be allocated.
 pub fn block_i64(f : (Int64) -> Unit) -> Block? {
   adopt_block(objc2_block_i64(fn(g, v) { g(v) }, f))
 }
@@ -1178,6 +1333,9 @@ extern "C" fn objc2_block_id_id_id(
 ) -> NullableObject = "objc2_block_id_id_id"
 
 ///|
+/// Heap ObjC Block `void (^)(id, id, id)` that calls `f`. The closure is retained for
+/// the Block's lifetime and runs with the MoonBit lock held on whichever
+/// thread invokes the Block. `None` only if the Block cannot be allocated.
 pub fn block_id_id_id(f : (Object?, Object?, Object?) -> Unit) -> Block? {
   adopt_block(
     objc2_block_id_id_id(
@@ -1198,6 +1356,9 @@ extern "C" fn objc2_block_comparator(
 ) -> NullableObject = "objc2_block_comparator"
 
 ///|
+/// Heap ObjC Block `NSComparisonResult (^)(id, id)` that calls `f`. The closure is retained for
+/// the Block's lifetime and runs with the MoonBit lock held on whichever
+/// thread invokes the Block. `None` only if the Block cannot be allocated.
 pub fn block_comparator(f : (Object?, Object?) -> Int64) -> Block? {
   adopt_block(
     objc2_block_comparator(
@@ -1216,6 +1377,9 @@ extern "C" fn objc2_block_predicate(
 ) -> NullableObject = "objc2_block_predicate"
 
 ///|
+/// Heap ObjC Block `BOOL (^)(id)` that calls `f`. The closure is retained for
+/// the Block's lifetime and runs with the MoonBit lock held on whichever
+/// thread invokes the Block. `None` only if the Block cannot be allocated.
 pub fn block_predicate(f : (Object?) -> Bool) -> Block? {
   adopt_block(
     objc2_block_predicate(
@@ -1240,6 +1404,9 @@ extern "C" fn objc2_block_id_bool(
 ) -> NullableObject = "objc2_block_id_bool"
 
 ///|
+/// Heap ObjC Block `void (^)(id, BOOL)` that calls `f`. The closure is retained for
+/// the Block's lifetime and runs with the MoonBit lock held on whichever
+/// thread invokes the Block. `None` only if the Block cannot be allocated.
 pub fn block_id_bool(f : (Object?, Bool) -> Unit) -> Block? {
   adopt_block(
     objc2_block_id_bool(
@@ -1261,6 +1428,10 @@ extern "C" fn objc2_block_id_id_stop(
 ) -> NullableObject = "objc2_block_id_id_stop"
 
 ///|
+/// Heap ObjC Block `void (^)(id, id, BOOL *stop)` that calls `f`;
+/// `f` returns `true` to set `*stop`. The closure is retained for the Block's
+/// lifetime and runs with the MoonBit lock held on whichever
+/// thread invokes the Block. `None` only if the Block cannot be allocated.
 pub fn block_id_id_stop(f : (Object?, Object?) -> Bool) -> Block? {
   adopt_block(
     objc2_block_id_id_stop(
@@ -1285,6 +1456,9 @@ extern "C" fn objc2_block_f64(
 ) -> NullableObject = "objc2_block_f64"
 
 ///|
+/// Heap ObjC Block `void (^)(double)` that calls `f`. The closure is retained for
+/// the Block's lifetime and runs with the MoonBit lock held on whichever
+/// thread invokes the Block. `None` only if the Block cannot be allocated.
 pub fn block_f64(f : (Double) -> Unit) -> Block? {
   adopt_block(objc2_block_f64(fn(g, v) { g(v) }, f))
 }
@@ -1298,6 +1472,9 @@ extern "C" fn objc2_block_i32(
 ) -> NullableObject = "objc2_block_i32"
 
 ///|
+/// Heap ObjC Block `void (^)(int)` that calls `f`. The closure is retained for
+/// the Block's lifetime and runs with the MoonBit lock held on whichever
+/// thread invokes the Block. `None` only if the Block cannot be allocated.
 pub fn block_i32(f : (Int) -> Unit) -> Block? {
   adopt_block(objc2_block_i32(fn(g, v) { g(v) }, f))
 }
@@ -1311,6 +1488,9 @@ extern "C" fn objc2_block_u32(
 ) -> NullableObject = "objc2_block_u32"
 
 ///|
+/// Heap ObjC Block `void (^)(uint32_t)` that calls `f`. The closure is retained for
+/// the Block's lifetime and runs with the MoonBit lock held on whichever
+/// thread invokes the Block. `None` only if the Block cannot be allocated.
 pub fn block_u32(f : (UInt) -> Unit) -> Block? {
   adopt_block(objc2_block_u32(fn(g, v) { g(v) }, f))
 }
@@ -1324,6 +1504,9 @@ extern "C" fn objc2_block_id_f64(
 ) -> NullableObject = "objc2_block_id_f64"
 
 ///|
+/// Heap ObjC Block `void (^)(id, double)` that calls `f`. The closure is retained for
+/// the Block's lifetime and runs with the MoonBit lock held on whichever
+/// thread invokes the Block. `None` only if the Block cannot be allocated.
 pub fn block_id_f64(f : (Object?, Double) -> Unit) -> Block? {
   adopt_block(objc2_block_id_f64(fn(g, x, v) { g(adopt_object(x), v) }, f))
 }
@@ -1337,6 +1520,9 @@ extern "C" fn objc2_block_ret_id(
 ) -> NullableObject = "objc2_block_ret_id"
 
 ///|
+/// Heap ObjC Block `id (^)(void)` that calls `f`. The closure is retained for
+/// the Block's lifetime and runs with the MoonBit lock held on whichever
+/// thread invokes the Block. `None` only if the Block cannot be allocated.
 pub fn block_ret_id(f : () -> Object?) -> Block? {
   adopt_block(objc2_block_ret_id(fn(g) { object_or_none(g()) }, f))
 }
@@ -1350,6 +1536,9 @@ extern "C" fn objc2_block_id_ret_id(
 ) -> NullableObject = "objc2_block_id_ret_id"
 
 ///|
+/// Heap ObjC Block `id (^)(id)` that calls `f`. The closure is retained for
+/// the Block's lifetime and runs with the MoonBit lock held on whichever
+/// thread invokes the Block. `None` only if the Block cannot be allocated.
 pub fn block_id_ret_id(f : (Object?) -> Object?) -> Block? {
   adopt_block(
     objc2_block_id_ret_id(fn(g, x) { object_or_none(g(adopt_object(x))) }, f),
@@ -1366,6 +1555,9 @@ extern "C" fn objc2_block_f64_ret_id(
 ) -> NullableObject = "objc2_block_f64_ret_id"
 
 ///|
+/// Heap ObjC Block `id (^)(double)` that calls `f`. The closure is retained for
+/// the Block's lifetime and runs with the MoonBit lock held on whichever
+/// thread invokes the Block. `None` only if the Block cannot be allocated.
 pub fn block_f64_ret_id(f : (Double) -> Object?) -> Block? {
   adopt_block(objc2_block_f64_ret_id(fn(g, v) { object_or_none(g(v)) }, f))
 }
@@ -1379,6 +1571,9 @@ extern "C" fn objc2_block_i64_ret_id(
 ) -> NullableObject = "objc2_block_i64_ret_id"
 
 ///|
+/// Heap ObjC Block `id (^)(NSInteger)` that calls `f`. The closure is retained for
+/// the Block's lifetime and runs with the MoonBit lock held on whichever
+/// thread invokes the Block. `None` only if the Block cannot be allocated.
 pub fn block_i64_ret_id(f : (Int64) -> Object?) -> Block? {
   adopt_block(objc2_block_i64_ret_id(fn(g, v) { object_or_none(g(v)) }, f))
 }
@@ -1392,6 +1587,9 @@ extern "C" fn objc2_block_ret_bool(
 ) -> NullableObject = "objc2_block_ret_bool"
 
 ///|
+/// Heap ObjC Block `BOOL (^)(void)` that calls `f`. The closure is retained for
+/// the Block's lifetime and runs with the MoonBit lock held on whichever
+/// thread invokes the Block. `None` only if the Block cannot be allocated.
 pub fn block_ret_bool(f : () -> Bool) -> Block? {
   adopt_block(objc2_block_ret_bool(fn(g) { if g() { 1 } else { 0 } }, f))
 }
@@ -1405,6 +1603,9 @@ extern "C" fn objc2_block_ret_i64(
 ) -> NullableObject = "objc2_block_ret_i64"
 
 ///|
+/// Heap ObjC Block `NSInteger (^)(void)` that calls `f`. The closure is retained for
+/// the Block's lifetime and runs with the MoonBit lock held on whichever
+/// thread invokes the Block. `None` only if the Block cannot be allocated.
 pub fn block_ret_i64(f : () -> Int64) -> Block? {
   adopt_block(objc2_block_ret_i64(fn(g) { g() }, f))
 }
@@ -1418,6 +1619,9 @@ extern "C" fn objc2_block_id_ret_i64(
 ) -> NullableObject = "objc2_block_id_ret_i64"
 
 ///|
+/// Heap ObjC Block `NSInteger (^)(id)` that calls `f`. The closure is retained for
+/// the Block's lifetime and runs with the MoonBit lock held on whichever
+/// thread invokes the Block. `None` only if the Block cannot be allocated.
 pub fn block_id_ret_i64(f : (Object?) -> Int64) -> Block? {
   adopt_block(objc2_block_id_ret_i64(fn(g, x) { g(adopt_object(x)) }, f))
 }
@@ -1431,6 +1635,9 @@ extern "C" fn objc2_block_ret_f64(
 ) -> NullableObject = "objc2_block_ret_f64"
 
 ///|
+/// Heap ObjC Block `double (^)(void)` that calls `f`. The closure is retained for
+/// the Block's lifetime and runs with the MoonBit lock held on whichever
+/// thread invokes the Block. `None` only if the Block cannot be allocated.
 pub fn block_ret_f64(f : () -> Double) -> Block? {
   adopt_block(objc2_block_ret_f64(fn(g) { g() }, f))
 }
@@ -1444,6 +1651,9 @@ extern "C" fn objc2_block_id_ret_f64(
 ) -> NullableObject = "objc2_block_id_ret_f64"
 
 ///|
+/// Heap ObjC Block `double (^)(id)` that calls `f`. The closure is retained for
+/// the Block's lifetime and runs with the MoonBit lock held on whichever
+/// thread invokes the Block. `None` only if the Block cannot be allocated.
 pub fn block_id_ret_f64(f : (Object?) -> Double) -> Block? {
   adopt_block(objc2_block_id_ret_f64(fn(g, x) { g(adopt_object(x)) }, f))
 }
@@ -1457,6 +1667,9 @@ extern "C" fn objc2_block_f64_ret_f64(
 ) -> NullableObject = "objc2_block_f64_ret_f64"
 
 ///|
+/// Heap ObjC Block `double (^)(double)` that calls `f`. The closure is retained for
+/// the Block's lifetime and runs with the MoonBit lock held on whichever
+/// thread invokes the Block. `None` only if the Block cannot be allocated.
 pub fn block_f64_ret_f64(f : (Double) -> Double) -> Block? {
   adopt_block(objc2_block_f64_ret_f64(fn(g, v) { g(v) }, f))
 }
@@ -1489,6 +1702,8 @@ pub fn block_signature_nargs(block : Block) -> Int {
 extern "C" fn objc2_block_call_f64(block : Block, v : Double) -> Unit = "objc2_block_call_f64"
 
 ///|
+/// Invoke `block` as `void (^)(double)` from MoonBit and return its result
+/// (calling a Block handed to MoonBit by an API, or testing one built here).
 pub fn block_call_f64(block : Block, v : Double) -> Unit {
   objc2_block_call_f64(block, v)
 }
@@ -1498,6 +1713,8 @@ pub fn block_call_f64(block : Block, v : Double) -> Unit {
 extern "C" fn objc2_block_call_i32(block : Block, v : Int) -> Unit = "objc2_block_call_i32"
 
 ///|
+/// Invoke `block` as `void (^)(int)` from MoonBit and return its result
+/// (calling a Block handed to MoonBit by an API, or testing one built here).
 pub fn block_call_i32(block : Block, v : Int) -> Unit {
   objc2_block_call_i32(block, v)
 }
@@ -1507,6 +1724,8 @@ pub fn block_call_i32(block : Block, v : Int) -> Unit {
 extern "C" fn objc2_block_call_u32(block : Block, v : UInt) -> Unit = "objc2_block_call_u32"
 
 ///|
+/// Invoke `block` as `void (^)(uint32_t)` from MoonBit and return its result
+/// (calling a Block handed to MoonBit by an API, or testing one built here).
 pub fn block_call_u32(block : Block, v : UInt) -> Unit {
   objc2_block_call_u32(block, v)
 }
@@ -1516,6 +1735,8 @@ pub fn block_call_u32(block : Block, v : UInt) -> Unit {
 extern "C" fn objc2_block_call_id_f64(block : Block, arg : Object, v : Double) -> Unit = "objc2_block_call_id_f64"
 
 ///|
+/// Invoke `block` as `void (^)(id, double)` from MoonBit and return its result
+/// (calling a Block handed to MoonBit by an API, or testing one built here).
 pub fn block_call_id_f64(block : Block, arg : Object?, v : Double) -> Unit {
   objc2_block_call_id_f64(block, object_or_none(arg), v)
 }
@@ -1525,6 +1746,8 @@ pub fn block_call_id_f64(block : Block, arg : Object?, v : Double) -> Unit {
 extern "C" fn objc2_block_call_ret_id(block : Block) -> NullableObject = "objc2_block_call_ret_id"
 
 ///|
+/// Invoke `block` as `id (^)(void)` from MoonBit and return its result
+/// (calling a Block handed to MoonBit by an API, or testing one built here).
 pub fn block_call_ret_id(block : Block) -> Object? {
   adopt_object(objc2_block_call_ret_id(block))
 }
@@ -1534,6 +1757,8 @@ pub fn block_call_ret_id(block : Block) -> Object? {
 extern "C" fn objc2_block_call_id_ret_id(block : Block, arg : Object) -> NullableObject = "objc2_block_call_id_ret_id"
 
 ///|
+/// Invoke `block` as `id (^)(id)` from MoonBit and return its result
+/// (calling a Block handed to MoonBit by an API, or testing one built here).
 pub fn block_call_id_ret_id(block : Block, arg : Object?) -> Object? {
   adopt_object(objc2_block_call_id_ret_id(block, object_or_none(arg)))
 }
@@ -1543,6 +1768,8 @@ pub fn block_call_id_ret_id(block : Block, arg : Object?) -> Object? {
 extern "C" fn objc2_block_call_f64_ret_id(block : Block, v : Double) -> NullableObject = "objc2_block_call_f64_ret_id"
 
 ///|
+/// Invoke `block` as `id (^)(double)` from MoonBit and return its result
+/// (calling a Block handed to MoonBit by an API, or testing one built here).
 pub fn block_call_f64_ret_id(block : Block, v : Double) -> Object? {
   adopt_object(objc2_block_call_f64_ret_id(block, v))
 }
@@ -1552,6 +1779,8 @@ pub fn block_call_f64_ret_id(block : Block, v : Double) -> Object? {
 extern "C" fn objc2_block_call_i64_ret_id(block : Block, v : Int64) -> NullableObject = "objc2_block_call_i64_ret_id"
 
 ///|
+/// Invoke `block` as `id (^)(NSInteger)` from MoonBit and return its result
+/// (calling a Block handed to MoonBit by an API, or testing one built here).
 pub fn block_call_i64_ret_id(block : Block, v : Int64) -> Object? {
   adopt_object(objc2_block_call_i64_ret_id(block, v))
 }
@@ -1561,6 +1790,8 @@ pub fn block_call_i64_ret_id(block : Block, v : Int64) -> Object? {
 extern "C" fn objc2_block_call_ret_bool(block : Block) -> Int = "objc2_block_call_ret_bool"
 
 ///|
+/// Invoke `block` as `BOOL (^)(void)` from MoonBit and return its result
+/// (calling a Block handed to MoonBit by an API, or testing one built here).
 pub fn block_call_ret_bool(block : Block) -> Bool {
   objc2_block_call_ret_bool(block) != 0
 }
@@ -1570,6 +1801,8 @@ pub fn block_call_ret_bool(block : Block) -> Bool {
 extern "C" fn objc2_block_call_ret_i64(block : Block) -> Int64 = "objc2_block_call_ret_i64"
 
 ///|
+/// Invoke `block` as `NSInteger (^)(void)` from MoonBit and return its result
+/// (calling a Block handed to MoonBit by an API, or testing one built here).
 pub fn block_call_ret_i64(block : Block) -> Int64 {
   objc2_block_call_ret_i64(block)
 }
@@ -1579,6 +1812,8 @@ pub fn block_call_ret_i64(block : Block) -> Int64 {
 extern "C" fn objc2_block_call_id_ret_i64(block : Block, arg : Object) -> Int64 = "objc2_block_call_id_ret_i64"
 
 ///|
+/// Invoke `block` as `NSInteger (^)(id)` from MoonBit and return its result
+/// (calling a Block handed to MoonBit by an API, or testing one built here).
 pub fn block_call_id_ret_i64(block : Block, arg : Object?) -> Int64 {
   objc2_block_call_id_ret_i64(block, object_or_none(arg))
 }
@@ -1588,6 +1823,8 @@ pub fn block_call_id_ret_i64(block : Block, arg : Object?) -> Int64 {
 extern "C" fn objc2_block_call_ret_f64(block : Block) -> Double = "objc2_block_call_ret_f64"
 
 ///|
+/// Invoke `block` as `double (^)(void)` from MoonBit and return its result
+/// (calling a Block handed to MoonBit by an API, or testing one built here).
 pub fn block_call_ret_f64(block : Block) -> Double {
   objc2_block_call_ret_f64(block)
 }
@@ -1597,6 +1834,8 @@ pub fn block_call_ret_f64(block : Block) -> Double {
 extern "C" fn objc2_block_call_id_ret_f64(block : Block, arg : Object) -> Double = "objc2_block_call_id_ret_f64"
 
 ///|
+/// Invoke `block` as `double (^)(id)` from MoonBit and return its result
+/// (calling a Block handed to MoonBit by an API, or testing one built here).
 pub fn block_call_id_ret_f64(block : Block, arg : Object?) -> Double {
   objc2_block_call_id_ret_f64(block, object_or_none(arg))
 }
@@ -1606,6 +1845,8 @@ pub fn block_call_id_ret_f64(block : Block, arg : Object?) -> Double {
 extern "C" fn objc2_block_call_f64_ret_f64(block : Block, v : Double) -> Double = "objc2_block_call_f64_ret_f64"
 
 ///|
+/// Invoke `block` as `double (^)(double)` from MoonBit and return its result
+/// (calling a Block handed to MoonBit by an API, or testing one built here).
 pub fn block_call_f64_ret_f64(block : Block, v : Double) -> Double {
   objc2_block_call_f64_ret_f64(block, v)
 }
@@ -1930,6 +2171,11 @@ extern "C" fn objc2_msg_send_super_i64(
 ) -> Int64 = "objc2_msg_send_super_i64"
 
 ///|
+/// `objc_msgSendSuper`: call `superclass`'s implementation of `sel` on
+/// `receiver`, returning `Unit` (`define_class`
+/// overrides that chain to `super`).
+/// Runs with the MoonBit lock released inside `@try`: an ObjC exception is
+/// stashed for `take_exception` and a zero / `None` result is returned.
 pub fn msg_send_super_void(
   receiver : Object,
   superclass : Class,
@@ -1939,6 +2185,11 @@ pub fn msg_send_super_void(
 }
 
 ///|
+/// `objc_msgSendSuper`: call `superclass`'s implementation of `sel` on
+/// `receiver`, returning `Object?` (`define_class`
+/// overrides that chain to `super`). `family` is the ARC family of `sel`.
+/// Runs with the MoonBit lock released inside `@try`: an ObjC exception is
+/// stashed for `take_exception` and a zero / `None` result is returned.
 pub fn msg_send_super_id(
   receiver : Object,
   superclass : Class,
@@ -1949,6 +2200,11 @@ pub fn msg_send_super_id(
 }
 
 ///|
+/// `objc_msgSendSuper`: call `superclass`'s implementation of `sel` on
+/// `receiver`, returning `Bool` (`define_class`
+/// overrides that chain to `super`).
+/// Runs with the MoonBit lock released inside `@try`: an ObjC exception is
+/// stashed for `take_exception` and a zero / `None` result is returned.
 pub fn msg_send_super_bool(
   receiver : Object,
   superclass : Class,
@@ -1958,6 +2214,11 @@ pub fn msg_send_super_bool(
 }
 
 ///|
+/// `objc_msgSendSuper`: call `superclass`'s implementation of `sel` on
+/// `receiver`, returning `Int64` (`define_class`
+/// overrides that chain to `super`).
+/// Runs with the MoonBit lock released inside `@try`: an ObjC exception is
+/// stashed for `take_exception` and a zero / `None` result is returned.
 pub fn msg_send_super_i64(
   receiver : Object,
   superclass : Class,
@@ -1999,6 +2260,8 @@ pub(all) struct ClassHost {
 }
 
 ///|
+/// `ClassHost` with the three legacy selector-only handlers; every typed IMP
+/// shape starts as a no-op. Chain `on_*` to install typed handlers.
 pub fn class_host(
   handle_void : (Sel) -> Unit,
   handle_id : (Sel) -> Object?,
@@ -2036,11 +2299,14 @@ pub fn class_host(
 }
 
 ///|
+/// `ClassHost` whose handlers all do nothing (return `None` / `false` / 0).
 pub fn ClassHost::empty() -> ClassHost {
   class_host(fn(_sel) { () }, fn(_sel) { None }, fn(_sel) { false })
 }
 
 ///|
+/// Copy of `self` whose `void_self` IMP dispatcher is `f` (called with the
+/// instance, the selector, and the IMP arguments).
 pub fn ClassHost::on_void_self(
   self : ClassHost,
   f : (Object, Sel) -> Unit,
@@ -2049,6 +2315,8 @@ pub fn ClassHost::on_void_self(
 }
 
 ///|
+/// Copy of `self` whose `void_id` IMP dispatcher is `f` (called with the
+/// instance, the selector, and the IMP arguments).
 pub fn ClassHost::on_void_id(
   self : ClassHost,
   f : (Object, Sel, Object?) -> Unit,
@@ -2057,6 +2325,8 @@ pub fn ClassHost::on_void_id(
 }
 
 ///|
+/// Copy of `self` whose `void_id_id` IMP dispatcher is `f` (called with the
+/// instance, the selector, and the IMP arguments).
 pub fn ClassHost::on_void_id_id(
   self : ClassHost,
   f : (Object, Sel, Object?, Object?) -> Unit,
@@ -2065,6 +2335,8 @@ pub fn ClassHost::on_void_id_id(
 }
 
 ///|
+/// Copy of `self` whose `void_id_id_id` IMP dispatcher is `f` (called with the
+/// instance, the selector, and the IMP arguments).
 pub fn ClassHost::on_void_id_id_id(
   self : ClassHost,
   f : (Object, Sel, Object?, Object?, Object?) -> Unit,
@@ -2073,6 +2345,8 @@ pub fn ClassHost::on_void_id_id_id(
 }
 
 ///|
+/// Copy of `self` whose `void_id_i64` IMP dispatcher is `f` (called with the
+/// instance, the selector, and the IMP arguments).
 pub fn ClassHost::on_void_id_i64(
   self : ClassHost,
   f : (Object, Sel, Object?, Int64) -> Unit,
@@ -2081,6 +2355,8 @@ pub fn ClassHost::on_void_id_i64(
 }
 
 ///|
+/// Copy of `self` whose `void_id_id_i64` IMP dispatcher is `f` (called with the
+/// instance, the selector, and the IMP arguments).
 pub fn ClassHost::on_void_id_id_i64(
   self : ClassHost,
   f : (Object, Sel, Object?, Object?, Int64) -> Unit,
@@ -2089,6 +2365,8 @@ pub fn ClassHost::on_void_id_id_i64(
 }
 
 ///|
+/// Copy of `self` whose `void_id_id_id_i64` IMP dispatcher is `f` (called with the
+/// instance, the selector, and the IMP arguments).
 pub fn ClassHost::on_void_id_id_id_i64(
   self : ClassHost,
   f : (Object, Sel, Object?, Object?, Object?, Int64) -> Unit,
@@ -2097,6 +2375,8 @@ pub fn ClassHost::on_void_id_id_id_i64(
 }
 
 ///|
+/// Copy of `self` whose `void_id_f64` IMP dispatcher is `f` (called with the
+/// instance, the selector, and the IMP arguments).
 pub fn ClassHost::on_void_id_f64(
   self : ClassHost,
   f : (Object, Sel, Object?, Double) -> Unit,
@@ -2105,6 +2385,8 @@ pub fn ClassHost::on_void_id_f64(
 }
 
 ///|
+/// Copy of `self` whose `void_d4` IMP dispatcher is `f` (called with the
+/// instance, the selector, and the IMP arguments).
 pub fn ClassHost::on_void_d4(
   self : ClassHost,
   f : (Object, Sel, Double, Double, Double, Double) -> Unit,
@@ -2113,6 +2395,8 @@ pub fn ClassHost::on_void_d4(
 }
 
 ///|
+/// Copy of `self` whose `void_id_d4` IMP dispatcher is `f` (called with the
+/// instance, the selector, and the IMP arguments).
 pub fn ClassHost::on_void_id_d4(
   self : ClassHost,
   f : (Object, Sel, Object?, Double, Double, Double, Double) -> Unit,
@@ -2121,6 +2405,8 @@ pub fn ClassHost::on_void_id_d4(
 }
 
 ///|
+/// Copy of `self` whose `void_d2` IMP dispatcher is `f` (called with the
+/// instance, the selector, and the IMP arguments).
 pub fn ClassHost::on_void_d2(
   self : ClassHost,
   f : (Object, Sel, Double, Double) -> Unit,
@@ -2129,6 +2415,8 @@ pub fn ClassHost::on_void_d2(
 }
 
 ///|
+/// Copy of `self` whose `void_id_d2` IMP dispatcher is `f` (called with the
+/// instance, the selector, and the IMP arguments).
 pub fn ClassHost::on_void_id_d2(
   self : ClassHost,
   f : (Object, Sel, Object?, Double, Double) -> Unit,
@@ -2137,6 +2425,8 @@ pub fn ClassHost::on_void_id_d2(
 }
 
 ///|
+/// Copy of `self` whose `id_self` IMP dispatcher is `f` (called with the
+/// instance, the selector, and the IMP arguments).
 pub fn ClassHost::on_id_self(
   self : ClassHost,
   f : (Object, Sel) -> Object?,
@@ -2145,6 +2435,8 @@ pub fn ClassHost::on_id_self(
 }
 
 ///|
+/// Copy of `self` whose `id_id` IMP dispatcher is `f` (called with the
+/// instance, the selector, and the IMP arguments).
 pub fn ClassHost::on_id_id(
   self : ClassHost,
   f : (Object, Sel, Object?) -> Object?,
@@ -2153,6 +2445,8 @@ pub fn ClassHost::on_id_id(
 }
 
 ///|
+/// Copy of `self` whose `id_id_id` IMP dispatcher is `f` (called with the
+/// instance, the selector, and the IMP arguments).
 pub fn ClassHost::on_id_id_id(
   self : ClassHost,
   f : (Object, Sel, Object?, Object?) -> Object?,
@@ -2161,6 +2455,8 @@ pub fn ClassHost::on_id_id_id(
 }
 
 ///|
+/// Copy of `self` whose `id_id_i64` IMP dispatcher is `f` (called with the
+/// instance, the selector, and the IMP arguments).
 pub fn ClassHost::on_id_id_i64(
   self : ClassHost,
   f : (Object, Sel, Object?, Int64) -> Object?,
@@ -2169,6 +2465,8 @@ pub fn ClassHost::on_id_id_i64(
 }
 
 ///|
+/// Copy of `self` whose `id_id_id_i64` IMP dispatcher is `f` (called with the
+/// instance, the selector, and the IMP arguments).
 pub fn ClassHost::on_id_id_id_i64(
   self : ClassHost,
   f : (Object, Sel, Object?, Object?, Int64) -> Object?,
@@ -2177,6 +2475,8 @@ pub fn ClassHost::on_id_id_id_i64(
 }
 
 ///|
+/// Copy of `self` whose `bool_self` IMP dispatcher is `f` (called with the
+/// instance, the selector, and the IMP arguments).
 pub fn ClassHost::on_bool_self(
   self : ClassHost,
   f : (Object, Sel) -> Bool,
@@ -2185,6 +2485,8 @@ pub fn ClassHost::on_bool_self(
 }
 
 ///|
+/// Copy of `self` whose `bool_id` IMP dispatcher is `f` (called with the
+/// instance, the selector, and the IMP arguments).
 pub fn ClassHost::on_bool_id(
   self : ClassHost,
   f : (Object, Sel, Object?) -> Bool,
@@ -2193,6 +2495,8 @@ pub fn ClassHost::on_bool_id(
 }
 
 ///|
+/// Copy of `self` whose `bool_id_id` IMP dispatcher is `f` (called with the
+/// instance, the selector, and the IMP arguments).
 pub fn ClassHost::on_bool_id_id(
   self : ClassHost,
   f : (Object, Sel, Object?, Object?) -> Bool,
@@ -2201,6 +2505,8 @@ pub fn ClassHost::on_bool_id_id(
 }
 
 ///|
+/// Copy of `self` whose `i64` IMP dispatcher is `f` (called with the
+/// instance, the selector, and the IMP arguments).
 pub fn ClassHost::on_i64(
   self : ClassHost,
   f : (Object, Sel) -> Int64,
@@ -2209,6 +2515,8 @@ pub fn ClassHost::on_i64(
 }
 
 ///|
+/// Copy of `self` whose `i64_id` IMP dispatcher is `f` (called with the
+/// instance, the selector, and the IMP arguments).
 pub fn ClassHost::on_i64_id(
   self : ClassHost,
   f : (Object, Sel, Object?) -> Int64,
@@ -2217,6 +2525,8 @@ pub fn ClassHost::on_i64_id(
 }
 
 ///|
+/// Copy of `self` whose `i64_id_i64` IMP dispatcher is `f` (called with the
+/// instance, the selector, and the IMP arguments).
 pub fn ClassHost::on_i64_id_i64(
   self : ClassHost,
   f : (Object, Sel, Object?, Int64) -> Int64,
@@ -2225,6 +2535,8 @@ pub fn ClassHost::on_i64_id_i64(
 }
 
 ///|
+/// Copy of `self` whose `f64_id_i64` IMP dispatcher is `f` (called with the
+/// instance, the selector, and the IMP arguments).
 pub fn ClassHost::on_f64_id_i64(
   self : ClassHost,
   f : (Object, Sel, Object?, Int64) -> Double,
@@ -2736,28 +3048,36 @@ extern "C" fn objc2_nserror_clone_object(e : NSError) -> Object = "objc2_clone_g
 extern "C" fn objc2_exception_clone_object(e : Exception) -> Object = "objc2_clone_gc_handle"
 
 ///|
+/// The `NSError` as a generic `Object` (shared handle).
 pub fn NSError::as_object(self : NSError) -> Object {
   objc2_nserror_clone_object(self)
 }
 
 ///|
+/// The `NSException` as a generic `Object` (shared handle).
 pub fn Exception::as_object(self : Exception) -> Object {
   objc2_exception_clone_object(self)
 }
 
 ///|
+/// `[a isEqual:b]` (pointer-equal objects short-circuit). Backs `Eq` for
+/// every generated class.
 #borrow(a, b)
 pub extern "C" fn object_is_equal(a : Object, b : Object) -> Bool = "objc2_object_is_equal"
 
 ///|
+/// `[a hash]` folded to `Int`. Backs `Hash` for every generated class.
 #borrow(a)
 pub extern "C" fn object_hash(a : Object) -> Int = "objc2_object_hash"
 
 ///|
+/// `[a description]` as a MoonBit `String`. Backs `Show` for every
+/// generated class.
 #borrow(a)
 pub extern "C" fn object_description_string(a : Object) -> String = "objc2_object_description_str"
 
 ///|
+/// `[a isKindOfClass:cls]`.
 #borrow(a, cls)
 pub extern "C" fn object_is_kind_of(a : Object, cls : Class) -> Bool = "objc2_object_is_kind_of"
 
@@ -2839,6 +3159,8 @@ pub extend Exception with Show::{output, to_string}
 pub extern "C" fn nsstring_from_string(s : String) -> Object = "objc2_nsstring_from_mbt_string"
 
 ///|
+/// Zero-transcode `NSString` → MoonBit `String` (`getCharacters:range:`).
+/// Preserves interior NUL and supplementary-plane characters.
 #borrow(obj)
 pub extern "C" fn nsstring_to_string(obj : Object) -> String = "objc2_nsstring_to_mbt_string"
 
@@ -2847,6 +3169,7 @@ pub extern "C" fn nsstring_to_string(obj : Object) -> String = "objc2_nsstring_t
 extern "C" fn cfstring_from_string_raw(s : String) -> CFType = "objc2_cfstring_from_mbt_string"
 
 ///|
+/// Zero-transcode `CFStringRef` → MoonBit `String` (empty for NULL).
 #borrow(cf)
 pub extern "C" fn cfstring_to_string(cf : CFType) -> String = "objc2_cfstring_to_mbt_string"
 
@@ -2864,11 +3187,13 @@ pub(all) struct Out[T] {
 }
 
 ///|
+/// Empty out-slot (`*out = nil` going in).
 pub fn[T] Out::new() -> Out[T] {
   { val: None }
 }
 
 ///|
+/// Out-slot pre-filled with `v` (for `inout` `id *` parameters).
 pub fn[T] Out::with_value(v : T) -> Out[T] {
   { val: Some(v) }
 }
@@ -2880,15 +3205,21 @@ pub fn[T] Out::with_value(v : T) -> Out[T] {
 pub extern "C" fn symbol_id_raw(name : Bytes) -> NullableObject = "objc2_symbol_id"
 
 ///|
+/// Framework global `id` constant by symbol name (`b"NSFontAttributeName"`),
+/// retained; `None` if the symbol is missing on this platform.
 pub fn symbol_id(name : Bytes) -> Object? {
   adopt_object(symbol_id_raw(name))
 }
 
 ///|
+/// Framework global `CFTypeRef` constant by symbol name (NULL if missing).
+/// Not retained (globals are immortal).
 #borrow(name)
 pub extern "C" fn symbol_cf(name : Bytes) -> CFType = "objc2_symbol_cf"
 
 ///|
+/// Framework global `double` / `CGFloat` constant by symbol name (0 if
+/// missing).
 #borrow(name)
 pub extern "C" fn symbol_f64(name : Bytes) -> Double = "objc2_symbol_f64"
 
@@ -2964,6 +3295,7 @@ pub extern "C" fn take_out_id(idx : Int32) -> NullableObject = "objc2_take_out_i
 pub extern "C" fn lane_f64(idx : Int32) -> Double = "objc2_lane_f64"
 
 ///|
+/// Read integer TLS lane `idx` (0..15) filled by a struct-return stub.
 pub extern "C" fn lane_i64(idx : Int32) -> Int64 = "objc2_lane_i64"
 
 ///|
@@ -2972,14 +3304,17 @@ pub extern "C" fn lane_i64(idx : Int32) -> Int64 = "objc2_lane_i64"
 pub extern "C" fn set_lane_f64(idx : Int32, v : Double) = "objc2_set_lane_f64"
 
 ///|
+/// Write integer TLS lane `idx` (0..15) (see `set_lane_f64`).
 pub extern "C" fn set_lane_i64(idx : Int32, v : Int64) = "objc2_set_lane_i64"
 
 ///|
+/// `lane_i64(idx)` truncated to `Int32`.
 pub fn lane_i32(idx : Int32) -> Int32 {
   lane_i64(idx).to_int()
 }
 
 ///|
+/// `lane_i64(idx) != 0`.
 pub fn lane_bool(idx : Int32) -> Bool {
   lane_i64(idx) != 0L
 }

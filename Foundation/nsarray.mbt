@@ -320,11 +320,14 @@ pub fn[T : @Objc2Runtime.ObjCObject] NSArrayOf::each(
 }
 
 ///|
-/// Return a MoonBit `Iter[T]` over the elements of `self`.
+/// Lazy `Iter[T]` over the elements in order (`for x in arr.iter() { ... }`).
+/// Uses `NSFastEnumeration` (no intermediate `Array`); like `NSArray::iter`,
+/// mutating a backing `NSMutableArray` while the iterator is live aborts with
+/// `mutation detected during enumeration`.
 pub fn[T : @Objc2Runtime.ObjCObject] NSArrayOf::iter(
   self : NSArrayOf[T],
 ) -> Iter[T] {
-  self.to_array().iter()
+  @Objc2Runtime.fast_enumerate(self.raw.as_object()).map(T::from_object)
 }
 
 ///|
@@ -496,6 +499,16 @@ pub fn[T : @Objc2Runtime.ObjCObject] NSMutableArrayOf::to_array(
   self : NSMutableArrayOf[T],
 ) -> Array[T] {
   self.as_nsarray_of().to_array()
+}
+
+///|
+/// Lazy `Iter[T]` over the elements in order (fast enumeration). Mutating
+/// `self` while the iterator is live aborts; iterate `to_array()` instead
+/// when the loop body pushes / removes.
+pub fn[T : @Objc2Runtime.ObjCObject] NSMutableArrayOf::iter(
+  self : NSMutableArrayOf[T],
+) -> Iter[T] {
+  self.as_nsarray_of().iter()
 }
 
 ///|

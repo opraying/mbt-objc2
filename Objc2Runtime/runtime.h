@@ -322,6 +322,8 @@ void objc2_keep_alive(void *p);
 int64_t objc2_autorelease_pool_push(void);
 void objc2_autorelease_pool_pop(int64_t token);
 int32_t objc2_cf_equal(void *a, void *b);
+uint64_t objc2_cf_hash(void *cf);
+void *objc2_cf_description(void *cf);
 void objc2_cf_raw_release(void *cf);
 
 /* Dynamic extern constant lookup (`NSString * const`, `CFStringRef`, `double`). */

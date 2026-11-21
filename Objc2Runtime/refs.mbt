@@ -40,6 +40,8 @@ pub fn ref_i32_back(b : Bytes, r : Ref[Int]) -> Unit {
 }
 
 ///|
+/// `ref_i32_buf` for an optional in/out pointer: `None` is an empty `Bytes`,
+/// which C-function stubs pass as `NULL`.
 pub fn ref_opt_i32_buf(r : Ref[Int]?) -> Bytes {
   match r {
     Some(r) => ref_i32_buf(r)
@@ -48,6 +50,7 @@ pub fn ref_opt_i32_buf(r : Ref[Int]?) -> Bytes {
 }
 
 ///|
+/// `ref_i32_back` for an optional in/out pointer (no-op for `None`).
 pub fn ref_opt_i32_back(b : Bytes, r : Ref[Int]?) -> Unit {
   match r {
     Some(r) => ref_i32_back(b, r)
@@ -73,6 +76,8 @@ pub fn ref_i16_back(b : Bytes, r : Ref[Int]) -> Unit {
 }
 
 ///|
+/// `ref_i16_buf` for an optional in/out pointer: `None` is an empty `Bytes`,
+/// which C-function stubs pass as `NULL`.
 pub fn ref_opt_i16_buf(r : Ref[Int]?) -> Bytes {
   match r {
     Some(r) => ref_i16_buf(r)
@@ -81,6 +86,7 @@ pub fn ref_opt_i16_buf(r : Ref[Int]?) -> Bytes {
 }
 
 ///|
+/// `ref_i16_back` for an optional in/out pointer (no-op for `None`).
 pub fn ref_opt_i16_back(b : Bytes, r : Ref[Int]?) -> Unit {
   match r {
     Some(r) => ref_i16_back(b, r)
@@ -106,6 +112,8 @@ pub fn ref_u32_back(b : Bytes, r : Ref[UInt]) -> Unit {
 }
 
 ///|
+/// `ref_u32_buf` for an optional in/out pointer: `None` is an empty `Bytes`,
+/// which C-function stubs pass as `NULL`.
 pub fn ref_opt_u32_buf(r : Ref[UInt]?) -> Bytes {
   match r {
     Some(r) => ref_u32_buf(r)
@@ -114,6 +122,7 @@ pub fn ref_opt_u32_buf(r : Ref[UInt]?) -> Bytes {
 }
 
 ///|
+/// `ref_u32_back` for an optional in/out pointer (no-op for `None`).
 pub fn ref_opt_u32_back(b : Bytes, r : Ref[UInt]?) -> Unit {
   match r {
     Some(r) => ref_u32_back(b, r)
@@ -139,6 +148,8 @@ pub fn ref_u16_back(b : Bytes, r : Ref[UInt16]) -> Unit {
 }
 
 ///|
+/// `ref_u16_buf` for an optional in/out pointer: `None` is an empty `Bytes`,
+/// which C-function stubs pass as `NULL`.
 pub fn ref_opt_u16_buf(r : Ref[UInt16]?) -> Bytes {
   match r {
     Some(r) => ref_u16_buf(r)
@@ -147,6 +158,7 @@ pub fn ref_opt_u16_buf(r : Ref[UInt16]?) -> Bytes {
 }
 
 ///|
+/// `ref_u16_back` for an optional in/out pointer (no-op for `None`).
 pub fn ref_opt_u16_back(b : Bytes, r : Ref[UInt16]?) -> Unit {
   match r {
     Some(r) => ref_u16_back(b, r)
@@ -172,6 +184,8 @@ pub fn ref_i64_back(b : Bytes, r : Ref[Int64]) -> Unit {
 }
 
 ///|
+/// `ref_i64_buf` for an optional in/out pointer: `None` is an empty `Bytes`,
+/// which C-function stubs pass as `NULL`.
 pub fn ref_opt_i64_buf(r : Ref[Int64]?) -> Bytes {
   match r {
     Some(r) => ref_i64_buf(r)
@@ -180,6 +194,7 @@ pub fn ref_opt_i64_buf(r : Ref[Int64]?) -> Bytes {
 }
 
 ///|
+/// `ref_i64_back` for an optional in/out pointer (no-op for `None`).
 pub fn ref_opt_i64_back(b : Bytes, r : Ref[Int64]?) -> Unit {
   match r {
     Some(r) => ref_i64_back(b, r)
@@ -205,6 +220,8 @@ pub fn ref_u64_back(b : Bytes, r : Ref[UInt64]) -> Unit {
 }
 
 ///|
+/// `ref_u64_buf` for an optional in/out pointer: `None` is an empty `Bytes`,
+/// which C-function stubs pass as `NULL`.
 pub fn ref_opt_u64_buf(r : Ref[UInt64]?) -> Bytes {
   match r {
     Some(r) => ref_u64_buf(r)
@@ -213,6 +230,7 @@ pub fn ref_opt_u64_buf(r : Ref[UInt64]?) -> Bytes {
 }
 
 ///|
+/// `ref_u64_back` for an optional in/out pointer (no-op for `None`).
 pub fn ref_opt_u64_back(b : Bytes, r : Ref[UInt64]?) -> Unit {
   match r {
     Some(r) => ref_u64_back(b, r)
@@ -254,6 +272,8 @@ pub fn ref_f64_back(b : Bytes, r : Ref[Double]) -> Unit {
 }
 
 ///|
+/// `ref_f64_buf` for an optional in/out pointer: `None` is an empty `Bytes`,
+/// which C-function stubs pass as `NULL`.
 pub fn ref_opt_f64_buf(r : Ref[Double]?) -> Bytes {
   match r {
     Some(r) => ref_f64_buf(r)
@@ -262,6 +282,7 @@ pub fn ref_opt_f64_buf(r : Ref[Double]?) -> Bytes {
 }
 
 ///|
+/// `ref_f64_back` for an optional in/out pointer (no-op for `None`).
 pub fn ref_opt_f64_back(b : Bytes, r : Ref[Double]?) -> Unit {
   match r {
     Some(r) => ref_f64_back(b, r)
@@ -287,6 +308,8 @@ pub fn ref_f32_back(b : Bytes, r : Ref[Double]) -> Unit {
 }
 
 ///|
+/// `ref_f32_buf` for an optional in/out pointer: `None` is an empty `Bytes`,
+/// which C-function stubs pass as `NULL`.
 pub fn ref_opt_f32_buf(r : Ref[Double]?) -> Bytes {
   match r {
     Some(r) => ref_f32_buf(r)
@@ -295,6 +318,7 @@ pub fn ref_opt_f32_buf(r : Ref[Double]?) -> Bytes {
 }
 
 ///|
+/// `ref_f32_back` for an optional in/out pointer (no-op for `None`).
 pub fn ref_opt_f32_back(b : Bytes, r : Ref[Double]?) -> Unit {
   match r {
     Some(r) => ref_f32_back(b, r)
@@ -320,6 +344,8 @@ pub fn ref_bool_back(b : Bytes, r : Ref[Bool]) -> Unit {
 }
 
 ///|
+/// `ref_bool_buf` for an optional in/out pointer: `None` is an empty `Bytes`,
+/// which C-function stubs pass as `NULL`.
 pub fn ref_opt_bool_buf(r : Ref[Bool]?) -> Bytes {
   match r {
     Some(r) => ref_bool_buf(r)
@@ -328,6 +354,7 @@ pub fn ref_opt_bool_buf(r : Ref[Bool]?) -> Bytes {
 }
 
 ///|
+/// `ref_bool_back` for an optional in/out pointer (no-op for `None`).
 pub fn ref_opt_bool_back(b : Bytes, r : Ref[Bool]?) -> Unit {
   match r {
     Some(r) => ref_bool_back(b, r)

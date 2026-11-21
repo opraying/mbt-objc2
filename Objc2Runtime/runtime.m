@@ -1226,21 +1226,27 @@ moonbit_bytes_t objc2_nserror_message(void *err) {
 
 const char *_Block_signature(void *aBlock);
 
+/* The Block refcount lives in libsystem_blocks (uninstrumented), so the
+ * happens-before between the copy on one thread and the final release on a
+ * GCD worker is invisible to ThreadSanitizer. Accessing `closure` with
+ * acquire/release atomics makes that ordering explicit (and costs nothing
+ * on arm64 / x86_64 beyond a plain load / exchange). */
 void objc2_block_copy_helper(void *dst, void *src) {
   OBJC2_GIL_HOLD_SCOPE;
   struct objc2_mbt_block *d = (struct objc2_mbt_block *)dst;
   (void)src;
-  if (d->closure != NULL) {
-    moonbit_incref(d->closure);
+  void *c = __atomic_load_n(&d->closure, __ATOMIC_ACQUIRE);
+  if (c != NULL) {
+    moonbit_incref(c);
     objc2_gil_source_acquire();
   }
+  __atomic_store_n(&d->closure, c, __ATOMIC_RELEASE);
 }
 
 void objc2_block_dispose_helper(void *src) {
   struct objc2_mbt_block *s = (struct objc2_mbt_block *)src;
-  if (s->closure != NULL) {
-    void *c = s->closure;
-    s->closure = NULL;
+  void *c = __atomic_exchange_n(&s->closure, NULL, __ATOMIC_ACQ_REL);
+  if (c != NULL) {
     objc2_release_mbt_ptr(c);
     objc2_gil_source_release();
   }
@@ -3755,6 +3761,28 @@ void *objc2_cf_box_take(void *box) {
   return (void *)cf;
 }
 
+typedef unsigned long (*objc2_cf_hash_fn)(const void *);
+typedef const void *(*objc2_cf_copy_desc_fn)(const void *);
+
+static objc2_cf_hash_fn objc2_get_cf_hash(void) {
+  static objc2_cf_hash_fn fn = NULL;
+  if (fn == NULL) {
+    fn = (objc2_cf_hash_fn)dlsym(RTLD_DEFAULT, "CFHash");
+  }
+  return fn;
+}
+
+static objc2_cf_copy_desc_fn objc2_get_cf_copy_description(void) {
+  static objc2_cf_copy_desc_fn fn = NULL;
+  if (fn == NULL) {
+    fn = (objc2_cf_copy_desc_fn)dlsym(RTLD_DEFAULT, "CFCopyDescription");
+  }
+  return fn;
+}
+
+/* `CFEqual` / `CFHash` can reach `-isEqual:` / `-hash` of a toll-free
+ * bridged (or MoonBit-defined) ObjC object, so like `objc2_object_is_equal`
+ * they run with the MoonBit lock released and inside `@try`. */
 int32_t objc2_cf_equal(void *a, void *b) {
   if (a == b) {
     return 1;
@@ -3763,10 +3791,47 @@ int32_t objc2_cf_equal(void *a, void *b) {
     return 0;
   }
   objc2_cf_equal_fn eq = objc2_get_cf_equal();
-  if (eq != NULL) {
+  if (eq == NULL) {
+    return 0;
+  }
+  OBJC2_GIL_RELEASE_SCOPE; @try {
     return eq(a, b) ? 1 : 0;
   }
-  return 0;
+  OBJC2_CATCH_RET(0)
+}
+
+uint64_t objc2_cf_hash(void *cf) {
+  if (cf == NULL) {
+    return 0;
+  }
+  objc2_cf_hash_fn fn = objc2_get_cf_hash();
+  if (fn == NULL) {
+    return (uint64_t)(uintptr_t)cf;
+  }
+  OBJC2_GIL_RELEASE_SCOPE; @try {
+    return (uint64_t)fn(cf);
+  }
+  OBJC2_CATCH_RET((uint64_t)(uintptr_t)cf)
+}
+
+/* `CFCopyDescription(cf)` as a MoonBit String (empty for NULL). Holds the
+ * MoonBit lock like `objc2_object_description_str` (it allocates). */
+void *objc2_cf_description(void *cf) {
+  OBJC2_GIL_HOLD_SCOPE;
+  objc2_cf_copy_desc_fn fn = objc2_get_cf_copy_description();
+  if (cf == NULL || fn == NULL) {
+    return moonbit_make_string_raw(0);
+  }
+  @try {
+    const void *desc = fn(cf);
+    if (desc == NULL) {
+      return moonbit_make_string_raw(0);
+    }
+    moonbit_string_t s = objc2_copy_nsstring_utf16((NSString *)desc);
+    objc2_do_cf_release(desc);
+    return s;
+  }
+  OBJC2_CATCH_RET(moonbit_make_string_raw(0))
 }
 
 void objc2_cf_raw_release(void *cf) { objc2_do_cf_release(cf); }

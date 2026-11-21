@@ -39,6 +39,20 @@ pub fn NSDictionary::objects_iter(self : NSDictionary) -> Iter[NSObject] {
 }
 
 ///|
+/// Iterate `(key, value)` pairs of an `NSDictionary` via `for k, v in dict.iter2()`.
+pub fn NSDictionary::iter2(self : NSDictionary) -> Iter2[NSObject, NSObject] {
+  let keys = self.keys_iter()
+  Iter2::new(fn() {
+    for k in keys {
+      if self.get(k) is Some(v) {
+        return Some((k, v))
+      }
+    }
+    None
+  })
+}
+
+///|
 /// Keys and objects must be the same length (objc2 panics otherwise).
 pub fn NSDictionary::from_objects(
   keys : Array[NSObject],
@@ -437,6 +451,94 @@ pub fn[K, V] NSMutableDictionaryOf::clear(
   self : NSMutableDictionaryOf[K, V],
 ) -> Unit {
   self.raw.remove_all_objects()
+}
+
+///|
+/// True when `key` is present (`-objectForKey:` is non-nil).
+pub fn[K : @Objc2Runtime.ObjCObject, V] NSMutableDictionaryOf::contains_key(
+  self : NSMutableDictionaryOf[K, V],
+  key : K,
+) -> Bool {
+  self.as_nsdictionary_of().contains_key(key)
+}
+
+///|
+/// Lazy `Iter[K]` over the keys (fast enumeration). Mutating `self` while
+/// the iterator is live aborts; collect `keys()` first to remove in a loop.
+pub fn[K : @Objc2Runtime.ObjCObject, V] NSMutableDictionaryOf::keys_iter(
+  self : NSMutableDictionaryOf[K, V],
+) -> Iter[K] {
+  self.as_nsdictionary_of().keys_iter()
+}
+
+///|
+/// Lazy `Iter[V]` over the values (`-objectEnumerator`).
+pub fn[K, V : @Objc2Runtime.ObjCObject] NSMutableDictionaryOf::values_iter(
+  self : NSMutableDictionaryOf[K, V],
+) -> Iter[V] {
+  self.as_nsdictionary_of().values_iter()
+}
+
+///|
+/// Lazy `(key, value)` pairs: `for k, v in dict.iter2() { ... }`.
+pub fn[K : @Objc2Runtime.ObjCObject, V : @Objc2Runtime.ObjCObject] NSMutableDictionaryOf::iter2(
+  self : NSMutableDictionaryOf[K, V],
+) -> Iter2[K, V] {
+  self.as_nsdictionary_of().iter2()
+}
+
+///|
+/// All keys as a MoonBit `Array[K]` (a snapshot; safe to mutate `self` while
+/// looping over it).
+pub fn[K : @Objc2Runtime.ObjCObject, V] NSMutableDictionaryOf::keys(
+  self : NSMutableDictionaryOf[K, V],
+) -> Array[K] {
+  self.as_nsdictionary_of().keys()
+}
+
+///|
+/// All values as a MoonBit `Array[V]` (a snapshot).
+pub fn[K, V : @Objc2Runtime.ObjCObject] NSMutableDictionaryOf::values(
+  self : NSMutableDictionaryOf[K, V],
+) -> Array[V] {
+  self.as_nsdictionary_of().values()
+}
+
+///|
+/// Iterate typed keys of an `NSDictionaryOf[K, V]` via fast enumeration.
+pub fn[K : @Objc2Runtime.ObjCObject, V] NSDictionaryOf::keys_iter(
+  self : NSDictionaryOf[K, V],
+) -> Iter[K] {
+  @Objc2Runtime.fast_enumerate(self.raw.as_object()).map(K::from_object)
+}
+
+///|
+/// Iterate typed values of an `NSDictionaryOf[K, V]` via `-objectEnumerator`.
+pub fn[K, V : @Objc2Runtime.ObjCObject] NSDictionaryOf::values_iter(
+  self : NSDictionaryOf[K, V],
+) -> Iter[V] {
+  match self.raw.object_enumerator() {
+    None => Iter::empty()
+    Some(e) =>
+      @Objc2Runtime.fast_enumerate(e.as_object()).map(V::from_object)
+  }
+}
+
+///|
+/// Iterate typed `(key, value)` pairs of an `NSDictionaryOf[K, V]` via
+/// `for k, v in dict.iter2()`.
+pub fn[K : @Objc2Runtime.ObjCObject, V : @Objc2Runtime.ObjCObject] NSDictionaryOf::iter2(
+  self : NSDictionaryOf[K, V],
+) -> Iter2[K, V] {
+  let keys = self.keys_iter()
+  Iter2::new(fn() {
+    for k in keys {
+      if self.get(k) is Some(v) {
+        return Some((k, v))
+      }
+    }
+    None
+  })
 }
 
 ///|

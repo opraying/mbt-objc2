@@ -39,6 +39,7 @@ pub(all) enum ImpSig {
 pub extend ImpSig with Eq::{equal, not_equal}
 
 ///|
+/// Human-readable shape (`"void(id, int)"`) for diagnostics.
 pub fn ImpSig::label(self : ImpSig) -> String {
   match self {
     Void => "void"
@@ -102,6 +103,8 @@ fn encoding_text(types : Bytes) -> String {
 }
 
 ///|
+/// Canonical `@encode` type string passed to `class_addMethod` for methods
+/// declared from MoonBit (`v@:@` for `VoidId`).
 pub fn ImpSig::encoding(self : ImpSig) -> Bytes {
   match self {
     Void => b"v@:"
@@ -133,6 +136,7 @@ pub fn ImpSig::encoding(self : ImpSig) -> Bytes {
 }
 
 ///|
+/// Inverse of the C `objc2_imp_tag` numbering (`None` for an unknown tag).
 pub fn ImpSig::from_tag(tag : Int) -> ImpSig? {
   match tag {
     1 => Some(Void)
@@ -408,6 +412,8 @@ pub struct Methods {
 }
 
 ///|
+/// Empty method table; add methods with the `add_*` builders, then install
+/// it on a class and use `host()` as the per-instance dispatcher.
 pub fn Methods::new() -> Methods {
   {
     v0: [],
@@ -468,6 +474,9 @@ pub fn Methods::protocol_types(
 }
 
 ///|
+/// Add instance method `name` (selector spelling, e.g. `"setTitle:"`) with
+/// the `void` IMP shape; `f` is `(Object) -> Unit` (receiver first). Returns the
+/// extended table (builder style; `self` is unchanged).
 pub fn Methods::add_void(
   self : Methods,
   name : String,
@@ -480,6 +489,9 @@ pub fn Methods::add_void(
 }
 
 ///|
+/// Like `add_void`, but the type encoding comes from `proto`'s
+/// declaration of `name`. `Err` if `name` is not an instance method of
+/// `proto` or its encoding is not the `void` shape.
 pub fn Methods::add_protocol_void(
   self : Methods,
   proto : Protocol,
@@ -497,6 +509,9 @@ pub fn Methods::add_protocol_void(
 }
 
 ///|
+/// Add instance method `name` (selector spelling, e.g. `"setTitle:"`) with
+/// the `void_id` IMP shape; `f` is `(Object, Object?) -> Unit` (receiver first). Returns the
+/// extended table (builder style; `self` is unchanged).
 pub fn Methods::add_void_id(
   self : Methods,
   name : String,
@@ -512,6 +527,9 @@ pub fn Methods::add_void_id(
 }
 
 ///|
+/// Like `add_void_id`, but the type encoding comes from `proto`'s
+/// declaration of `name`. `Err` if `name` is not an instance method of
+/// `proto` or its encoding is not the `void_id` shape.
 pub fn Methods::add_protocol_void_id(
   self : Methods,
   proto : Protocol,
@@ -529,6 +547,9 @@ pub fn Methods::add_protocol_void_id(
 }
 
 ///|
+/// Add instance method `name` (selector spelling, e.g. `"setTitle:"`) with
+/// the `void_id_id` IMP shape; `f` is `(Object, Object?, Object?) -> Unit` (receiver first). Returns the
+/// extended table (builder style; `self` is unchanged).
 pub fn Methods::add_void_id_id(
   self : Methods,
   name : String,
@@ -544,6 +565,9 @@ pub fn Methods::add_void_id_id(
 }
 
 ///|
+/// Add instance method `name` (selector spelling, e.g. `"setTitle:"`) with
+/// the `void_id_id_id` IMP shape; `f` is `(Object, Object?, Object?, Object?) -> Unit` (receiver first). Returns the
+/// extended table (builder style; `self` is unchanged).
 pub fn Methods::add_void_id_id_id(
   self : Methods,
   name : String,
@@ -559,6 +583,9 @@ pub fn Methods::add_void_id_id_id(
 }
 
 ///|
+/// Add instance method `name` (selector spelling, e.g. `"setTitle:"`) with
+/// the `void_id_i64` IMP shape; `f` is `(Object, Object?, Int64) -> Unit` (receiver first). Returns the
+/// extended table (builder style; `self` is unchanged).
 pub fn Methods::add_void_id_i64(
   self : Methods,
   name : String,
@@ -574,6 +601,9 @@ pub fn Methods::add_void_id_i64(
 }
 
 ///|
+/// Add instance method `name` (selector spelling, e.g. `"setTitle:"`) with
+/// the `void_id_id_i64` IMP shape; `f` is `(Object, Object?, Object?, Int64) -> Unit` (receiver first). Returns the
+/// extended table (builder style; `self` is unchanged).
 pub fn Methods::add_void_id_id_i64(
   self : Methods,
   name : String,
@@ -589,6 +619,9 @@ pub fn Methods::add_void_id_id_i64(
 }
 
 ///|
+/// Add instance method `name` (selector spelling, e.g. `"setTitle:"`) with
+/// the `void_id_id_id_i64` IMP shape; `f` is `(Object, Object?, Object?, Object?, Int64) -> Unit` (receiver first). Returns the
+/// extended table (builder style; `self` is unchanged).
 pub fn Methods::add_void_id_id_id_i64(
   self : Methods,
   name : String,
@@ -604,6 +637,9 @@ pub fn Methods::add_void_id_id_id_i64(
 }
 
 ///|
+/// Add instance method `name` (selector spelling, e.g. `"setTitle:"`) with
+/// the `void_id_f64` IMP shape; `f` is `(Object, Object?, Double) -> Unit` (receiver first). Returns the
+/// extended table (builder style; `self` is unchanged).
 pub fn Methods::add_void_id_f64(
   self : Methods,
   name : String,
@@ -619,6 +655,9 @@ pub fn Methods::add_void_id_f64(
 }
 
 ///|
+/// Add instance method `name` (selector spelling, e.g. `"setTitle:"`) with
+/// the `void_rect` IMP shape; `f` is `(Object, Double, Double, Double, Double) -> Unit` (receiver first). Returns the
+/// extended table (builder style; `self` is unchanged).
 pub fn Methods::add_void_rect(
   self : Methods,
   name : String,
@@ -634,6 +673,9 @@ pub fn Methods::add_void_rect(
 }
 
 ///|
+/// Add instance method `name` (selector spelling, e.g. `"setTitle:"`) with
+/// the `void_id_rect` IMP shape; `f` is `(Object, Object?, Double, Double, Double, Double) -> Unit` (receiver first). Returns the
+/// extended table (builder style; `self` is unchanged).
 pub fn Methods::add_void_id_rect(
   self : Methods,
   name : String,
@@ -649,6 +691,9 @@ pub fn Methods::add_void_id_rect(
 }
 
 ///|
+/// Add instance method `name` (selector spelling, e.g. `"setTitle:"`) with
+/// the `bool` IMP shape; `f` is `(Object) -> Bool` (receiver first). Returns the
+/// extended table (builder style; `self` is unchanged).
 pub fn Methods::add_bool(
   self : Methods,
   name : String,
@@ -661,6 +706,9 @@ pub fn Methods::add_bool(
 }
 
 ///|
+/// Add instance method `name` (selector spelling, e.g. `"setTitle:"`) with
+/// the `bool_id` IMP shape; `f` is `(Object, Object?) -> Bool` (receiver first). Returns the
+/// extended table (builder style; `self` is unchanged).
 pub fn Methods::add_bool_id(
   self : Methods,
   name : String,
@@ -676,6 +724,9 @@ pub fn Methods::add_bool_id(
 }
 
 ///|
+/// Like `add_bool_id`, but the type encoding comes from `proto`'s
+/// declaration of `name`. `Err` if `name` is not an instance method of
+/// `proto` or its encoding is not the `bool_id` shape.
 pub fn Methods::add_protocol_bool_id(
   self : Methods,
   proto : Protocol,
@@ -693,6 +744,9 @@ pub fn Methods::add_protocol_bool_id(
 }
 
 ///|
+/// Add instance method `name` (selector spelling, e.g. `"setTitle:"`) with
+/// the `bool_id_id` IMP shape; `f` is `(Object, Object?, Object?) -> Bool` (receiver first). Returns the
+/// extended table (builder style; `self` is unchanged).
 pub fn Methods::add_bool_id_id(
   self : Methods,
   name : String,
@@ -708,6 +762,9 @@ pub fn Methods::add_bool_id_id(
 }
 
 ///|
+/// Add instance method `name` (selector spelling, e.g. `"setTitle:"`) with
+/// the `id` IMP shape; `f` is `(Object) -> Object?` (receiver first). Returns the
+/// extended table (builder style; `self` is unchanged).
 pub fn Methods::add_id(
   self : Methods,
   name : String,
@@ -720,6 +777,9 @@ pub fn Methods::add_id(
 }
 
 ///|
+/// Add instance method `name` (selector spelling, e.g. `"setTitle:"`) with
+/// the `id_zone` IMP shape; `f` is `(Object) -> Object?` (receiver first). Returns the
+/// extended table (builder style; `self` is unchanged).
 pub fn Methods::add_id_zone(
   self : Methods,
   name : String,
@@ -735,6 +795,9 @@ pub fn Methods::add_id_zone(
 }
 
 ///|
+/// Add instance method `name` (selector spelling, e.g. `"setTitle:"`) with
+/// the `id_id` IMP shape; `f` is `(Object, Object?) -> Object?` (receiver first). Returns the
+/// extended table (builder style; `self` is unchanged).
 pub fn Methods::add_id_id(
   self : Methods,
   name : String,
@@ -750,6 +813,9 @@ pub fn Methods::add_id_id(
 }
 
 ///|
+/// Add instance method `name` (selector spelling, e.g. `"setTitle:"`) with
+/// the `id_id_id` IMP shape; `f` is `(Object, Object?, Object?) -> Object?` (receiver first). Returns the
+/// extended table (builder style; `self` is unchanged).
 pub fn Methods::add_id_id_id(
   self : Methods,
   name : String,
@@ -765,6 +831,9 @@ pub fn Methods::add_id_id_id(
 }
 
 ///|
+/// Add instance method `name` (selector spelling, e.g. `"setTitle:"`) with
+/// the `id_id_i64` IMP shape; `f` is `(Object, Object?, Int64) -> Object?` (receiver first). Returns the
+/// extended table (builder style; `self` is unchanged).
 pub fn Methods::add_id_id_i64(
   self : Methods,
   name : String,
@@ -780,6 +849,9 @@ pub fn Methods::add_id_id_i64(
 }
 
 ///|
+/// Add instance method `name` (selector spelling, e.g. `"setTitle:"`) with
+/// the `id_id_id_i64` IMP shape; `f` is `(Object, Object?, Object?, Int64) -> Object?` (receiver first). Returns the
+/// extended table (builder style; `self` is unchanged).
 pub fn Methods::add_id_id_id_i64(
   self : Methods,
   name : String,
@@ -795,6 +867,9 @@ pub fn Methods::add_id_id_id_i64(
 }
 
 ///|
+/// Like `add_id_id_id_i64`, but the type encoding comes from `proto`'s
+/// declaration of `name`. `Err` if `name` is not an instance method of
+/// `proto` or its encoding is not the `id_id_id_i64` shape.
 pub fn Methods::add_protocol_id_id_id_i64(
   self : Methods,
   proto : Protocol,
@@ -812,6 +887,9 @@ pub fn Methods::add_protocol_id_id_id_i64(
 }
 
 ///|
+/// Add instance method `name` (selector spelling, e.g. `"setTitle:"`) with
+/// the `i64` IMP shape; `f` is `(Object) -> Int64` (receiver first). Returns the
+/// extended table (builder style; `self` is unchanged).
 pub fn Methods::add_i64(
   self : Methods,
   name : String,
@@ -824,6 +902,9 @@ pub fn Methods::add_i64(
 }
 
 ///|
+/// Like `add_i64`, but the type encoding comes from `proto`'s
+/// declaration of `name`. `Err` if `name` is not an instance method of
+/// `proto` or its encoding is not the `i64` shape.
 pub fn Methods::add_protocol_i64(
   self : Methods,
   proto : Protocol,
@@ -841,6 +922,9 @@ pub fn Methods::add_protocol_i64(
 }
 
 ///|
+/// Add instance method `name` (selector spelling, e.g. `"setTitle:"`) with
+/// the `i64_id` IMP shape; `f` is `(Object, Object?) -> Int64` (receiver first). Returns the
+/// extended table (builder style; `self` is unchanged).
 pub fn Methods::add_i64_id(
   self : Methods,
   name : String,
@@ -856,6 +940,9 @@ pub fn Methods::add_i64_id(
 }
 
 ///|
+/// Like `add_i64_id`, but the type encoding comes from `proto`'s
+/// declaration of `name`. `Err` if `name` is not an instance method of
+/// `proto` or its encoding is not the `i64_id` shape.
 pub fn Methods::add_protocol_i64_id(
   self : Methods,
   proto : Protocol,
@@ -873,6 +960,9 @@ pub fn Methods::add_protocol_i64_id(
 }
 
 ///|
+/// Add instance method `name` (selector spelling, e.g. `"setTitle:"`) with
+/// the `i64_id_i64` IMP shape; `f` is `(Object, Object?, Int64) -> Int64` (receiver first). Returns the
+/// extended table (builder style; `self` is unchanged).
 pub fn Methods::add_i64_id_i64(
   self : Methods,
   name : String,
@@ -888,6 +978,9 @@ pub fn Methods::add_i64_id_i64(
 }
 
 ///|
+/// Add instance method `name` (selector spelling, e.g. `"setTitle:"`) with
+/// the `void_size` IMP shape; `f` is `(Object, Double, Double) -> Unit` (receiver first). Returns the
+/// extended table (builder style; `self` is unchanged).
 pub fn Methods::add_void_size(
   self : Methods,
   name : String,
@@ -903,6 +996,9 @@ pub fn Methods::add_void_size(
 }
 
 ///|
+/// Add instance method `name` (selector spelling, e.g. `"setTitle:"`) with
+/// the `void_id_size` IMP shape; `f` is `(Object, Object?, Double, Double) -> Unit` (receiver first). Returns the
+/// extended table (builder style; `self` is unchanged).
 pub fn Methods::add_void_id_size(
   self : Methods,
   name : String,
@@ -918,6 +1014,9 @@ pub fn Methods::add_void_id_size(
 }
 
 ///|
+/// Like `add_void_id_size`, but the type encoding comes from `proto`'s
+/// declaration of `name`. `Err` if `name` is not an instance method of
+/// `proto` or its encoding is not the `void_id_size` shape.
 pub fn Methods::add_protocol_void_id_size(
   self : Methods,
   proto : Protocol,
@@ -935,6 +1034,9 @@ pub fn Methods::add_protocol_void_id_size(
 }
 
 ///|
+/// Add instance method `name` (selector spelling, e.g. `"setTitle:"`) with
+/// the `f64_id_i64` IMP shape; `f` is `(Object, Object?, Int64) -> Double` (receiver first). Returns the
+/// extended table (builder style; `self` is unchanged).
 pub fn Methods::add_f64_id_i64(
   self : Methods,
   name : String,
@@ -1309,6 +1411,8 @@ test "ImpSig tags follow the C trampoline matcher" {
 }
 
 ///|
+/// Per-instance `ClassHost` that dispatches every registered selector to its
+/// MoonBit handler (unregistered selectors fall back to the no-op defaults).
 pub fn Methods::host(self : Methods) -> ClassHost {
   let v0 = self.v0
   let v_id = self.v_id

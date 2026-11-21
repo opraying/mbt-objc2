@@ -1,4 +1,16 @@
 ///|
+/// Fast enumeration of an untyped `NSOrderedSet` (`for x in set.iter()`).
+pub fn NSOrderedSet::iter(self : NSOrderedSet) -> Iter[NSObject] {
+  @Objc2Runtime.fast_enumerate(self.as_object()).map(NSObject::from_object)
+}
+
+///|
+/// Fast enumeration of an `NSEnumerator` (`for x in enumerator.iter()`).
+pub fn NSEnumerator::iter(self : NSEnumerator) -> Iter[NSObject] {
+  @Objc2Runtime.fast_enumerate(self.as_object()).map(NSObject::from_object)
+}
+
+///|
 /// Statically-typed wrapper around `NSOrderedSet` whose elements are of type
 /// `T` (`NSOrderedSet<T *> *` in headers).
 #warnings("-unused_type_variable")
@@ -113,7 +125,8 @@ pub fn[T : @Objc2Runtime.ObjCObject] NSOrderedSetOf::object_at_index(
 }
 
 ///|
-/// Element at `index` (`Int`), `None` when out of range.
+/// Element at `index` (`set[index]`), `None` when out of range.
+#alias("_[_]")
 pub fn[T : @Objc2Runtime.ObjCObject] NSOrderedSetOf::get(
   self : NSOrderedSetOf[T],
   index : Int,
@@ -183,11 +196,12 @@ pub fn[T : @Objc2Runtime.ObjCObject] NSOrderedSetOf::to_array(
 }
 
 ///|
-/// Iterate the typed elements in order.
+/// Lazy `Iter[T]` over the elements in order (fast enumeration, no
+/// intermediate `Array`).
 pub fn[T : @Objc2Runtime.ObjCObject] NSOrderedSetOf::iter(
   self : NSOrderedSetOf[T],
 ) -> Iter[T] {
-  self.to_array().iter()
+  @Objc2Runtime.fast_enumerate(self.raw.as_object()).map(T::from_object)
 }
 
 ///|
