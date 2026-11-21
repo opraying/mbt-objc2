@@ -38,10 +38,10 @@ test "generated Block: NSString enumerate_substrings (id, NSRange, NSRange, BOOL
   let s = port_ns("alpha beta gamma")
   let words : Array[String] = []
   let ranges : Array[(UInt64, UInt64)] = []
-  s.enumerate_substrings_in_range_options_using_block(
+  s.enumerate_substrings_in_range(
     @Foundation.NSRange::new(0UL, 16UL),
-    @Foundation.NSStringEnumerationOptions::by_words(),
-    fn(sub, range, _enclosing) {
+    options=@Foundation.NSStringEnumerationOptions::by_words(),
+    using_block=fn(sub, range, _enclosing) {
       words.push(port_str_of(sub.map(fn(x) { x.as_nsobject() })))
       ranges.push((range.location, range.length))
       words.length() == 2
@@ -87,7 +87,7 @@ test "generated Block: NSExpression expression_for_block (id return)" {
     "arg",
   )
   let e = need(
-    @Foundation.NSExpression::expression_for_block_arguments(
+    @Foundation.NSExpression::expression_for_block(
       fn(_obj, exprs, _ctx) {
         // Arguments arrive evaluated: [5] → 5 * 7.
         let n = @Foundation.NSNumber::from_object(
@@ -104,7 +104,7 @@ test "generated Block: NSExpression expression_for_block (id return)" {
     ),
     "expr",
   )
-  let v = need(e.expression_value_with_object_context(), "value")
+  let v = need(e.expression_value_with_object(), "value")
   assert_eq(@Foundation.NSNumber::from_object(v.as_object()).long_long_value(), 35L)
 }
 ///|

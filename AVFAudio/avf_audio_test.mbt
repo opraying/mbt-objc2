@@ -99,7 +99,7 @@ test "AVAudioPCMBuffer allocation and frame_length round-trip" {
     "AVAudioPCMBuffer alloc",
   )
   let buf = need(
-    raw_buf.init_with_pcm_format_frame_capacity(fmt, 1024),
+    raw_buf.init_with_pcm_format(fmt, frame_capacity=1024),
     "init_with_pcm_format_frame_capacity",
   )
   assert_eq(buf.frame_capacity(), 1024)
@@ -141,9 +141,9 @@ test "AVAudioEngine offline attach, connect, and detach AVAudioPlayerNode" {
     format=fmt,
   )
   let points = need(
-    engine.output_connection_points_for_node_output_bus(
+    engine.output_connection_points_for_node(
       player.as_avaudionode(),
-      0UL,
+      output_bus=0UL,
     ),
     "output_connection_points",
   )
@@ -164,8 +164,9 @@ test "AVAudioPCMBuffer floatChannelData: one writable pointer per channel" {
     "format",
   )
   let buf = need(
-    need(@AVFAudio.AVAudioPCMBuffer::alloc(), "alloc").init_with_pcm_format_frame_capacity(
-      fmt, 16,
+    need(@AVFAudio.AVAudioPCMBuffer::alloc(), "alloc").init_with_pcm_format(
+      fmt,
+      frame_capacity=16,
     ),
     "buffer",
   )

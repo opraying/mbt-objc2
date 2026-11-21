@@ -76,9 +76,9 @@ test "VSAccountApplicationProvider" {
     need(
       @VideoSubscriberAccount.VSAccountApplicationProvider::alloc(),
       "alloc",
-    ).init_with_localized_display_name_identifier(
+    ).init_with_localized_display_name(
       ns(b"Example TV"),
-      ns(b"com.example.tv"),
+      identifier=ns(b"com.example.tv"),
     ),
     "initWithLocalizedDisplayName:identifier:",
   )
@@ -118,9 +118,9 @@ test "VSUserAccount and VSAppleSubscription" {
     return
   }
   let apple = need(
-    need(@VideoSubscriberAccount.VSAppleSubscription::alloc(), "alloc").init_with_customer_id_product_codes(
+    need(@VideoSubscriberAccount.VSAppleSubscription::alloc(), "alloc").init_with_customer_id(
       ns(b"cust-1"),
-      @Foundation.NSArrayOf::from_array([ns(b"p1"), ns(b"p2")]),
+      product_codes=@Foundation.NSArrayOf::from_array([ns(b"p1"), ns(b"p2")]),
     ),
     "initWithCustomerID:productCodes:",
   )
@@ -131,9 +131,9 @@ test "VSUserAccount and VSAppleSubscription" {
   // bare test executable; the OBJC2_TRY stub turns that into None instead
   // of unwinding through MoonBit.
   let url = need(@Foundation.NSURL::parse("https://example.com/account"), "url")
-  let acct = need(@VideoSubscriberAccount.VSUserAccount::alloc(), "alloc").init_with_account_type_update_url(
+  let acct = need(@VideoSubscriberAccount.VSUserAccount::alloc(), "alloc").init_with_account_type(
     @VideoSubscriberAccount.VSUserAccountTypePaid,
-    url=url,
+    update_url=url,
   )
   assert_true(acct is None)
 }

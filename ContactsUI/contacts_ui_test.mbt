@@ -122,7 +122,7 @@ test "CNContactPickerViewController keys and predicates (iOS)" {
   let back = need(picker.displayed_property_keys(), "displayedPropertyKeys")
   assert_eq(key_at(back.as_nsarray(), 1L), "familyName")
   let enabling = need(
-    @Foundation.NSPredicate::predicate_with_format_argument_array(
+    @Foundation.NSPredicate::predicate_with_format(
       @Foundation.NSString::of("emailAddresses.@count > 0"),
     ),
     "NSPredicate",

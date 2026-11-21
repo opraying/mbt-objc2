@@ -62,7 +62,7 @@ test "PKPaymentSummaryItem, PKShippingMethod and recurring items" {
   assert_eq(need(item.amount(), "amount").double_value(), 5.25)
 
   let ship = need(
-    @PassKit.PKShippingMethod::summary_item_with_label_amount(ns("Express"), dec("9.99")),
+    @PassKit.PKShippingMethod::summary_item_with_label(ns("Express"), amount=dec("9.99")),
     "PKShippingMethod",
   )
   ship.set_identifier(Some(ns("express")))
@@ -72,7 +72,7 @@ test "PKPaymentSummaryItem, PKShippingMethod and recurring items" {
   assert_eq(need(ship.as_pkpaymentsummaryitem().label(), "label").to_str(), "Express")
 
   let sub = need(
-    @PassKit.PKRecurringPaymentSummaryItem::summary_item_with_label_amount(ns("Monthly"), dec("3")),
+    @PassKit.PKRecurringPaymentSummaryItem::summary_item_with_label(ns("Monthly"), amount=dec("3")),
     "PKRecurringPaymentSummaryItem",
   )
   sub.set_interval_count(2L)
@@ -99,7 +99,7 @@ test "PKPaymentRequest configuration round-trip" {
   req.set_coupon_code(Some(ns("SAVE10")))
   req.set_merchant_category_code(5812)
   let total = need(
-    @PassKit.PKPaymentSummaryItem::summary_item_with_label_amount(ns("Example Inc."), dec("12.00")),
+    @PassKit.PKPaymentSummaryItem::summary_item_with_label(ns("Example Inc."), amount=dec("12.00")),
     "total",
   )
   req.set_payment_summary_items(@Foundation.NSArrayOf::from_array([total]))
@@ -123,7 +123,7 @@ test "PKPaymentRequest configuration round-trip" {
 test "PKPaymentRequest error factories use PKPaymentErrorDomain" {
   let domain = need(@PassKit.pk_payment_error_domain(), "PKPaymentErrorDomain")
   let err = need(
-    @PassKit.PKPaymentRequest::payment_contact_invalid_error_with_contact_field_localized_description(
+    @PassKit.PKPaymentRequest::payment_contact_invalid_error_with_contact_field(
       need(@PassKit.pk_contact_field_email_address(), "email field"),
       localized_description=ns("bad email"),
     ),

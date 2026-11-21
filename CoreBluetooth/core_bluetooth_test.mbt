@@ -51,7 +51,7 @@ test "CBMutableService, CBMutableCharacteristic, CBMutableDescriptor" {
     @CoreBluetooth.CBCharacteristicProperties::notify()
   let perms = @CoreBluetooth.CBAttributePermissions::readable()
   let chr = need(
-    need(@CoreBluetooth.CBMutableCharacteristic::alloc(), "alloc").init_with_type_properties_value_permissions(
+    need(@CoreBluetooth.CBMutableCharacteristic::alloc(), "alloc").init_with_type(
       uuid("2A37"),
       properties=props,
       permissions=perms,
@@ -72,7 +72,7 @@ test "CBMutableService, CBMutableCharacteristic, CBMutableDescriptor" {
     ).to_str(),
   )
   let desc = need(
-    need(@CoreBluetooth.CBMutableDescriptor::alloc(), "alloc").init_with_type_value(
+    need(@CoreBluetooth.CBMutableDescriptor::alloc(), "alloc").init_with_type(
       desc_uuid,
       value=@Foundation.NSString::of("Heart Rate").as_nsobject(),
     ),
@@ -87,9 +87,9 @@ test "CBMutableService, CBMutableCharacteristic, CBMutableDescriptor" {
   assert_eq(need(chr.descriptors(), "descriptors").count(), 1UL)
 
   let svc = need(
-    need(@CoreBluetooth.CBMutableService::alloc(), "alloc").init_with_type_primary(
+    need(@CoreBluetooth.CBMutableService::alloc(), "alloc").init_with_type(
       uuid("180D"),
-      true,
+      primary=true,
     ),
     "service",
   )

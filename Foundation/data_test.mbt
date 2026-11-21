@@ -39,7 +39,7 @@ test "mutable_data: test_set_len" {
 ///|
 test "mutable_data: test_append" {
   let data = port_mdata(b"\x07\x10")
-  data.append_bytes_length(b"\x03\x34", 2UL)
+  data.append_bytes(b"\x03\x34", length=2UL)
   assert_eq(data.as_nsdata().len(), 4L)
   assert_eq(data.as_nsdata().to_bytes(), b"\x07\x10\x03\x34")
 }
@@ -62,7 +62,7 @@ test "mutable_data: test_from_data" {
   let data = need(@Foundation.NSData::from_bytes(b"\x01\x02"), "data")
   let mut_data = need(@Foundation.NSMutableData::data_with_data(data), "mut")
   assert_true(data.is_equal_to_data(mut_data.as_nsdata()))
-  mut_data.append_bytes_length(b"\x03", 1UL)
+  mut_data.append_bytes(b"\x03", length=1UL)
   assert_false(data.is_equal_to_data(mut_data.as_nsdata()))
 }
 
@@ -70,16 +70,16 @@ test "mutable_data: test_from_data" {
 test "mutable_data: test_with_capacity" {
   let data = need(@Foundation.NSMutableData::data_with_capacity(5UL), "cap")
   assert_eq(data.as_nsdata().to_bytes(), b"")
-  data.append_bytes_length(b"\x01\x02\x03\x04\x05", 5UL)
+  data.append_bytes(b"\x01\x02\x03\x04\x05", length=5UL)
   assert_eq(data.as_nsdata().to_bytes(), b"\x01\x02\x03\x04\x05")
-  data.append_bytes_length(b"\x06\x07", 2UL)
+  data.append_bytes(b"\x06\x07", length=2UL)
   assert_eq(data.as_nsdata().to_bytes(), b"\x01\x02\x03\x04\x05\x06\x07")
 }
 
 ///|
 test "mutable_data: test_extend" {
   let data = port_mdata(b"\x01\x02")
-  data.append_bytes_length(b"\x03\x04\x05", 3UL)
+  data.append_bytes(b"\x03\x04\x05", length=3UL)
   assert_eq(data.as_nsdata().to_bytes(), b"\x01\x02\x03\x04\x05")
   data.append_data(need(@Foundation.NSData::from_bytes(b"\x06\x07"), "67"))
   assert_eq(data.as_nsdata().to_bytes(), b"\x01\x02\x03\x04\x05\x06\x07")

@@ -42,8 +42,11 @@ test "SCNScene graph, SCNBox geometry, and 3D transforms" {
   let root = need(scene.root_node(), "rootNode")
 
   let box = need(
-    @SceneKit.SCNBox::box_with_width_height_length_chamfer_radius(
-      2.0, 4.0, 6.0, 0.25,
+    @SceneKit.SCNBox::box_with_width(
+      2.0,
+      height=4.0,
+      length=6.0,
+      chamfer_radius=0.25,
     ),
     "SCNBox",
   )

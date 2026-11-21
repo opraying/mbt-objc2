@@ -51,10 +51,10 @@ test "METrackInfo requires format descriptions" {
   // None. Building a populated track needs a CMFormatDescription inside an
   // NSArray, which the CF-opaque -> object upcast does not offer yet.
   let vide = 0x76696465U // 'vide'
-  let track = need(@MediaExtension.METrackInfo::alloc(), "alloc").init_with_media_type_track_id_format_descriptions(
+  let track = need(@MediaExtension.METrackInfo::alloc(), "alloc").init_with_media_type(
     vide,
-    7,
-    @Foundation.NSArray::of(([] : Array[@Foundation.NSObject])),
+    track_id=7,
+    format_descriptions=@Foundation.NSArray::of(([] : Array[@Foundation.NSObject])),
   )
   assert_true(track is None)
 }
@@ -109,13 +109,13 @@ test "MERAWProcessing boolean, integer, and list parameters" {
   assert_eq(need(base.key(), "key").to_str(), "denoise")
 
   let i = need(
-    need(@MediaExtension.MERAWProcessingIntegerParameter::alloc(), "alloc").init_with_name_key_description_initial_value_maximum_minimum(
+    need(@MediaExtension.MERAWProcessingIntegerParameter::alloc(), "alloc").init_with_name(
       s("Sharpness"),
-      s("sharp"),
-      s("Edge sharpness"),
-      5L,
-      10L,
-      0L,
+      key=s("sharp"),
+      description=s("Edge sharpness"),
+      initial_value=5L,
+      maximum=10L,
+      minimum=0L,
     ),
     "MERAWProcessingIntegerParameter",
   )
@@ -126,10 +126,10 @@ test "MERAWProcessing boolean, integer, and list parameters" {
   assert_eq(i.current_value(), 8L)
 
   let el = need(
-    need(@MediaExtension.MERAWProcessingListElementParameter::alloc(), "alloc").init_with_name_description_element_id(
+    need(@MediaExtension.MERAWProcessingListElementParameter::alloc(), "alloc").init_with_name(
       s("Daylight"),
-      s("5500K"),
-      42L,
+      description=s("5500K"),
+      element_id=42L,
     ),
     "MERAWProcessingListElementParameter",
   )

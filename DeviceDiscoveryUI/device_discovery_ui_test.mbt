@@ -50,7 +50,7 @@ test "DDDevicePickerViewController support query and construction (tvOS)" {
     None => abort("nw_browse_descriptor_create_application_service")
   }
   let params = @Network.nw_parameters_create_application_service()
-  let supported = @DeviceDiscoveryUI.DDDevicePickerViewController::is_supported_for_browse_descriptor_parameters(
+  let supported = @DeviceDiscoveryUI.DDDevicePickerViewController::is_supported_for_browse_descriptor(
     desc,
     parameters?=params,
   )
@@ -58,7 +58,7 @@ test "DDDevicePickerViewController support query and construction (tvOS)" {
   // service is not supported (a real answer from DeviceDiscoveryUI).
   assert_false(supported)
   let picker = match
-    @DeviceDiscoveryUI.DDDevicePickerViewController::alloc_on_main(mtm).bind(a => a.init_with_browse_descriptor_parameters(
+    @DeviceDiscoveryUI.DDDevicePickerViewController::alloc_on_main(mtm).bind(a => a.init_with_browse_descriptor(
       desc,
       parameters?=params,
     )) {

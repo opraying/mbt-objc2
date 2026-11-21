@@ -25,11 +25,11 @@ test "PDFDocument page insertion, bounds, and NSData round-trip" {
   let doc = need(@PDFKit.PDFDocument::new(), "PDFDocument")
   let page0 = need(@PDFKit.PDFPage::new(), "PDFPage 0")
   let page1 = need(@PDFKit.PDFPage::new(), "PDFPage 1")
-  page1.set_bounds_for_box(@CoreFoundation.CGRect::new(0.0, 0.0, 400.0, 300.0), 0L)
+  page1.set_bounds(@CoreFoundation.CGRect::new(0.0, 0.0, 400.0, 300.0), for_box=0L)
   page1.set_rotation(90L)
 
-  doc.insert_page_at_index(page0, 0UL)
-  doc.insert_page_at_index(page1, 1UL)
+  doc.insert_page(page0, at_index=0UL)
+  doc.insert_page(page1, at_index=1UL)
   assert_eq(doc.page_count(), 2UL)
   assert_eq(doc.index_for_page(page0), 0UL)
   assert_eq(doc.index_for_page(page1), 1UL)
@@ -143,22 +143,22 @@ test "PDFDocument text extraction, search, and selections" {
   assert_true(need(page.document(), "page.document").page_count() == 1UL)
 
   // NSCaseInsensitiveSearch = 1
-  let hits = need(doc.find_string_with_options(ns("pdfkit"), options=case_insensitive()), "findString")
+  let hits = need(doc.find_string(ns("pdfkit"), with_options=case_insensitive()), "findString")
   assert_eq(hits.len(), 1)
   let hit = @PDFKit.PDFSelection::from_object(need(hits.get(0), "hit").as_object())
   assert_eq(need(hit.text(), "hit.string"), "PDFKit")
-  assert_eq(hit.range_at_index_on_page(0UL, page), @Foundation.NSRange::new(6UL, 6UL))
+  assert_eq(hit.range_at_index(0UL, on_page=page), @Foundation.NSRange::new(6UL, 6UL))
   let hit_bounds = hit.bounds_for_page(page)
   assert_true(hit_bounds.size.width > 0.0 && hit_bounds.size.height > 0.0)
   assert_true(hit_bounds.origin.y > 650.0 && hit_bounds.origin.y < 760.0)
-  assert_eq(doc.find_string_with_options(ns("absent"), options=case_insensitive()).map(fn(a) { a.len() }).unwrap_or(0), 0)
+  assert_eq(doc.find_string(ns("absent"), with_options=case_insensitive()).map(fn(a) { a.len() }).unwrap_or(0), 0)
 
   let range = need(page.selection_for_range(@Foundation.NSRange::new(13UL, 5UL)), "selectionForRange")
   assert_eq(need(range.text(), "range.string"), "objc2")
   let all = need(doc.selection_for_entire_document(), "selectionForEntireDocument")
   assert_true(need(all.text(), "all.string").contains("Hello"))
   let next = need(
-    doc.find_string_from_selection_with_options(ns("objc2"), options=case_insensitive()),
+    doc.find_string_from_selection(ns("objc2"), with_options=case_insensitive()),
     "findString:fromSelection:",
   )
   assert_eq(need(next.text(), "next.string"), "objc2")
@@ -206,7 +206,7 @@ test "PDFAnnotation text note survives save and reload" {
   // The subtype constant carries the PDF name slash; -type does not.
   assert_eq(subtype.to_str(), "/Text")
   let annot = need(
-    need(@PDFKit.PDFAnnotation::alloc(), "alloc").init_with_bounds_for_type_with_properties(
+    need(@PDFKit.PDFAnnotation::alloc(), "alloc").init_with_bounds_for_type(
       @CoreFoundation.CGRect::new(100.0, 500.0, 24.0, 24.0),
       subtype,
     ),
@@ -252,14 +252,14 @@ test "PDFOutline tree and PDFDestination" {
   let doc = hello_pdf()
   let page = need(doc.page_at_index(0UL), "page 0")
   let dest = need(
-    need(@PDFKit.PDFDestination::alloc(), "alloc").init_with_page_at_point(page, @CoreFoundation.CGPoint::new(72.0, 700.0)),
+    need(@PDFKit.PDFDestination::alloc(), "alloc").init_with_page(page, at_point=@CoreFoundation.CGPoint::new(72.0, 700.0)),
     "initWithPage:atPoint:",
   )
   assert_eq(dest.point(), @CoreFoundation.CGPoint::new(72.0, 700.0))
   dest.set_zoom(2.0)
   assert_eq(dest.zoom(), 2.0)
   let lower = need(
-    need(@PDFKit.PDFDestination::alloc(), "alloc").init_with_page_at_point(page, @CoreFoundation.CGPoint::new(72.0, 100.0)),
+    need(@PDFKit.PDFDestination::alloc(), "alloc").init_with_page(page, at_point=@CoreFoundation.CGPoint::new(72.0, 100.0)),
     "lower destination",
   )
   // Higher on the page (larger y) sorts first: NSOrderedAscending = -1.
@@ -270,7 +270,7 @@ test "PDFOutline tree and PDFDestination" {
   let child = need(@PDFKit.PDFOutline::new(), "PDFOutline child")
   child.set_label(Some(ns("Greeting")))
   child.set_destination(Some(dest))
-  root.insert_child_at_index(child, 0UL)
+  root.insert_child(child, at_index=0UL)
   assert_eq(root.number_of_children(), 1UL)
   assert_eq(child.index(), 0UL)
   assert_true(child.parent() is Some(_))

@@ -44,10 +44,10 @@ pub fn NSPersistentStoreCoordinator::add_persistent_store(
   url~ : @Foundation.NSURL? = None,
   options~ : @Foundation.NSDictionary? = None,
 ) -> NSPersistentStore raise @Objc2Runtime.CocoaError {
-  self.add_persistent_store_with_type_configuration_url_options(
+  self.add_persistent_store_with_type(
     store_type,
     configuration?=configuration,
-    store_url?=url,
+    url?=url,
     options?=options,
   )
 }
@@ -71,9 +71,9 @@ pub fn NSManagedObject::insert_into(
   entity_name : String,
   context : NSManagedObjectContext,
 ) -> NSManagedObject? {
-  NSEntityDescription::insert_new_object_for_entity_for_name_in_managed_object_context(
+  NSEntityDescription::insert_new_object_for_entity_for_name(
     @Foundation.NSString::of(entity_name),
-    context,
+    in_managed_object_context=context,
   )
 }
 
@@ -84,9 +84,9 @@ pub fn NSManagedObject::set_str(
   key : String,
   val : String,
 ) -> Unit {
-  self.set_value_for_key(
+  self.set_value(
     Some(@Foundation.NSString::of(val).as_nsobject()),
-    @Foundation.NSString::of(key),
+    for_key=@Foundation.NSString::of(key),
   )
 }
 
@@ -115,7 +115,7 @@ pub fn NSManagedObject::set_i64(
 ) -> Unit {
   match @Foundation.NSNumber::new_i64(val) {
     Some(num) =>
-      self.set_value_for_key(Some(num.as_nsobject()), key)
+      self.set_value(Some(num.as_nsobject()), for_key=key)
     None => abort("NSNumber::new_i64 returned nil")
   }
 }

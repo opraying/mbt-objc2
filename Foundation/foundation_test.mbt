@@ -32,9 +32,9 @@ test "proxy: dummy" {
 test "measurement: create" {
   let grams = need(@Foundation.NSUnitMass::grams(), "grams")
   let mass = need(
-    need(@Foundation.NSMeasurement::alloc(), "alloc").init_with_double_value_unit(
+    need(@Foundation.NSMeasurement::alloc(), "alloc").init_with_double_value(
       10.0,
-      grams.as_nsunit(),
+      unit=grams.as_nsunit(),
     ),
     "initWithDoubleValue:unit:",
   )
@@ -226,15 +226,15 @@ test "NSJSONSerialization serialize and deserialize NSDictionary round-trip" {
   )
   assert_true(@Foundation.NSJSONSerialization::is_valid_json_object(dict.as_nsobject()))
 
-  let json_data = @Foundation.NSJSONSerialization::data_with_json_object_options(
+  let json_data = @Foundation.NSJSONSerialization::data_with_json_object(
      dict.as_nsobject(),
-     opt=@Objc2Runtime.Bitflags::new(0L),
+     options=@Objc2Runtime.Bitflags::new(0L),
    )
   assert_true(json_data.len() > 0L)
 
-  let decoded_obj = @Foundation.NSJSONSerialization::json_object_with_data_options(
+  let decoded_obj = @Foundation.NSJSONSerialization::json_object_with_data(
      json_data,
-     opt=@Objc2Runtime.Bitflags::new(0L),
+     options=@Objc2Runtime.Bitflags::new(0L),
    )
   let decoded : @Foundation.NSDictionary = need(
     @Objc2Runtime.cast(decoded_obj),
@@ -253,9 +253,9 @@ test "NSJSONSerialization serialize and deserialize NSDictionary round-trip" {
 
   let bad_json = need(@Foundation.NSData::from_bytes(b"{invalid json"), "bad json")
   try
-    @Foundation.NSJSONSerialization::json_object_with_data_options(
+    @Foundation.NSJSONSerialization::json_object_with_data(
       bad_json,
-      opt=@Objc2Runtime.Bitflags::new(0L),
+      options=@Objc2Runtime.Bitflags::new(0L),
     )
   catch {
     @Objc2Runtime.Failed(_) => ()
@@ -268,7 +268,7 @@ test "NSJSONSerialization serialize and deserialize NSDictionary round-trip" {
 ///|
 test "NSRegularExpression match count range and replacement" {
   let pattern = @Foundation.NSString::of("([a-z]+)=([0-9]+)")
-  let regex = @Foundation.NSRegularExpression::regular_expression_with_pattern_options(
+  let regex = @Foundation.NSRegularExpression::regular_expression_with_pattern(
     pattern,
     options=@Objc2Runtime.Bitflags::new(0L),
   )
@@ -277,33 +277,33 @@ test "NSRegularExpression match count range and replacement" {
   let input = @Foundation.NSString::of("foo=12 bar=345 baz=6")
   let len = input.length()
   let whole = @Foundation.NSRange::new(0UL, len)
-  let count = regex.number_of_matches_in_string_options_range(
+  let count = regex.number_of_matches_in_string(
     input,
-    @Objc2Runtime.Bitflags::new(0L),
-    whole,
+    options=@Objc2Runtime.Bitflags::new(0L),
+    range=whole,
   )
   assert_eq(count, 3UL)
 
-  let first = regex.range_of_first_match_in_string_options_range(
+  let first = regex.range_of_first_match_in_string(
     input,
-    @Objc2Runtime.Bitflags::new(0L),
-    whole,
+    options=@Objc2Runtime.Bitflags::new(0L),
+    range=whole,
   )
   assert_eq(first, @Foundation.NSRange::new(0UL, 6UL))
 
   let replaced = need(
-    regex.string_by_replacing_matches_in_string_options_range_with_template(
+    regex.string_by_replacing_matches_in_string(
       input,
-      @Objc2Runtime.Bitflags::new(0L),
-      whole,
-      @Foundation.NSString::of("$1:$2"),
+      options=@Objc2Runtime.Bitflags::new(0L),
+      range=whole,
+      with_template=@Foundation.NSString::of("$1:$2"),
     ),
     "replaced",
   )
   assert_eq(replaced.to_str(), "foo:12 bar:345 baz:6")
 
   try
-    @Foundation.NSRegularExpression::regular_expression_with_pattern_options(
+    @Foundation.NSRegularExpression::regular_expression_with_pattern(
       @Foundation.NSString::of("[unclosed"),
       options=@Objc2Runtime.Bitflags::new(0L),
     )
@@ -321,10 +321,14 @@ test "NSTimer block creation synchronous fire and invalidate" {
   let seen_valid = Ref(false)
   // Typed closure: the Block's `NSTimer *` argument arrives as `NSTimer`.
   let timer = need(
-    @Foundation.NSTimer::timer_with_time_interval_repeats_block(60.0, true, fn(t) {
+    @Foundation.NSTimer::timer_with_time_interval_repeats(
+      60.0,
+      true,
+      block=fn(t) {
       fired.val = fired.val + 1
       seen_valid.val = t.is_valid()
-    }),
+    },
+),
     "timer",
   )
   assert_true(timer.is_valid())

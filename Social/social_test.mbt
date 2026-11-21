@@ -42,11 +42,11 @@ test "SLRequest factory keeps method / URL / parameters when a service exists" {
   let key = @Foundation.NSString::of("status")
   let params = @Foundation.NSDictionary::of_pairs([(key, @Foundation.NSString::of("hello"))])
   match
-    @Social.SLRequest::request_for_service_type_request_method_url_parameters(
+    @Social.SLRequest::request_for_service_type(
       need(@Social.sl_service_type_twitter(), "twitter"),
-      @Social.SLRequestMethodPOST,
-      url,
-      params,
+      request_method=@Social.SLRequestMethodPOST,
+      url=url,
+      parameters=params,
     ) {
     // Retired service: no request object.
     None => ()

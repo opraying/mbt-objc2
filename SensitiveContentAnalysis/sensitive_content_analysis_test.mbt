@@ -94,9 +94,9 @@ test "SCVideoStreamAnalyzer init fails without entitlement (iOS)" {
   }
   let alloc = need(@SensitiveContentAnalysis.SCVideoStreamAnalyzer::alloc(), "alloc")
   try
-    alloc.init_with_participant_uuid_stream_direction(
+    alloc.init_with_participant_uuid(
       @Foundation.NSString::of("participant-1"),
-      @SensitiveContentAnalysis.SCVideoStreamAnalyzerStreamDirectionIncoming,
+      stream_direction=@SensitiveContentAnalysis.SCVideoStreamAnalyzerStreamDirectionIncoming,
     )
   catch {
     @Objc2Runtime.Failed(_) as e =>

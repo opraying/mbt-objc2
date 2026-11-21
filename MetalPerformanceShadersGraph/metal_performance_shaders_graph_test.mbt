@@ -78,7 +78,7 @@ fn read_f32(data : @MetalPerformanceShadersGraph.MPSGraphTensorData, n : Int) ->
   let buf = Bytes::make(n * 4, b'\x00')
   // One dense stride per dimension (NSInteger).
   let stride = Bytes::from_array([b'\x04', 0, 0, 0, 0, 0, 0, 0])
-  nd.read_bytes_stride_bytes(buf, stride)
+  nd.read_bytes(buf, stride_bytes=stride)
   bytes_f32(buf)
 }
 
@@ -106,7 +106,7 @@ test "MPSGraph placeholder + constant, multiply, reduce, run" {
   let f32 = @MetalPerformanceShaders.MPSDataTypeFloat32
   let graph = need(@MetalPerformanceShadersGraph.MPSGraph::new(), "MPSGraph")
   let a = need(
-    graph.placeholder_with_shape_data_type_name(
+    graph.placeholder_with_shape_data_type(
       Some(shape([4L])),
       f32,
       name=@Foundation.NSString::of("a"),
@@ -116,14 +116,14 @@ test "MPSGraph placeholder + constant, multiply, reduce, run" {
   assert_eq(a.data_type(), f32)
   let a_shape = @Foundation.NSArray::from_object(need(a.shape(), "shape").as_object())
   assert_eq(a_shape.len(), 1L)
-  let ten = need(graph.constant_with_scalar_shape_data_type(10.0, shape([4L]), f32), "10")
-  let two = need(graph.constant_with_scalar_data_type(2.0, f32), "2")
-  let sum = need(graph.addition_with_primary_tensor_secondary_tensor_name(a, ten), "add")
+  let ten = need(graph.constant_with_scalar_shape(10.0, shape([4L]), data_type=f32), "10")
+  let two = need(graph.constant_with_scalar(2.0, data_type=f32), "2")
+  let sum = need(graph.addition_with_primary_tensor(a, secondary_tensor=ten), "add")
   let prod = need(
-    graph.multiplication_with_primary_tensor_secondary_tensor_name(sum, two),
+    graph.multiplication_with_primary_tensor(sum, secondary_tensor=two),
     "mul",
   )
-  let total = need(graph.reduction_sum_with_tensor_axis_name(prod, 0L), "sum")
+  let total = need(graph.reduction_sum_with_tensor_axis(prod, 0L), "sum")
   assert_eq(need(graph.placeholder_tensors(), "placeholders").len(), 1)
   if on_simulator() {
     return
@@ -136,11 +136,11 @@ test "MPSGraph placeholder + constant, multiply, reduce, run" {
     "MPSGraphDevice",
   )
   let input = need(
-    need(@MetalPerformanceShadersGraph.MPSGraphTensorData::alloc(), "alloc").init_with_device_data_shape_data_type(
+    need(@MetalPerformanceShadersGraph.MPSGraphTensorData::alloc(), "alloc").init_with_device(
       gdev,
-      need(@Foundation.NSData::from_bytes(f32_bytes([1.0, 2.0, 3.0, 4.0])), "data"),
-      shape([4L]),
-      f32,
+      data=need(@Foundation.NSData::from_bytes(f32_bytes([1.0, 2.0, 3.0, 4.0])), "data"),
+      shape=shape([4L]),
+      data_type=f32,
     ),
     "MPSGraphTensorData",
   )
@@ -148,9 +148,9 @@ test "MPSGraph placeholder + constant, multiply, reduce, run" {
   let feeds = @Foundation.NSDictionary::of_pairs([(a, input)])
   let results = @Foundation.NSDictionary::from_object(
     need(
-      graph.run_with_feeds_target_tensors_target_operations(
+      graph.run_with_feeds(
         feeds.as_nsobject(),
-        @Foundation.NSArrayOf::from_array([prod, total]),
+        target_tensors=@Foundation.NSArrayOf::from_array([prod, total]),
       ),
       "run",
     ).as_object(),

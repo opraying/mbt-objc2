@@ -22,11 +22,11 @@ pub fn MDLMesh::new_box(
   inward_normals~ : Bool = false,
   allocator~ : MDLMeshBufferDataAllocator? = None,
 ) -> MDLMesh? {
-  MDLMesh::new_box_with_dimensions_segments_geometry_type_inward_normals_allocator(
+  MDLMesh::new_box_with_dimensions(
     dimensions,
-    segments,
-    geometry_type,
-    inward_normals,
+    segments=segments,
+    geometry_type=geometry_type,
+    inward_normals=inward_normals,
     allocator=MDLMeshBufferAllocator::from_object(allocator_or_nil(allocator).as_object()),
   )
 }
@@ -42,13 +42,13 @@ pub fn MDLMesh::new_sphere(
   hemisphere~ : Bool = false,
   allocator~ : MDLMeshBufferDataAllocator? = None,
 ) -> MDLMesh? {
-  MDLMesh::new_ellipsoid_with_radii_radial_segments_vertical_segments_geometry_type_inward_normals_hemisphere_allocator(
+  MDLMesh::new_ellipsoid_with_radii(
     radii,
-    radial_segments,
-    vertical_segments,
-    geometry_type,
-    inward_normals,
-    hemisphere,
+    radial_segments=radial_segments,
+    vertical_segments=vertical_segments,
+    geometry_type=geometry_type,
+    inward_normals=inward_normals,
+    hemisphere=hemisphere,
     allocator=MDLMeshBufferAllocator::from_object(allocator_or_nil(allocator).as_object()),
   )
 }

@@ -101,9 +101,9 @@ test "MSSticker file URL and description" {
     @Foundation.NSURL::file_path("/tmp/objc2-sticker.png"),
     "file url",
   )
-  let s = need(@Messages.MSSticker::alloc(), "alloc").init_with_contents_of_file_url_localized_description(
+  let s = need(@Messages.MSSticker::alloc(), "alloc").init_with_contents_of_file_url(
     url,
-    ns("Smiley"),
+    localized_description=ns("Smiley"),
   )
   assert_eq(need(s.localized_description(), "desc").to_str(), "Smiley")
   assert_eq(

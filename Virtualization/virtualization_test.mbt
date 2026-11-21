@@ -121,9 +121,9 @@ test "full Linux configuration validates without starting" {
     Some(need(@Virtualization.VZNATNetworkDeviceAttachment::new(), "nat").as_vznetworkdeviceattachment()),
   )
   cfg.set_network_devices(@Foundation.NSArrayOf::from_array([net.as_vznetworkdeviceconfiguration()]))
-  let attachment = need(@Virtualization.VZDiskImageStorageDeviceAttachment::alloc(), "alloc").init_with_url_read_only(
+  let attachment = need(@Virtualization.VZDiskImageStorageDeviceAttachment::alloc(), "alloc").init_with_url(
     disk,
-    true,
+    read_only=true,
   )
   assert_true(attachment.is_read_only())
   let block = need(
@@ -135,9 +135,9 @@ test "full Linux configuration validates without starting" {
   block.set_block_device_identifier(ns("rootfs"))
   cfg.set_storage_devices(@Foundation.NSArrayOf::from_array([block.as_vzstoragedeviceconfiguration()]))
   let shared = need(
-    need(@Virtualization.VZSharedDirectory::alloc(), "alloc").init_with_url_read_only(
+    need(@Virtualization.VZSharedDirectory::alloc(), "alloc").init_with_url(
       need(@Foundation.NSURL::dir_path("/tmp"), "tmp"),
-      true,
+      read_only=true,
     ),
     "shared dir",
   )
@@ -250,7 +250,7 @@ test "machine identifier, EFI variable store, and static validators" {
   let uuid = need(@Foundation.NSUUID::random(), "uuid").to_str()
   let store_path = "/tmp/objc2-vz-\{uuid}-efi.vars"
   let store_url = need(@Foundation.NSURL::file_path(store_path), "store url")
-  let store = need(@Virtualization.VZEFIVariableStore::alloc(), "alloc").init_creating_variable_store_at_url_options(
+  let store = need(@Virtualization.VZEFIVariableStore::alloc(), "alloc").init_creating_variable_store_at_url(
     store_url,
   )
   let boot = need(@Virtualization.VZEFIBootLoader::new(), "EFI boot loader")

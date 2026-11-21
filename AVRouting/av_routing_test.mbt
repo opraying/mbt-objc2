@@ -26,7 +26,7 @@ fn partial_ip(addr : Bytes, mask : Bytes) -> @AVRouting.AVCustomRoutingPartialIP
     @AVRouting.AVCustomRoutingPartialIP::alloc(),
     "AVCustomRoutingPartialIP::alloc",
   )
-  need(alloc.init_with_address_mask(data(addr), data(mask)), "initWithAddress:mask:")
+  need(alloc.init_with_address(data(addr), mask=data(mask)), "initWithAddress:mask:")
 }
 
 ///|

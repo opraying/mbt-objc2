@@ -472,9 +472,9 @@ pub fn[T : @Objc2Runtime.ObjCObject] NSMutableArrayOf::set(
   index : Int,
   value : T,
 ) -> Unit {
-  self.raw.replace_object_at_index_with_object(
+  self.raw.replace_object_at_index(
     index.to_uint64(),
-    NSObject::from_object(value.as_object()),
+    with_object=NSObject::from_object(value.as_object()),
   )
 }
 

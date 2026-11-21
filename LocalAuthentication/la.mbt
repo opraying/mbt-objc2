@@ -70,10 +70,10 @@ pub async fn LAContext::evaluate_policy_async(
   localized_reason : String,
 ) -> Bool {
   let box = @Objc2Runtime.AsyncBox::new()
-  self.evaluate_policy_localized_reason_raw(
+  self.evaluate_policy_raw(
     policy,
-    @Foundation.NSString::of(localized_reason),
-    box.block_bool_error(),
+    localized_reason=@Foundation.NSString::of(localized_reason),
+    reply=box.block_bool_error(),
   )
   box.wait_bool_error()
 }

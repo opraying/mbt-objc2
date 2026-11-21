@@ -39,7 +39,7 @@ test "dictionary: new_different_lengths" {
     [need(@Foundation.NSObject::new(), "1"), need(@Foundation.NSObject::new(), "2")],
   )
   ignore(@Objc2Runtime.take_exception())
-  let dict = @Foundation.NSDictionary::dictionary_with_objects_for_keys(objs, keys)
+  let dict = @Foundation.NSDictionary::dictionary_with_objects(objs, for_keys=keys)
   assert_true(dict is None)
   let exc = need(@Objc2Runtime.take_exception(), "count mismatch exception")
   let msg = port_exc_text(exc)

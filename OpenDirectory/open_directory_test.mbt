@@ -61,10 +61,10 @@ test "ODNode by name and by local type" {
 ///|
 test "ODRecord root user attributes" {
   let node = local_node()
-  let rec = node.record_with_record_type_name_attributes(
+  let rec = node.record_with_record_type(
     need(@OpenDirectory.k_od_record_type_users(), "users"),
-    @Foundation.NSString::of("root"),
-    need(@OpenDirectory.k_od_attribute_type_standard_only(), "std").as_nsobject(),
+    name=@Foundation.NSString::of("root"),
+    attributes=need(@OpenDirectory.k_od_attribute_type_standard_only(), "std").as_nsobject(),
   )
   assert_eq(need(rec.record_name(), "recordName").to_str(), "root")
   assert_eq(
@@ -79,10 +79,10 @@ test "ODRecord root user attributes" {
 test "ODRecord unknown user is nil, not a record" {
   let node = local_node()
   let found = try
-    node.record_with_record_type_name_attributes(
+    node.record_with_record_type(
       need(@OpenDirectory.k_od_record_type_users(), "users"),
-      @Foundation.NSString::of("no-such-user-moonbit-objc2"),
-      need(@OpenDirectory.k_od_attribute_type_standard_only(), "std").as_nsobject(),
+      name=@Foundation.NSString::of("no-such-user-moonbit-objc2"),
+      attributes=need(@OpenDirectory.k_od_attribute_type_standard_only(), "std").as_nsobject(),
     )
   catch {
     _ => None
@@ -95,14 +95,14 @@ test "ODRecord unknown user is nil, not a record" {
 ///|
 test "ODQuery exact match on wheel group" {
   let node = local_node()
-  let q = @OpenDirectory.ODQuery::query_with_node_for_record_types_attribute_match_type_query_values_return_attributes_maximum_results(
+  let q = @OpenDirectory.ODQuery::query_with_node(
     node,
-    need(@OpenDirectory.k_od_record_type_groups(), "groups").as_nsobject(),
-    need(@OpenDirectory.k_od_attribute_type_record_name(), "RecordName"),
-    @OpenDirectory.kODMatchEqualTo,
-    @Foundation.NSString::of("wheel").as_nsobject(),
-    need(@OpenDirectory.k_od_attribute_type_primary_group_id(), "gid").as_nsobject(),
-    0L,
+    for_record_types=need(@OpenDirectory.k_od_record_type_groups(), "groups").as_nsobject(),
+    attribute=need(@OpenDirectory.k_od_attribute_type_record_name(), "RecordName"),
+    match_type=@OpenDirectory.kODMatchEqualTo,
+    query_values=@Foundation.NSString::of("wheel").as_nsobject(),
+    return_attributes=need(@OpenDirectory.k_od_attribute_type_primary_group_id(), "gid").as_nsobject(),
+    maximum_results=0L,
   )
   let results = q.results_allowing_partial(false)
   assert_eq(results.len(), 1L)

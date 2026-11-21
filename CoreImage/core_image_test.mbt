@@ -14,7 +14,7 @@ fn[T] need(value : T?, what : String) -> T {
 ///|
 test "CIColor red" {
   let c = need(
-    @CoreImage.CIColor::color_with_red_green_blue(1.0, 0.0, 0.0),
+    @CoreImage.CIColor::color_with_red(1.0, green=0.0, blue=0.0),
     "CIColor",
   )
   assert_eq(c.red(), 1.0)
@@ -69,7 +69,7 @@ test "CIImage solid color crop, CIFilter pipeline, and CIContext CGImage render"
   let ctx = need(@CoreImage.CIContext::context(), "CIContext")
   let cg_img : @Objc2Runtime.CFRetained[@CoreGraphics.CGImage] = need(
     @Objc2Runtime.CFRetained::adopt(
-      ctx.create_cg_image_from_rect(blurred_cropped, area),
+      ctx.create_cg_image(blurred_cropped, from_rect=area),
     ),
     "CFRetained CGImage",
   )

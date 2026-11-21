@@ -45,11 +45,11 @@ test "CMIOExtensionClient class (init/new are NS_UNAVAILABLE)" {
 ///|
 test "CMIOExtensionPropertyAttributes and PropertyState round-trip" {
   let attrs = need(
-    @CoreMediaIO.CMIOExtensionPropertyAttributes::property_attributes_with_min_value_max_value_valid_values_read_only(
+    @CoreMediaIO.CMIOExtensionPropertyAttributes::property_attributes_with_min_value(
       Some(num(1L).as_nsobject()),
-      Some(num(30L).as_nsobject()),
-      Some(@Foundation.NSArray::of([num(1L), num(15L), num(30L)])),
-      false,
+      max_value=Some(num(30L).as_nsobject()),
+      valid_values=Some(@Foundation.NSArray::of([num(1L), num(15L), num(30L)])),
+      read_only=false,
     ),
     "propertyAttributes",
   )
@@ -85,8 +85,9 @@ test "CMIOExtensionPropertyAttributes and PropertyState round-trip" {
 ///|
 test "CMIOExtensionScheduledOutput and custom clock configuration" {
   let out = need(
-    @CoreMediaIO.CMIOExtensionScheduledOutput::scheduled_output_with_sequence_number_host_time_in_nanoseconds(
-      42UL, 123456789UL,
+    @CoreMediaIO.CMIOExtensionScheduledOutput::scheduled_output_with_sequence_number(
+      42UL,
+      host_time_in_nanoseconds=123456789UL,
     ),
     "scheduledOutput",
   )
@@ -95,12 +96,12 @@ test "CMIOExtensionScheduledOutput and custom clock configuration" {
 
   // CMTime { value: 1, timescale: 30, flags: kCMTimeFlags_Valid, epoch: 0 }
   let clock = need(
-    @CoreMediaIO.CMIOExtensionStreamCustomClockConfiguration::custom_clock_configuration_with_clock_name_source_identifier_get_time_call_minimum_interval_number_of_events_for_rate_smoothing_number_of_averages_for_rate_smoothing(
+    @CoreMediaIO.CMIOExtensionStreamCustomClockConfiguration::custom_clock_configuration_with_clock_name(
       @Foundation.NSString::of("objc2-clock"),
-      uuid(),
-      @CoreMedia.CMTime::new(1L, 30),
-      12,
-      4,
+      source_identifier=uuid(),
+      get_time_call_minimum_interval=@CoreMedia.CMTime::new(1L, 30),
+      number_of_events_for_rate_smoothing=12,
+      number_of_averages_for_rate_smoothing=4,
     ),
     "customClockConfiguration",
   )
@@ -185,11 +186,11 @@ test "CMIOExtension provider, device, stream property bags" {
 test "CMIOExtensionDevice and CMIOExtensionStream construction" {
   let source = need(@Foundation.NSObject::new(), "source")
   let device = need(
-    @CoreMediaIO.CMIOExtensionDevice::device_with_localized_name_device_id_legacy_device_id_source(
+    @CoreMediaIO.CMIOExtensionDevice::device_with_localized_name(
       @Foundation.NSString::of("objc2 camera"),
-      uuid(),
-      Some(@Foundation.NSString::of("legacy-1")),
-      @CoreMediaIO.CMIOExtensionDeviceSource::from_object(source.as_object()),
+      device_id=uuid(),
+      legacy_device_id=Some(@Foundation.NSString::of("legacy-1")),
+      source=@CoreMediaIO.CMIOExtensionDeviceSource::from_object(source.as_object()),
     ),
     "CMIOExtensionDevice",
   )

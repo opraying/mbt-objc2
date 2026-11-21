@@ -312,7 +312,7 @@ fn copy_info(app : App) -> Unit {
   }
   let kind = expect(@AppKit.ns_pasteboard_type_string(), "NSPasteboardTypeString")
   ignore(pb.clear_contents())
-  let ok = pb.set_string_for_type(text, kind)
+  let ok = pb.set_string(text, for_type=kind)
   let back = ns_opt(pb.string_for_type(kind), "")
   app.last_copy.val = back
   log(
@@ -346,9 +346,9 @@ fn make_request(
   content.set_title(title)
   content.set_body(body)
   content.set_sound(@UserNotifications.UNNotificationSound::default_sound())
-  @UserNotifications.UNNotificationRequest::request_with_identifier_content_trigger(
+  @UserNotifications.UNNotificationRequest::request_with_identifier(
     ns("objc2.menubar.\{process_info().system_uptime()}"),
-    content.as_unnotificationcontent(),
+    content=content.as_unnotificationcontent(),
   )
 }
 
@@ -579,10 +579,10 @@ fn open_activity_monitor(app : App) -> Unit {
         None => false
       }
       // Typed completion: (NSRunningApplication?, CocoaError?), on main.
-      ws.open_application_at_url_configuration(
+      ws.open_application_at_url(
         url,
-        config,
-        fn(running, err) {
+        configuration=config,
+        completion_handler=fn(running, err) {
           let pid = match running {
             Some(ra) => {
               if app.smoke && !was_running {
@@ -686,10 +686,10 @@ fn menu_item(
   target : @Foundation.NSObject?,
 ) -> @AppKit.NSMenuItem {
   let item = expect(
-    expect(@AppKit.NSMenuItem::alloc(), title).init_with_title_action_key_equivalent(
+    expect(@AppKit.NSMenuItem::alloc(), title).init_with_title(
       ns(title),
-      Some(@Objc2Runtime.Sel::from_string(action)),
-      ns(key),
+      action=Some(@Objc2Runtime.Sel::from_string(action)),
+      key_equivalent=ns(key),
     ),
     title,
   )
@@ -700,11 +700,11 @@ fn menu_item(
 ///|
 fn info_item(text : String) -> @AppKit.NSMenuItem {
   let item = expect(
-    expect(@AppKit.NSMenuItem::alloc(), text).init_with_title_action_key_equivalent(
+    expect(@AppKit.NSMenuItem::alloc(), text).init_with_title(
       ns(text),
       // No action: the nil SEL.
-      None,
-      ns(""),
+      action=None,
+      key_equivalent=ns(""),
     ),
     text,
   )
@@ -782,10 +782,10 @@ fn build(smoke : Bool) -> (App, @Foundation.NSObject) {
     None => println("warning: no status item (no WindowServer?)")
   }
   set_status_title(app, "objc2")
-  app.tick_timer.val = @Foundation.NSTimer::scheduled_timer_with_time_interval_repeats_block(
+  app.tick_timer.val = @Foundation.NSTimer::scheduled_timer_with_time_interval_repeats(
     1.0,
     true,
-    fn(_timer) { on_tick(app) },
+    block=fn(_timer) { on_tick(app) },
   )
   (app, controller)
 }
@@ -891,7 +891,7 @@ async fn smoke_run(app : App, controller : @Foundation.NSObject) -> Int {
   )
   let fm = expect(@Foundation.NSFileManager::default_manager(), "NSFileManager")
   let made = try
-    fm.create_directory_at_path_with_intermediate_directories_attributes(
+    fm.create_directory_at_path_with_intermediate_directories(
       ns(dir),
       true,
     ) catch {

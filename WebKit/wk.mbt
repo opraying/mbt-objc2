@@ -10,10 +10,10 @@ pub fn WKUserScript::at_document_start(
   match WKUserScript::alloc() {
     None => None
     Some(s) =>
-      s.init_with_source_injection_time_for_main_frame_only(
+      s.init_with_source(
         @Foundation.NSString::of(source),
-        WKUserScriptInjectionTimeAtDocumentStart,
-        main_frame_only,
+        injection_time=WKUserScriptInjectionTimeAtDocumentStart,
+        for_main_frame_only=main_frame_only,
       )
   }
 }
@@ -27,10 +27,10 @@ pub fn WKUserScript::at_document_end(
   match WKUserScript::alloc() {
     None => None
     Some(s) =>
-      s.init_with_source_injection_time_for_main_frame_only(
+      s.init_with_source(
         @Foundation.NSString::of(source),
-        WKUserScriptInjectionTimeAtDocumentEnd,
-        main_frame_only,
+        injection_time=WKUserScriptInjectionTimeAtDocumentEnd,
+        for_main_frame_only=main_frame_only,
       )
   }
 }

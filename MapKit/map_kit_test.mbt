@@ -40,7 +40,7 @@ test "MKPointAnnotation title" {
 ///|
 test "MKPointAnnotation coordinate and subtitle round-trip" {
   let pin = need(
-    need(@MapKit.MKPointAnnotation::alloc(), "alloc").init_with_coordinate_title_subtitle(
+    need(@MapKit.MKPointAnnotation::alloc(), "alloc").init_with_coordinate_title(
       coord(35.6812, 139.7671),
       title=@Foundation.NSString::of("Tokyo Station"),
       subtitle=@Foundation.NSString::of("Marunouchi"),
@@ -126,9 +126,9 @@ test "MKCoordinateRegion from distance and from map rect" {
 ///|
 test "MKCircle center, radius and bounding map rect" {
   let circle = need(
-    @MapKit.MKCircle::circle_with_center_coordinate_radius(
+    @MapKit.MKCircle::circle_with_center_coordinate(
       coord(48.8584, 2.2945),
-      500.0,
+      radius=500.0,
     ),
     "MKCircle",
   )

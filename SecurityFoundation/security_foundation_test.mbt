@@ -48,7 +48,7 @@ test "SFAuthorization class factory and AuthorizationRef" {
 test "permit an allow-class right without UI" {
   let auth = need(@SecurityFoundation.SFAuthorization::new(), "SFAuthorization")
   // errAuthorizationSuccess
-  assert_eq(auth.permit_with_right_flags(b"system.burn\x00", flags=extend_rights), 0)
+  assert_eq(auth.permit_with_right(b"system.burn\x00", flags=extend_rights), 0)
   auth.invalidate_credentials()
 }
 ///|
@@ -56,6 +56,6 @@ test "obtainWithRight:flags:error: succeeds for an allow-class right" {
   // Returns YES and also writes an NSOSStatusErrorDomain code 0 NSError; the
   // BOOL decides success, so this is Ok.
   let auth = need(@SecurityFoundation.SFAuthorization::new(), "SFAuthorization")
-  auth.obtain_with_right_flags(b"system.burn\x00", flags=extend_rights)
+  auth.obtain_with_right(b"system.burn\x00", flags=extend_rights)
   auth.invalidate_credentials()
 }

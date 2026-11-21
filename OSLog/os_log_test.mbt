@@ -51,7 +51,7 @@ fn current_store() -> @OSLog.OSLogStore raise @Objc2Runtime.CocoaError {
 ///|
 fn predicate(format : String) -> @Foundation.NSPredicate {
   need(
-    @Foundation.NSPredicate::predicate_with_format_argument_array(
+    @Foundation.NSPredicate::predicate_with_format(
       @Foundation.NSString::of(format),
     ),
     "NSPredicate " + format,
@@ -96,7 +96,7 @@ test "OSLogStore enumerator options and predicate validation" {
   })
   // A key OSLog does not know is always rejected.
   let rejected = try
-    store.entries_enumerator_with_options_position_predicate(
+    store.entries_enumerator_with_options(
       options=@Objc2Runtime.Bitflags::new(0L),
       predicate=predicate("bogusKey == 1"),
     )
@@ -109,7 +109,7 @@ test "OSLogStore enumerator options and predicate validation" {
   assert_true(rejected)
   let pos = store.position_with_time_interval_since_end(-60.0)
   let filtered = try
-    store.entries_enumerator_with_options_position_predicate(
+    store.entries_enumerator_with_options(
       options=@OSLog.OSLogEnumeratorOptions::reverse(),
       position?=pos,
       predicate=predicate("subsystem == 'dev.objc2.oslog.none'"),

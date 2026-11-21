@@ -88,13 +88,13 @@ test "TVTopShelfSectionedItem, actions, image URLs, collection, sectioned conten
     need(need(need(base.display_action(), "displayAction").url(), "url").absolute_string(), "abs").to_str(),
     "moonapp://show/1",
   )
-  base.set_image_url_for_traits(
+  base.set_image_url(
     image_url=url("https://example.com/1x.png"),
-    traits=@TVServices.TVTopShelfItemImageTraits::screen_scale1x(),
+    for_traits=@TVServices.TVTopShelfItemImageTraits::screen_scale1x(),
   )
-  base.set_image_url_for_traits(
+  base.set_image_url(
     image_url=url("https://example.com/2x.png"),
-    traits=@TVServices.TVTopShelfItemImageTraits::screen_scale2x(),
+    for_traits=@TVServices.TVTopShelfItemImageTraits::screen_scale2x(),
   )
   assert_eq(
     need(
@@ -171,9 +171,9 @@ test "TVTopShelfCarouselItem details, named attributes, carousel content" {
     @TVServices.TVTopShelfCarouselItemMediaOptions::audio_dolby_atmos(),
   )
   let attr = need(
-    need(@TVServices.TVTopShelfNamedAttribute::alloc(), "alloc").init_with_name_values(
+    need(@TVServices.TVTopShelfNamedAttribute::alloc(), "alloc").init_with_name(
       ns("Starring"),
-      @Foundation.NSArrayOf::from_array([ns("Ada"), ns("Grace")]),
+      values=@Foundation.NSArrayOf::from_array([ns("Ada"), ns("Grace")]),
     ),
     "TVTopShelfNamedAttribute",
   )
@@ -193,9 +193,9 @@ test "TVTopShelfCarouselItem details, named attributes, carousel content" {
   assert_eq(need(item.named_attributes(), "namedAttributes").len(), 1)
 
   let content = need(
-    need(@TVServices.TVTopShelfCarouselContent::alloc(), "alloc").init_with_style_items(
+    need(@TVServices.TVTopShelfCarouselContent::alloc(), "alloc").init_with_style(
       @TVServices.TVTopShelfCarouselContentStyleDetails,
-      @Foundation.NSArrayOf::from_array([item]),
+      items=@Foundation.NSArrayOf::from_array([item]),
     ),
     "TVTopShelfCarouselContent",
   )
@@ -207,13 +207,13 @@ test "TVTopShelfCarouselItem details, named attributes, carousel content" {
 test "TVContentIdentifier / TVContentItem and TVAppProfileDescriptor" {
   guard on_tvos() else { return }
   let show = need(
-    need(@TVServices.TVContentIdentifier::alloc(), "alloc").init_with_identifier_container(
+    need(@TVServices.TVContentIdentifier::alloc(), "alloc").init_with_identifier(
       ns("show"),
     ),
     "show id",
   )
   let ep = need(
-    need(@TVServices.TVContentIdentifier::alloc(), "alloc").init_with_identifier_container(
+    need(@TVServices.TVContentIdentifier::alloc(), "alloc").init_with_identifier(
       ns("ep-1"),
       container=show,
     ),

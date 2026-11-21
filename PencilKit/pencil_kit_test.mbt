@@ -30,14 +30,14 @@ fn black() -> @Foundation.NSObject {
 ///|
 fn point(x : Double, y : Double, t : Double) -> @PencilKit.PKStrokePoint {
   need(
-    need(@PencilKit.PKStrokePoint::alloc(), "PKStrokePoint::alloc").init_with_location_time_offset_size_opacity_force_azimuth_altitude(
+    need(@PencilKit.PKStrokePoint::alloc(), "PKStrokePoint::alloc").init_with_location(
       @CoreFoundation.CGPoint::new(x, y),
-      t,
-      @CoreFoundation.CGSize::new(4.0, 4.0),
-      1.0,
-      1.0,
-      0.0,
-      1.5707963267948966,
+      time_offset=t,
+      size=@CoreFoundation.CGSize::new(4.0, 4.0),
+      opacity=1.0,
+      force=1.0,
+      azimuth=0.0,
+      altitude=1.5707963267948966,
     ),
     "PKStrokePoint",
   )
@@ -46,13 +46,13 @@ fn point(x : Double, y : Double, t : Double) -> @PencilKit.PKStrokePoint {
 ///|
 fn sample_path() -> @PencilKit.PKStrokePath {
   need(
-    need(@PencilKit.PKStrokePath::alloc(), "PKStrokePath::alloc").init_with_control_points_creation_date(
+    need(@PencilKit.PKStrokePath::alloc(), "PKStrokePath::alloc").init_with_control_points(
       @Foundation.NSArrayOf::from_array([
         point(0.0, 0.0, 0.0),
         point(50.0, 0.0, 0.1),
         point(100.0, 0.0, 0.2),
       ]),
-      need(@Foundation.NSDate::new(), "NSDate"),
+      creation_date=need(@Foundation.NSDate::new(), "NSDate"),
     ),
     "PKStrokePath",
   )
@@ -61,17 +61,17 @@ fn sample_path() -> @PencilKit.PKStrokePath {
 ///|
 fn sample_stroke() -> @PencilKit.PKStroke {
   let ink = need(
-    need(@PencilKit.PKInk::alloc(), "PKInk::alloc").init_with_ink_type_color(
+    need(@PencilKit.PKInk::alloc(), "PKInk::alloc").init_with_ink_type(
       need(@PencilKit.pk_ink_type_pen(), "PKInkTypePen"),
-      black(),
+      color=black(),
     ),
     "PKInk",
   )
   need(
-    need(@PencilKit.PKStroke::alloc(), "PKStroke::alloc").init_with_ink_stroke_path_transform_mask(
+    need(@PencilKit.PKStroke::alloc(), "PKStroke::alloc").init_with_ink(
       ink,
-      sample_path(),
-      @CoreFoundation.CGAffineTransform::identity(),
+      stroke_path=sample_path(),
+      transform=@CoreFoundation.CGAffineTransform::identity(),
     ),
     "PKStroke",
   )

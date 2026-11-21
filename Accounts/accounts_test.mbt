@@ -25,9 +25,9 @@ test "ACAccountStore new" {
 ///|
 test "ACAccountCredential OAuth init and oauthToken round-trip" {
   let cred = need(
-    need(@Accounts.ACAccountCredential::alloc(), "alloc").init_with_o_auth_token_token_secret(
+    need(@Accounts.ACAccountCredential::alloc(), "alloc").init_with_o_auth_token(
       @Foundation.NSString::of("tok-123"),
-      @Foundation.NSString::of("secret-456"),
+      token_secret=@Foundation.NSString::of("secret-456"),
     ),
     "initWithOAuthToken:tokenSecret:",
   )
@@ -40,10 +40,10 @@ test "ACAccountCredential OAuth init and oauthToken round-trip" {
     "NSDate",
   )
   let cred2 = need(
-    need(@Accounts.ACAccountCredential::alloc(), "alloc").init_with_o_auth2_token_refresh_token_expiry_date(
+    need(@Accounts.ACAccountCredential::alloc(), "alloc").init_with_o_auth2_token(
       @Foundation.NSString::of("oauth2-token"),
-      @Foundation.NSString::of("refresh"),
-      expiry,
+      refresh_token=@Foundation.NSString::of("refresh"),
+      expiry_date=expiry,
     ),
     "initWithOAuth2Token:",
   )
@@ -61,9 +61,9 @@ test "ACAccount username, description, credential round-trip" {
     "Ada's account",
   )
   let cred = need(
-    need(@Accounts.ACAccountCredential::alloc(), "alloc").init_with_o_auth_token_token_secret(
+    need(@Accounts.ACAccountCredential::alloc(), "alloc").init_with_o_auth_token(
       @Foundation.NSString::of("t"),
-      @Foundation.NSString::of("s"),
+      token_secret=@Foundation.NSString::of("s"),
     ),
     "credential",
   )

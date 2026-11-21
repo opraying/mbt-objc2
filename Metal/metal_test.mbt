@@ -56,7 +56,7 @@ test "MTLDevice buffer and texture" {
   let device = system_device()
   assert_true(device.max_buffer_length() > 0UL)
   let buf_obj = need(
-    device.new_buffer_with_length_options(
+    device.new_buffer_with_length(
       1024UL,
       options=@Objc2Runtime.Bitflags::new(0L),
     ),
@@ -65,11 +65,11 @@ test "MTLDevice buffer and texture" {
   let buf = @Metal.MTLBuffer::from_object(buf_obj.as_object())
   assert_eq(buf.length(), 1024UL)
   let desc = need(
-    @Metal.MTLTextureDescriptor::texture2_d_descriptor_with_pixel_format_width_height_mipmapped(
+    @Metal.MTLTextureDescriptor::texture2_d_descriptor_with_pixel_format(
       @Metal.MTL_PIXEL_FORMAT_RGBA8_UNORM,
-      64UL,
-      32UL,
-      false,
+      width=64UL,
+      height=32UL,
+      mipmapped=false,
     ),
     "MTLTextureDescriptor",
   )
@@ -129,7 +129,7 @@ test "MTL resource option mode constants" {
   )
   let device = system_device()
   let buf_obj = need(
-    device.new_buffer_with_length_options(
+    device.new_buffer_with_length(
       256UL,
       options=@Objc2Runtime.Bitflags::new(
         (

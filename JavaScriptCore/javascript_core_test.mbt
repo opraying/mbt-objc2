@@ -55,11 +55,11 @@ test "JSContext arrow function evaluation and JSVirtualMachine" {
   assert_true(mul_fn.is_object())
   let global_mul = need(ctx.get_global("mul"), "global mul")
   let arg0 = need(
-    @JavaScriptCore.JSValue::value_with_int32_in_context(6, ctx),
+    @JavaScriptCore.JSValue::value_with_int32(6, in_context=ctx),
     "arg0",
   )
   let arg1 = need(
-    @JavaScriptCore.JSValue::value_with_int32_in_context(7, ctx),
+    @JavaScriptCore.JSValue::value_with_int32(7, in_context=ctx),
     "arg1",
   )
   let called = need(
@@ -104,7 +104,7 @@ test "JSValue object properties, array indexing, and primitive checks" {
   assert_eq(third.to_int32(), 30)
 
   let updated = need(
-    @JavaScriptCore.JSValue::value_with_double_in_context(99.25, ctx),
+    @JavaScriptCore.JSValue::value_with_double(99.25, in_context=ctx),
     "updated value",
   )
   obj.set_prop("score", updated)

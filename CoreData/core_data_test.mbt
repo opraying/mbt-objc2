@@ -93,18 +93,18 @@ test "in-memory CoreData stack: model, store, insert, save, and fetch round-trip
   assert_eq(ctx.concurrency_type(), @CoreData.NSMainQueueConcurrencyType)
 
   let alice = need(
-    @CoreData.NSEntityDescription::insert_new_object_for_entity_for_name_in_managed_object_context(
+    @CoreData.NSEntityDescription::insert_new_object_for_entity_for_name(
       @Foundation.NSString::of("Person"),
-      ctx,
+      in_managed_object_context=ctx,
     ),
     "insert Alice",
   )
-  alice.set_value_for_key(
+  alice.set_value(
     Some(@Foundation.NSString::of("Alice").as_nsobject()),
-    @Foundation.NSString::of("name"),
+    for_key=@Foundation.NSString::of("name"),
   )
   let age_30 = need(@Foundation.NSNumber::new_i64(30L), "30")
-  alice.set_value_for_key(Some(age_30.as_nsobject()), "age")
+  alice.set_value(Some(age_30.as_nsobject()), for_key="age")
 
   let bob = need(
     @CoreData.NSManagedObject::insert_into("Person", ctx),

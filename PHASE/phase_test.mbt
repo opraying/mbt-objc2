@@ -26,8 +26,9 @@ fn fourcc(s : String) -> Int64 {
 ///|
 test "PHASENumericPair initWithFirstValue:secondValue: and setters" {
   let p = need(
-    need(@PHASE.PHASENumericPair::alloc(), "alloc").init_with_first_value_second_value(
-      1.5, -2.25,
+    need(@PHASE.PHASENumericPair::alloc(), "alloc").init_with_first_value(
+      1.5,
+      second_value=-2.25,
     ),
     "PHASENumericPair",
   )
@@ -42,9 +43,9 @@ test "PHASENumericPair initWithFirstValue:secondValue: and setters" {
 ///|
 test "PHASEEnvelope over PHASEEnvelopeSegment evaluates linearly" {
   let seg = need(
-    need(@PHASE.PHASEEnvelopeSegment::alloc(), "alloc").init_with_end_point_curve_type(
+    need(@PHASE.PHASEEnvelopeSegment::alloc(), "alloc").init_with_end_point(
       (10.0, 1.0),
-      @PHASE.PHASECurveTypeLinear,
+      curve_type=@PHASE.PHASECurveTypeLinear,
     ),
     "PHASEEnvelopeSegment",
   )
@@ -55,9 +56,9 @@ test "PHASEEnvelope over PHASEEnvelopeSegment evaluates linearly" {
   assert_eq(seg.end_point().1, 4.0)
 
   let env = need(
-    need(@PHASE.PHASEEnvelope::alloc(), "alloc").init_with_start_point_segments(
+    need(@PHASE.PHASEEnvelope::alloc(), "alloc").init_with_start_point(
       (0.0, 0.0),
-      @Foundation.NSArrayOf::from_array([seg]),
+      segments=@Foundation.NSArrayOf::from_array([seg]),
     ),
     "PHASEEnvelope",
   )

@@ -53,10 +53,18 @@ moon run examples/hello --target native
   a `CFString` passes where an `NSString` is expected.
 - Trailing nullable and option-set arguments of Objective-C methods are
   optional and labelled: `win.make_key_and_order_front()`,
-  `dev.new_buffer_with_length_options(64UL, options=opts)`,
+  `dev.new_buffer_with_length(64UL, options=opts)`,
   `view.foo(x, sender?=maybe)`. C functions stay positional.
+- Multi-argument Objective-C methods take Swift-style argument labels: the
+  name is the first selector piece, the other pieces label their arguments:
+  `NSWindow::new_with_content_rect(r, style_mask=m, backing=b, defer_=false)`
+  (`initWithContentRect:styleMask:backing:defer:screen:`; `screen` is
+  optional). The old long names (`init_with_content_rect_style_mask_backing_defer`)
+  stay for one release as `#deprecated` wrappers. When the short name is
+  taken, a longer base is used (`progress_with_total_unit_count_parent(n, p,
+  pending_unit_count=k)`) or the long name stays.
 - Cocoa `error:` methods drop the suffix and return the object:
-  `fm.remove_item_at_url(url)`, `NSJSONSerialization::json_object_with_data_options(d)
+  `fm.remove_item_at_url(url)`, `NSJSONSerialization::json_object_with_data(d)
   -> NSObject raise CocoaError` (nil without an error raises
   `__objc2.missingError`). Closure forms drop `_completion_handler`:
   `ws.open_url_configuration(url, cfg, fn(app, err) { … })`, matching

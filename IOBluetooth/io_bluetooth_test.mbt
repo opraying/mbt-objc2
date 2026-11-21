@@ -48,7 +48,7 @@ test "IOBluetoothSDPUUID widening to 128 bits keeps equality" {
   assert_true(short.is_equal_to_uuid(long))
   assert_true(long.is_equal_to_uuid(u32))
   let from_bytes = need(
-    @IOBluetooth.IOBluetoothSDPUUID::uuid_with_bytes_length(bytes, 16),
+    @IOBluetooth.IOBluetoothSDPUUID::uuid_with_bytes(bytes, length=16),
     "uuidWithBytes:length:",
   )
   assert_true(from_bytes.is_equal_to_uuid(short))

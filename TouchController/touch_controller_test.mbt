@@ -52,9 +52,9 @@ test "TCControlLabel standard and custom labels (iOS)" {
     "Left Thumbstick",
   )
   let jump = need(
-    need(@TouchController.TCControlLabel::alloc(), "alloc").init_with_name_role(
+    need(@TouchController.TCControlLabel::alloc(), "alloc").init_with_name(
       @Foundation.NSString::of("Jump"),
-      @TouchController.TCControlLabelRoleButton,
+      role=@TouchController.TCControlLabelRoleButton,
     ),
     "initWithName:role:",
   )

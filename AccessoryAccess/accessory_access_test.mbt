@@ -64,18 +64,18 @@ test "AAUSBAccessoryMatchingCriteria validates IOKit matching dictionaries" {
     (@Foundation.NSString::of("bInterfaceClass"), need(@Foundation.NSNumber::new_i64(3L), "hid").as_nsobject()),
   ])
   let any = need(
-    need(@AccessoryAccess.AAUSBAccessoryMatchingCriteria::alloc(), "alloc").init_with_device_matching_dictionary_interface_matching_dictionaries_interface_matching_option(
+    need(@AccessoryAccess.AAUSBAccessoryMatchingCriteria::alloc(), "alloc").init_with_device_matching_dictionary_interface_matching_dictionaries(
       None,
       @Foundation.NSArray::of([iface]),
-      @AccessoryAccess.AAUSBAccessoryMatchingCriteriaInterfaceMatchingOptionMatchAny,
+      interface_matching_option=@AccessoryAccess.AAUSBAccessoryMatchingCriteriaInterfaceMatchingOptionMatchAny,
     ),
     "interface criteria (MatchAny)",
   )
   let all = need(
-    need(@AccessoryAccess.AAUSBAccessoryMatchingCriteria::alloc(), "alloc").init_with_device_matching_dictionary_interface_matching_dictionaries_interface_matching_option(
+    need(@AccessoryAccess.AAUSBAccessoryMatchingCriteria::alloc(), "alloc").init_with_device_matching_dictionary_interface_matching_dictionaries(
       Some(device),
       @Foundation.NSArray::of([iface]),
-      @AccessoryAccess.AAUSBAccessoryMatchingCriteriaInterfaceMatchingOptionMatchAll,
+      interface_matching_option=@AccessoryAccess.AAUSBAccessoryMatchingCriteriaInterfaceMatchingOptionMatchAll,
     ),
     "device + interface criteria (MatchAll)",
   )

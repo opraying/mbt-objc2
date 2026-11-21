@@ -23,9 +23,9 @@ fn ns(s : String) -> @Foundation.NSString {
 ///|
 fn make_server(name : String) -> @InputMethodKit.IMKServer {
   let raw = need(
-    need(@InputMethodKit.IMKServer::alloc(), "alloc").init_with_name_bundle_identifier(
+    need(@InputMethodKit.IMKServer::alloc(), "alloc").init_with_name(
       ns(name),
-      ns("com.example.objc2.imk"),
+      bundle_identifier=ns("com.example.objc2.imk"),
     ),
     "initWithName:bundleIdentifier:",
   )
@@ -50,9 +50,9 @@ test "IMKServer and IMKCandidates panel settings" {
   assert_true(!server.palette_will_terminate())
   assert_true(!server.last_key_event_was_dead_key())
   let raw = need(
-    need(@InputMethodKit.IMKCandidates::alloc(), "alloc").init_with_server_panel_type(
+    need(@InputMethodKit.IMKCandidates::alloc(), "alloc").init_with_server(
       server,
-      @InputMethodKit.kIMKSingleColumnScrollingCandidatePanel.to_uint64(),
+      panel_type=@InputMethodKit.kIMKSingleColumnScrollingCandidatePanel.to_uint64(),
     ),
     "initWithServer:panelType:",
   )

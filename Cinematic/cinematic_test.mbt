@@ -58,11 +58,11 @@ test "CNDetection, CNDecision, and capability class methods" {
   let det_alloc = need(@Cinematic.CNDetection::alloc(), "CNDetection::alloc")
   // CMTimeFlags: 1 = kCMTimeFlags_Valid; CNDetectionTypeHumanFace = 1
   let det = need(
-    det_alloc.init_with_time_detection_type_normalized_rect_focus_disparity(
+    det_alloc.init_with_time(
       @CoreMedia.CMTime::new(120L, 60),
-      1L,
-      @CoreFoundation.CGRect::new(0.1, 0.2, 0.3, 0.4),
-      2.5,
+      detection_type=1L,
+      normalized_rect=@CoreFoundation.CGRect::new(0.1, 0.2, 0.3, 0.4),
+      focus_disparity=2.5,
     ),
     "init CNDetection",
   )
@@ -81,10 +81,10 @@ test "CNDetection, CNDecision, and capability class methods" {
 
   let dec_alloc = need(@Cinematic.CNDecision::alloc(), "CNDecision::alloc")
   let dec = need(
-    dec_alloc.init_with_time_detection_id_strong(
+    dec_alloc.init_with_time_detection_id(
       @CoreMedia.CMTime::new(240L, 60),
       7L,
-      true,
+      strong=true,
     ),
     "init CNDecision",
   )
@@ -114,11 +114,11 @@ test "CNFixedDetectionTrack, CNCustomDetectionTrack, and detection lookup by tim
 
   let make = fn(value : Int64, x : Double) {
     need(
-      need(@Cinematic.CNDetection::alloc(), "alloc").init_with_time_detection_type_normalized_rect_focus_disparity(
+      need(@Cinematic.CNDetection::alloc(), "alloc").init_with_time(
         @CoreMedia.CMTime::new(value, 600),
-        @Cinematic.CNDetectionTypeHumanFace,
-        @CoreFoundation.CGRect::new(x, 0.25, 0.2, 0.2),
-        0.5,
+        detection_type=@Cinematic.CNDetectionTypeHumanFace,
+        normalized_rect=@CoreFoundation.CGRect::new(x, 0.25, 0.2, 0.2),
+        focus_disparity=0.5,
       ),
       "init CNDetection",
     )
@@ -127,9 +127,9 @@ test "CNFixedDetectionTrack, CNCustomDetectionTrack, and detection lookup by tim
   let d1 = make(600L, 0.4)
   let d2 = make(1200L, 0.7)
   let custom = need(
-    need(@Cinematic.CNCustomDetectionTrack::alloc(), "alloc").init_with_detections_smooth(
+    need(@Cinematic.CNCustomDetectionTrack::alloc(), "alloc").init_with_detections(
       @Foundation.NSArrayOf::from_array([d0, d1, d2]),
-      false,
+      smooth=false,
     ),
     "initWithDetections:smooth:",
   )
@@ -165,11 +165,11 @@ test "CNDetection ID validity and Cinematic enum values" {
   assert_true(@Cinematic.CNDetection::is_valid_detection_group_id(0L))
   assert_false(@Cinematic.CNDetection::is_valid_detection_group_id(-1L))
   let fresh = need(
-    need(@Cinematic.CNDetection::alloc(), "alloc").init_with_time_detection_type_normalized_rect_focus_disparity(
+    need(@Cinematic.CNDetection::alloc(), "alloc").init_with_time(
       @CoreMedia.CMTime::new(0L, 600),
-      @Cinematic.CNDetectionTypeCatHead,
-      @CoreFoundation.CGRect::new(0.0, 0.0, 1.0, 1.0),
-      0.0,
+      detection_type=@Cinematic.CNDetectionTypeCatHead,
+      normalized_rect=@CoreFoundation.CGRect::new(0.0, 0.0, 1.0, 1.0),
+      focus_disparity=0.0,
     ),
     "init",
   )

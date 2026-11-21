@@ -41,9 +41,9 @@ test "SWCollaborationOption title identifier" {
   let title = ns(b"Anyone")
   let ident = ns(b"objc2.option")
   let opt = need(
-    @SharedWithYouCore.SWCollaborationOption::option_with_title_identifier(
+    @SharedWithYouCore.SWCollaborationOption::option_with_title(
       title,
-      ident,
+      identifier=ident,
     ),
     "SWCollaborationOption",
   )
@@ -58,25 +58,25 @@ test "SWCollaborationOption title identifier" {
 ///|
 fn sample_options() -> @SharedWithYouCore.SWCollaborationShareOptions {
   let edit = need(
-    @SharedWithYouCore.SWCollaborationOption::option_with_title_identifier(
+    @SharedWithYouCore.SWCollaborationOption::option_with_title(
       ns(b"Can make changes"),
-      ns(b"perm.edit"),
+      identifier=ns(b"perm.edit"),
     ),
     "edit option",
   )
   let view = need(
-    @SharedWithYouCore.SWCollaborationOption::option_with_title_identifier(
+    @SharedWithYouCore.SWCollaborationOption::option_with_title(
       ns(b"View only"),
-      ns(b"perm.view"),
+      identifier=ns(b"perm.view"),
     ),
     "view option",
   )
   edit.set_subtitle(ns(b"Everyone can edit"))
   view.set_required_options_identifiers(@Foundation.NSArrayOf::from_array([ns(b"perm.edit")]))
   let picker = need(
-    @SharedWithYouCore.SWCollaborationOptionsPickerGroup::options_group_with_identifier_options(
+    @SharedWithYouCore.SWCollaborationOptionsPickerGroup::options_group_with_identifier(
       ns(b"group.perm"),
-      @Foundation.NSArrayOf::from_array([edit, view]),
+      options=@Foundation.NSArrayOf::from_array([edit, view]),
     ),
     "picker group",
   )
@@ -146,9 +146,9 @@ test "SWCollaborationMetadata properties and secure-coding round-trip" {
     true,
   )
   let back = @SharedWithYouCore.SWCollaborationMetadata::from_object(
-    @Foundation.NSKeyedUnarchiver::unarchived_object_of_class_from_data(
+    @Foundation.NSKeyedUnarchiver::unarchived_object_of_class(
       @SharedWithYouCore.SWCollaborationMetadata::class(),
-      data,
+      from_data=data,
     ).as_object(),
   )
   assert_eq(need(back.title(), "decoded title").to_str(), "Trip plan")
@@ -177,10 +177,10 @@ test "SWPersonIdentity, SWPerson, coordinator, and constants" {
   )
   assert_eq(need(identity.root_hash(), "rootHash").to_bytes(), digest)
   let person = need(
-    need(@SharedWithYouCore.SWPerson::alloc(), "alloc").init_with_handle_identity_display_name_thumbnail_image_data(
+    need(@SharedWithYouCore.SWPerson::alloc(), "alloc").init_with_handle(
       Some(ns(b"ada@example.com")),
-      Some(identity),
-      ns(b"Ada"),
+      identity=Some(identity),
+      display_name=ns(b"Ada"),
     ),
     "SWPerson",
   )

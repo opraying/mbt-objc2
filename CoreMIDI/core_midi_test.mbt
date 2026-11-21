@@ -47,11 +47,11 @@ test "MIDIGetNumberOfDevices and sources" {
 ///|
 test "MIDI2DeviceInfo byte-array structs round-trip ({?=[3C]} / {?=[4C]})" {
   let info = need(
-    need(@CoreMIDI.MIDI2DeviceInfo::alloc(), "alloc").init_with_manufacturer_id_family_model_number_revision_level(
+    need(@CoreMIDI.MIDI2DeviceInfo::alloc(), "alloc").init_with_manufacturer_id(
       (0x12, 0x34, 0x56),
-      7,
-      9,
-      (1, 2, 3, 0xFF),
+      family=7,
+      model_number=9,
+      revision_level=(1, 2, 3, 0xFF),
     ),
     "MIDI2DeviceInfo init",
   )
@@ -82,10 +82,10 @@ test "MIDICIProfile and MIDICIProfileState" {
     "other profile",
   )
   let state = need(
-    need(@CoreMIDI.MIDICIProfileState::alloc(), "alloc").init_with_channel_enabled_profiles_disabled_profiles(
+    need(@CoreMIDI.MIDICIProfileState::alloc(), "alloc").init_with_channel(
       5,
-      @Foundation.NSArrayOf::from_array([profile]),
-      @Foundation.NSArrayOf::from_array([other, profile]),
+      enabled_profiles=@Foundation.NSArrayOf::from_array([profile]),
+      disabled_profiles=@Foundation.NSArrayOf::from_array([other, profile]),
     ),
     "MIDICIProfileState",
   )
@@ -104,12 +104,12 @@ test "MIDICIProfile and MIDICIProfileState" {
 ///|
 test "MIDICIDeviceInfo NSData fields round-trip" {
   let info = need(
-    need(@CoreMIDI.MIDICIDeviceInfo::alloc(), "alloc").init_with_destination_manufacturer_family_model_revision(
+    need(@CoreMIDI.MIDICIDeviceInfo::alloc(), "alloc").init_with_destination(
       42,
-      data(b"\x00\x21\x09"),
-      data(b"\x01\x02"),
-      data(b"\x03\x04"),
-      data(b"\x05\x06\x07\x08"),
+      manufacturer=data(b"\x00\x21\x09"),
+      family=data(b"\x01\x02"),
+      model=data(b"\x03\x04"),
+      revision=data(b"\x05\x06\x07\x08"),
     ),
     "MIDICIDeviceInfo",
   )
@@ -127,23 +127,23 @@ test "MIDICIDeviceInfo NSData fields round-trip" {
 test "MIDIUMPMutableFunctionBlock fields" {
   // The iOS Simulator returns nil from this initializer natively (checked
   // with a plain ObjC probe); macOS builds the object.
-  guard need(@CoreMIDI.MIDIUMPMutableFunctionBlock::alloc(), "alloc").init_with_name_direction_first_group_total_groups_spanned_max_sys_ex8_streams_midi1_info_ui_hint_is_enabled(
+  guard need(@CoreMIDI.MIDIUMPMutableFunctionBlock::alloc(), "alloc").init_with_name(
       ns("Synth"),
-      3, // kMIDIUMPFunctionBlockDirectionBidirectional
-      2,
-      4,
-      1,
-      0,
-      3,
-      true,
+      direction=3, // kMIDIUMPFunctionBlockDirectionBidirectional
+      first_group=2,
+      total_groups_spanned=4,
+      max_sys_ex8_streams=1,
+      midi1_info=0,
+      ui_hint=3,
+      is_enabled=true,
     )
     is Some(block) else {
     // Only the iOS Simulator should land here, and there network MIDI works.
     assert_true(
-      @CoreMIDI.MIDINetworkHost::host_with_name_address_port(
+      @CoreMIDI.MIDINetworkHost::host_with_name_address(
         ns("x"),
         ns("192.0.2.1"),
-        5004UL,
+        port=5004UL,
       )
       is Some(_),
     )
@@ -164,10 +164,10 @@ test "MIDIUMPMutableFunctionBlock fields" {
 test "MIDINetworkHost and MIDINetworkConnection" {
   // Network MIDI is gone on current macOS: the factory returns nil natively
   // (checked with a plain ObjC probe); the iOS Simulator builds the host.
-  guard @CoreMIDI.MIDINetworkHost::host_with_name_address_port(
+  guard @CoreMIDI.MIDINetworkHost::host_with_name_address(
       ns("Studio"),
       ns("192.0.2.10"),
-      5004UL,
+      port=5004UL,
     )
     is Some(host) else {
     return
@@ -176,18 +176,18 @@ test "MIDINetworkHost and MIDINetworkConnection" {
   assert_eq(need(host.address(), "address").to_str(), "192.0.2.10")
   assert_eq(host.port(), 5004UL)
   let same = need(
-    @CoreMIDI.MIDINetworkHost::host_with_name_address_port(
+    @CoreMIDI.MIDINetworkHost::host_with_name_address(
       ns("Other name"),
       ns("192.0.2.10"),
-      5004UL,
+      port=5004UL,
     ),
     "same host",
   )
   let different = need(
-    @CoreMIDI.MIDINetworkHost::host_with_name_address_port(
+    @CoreMIDI.MIDINetworkHost::host_with_name_address(
       ns("Studio"),
       ns("192.0.2.11"),
-      5004UL,
+      port=5004UL,
     ),
     "different host",
   )

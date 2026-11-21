@@ -130,8 +130,10 @@ test "number: display_debug" {
 test "decimal_number: zero" {
   let zero = need(@Foundation.NSDecimalNumber::zero(), "zero")
   let obj = need(
-    @Foundation.NSDecimalNumber::decimal_number_with_mantissa_exponent_is_negative(
-      0UL, 0, false,
+    @Foundation.NSDecimalNumber::decimal_number_with_mantissa(
+      0UL,
+      exponent=0,
+      is_negative=false,
     ),
     "0e0",
   )

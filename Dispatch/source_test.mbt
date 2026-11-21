@@ -109,7 +109,7 @@ test "DispatchSource::watch_path reports DISPATCH_VNODE_WRITE when a file appear
   let dir = tmp +
     "/objc2-dispatch-vnode-\{@Foundation.NSProcessInfo::process_info().unwrap().process_identifier()}"
   try
-    fm.create_directory_at_path_with_intermediate_directories_attributes(
+    fm.create_directory_at_path_with_intermediate_directories(
       @Foundation.NSString::of(dir),
       true,
     )

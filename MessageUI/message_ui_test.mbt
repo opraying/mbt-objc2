@@ -80,15 +80,15 @@ test "MFMailDraft initWithSubject:body:from:to:cc: round-trip" {
     "NSAttributedString",
   )
   let draft = need(
-    need(@MessageUI.MFMailDraft::alloc(), "alloc").init_with_subject_body_from_to_cc(
+    need(@MessageUI.MFMailDraft::alloc(), "alloc").init_with_subject(
       @Foundation.NSString::of("Status"),
-      body,
-      @Foundation.NSString::of("ada@example.com"),
-      @Foundation.NSArrayOf::from_array([
+      body=body,
+      from=@Foundation.NSString::of("ada@example.com"),
+      to=@Foundation.NSArrayOf::from_array([
         @Foundation.NSString::of("grace@example.com"),
         @Foundation.NSString::of("alan@example.com"),
       ]),
-      @Foundation.NSArrayOf::from_array([@Foundation.NSString::of("cc@example.com")]),
+      cc=@Foundation.NSArrayOf::from_array([@Foundation.NSString::of("cc@example.com")]),
     ),
     "MFMailDraft init",
   )

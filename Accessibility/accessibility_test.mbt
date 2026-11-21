@@ -24,9 +24,9 @@ fn ns(s : String) -> @Foundation.NSString {
 ///|
 test "AXCustomContent label, value, importance" {
   let c = need(
-    @Accessibility.AXCustomContent::custom_content_with_label_value(
+    @Accessibility.AXCustomContent::custom_content_with_label(
       ns("Rating"),
-      ns("4 stars"),
+      value=ns("4 stars"),
     ),
     "customContentWithLabel:value:",
   )
@@ -57,8 +57,9 @@ test "AXCustomContent attributed constructor" {
     "value",
   )
   let c = need(
-    @Accessibility.AXCustomContent::custom_content_with_attributed_label_attributed_value(
-      label, value,
+    @Accessibility.AXCustomContent::custom_content_with_attributed_label(
+      label,
+      attributed_value=value,
     ),
     "customContentWithAttributedLabel:attributedValue:",
   )
@@ -69,9 +70,9 @@ test "AXCustomContent attributed constructor" {
 ///|
 test "AXCustomContent NSSecureCoding round-trip" {
   let c = need(
-    @Accessibility.AXCustomContent::custom_content_with_label_value(
+    @Accessibility.AXCustomContent::custom_content_with_label(
       ns("Color"),
-      ns("Blue"),
+      value=ns("Blue"),
     ),
     "customContentWithLabel:value:",
   )
@@ -81,9 +82,9 @@ test "AXCustomContent NSSecureCoding round-trip" {
       true,
     )
   assert_true(data.length() > 0UL)
-  let obj = @Foundation.NSKeyedUnarchiver::unarchived_object_of_class_from_data(
+  let obj = @Foundation.NSKeyedUnarchiver::unarchived_object_of_class(
       @Accessibility.AXCustomContent::class(),
-      data,
+      from_data=data,
     )
   let back : @Accessibility.AXCustomContent = need(
     @Objc2Runtime.cast(obj),
@@ -123,9 +124,9 @@ test "AXChartDescriptor with categorical axis and series" {
     "Q2",
   )
   let p1 = need(
-    need(@Accessibility.AXDataPoint::alloc(), "alloc").init_with_x_y_additional_values_label(
+    need(@Accessibility.AXDataPoint::alloc(), "alloc").init_with_x(
       q1,
-      y_value?=@Accessibility.AXDataPointValue::value_with_number(10.0),
+      y?=@Accessibility.AXDataPointValue::value_with_number(10.0),
       label=ns("first"),
     ),
     "AXDataPoint p1",
@@ -147,10 +148,10 @@ test "AXChartDescriptor with categorical axis and series" {
   assert_eq(need(p2.label(), "label").to_str(), "second")
 
   let series = need(
-    need(@Accessibility.AXDataSeriesDescriptor::alloc(), "alloc").init_with_name_is_continuous_data_points(
+    need(@Accessibility.AXDataSeriesDescriptor::alloc(), "alloc").init_with_name(
       ns("Revenue"),
-      false,
-      @Foundation.NSArrayOf::from_array([p1, p2]),
+      is_continuous=false,
+      data_points=@Foundation.NSArrayOf::from_array([p1, p2]),
     ),
     "AXDataSeriesDescriptor",
   )
@@ -161,21 +162,21 @@ test "AXChartDescriptor with categorical axis and series" {
   assert_eq(need(series.data_points(), "dataPoints").count(), 2UL)
 
   let x_axis = need(
-    need(@Accessibility.AXCategoricalDataAxisDescriptor::alloc(), "alloc").init_with_title_category_order(
+    need(@Accessibility.AXCategoricalDataAxisDescriptor::alloc(), "alloc").init_with_title(
       ns("Quarter"),
-      @Foundation.NSArrayOf::from_array([ns("Q1"), ns("Q2")]),
+      category_order=@Foundation.NSArrayOf::from_array([ns("Q1"), ns("Q2")]),
     ),
     "AXCategoricalDataAxisDescriptor",
   )
   assert_eq(need(x_axis.category_order(), "categoryOrder").count(), 2UL)
 
   let chart = need(
-    need(@Accessibility.AXChartDescriptor::alloc(), "alloc").init_with_title_summary_x_axis_descriptor_y_axis_descriptor_series(
+    need(@Accessibility.AXChartDescriptor::alloc(), "alloc").init_with_title(
       Some(ns("Sales")),
-      Some(ns("Revenue by quarter")),
-      @Accessibility.AXDataAxisDescriptor::from_object(x_axis.as_object()),
-      None,
-      @Foundation.NSArrayOf::from_array([series]),
+      summary=Some(ns("Revenue by quarter")),
+      x_axis_descriptor=@Accessibility.AXDataAxisDescriptor::from_object(x_axis.as_object()),
+      y_axis_descriptor=None,
+      series=@Foundation.NSArrayOf::from_array([series]),
     ),
     "AXChartDescriptor",
   )
@@ -211,12 +212,12 @@ test "AXNumericDataAxisDescriptor bounds and scale" {
   // `-init` / `+new` are NS_UNAVAILABLE: use the designated initializer.
   // The value-description block is only called by VoiceOver, never here.
   let axis = need(
-    need(@Accessibility.AXNumericDataAxisDescriptor::alloc(), "alloc").init_with_title_lower_bound_upper_bound_gridline_positions_value_description_provider_raw(
+    need(@Accessibility.AXNumericDataAxisDescriptor::alloc(), "alloc").init_with_title_raw(
       @Foundation.NSString::of("Axis"),
-      1.0,
-      2.0,
-      None,
-      need(@Objc2Runtime.block_main_void(fn() {  }), "block"),
+      lower_bound=1.0,
+      upper_bound=2.0,
+      gridline_positions=None,
+      value_description_provider=need(@Objc2Runtime.block_main_void(fn() {  }), "block"),
     ),
     "AXNumericDataAxisDescriptor",
   )
@@ -257,9 +258,9 @@ test "AXMathExpression tree" {
   )
   assert_eq(need(plus.content(), "content").to_str(), "+")
   let frac = need(
-    need(@Accessibility.AXMathExpressionFraction::alloc(), "alloc").init_with_numerator_expression_denimonator_expression(
+    need(@Accessibility.AXMathExpressionFraction::alloc(), "alloc").init_with_numerator_expression(
       one.as_axmathexpression(),
-      x.as_axmathexpression(),
+      denimonator_expression=x.as_axmathexpression(),
     ),
     "fraction",
   )
@@ -286,10 +287,10 @@ test "AXMathExpression tree" {
   // Apple's AXMathExpressionRow does not keep -expressions (nil in plain
   // ObjC too, macOS 26), so check the row through a fenced wrapper instead.
   let fenced = need(
-    need(@Accessibility.AXMathExpressionFenced::alloc(), "alloc").init_with_expressions_open_string_close_string(
+    need(@Accessibility.AXMathExpressionFenced::alloc(), "alloc").init_with_expressions(
       @Foundation.NSArrayOf::from_array([row.as_axmathexpression()]),
-      ns("("),
-      ns(")"),
+      open_string=ns("("),
+      close_string=ns(")"),
     ),
     "fenced",
   )
@@ -303,9 +304,9 @@ test "AXMathExpression tree" {
   )
   assert_true(inner.as_nsobject().is_equal(row.as_nsobject()))
   let root = need(
-    need(@Accessibility.AXMathExpressionRoot::alloc(), "alloc").init_with_radicand_expressions_root_index_expression(
+    need(@Accessibility.AXMathExpressionRoot::alloc(), "alloc").init_with_radicand_expressions(
       @Foundation.NSArrayOf::from_array([x.as_axmathexpression()]),
-      need(
+      root_index_expression=need(
         need(@Accessibility.AXMathExpressionNumber::alloc(), "alloc").init_with_content(
           ns("3"),
         ),
@@ -352,12 +353,12 @@ test "AXNumericDataAxisDescriptor valueDescriptionProvider Block" {
     "block_f64_ret_id",
   )
   let axis = need(
-    need(@Accessibility.AXNumericDataAxisDescriptor::alloc(), "alloc").init_with_title_lower_bound_upper_bound_gridline_positions_value_description_provider_raw(
+    need(@Accessibility.AXNumericDataAxisDescriptor::alloc(), "alloc").init_with_title_raw(
       ns("Level"),
-      0.0,
-      100.0,
-      None,
-      provider,
+      lower_bound=0.0,
+      upper_bound=100.0,
+      gridline_positions=None,
+      value_description_provider=provider,
     ),
     "initWithTitle:…valueDescriptionProvider:",
   )

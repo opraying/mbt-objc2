@@ -36,9 +36,9 @@ test "CNMutableContact, CNLabeledValue, CNPhoneNumber, CNMutablePostalAddress, a
     "+44 20 7946 0999",
   )
   let labeled_phone = need(
-    @Contacts.CNLabeledValue::labeled_value_with_label_value(
+    @Contacts.CNLabeledValue::labeled_value_with_label(
       Some(@Foundation.NSString::of("_$!<Mobile>!$_")),
-      phone.as_nsobject(),
+      value=phone.as_nsobject(),
     ),
     "labeled_phone",
   )
@@ -46,9 +46,9 @@ test "CNMutableContact, CNLabeledValue, CNPhoneNumber, CNMutablePostalAddress, a
 
   let email_val = @Foundation.NSString::of("ada@analytical.org")
   let labeled_email = need(
-    @Contacts.CNLabeledValue::labeled_value_with_label_value(
+    @Contacts.CNLabeledValue::labeled_value_with_label(
       Some(@Foundation.NSString::of("_$!<Work>!$_")),
-      email_val.as_nsobject(),
+      value=email_val.as_nsobject(),
     ),
     "labeled_email",
   )
@@ -89,9 +89,9 @@ test "CNMutableContact, CNLabeledValue, CNPhoneNumber, CNMutablePostalAddress, a
   assert_true(formatted_addr.to_str().contains("London"))
 
   let labeled_addr = need(
-    @Contacts.CNLabeledValue::labeled_value_with_label_value(
+    @Contacts.CNLabeledValue::labeled_value_with_label(
       Some(@Foundation.NSString::of("_$!<Work>!$_")),
-      addr.as_nsobject(),
+      value=addr.as_nsobject(),
     ),
     "labeled_addr",
   )
@@ -143,7 +143,7 @@ test "CNSocialProfile, CNInstantMessageAddress, CNContactRelation, CNMutableGrou
     "CNSocialProfile::alloc",
   )
   let sp = need(
-    sp_alloc.init_with_url_string_username_user_identifier_service(
+    sp_alloc.init_with_url_string(
       url_string=@Foundation.NSString::of("https://github.com/moonbitlang"),
       username=@Foundation.NSString::of("moonbitlang"),
       user_identifier=@Foundation.NSString::of("uid-1"),
@@ -164,9 +164,9 @@ test "CNSocialProfile, CNInstantMessageAddress, CNContactRelation, CNMutableGrou
     "CNInstantMessageAddress::alloc",
   )
   let im = need(
-    im_alloc.init_with_username_service(
+    im_alloc.init_with_username(
       @Foundation.NSString::of("ada_l"),
-      @Foundation.NSString::of("Jabber"),
+      service=@Foundation.NSString::of("Jabber"),
     ),
     "init CNInstantMessageAddress",
   )

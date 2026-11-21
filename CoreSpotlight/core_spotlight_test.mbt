@@ -90,12 +90,12 @@ test "CSSearchableItemAttributeSet, CSCustomAttributeKey, CSPerson, and CSSearch
     "CSCustomAttributeKey::alloc",
   )
   let custom_key = need(
-    key_alloc.init_with_key_name_searchable_searchable_by_default_unique_multi_valued(
+    key_alloc.init_with_key_name_searchable(
       @Foundation.NSString::of("com_objc2_custom_tag"),
       true,
-      false,
-      true,
-      false,
+      searchable_by_default=false,
+      unique=true,
+      multi_valued=false,
     ),
     "init custom key",
   )
@@ -106,7 +106,7 @@ test "CSSearchableItemAttributeSet, CSCustomAttributeKey, CSPerson, and CSSearch
   assert_false(custom_key.is_multi_valued())
 
   let custom_val = @Foundation.NSString::of("custom-value-42")
-  attrs.set_value_for_custom_key(Some(custom_val.as_nsobject()), custom_key)
+  attrs.set_value(Some(custom_val.as_nsobject()), for_custom_key=custom_key)
   let got_custom = need(
     attrs.value_for_custom_key(custom_key),
     "value_for_custom_key",
@@ -121,10 +121,10 @@ test "CSSearchableItemAttributeSet, CSCustomAttributeKey, CSPerson, and CSSearch
   let person_alloc = need(@CoreSpotlight.CSPerson::alloc(), "CSPerson::alloc")
   let handle = @Foundation.NSString::of("ada@example.com")
   let person = need(
-    person_alloc.init_with_display_name_handles_handle_identifier(
+    person_alloc.init_with_display_name(
       Some(@Foundation.NSString::of("Ada Lovelace")),
-      @Foundation.NSArrayOf::from_array([handle]),
-      @Foundation.NSString::of("emailAddresses"),
+      handles=@Foundation.NSArrayOf::from_array([handle]),
+      handle_identifier=@Foundation.NSString::of("emailAddresses"),
     ),
     "init CSPerson",
   )
@@ -141,10 +141,10 @@ test "CSSearchableItemAttributeSet, CSCustomAttributeKey, CSPerson, and CSSearch
     "CSSearchableItem::alloc",
   )
   let item = need(
-    item_alloc.init_with_unique_identifier_domain_identifier_attribute_set(
+    item_alloc.init_with_unique_identifier(
       Some(@Foundation.NSString::of("objc2-item-1")),
-      Some(@Foundation.NSString::of("org.moonbit.objc2")),
-      attrs,
+      domain_identifier=Some(@Foundation.NSString::of("org.moonbit.objc2")),
+      attribute_set=attrs,
     ),
     "init CSSearchableItem",
   )

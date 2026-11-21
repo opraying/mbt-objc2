@@ -29,9 +29,9 @@ test "CKRecordZoneID, CKRecordZone, CKRecordID, CKRecord, and CKReference round-
     "CKRecordZoneID::alloc",
   )
   let zid = need(
-    zid_alloc.init_with_zone_name_owner_name(
+    zid_alloc.init_with_zone_name(
       @Foundation.NSString::of("NotesZone"),
-      @Foundation.NSString::of("__defaultOwner__"),
+      owner_name=@Foundation.NSString::of("__defaultOwner__"),
     ),
     "init_with_zone_name_owner_name",
   )
@@ -121,7 +121,7 @@ test "CKRecordZoneID, CKRecordZone, CKRecordID, CKRecord, and CKReference round-
 
   let ref_alloc = need(@CloudKit.CKReference::alloc(), "CKReference::alloc")
   let del_ref = need(
-    ref_alloc.init_with_record_id_action(folder_rid, 1UL),
+    ref_alloc.init_with_record_id(folder_rid, action=1UL),
     "init_with_record_id_action",
   )
   assert_eq(del_ref.reference_action(), 1UL)
@@ -135,9 +135,9 @@ test "CKQuery, CKNotificationInfo, CKQuerySubscription, and CKOperationConfigura
   )
   let q_alloc = need(@CloudKit.CKQuery::alloc(), "CKQuery::alloc")
   let query = need(
-    q_alloc.init_with_record_type_predicate(
+    q_alloc.init_with_record_type(
       @Foundation.NSString::of("Note"),
-      pred,
+      predicate=pred,
     ),
     "init_with_record_type_predicate",
   )
@@ -153,9 +153,9 @@ test "CKQuery, CKNotificationInfo, CKQuerySubscription, and CKOperationConfigura
     "NSSortDescriptor::alloc",
   )
   let sort = need(
-    sort_alloc.init_with_key_ascending(
+    sort_alloc.init_with_key(
       Some(@Foundation.NSString::of("creationDate")),
-      false,
+      ascending=false,
     ),
     "init_with_key_ascending",
   )
@@ -188,11 +188,11 @@ test "CKQuery, CKNotificationInfo, CKQuerySubscription, and CKOperationConfigura
   )
   // CKQuerySubscriptionOptionsFiresOnRecordCreation == 1
   let sub = need(
-    sub_alloc.init_with_record_type_predicate_subscription_id_options(
+    sub_alloc.init_with_record_type_predicate(
       @Foundation.NSString::of("Note"),
       pred,
-      @Foundation.NSString::of("sub-notes-create"),
-      query_subscription_options=@CloudKit.CKQuerySubscriptionOptions::fires_on_record_creation(),
+      subscription_id=@Foundation.NSString::of("sub-notes-create"),
+      options=@CloudKit.CKQuerySubscriptionOptions::fires_on_record_creation(),
     ),
     "init_with_record_type_predicate_subscription_id_options",
   )
@@ -225,9 +225,9 @@ test "CKQuery, CKNotificationInfo, CKQuerySubscription, and CKOperationConfigura
 ///|
 fn zone_id(name : String) -> @CloudKit.CKRecordZoneID {
   need(
-    need(@CloudKit.CKRecordZoneID::alloc(), "CKRecordZoneID::alloc").init_with_zone_name_owner_name(
+    need(@CloudKit.CKRecordZoneID::alloc(), "CKRecordZoneID::alloc").init_with_zone_name(
       @Foundation.NSString::of(name),
-      need(@CloudKit.ck_current_user_default_name(), "CKCurrentUserDefaultName"),
+      owner_name=need(@CloudKit.ck_current_user_default_name(), "CKCurrentUserDefaultName"),
     ),
     "zone id",
   )
@@ -284,9 +284,9 @@ test "CKAsset, CKShare, and unexecuted CKModifyRecordsOperation / CKFetchRecords
   let a = record_id("a", zid)
   let b = record_id("b", zid)
   let modify = need(
-    need(@CloudKit.CKModifyRecordsOperation::alloc(), "alloc").init_with_records_to_save_record_ids_to_delete(
+    need(@CloudKit.CKModifyRecordsOperation::alloc(), "alloc").init_with_records_to_save(
       records=@Foundation.NSArrayOf::from_array([root]),
-      record_ids=@Foundation.NSArrayOf::from_array([a, b]),
+      record_ids_to_delete=@Foundation.NSArrayOf::from_array([a, b]),
     ),
     "CKModifyRecordsOperation",
   )
@@ -315,9 +315,9 @@ test "CKAsset, CKShare, and unexecuted CKModifyRecordsOperation / CKFetchRecords
 test "CKSyncEngine pending changes, zone subscription, and CloudKit constants" {
   let zid = zone_id("SyncZone")
   let change = need(
-    need(@CloudKit.CKSyncEnginePendingRecordZoneChange::alloc(), "alloc").init_with_record_id_type(
+    need(@CloudKit.CKSyncEnginePendingRecordZoneChange::alloc(), "alloc").init_with_record_id(
       record_id("note-9", zid),
-      1L, // CKSyncEnginePendingRecordZoneChangeTypeDeleteRecord
+      type_=1L, // CKSyncEnginePendingRecordZoneChangeTypeDeleteRecord
     ),
     "pending change",
   )

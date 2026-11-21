@@ -109,10 +109,10 @@ test "watchOS providers present in the iOS runtime round-trip" {
     need(@Foundation.NSNumber::new_i64(@ClockKit.CLKComplicationFamilyCircularSmall), "n"),
   ])
   let desc = need(
-    need(@ClockKit.CLKComplicationDescriptor::alloc(), "alloc").init_with_identifier_display_name_supported_families(
+    need(@ClockKit.CLKComplicationDescriptor::alloc(), "alloc").init_with_identifier(
       @Foundation.NSString::of("steps"),
-      @Foundation.NSString::of("Steps"),
-      families,
+      display_name=@Foundation.NSString::of("Steps"),
+      supported_families=families,
     ),
     "CLKComplicationDescriptor",
   )

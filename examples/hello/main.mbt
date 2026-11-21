@@ -49,10 +49,10 @@ fn smoke_foundation() -> Unit {
   mut_dict.put_obj(hello, num)
   println("NSMutableDictionary count=\{mut_dict.as_nsdictionary().count()}")
   let err = expect(
-    @Foundation.NSError::error_with_domain_code_user_info(
+    @Foundation.NSError::error_with_domain(
       hello,
-      42,
-      dict=dict,
+      code=42,
+      user_info=dict,
     ),
     "NSError",
   )

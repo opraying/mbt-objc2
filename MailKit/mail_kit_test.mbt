@@ -46,10 +46,10 @@ test "MEEmailAddress class" {
 test "MEEncodedOutgoingMessage fields and secure coding" {
   let raw = b"Subject: hi\r\n\r\nbody"
   let msg = need(
-    need(@MailKit.MEEncodedOutgoingMessage::alloc(), "alloc").init_with_raw_data_is_signed_is_encrypted(
+    need(@MailKit.MEEncodedOutgoingMessage::alloc(), "alloc").init_with_raw_data(
       data(raw),
-      true,
-      false,
+      is_signed=true,
+      is_encrypted=false,
     ),
     "MEEncodedOutgoingMessage",
   )
@@ -60,9 +60,9 @@ test "MEEncodedOutgoingMessage fields and secure coding" {
       msg.as_nsobject(),
       true,
     )
-  let obj = @Foundation.NSKeyedUnarchiver::unarchived_object_of_class_from_data(
+  let obj = @Foundation.NSKeyedUnarchiver::unarchived_object_of_class(
       @MailKit.MEEncodedOutgoingMessage::class(),
-      archived,
+      from_data=archived,
     )
   let back : @MailKit.MEEncodedOutgoingMessage = need(
     @Objc2Runtime.cast(obj),
@@ -73,7 +73,7 @@ test "MEEncodedOutgoingMessage fields and secure coding" {
   assert_true(!back.is_encrypted())
 
   let result = need(
-    need(@MailKit.MEMessageEncodingResult::alloc(), "alloc").init_with_encoded_message_signing_error_encryption_error(
+    need(@MailKit.MEMessageEncodingResult::alloc(), "alloc").init_with_encoded_message(
       encoded_message=msg,
     ),
     "MEMessageEncodingResult",
@@ -89,9 +89,9 @@ test "MEEncodedOutgoingMessage fields and secure coding" {
 ///|
 test "MEMessageSigner, MEMessageSecurityInformation, MEDecodedMessage" {
   let signer = need(
-    need(@MailKit.MEMessageSigner::alloc(), "alloc").init_with_email_addresses_signature_label_context(
+    need(@MailKit.MEMessageSigner::alloc(), "alloc").init_with_email_addresses(
       @Foundation.NSArrayOf::from_array([need(@MailKit.MEEmailAddress::new_with_raw_string(ns("ada@example.com")), "address")]),
-      ns("Ada Lovelace"),
+      signature_label=ns("Ada Lovelace"),
       context=data(b"ctx"),
     ),
     "MEMessageSigner",
@@ -101,12 +101,12 @@ test "MEMessageSigner, MEMessageSecurityInformation, MEDecodedMessage" {
   assert_eq(need(signer.context(), "context").to_bytes(), b"ctx")
 
   let info = need(
-    need(@MailKit.MEMessageSecurityInformation::alloc(), "alloc").init_with_signers_is_encrypted_signing_error_encryption_error_should_block_remote_content_localized_remote_content_blocking_reason(
+    need(@MailKit.MEMessageSecurityInformation::alloc(), "alloc").init_with_signers_is_encrypted(
       @Foundation.NSArrayOf::from_array([signer]),
       true,
-      None,
-      None,
-      true,
+      signing_error=None,
+      encryption_error=None,
+      should_block_remote_content=true,
       localized_remote_content_blocking_reason=ns("Untrusted sender"),
     ),
     "MEMessageSecurityInformation",
@@ -120,10 +120,10 @@ test "MEMessageSigner, MEMessageSecurityInformation, MEDecodedMessage" {
   assert_eq(need(info.signers(), "signers").count(), 1UL)
 
   let banner = need(
-    need(@MailKit.MEDecodedMessageBanner::alloc(), "alloc").init_with_title_primary_action_title_dismissable(
+    need(@MailKit.MEDecodedMessageBanner::alloc(), "alloc").init_with_title(
       ns("Encrypted"),
-      ns("Details"),
-      true,
+      primary_action_title=ns("Details"),
+      dismissable=true,
     ),
     "MEDecodedMessageBanner",
   )
@@ -132,9 +132,9 @@ test "MEMessageSigner, MEMessageSecurityInformation, MEDecodedMessage" {
   assert_true(banner.is_dismissable())
 
   let decoded = need(
-    need(@MailKit.MEDecodedMessage::alloc(), "alloc").init_with_data_security_information_context_banner(
+    need(@MailKit.MEDecodedMessage::alloc(), "alloc").init_with_data(
       Some(data(b"plain")),
-      info,
+      security_information=info,
       banner=banner,
     ),
     "MEDecodedMessage",
@@ -148,11 +148,11 @@ test "MEMessageSigner, MEMessageSecurityInformation, MEDecodedMessage" {
 ///|
 test "MEOutgoingMessageEncodingStatus" {
   let status = need(
-    need(@MailKit.MEOutgoingMessageEncodingStatus::alloc(), "alloc").init_with_can_sign_can_encrypt_security_error_addresses_failing_encryption(
+    need(@MailKit.MEOutgoingMessageEncodingStatus::alloc(), "alloc").init_with_can_sign(
       true,
-      false,
-      None,
-      @Foundation.NSArrayOf::from_array([need(@MailKit.MEEmailAddress::new_with_raw_string(ns("bob@example.com")), "address")]),
+      can_encrypt=false,
+      security_error=None,
+      addresses_failing_encryption=@Foundation.NSArrayOf::from_array([need(@MailKit.MEEmailAddress::new_with_raw_string(ns("bob@example.com")), "address")]),
     ),
     "MEOutgoingMessageEncodingStatus",
   )

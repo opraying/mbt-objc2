@@ -29,7 +29,7 @@ fn unarchive(
   cls : @Objc2Runtime.Class,
   d : @Foundation.NSData,
 ) -> @Foundation.NSObject raise @Objc2Runtime.CocoaError {
-  @Foundation.NSKeyedUnarchiver::unarchived_object_of_class_from_data(cls, d)
+  @Foundation.NSKeyedUnarchiver::unarchived_object_of_class(cls, from_data=d)
 }
 
 ///|

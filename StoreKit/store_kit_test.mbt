@@ -51,12 +51,12 @@ test "SKMutablePayment username, request data, ask-to-buy, discount" {
     "NSUUID",
   )
   let discount = need(
-    need(@StoreKit.SKPaymentDiscount::alloc(), "alloc").init_with_identifier_key_identifier_nonce_signature_timestamp(
+    need(@StoreKit.SKPaymentDiscount::alloc(), "alloc").init_with_identifier(
       ns(b"intro-offer"),
-      ns(b"KEY123"),
-      nonce,
-      ns(b"c2lnbmF0dXJl"),
-      need(@Foundation.NSNumber::new_i64(1700000000000L), "timestamp"),
+      key_identifier=ns(b"KEY123"),
+      nonce=nonce,
+      signature=ns(b"c2lnbmF0dXJl"),
+      timestamp=need(@Foundation.NSNumber::new_i64(1700000000000L), "timestamp"),
     ),
     "SKPaymentDiscount",
   )
@@ -160,9 +160,9 @@ test "SKOverlayAppConfiguration and SKOverlay (iOS)" {
     return
   }
   let conf = need(
-    need(@StoreKit.SKOverlayAppConfiguration::alloc(), "alloc").init_with_app_identifier_position(
+    need(@StoreKit.SKOverlayAppConfiguration::alloc(), "alloc").init_with_app_identifier(
       ns(b"284882215"),
-      @StoreKit.SKOverlayPositionBottomRaised,
+      position=@StoreKit.SKOverlayPositionBottomRaised,
     ),
     "initWithAppIdentifier:position:",
   )
@@ -176,7 +176,7 @@ test "SKOverlayAppConfiguration and SKOverlay (iOS)" {
   assert_eq(need(conf.campaign_token(), "campaignToken").to_str(), "spring")
   assert_eq(need(conf.provider_token(), "providerToken").to_str(), "prov")
   assert_false(conf.user_dismissible())
-  conf.set_additional_value_for_key(Some(ns(b"v1").as_nsobject()), ns(b"k1"))
+  conf.set_additional_value(Some(ns(b"v1").as_nsobject()), for_key=ns(b"k1"))
   assert_eq(
     @Foundation.NSString::from_object(
       need(conf.additional_value_for_key(ns(b"k1")), "additionalValue").as_object(),

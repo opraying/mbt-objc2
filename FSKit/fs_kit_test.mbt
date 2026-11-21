@@ -36,7 +36,7 @@ test "FSFileName from C string, bytes, NSString, and NSData" {
   assert_eq(need(from_str.data(), "data").to_bytes(), b"caf\xc3\xa9.txt")
 
   let from_bytes = need(
-    @FSKit.FSFileName::name_with_bytes_length(b"abcdef", 3UL),
+    @FSKit.FSFileName::name_with_bytes(b"abcdef", length=3UL),
     "name_with_bytes_length",
   )
   assert_eq(need(from_bytes.string(), "string").to_str(), "abc")
@@ -153,8 +153,10 @@ test "FSContainerStatus, FSEntityIdentifier, FSMetadataRange, capabilities" {
   assert_eq(need(ident.qualifier(), "qualifier").to_bytes(), b"\x01\x02")
 
   let range = need(
-    @FSKit.FSMetadataRange::range_with_offset_segment_length_segment_count(
-      8192L, 4096UL, 3UL,
+    @FSKit.FSMetadataRange::range_with_offset(
+      8192L,
+      segment_length=4096UL,
+      segment_count=3UL,
     ),
     "FSMetadataRange",
   )

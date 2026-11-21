@@ -17,7 +17,7 @@ test "NSURL get_resource_value_for_key_error with Out[NSObject] and @sym key" {
   let key = need(@Foundation.nsurl_is_directory_key(), "NSURLIsDirectoryKey")
   let dir_url = need(@Foundation.NSURL::dir_path("/private/tmp"), "/private/tmp url")
   let out : @Objc2Runtime.Out[@Foundation.NSObject] = @Objc2Runtime.Out::new()
-  dir_url.get_resource_value_for_key(out, key)
+  dir_url.get_resource_value(out, for_key=key)
   let val = need(out.val, "resource value")
   let num : @Foundation.NSNumber = need(@Objc2Runtime.cast(val), "NSNumber")
   assert_true(num.as_bool())
@@ -44,9 +44,9 @@ test "NSURLRequest NSMutableURLRequest and offline NSURLSession task properties"
   )
   mreq.set_http_method("POST")
   mreq.set_timeout_interval(15.0)
-  mreq.set_value_for_http_header_field(
+  mreq.set_value(
     Some(@Foundation.NSString::of("application/json")),
-    @Foundation.NSString::of("Content-Type"),
+    for_http_header_field=@Foundation.NSString::of("Content-Type"),
   )
   let body = need(@Foundation.NSData::from_bytes(b"{\"ok\":true}"), "body")
   mreq.set_http_body(Some(body))

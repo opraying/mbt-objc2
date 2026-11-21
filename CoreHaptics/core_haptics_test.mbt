@@ -22,9 +22,9 @@ fn ns(s : @Foundation.NSString?) -> @Foundation.NSObject {
 ///|
 fn intensity(v : Double) -> @CoreHaptics.CHHapticEventParameter {
   need(
-    need(@CoreHaptics.CHHapticEventParameter::alloc(), "alloc").init_with_parameter_id_value(
+    need(@CoreHaptics.CHHapticEventParameter::alloc(), "alloc").init_with_parameter_id(
       @Foundation.NSString::from_object(ns(@CoreHaptics.ch_haptic_event_parameter_id_haptic_intensity()).as_object()),
-      v,
+      value=v,
     ),
     "CHHapticEventParameter",
   )
@@ -54,10 +54,10 @@ test "CHHapticEventParameter and CHHapticDynamicParameter round-trip" {
     ),
   )
   let d = need(
-    need(@CoreHaptics.CHHapticDynamicParameter::alloc(), "alloc").init_with_parameter_id_value_relative_time(
+    need(@CoreHaptics.CHHapticDynamicParameter::alloc(), "alloc").init_with_parameter_id(
       @Foundation.NSString::from_object(ns(@CoreHaptics.ch_haptic_dynamic_parameter_id_haptic_sharpness_control()).as_object()),
-      -0.25,
-      1.5,
+      value=-0.25,
+      relative_time=1.5,
     ),
     "CHHapticDynamicParameter",
   )
@@ -70,19 +70,19 @@ test "CHHapticEventParameter and CHHapticDynamicParameter round-trip" {
 ///|
 test "CHHapticEvent and CHHapticPattern duration" {
   let transient = need(
-    need(@CoreHaptics.CHHapticEvent::alloc(), "alloc").init_with_event_type_parameters_relative_time(
+    need(@CoreHaptics.CHHapticEvent::alloc(), "alloc").init_with_event_type(
       @Foundation.NSString::from_object(ns(@CoreHaptics.ch_haptic_event_type_haptic_transient()).as_object()),
-      @Foundation.NSArrayOf::from_array([intensity(1.0)]),
-      0.0,
+      parameters=@Foundation.NSArrayOf::from_array([intensity(1.0)]),
+      relative_time=0.0,
     ),
     "transient",
   )
   let continuous = need(
-    need(@CoreHaptics.CHHapticEvent::alloc(), "alloc").init_with_event_type_parameters_relative_time_duration(
+    need(@CoreHaptics.CHHapticEvent::alloc(), "alloc").init_with_event_type_parameters(
       @Foundation.NSString::from_object(ns(@CoreHaptics.ch_haptic_event_type_haptic_continuous()).as_object()),
       @Foundation.NSArrayOf::from_array([intensity(0.4)]),
-      0.5,
-      1.25,
+      relative_time=0.5,
+      duration=1.25,
     ),
     "continuous",
   )
@@ -135,14 +135,16 @@ test "CHHapticPattern init from bad dictionary fails" {
 ///|
 test "CHHapticParameterCurve control points" {
   let p0 = need(
-    need(@CoreHaptics.CHHapticParameterCurveControlPoint::alloc(), "alloc").init_with_relative_time_value(
-      0.0, 0.0,
+    need(@CoreHaptics.CHHapticParameterCurveControlPoint::alloc(), "alloc").init_with_relative_time(
+      0.0,
+      value=0.0,
     ),
     "p0",
   )
   let p1 = need(
-    need(@CoreHaptics.CHHapticParameterCurveControlPoint::alloc(), "alloc").init_with_relative_time_value(
-      0.5, 1.0,
+    need(@CoreHaptics.CHHapticParameterCurveControlPoint::alloc(), "alloc").init_with_relative_time(
+      0.5,
+      value=1.0,
     ),
     "p1",
   )
@@ -151,10 +153,10 @@ test "CHHapticParameterCurve control points" {
   assert_eq(p1.value(), 0.625)
   assert_eq(p1.relative_time(), 0.5)
   let curve = need(
-    need(@CoreHaptics.CHHapticParameterCurve::alloc(), "alloc").init_with_parameter_id_control_points_relative_time(
+    need(@CoreHaptics.CHHapticParameterCurve::alloc(), "alloc").init_with_parameter_id(
       @Foundation.NSString::from_object(ns(@CoreHaptics.ch_haptic_dynamic_parameter_id_haptic_intensity_control()).as_object()),
-      @Foundation.NSArrayOf::from_array([p0, p1]),
-      0.25,
+      control_points=@Foundation.NSArrayOf::from_array([p0, p1]),
+      relative_time=0.25,
     ),
     "CHHapticParameterCurve",
   )

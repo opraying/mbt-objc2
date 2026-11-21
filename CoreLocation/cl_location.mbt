@@ -910,10 +910,10 @@ pub fn CLCircularRegion::from_center(
   match CLCircularRegion::alloc() {
     None => None
     Some(r) =>
-      r.init_with_center_radius_identifier(
+      r.init_with_center(
         center,
-        radius,
-        @Foundation.NSString::of(identifier),
+        radius=radius,
+        identifier=@Foundation.NSString::of(identifier),
       )
   }
 }

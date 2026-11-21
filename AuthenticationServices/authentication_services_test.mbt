@@ -40,18 +40,18 @@ test "ASPasswordCredential user password" {
   let user = need(@Foundation.NSString::from_str(b"user"), "user")
   let pass = need(@Foundation.NSString::from_str(b"secret"), "password")
   let cred = need(
-    @AuthenticationServices.ASPasswordCredential::credential_with_user_password(
+    @AuthenticationServices.ASPasswordCredential::credential_with_user(
       user,
-      pass,
+      password=pass,
     ),
     "credential",
   )
   assert_true(need(cred.user(), "user()").is_equal(user))
   assert_true(need(cred.password(), "password()").is_equal(pass))
   let other = need(
-    @AuthenticationServices.ASPasswordCredential::credential_with_user_password(
+    @AuthenticationServices.ASPasswordCredential::credential_with_user(
       @Foundation.NSString::of("someone"),
-      pass,
+      password=pass,
     ),
     "other",
   )
@@ -62,26 +62,26 @@ test "ASPasswordCredential user password" {
 test "ASCredentialServiceIdentifier and ASPasswordCredentialIdentity" {
   guard platform_has(["ASCredentialServiceIdentifier","ASPasswordCredentialIdentity"]) else { return }
   let sid = need(
-    need(@AuthenticationServices.ASCredentialServiceIdentifier::alloc(), "alloc").init_with_identifier_type(
+    need(@AuthenticationServices.ASCredentialServiceIdentifier::alloc(), "alloc").init_with_identifier(
       @Foundation.NSString::of("example.com"),
-      @AuthenticationServices.ASCredentialServiceIdentifierTypeDomain,
+      type_=@AuthenticationServices.ASCredentialServiceIdentifierTypeDomain,
     ),
     "initWithIdentifier:type:",
   )
   assert_eq(need(sid.identifier(), "identifier").to_str(), "example.com")
   assert_eq(sid.type_(), 0L)
   let url_sid = need(
-    need(@AuthenticationServices.ASCredentialServiceIdentifier::alloc(), "alloc").init_with_identifier_type(
+    need(@AuthenticationServices.ASCredentialServiceIdentifier::alloc(), "alloc").init_with_identifier(
       @Foundation.NSString::of("https://example.com/login"),
-      @AuthenticationServices.ASCredentialServiceIdentifierTypeURL,
+      type_=@AuthenticationServices.ASCredentialServiceIdentifierTypeURL,
     ),
     "url sid",
   )
   assert_eq(url_sid.type_(), 1L)
   let ident = need(
-    @AuthenticationServices.ASPasswordCredentialIdentity::identity_with_service_identifier_user_record_identifier(
+    @AuthenticationServices.ASPasswordCredentialIdentity::identity_with_service_identifier(
       sid,
-      @Foundation.NSString::of("ada"),
+      user=@Foundation.NSString::of("ada"),
       record_identifier=@Foundation.NSString::of("rec-42"),
     ),
     "identity",
@@ -95,9 +95,9 @@ test "ASCredentialServiceIdentifier and ASPasswordCredentialIdentity" {
   ident.set_rank(7L)
   assert_eq(ident.rank(), 7L)
   let no_record = need(
-    @AuthenticationServices.ASPasswordCredentialIdentity::identity_with_service_identifier_user_record_identifier(
+    @AuthenticationServices.ASPasswordCredentialIdentity::identity_with_service_identifier(
       url_sid,
-      @Foundation.NSString::of("grace"),
+      user=@Foundation.NSString::of("grace"),
     ),
     "identity without record",
   )
@@ -110,11 +110,11 @@ test "ASPasskeyCredentialIdentity and ASOneTimeCodeCredential" {
   let cred_id = need(@Foundation.NSData::from_bytes(b"\x01\x02\x03\x04"), "cred id")
   let handle = need(@Foundation.NSData::from_bytes(b"user-handle"), "handle")
   let pk = need(
-    @AuthenticationServices.ASPasskeyCredentialIdentity::identity_with_relying_party_identifier_user_name_credential_id_user_handle_record_identifier(
+    @AuthenticationServices.ASPasskeyCredentialIdentity::identity_with_relying_party_identifier(
       @Foundation.NSString::of("example.com"),
-      @Foundation.NSString::of("ada@example.com"),
-      cred_id,
-      handle,
+      user_name=@Foundation.NSString::of("ada@example.com"),
+      credential_id=cred_id,
+      user_handle=handle,
     ),
     "passkey identity",
   )
@@ -189,10 +189,10 @@ test "ASAuthorizationPlatformPublicKeyCredentialProvider registration and assert
   let challenge = need(@Foundation.NSData::from_bytes(b"challenge-bytes"), "challenge")
   let user_id = need(@Foundation.NSData::from_bytes(b"uid-1"), "uid")
   let reg = need(
-    provider.create_credential_registration_request_with_challenge_name_user_id(
+    provider.create_credential_registration_request_with_challenge(
       challenge,
-      @Foundation.NSString::of("ada"),
-      user_id,
+      name=@Foundation.NSString::of("ada"),
+      user_id=user_id,
     ),
     "registration request",
   )
@@ -257,9 +257,9 @@ test "ASWebAuthenticationSessionCallback matches URLs; session properties" {
   assert_true(cb.matches_url(need(@Foundation.NSURL::parse("myapp://done?code=1"), "url")))
   assert_false(cb.matches_url(need(@Foundation.NSURL::parse("other://done"), "url2")))
   let https = need(
-    @AuthenticationServices.ASWebAuthenticationSessionCallback::callback_with_https_host_path(
+    @AuthenticationServices.ASWebAuthenticationSessionCallback::callback_with_https_host(
       @Foundation.NSString::of("example.com"),
-      @Foundation.NSString::of("/auth/done"),
+      path=@Foundation.NSString::of("/auth/done"),
     ),
     "https callback",
   )

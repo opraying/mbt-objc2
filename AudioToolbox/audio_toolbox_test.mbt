@@ -31,13 +31,13 @@ fn rw_flags() -> @Objc2Runtime.Bitflags[@AudioToolbox.AudioUnitParameterOptions]
 ///|
 fn make_param(id : String, name : String, address : UInt64) -> @AudioToolbox.AUParameter {
   need(
-    @AudioToolbox.AUParameterTree::create_parameter_with_identifier_name_address_min_max_unit_unit_name_flags_value_strings_dependent_parameters(
+    @AudioToolbox.AUParameterTree::create_parameter_with_identifier(
       @Foundation.NSString::of(id),
-      @Foundation.NSString::of(name),
-      address,
-      0.0,
-      10.0,
-      @AudioToolbox.kAudioUnitParameterUnit_Seconds,
+      name=@Foundation.NSString::of(name),
+      address=address,
+      min=0.0,
+      max=10.0,
+      unit=@AudioToolbox.kAudioUnitParameterUnit_Seconds,
       flags=rw_flags(),
     ),
     "createParameterWithIdentifier:",
@@ -78,10 +78,10 @@ test "AUParameterTree parameters, groups, lookup and value round-trip" {
 
   let feedback = make_param("feedback", "Feedback", 8UL)
   let group = need(
-    @AudioToolbox.AUParameterTree::create_group_with_identifier_name_children(
+    @AudioToolbox.AUParameterTree::create_group_with_identifier(
       @Foundation.NSString::of("fx"),
-      @Foundation.NSString::of("Effect"),
-      @Foundation.NSArrayOf::from_array([feedback.as_auparameternode()]),
+      name=@Foundation.NSString::of("Effect"),
+      children=@Foundation.NSArrayOf::from_array([feedback.as_auparameternode()]),
     ),
     "createGroupWithIdentifier:",
   )
@@ -162,10 +162,10 @@ test "AUAudioUnit instantiates Apple AUDelay in-process" {
   // Parameter tree bridged from the v2 unit.
   let tree = need(au.parameter_tree(), "parameterTree")
   let mix = need(
-    tree.parameter_with_id_scope_element(
+    tree.parameter_with_id(
       @AudioToolbox.kDelayParam_WetDryMix,
-      @AudioToolbox.kAudioUnitScope_Global,
-      0,
+      scope=@AudioToolbox.kAudioUnitScope_Global,
+      element=0,
     ),
     "WetDryMix",
   )

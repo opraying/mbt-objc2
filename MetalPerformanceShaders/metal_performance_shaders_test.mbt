@@ -22,11 +22,11 @@ const MPS_IMAGE_FEATURE_CHANNEL_FORMAT_UNORM8 : UInt64 = 1
 ///|
 test "MPSImageDescriptor create" {
   let desc = need(
-    @MetalPerformanceShaders.MPSImageDescriptor::image_descriptor_with_channel_format_width_height_feature_channels(
+    @MetalPerformanceShaders.MPSImageDescriptor::image_descriptor_with_channel_format(
       MPS_IMAGE_FEATURE_CHANNEL_FORMAT_UNORM8,
-      8UL,
-      8UL,
-      3UL,
+      width=8UL,
+      height=8UL,
+      feature_channels=3UL,
     ),
     "MPSImageDescriptor",
   )
@@ -83,18 +83,18 @@ test "MPSSupportsMTLDevice and MPSImage write / read round-trip" {
   let device = mps_device()
   assert_true(@MetalPerformanceShaders.mps_supports_mtl_device(Some(device)))
   let desc = need(
-    @MetalPerformanceShaders.MPSImageDescriptor::image_descriptor_with_channel_format_width_height_feature_channels(
+    @MetalPerformanceShaders.MPSImageDescriptor::image_descriptor_with_channel_format(
       @MetalPerformanceShaders.MPSImageFeatureChannelFormatUnorm8,
-      4UL,
-      2UL,
-      1UL,
+      width=4UL,
+      height=2UL,
+      feature_channels=1UL,
     ),
     "descriptor",
   )
   let image = need(
-    need(@MetalPerformanceShaders.MPSImage::alloc(), "MPSImage::alloc").init_with_device_image_descriptor(
+    need(@MetalPerformanceShaders.MPSImage::alloc(), "MPSImage::alloc").init_with_device(
       @Metal.MTLDevice::from_object(@Foundation.NSObject::from_object(device.as_object()).as_object()),
-      desc,
+      image_descriptor=desc,
     ),
     "initWithDevice:imageDescriptor:",
   )
@@ -105,16 +105,16 @@ test "MPSSupportsMTLDevice and MPSImage write / read round-trip" {
   image.set_label(Some(@Foundation.NSString::of("objc2-mps")))
   assert_eq(need(image.label(), "label").to_str(), "objc2-mps")
   let src = b"\x00\x10\x20\x30\x40\x50\x60\xff"
-  image.write_bytes_data_layout_image_index(
+  image.write_bytes(
     src,
-    @MetalPerformanceShaders.MPSDataLayoutHeightxWidthxFeatureChannels,
-    0UL,
+    data_layout=@MetalPerformanceShaders.MPSDataLayoutHeightxWidthxFeatureChannels,
+    image_index=0UL,
   )
   let dst = Bytes::make(8, b'\x01')
-  image.read_bytes_data_layout_image_index(
+  image.read_bytes(
     dst,
-    @MetalPerformanceShaders.MPSDataLayoutHeightxWidthxFeatureChannels,
-    0UL,
+    data_layout=@MetalPerformanceShaders.MPSDataLayoutHeightxWidthxFeatureChannels,
+    image_index=0UL,
   )
   assert_eq(dst, src)
 }
@@ -123,24 +123,33 @@ test "MPSSupportsMTLDevice and MPSImage write / read round-trip" {
 test "MPSMatrixMultiplication computes a 2x3 * 3x2 float32 product on the GPU" {
   let device = mps_device()
   let f32 = @MetalPerformanceShaders.MPSDataTypeFloat32
-  let rb3 = @MetalPerformanceShaders.MPSMatrixDescriptor::row_bytes_for_columns_data_type(3UL, f32)
-  let rb2 = @MetalPerformanceShaders.MPSMatrixDescriptor::row_bytes_for_columns_data_type(2UL, f32)
+  let rb3 = @MetalPerformanceShaders.MPSMatrixDescriptor::row_bytes_for_columns(3UL, data_type=f32)
+  let rb2 = @MetalPerformanceShaders.MPSMatrixDescriptor::row_bytes_for_columns(2UL, data_type=f32)
   assert_true(rb3 >= 12UL && rb2 >= 8UL)
   let a_desc = need(
-    @MetalPerformanceShaders.MPSMatrixDescriptor::matrix_descriptor_with_rows_columns_row_bytes_data_type(
-      2UL, 3UL, rb3, f32,
+    @MetalPerformanceShaders.MPSMatrixDescriptor::matrix_descriptor_with_rows(
+      2UL,
+      columns=3UL,
+      row_bytes=rb3,
+      data_type=f32,
     ),
     "A descriptor",
   )
   let b_desc = need(
-    @MetalPerformanceShaders.MPSMatrixDescriptor::matrix_descriptor_with_rows_columns_row_bytes_data_type(
-      3UL, 2UL, rb2, f32,
+    @MetalPerformanceShaders.MPSMatrixDescriptor::matrix_descriptor_with_rows(
+      3UL,
+      columns=2UL,
+      row_bytes=rb2,
+      data_type=f32,
     ),
     "B descriptor",
   )
   let c_desc = need(
-    @MetalPerformanceShaders.MPSMatrixDescriptor::matrix_descriptor_with_rows_columns_row_bytes_data_type(
-      2UL, 2UL, rb2, f32,
+    @MetalPerformanceShaders.MPSMatrixDescriptor::matrix_descriptor_with_rows(
+      2UL,
+      columns=2UL,
+      row_bytes=rb2,
+      data_type=f32,
     ),
     "C descriptor",
   )
@@ -151,38 +160,38 @@ test "MPSMatrixMultiplication computes a 2x3 * 3x2 float32 product on the GPU" {
   let b_bytes = f32_bytes([7.0, 8.0, 9.0, 10.0, 11.0, 12.0], rb2.to_int(), 2)
   let shared : @Objc2Runtime.Bitflags[@Metal.MTLResourceOptions] = @Objc2Runtime.Bitflags::new(0L)
   let a_buf = need(
-    device.new_buffer_with_bytes_length_options(a_bytes, a_bytes.length().to_uint64(), options=shared),
+    device.new_buffer_with_bytes(a_bytes, length=a_bytes.length().to_uint64(), options=shared),
     "A buffer",
   )
   let b_buf = need(
-    device.new_buffer_with_bytes_length_options(b_bytes, b_bytes.length().to_uint64(), options=shared),
+    device.new_buffer_with_bytes(b_bytes, length=b_bytes.length().to_uint64(), options=shared),
     "B buffer",
   )
-  let c_buf = need(device.new_buffer_with_length_options(2UL * rb2, options=shared), "C buffer")
+  let c_buf = need(device.new_buffer_with_length(2UL * rb2, options=shared), "C buffer")
   let a = need(
-    need(@MetalPerformanceShaders.MPSMatrix::alloc(), "alloc").init_with_buffer_descriptor(a_buf, a_desc),
+    need(@MetalPerformanceShaders.MPSMatrix::alloc(), "alloc").init_with_buffer(a_buf, descriptor=a_desc),
     "A",
   )
   let b = need(
-    need(@MetalPerformanceShaders.MPSMatrix::alloc(), "alloc").init_with_buffer_descriptor(b_buf, b_desc),
+    need(@MetalPerformanceShaders.MPSMatrix::alloc(), "alloc").init_with_buffer(b_buf, descriptor=b_desc),
     "B",
   )
   let c = need(
-    need(@MetalPerformanceShaders.MPSMatrix::alloc(), "alloc").init_with_buffer_descriptor(c_buf, c_desc),
+    need(@MetalPerformanceShaders.MPSMatrix::alloc(), "alloc").init_with_buffer(c_buf, descriptor=c_desc),
     "C",
   )
   assert_eq(c.rows(), 2UL)
   assert_eq(c.columns(), 2UL)
   let mul = need(
-    need(@MetalPerformanceShaders.MPSMatrixMultiplication::alloc(), "alloc").init_with_device_transpose_left_transpose_right_result_rows_result_columns_interior_columns_alpha_beta(
+    need(@MetalPerformanceShaders.MPSMatrixMultiplication::alloc(), "alloc").init_with_device_transpose_left(
       @Metal.MTLDevice::from_object(@Foundation.NSObject::from_object(device.as_object()).as_object()),
       false,
-      false,
-      2UL,
-      2UL,
-      3UL,
-      1.0,
-      0.0,
+      transpose_right=false,
+      result_rows=2UL,
+      result_columns=2UL,
+      interior_columns=3UL,
+      alpha=1.0,
+      beta=0.0,
     ),
     "MPSMatrixMultiplication",
   )
@@ -193,11 +202,11 @@ test "MPSMatrixMultiplication computes a 2x3 * 3x2 float32 product on the GPU" {
   let cmd = @Metal.MTLCommandBuffer::from_object(
     need(queue.command_buffer(), "command buffer").as_object(),
   )
-  mul.encode_to_command_buffer_left_matrix_right_matrix_result_matrix(
+  mul.encode_to_command_buffer(
     @Metal.MTLCommandBuffer::from_object(@Foundation.NSObject::from_object(cmd.as_object()).as_object()),
-    a,
-    b,
-    c,
+    left_matrix=a,
+    right_matrix=b,
+    result_matrix=c,
   )
   cmd.commit()
   cmd.wait_until_completed()
@@ -216,9 +225,9 @@ test "MPSMatrixMultiplication computes a 2x3 * 3x2 float32 product on the GPU" {
 test "MPSImageGaussianBlur sigma, kernel label, and vector descriptor sizing" {
   let device = mps_device()
   let blur = need(
-    need(@MetalPerformanceShaders.MPSImageGaussianBlur::alloc(), "alloc").init_with_device_sigma(
+    need(@MetalPerformanceShaders.MPSImageGaussianBlur::alloc(), "alloc").init_with_device(
       @Metal.MTLDevice::from_object(@Foundation.NSObject::from_object(device.as_object()).as_object()),
-      2.5,
+      sigma=2.5,
     ),
     "initWithDevice:sigma:",
   )
@@ -229,15 +238,16 @@ test "MPSImageGaussianBlur sigma, kernel label, and vector descriptor sizing" {
   assert_eq(need(kernel.label(), "label").to_str(), "blur")
   let f16 = @MetalPerformanceShaders.MPSDataTypeFloat16
   let v = need(
-    @MetalPerformanceShaders.MPSVectorDescriptor::vector_descriptor_with_length_data_type(10UL, f16),
+    @MetalPerformanceShaders.MPSVectorDescriptor::vector_descriptor_with_length(10UL, data_type=f16),
     "vector descriptor",
   )
   assert_eq(v.length(), 10UL)
   assert_eq(v.vectors(), 1UL)
   assert_eq(v.vector_bytes(), 20UL)
   // The recommended stride is padded for alignment (32 on Apple GPUs).
-  let stride = @MetalPerformanceShaders.MPSVectorDescriptor::vector_bytes_for_length_data_type(
-    10UL, f16,
+  let stride = @MetalPerformanceShaders.MPSVectorDescriptor::vector_bytes_for_length(
+    10UL,
+    data_type=f16,
   )
   assert_true(stride >= 20UL && stride % 16UL == 0UL)
 }

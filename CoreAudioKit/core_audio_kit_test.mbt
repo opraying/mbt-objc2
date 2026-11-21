@@ -29,8 +29,10 @@ test "AUGenericView class description" {
 ///|
 test "AUAudioUnitViewConfiguration width, height, controller" {
   let cfg = need(
-    need(@CoreAudioKit.AUAudioUnitViewConfiguration::alloc(), "alloc").init_with_width_height_host_has_controller(
-      640.0, 480.0, true,
+    need(@CoreAudioKit.AUAudioUnitViewConfiguration::alloc(), "alloc").init_with_width(
+      640.0,
+      height=480.0,
+      host_has_controller=true,
     ),
     "initWithWidth:height:hostHasController:",
   )
@@ -38,8 +40,10 @@ test "AUAudioUnitViewConfiguration width, height, controller" {
   assert_eq(cfg.height(), 480.0)
   assert_true(cfg.host_has_controller())
   let other = need(
-    need(@CoreAudioKit.AUAudioUnitViewConfiguration::alloc(), "alloc").init_with_width_height_host_has_controller(
-      0.0, 0.0, false,
+    need(@CoreAudioKit.AUAudioUnitViewConfiguration::alloc(), "alloc").init_with_width(
+      0.0,
+      height=0.0,
+      host_has_controller=false,
     ),
     "zero config",
   )
@@ -50,8 +54,10 @@ test "AUAudioUnitViewConfiguration width, height, controller" {
 ///|
 test "AUAudioUnitViewConfiguration NSSecureCoding round-trip" {
   let cfg = need(
-    need(@CoreAudioKit.AUAudioUnitViewConfiguration::alloc(), "alloc").init_with_width_height_host_has_controller(
-      320.0, 200.0, true,
+    need(@CoreAudioKit.AUAudioUnitViewConfiguration::alloc(), "alloc").init_with_width(
+      320.0,
+      height=200.0,
+      host_has_controller=true,
     ),
     "config",
   )
@@ -59,9 +65,9 @@ test "AUAudioUnitViewConfiguration NSSecureCoding round-trip" {
       cfg.as_nsobject(),
       true,
     )
-  let obj = @Foundation.NSKeyedUnarchiver::unarchived_object_of_class_from_data(
+  let obj = @Foundation.NSKeyedUnarchiver::unarchived_object_of_class(
       @CoreAudioKit.AUAudioUnitViewConfiguration::class(),
-      data,
+      from_data=data,
     )
   let back : @CoreAudioKit.AUAudioUnitViewConfiguration = need(
     @Objc2Runtime.cast(obj),

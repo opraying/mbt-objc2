@@ -30,7 +30,7 @@ fn make_person(handle : String, given : String) -> @Intents.INPerson {
   let names = need(@Foundation.NSPersonNameComponents::new(), "name components")
   names.set_given_name(Some(ns(given)))
   need(
-    need(@Intents.INPerson::alloc(), "alloc").init_with_person_handle_name_components_display_name_image_contact_identifier_custom_identifier(
+    need(@Intents.INPerson::alloc(), "alloc").init_with_person_handle(
       h,
       name_components=names,
       display_name=ns(given + " Display"),
@@ -71,9 +71,9 @@ test "INVocabulary shared" {
 ///|
 test "INSpeakableString via the INSpeakable protocol" {
   let s = need(
-    need(@Intents.INSpeakableString::alloc(), "alloc").init_with_vocabulary_identifier_spoken_phrase_pronunciation_hint(
+    need(@Intents.INSpeakableString::alloc(), "alloc").init_with_vocabulary_identifier(
       ns("vocab-1"),
-      ns("Grocery List"),
+      spoken_phrase=ns("Grocery List"),
       pronunciation_hint=ns("grow-sir-ee"),
     ),
     "INSpeakableString",
@@ -116,7 +116,7 @@ test "INSendMessageIntent fields and NSSecureCoding round-trip" {
     "group",
   )
   let intent = need(
-    need(@Intents.INSendMessageIntent::alloc(), "alloc").init_with_recipients_outgoing_message_type_content_speakable_group_name_conversation_identifier_service_name_sender(
+    need(@Intents.INSendMessageIntent::alloc(), "alloc").init_with_recipients_outgoing_message_type(
       Some(@Foundation.NSArrayOf::from_array([bob])),
       @Intents.INOutgoingMessageTypeOutgoingMessageText,
       content=ns("Lunch at noon?"),
@@ -145,9 +145,9 @@ test "INSendMessageIntent fields and NSSecureCoding round-trip" {
     )
   assert_true(data.len() > 0L)
   let back = {
-  let o = @Foundation.NSKeyedUnarchiver::unarchived_object_of_class_from_data(
+  let o = @Foundation.NSKeyedUnarchiver::unarchived_object_of_class(
       need(@Intents.INSendMessageIntent::static_class(), "class"),
-      data,
+      from_data=data,
     )
   @Intents.INSendMessageIntent::from_object(o.as_object())
 }
@@ -167,7 +167,7 @@ test "INSendMessageIntent fields and NSSecureCoding round-trip" {
 ///|
 test "INInteraction wraps an intent and response" {
   let intent = need(
-    need(@Intents.INSendMessageIntent::alloc(), "alloc").init_with_recipients_outgoing_message_type_content_speakable_group_name_conversation_identifier_service_name_sender(
+    need(@Intents.INSendMessageIntent::alloc(), "alloc").init_with_recipients_outgoing_message_type(
       None,
       @Intents.INOutgoingMessageTypeUnknown,
       content=ns("hi"),
@@ -175,14 +175,14 @@ test "INInteraction wraps an intent and response" {
     "intent",
   )
   let response = need(
-    need(@Intents.INSendMessageIntentResponse::alloc(), "alloc").init_with_code_user_activity(
+    need(@Intents.INSendMessageIntentResponse::alloc(), "alloc").init_with_code(
       @Intents.INSendMessageIntentResponseCodeSuccess,
     ),
     "response",
   )
   assert_eq(response.code(), @Intents.INSendMessageIntentResponseCodeSuccess)
   let interaction = need(
-    need(@Intents.INInteraction::alloc(), "alloc").init_with_intent_response(
+    need(@Intents.INInteraction::alloc(), "alloc").init_with_intent(
       intent.as_inintent(),
       response=response.as_inintentresponse(),
     ),
@@ -208,9 +208,9 @@ test "INInteraction wraps an intent and response" {
 ///|
 test "INCurrencyAmount and INDateComponentsRange" {
   let amount = need(
-    need(@Intents.INCurrencyAmount::alloc(), "alloc").init_with_amount_currency_code(
+    need(@Intents.INCurrencyAmount::alloc(), "alloc").init_with_amount(
       need(@Foundation.NSDecimalNumber::decimal_number_with_string(number_value=ns("12.50")), "decimal"),
-      ns("EUR"),
+      currency_code=ns("EUR"),
     ),
     "INCurrencyAmount",
   )

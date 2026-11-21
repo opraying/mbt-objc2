@@ -52,8 +52,8 @@ test "FPUIActionExtensionViewController outside an extension" {
   nsvc.set_title(None)
   assert_true(nsvc.title() is None)
   // Default implementations are no-ops.
-  vc.prepare_for_action_with_identifier_item_identifiers(
+  vc.prepare_for_action_with_identifier(
     @Foundation.NSString::of("com.example.action"),
-    @Foundation.NSArrayOf::from_array([@Foundation.NSString::of("item-1")]),
+    item_identifiers=@Foundation.NSArrayOf::from_array([@Foundation.NSString::of("item-1")]),
   )
 }

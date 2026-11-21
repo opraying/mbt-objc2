@@ -110,9 +110,9 @@ test "QLPreviewReply and QLPreviewReplyAttachment value objects" {
 
   let png = need(@UniformTypeIdentifiers.ut_type_png(), "UTTypePNG")
   let att = need(
-    need(@QuickLook.QLPreviewReplyAttachment::alloc(), "alloc").init_with_data_content_type(
+    need(@QuickLook.QLPreviewReplyAttachment::alloc(), "alloc").init_with_data(
       need(@Foundation.NSData::from_bytes(b"\x89PNG"), "data"),
-      png,
+      content_type=png,
     ),
     "QLPreviewReplyAttachment",
   )

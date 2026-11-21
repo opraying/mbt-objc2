@@ -12,7 +12,7 @@ test "FSEventWatcher reports a file created in a watched directory" {
   let dir = tmp +
     "/objc2-fsevents-\{@Foundation.NSProcessInfo::process_info().unwrap().process_identifier()}"
   try
-    fm.create_directory_at_path_with_intermediate_directories_attributes(
+    fm.create_directory_at_path_with_intermediate_directories(
       @Foundation.NSString::of(dir),
       true,
     )

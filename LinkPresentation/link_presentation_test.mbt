@@ -90,9 +90,9 @@ test "LPLinkMetadata NSSecureCoding round-trip" {
       meta.as_nsobject(),
       true,
     )
-  let obj = @Foundation.NSKeyedUnarchiver::unarchived_object_of_class_from_data(
+  let obj = @Foundation.NSKeyedUnarchiver::unarchived_object_of_class(
       @LinkPresentation.LPLinkMetadata::class(),
-      data,
+      from_data=data,
     )
   let back : @LinkPresentation.LPLinkMetadata = need(
     @Objc2Runtime.cast(obj),

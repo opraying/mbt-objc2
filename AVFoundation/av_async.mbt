@@ -63,9 +63,9 @@ pub fn ns_value_with_cm_time(
   for i in 0..<8 {
     raw.push(((u_epoch >> (i * 8)) & 0xFFUL).to_byte())
   }
-  @Foundation.NSValue::value_with_bytes_obj_c_type(
+  @Foundation.NSValue::value_with_bytes(
     Bytes::from_array(raw),
-    "{?=qiIq}",
+    obj_c_type="{?=qiIq}",
   )
 }
 

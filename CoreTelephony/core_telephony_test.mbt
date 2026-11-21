@@ -25,7 +25,7 @@ fn archive_round_trip(
   let data = @Foundation.NSKeyedArchiver::archived_data_with_root_object_requiring_secure_coding(
     obj, true,
   )
-  @Foundation.NSKeyedUnarchiver::unarchived_object_of_class_from_data(cls, data).as_object()
+  @Foundation.NSKeyedUnarchiver::unarchived_object_of_class(cls, from_data=data).as_object()
 }
 
 ///|

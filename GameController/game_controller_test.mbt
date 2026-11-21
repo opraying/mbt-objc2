@@ -46,7 +46,7 @@ test "snapshot extended gamepad: buttons, triggers, d-pad, thumbstick" {
   assert_eq(rt.value(), 0.5)
 
   let dpad = need(pad.dpad(), "dpad")
-  dpad.set_value_for_x_axis_y_axis(1.0, -1.0)
+  dpad.set_value_for_x_axis(1.0, y_axis=-1.0)
   assert_eq(need(dpad.x_axis(), "xAxis").value(), 1.0)
   assert_eq(need(dpad.y_axis(), "yAxis").value(), -1.0)
   assert_true(need(dpad.right(), "right").is_pressed())
@@ -54,7 +54,7 @@ test "snapshot extended gamepad: buttons, triggers, d-pad, thumbstick" {
   assert_false(need(dpad.left(), "left").is_pressed())
 
   let stick = need(pad.left_thumbstick(), "leftThumbstick")
-  stick.set_value_for_x_axis_y_axis(-0.25, 0.75)
+  stick.set_value_for_x_axis(-0.25, y_axis=0.75)
   assert_eq(need(stick.x_axis(), "stick x").value(), -0.25)
   assert_eq(need(stick.y_axis(), "stick y").value(), 0.75)
 
@@ -124,8 +124,10 @@ test "snapshot micro gamepad flags round-trip" {
 ///|
 test "GCColor initWithRed:green:blue: round-trip" {
   let color = need(
-    need(@GameController.GCColor::alloc(), "alloc").init_with_red_green_blue(
-      1.0, 0.5, 0.25,
+    need(@GameController.GCColor::alloc(), "alloc").init_with_red(
+      1.0,
+      green=0.5,
+      blue=0.25,
     ),
     "GCColor",
   )

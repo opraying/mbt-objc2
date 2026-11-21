@@ -163,7 +163,7 @@ test "NLTagger request_assets_for_language_tag_scheme_async and NLGazetteer dict
     @NaturalLanguage.NLGazetteer::alloc(),
     "NLGazetteer::alloc",
   )
-  let gaz = gaz_alloc.init_with_dictionary_language(dict, language=en)
+  let gaz = gaz_alloc.init_with_dictionary(dict, language=en)
   let got_lbl = need(
     gaz.label_for_string("MoonBit"),
     "label_for_string(MoonBit)",
@@ -177,9 +177,9 @@ test "NLTagger request_assets_for_language_tag_scheme_async and NLGazetteer dict
       "nl_tag_scheme_token_type",
     )
     try
-      @NaturalLanguage.NLTagger::request_assets_for_language_tag_scheme_async(
+      @NaturalLanguage.NLTagger::request_assets_for_language_async(
         en,
-        scheme,
+        tag_scheme=scheme,
       )
     catch {
       @Objc2Runtime.Failed(_) as e => assert_true(e.domain().length() > 0)

@@ -74,8 +74,9 @@ test "BEWebAppManifest JSON data and URL round-trip" {
     "NSURL",
   )
   let manifest = need(
-    need(@BrowserEngineKit.BEWebAppManifest::alloc(), "alloc").init_with_json_data_manifest_url(
-      data, url,
+    need(@BrowserEngineKit.BEWebAppManifest::alloc(), "alloc").init_with_json_data(
+      data,
+      manifest_url=url,
     ),
     "initWithJSONData:manifestURL:",
   )
@@ -90,18 +91,18 @@ test "BEWebAppManifest JSON data and URL round-trip" {
 test "BETextDocumentContext autocorrected ranges" {
   guard bek_present() else { return }
   let ctx = need(
-    need(@BrowserEngineKit.BETextDocumentContext::alloc(), "alloc").init_with_selected_text_context_before_context_after_marked_text_selected_range_in_marked_text(
+    need(@BrowserEngineKit.BETextDocumentContext::alloc(), "alloc").init_with_selected_text(
       Some(@Foundation.NSString::of("sel")),
-      Some(@Foundation.NSString::of("before ")),
-      Some(@Foundation.NSString::of(" after")),
-      None,
-      @Foundation.NSRange::new(0UL, 0UL),
+      context_before=Some(@Foundation.NSString::of("before ")),
+      context_after=Some(@Foundation.NSString::of(" after")),
+      marked_text=None,
+      selected_range_in_marked_text=@Foundation.NSRange::new(0UL, 0UL),
     ),
     "BETextDocumentContext",
   )
-  ctx.add_text_rect_for_character_range(
+  ctx.add_text_rect(
     @CoreFoundation.CGRect::new(0.0, 0.0, 10.0, 12.0),
-    @Foundation.NSRange::new(0UL, 3UL),
+    for_character_range=@Foundation.NSRange::new(0UL, 3UL),
   )
   ctx.set_autocorrected_ranges(
     @Foundation.NSArrayOf::from_array([need(@Foundation.NSValue::value_with_range(@Foundation.NSRange::new(0UL, 3UL)), "range value")]),

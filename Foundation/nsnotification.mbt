@@ -26,10 +26,10 @@ pub fn NSNotificationCenter::observe_name(
   name : String,
   handler : (NSNotification) -> Unit,
 ) -> NSObject? {
-  self.add_observer_for_name_object_queue_using_block(
+  self.add_observer_for_name(
     Some(NSString::of(name)),
-    None,
-    None,
-    handler,
+    object=None,
+    queue=None,
+    using_block=handler,
   )
 }

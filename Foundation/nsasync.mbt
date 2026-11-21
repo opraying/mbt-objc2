@@ -85,11 +85,11 @@ pub fn NSNotificationCenter::notifications(
   object? : NSObject,
 ) -> NotificationStream {
   let stream = @Objc2Runtime.AsyncStream::new()
-  let token = self.add_observer_for_name_object_queue_using_block_raw(
+  let token = self.add_observer_for_name_raw(
     Some(NSString::of(name)),
-    object,
-    None,
-    stream.block_id(),
+    object=object,
+    queue=None,
+    using_block=stream.block_id(),
   )
   { center: self, token, stream }
 }

@@ -90,9 +90,9 @@ test "WKPickerItem and WKImage secure-coding round-trip" {
     true,
   )
   let back = @WatchKit.WKPickerItem::from_object(
-    @Foundation.NSKeyedUnarchiver::unarchived_object_of_class_from_data(
+    @Foundation.NSKeyedUnarchiver::unarchived_object_of_class(
       need(@WatchKit.WKPickerItem::static_class(), "WKPickerItem class"),
-      data,
+      from_data=data,
     ).as_object(),
   )
   assert_eq(need(back.title(), "title").to_str(), "Espresso")
@@ -113,10 +113,10 @@ test "WKAccessibilityImageRegion frame and WKAlertAction" {
   assert_eq(region.frame().size.height, 40.0)
   assert_eq(need(region.label(), "label").to_str(), "dial")
   let handler = need(@Objc2Runtime.block_void(() => ()), "block")
-  let action = @WatchKit.WKAlertAction::action_with_title_style_handler_raw(
+  let action = @WatchKit.WKAlertAction::action_with_title_raw(
     ns("Delete"),
-    @WatchKit.WKAlertActionStyleDestructive,
-    handler,
+    style=@WatchKit.WKAlertActionStyleDestructive,
+    handler=handler,
   )
   assert_true(action is Some(_))
 }

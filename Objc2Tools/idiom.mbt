@@ -178,7 +178,8 @@ fn nsstring_header(line : String) -> String? {
         }
         bounds.push("\{tv} : \{tr}")
         params.push("\{name} : \{tv}")
-        lets.push("  let \{name} = \{name}.to_nsstring()")
+        let bind = if name.has_suffix("~") { name[:name.length() - 1].to_owned() } else { name }
+        lets.push("  let \{bind} = \{bind}.to_nsstring()")
       }
       _ => params.push(p)
     }
@@ -501,7 +502,8 @@ fn cftype_header(line : String) -> String? {
         let tv = fresh_tparam(taken)
         bounds.push("\{tv} : \{bound}")
         params.push("\{name} : \{tv}")
-        lets.push("  let \{name} = \{name}.\{conv}()")
+        let bind = if name.has_suffix("~") { name[:name.length() - 1].to_owned() } else { name }
+        lets.push("  let \{bind} = \{bind}.\{conv}()")
       }
       _ => params.push(p)
     }

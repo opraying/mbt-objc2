@@ -29,5 +29,5 @@ pub fn CIContext::create_cg_image_retained(
   image : CIImage,
   rect : @CoreFoundation.CGRect,
 ) -> @Objc2Runtime.CFRetained[@CoreGraphics.CGImage]? {
-  @Objc2Runtime.CFRetained::adopt(self.create_cg_image_from_rect(image, rect))
+  @Objc2Runtime.CFRetained::adopt(self.create_cg_image(image, from_rect=rect))
 }

@@ -18,9 +18,9 @@ fn[T] need(value : T?, what : String) -> T {
 ///|
 fn handle(type_ : Int64, value : String) -> @CallKit.CXHandle {
   need(
-    need(@CallKit.CXHandle::alloc(), "alloc").init_with_type_value(
+    need(@CallKit.CXHandle::alloc(), "alloc").init_with_type(
       type_,
-      @Foundation.NSString::of(value),
+      value=@Foundation.NSString::of(value),
     ),
     "CXHandle init",
   )
@@ -83,9 +83,9 @@ test "CXProviderConfiguration property round-trip" {
 test "CXStartCallAction and CXSetHeld / Muted / DTMF actions keep their call UUID" {
   let uuid = need(@Foundation.NSUUID::random(), "uuid")
   let start = need(
-    need(@CallKit.CXStartCallAction::alloc(), "alloc").init_with_call_uuid_handle(
+    need(@CallKit.CXStartCallAction::alloc(), "alloc").init_with_call_uuid(
       uuid,
-      handle(@CallKit.CXHandleTypeEmailAddress, "bob@example.com"),
+      handle=handle(@CallKit.CXHandleTypeEmailAddress, "bob@example.com"),
     ),
     "CXStartCallAction",
   )
@@ -106,8 +106,9 @@ test "CXStartCallAction and CXSetHeld / Muted / DTMF actions keep their call UUI
   assert_true(base.uuid() is Some(_))
 
   let held = need(
-    need(@CallKit.CXSetHeldCallAction::alloc(), "alloc").init_with_call_uuid_on_hold(
-      uuid, true,
+    need(@CallKit.CXSetHeldCallAction::alloc(), "alloc").init_with_call_uuid(
+      uuid,
+      on_hold=true,
     ),
     "CXSetHeldCallAction",
   )
@@ -116,18 +117,19 @@ test "CXStartCallAction and CXSetHeld / Muted / DTMF actions keep their call UUI
   assert_false(held.is_on_hold())
 
   let muted = need(
-    need(@CallKit.CXSetMutedCallAction::alloc(), "alloc").init_with_call_uuid_muted(
-      uuid, true,
+    need(@CallKit.CXSetMutedCallAction::alloc(), "alloc").init_with_call_uuid(
+      uuid,
+      muted=true,
     ),
     "CXSetMutedCallAction",
   )
   assert_true(muted.is_muted())
 
   let dtmf = need(
-    need(@CallKit.CXPlayDTMFCallAction::alloc(), "alloc").init_with_call_uuid_digits_type(
+    need(@CallKit.CXPlayDTMFCallAction::alloc(), "alloc").init_with_call_uuid(
       uuid,
-      @Foundation.NSString::of("123#"),
-      @CallKit.CXPlayDTMFCallActionTypeSoftPause,
+      digits=@Foundation.NSString::of("123#"),
+      type_=@CallKit.CXPlayDTMFCallActionTypeSoftPause,
     ),
     "CXPlayDTMFCallAction",
   )
@@ -137,7 +139,7 @@ test "CXStartCallAction and CXSetHeld / Muted / DTMF actions keep their call UUI
   assert_eq(dtmf.type_(), @CallKit.CXPlayDTMFCallActionTypeHardPause)
 
   let group = need(
-    need(@CallKit.CXSetGroupCallAction::alloc(), "alloc").init_with_call_uuid_call_uuid_to_group_with(
+    need(@CallKit.CXSetGroupCallAction::alloc(), "alloc").init_with_call_uuid(
       uuid,
     ),
     "CXSetGroupCallAction",
@@ -165,8 +167,9 @@ test "CXTransaction collects actions" {
   assert_eq(need(tx.actions(), "actions").len(), 1)
   assert_false(tx.is_complete())
   let muted = need(
-    need(@CallKit.CXSetMutedCallAction::alloc(), "alloc").init_with_call_uuid_muted(
-      uuid, false,
+    need(@CallKit.CXSetMutedCallAction::alloc(), "alloc").init_with_call_uuid(
+      uuid,
+      muted=false,
     ),
     "CXSetMutedCallAction",
   )
@@ -179,9 +182,9 @@ test "CXTransaction collects actions" {
 test "CXStartCallAction NSSecureCoding round-trip" {
   let uuid = need(@Foundation.NSUUID::random(), "uuid")
   let start = need(
-    need(@CallKit.CXStartCallAction::alloc(), "alloc").init_with_call_uuid_handle(
+    need(@CallKit.CXStartCallAction::alloc(), "alloc").init_with_call_uuid(
       uuid,
-      handle(@CallKit.CXHandleTypePhoneNumber, "+15555550123"),
+      handle=handle(@CallKit.CXHandleTypePhoneNumber, "+15555550123"),
     ),
     "CXStartCallAction",
   )
@@ -190,9 +193,9 @@ test "CXStartCallAction NSSecureCoding round-trip" {
       start.as_nsobject(),
       true,
     )
-  let obj = @Foundation.NSKeyedUnarchiver::unarchived_object_of_class_from_data(
+  let obj = @Foundation.NSKeyedUnarchiver::unarchived_object_of_class(
       @CallKit.CXStartCallAction::class(),
-      data,
+      from_data=data,
     )
   let back : @CallKit.CXStartCallAction = need(
     @Objc2Runtime.cast(obj),

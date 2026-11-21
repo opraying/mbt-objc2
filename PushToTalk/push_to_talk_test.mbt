@@ -34,7 +34,7 @@ test "PTChannelDescriptor and PTParticipant initWithName:image: (iOS)" {
     return
   }
   let desc = need(
-    need(@PushToTalk.PTChannelDescriptor::alloc(), "alloc").init_with_name_image(
+    need(@PushToTalk.PTChannelDescriptor::alloc(), "alloc").init_with_name(
       @Foundation.NSString::of("Ops channel"),
     ),
     "PTChannelDescriptor init",
@@ -42,7 +42,7 @@ test "PTChannelDescriptor and PTParticipant initWithName:image: (iOS)" {
   assert_eq(need(desc.name(), "name").to_str(), "Ops channel")
   assert_true(desc.image() is None)
   let who = need(
-    need(@PushToTalk.PTParticipant::alloc(), "alloc").init_with_name_image(
+    need(@PushToTalk.PTParticipant::alloc(), "alloc").init_with_name(
       @Foundation.NSString::of("Dispatcher"),
     ),
     "PTParticipant init",
@@ -61,7 +61,7 @@ test "PTPushResult factories and error domains (iOS)" {
     "leaveChannelPushResult",
   )
   let who = need(
-    need(@PushToTalk.PTParticipant::alloc(), "alloc").init_with_name_image(
+    need(@PushToTalk.PTParticipant::alloc(), "alloc").init_with_name(
       @Foundation.NSString::of("Remote"),
     ),
     "PTParticipant init",

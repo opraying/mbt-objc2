@@ -47,9 +47,9 @@ test "PGDisplayDescriptor name and size" {
 ///|
 test "PGDisplayMode size and refresh rate" {
   let mode = need(
-    need(@ParavirtualizedGraphics.PGDisplayMode::alloc(), "alloc").init_with_size_in_pixels_refresh_rate_in_hz(
+    need(@ParavirtualizedGraphics.PGDisplayMode::alloc(), "alloc").init_with_size_in_pixels(
       (1920, 1080),
-      60.0,
+      refresh_rate_in_hz=60.0,
     ),
     "initWithSizeInPixels:refreshRateInHz:",
   )

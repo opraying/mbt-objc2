@@ -30,9 +30,9 @@ test "MLMultiArray 2x3 Double and Float32 indexed and keyed subscripts" {
   let shape = @Foundation.NSArrayOf::from_array([d0, d1])
 
   let raw = need(@CoreML.MLMultiArray::alloc(), "MLMultiArray alloc")
-  let arr = raw.init_with_shape_data_type(
+  let arr = raw.init_with_shape(
       shape,
-      @CoreML.MLMultiArrayDataTypeDouble,
+      data_type=@CoreML.MLMultiArrayDataTypeDouble,
     )
 
   assert_eq(arr.count(), 6L)
@@ -137,7 +137,7 @@ test "MLModel load_contents_of_url_configuration_async and compile_model_at_url_
       "bad_url",
     )
     let cfg = need(@CoreML.MLModelConfiguration::new(), "MLModelConfiguration")
-    try @CoreML.MLModel::load_contents_of_url_configuration_async(bad_url, cfg) catch {
+    try @CoreML.MLModel::load_contents_of_url_async(bad_url, configuration=cfg) catch {
       @Objc2Runtime.Failed(raw_err) => {
         let err = @Foundation.NSError::from_runtime(raw_err)
         assert_true(err.domain_str().length() > 0)

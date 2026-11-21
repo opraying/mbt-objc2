@@ -82,7 +82,7 @@ fn port_sample_mut_dict() -> @Foundation.NSMutableDictionary {
 
 ///|
 fn port_value(bytes : Bytes, encoding : String) -> @Foundation.NSValue {
-  need(@Foundation.NSValue::value_with_bytes_obj_c_type(bytes, encoding), "value")
+  need(@Foundation.NSValue::value_with_bytes(bytes, obj_c_type=encoding), "value")
 }
 
 ///|

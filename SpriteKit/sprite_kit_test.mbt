@@ -78,7 +78,7 @@ test "SKSpriteNode size and SKAction sequence duration" {
   assert_eq(sprite.anchor_point(), @CoreFoundation.CGPoint::new(0.5, 0.5))
 
   let move_act = need(
-    @SpriteKit.SKAction::move_by_x_y_duration(10.0, 20.0, 0.5),
+    @SpriteKit.SKAction::move_by_x(10.0, y=20.0, duration=0.5),
     "moveByX:y:duration:",
   )
   let wait_act = need(

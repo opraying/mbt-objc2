@@ -8,7 +8,7 @@ pub fn[N : ToNSString, S : ToNSString] NSException::new(
   name : N,
   reason : S,
 ) -> NSException? {
-  NSException::exception_with_name_reason_user_info(
+  NSException::exception_with_name(
     name,
     reason=reason.to_nsstring(),
   )

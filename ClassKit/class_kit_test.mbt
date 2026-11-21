@@ -23,10 +23,10 @@ fn ns(s : String) -> @Foundation.NSString {
 ///|
 fn context(type_ : Int64, id : String, title : String) -> @ClassKit.CLSContext {
   need(
-    need(@ClassKit.CLSContext::alloc(), "alloc").init_with_type_identifier_title(
+    need(@ClassKit.CLSContext::alloc(), "alloc").init_with_type(
       type_,
-      ns(id),
-      ns(title),
+      identifier=ns(id),
+      title=ns(title),
     ),
     "CLSContext \{id}",
   )
@@ -92,7 +92,7 @@ test "CLSContext activity and progress capabilities" {
   // asserted here.
 
   let cap = need(
-    need(@ClassKit.CLSProgressReportingCapability::alloc(), "alloc").init_with_kind_details(
+    need(@ClassKit.CLSProgressReportingCapability::alloc(), "alloc").init_with_kind(
       @ClassKit.CLSProgressReportingCapabilityKindScore,
       details=ns("out of 10"),
     ),
@@ -110,11 +110,11 @@ test "CLSContext activity and progress capabilities" {
 ///|
 test "CLSScoreItem, CLSBinaryItem, CLSQuantityItem" {
   let score = need(
-    need(@ClassKit.CLSScoreItem::alloc(), "alloc").init_with_identifier_title_score_max_score(
+    need(@ClassKit.CLSScoreItem::alloc(), "alloc").init_with_identifier(
       ns("score"),
-      ns("Total"),
-      7.0,
-      10.0,
+      title=ns("Total"),
+      score=7.0,
+      max_score=10.0,
     ),
     "CLSScoreItem",
   )
@@ -129,10 +129,10 @@ test "CLSScoreItem, CLSBinaryItem, CLSQuantityItem" {
   assert_eq(need(score.as_clsactivityitem().title(), "title").to_str(), "Total")
 
   let bin = need(
-    need(@ClassKit.CLSBinaryItem::alloc(), "alloc").init_with_identifier_title_type(
+    need(@ClassKit.CLSBinaryItem::alloc(), "alloc").init_with_identifier(
       ns("passed"),
-      ns("Passed"),
-      @ClassKit.CLSBinaryValueTypePassFail,
+      title=ns("Passed"),
+      type_=@ClassKit.CLSBinaryValueTypePassFail,
     ),
     "CLSBinaryItem",
   )
@@ -141,9 +141,9 @@ test "CLSScoreItem, CLSBinaryItem, CLSQuantityItem" {
   assert_true(bin.value())
 
   let qty = need(
-    need(@ClassKit.CLSQuantityItem::alloc(), "alloc").init_with_identifier_title(
+    need(@ClassKit.CLSQuantityItem::alloc(), "alloc").init_with_identifier(
       ns("hints"),
-      ns("Hints used"),
+      title=ns("Hints used"),
     ),
     "CLSQuantityItem",
   )

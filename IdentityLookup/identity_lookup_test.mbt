@@ -62,9 +62,9 @@ test "ILClassificationResponse action, userString, userInfo" {
   resp.set_user_string(Some(@Foundation.NSString::of("spam: lottery")))
   assert_eq(need(resp.user_string(), "userString").to_str(), "spam: lottery")
   let info = need(
-    @Foundation.NSDictionary::dictionary_with_object_for_key(
+    @Foundation.NSDictionary::dictionary_with_object(
       num(7L).as_nsobject(),
-      @Foundation.NSString::of("score").as_nsobject(),
+      for_key=@Foundation.NSString::of("score").as_nsobject(),
     ),
     "NSDictionary",
   )

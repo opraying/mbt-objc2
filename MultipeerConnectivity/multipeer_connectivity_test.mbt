@@ -52,8 +52,9 @@ test "MCPeerID display name and NSSecureCoding round-trip" {
   )
   let cls = need(@MultipeerConnectivity.MCPeerID::static_class(), "class")
   let back = @MultipeerConnectivity.MCPeerID::from_object(
-    @Foundation.NSKeyedUnarchiver::unarchived_object_of_class_from_data(
-      cls, data,
+    @Foundation.NSKeyedUnarchiver::unarchived_object_of_class(
+      cls,
+      from_data=data,
     ).as_object(),
   )
   assert_eq(need(back.display_name(), "displayName").to_str(), "Alice")
@@ -64,10 +65,10 @@ test "MCPeerID display name and NSSecureCoding round-trip" {
 test "MCSession configuration and sendData without connection" {
   let me = peer("Me")
   let session = need(
-    need(@MultipeerConnectivity.MCSession::alloc(), "alloc").init_with_peer_security_identity_encryption_preference(
+    need(@MultipeerConnectivity.MCSession::alloc(), "alloc").init_with_peer_security_identity(
       me,
       None,
-      @MultipeerConnectivity.MCEncryptionRequired,
+      encryption_preference=@MultipeerConnectivity.MCEncryptionRequired,
     ),
     "MCSession",
   )
@@ -77,10 +78,10 @@ test "MCSession configuration and sendData without connection" {
   assert_true(session.security_identity() is None)
   let payload = need(@Foundation.NSData::from_bytes(b"hi"), "NSData")
   try
-    session.send_data_to_peers_with_mode(
+    session.send_data(
       payload,
-      @Foundation.NSArrayOf::from_array([peer("Stranger")]),
-      @MultipeerConnectivity.MCSessionSendDataReliable,
+      to_peers=@Foundation.NSArrayOf::from_array([peer("Stranger")]),
+      with_mode=@MultipeerConnectivity.MCSessionSendDataReliable,
     )
   catch {
     @Objc2Runtime.Failed(_) as e => {
@@ -98,10 +99,10 @@ test "MCNearbyServiceAdvertiser / Browser configuration (not started)" {
   let me = peer("Host")
   let info = @Foundation.NSDictionaryOf::from_pairs([(ns("k"), ns("v"))])
   let adv = need(
-    need(@MultipeerConnectivity.MCNearbyServiceAdvertiser::alloc(), "alloc").init_with_peer_discovery_info_service_type(
+    need(@MultipeerConnectivity.MCNearbyServiceAdvertiser::alloc(), "alloc").init_with_peer(
       me,
-      Some(info),
-      ns("objc2-test"),
+      discovery_info=Some(info),
+      service_type=ns("objc2-test"),
     ),
     "advertiser",
   )
@@ -109,9 +110,9 @@ test "MCNearbyServiceAdvertiser / Browser configuration (not started)" {
   assert_eq(need(adv.discovery_info(), "discoveryInfo").count(), 1UL)
   assert_true(need(adv.my_peer_id(), "myPeerID").as_object() == me.as_object())
   let browser = need(
-    need(@MultipeerConnectivity.MCNearbyServiceBrowser::alloc(), "alloc").init_with_peer_service_type(
+    need(@MultipeerConnectivity.MCNearbyServiceBrowser::alloc(), "alloc").init_with_peer(
       me,
-      ns("objc2-test"),
+      service_type=ns("objc2-test"),
     ),
     "browser",
   )

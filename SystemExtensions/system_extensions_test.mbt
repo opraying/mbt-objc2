@@ -54,15 +54,15 @@ test "OSSystemExtensionRequest factories keep the identifier" {
   let q = main_dispatch_queue()
   let id = @Foundation.NSString::of("com.example.objc2.extension")
   let act = need(
-    @SystemExtensions.OSSystemExtensionRequest::activation_request_for_extension_queue(id, q),
+    @SystemExtensions.OSSystemExtensionRequest::activation_request_for_extension(id, queue=q),
     "activation",
   )
   let deact = need(
-    @SystemExtensions.OSSystemExtensionRequest::deactivation_request_for_extension_queue(id, q),
+    @SystemExtensions.OSSystemExtensionRequest::deactivation_request_for_extension(id, queue=q),
     "deactivation",
   )
   let props = need(
-    @SystemExtensions.OSSystemExtensionRequest::properties_request_for_extension_queue(id, q),
+    @SystemExtensions.OSSystemExtensionRequest::properties_request_for_extension(id, queue=q),
     "properties",
   )
   for r in [act, deact, props] {

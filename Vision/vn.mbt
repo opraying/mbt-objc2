@@ -10,7 +10,7 @@ pub fn VNImageRequestHandler::from_data(
   let opts = @Foundation.NSDictionary::of_pairs(empty_opts)
   match VNImageRequestHandler::alloc() {
     None => None
-    Some(h) => h.init_with_data_options(data, opts)
+    Some(h) => h.init_with_data(data, options=opts)
   }
 }
 
@@ -23,7 +23,7 @@ pub fn VNImageRequestHandler::from_cg_image(
   let opts = @Foundation.NSDictionary::of_pairs(empty_opts)
   match VNImageRequestHandler::alloc() {
     None => None
-    Some(h) => h.init_with_cg_image_options(image, opts)
+    Some(h) => h.init_with_cg_image(image, options=opts)
   }
 }
 

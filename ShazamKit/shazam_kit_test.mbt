@@ -30,14 +30,15 @@ fn silence_signature(
   )
   let frames = 48000U * seconds.reinterpret_as_uint()
   let buf = need(
-    need(@AVFAudio.AVAudioPCMBuffer::alloc(), "alloc").init_with_pcm_format_frame_capacity(
-      format, frames,
+    need(@AVFAudio.AVAudioPCMBuffer::alloc(), "alloc").init_with_pcm_format(
+      format,
+      frame_capacity=frames,
     ),
     "AVAudioPCMBuffer",
   )
   buf.set_frame_length(frames)
   let gen = need(@ShazamKit.SHSignatureGenerator::new(), "SHSignatureGenerator")
-  gen.append_buffer_at_time(@AVFAudio.AVAudioPCMBuffer::from_object(buf.as_object()))
+  gen.append_buffer(@AVFAudio.AVAudioPCMBuffer::from_object(buf.as_object()))
   need(gen.signature(), "signature")
 }
 
@@ -111,9 +112,9 @@ test "SHMediaItem properties" {
 test "SHCustomCatalog add, data round-trip, write and reload" {
   let catalog = need(@ShazamKit.SHCustomCatalog::new(), "SHCustomCatalog")
   let sig = silence_signature(4)
-  catalog.add_reference_signature_representing_media_items(
+  catalog.add_reference_signature(
     sig,
-    @Foundation.NSArrayOf::from_array([media_item("Moon Song", "The Bits")]),
+    representing_media_items=@Foundation.NSArrayOf::from_array([media_item("Moon Song", "The Bits")]),
   )
   let data = need(catalog.data_representation(), "dataRepresentation")
   assert_true(data.len() > 0L)
@@ -134,7 +135,7 @@ test "SHCustomCatalog add, data round-trip, write and reload" {
 
 ///|
 test "SHRange and error codes" {
-  let r = need(@ShazamKit.SHRange::range_with_lower_bound_upper_bound(1.5, 4.25), "SHRange")
+  let r = need(@ShazamKit.SHRange::range_with_lower_bound(1.5, upper_bound=4.25), "SHRange")
   assert_eq(r.lower_bound(), 1.5)
   assert_eq(r.upper_bound(), 4.25)
   assert_eq(@ShazamKit.SHErrorCodeInvalidAudioFormat, 100L)

@@ -9,8 +9,11 @@ pub fn SCNBox::box(
   length : Double,
   chamfer_radius? : Double = 0.0,
 ) -> SCNBox? {
-  SCNBox::box_with_width_height_length_chamfer_radius(
-    width, height, length, chamfer_radius,
+  SCNBox::box_with_width(
+    width,
+    height=height,
+    length=length,
+    chamfer_radius=chamfer_radius,
   )
 }
 
@@ -21,9 +24,9 @@ pub fn SCNNode::named(
   name : String,
   recursively? : Bool = true,
 ) -> SCNNode? {
-  self.child_node_with_name_recursively(
+  self.child_node_with_name(
     @Foundation.NSString::of(name),
-    recursively,
+    recursively=recursively,
   )
 }
 

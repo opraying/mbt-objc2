@@ -1041,6 +1041,27 @@ Run by `translate_unit` on the finished package text, before
   package (`Cls::init_…(objc2_allocated, …)` from `new_with_…`, `_raw`
   forwarding) are rewritten to `p?=arg` / `p=arg`. `rewrite_nsstring_params`
   and `rewrite_cftype_params` skip `p? :` parameters.
+- `add_labelled_forms` (`idiom_labels.mbt`, fourth): Swift-style argument
+  labels. The class emitter records `Type::method` → selector
+  (`active_method_selectors`, reset per unit; `rename_method_tokens` keeps it
+  in step with the renames above). For a method with ≥ 2 non-receiver
+  arguments whose selector pieces match them one to one (a trailing `error:`
+  piece and the closure piece of `_async` dropped), the base is the first k
+  pieces and the rest label their arguments: `p : T` → `label~ : T`,
+  `p? : T` → `label? : T` (body re-binds `let p = label`; keywords get
+  `_`: `defer_`). `new_with_…` follows its `init…` (`new_with_content_rect`),
+  `_raw` / `_async` follow their main method. Round k = 1, 2, 3; a base
+  must be free in the generated and hand-written code; methods sharing a
+  base: the one whose labels extend all others' with optional extras owns it
+  (the others keep their names), else the single one with the fewest
+  labels (the others retry with k + 1); a tie keeps every long name. The
+  long name stays one release as a `#deprecated` wrapper
+  (`DEPRECATED_LONG_NAMES`); calls in the package are rewritten to labels.
+  Tests: `idiom_labels_wbtest.mbt`. `EMIT_SCHEMA` `107`–`113`. Whole
+  tree (326k `Type::` methods): 24924 relabelled; names > 40 chars 38818 →
+  27400 (15361 of the rest have ≤ 1 argument). The wrappers cost +6.4 %
+  generated size (176.4 → 187.5 MB) and +6 % cold `moon check` user time
+  (90.1 → 95.8 s); without them the pass is size / time neutral.
 - Tests: `idiom_error_wbtest.mbt`. `EMIT_SCHEMA` `99`–`106`. Whole tree
   (349k `pub fn`): raising `…_error` names 1432 → 70, `T? raise` sync methods
   878 → 0 (8 CF receiver methods keep `T?`), completion-suffixed names 3650 →

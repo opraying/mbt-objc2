@@ -23,7 +23,7 @@ test "PHFetchOptions predicate, sort, limits, flags" {
     @Photos.PHAsset::is_subclass_of_class(@Foundation.NSObject::class_cls()),
   )
   let pred = need(
-    @Foundation.NSPredicate::predicate_with_format_argument_array(
+    @Foundation.NSPredicate::predicate_with_format(
       @Foundation.NSString::of("mediaType == 1"),
     ),
     "NSPredicate",
@@ -34,9 +34,9 @@ test "PHFetchOptions predicate, sort, limits, flags" {
     "mediaType == 1",
   )
   let sort = need(
-    @Foundation.NSSortDescriptor::sort_descriptor_with_key_ascending(
+    @Foundation.NSSortDescriptor::sort_descriptor_with_key(
       Some(@Foundation.NSString::of("creationDate")),
-      false,
+      ascending=false,
     ),
     "NSSortDescriptor",
   )
@@ -120,10 +120,10 @@ test "PHAssetResourceCreationOptions filename and UTType" {
 ///|
 test "PHAdjustmentData round-trip" {
   let adj = need(
-    need(@Photos.PHAdjustmentData::alloc(), "alloc").init_with_format_identifier_format_version_data(
+    need(@Photos.PHAdjustmentData::alloc(), "alloc").init_with_format_identifier(
       @Foundation.NSString::of("com.example.filter"),
-      @Foundation.NSString::of("1.2"),
-      need(@Foundation.NSData::from_bytes(b"{\"exposure\":0.5}"), "data"),
+      format_version=@Foundation.NSString::of("1.2"),
+      data=need(@Foundation.NSData::from_bytes(b"{\"exposure\":0.5}"), "data"),
     ),
     "PHAdjustmentData",
   )

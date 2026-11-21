@@ -85,9 +85,9 @@ test "TVPlaybackCustomEventUserInfo properties and return flag" {
     "properties",
   )
   let info = need(
-    need(@TVMLKit.TVPlaybackCustomEventUserInfo::alloc(), "alloc").init_with_properties_expects_return_value(
+    need(@TVMLKit.TVPlaybackCustomEventUserInfo::alloc(), "alloc").init_with_properties(
       Some(props),
-      true,
+      expects_return_value=true,
     ),
     "TVPlaybackCustomEventUserInfo",
   )

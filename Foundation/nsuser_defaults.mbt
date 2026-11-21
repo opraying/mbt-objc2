@@ -23,9 +23,9 @@ pub fn NSUserDefaults::set_string(
   value : String,
   key : String,
 ) -> Unit {
-  self.set_object_for_key(
+  self.set_object(
     Some(NSString::of(value).as_nsobject()),
-    NSString::of(key),
+    for_key=NSString::of(key),
   )
 }
 

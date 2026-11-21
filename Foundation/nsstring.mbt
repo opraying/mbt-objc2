@@ -11,10 +11,10 @@ pub fn NSString::from_str(utf8 : Bytes) -> NSString? {
   match NSString::alloc() {
     None => None
     Some(s) =>
-      s.init_with_bytes_length_encoding(
+      s.init_with_bytes(
         utf8,
-        utf8.length().to_uint64(),
-        NSStringEncoding(NSUTF8StringEncoding),
+        length=utf8.length().to_uint64(),
+        encoding=NSStringEncoding(NSUTF8StringEncoding),
       )
   }
 }

@@ -29,9 +29,9 @@ fn data(b : Bytes) -> @Foundation.NSData {
 ///|
 test "NSFileProviderItemVersion content and metadata versions" {
   let ver = need(
-    need(@FileProvider.NSFileProviderItemVersion::alloc(), "alloc").init_with_content_version_metadata_version(
+    need(@FileProvider.NSFileProviderItemVersion::alloc(), "alloc").init_with_content_version(
       data(b"c-1"),
-      data(b"m-7"),
+      metadata_version=data(b"m-7"),
     ),
     "initWithContentVersion:metadataVersion:",
   )
@@ -52,9 +52,9 @@ test "NSFileProviderItemVersion content and metadata versions" {
 ///|
 test "NSFileProviderDomain properties" {
   let domain = need(
-    need(@FileProvider.NSFileProviderDomain::alloc(), "alloc").init_with_identifier_display_name(
+    need(@FileProvider.NSFileProviderDomain::alloc(), "alloc").init_with_identifier(
       ns("com.example.objc2.domain"),
-      ns("Objc2 Test Domain"),
+      display_name=ns("Objc2 Test Domain"),
     ),
     "initWithIdentifier:displayName:",
   )
@@ -83,9 +83,9 @@ test "NSFileProviderDomain properties" {
 test "NSFileProviderDomain macOS-only knobs" {
   // testingModes / supportsSyncingTrash are macOS API; probe the selector.
   let domain = need(
-    need(@FileProvider.NSFileProviderDomain::alloc(), "alloc").init_with_identifier_display_name(
+    need(@FileProvider.NSFileProviderDomain::alloc(), "alloc").init_with_identifier(
       ns("com.example.objc2.knobs"),
-      ns("Knobs"),
+      display_name=ns("Knobs"),
     ),
     "domain",
   )
@@ -119,9 +119,9 @@ test "NSFileProviderKnownFolderLocations" {
     "root id",
   )
   let desktop = need(
-    need(@FileProvider.NSFileProviderKnownFolderLocation::alloc(), "alloc").init_with_parent_item_identifier_filename(
+    need(@FileProvider.NSFileProviderKnownFolderLocation::alloc(), "alloc").init_with_parent_item_identifier(
       root,
-      ns("Desktop"),
+      filename=ns("Desktop"),
     ),
     "desktop location",
   )

@@ -50,7 +50,7 @@ test "EKRecurrenceEnd, EKRecurrenceDayOfWeek, and EKRecurrenceRule round-trip" {
     "EKRecurrenceRule::alloc",
   )
   let rule = need(
-    rule_alloc.init_recurrence_with_frequency_interval_end(1L, 2L, end=end_count),
+    rule_alloc.init_recurrence_with_frequency(1L, interval=2L, end=end_count),
     "init_recurrence_with_frequency_interval_end",
   )
   assert_eq(rule.frequency(), 1L)
@@ -104,9 +104,9 @@ test "EKVirtualConferenceDescriptor, URLDescriptor, RoomTypeDescriptor, and auth
   )
   let room_id = @Foundation.NSString::of("room-main")
   let room = need(
-    room_alloc.init_with_title_identifier(
+    room_alloc.init_with_title(
       @Foundation.NSString::of("Main Conference Room"),
-      room_id,
+      identifier=room_id,
     ),
     "init_with_title_identifier",
   )
@@ -128,9 +128,9 @@ test "EKVirtualConferenceDescriptor, URLDescriptor, RoomTypeDescriptor, and auth
     "EKVirtualConferenceURLDescriptor::alloc",
   )
   let url_desc = need(
-    url_desc_alloc.init_with_title_url(
+    url_desc_alloc.init_with_title(
       Some(@Foundation.NSString::of("Join Video Call")),
-      url,
+      url=url,
     ),
     "init_with_title_url",
   )
@@ -145,9 +145,9 @@ test "EKVirtualConferenceDescriptor, URLDescriptor, RoomTypeDescriptor, and auth
     "EKVirtualConferenceDescriptor::alloc",
   )
   let conf = need(
-    conf_alloc.init_with_title_url_descriptors_conference_details(
+    conf_alloc.init_with_title(
       Some(@Foundation.NSString::of("Team Sync")),
-      @Foundation.NSArrayOf::from_array([url_desc]),
+      url_descriptors=@Foundation.NSArrayOf::from_array([url_desc]),
       conference_details=@Foundation.NSString::of("Dial-in passcode: 1234"),
     ),
     "init_with_title_url_descriptors_conference_details",

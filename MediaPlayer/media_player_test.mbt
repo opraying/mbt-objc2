@@ -122,12 +122,12 @@ test "MPNowPlayingInfoLanguageOption and group" {
     "characteristic",
   )
   let english = need(
-    need(@MediaPlayer.MPNowPlayingInfoLanguageOption::alloc(), "alloc").init_with_type_language_tag_characteristics_display_name_identifier(
+    need(@MediaPlayer.MPNowPlayingInfoLanguageOption::alloc(), "alloc").init_with_type(
       @MediaPlayer.MPNowPlayingInfoLanguageOptionTypeAudible,
-      ns("en"),
-      Some(@Foundation.NSArrayOf::from_array([characteristic])),
-      ns("English"),
-      ns("audio-en"),
+      language_tag=ns("en"),
+      characteristics=Some(@Foundation.NSArrayOf::from_array([characteristic])),
+      display_name=ns("English"),
+      identifier=ns("audio-en"),
     ),
     "language option",
   )
@@ -139,10 +139,10 @@ test "MPNowPlayingInfoLanguageOption and group" {
   assert_false(english.is_automatic_legible_language_option())
 
   let group = need(
-    need(@MediaPlayer.MPNowPlayingInfoLanguageOptionGroup::alloc(), "alloc").init_with_language_options_default_language_option_allow_empty_selection(
+    need(@MediaPlayer.MPNowPlayingInfoLanguageOptionGroup::alloc(), "alloc").init_with_language_options(
       @Foundation.NSArrayOf::from_array([english]),
-      Some(english),
-      true,
+      default_language_option=Some(english),
+      allow_empty_selection=true,
     ),
     "group",
   )
@@ -173,9 +173,9 @@ test "MPMediaPropertyPredicate keeps property, value, and comparison" {
   assert_eq(v.to_str(), "Sonata")
   assert_eq(pred.comparison_type(), @MediaPlayer.MPMediaPredicateComparisonContains)
   let eq = need(
-    @MediaPlayer.MPMediaPropertyPredicate::predicate_with_value_for_property(
+    @MediaPlayer.MPMediaPropertyPredicate::predicate_with_value(
       Some(need(@Foundation.NSNumber::number_with_unsigned_long_long(@MediaPlayer.MPMediaType::music().bits().reinterpret_as_uint64()), "music").as_nsobject()),
-      need(@MediaPlayer.mp_media_item_property_media_type(), "media type"),
+      for_property=need(@MediaPlayer.mp_media_item_property_media_type(), "media type"),
     ),
     "eq predicate",
   )

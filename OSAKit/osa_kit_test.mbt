@@ -85,7 +85,7 @@ test "OSAScript handler call with arguments" {
     need(@Foundation.NSAppleEventDescriptor::descriptor_with_int32(2), "2"),
   ])
   let r = need(
-    s.execute_handler_with_name_arguments_error("add", args, err),
+    s.execute_handler_with_name("add", arguments=args, error=err),
     "executeHandlerWithName:",
   )
   assert_eq(r.int32_value(), 42)
@@ -122,17 +122,17 @@ test "OSAScript compiled data round-trip" {
   let err : @Objc2Runtime.Out[@Foundation.NSDictionary] = @Objc2Runtime.Out::new()
   assert_true(s.compile_and_return_error(err))
   let data = need(
-    s.compiled_data_for_type_using_storage_options_error(
+    s.compiled_data_for_type(
       @Foundation.NSString::of("scpt"),
-      @OSAKit.OSAStorageOptions::null(),
-      err,
+      using_storage_options=@OSAKit.OSAStorageOptions::null(),
+      error=err,
     ),
     "compiledDataForType:",
   )
   assert_true(data.len() > 0L)
-  let back = need(@OSAKit.OSAScript::alloc(), "alloc").init_with_compiled_data_from_url_using_storage_options(
+  let back = need(@OSAKit.OSAScript::alloc(), "alloc").init_with_compiled_data_from_url(
     data,
-    storage_options=@OSAKit.OSAStorageOptions::null(),
+    using_storage_options=@OSAKit.OSAStorageOptions::null(),
   )
   assert_true(back.is_compiled())
   assert_eq(need(back.execute_and_return_error(err), "execute").int32_value(), 99)

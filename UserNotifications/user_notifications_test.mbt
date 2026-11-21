@@ -89,9 +89,9 @@ test "UNNotificationAction, UNTextInputNotificationAction, and UNNotificationCat
     "icon_with_system_image_name",
   )
   let act1 = need(
-    @UserNotifications.UNNotificationAction::action_with_identifier_title_options_icon(
+    @UserNotifications.UNNotificationAction::action_with_identifier(
       @Foundation.NSString::of("APPROVE_ACTION"),
-      @Foundation.NSString::of("Approve"),
+      title=@Foundation.NSString::of("Approve"),
       // UNNotificationActionOptionForeground
       options=@Objc2Runtime.Bitflags::new(4L),
       icon~,
@@ -123,11 +123,11 @@ test "UNNotificationAction, UNTextInputNotificationAction, and UNNotificationCat
   )
 
   let cat = need(
-    @UserNotifications.UNNotificationCategory::category_with_identifier_actions_intent_identifiers_hidden_previews_body_placeholder_options(
+    @UserNotifications.UNNotificationCategory::category_with_identifier_actions(
       @Foundation.NSString::of("MESSAGE_CATEGORY"),
       @Foundation.NSArrayOf::from_array([act1, reply_act.as_unnotificationaction()]),
-      @Foundation.NSArrayOf::from_array([@Foundation.NSString::of("INSendMessageIntent")]),
-      @Foundation.NSString::of("New Message"),
+      intent_identifiers=@Foundation.NSArrayOf::from_array([@Foundation.NSString::of("INSendMessageIntent")]),
+      hidden_previews_body_placeholder=@Foundation.NSString::of("New Message"),
       options=@Objc2Runtime.Bitflags::new(1L),
     ),
     "UNNotificationCategory",
@@ -145,9 +145,9 @@ test "UNNotificationAction, UNTextInputNotificationAction, and UNNotificationCat
 ///|
 test "UNTimeIntervalNotificationTrigger, UNCalendarNotificationTrigger, UNNotificationRequest, and attachment error" {
   let trig = need(
-    @UserNotifications.UNTimeIntervalNotificationTrigger::trigger_with_time_interval_repeats(
+    @UserNotifications.UNTimeIntervalNotificationTrigger::trigger_with_time_interval(
       120.0,
-      false,
+      repeats=false,
     ),
     "UNTimeIntervalNotificationTrigger",
   )
@@ -160,9 +160,9 @@ test "UNTimeIntervalNotificationTrigger, UNCalendarNotificationTrigger, UNNotifi
   comps.set_hour(9L)
   comps.set_minute(30L)
   let cal_trig = need(
-    @UserNotifications.UNCalendarNotificationTrigger::trigger_with_date_matching_components_repeats(
+    @UserNotifications.UNCalendarNotificationTrigger::trigger_with_date_matching_components(
       comps,
-      true,
+      repeats=true,
     ),
     "UNCalendarNotificationTrigger",
   )
@@ -177,9 +177,9 @@ test "UNTimeIntervalNotificationTrigger, UNCalendarNotificationTrigger, UNNotifi
   )
   content.set_title("Reminder")
   let req = need(
-    @UserNotifications.UNNotificationRequest::request_with_identifier_content_trigger(
+    @UserNotifications.UNNotificationRequest::request_with_identifier(
       @Foundation.NSString::of("req-001"),
-      content.as_unnotificationcontent(),
+      content=content.as_unnotificationcontent(),
       trigger=trig.as_unnotificationtrigger(),
     ),
     "UNNotificationRequest",
@@ -203,9 +203,9 @@ test "UNTimeIntervalNotificationTrigger, UNCalendarNotificationTrigger, UNNotifi
     "empty NSDictionary",
   )
   try
-    @UserNotifications.UNNotificationAttachment::attachment_with_identifier_url_options(
+    @UserNotifications.UNNotificationAttachment::attachment_with_identifier(
       @Foundation.NSString::of("att-1"),
-      bad_url,
+      url=bad_url,
       options=empty_opts,
     )
   catch {

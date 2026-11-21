@@ -246,6 +246,17 @@ pub fn HeaderIr::emit(
 let active_cf_opaques : Ref[Map[String, Bool]] = { val: Map([]) }
 
 ///|
+/// `Type::method` → Objective-C selector for every emitted method of the
+/// unit being translated (read by `add_labelled_forms`; the rename passes
+/// keep it in step). Cleared by `reset_method_selectors`.
+let active_method_selectors : Ref[Map[String, String]] = { val: Map([]) }
+
+///|
+pub fn reset_method_selectors() -> Unit {
+  active_method_selectors.val = Map([])
+}
+
+///|
 pub fn HeaderIr::emit_with_config(
   self : HeaderIr,
   stub_filename : String,
@@ -361,6 +372,7 @@ pub fn HeaderIr::emit_with_config(
         ),
         used_meth,
       )
+      active_method_selectors.val.set("\{cls.name}::\{meth_name}", meth.selector)
       // Platform-variant methods (see union.mbt) need a C stub so each
       // platform's `.m` branch can carry its own ABI under one signature.
       let forced_c = config.long_tail.contains(item_key(cls.name, meth.selector))

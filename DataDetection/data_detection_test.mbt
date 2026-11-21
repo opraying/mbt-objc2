@@ -37,9 +37,9 @@ fn detect(patterns : Array[@Foundation.NSString]) -> @Foundation.NSDictionary {
         )
         ignore(pb.clear_contents())
         assert_true(
-          pb.set_string_for_type(
+          pb.set_string(
             @Foundation.NSString::of(sample),
-            need(@AppKit.ns_pasteboard_type_string(), "NSPasteboardTypeString"),
+            for_type=need(@AppKit.ns_pasteboard_type_string(), "NSPasteboardTypeString"),
           ),
         ) catch {
           _ => abort("set_string_for_type")

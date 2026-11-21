@@ -30,11 +30,11 @@ test "MDLMesh procedural box and sphere with SIMD args, MDLAsset, and MDLCamera"
 
   // Generate a 2x3x4 box with 1x1x1 segments (exercises simd_float3 + simd_uint3 ABI)
   let box_mesh = need(
-    @ModelIO.MDLMesh::new_box_with_dimensions_segments_geometry_type_inward_normals_allocator(
+    @ModelIO.MDLMesh::new_box_with_dimensions(
       (2.0, 3.0, 4.0),
-      (1, 1, 1),
-      @ModelIO.MDLGeometryTypeTriangles,
-      false,
+      segments=(1, 1, 1),
+      geometry_type=@ModelIO.MDLGeometryTypeTriangles,
+      inward_normals=false,
       allocator=@ModelIO.MDLMeshBufferAllocator::from_object(allocator.as_object()),
     ),
     "MDLMesh box",
@@ -104,11 +104,11 @@ test "MDLVoxelArray voxelizing mesh and MDLVoxelIndex simd_int4 methods" {
     "MDLMeshBufferDataAllocator",
   )
   let box_mesh = need(
-    @ModelIO.MDLMesh::new_box_with_dimensions_segments_geometry_type_inward_normals_allocator(
+    @ModelIO.MDLMesh::new_box_with_dimensions(
       (2.0, 2.0, 2.0),
-      (1, 1, 1),
-      @ModelIO.MDLGeometryTypeTriangles,
-      false,
+      segments=(1, 1, 1),
+      geometry_type=@ModelIO.MDLGeometryTypeTriangles,
+      inward_normals=false,
       allocator=@ModelIO.MDLMeshBufferAllocator::from_object(allocator.as_object()),
     ),
     "MDLMesh box",
@@ -118,7 +118,7 @@ test "MDLVoxelArray voxelizing mesh and MDLVoxelIndex simd_int4 methods" {
   let voxels = need(
     match @ModelIO.MDLVoxelArray::alloc() {
       None => None
-      Some(raw) => raw.init_with_asset_divisions_patch_radius(asset, 4, 0.0)
+      Some(raw) => raw.init_with_asset(asset, divisions=4, patch_radius=0.0)
     },
     "MDLVoxelArray",
   )
@@ -126,12 +126,12 @@ test "MDLVoxelArray voxelizing mesh and MDLVoxelIndex simd_int4 methods" {
   assert_true(initial > 0UL)
   voxels.set_voxel_at_index((10, 11, 12, 0))
   assert_true(
-    voxels.voxel_exists_at_index_allow_any_x_allow_any_y_allow_any_z_allow_any_shell(
+    voxels.voxel_exists_at_index(
       (10, 11, 12, 0),
-      false,
-      false,
-      false,
-      true,
+      allow_any_x=false,
+      allow_any_y=false,
+      allow_any_z=false,
+      allow_any_shell=true,
     ),
   )
 }
@@ -139,11 +139,11 @@ test "MDLVoxelArray voxelizing mesh and MDLVoxelIndex simd_int4 methods" {
 test "MDLMesh boundingBox: struct of simd_float3 fields returned by value" {
   let alloc = need(@ModelIO.MDLMeshBufferDataAllocator::new(), "allocator")
   let mesh = need(
-    @ModelIO.MDLMesh::new_box_with_dimensions_segments_geometry_type_inward_normals_allocator(
+    @ModelIO.MDLMesh::new_box_with_dimensions(
       (2.0, 4.0, 6.0),
-      (1, 1, 1),
-      2L,
-      false,
+      segments=(1, 1, 1),
+      geometry_type=2L,
+      inward_normals=false,
       allocator=@ModelIO.MDLMeshBufferAllocator::from_object(alloc.as_object()),
     ),
     "box",

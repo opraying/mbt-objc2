@@ -38,6 +38,12 @@ pub fn rename_method_tokens(text : String, renames : Map[String, String]) -> Str
   if renames.is_empty() {
     return text
   }
+  for old, new_name in renames {
+    match active_method_selectors.val.get(old) {
+      Some(sel) => active_method_selectors.val.set(new_name, sel)
+      None => ()
+    }
+  }
   let chars = text.to_array()
   let n = chars.length()
   let out = StringBuilder()

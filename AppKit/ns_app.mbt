@@ -20,11 +20,11 @@ pub fn NSWindow::buffered_rect(
     None => return None
   }
   match
-    raw.init_with_content_rect_style_mask_backing_defer(
+    raw.init_with_content_rect(
       content_rect,
-      style_mask,
-      NSBackingStoreBuffered,
-      true,
+      style_mask~,
+      backing=NSBackingStoreBuffered,
+      defer_=true,
     ) {
     None => None
     Some(win) => {
@@ -145,18 +145,18 @@ pub fn app_delegate(
 pub fn NSApplication::stop_and_wake(self : NSApplication) -> Unit {
   self.stop()
   match
-    NSEvent::other_event_with_type_location_modifier_flags_timestamp_window_number_context_subtype_data1_data2(
+    NSEvent::other_event_with_type(
       NSEventTypeApplicationDefined,
-      @CoreFoundation.CGPoint::new(0.0, 0.0),
-      @Objc2Runtime.Bitflags::new(0L),
-      0.0,
-      0L,
-      None,
-      0,
-      0L,
-      0L,
+      location=@CoreFoundation.CGPoint::new(0.0, 0.0),
+      modifier_flags=@Objc2Runtime.Bitflags::new(0L),
+      timestamp=0.0,
+      window_number=0L,
+      context=None,
+      subtype=0,
+      data1=0L,
+      data2=0L,
     ) {
-    Some(event) => self.post_event_at_start(event, true)
+    Some(event) => self.post_event(event, at_start=true)
     None => ()
   }
 }

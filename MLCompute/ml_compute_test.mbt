@@ -40,11 +40,11 @@ test "MLCDevice cpu, MLCActivationLayer ReLU, and MLCGraph nodeWithLayer:source:
   assert_eq(cpu.type_(), 0) // MLCDeviceTypeCPU == 0
 
   let img_desc = need(
-    @MLCompute.MLCTensorDescriptor::descriptor_with_width_height_feature_channel_count_batch_size(
+    @MLCompute.MLCTensorDescriptor::descriptor_with_width(
       8UL,
-      8UL,
-      3UL,
-      1UL,
+      height=8UL,
+      feature_channel_count=3UL,
+      batch_size=1UL,
     ),
     "descriptor_with_width_height_feature_channel_count_batch_size",
   )
@@ -79,10 +79,10 @@ test "MLCTensor fillWithData and MLCTensorData round-trip through tensor.data" {
   ])
   // MLCDataTypeFloat32 == 1; 3.5f is 0x40600000 (little-endian 00 00 60 40).
   let filled = need(
-    @MLCompute.MLCTensor::tensor_with_shape_fill_with_data_data_type(
+    @MLCompute.MLCTensor::tensor_with_shape_fill_with_data(
       shape,
       need(@Foundation.NSNumber::new_f64(3.5), "3.5"),
-      1,
+      data_type=1,
     ),
     "tensor_with_shape_fill_with_data_data_type",
   )
@@ -96,12 +96,12 @@ test "MLCTensor fillWithData and MLCTensorData round-trip through tensor.data" {
   // 1.0f, 2.0f, 3.0f, 4.0f
   let raw = b"\x00\x00\x80\x3f\x00\x00\x00\x40\x00\x00\x40\x40\x00\x00\x80\x40"
   let td = need(
-    @MLCompute.MLCTensorData::data_with_immutable_bytes_no_copy_length(raw, 16UL),
+    @MLCompute.MLCTensorData::data_with_immutable_bytes_no_copy(raw, length=16UL),
     "MLCTensorData",
   )
   assert_eq(td.length(), 16UL)
   let tensor = need(
-    @MLCompute.MLCTensor::tensor_with_shape_data_data_type(shape, td, 1),
+    @MLCompute.MLCTensor::tensor_with_shape_data(shape, td, data_type=1),
     "tensor_with_shape_data_data_type",
   )
   assert_eq(need(tensor.data(), "tensor.data").to_bytes(), raw)

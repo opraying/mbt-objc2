@@ -184,7 +184,7 @@ fn compile_library(
   device : @Metal.MTLDevice,
   source : String,
 ) -> @Metal.MTLLibrary raise @Objc2Runtime.CocoaError {
-  device.new_library_with_source_options(source)
+  device.new_library_with_source(source)
 }
 
 ///|
@@ -296,18 +296,18 @@ fn stop_app() -> Unit {
     Some(app) => {
       app.stop()
       // `stop:` returns from `run` only after another event is dequeued.
-      match @AppKit.NSEvent::other_event_with_type_location_modifier_flags_timestamp_window_number_context_subtype_data1_data2(
+      match @AppKit.NSEvent::other_event_with_type(
         @AppKit.NSEventTypeApplicationDefined,
-        @CoreGraphics.CGPoint::new(0.0, 0.0),
-        @Objc2Runtime.Bitflags::new(0L),
-        0.0,
-        0L,
-        None,
-        0,
-        0L,
-        0L,
+        location=@CoreGraphics.CGPoint::new(0.0, 0.0),
+        modifier_flags=@Objc2Runtime.Bitflags::new(0L),
+        timestamp=0.0,
+        window_number=0L,
+        context=None,
+        subtype=0,
+        data1=0L,
+        data2=0L,
       ) {
-        Some(event) => app.post_event_at_start(event, true)
+        Some(event) => app.post_event(event, at_start=true)
         None => ()
       }
     }
@@ -403,11 +403,11 @@ fn draw(demo : Demo) -> Unit {
     Float::from_double(demo.mode.val.to_double()),
     Float::from_double(aspect),
   ])
-  enc.set_fragment_bytes_length_at_index(uniforms, 16UL, 0UL)
-  enc.draw_primitives_vertex_start_vertex_count(
+  enc.set_fragment_bytes(uniforms, length=16UL, at_index=0UL)
+  enc.draw_primitives_vertex_start(
     @Metal.MTLPrimitiveTypeTriangle,
     0UL,
-    3UL,
+    vertex_count=3UL,
   )
   enc.as_mtlcommandencoder().end_encoding()
   cmd.present_drawable(drawable.as_mtldrawable())
@@ -463,7 +463,7 @@ fn cell_view(
     None => ns("shader")
   }
   let text = names[row.to_int()]
-  let field = match table.make_view_with_identifier_owner(
+  let field = match table.make_view_with_identifier(
     ident,
     owner=@Foundation.NSObject::from_object(me),
   ) {
@@ -627,10 +627,10 @@ fn install_menu(app : @AppKit.NSApplication) -> @AppKit.NSMenu {
   bar.add_item(app_item)
   let menu = expect(@AppKit.NSMenu::new(), "app menu")
   let quit = expect(
-    expect(@AppKit.NSMenuItem::alloc(), "quit item").init_with_title_action_key_equivalent(
+    expect(@AppKit.NSMenuItem::alloc(), "quit item").init_with_title(
       ns("Quit objc2"),
-      Some(@Objc2Runtime.sel_register(b"terminate:")),
-      ns("q"),
+      action=Some(@Objc2Runtime.sel_register(b"terminate:")),
+      key_equivalent=ns("q"),
     ),
     "quit item init",
   )
@@ -803,10 +803,10 @@ fn open_window(gpu : Gpu, budget : Int) -> Chrome {
     None => ()
   }
   let slider = expect(
-    @AppKit.NSSlider::slider_with_value_min_value_max_value_target_action(
+    @AppKit.NSSlider::slider_with_value(
       1.0,
-      0.2,
-      3.0,
+      min_value=0.2,
+      max_value=3.0,
       action=@Objc2Runtime.sel_register(b"speedChanged:"),
     ),
     "slider",
@@ -814,7 +814,7 @@ fn open_window(gpu : Gpu, budget : Int) -> Chrome {
   slider.as_nscontrol().set_continuous(true)
   place(slider.as_nsview(), rect(inner_x, slider_y, inner_w, 24.0), PIN_BOTTOM)
   let animate = expect(
-    @AppKit.NSButton::checkbox_with_title_target_action(
+    @AppKit.NSButton::checkbox_with_title(
       ns("Animate"),
       action=@Objc2Runtime.sel_register(b"animateChanged:"),
     ),
@@ -823,7 +823,7 @@ fn open_window(gpu : Gpu, budget : Int) -> Chrome {
   animate.set_state(1L)
   place(animate.as_nsview(), rect(inner_x, check_y, inner_w, 22.0), PIN_BOTTOM)
   let reset = expect(
-    @AppKit.NSButton::button_with_title_target_action(
+    @AppKit.NSButton::button_with_title(
       ns("Reset time"),
       action=@Objc2Runtime.sel_register(b"resetTime:"),
     ),
@@ -922,7 +922,7 @@ fn wire(chrome : Chrome, controller : @Foundation.NSObject) -> Unit {
   chrome.animate.as_nscontrol().set_target(target)
   chrome.reset.as_nscontrol().set_target(target)
   chrome.demo.table.reload_data()
-  chrome.demo.table.select_row_by_extending_selection(0L, false)
+  chrome.demo.table.select_row(0L, by_extending_selection=false)
   chrome.demo.window.set_initial_first_responder(
     Some(chrome.demo.table.as_nsview()),
   )
@@ -934,18 +934,18 @@ fn wake_app() -> Unit {
   match @AppKit.ns_app() {
     None => ()
     Some(app) =>
-      match @AppKit.NSEvent::other_event_with_type_location_modifier_flags_timestamp_window_number_context_subtype_data1_data2(
+      match @AppKit.NSEvent::other_event_with_type(
         @AppKit.NSEventTypeApplicationDefined,
-        @CoreGraphics.CGPoint::new(0.0, 0.0),
-        @Objc2Runtime.Bitflags::new(0L),
-        0.0,
-        0L,
-        None,
-        0,
-        0L,
-        0L,
+        location=@CoreGraphics.CGPoint::new(0.0, 0.0),
+        modifier_flags=@Objc2Runtime.Bitflags::new(0L),
+        timestamp=0.0,
+        window_number=0L,
+        context=None,
+        subtype=0,
+        data1=0L,
+        data2=0L,
       ) {
-        Some(event) => app.post_event_at_start(event, true)
+        Some(event) => app.post_event(event, at_start=true)
         None => ()
       }
   }
@@ -954,12 +954,12 @@ fn wake_app() -> Unit {
 ///|
 fn schedule_tick(controller : @Objc2Runtime.Object) -> @Foundation.NSTimer {
   let timer = expect(
-    @Foundation.NSTimer::scheduled_timer_with_time_interval_target_selector_user_info_repeats(
+    @Foundation.NSTimer::scheduled_timer_with_time_interval_target(
       1.0 / 60.0,
       @Foundation.NSObject::from_object(controller),
-      @Objc2Runtime.sel_register(b"tick:"),
-      None,
-      true,
+      selector=@Objc2Runtime.sel_register(b"tick:"),
+      user_info=None,
+      repeats=true,
     ),
     "NSTimer",
   )
@@ -967,7 +967,7 @@ fn schedule_tick(controller : @Objc2Runtime.Object) -> @Foundation.NSTimer {
     @Foundation.NSRunLoop::main_run_loop(),
     @Foundation.NSRunLoop::common_modes(),
   ) {
-    (Some(rl), Some(mode)) => rl.add_timer_for_mode(timer, mode)
+    (Some(rl), Some(mode)) => rl.add_timer(timer, for_mode=mode)
     _ => abort("NSRunLoop common modes")
   }
   // The in-flight `nextEvent` wait started before this timer existed.

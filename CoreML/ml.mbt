@@ -46,7 +46,7 @@ pub fn MLMultiArray::with_shape(
   match MLMultiArray::alloc() {
     None => @Objc2Runtime.nil_result(None)
     Some(raw) =>
-      raw.init_with_shape_data_type(ml_i64_nsarray(shape), data_type)
+      raw.init_with_shape(ml_i64_nsarray(shape), data_type=data_type)
   }
 }
 

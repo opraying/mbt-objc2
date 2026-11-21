@@ -72,9 +72,9 @@ test "BAAssetPackManifest initFromData reports NSError without a bundle ID" {
   let json = @Foundation.NSString::of("{\"assetPacks\":[]}")
   let data = need(json.data_using_encoding(4UL), "UTF-8 data")
   try
-    need(@BackgroundAssets.BAAssetPackManifest::alloc(), "alloc").init_from_data_application_group_identifier(
+    need(@BackgroundAssets.BAAssetPackManifest::alloc(), "alloc").init_from_data(
       data,
-      @Foundation.NSString::of("group.dev.objc2.test"),
+      application_group_identifier=@Foundation.NSString::of("group.dev.objc2.test"),
     )
   catch {
     @Objc2Runtime.Failed(raw) => {

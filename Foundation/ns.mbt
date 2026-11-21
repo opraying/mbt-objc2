@@ -56,7 +56,7 @@ pub fn nsobject_hash_of(obj : Object) -> Int64 {
 ///|
 /// `+[NSData dataWithBytes:length:]`. Family Other: +0 then retain. Nil → None.
 pub fn nsdata_from_bytes(bytes : Bytes) -> Object? {
-  match NSData::data_with_bytes_length(bytes, bytes.length().to_uint64()) {
+  match NSData::data_with_bytes(bytes, length=bytes.length().to_uint64()) {
     None => None
     Some(d) => Some(d.as_object())
   }
@@ -163,9 +163,9 @@ pub fn nsmutablearray_add(arr : Object, obj : Object) -> Unit {
 ///|
 /// `+[NSDictionary dictionaryWithObject:forKey:]`. Family Other. Nil → None.
 pub fn nsdictionary_from_pair(value : Object, key : Object) -> Object? {
-  match NSDictionary::dictionary_with_object_for_key(
+  match NSDictionary::dictionary_with_object(
     NSObject::from_object(value),
-    NSObject::from_object(key),
+    for_key=NSObject::from_object(key),
   ) {
     None => None
     Some(d) => Some(d.as_object())

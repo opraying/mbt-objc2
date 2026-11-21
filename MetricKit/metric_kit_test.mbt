@@ -35,9 +35,9 @@ test "MXUnitSignalBars and MXUnitAveragePixelLuminance as NSDimension" {
   let apl = need(@MetricKit.MXUnitAveragePixelLuminance::apl(), "apl")
   assert_eq(need(apl.as_nsdimension().as_nsunit().symbol(), "symbol").to_str(), "apl")
   let m = need(
-    need(@Foundation.NSMeasurement::alloc(), "alloc").init_with_double_value_unit(
+    need(@Foundation.NSMeasurement::alloc(), "alloc").init_with_double_value(
       3.0,
-      @Foundation.NSUnit::from_object(bars.as_nsdimension().as_nsunit().as_object()),
+      unit=@Foundation.NSUnit::from_object(bars.as_nsdimension().as_nsunit().as_object()),
     ),
     "NSMeasurement",
   )

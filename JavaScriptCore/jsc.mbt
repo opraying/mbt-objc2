@@ -20,9 +20,9 @@ pub fn JSContext::set_global(
   name : String,
   value : JSValue,
 ) -> Unit {
-  self.set_object_for_keyed_subscript(
+  self.set_object(
     value.as_nsobject(),
-    @Foundation.NSString::of(name).as_nsobject(),
+    for_keyed_subscript=@Foundation.NSString::of(name).as_nsobject(),
   )
 }
 

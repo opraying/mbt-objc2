@@ -4,13 +4,13 @@
 ///|
 /// `dataWithBytes:length:`. Copies `bytes`.
 pub fn NSData::from_bytes(bytes : Bytes) -> NSData? {
-  NSData::data_with_bytes_length(bytes, bytes.length().to_uint64())
+  NSData::data_with_bytes(bytes, length=bytes.length().to_uint64())
 }
 
 ///|
 /// New mutable data holding a copy of `bytes`. `None` only if allocation fails.
 pub fn NSMutableData::from_bytes(bytes : Bytes) -> NSMutableData? {
-  NSMutableData::data_with_bytes_length(bytes, bytes.length().to_uint64())
+  NSMutableData::data_with_bytes(bytes, length=bytes.length().to_uint64())
 }
 
 ///|

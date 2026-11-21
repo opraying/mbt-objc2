@@ -122,9 +122,9 @@ test "XCTAttachment, XCTIssue, XCTSourceCodeLocation, XCTMeasureOptions" {
   assert_eq(att.lifetime(), @XCTest.XCTAttachmentLifetimeDeleteOnSuccess)
 
   let issue = need(
-    need(@XCTest.XCTIssue::alloc(), "alloc").init_with_type_compact_description(
+    need(@XCTest.XCTIssue::alloc(), "alloc").init_with_type(
       @XCTest.XCTIssueTypeThrownError,
-      ns("boom"),
+      compact_description=ns("boom"),
     ),
     "XCTIssue",
   )
@@ -132,9 +132,9 @@ test "XCTAttachment, XCTIssue, XCTSourceCodeLocation, XCTMeasureOptions" {
   assert_eq(need(issue.compact_description(), "compactDescription").to_str(), "boom")
 
   let loc = need(
-    need(@XCTest.XCTSourceCodeLocation::alloc(), "alloc").init_with_file_path_line_number(
+    need(@XCTest.XCTSourceCodeLocation::alloc(), "alloc").init_with_file_path(
       ns("/tmp/objc2/x_test.mbt"),
-      42L,
+      line_number=42L,
     ),
     "XCTSourceCodeLocation",
   )

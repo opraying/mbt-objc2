@@ -229,7 +229,7 @@ test "stress: real NSURLSession data + file download + NSOperationQueue async" {
     while !dl_ok.val && stress_now_ns() - start < 3_000_000_000UL {
       let rl = @Foundation.NSRunLoop::current_run_loop().unwrap()
       let until = @Foundation.NSDate::date_with_time_interval_since_now(0.01).unwrap()
-      ignore(rl.run_mode_before_date(@Foundation.NSRunLoop::default_mode().unwrap(), until))
+      ignore(rl.run_mode(@Foundation.NSRunLoop::default_mode().unwrap(), before_date=until))
     }
     assert_true(dl_ok.val)
   }

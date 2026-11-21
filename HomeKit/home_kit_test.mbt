@@ -90,7 +90,7 @@ test "HMCalendarEvent and HMSignificantTimeEvent" {
   let offset = need(@Foundation.NSDateComponents::new(), "offset")
   offset.set_minute(-15L)
   let sig = need(
-    need(@HomeKit.HMSignificantTimeEvent::alloc(), "alloc").init_with_significant_event_offset(
+    need(@HomeKit.HMSignificantTimeEvent::alloc(), "alloc").init_with_significant_event(
       sunrise,
       offset=offset,
     ),
@@ -113,9 +113,9 @@ test "HMEventTrigger predicates and HMPresenceEvent" {
   )
   assert_true(need(pred.predicate_format(), "predicateFormat").length() > 0UL)
   let presence = need(
-    need(@HomeKit.HMPresenceEvent::alloc(), "alloc").init_with_presence_event_type_presence_user_type(
+    need(@HomeKit.HMPresenceEvent::alloc(), "alloc").init_with_presence_event_type(
       @HomeKit.HMPresenceEventTypeFirstEntry,
-      @HomeKit.HMPresenceEventUserTypeHomeUsers,
+      presence_user_type=@HomeKit.HMPresenceEventUserTypeHomeUsers,
     ),
     "HMPresenceEvent",
   )

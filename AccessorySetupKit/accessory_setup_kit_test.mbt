@@ -86,7 +86,7 @@ test "ASPropertyCompareString and Wi-Fi Aware matchers" {
   guard has_kit() else { return }
   let alloc = need(@AccessorySetupKit.ASPropertyCompareString::alloc(), "alloc")
   let cmp = need(
-    alloc.init_with_string_compare_options(
+    alloc.init_with_string(
       @Foundation.NSString::of("Acme"),
       compare_options=@Foundation.NSStringCompareOptions::case_insensitive_search(),
     ),

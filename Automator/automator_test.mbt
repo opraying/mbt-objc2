@@ -38,9 +38,9 @@ test "AMWorkflow new has no actions, file URL, or input" {
   assert_eq(input.to_str(), "hello")
   // No such variable in an empty workflow.
   assert_false(
-    wf.set_value_for_variable_with_name(
+    wf.set_value(
       Some(@Foundation.NSString::of("x").as_nsobject()),
-      @Foundation.NSString::of("NoSuchVariable"),
+      for_variable_with_name=@Foundation.NSString::of("NoSuchVariable"),
     ),
   )
   assert_true(

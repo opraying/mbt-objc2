@@ -25,7 +25,7 @@ test "HKUnit algebra and HKQuantity unit conversions & compare" {
     "kg unit",
   )
   let q_2kg = need(
-    @HealthKit.HKQuantity::quantity_with_unit_double_value(kg, 2.5),
+    @HealthKit.HKQuantity::quantity_with_unit(kg, double_value=2.5),
     "2.5 kg",
   )
   assert_true(q_2kg.is_compatible_with_unit(g))
@@ -33,7 +33,7 @@ test "HKUnit algebra and HKQuantity unit conversions & compare" {
   assert_eq(q_2kg.double_value_for_unit(kg), 2.5)
 
   let q_3kg = need(
-    @HealthKit.HKQuantity::quantity_with_unit_double_value(kg, 3.0),
+    @HealthKit.HKQuantity::quantity_with_unit(kg, double_value=3.0),
     "3.0 kg",
   )
   assert_eq(q_2kg.compare(q_3kg), -1L)
@@ -49,7 +49,7 @@ test "HKUnit algebra and HKQuantity unit conversions & compare" {
     "parsed m/s",
   )
   let speed = need(
-    @HealthKit.HKQuantity::quantity_with_unit_double_value(m_per_s, 10.0),
+    @HealthKit.HKQuantity::quantity_with_unit(m_per_s, double_value=10.0),
     "10 m/s",
   )
   assert_true(speed.is_compatible_with_unit(parsed_mps))
@@ -70,7 +70,7 @@ test "HKQuantityType, HKQuantitySample, and AppleWalkingSteadiness bounds" {
   assert_true(qtype.is_compatible_with_unit(pct))
 
   let qty = need(
-    @HealthKit.HKQuantity::quantity_with_unit_double_value(pct, 0.75),
+    @HealthKit.HKQuantity::quantity_with_unit(pct, double_value=0.75),
     "0.75 pct",
   )
   let start = need(
@@ -82,11 +82,11 @@ test "HKQuantityType, HKQuantitySample, and AppleWalkingSteadiness bounds" {
     "end",
   )
   let sample = need(
-    @HealthKit.HKQuantitySample::quantity_sample_with_type_quantity_start_date_end_date(
+    @HealthKit.HKQuantitySample::quantity_sample_with_type(
       qtype,
-      qty,
-      start,
-      end,
+      quantity=qty,
+      start_date=start,
+      end_date=end,
     ),
     "quantity_sample",
   )
@@ -150,18 +150,18 @@ test "HKFHIRVersion and HKAudiogramSensitivityPoint round-trips and error paths"
     "decibel_hearing_level_unit",
   )
   let freq = need(
-    @HealthKit.HKQuantity::quantity_with_unit_double_value(hz, 1000.0),
+    @HealthKit.HKQuantity::quantity_with_unit(hz, double_value=1000.0),
     "1000 Hz",
   )
   let left = need(
-    @HealthKit.HKQuantity::quantity_with_unit_double_value(dbhl, 15.0),
+    @HealthKit.HKQuantity::quantity_with_unit(dbhl, double_value=15.0),
     "15 dBHL",
   )
   let right = need(
-    @HealthKit.HKQuantity::quantity_with_unit_double_value(dbhl, 20.0),
+    @HealthKit.HKQuantity::quantity_with_unit(dbhl, double_value=20.0),
     "20 dBHL",
   )
-  let pt = @HealthKit.HKAudiogramSensitivityPoint::sensitivity_point_with_frequency_left_ear_sensitivity_right_ear_sensitivity(
+  let pt = @HealthKit.HKAudiogramSensitivityPoint::sensitivity_point_with_frequency_left_ear_sensitivity(
       freq,
       left_ear_sensitivity=left,
       right_ear_sensitivity=right,

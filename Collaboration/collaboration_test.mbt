@@ -42,9 +42,9 @@ test "CBIdentityAuthority local has a localized name" {
 ///|
 test "CBUserIdentity uid 0 is root" {
   let root = need(
-    @Collaboration.CBUserIdentity::user_identity_with_posix_uid_authority(
+    @Collaboration.CBUserIdentity::user_identity_with_posix_uid(
       0,
-      local_authority(),
+      authority=local_authority(),
     ),
     "uid 0",
   )
@@ -55,9 +55,9 @@ test "CBUserIdentity uid 0 is root" {
 
   // name lookup gives the same identity
   let by_name = need(
-    @Collaboration.CBIdentity::identity_with_name_authority(
+    @Collaboration.CBIdentity::identity_with_name(
       @Foundation.NSString::of("root"),
-      local_authority(),
+      authority=local_authority(),
     ),
     "identityWithName root",
   )
@@ -68,9 +68,9 @@ test "CBUserIdentity uid 0 is root" {
 
   // UUID string lookup round-trip
   let by_uuid = need(
-    @Collaboration.CBIdentity::identity_with_uuid_string_authority(
+    @Collaboration.CBIdentity::identity_with_uuid_string(
       need(as_id.uuid_string(), "uuid"),
-      local_authority(),
+      authority=local_authority(),
     ),
     "identityWithUUIDString",
   )
@@ -89,25 +89,25 @@ test "CBUserIdentity uid 0 is root" {
 ///|
 test "CBGroupIdentity gid 0 is wheel and contains root" {
   let wheel = need(
-    @Collaboration.CBGroupIdentity::group_identity_with_posix_gid_authority(
+    @Collaboration.CBGroupIdentity::group_identity_with_posix_gid(
       0,
-      local_authority(),
+      authority=local_authority(),
     ),
     "gid 0",
   )
   assert_eq(wheel.posix_gid(), 0)
   assert_eq(need(wheel.as_cbidentity().posix_name(), "posixName").to_str(), "wheel")
   let root = need(
-    @Collaboration.CBUserIdentity::user_identity_with_posix_uid_authority(
+    @Collaboration.CBUserIdentity::user_identity_with_posix_uid(
       0,
-      local_authority(),
+      authority=local_authority(),
     ),
     "uid 0",
   )
   assert_true(root.as_cbidentity().is_member_of_group(wheel))
-  let nobody = @Collaboration.CBIdentity::identity_with_name_authority(
+  let nobody = @Collaboration.CBIdentity::identity_with_name(
     @Foundation.NSString::of("no-such-user-moonbit-objc2"),
-    local_authority(),
+    authority=local_authority(),
   )
   assert_true(nobody is None)
 }

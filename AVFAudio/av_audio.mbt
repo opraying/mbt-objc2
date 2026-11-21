@@ -46,11 +46,11 @@ pub fn AVAudioFormat::with_common_format(
 ) -> AVAudioFormat? {
   match AVAudioFormat::alloc() {
     Some(raw) =>
-      raw.init_with_common_format_sample_rate_channels_interleaved(
+      raw.init_with_common_format_sample_rate_channels(
         common_format,
         sample_rate,
         channels,
-        interleaved,
+        interleaved=interleaved,
       )
     None => None
   }
@@ -65,7 +65,7 @@ pub fn AVAudioPCMBuffer::with_capacity(
 ) -> AVAudioPCMBuffer? {
   match AVAudioPCMBuffer::alloc() {
     Some(raw) =>
-      raw.init_with_pcm_format_frame_capacity(format, frame_capacity)
+      raw.init_with_pcm_format(format, frame_capacity=frame_capacity)
     None => None
   }
 }

@@ -30,7 +30,7 @@ test "NSColor class colors" {
   assert_true(red.as_nsobject().is_equal(red.as_nsobject()))
   assert_false(red.as_nsobject().is_equal(black.as_nsobject()))
   let custom = need(
-    @AppKit.NSColor::color_with_srgb_red_green_blue_alpha(1.0, 0.0, 0.0, 0.5),
+    @AppKit.NSColor::color_with_srgb_red(1.0, green=0.0, blue=0.0, alpha=0.5),
     "sRGB",
   )
   assert_true(custom.alpha_component() == 0.5)
@@ -148,7 +148,7 @@ test "NSButton creation, title, checkbox state, and NSAlert buttons" {
   let target = need(@Foundation.NSObject::new(), "target")
   let action = @Objc2Runtime.sel_register(b"performClick:")
   let checkbox = need(
-    @AppKit.NSButton::checkbox_with_title_target_action(
+    @AppKit.NSButton::checkbox_with_title(
       @Foundation.NSString::of("Enable Logs"),
       target=target,
       action=action,
@@ -210,10 +210,10 @@ test "NSMenu and NSMenuItem hierarchy, separator, and lookup" {
 
   let open_sel = @Objc2Runtime.sel_register(b"openDocument:")
   let item1 = need(
-    menu.add_item_with_title_action_key_equivalent(
+    menu.add_item_with_title(
       @Foundation.NSString::of("Open"),
-      Some(open_sel),
-      @Foundation.NSString::of("o"),
+      action=Some(open_sel),
+      key_equivalent=@Foundation.NSString::of("o"),
     ),
     "Open item",
   )
@@ -226,10 +226,10 @@ test "NSMenu and NSMenuItem hierarchy, separator, and lookup" {
   let item2_raw = need(@AppKit.NSMenuItem::alloc(), "NSMenuItem::alloc")
   let quit_sel = @Objc2Runtime.sel_register(b"terminate:")
   let item2 = need(
-    item2_raw.init_with_title_action_key_equivalent(
+    item2_raw.init_with_title(
       @Foundation.NSString::of("Quit"),
-      Some(quit_sel),
-      @Foundation.NSString::of("q"),
+      action=Some(quit_sel),
+      key_equivalent=@Foundation.NSString::of("q"),
     ),
     "Quit item",
   )
@@ -518,7 +518,7 @@ test "run_async_with_runloop concurrent NSOperationQueue barrier and dynamic NSV
         })
         j = j + 1
       }
-      win.set_frame_display(@CoreFoundation.CGRect::new(0.0, 0.0, 520.0, 320.0), false)
+      win.set_frame(@CoreFoundation.CGRect::new(0.0, 0.0, 520.0, 320.0), display=false)
       win.set_title("Layout Synchronized")
 
       assert_eq(need(win.title(), "win title").to_str(), "Layout Synchronized")
@@ -562,11 +562,11 @@ test "Auto-emitted MainThreadOnly trait (new_on_main, alloc_on_main, mtm) and Bi
     "NSWindow::alloc_on_main",
   )
   let win = need(
-    raw_win.init_with_content_rect_style_mask_backing_defer(
+    raw_win.init_with_content_rect(
       @CoreFoundation.CGRect::new(0.0, 0.0, 200.0, 100.0),
-      style,
-      @AppKit.NSBackingStoreBuffered,
-      true,
+      style_mask=style,
+      backing=@AppKit.NSBackingStoreBuffered,
+      defer_=true,
     ),
     "initWithContentRect",
   )
@@ -610,13 +610,13 @@ test "NSSpellChecker grammar check: NSRange return plus details Out[NSArray]" {
   }
   let tag = @AppKit.NSSpellChecker::unique_spell_document_tag()
   let details : @Objc2Runtime.Out[@Foundation.NSArray] = @Objc2Runtime.Out::new()
-  let range = checker.check_grammar_of_string_starting_at_language_wrap_in_spell_document_with_tag_details(
+  let range = checker.check_grammar_of_string(
     @Foundation.NSString::of("This is fine."),
-    0L,
-    None,
-    false,
-    tag,
-    details,
+    starting_at=0L,
+    language=None,
+    wrap=false,
+    in_spell_document_with_tag=tag,
+    details=details,
   )
   // No grammar issue: NSNotFound location, and details (if any) is empty.
   assert_true(range.location != 0UL || range.length == 0UL)
@@ -647,17 +647,17 @@ test "NSApplication::stop_and_wake returns from run() promptly" {
 /// single `T **` slots are `Ref[Ptr]` (`Objc2Tools/emit_raw_ptr.mbt`).
 test "NSBitmapImageRep pointer-to-pointer arguments" {
   let rep = need(
-    @AppKit.NSBitmapImageRep::new_with_bitmap_data_planes_pixels_wide_pixels_high_bits_per_sample_samples_per_pixel_has_alpha_is_planar_color_space_name_bytes_per_row_bits_per_pixel(
+    @AppKit.NSBitmapImageRep::new_with_bitmap_data_planes(
       Bytes::new(0),
-      4L,
-      4L,
-      8L,
-      4L,
-      true,
-      false,
-      need(@AppKit.ns_device_rgb_color_space(), "NSDeviceRGBColorSpace"),
-      0L,
-      0L,
+      pixels_wide=4L,
+      pixels_high=4L,
+      bits_per_sample=8L,
+      samples_per_pixel=4L,
+      has_alpha=true,
+      is_planar=false,
+      color_space_name=need(@AppKit.ns_device_rgb_color_space(), "NSDeviceRGBColorSpace"),
+      bytes_per_row=0L,
+      bits_per_pixel=0L,
     ),
     "rep",
   )
@@ -670,7 +670,7 @@ test "NSBitmapImageRep pointer-to-pointer arguments" {
   assert_true(addr != 0L)
   let list = Ref(@Objc2Runtime.Ptr::null())
   let count = Ref(0L)
-  @AppKit.NSBitmapImageRep::get_tiff_compression_types_count(list, count)
+  @AppKit.NSBitmapImageRep::get_tiff_compression_types(list, count=count)
   assert_true(count.val > 0L)
   assert_false(list.val.is_null())
 }

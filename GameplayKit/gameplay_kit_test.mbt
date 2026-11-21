@@ -33,9 +33,9 @@ test "GKARC4RandomSource new" {
 ///|
 test "GKQuadtree: SIMD-field struct GKQuad by value both ways" {
   let tree = need(
-    @GameplayKit.GKQuadtree::quadtree_with_bounding_quad_minimum_cell_size(
+    @GameplayKit.GKQuadtree::quadtree_with_bounding_quad(
       (0.0, 0.0, 100.0, 100.0),
-      1.0,
+      minimum_cell_size=1.0,
     ),
     "GKQuadtree",
   )

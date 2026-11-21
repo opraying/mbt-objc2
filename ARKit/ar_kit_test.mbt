@@ -23,9 +23,9 @@ test "ARAnchor is NSObject subclass" {
 ///|
 test "ARAnchor initWithName:transform: round-trips name and simd_float4x4" {
   let anchor = need(
-    need(@ARKit.ARAnchor::alloc(), "alloc").init_with_name_transform(
+    need(@ARKit.ARAnchor::alloc(), "alloc").init_with_name(
       @Foundation.NSString::of("table"),
-      (
+      transform=(
         1.0, 0.0, 0.0, 0.0, 0.0, 1.0, 0.0, 0.0, 0.0, 0.0, 1.0, 0.0, 0.5, -1.25, 2.0,
         1.0,
       ),
@@ -79,9 +79,9 @@ test "ARAnchor initWithName:transform: round-trips name and simd_float4x4" {
 ///|
 test "ARAnchor NSSecureCoding round-trip" {
   let anchor = need(
-    need(@ARKit.ARAnchor::alloc(), "alloc").init_with_name_transform(
+    need(@ARKit.ARAnchor::alloc(), "alloc").init_with_name(
       @Foundation.NSString::of("lamp"),
-      (
+      transform=(
         0.0, 1.0, 0.0, 0.0, -1.0, 0.0, 0.0, 0.0, 0.0, 0.0, 1.0, 0.0, 3.0, 4.0, 5.0,
         1.0,
       ),
@@ -93,9 +93,9 @@ test "ARAnchor NSSecureCoding round-trip" {
       true,
     )
   assert_true(data.length() > 0UL)
-  let obj = @Foundation.NSKeyedUnarchiver::unarchived_object_of_class_from_data(
+  let obj = @Foundation.NSKeyedUnarchiver::unarchived_object_of_class(
       @ARKit.ARAnchor::class(),
-      data,
+      from_data=data,
     )
   let back : @ARKit.ARAnchor = need(@Objc2Runtime.cast(obj), "cast ARAnchor")
   assert_eq(need(back.name(), "name").to_str(), "lamp")

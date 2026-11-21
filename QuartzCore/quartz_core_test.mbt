@@ -113,7 +113,7 @@ test "CALayer tree add / insert / remove" {
   assert_eq(subs.count(), 3UL)
   assert_false(subs.contains_object(b))
   // replaceSublayer:with: keeps the slot.
-  parent.replace_sublayer_with(d, b)
+  parent.replace_sublayer(d, with_=b)
   let subs = need(parent.sublayers(), "sublayers")
   assert_true(layer_at(subs, 2UL) == b)
   assert_true(d.superlayer() is None)
@@ -341,7 +341,7 @@ test "CABasicAnimation key path, values, duration, add / remove" {
   base.set_removed_on_completion(false)
   let layer = need(@QuartzCore.CALayer::new(), "CALayer")
   assert_true(layer.animation_keys() is None)
-  layer.add_animation_for_key(base, key=ns("fade"))
+  layer.add_animation(base, for_key=ns("fade"))
   let keys = need(layer.animation_keys(), "animationKeys")
   assert_eq(keys.count(), 1UL)
   assert_true(
@@ -360,7 +360,7 @@ test "CABasicAnimation key path, values, duration, add / remove" {
     1.0,
   )
   assert_true(layer.animation_for_key(ns("missing")) is None)
-  layer.add_animation_for_key(base, key=ns("second"))
+  layer.add_animation(base, for_key=ns("second"))
   assert_eq(need(layer.animation_keys(), "keys").count(), 2UL)
   layer.remove_animation_for_key(ns("second"))
   assert_eq(need(layer.animation_keys(), "keys").count(), 1UL)
@@ -373,7 +373,7 @@ test "CABasicAnimation key path, values, duration, add / remove" {
 /// Two little-endian float32s, as `getControlPointAtIndex:values:` writes.
 fn control_point(f : @QuartzCore.CAMediaTimingFunction, i : UInt64) -> Bytes {
   let buf = Bytes::make(8, b'\xFF')
-  f.get_control_point_at_index_values(i, buf)
+  f.get_control_point_at_index(i, values=buf)
   buf
 }
 

@@ -30,11 +30,11 @@ fn ns(s : String) -> @Foundation.NSString {
 fn new_device() -> @DeviceDiscoveryExtension.DDDevice {
   let alloc = need(@DeviceDiscoveryExtension.DDDevice::alloc(), "DDDevice::alloc")
   need(
-    alloc.init_with_display_name_category_protocol_type_identifier(
+    alloc.init_with_display_name(
       ns("Living Room TV"),
-      @DeviceDiscoveryExtension.DDDeviceCategoryTV,
-      need(@UniformTypeIdentifiers.ut_type_data(), "UTTypeData"),
-      ns("dev-0001"),
+      category=@DeviceDiscoveryExtension.DDDeviceCategoryTV,
+      protocol_type=need(@UniformTypeIdentifiers.ut_type_data(), "UTTypeData"),
+      identifier=ns("dev-0001"),
     ),
     "initWithDisplayName:category:protocolType:identifier:",
   )
@@ -125,9 +125,9 @@ test "DDDeviceEvent wraps type and device" {
   let d = new_device()
   let alloc = need(@DeviceDiscoveryExtension.DDDeviceEvent::alloc(), "DDDeviceEvent::alloc")
   let ev = need(
-    alloc.init_with_event_type_device(
+    alloc.init_with_event_type(
       @DeviceDiscoveryExtension.DDEventTypeDeviceChanged,
-      d,
+      device=d,
     ),
     "initWithEventType:device:",
   )

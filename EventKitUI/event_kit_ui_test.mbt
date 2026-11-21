@@ -84,10 +84,10 @@ test "EKCalendarChooser selection style and buttons round-trip" {
   let store = need(@EventKit.EKEventStore::new(), "EKEventStore")
   let chooser = @EventKitUI.EKCalendarChooser::from_object(
     need(
-      need(@EventKitUI.EKCalendarChooser::alloc_on_main(mtm), "alloc").init_with_selection_style_display_style_event_store(
+      need(@EventKitUI.EKCalendarChooser::alloc_on_main(mtm), "alloc").init_with_selection_style(
         @EventKitUI.EKCalendarChooserSelectionStyleMultiple,
-        @EventKitUI.EKCalendarChooserDisplayWritableCalendarsOnly,
-        store,
+        display_style=@EventKitUI.EKCalendarChooserDisplayWritableCalendarsOnly,
+        event_store=store,
       ),
       "initWithSelectionStyle:displayStyle:eventStore:",
     ).as_object(),

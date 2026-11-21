@@ -96,9 +96,9 @@ test "IKSaveOptions UT type" {
     ([] : Array[(@Foundation.NSString, @Foundation.NSString)]),
   )
   let opts = need(
-    need(@Quartz.IKSaveOptions::alloc(), "alloc").init_with_image_properties_image_ut_type(
+    need(@Quartz.IKSaveOptions::alloc(), "alloc").init_with_image_properties(
       empty,
-      ns("public.png"),
+      image_ut_type=ns("public.png"),
     ),
     "initWithImageProperties:imageUTType:",
   )

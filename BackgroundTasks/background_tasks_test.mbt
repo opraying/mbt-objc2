@@ -79,10 +79,10 @@ test "BGContinuedProcessingTaskRequest title, strategy, resources" {
     "BGContinuedProcessingTaskRequest::alloc",
   )
   let req = need(
-    alloc.init_with_identifier_title_subtitle(
+    alloc.init_with_identifier(
       @Foundation.NSString::of("com.objc2.continued"),
-      @Foundation.NSString::of("Exporting"),
-      @Foundation.NSString::of("0 of 10"),
+      title=@Foundation.NSString::of("Exporting"),
+      subtitle=@Foundation.NSString::of("0 of 10"),
     ),
     "initWithIdentifier:title:subtitle:",
   )

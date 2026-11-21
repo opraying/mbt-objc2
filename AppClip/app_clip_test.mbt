@@ -52,9 +52,9 @@ test "APActivationPayloadErrorDomain NSError round-trip" {
     Some(domain) => {
       assert_eq(domain.to_str(), "APActivationPayloadErrorDomain")
       let err = need(
-        @Foundation.NSError::error_with_domain_code_user_info(
+        @Foundation.NSError::error_with_domain(
           domain,
-          @AppClip.APActivationPayloadErrorCodeDoesNotMatch,
+          code=@AppClip.APActivationPayloadErrorCodeDoesNotMatch,
         ),
         "NSError",
       )

@@ -56,9 +56,9 @@ test "AVKit constants match AVKitDefines.h / AVPlayerView.h" {
 test "AVPlaybackSpeed init and systemDefaultSpeeds" {
   guard platform_has(["AVPlaybackSpeed"]) else { return }
   let speed = need(
-    need(@AVKit.AVPlaybackSpeed::alloc(), "alloc").init_with_rate_localized_name(
+    need(@AVKit.AVPlaybackSpeed::alloc(), "alloc").init_with_rate(
       1.5,
-      @Foundation.NSString::of("One and a half"),
+      localized_name=@Foundation.NSString::of("One and a half"),
     ),
     "initWithRate:localizedName:",
   )
@@ -118,9 +118,9 @@ test "AVPlayerView properties round-trip (macOS)" {
   assert_eq(gravity.to_str(), fill.to_str())
 
   let speed = need(
-    need(@AVKit.AVPlaybackSpeed::alloc(), "alloc").init_with_rate_localized_name(
+    need(@AVKit.AVPlaybackSpeed::alloc(), "alloc").init_with_rate(
       2.0,
-      @Foundation.NSString::of("Double"),
+      localized_name=@Foundation.NSString::of("Double"),
     ),
     "speed",
   )
