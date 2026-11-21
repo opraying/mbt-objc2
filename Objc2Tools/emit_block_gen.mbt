@@ -628,7 +628,7 @@ fn gen_block_c(sh : GenShape, sym : String) -> String {
   let fname = if sh.main { "\{sym}_call" } else { "\{sym}_invoke" }
   let params : Array[String] = ["void *objc2_blk"]
   let call_tys : Array[String] = ["void *"]
-  let call_args : Array[String] = ["b->closure"]
+  let call_args : Array[String] = ["objc2_cl"]
   let raises = gen_shape_raises(sh)
   for i, a in sh.args {
     if a.ffi.is_empty() {
@@ -657,11 +657,16 @@ fn gen_block_c(sh : GenShape, sym : String) -> String {
     "  int32_t objc2_gil_acq_ __attribute__((cleanup(objc2_gil_exit_ptr), unused)) = objc2_gil_enter();\n",
   )
   buf.write_string("  struct objc2_gen_block *b = (struct objc2_gen_block *)objc2_blk;\n")
+  // Acquire load: the shared dispose helper clears `closure` atomically,
+  // possibly on another thread (see `objc2_block_dispose_helper`).
+  buf.write_string(
+    "  void *objc2_cl = b == 0 ? 0 : __atomic_load_n(&b->closure, __ATOMIC_ACQUIRE);\n",
+  )
   if sh.ret.split is Some(_) {
     buf.write_string("  \{sh.ret.c_ty} objc2_sr = {0};\n")
   }
   buf.write_string(
-    "  if (b == 0 || b->call == 0 || b->closure == 0) {\n    return\{early};\n  }\n",
+    "  if (b == 0 || b->call == 0 || objc2_cl == 0) {\n    return\{early};\n  }\n",
   )
   if ffi_ret != "void" {
     buf.write_string("  \{ffi_ret} objc2_r;\n")
@@ -673,7 +678,7 @@ fn gen_block_c(sh : GenShape, sym : String) -> String {
     buf.write_string("  objc2_stash_out_id(3, 0);\n")
   }
   buf.write_string("  @autoreleasepool {\n")
-  buf.write_string("    objc2_block_closure_incref(b->closure);\n")
+  buf.write_string("    objc2_block_closure_incref(objc2_cl);\n")
   let lhs = if ffi_ret == "void" { "" } else { "objc2_r = " }
   buf.write_string(
     "    \{lhs}((\{ffi_ret} (*)(\{call_tys.join(", ")}))b->call)(\{call_args.join(", ")});\n",
@@ -682,7 +687,7 @@ fn gen_block_c(sh : GenShape, sym : String) -> String {
     Some(sp) => buf.write_string(gen_struct_ret_c(sp))
     None => ()
   }
-  buf.write_string("    objc2_block_closure_decref(b->closure);\n")
+  buf.write_string("    objc2_block_closure_decref(objc2_cl);\n")
   if sh.ret.sig == "@" {
     buf.write_string("    objc2_res = objc2_block_take_result(objc2_r);\n")
   }

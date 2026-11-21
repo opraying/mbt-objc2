@@ -1,4 +1,8 @@
 ///|
+/// Stress / soak probes for tests (`Foundation/stress_e2e_test.mbt`). The C
+/// side lives in `stress.m`, apart from the runtime core in `runtime.m`.
+
+///|
 /// Process resident set size (RSS) in bytes via `mach_task_basic_info`.
 pub extern "C" fn rss_bytes() -> UInt64 = "objc2_rss_bytes"
 

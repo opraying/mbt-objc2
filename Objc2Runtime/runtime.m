@@ -1226,6 +1226,12 @@ moonbit_bytes_t objc2_nserror_message(void *err) {
 
 const char *_Block_signature(void *aBlock);
 
+/* Invoke paths read `closure` through this (an acquire load) because the
+ * dispose helper may clear it on another thread; see below. */
+static inline void *objc2_blk_closure(struct objc2_mbt_block *b) {
+  return __atomic_load_n(&b->closure, __ATOMIC_ACQUIRE);
+}
+
 /* The Block refcount lives in libsystem_blocks (uninstrumented), so the
  * happens-before between the copy on one thread and the final release on a
  * GCD worker is invisible to ThreadSanitizer. Accessing `closure` with
@@ -1342,31 +1348,31 @@ static inline void objc2_bg_leave(int on_main) { (void)on_main; }
 
 static void objc2_block_invoke_void(struct objc2_mbt_block *block) {
   OBJC2_GIL_HOLD_SCOPE;
-  if (block == NULL || block->call == NULL || block->closure == NULL) {
+  if (block == NULL || block->call == NULL || objc2_blk_closure(block) == NULL) {
     return;
   }
   @autoreleasepool {
     int on_main = (pthread_main_np() != 0);
     objc2_bg_enter(on_main);
-    moonbit_incref(block->closure);
-    ((void (*)(void *))block->call)(block->closure);
-    moonbit_decref(block->closure);
+    moonbit_incref(objc2_blk_closure(block));
+    ((void (*)(void *))block->call)(objc2_blk_closure(block));
+    moonbit_decref(objc2_blk_closure(block));
     objc2_bg_leave(on_main);
   }
 }
 
 static void objc2_block_invoke_id(struct objc2_mbt_block *block, id arg) {
   OBJC2_GIL_HOLD_SCOPE;
-  if (block == NULL || block->call == NULL || block->closure == NULL) {
+  if (block == NULL || block->call == NULL || objc2_blk_closure(block) == NULL) {
     return;
   }
   @autoreleasepool {
     int on_main = (pthread_main_np() != 0);
     objc2_bg_enter(on_main);
     void *wrapped = objc2_wrap_returned(arg, OBJC2_FAMILY_OTHER);
-    moonbit_incref(block->closure);
-    ((void (*)(void *, void *))block->call)(block->closure, wrapped);
-    moonbit_decref(block->closure);
+    moonbit_incref(objc2_blk_closure(block));
+    ((void (*)(void *, void *))block->call)(objc2_blk_closure(block), wrapped);
+    moonbit_decref(objc2_blk_closure(block));
     objc2_bg_leave(on_main);
   }
 }
@@ -1404,17 +1410,17 @@ static void objc2_block_invoke_id_idx_stop(struct objc2_mbt_block *block,
   OBJC2_GIL_HOLD_SCOPE;
   int32_t should_stop;
   void *wrapped;
-  if (block == NULL || block->call == NULL || block->closure == NULL) {
+  if (block == NULL || block->call == NULL || objc2_blk_closure(block) == NULL) {
     return;
   }
   @autoreleasepool {
     int on_main = (pthread_main_np() != 0);
     objc2_bg_enter(on_main);
     wrapped = objc2_wrap_returned(arg, OBJC2_FAMILY_OTHER);
-    moonbit_incref(block->closure);
+    moonbit_incref(objc2_blk_closure(block));
     should_stop = ((int32_t (*)(void *, void *, int64_t))block->call)(
-        block->closure, wrapped, (int64_t)idx);
-    moonbit_decref(block->closure);
+        objc2_blk_closure(block), wrapped, (int64_t)idx);
+    moonbit_decref(objc2_blk_closure(block));
     objc2_bg_leave(on_main);
     if (should_stop && stop != NULL) {
       *stop = 1;
@@ -1432,7 +1438,7 @@ void *objc2_block_id_idx_stop(int32_t (*invoke)(void *, void *, int64_t),
 static void objc2_block_invoke_id_id(struct objc2_mbt_block *block, id a,
                                      id b) {
   OBJC2_GIL_HOLD_SCOPE;
-  if (block == NULL || block->call == NULL || block->closure == NULL) {
+  if (block == NULL || block->call == NULL || objc2_blk_closure(block) == NULL) {
     return;
   }
   @autoreleasepool {
@@ -1440,9 +1446,9 @@ static void objc2_block_invoke_id_id(struct objc2_mbt_block *block, id a,
     objc2_bg_enter(on_main);
     void *wa = objc2_wrap_returned(a, OBJC2_FAMILY_OTHER);
     void *wb = objc2_wrap_returned(b, OBJC2_FAMILY_OTHER);
-    moonbit_incref(block->closure);
-    ((void (*)(void *, void *, void *))block->call)(block->closure, wa, wb);
-    moonbit_decref(block->closure);
+    moonbit_incref(objc2_blk_closure(block));
+    ((void (*)(void *, void *, void *))block->call)(objc2_blk_closure(block), wa, wb);
+    moonbit_decref(objc2_blk_closure(block));
     objc2_bg_leave(on_main);
   }
 }
@@ -1455,17 +1461,17 @@ void *objc2_block_id_id(void (*invoke)(void *, void *, void *), void *closure) {
 static void objc2_block_invoke_bool_id(struct objc2_mbt_block *block, BOOL ok,
                                        id err) {
   OBJC2_GIL_HOLD_SCOPE;
-  if (block == NULL || block->call == NULL || block->closure == NULL) {
+  if (block == NULL || block->call == NULL || objc2_blk_closure(block) == NULL) {
     return;
   }
   @autoreleasepool {
     int on_main = (pthread_main_np() != 0);
     objc2_bg_enter(on_main);
     void *werr = objc2_wrap_returned(err, OBJC2_FAMILY_OTHER);
-    moonbit_incref(block->closure);
-    ((void (*)(void *, int32_t, void *))block->call)(block->closure, ok ? 1 : 0,
+    moonbit_incref(objc2_blk_closure(block));
+    ((void (*)(void *, int32_t, void *))block->call)(objc2_blk_closure(block), ok ? 1 : 0,
                                                      werr);
-    moonbit_decref(block->closure);
+    moonbit_decref(objc2_blk_closure(block));
     objc2_bg_leave(on_main);
   }
 }
@@ -1482,17 +1488,17 @@ void *objc2_block_bool_id(void (*invoke)(void *, int32_t, void *),
 static void objc2_block_invoke_i64_id(struct objc2_mbt_block *block,
                                       NSInteger v, id obj) {
   OBJC2_GIL_HOLD_SCOPE;
-  if (block == NULL || block->call == NULL || block->closure == NULL) {
+  if (block == NULL || block->call == NULL || objc2_blk_closure(block) == NULL) {
     return;
   }
   @autoreleasepool {
     int on_main = (pthread_main_np() != 0);
     objc2_bg_enter(on_main);
     void *wobj = objc2_wrap_returned(obj, OBJC2_FAMILY_OTHER);
-    moonbit_incref(block->closure);
-    ((void (*)(void *, int64_t, void *))block->call)(block->closure,
+    moonbit_incref(objc2_blk_closure(block));
+    ((void (*)(void *, int64_t, void *))block->call)(objc2_blk_closure(block),
                                                      (int64_t)v, wobj);
-    moonbit_decref(block->closure);
+    moonbit_decref(objc2_blk_closure(block));
     objc2_bg_leave(on_main);
   }
 }
@@ -1506,13 +1512,13 @@ void *objc2_block_i64_id(void (*invoke)(void *, int64_t, void *),
 
 static void objc2_block_invoke_bool(struct objc2_mbt_block *block, BOOL v) {
   OBJC2_GIL_HOLD_SCOPE;
-  if (block == NULL || block->call == NULL || block->closure == NULL) {
+  if (block == NULL || block->call == NULL || objc2_blk_closure(block) == NULL) {
     return;
   }
   @autoreleasepool {
     int on_main = (pthread_main_np() != 0);
     objc2_bg_enter(on_main);
-    void *closure = block->closure;
+    void *closure = objc2_blk_closure(block);
     if (on_main) {
       moonbit_incref(closure);
     }
@@ -1531,13 +1537,13 @@ void *objc2_block_bool(void (*invoke)(void *, int32_t), void *closure) {
 
 static void objc2_block_invoke_i64(struct objc2_mbt_block *block, NSInteger v) {
   OBJC2_GIL_HOLD_SCOPE;
-  if (block == NULL || block->call == NULL || block->closure == NULL) {
+  if (block == NULL || block->call == NULL || objc2_blk_closure(block) == NULL) {
     return;
   }
   @autoreleasepool {
     int on_main = (pthread_main_np() != 0);
     objc2_bg_enter(on_main);
-    void *closure = block->closure;
+    void *closure = objc2_blk_closure(block);
     if (on_main) {
       moonbit_incref(closure);
     }
@@ -1557,7 +1563,7 @@ void *objc2_block_i64(void (*invoke)(void *, int64_t), void *closure) {
 static void objc2_block_invoke_id_id_id(struct objc2_mbt_block *block, id a,
                                         id b, id c) {
   OBJC2_GIL_HOLD_SCOPE;
-  if (block == NULL || block->call == NULL || block->closure == NULL) {
+  if (block == NULL || block->call == NULL || objc2_blk_closure(block) == NULL) {
     return;
   }
   @autoreleasepool {
@@ -1566,7 +1572,7 @@ static void objc2_block_invoke_id_id_id(struct objc2_mbt_block *block, id a,
     void *wa = objc2_wrap_returned(a, OBJC2_FAMILY_OTHER);
     void *wb = objc2_wrap_returned(b, OBJC2_FAMILY_OTHER);
     void *wc = objc2_wrap_returned(c, OBJC2_FAMILY_OTHER);
-    void *closure = block->closure;
+    void *closure = objc2_blk_closure(block);
     if (on_main) {
       moonbit_incref(closure);
     }
@@ -1588,7 +1594,7 @@ void *objc2_block_id_id_id(void (*invoke)(void *, void *, void *, void *),
 static NSComparisonResult objc2_block_invoke_comparator(
     struct objc2_mbt_block *block, id a, id b) {
   OBJC2_GIL_HOLD_SCOPE;
-  if (block == NULL || block->call == NULL || block->closure == NULL) {
+  if (block == NULL || block->call == NULL || objc2_blk_closure(block) == NULL) {
     return NSOrderedSame;
   }
   @autoreleasepool {
@@ -1596,7 +1602,7 @@ static NSComparisonResult objc2_block_invoke_comparator(
     objc2_bg_enter(on_main);
     void *wa = objc2_wrap_returned(a, OBJC2_FAMILY_OTHER);
     void *wb = objc2_wrap_returned(b, OBJC2_FAMILY_OTHER);
-    void *closure = block->closure;
+    void *closure = objc2_blk_closure(block);
     if (on_main) {
       moonbit_incref(closure);
     }
@@ -1620,14 +1626,14 @@ void *objc2_block_comparator(int64_t (*invoke)(void *, void *, void *),
 static BOOL objc2_block_invoke_predicate(struct objc2_mbt_block *block,
                                          id arg) {
   OBJC2_GIL_HOLD_SCOPE;
-  if (block == NULL || block->call == NULL || block->closure == NULL) {
+  if (block == NULL || block->call == NULL || objc2_blk_closure(block) == NULL) {
     return NO;
   }
   @autoreleasepool {
     int on_main = (pthread_main_np() != 0);
     objc2_bg_enter(on_main);
     void *wrapped = objc2_wrap_returned(arg, OBJC2_FAMILY_OTHER);
-    void *closure = block->closure;
+    void *closure = objc2_blk_closure(block);
     if (on_main) {
       moonbit_incref(closure);
     }
@@ -1649,14 +1655,14 @@ void *objc2_block_predicate(int32_t (*invoke)(void *, void *), void *closure) {
 static void objc2_block_invoke_id_bool(struct objc2_mbt_block *block, id arg,
                                        BOOL flag) {
   OBJC2_GIL_HOLD_SCOPE;
-  if (block == NULL || block->call == NULL || block->closure == NULL) {
+  if (block == NULL || block->call == NULL || objc2_blk_closure(block) == NULL) {
     return;
   }
   @autoreleasepool {
     int on_main = (pthread_main_np() != 0);
     objc2_bg_enter(on_main);
     void *warg = objc2_wrap_returned(arg, OBJC2_FAMILY_OTHER);
-    void *closure = block->closure;
+    void *closure = objc2_blk_closure(block);
     if (on_main) {
       moonbit_incref(closure);
     }
@@ -1679,7 +1685,7 @@ void *objc2_block_id_bool(void (*invoke)(void *, void *, int32_t),
 static void objc2_block_invoke_id_id_stop(struct objc2_mbt_block *block, id k,
                                           id v, BOOL *stop) {
   OBJC2_GIL_HOLD_SCOPE;
-  if (block == NULL || block->call == NULL || block->closure == NULL) {
+  if (block == NULL || block->call == NULL || objc2_blk_closure(block) == NULL) {
     return;
   }
   @autoreleasepool {
@@ -1687,7 +1693,7 @@ static void objc2_block_invoke_id_id_stop(struct objc2_mbt_block *block, id k,
     objc2_bg_enter(on_main);
     void *wk = objc2_wrap_returned(k, OBJC2_FAMILY_OTHER);
     void *wv = objc2_wrap_returned(v, OBJC2_FAMILY_OTHER);
-    void *closure = block->closure;
+    void *closure = objc2_blk_closure(block);
     if (on_main) {
       moonbit_incref(closure);
     }
@@ -1717,7 +1723,7 @@ void *objc2_block_id_id_stop(int32_t (*invoke)(void *, void *, void *),
 
 #define OBJC2_MBT_INVOKE_PROLOGUE(zero)                                       \
   OBJC2_GIL_HOLD_SCOPE;                                                        \
-  if (block == NULL || block->call == NULL || block->closure == NULL) {        \
+  if (block == NULL || block->call == NULL || objc2_blk_closure(block) == NULL) {        \
     return zero;                                                               \
   }
 
@@ -1749,27 +1755,27 @@ void objc2_block_closure_decref(void *closure) { moonbit_decref(closure); }
 static void objc2_block_invoke_f64(struct objc2_mbt_block *block, double v) {
   OBJC2_MBT_INVOKE_PROLOGUE()
   @autoreleasepool {
-    moonbit_incref(block->closure);
-    ((void (*)(void *, double))block->call)(block->closure, v);
-    moonbit_decref(block->closure);
+    moonbit_incref(objc2_blk_closure(block));
+    ((void (*)(void *, double))block->call)(objc2_blk_closure(block), v);
+    moonbit_decref(objc2_blk_closure(block));
   }
 }
 
 static void objc2_block_invoke_i32(struct objc2_mbt_block *block, int32_t v) {
   OBJC2_MBT_INVOKE_PROLOGUE()
   @autoreleasepool {
-    moonbit_incref(block->closure);
-    ((void (*)(void *, int32_t))block->call)(block->closure, v);
-    moonbit_decref(block->closure);
+    moonbit_incref(objc2_blk_closure(block));
+    ((void (*)(void *, int32_t))block->call)(objc2_blk_closure(block), v);
+    moonbit_decref(objc2_blk_closure(block));
   }
 }
 
 static void objc2_block_invoke_u32(struct objc2_mbt_block *block, uint32_t v) {
   OBJC2_MBT_INVOKE_PROLOGUE()
   @autoreleasepool {
-    moonbit_incref(block->closure);
-    ((void (*)(void *, uint32_t))block->call)(block->closure, v);
-    moonbit_decref(block->closure);
+    moonbit_incref(objc2_blk_closure(block));
+    ((void (*)(void *, uint32_t))block->call)(objc2_blk_closure(block), v);
+    moonbit_decref(objc2_blk_closure(block));
   }
 }
 
@@ -1778,9 +1784,9 @@ static void objc2_block_invoke_id_f64(struct objc2_mbt_block *block, id arg,
   OBJC2_MBT_INVOKE_PROLOGUE()
   @autoreleasepool {
     void *w = objc2_wrap_returned(arg, OBJC2_FAMILY_OTHER);
-    moonbit_incref(block->closure);
-    ((void (*)(void *, void *, double))block->call)(block->closure, w, v);
-    moonbit_decref(block->closure);
+    moonbit_incref(objc2_blk_closure(block));
+    ((void (*)(void *, void *, double))block->call)(objc2_blk_closure(block), w, v);
+    moonbit_decref(objc2_blk_closure(block));
   }
 }
 
@@ -1788,9 +1794,9 @@ static id objc2_block_invoke_ret_id(struct objc2_mbt_block *block) {
   OBJC2_MBT_INVOKE_PROLOGUE(nil)
   id result = nil;
   @autoreleasepool {
-    moonbit_incref(block->closure);
-    void *r = ((void *(*)(void *))block->call)(block->closure);
-    moonbit_decref(block->closure);
+    moonbit_incref(objc2_blk_closure(block));
+    void *r = ((void *(*)(void *))block->call)(objc2_blk_closure(block));
+    moonbit_decref(objc2_blk_closure(block));
     result = objc2_block_take_mbt_result(r);
   }
   return [result autorelease];
@@ -1801,9 +1807,9 @@ static id objc2_block_invoke_id_ret_id(struct objc2_mbt_block *block, id arg) {
   id result = nil;
   @autoreleasepool {
     void *w = objc2_wrap_returned(arg, OBJC2_FAMILY_OTHER);
-    moonbit_incref(block->closure);
-    void *r = ((void *(*)(void *, void *))block->call)(block->closure, w);
-    moonbit_decref(block->closure);
+    moonbit_incref(objc2_blk_closure(block));
+    void *r = ((void *(*)(void *, void *))block->call)(objc2_blk_closure(block), w);
+    moonbit_decref(objc2_blk_closure(block));
     result = objc2_block_take_mbt_result(r);
   }
   return [result autorelease];
@@ -1814,9 +1820,9 @@ static id objc2_block_invoke_f64_ret_id(struct objc2_mbt_block *block,
   OBJC2_MBT_INVOKE_PROLOGUE(nil)
   id result = nil;
   @autoreleasepool {
-    moonbit_incref(block->closure);
-    void *r = ((void *(*)(void *, double))block->call)(block->closure, v);
-    moonbit_decref(block->closure);
+    moonbit_incref(objc2_blk_closure(block));
+    void *r = ((void *(*)(void *, double))block->call)(objc2_blk_closure(block), v);
+    moonbit_decref(objc2_blk_closure(block));
     result = objc2_block_take_mbt_result(r);
   }
   return [result autorelease];
@@ -1827,10 +1833,10 @@ static id objc2_block_invoke_i64_ret_id(struct objc2_mbt_block *block,
   OBJC2_MBT_INVOKE_PROLOGUE(nil)
   id result = nil;
   @autoreleasepool {
-    moonbit_incref(block->closure);
-    void *r = ((void *(*)(void *, int64_t))block->call)(block->closure,
+    moonbit_incref(objc2_blk_closure(block));
+    void *r = ((void *(*)(void *, int64_t))block->call)(objc2_blk_closure(block),
                                                         (int64_t)v);
-    moonbit_decref(block->closure);
+    moonbit_decref(objc2_blk_closure(block));
     result = objc2_block_take_mbt_result(r);
   }
   return [result autorelease];
@@ -1840,9 +1846,9 @@ static BOOL objc2_block_invoke_ret_bool(struct objc2_mbt_block *block) {
   OBJC2_MBT_INVOKE_PROLOGUE(NO)
   int32_t r;
   @autoreleasepool {
-    moonbit_incref(block->closure);
-    r = ((int32_t (*)(void *))block->call)(block->closure);
-    moonbit_decref(block->closure);
+    moonbit_incref(objc2_blk_closure(block));
+    r = ((int32_t (*)(void *))block->call)(objc2_blk_closure(block));
+    moonbit_decref(objc2_blk_closure(block));
   }
   return r ? YES : NO;
 }
@@ -1851,9 +1857,9 @@ static NSInteger objc2_block_invoke_ret_i64(struct objc2_mbt_block *block) {
   OBJC2_MBT_INVOKE_PROLOGUE(0)
   int64_t r;
   @autoreleasepool {
-    moonbit_incref(block->closure);
-    r = ((int64_t (*)(void *))block->call)(block->closure);
-    moonbit_decref(block->closure);
+    moonbit_incref(objc2_blk_closure(block));
+    r = ((int64_t (*)(void *))block->call)(objc2_blk_closure(block));
+    moonbit_decref(objc2_blk_closure(block));
   }
   return (NSInteger)r;
 }
@@ -1864,9 +1870,9 @@ static NSInteger objc2_block_invoke_id_ret_i64(struct objc2_mbt_block *block,
   int64_t r;
   @autoreleasepool {
     void *w = objc2_wrap_returned(arg, OBJC2_FAMILY_OTHER);
-    moonbit_incref(block->closure);
-    r = ((int64_t (*)(void *, void *))block->call)(block->closure, w);
-    moonbit_decref(block->closure);
+    moonbit_incref(objc2_blk_closure(block));
+    r = ((int64_t (*)(void *, void *))block->call)(objc2_blk_closure(block), w);
+    moonbit_decref(objc2_blk_closure(block));
   }
   return (NSInteger)r;
 }
@@ -1875,9 +1881,9 @@ static double objc2_block_invoke_ret_f64(struct objc2_mbt_block *block) {
   OBJC2_MBT_INVOKE_PROLOGUE(0.0)
   double r;
   @autoreleasepool {
-    moonbit_incref(block->closure);
-    r = ((double (*)(void *))block->call)(block->closure);
-    moonbit_decref(block->closure);
+    moonbit_incref(objc2_blk_closure(block));
+    r = ((double (*)(void *))block->call)(objc2_blk_closure(block));
+    moonbit_decref(objc2_blk_closure(block));
   }
   return r;
 }
@@ -1888,9 +1894,9 @@ static double objc2_block_invoke_id_ret_f64(struct objc2_mbt_block *block,
   double r;
   @autoreleasepool {
     void *w = objc2_wrap_returned(arg, OBJC2_FAMILY_OTHER);
-    moonbit_incref(block->closure);
-    r = ((double (*)(void *, void *))block->call)(block->closure, w);
-    moonbit_decref(block->closure);
+    moonbit_incref(objc2_blk_closure(block));
+    r = ((double (*)(void *, void *))block->call)(objc2_blk_closure(block), w);
+    moonbit_decref(objc2_blk_closure(block));
   }
   return r;
 }
@@ -1900,9 +1906,9 @@ static double objc2_block_invoke_f64_ret_f64(struct objc2_mbt_block *block,
   OBJC2_MBT_INVOKE_PROLOGUE(0.0)
   double r;
   @autoreleasepool {
-    moonbit_incref(block->closure);
-    r = ((double (*)(void *, double))block->call)(block->closure, v);
-    moonbit_decref(block->closure);
+    moonbit_incref(objc2_blk_closure(block));
+    r = ((double (*)(void *, double))block->call)(objc2_blk_closure(block), v);
+    moonbit_decref(objc2_blk_closure(block));
   }
   return r;
 }
@@ -4181,7 +4187,7 @@ static void objc2_dispatch_hop(int32_t kind, struct objc2_mbt_block *block,
 }
 
 static void objc2_block_main_invoke_void(struct objc2_mbt_block *block) {
-  if (block == NULL || block->call == NULL || block->closure == NULL) {
+  if (block == NULL || block->call == NULL || objc2_blk_closure(block) == NULL) {
     return;
   }
   if (pthread_main_np() != 0) {
@@ -4193,7 +4199,7 @@ static void objc2_block_main_invoke_void(struct objc2_mbt_block *block) {
 
 static void objc2_block_main_invoke_bool(struct objc2_mbt_block *block,
                                          BOOL v) {
-  if (block == NULL || block->call == NULL || block->closure == NULL) {
+  if (block == NULL || block->call == NULL || objc2_blk_closure(block) == NULL) {
     return;
   }
   if (pthread_main_np() != 0) {
@@ -4205,7 +4211,7 @@ static void objc2_block_main_invoke_bool(struct objc2_mbt_block *block,
 
 static void objc2_block_main_invoke_i64(struct objc2_mbt_block *block,
                                         NSInteger v) {
-  if (block == NULL || block->call == NULL || block->closure == NULL) {
+  if (block == NULL || block->call == NULL || objc2_blk_closure(block) == NULL) {
     return;
   }
   if (pthread_main_np() != 0) {
@@ -4216,7 +4222,7 @@ static void objc2_block_main_invoke_i64(struct objc2_mbt_block *block,
 }
 
 static void objc2_block_main_invoke_id(struct objc2_mbt_block *block, id a) {
-  if (block == NULL || block->call == NULL || block->closure == NULL) {
+  if (block == NULL || block->call == NULL || objc2_blk_closure(block) == NULL) {
     return;
   }
   if (pthread_main_np() != 0) {
@@ -4228,7 +4234,7 @@ static void objc2_block_main_invoke_id(struct objc2_mbt_block *block, id a) {
 
 static void objc2_block_main_invoke_id_id(struct objc2_mbt_block *block, id a,
                                           id b) {
-  if (block == NULL || block->call == NULL || block->closure == NULL) {
+  if (block == NULL || block->call == NULL || objc2_blk_closure(block) == NULL) {
     return;
   }
   if (pthread_main_np() != 0) {
@@ -4240,7 +4246,7 @@ static void objc2_block_main_invoke_id_id(struct objc2_mbt_block *block, id a,
 
 static void objc2_block_main_invoke_id_id_id(struct objc2_mbt_block *block,
                                              id a, id b, id c) {
-  if (block == NULL || block->call == NULL || block->closure == NULL) {
+  if (block == NULL || block->call == NULL || objc2_blk_closure(block) == NULL) {
     return;
   }
   if (pthread_main_np() != 0) {
@@ -4252,7 +4258,7 @@ static void objc2_block_main_invoke_id_id_id(struct objc2_mbt_block *block,
 
 static void objc2_block_main_invoke_bool_id(struct objc2_mbt_block *block,
                                             BOOL ok, id err) {
-  if (block == NULL || block->call == NULL || block->closure == NULL) {
+  if (block == NULL || block->call == NULL || objc2_blk_closure(block) == NULL) {
     return;
   }
   if (pthread_main_np() != 0) {
@@ -4264,7 +4270,7 @@ static void objc2_block_main_invoke_bool_id(struct objc2_mbt_block *block,
 
 static void objc2_block_main_invoke_id_bool(struct objc2_mbt_block *block,
                                             id arg, BOOL flag) {
-  if (block == NULL || block->call == NULL || block->closure == NULL) {
+  if (block == NULL || block->call == NULL || objc2_blk_closure(block) == NULL) {
     return;
   }
   if (pthread_main_np() != 0) {
@@ -4277,7 +4283,7 @@ static void objc2_block_main_invoke_id_bool(struct objc2_mbt_block *block,
 
 static void objc2_block_main_invoke_i64_id(struct objc2_mbt_block *block,
                                            NSInteger v, id obj) {
-  if (block == NULL || block->call == NULL || block->closure == NULL) {
+  if (block == NULL || block->call == NULL || objc2_blk_closure(block) == NULL) {
     return;
   }
   if (pthread_main_np() != 0) {
@@ -5757,64 +5763,6 @@ void *objc2_class_create_instance(void *cls) {
   return objc2_wrap(class_createInstance(c, 0));
 }
 
-uint64_t objc2_rss_bytes(void) {
-  struct mach_task_basic_info info;
-  mach_msg_type_number_t count = MACH_TASK_BASIC_INFO_COUNT;
-  if (task_info(mach_task_self(), MACH_TASK_BASIC_INFO, (task_info_t)&info,
-                &count) != KERN_SUCCESS) {
-    return 0;
-  }
-  return (uint64_t)info.resident_size;
-}
-
 int64_t objc2_gil_source_count(void) {
   return atomic_load_explicit(&objc2_gil_sources, memory_order_acquire);
-}
-
-typedef struct {
-  dispatch_group_t group;
-  void *block_copy;
-} objc2_stress_group_t;
-
-void *objc2_stress_dispatch_start(void *block_box, int32_t threads,
-                                  int32_t iters_per_thread) {
-  objc2_object_t *o = (objc2_object_t *)block_box;
-  if (o == NULL || o->obj == nil || threads <= 0 || iters_per_thread <= 0) {
-    return NULL;
-  }
-  objc2_stress_group_t *sg =
-      (objc2_stress_group_t *)calloc(1, sizeof(objc2_stress_group_t));
-  if (sg == NULL) {
-    return NULL;
-  }
-  sg->group = dispatch_group_create();
-  sg->block_copy = _Block_copy((__bridge void *)o->obj);
-  dispatch_queue_t q =
-      dispatch_get_global_queue(QOS_CLASS_USER_INITIATED, 0);
-  void *blk = sg->block_copy;
-  for (int32_t t = 0; t < threads; t++) {
-    dispatch_group_async(sg->group, q, ^{
-      void (^fn)(void) = (__bridge void (^)(void))blk;
-      for (int32_t i = 0; i < iters_per_thread; i++) {
-        fn();
-      }
-    });
-  }
-  return (void *)sg;
-}
-
-void objc2_stress_dispatch_wait(void *handle) {
-  objc2_stress_group_t *sg = (objc2_stress_group_t *)handle;
-  if (sg == NULL) {
-    return;
-  }
-  {
-    OBJC2_GIL_RELEASE_SCOPE;
-    dispatch_group_wait(sg->group, DISPATCH_TIME_FOREVER);
-  }
-  if (sg->block_copy != NULL) {
-    _Block_release(sg->block_copy);
-  }
-  dispatch_release(sg->group);
-  free(sg);
 }

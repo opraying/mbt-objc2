@@ -108,7 +108,7 @@ test "Block shapes without a runtime builder get a generated per-package builder
   )
   inspect(
     c.contains(
-      "((void (*)(void *, void *, int32_t, void *))b->call)(b->closure, objc2_wrap_returned(a0, 5 /* OBJC2_FAMILY_OTHER */), (int32_t)(a1 != 0), objc2_wrap_returned(a2, 5 /* OBJC2_FAMILY_OTHER */));",
+      "((void (*)(void *, void *, int32_t, void *))b->call)(objc2_cl, objc2_wrap_returned(a0, 5 /* OBJC2_FAMILY_OTHER */), (int32_t)(a1 != 0), objc2_wrap_returned(a2, 5 /* OBJC2_FAMILY_OTHER */));",
     ),
     content="true",
   )
@@ -133,7 +133,7 @@ test "Block shapes without a runtime builder get a generated per-package builder
   )
   inspect(
     c.contains(
-      "objc2_r = ((int32_t (*)(void *, int64_t, int64_t))b->call)(b->closure, (int64_t)a0.location, (int64_t)a0.length);",
+      "objc2_r = ((int32_t (*)(void *, int64_t, int64_t))b->call)(objc2_cl, (int64_t)a0.location, (int64_t)a0.length);",
     ),
     content="true",
   )
@@ -154,7 +154,7 @@ test "Block shapes without a runtime builder get a generated per-package builder
     content="true",
   )
   inspect(
-    c.contains("(b->closure, (double)a0, (int32_t)a1, (int32_t)a2);"),
+    c.contains("(objc2_cl, (double)a0, (int32_t)a1, (int32_t)a2);"),
     content="true",
   )
   inspect(c.contains("\"v20@?0f8C12S16\", 0,"), content="true")
@@ -199,7 +199,7 @@ test "Block shapes without a runtime builder get a generated per-package builder
     ),
     content="true",
   )
-  inspect(c.contains("(b->closure, objc2_cstr_to_bytes(a0), a1);"), content="true")
+  inspect(c.contains("(objc2_cl, objc2_cstr_to_bytes(a0), a1);"), content="true")
   inspect(c.contains("\"v24@?0*8^v16\", 0,"), content="true")
   // Nested Blocks stay raw-only (struct returns: block_main_wbtest.mbt).
   inspect(mbt.contains("pub fn Gen::nested_block(self : Gen, block : @Objc2Runtime.Block)"), content="true")
