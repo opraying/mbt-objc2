@@ -80,6 +80,29 @@ moon run examples/hello --target native
   `OSStatus -25300: The specified item could not be found in the
   keychain.`); `name_status(…)` returns the raw code. `CFErrorRef *`
   out-parameters raise `CocoaError::Failed(NSError)`.
+- Classes defined from MoonBit (delegates, data sources, subclasses) use
+  `@Objc2Runtime.ClassDecl` plus generated, typed `on_*` hooks whose
+  selector and `@encode` come from the SDK:
+  ```moonbit
+  let delegate = @Objc2Runtime.ClassDecl::new("MyDelegate")
+    |> @WebKit.WKNavigationDelegate::on_decide_policy_for_navigation_action(fn(_me, _web, _action, decide) {
+      decide(@WebKit.WKNavigationActionPolicy::allow())
+    })
+    |> @AppKit.NSTableViewDataSource::on_number_of_rows_in_table_view(fn(_me, _table) { 3L })
+  let obj = delegate.instance().unwrap()
+  let view = @AppKit.NSView::subclass("MyView")
+    |> @AppKit.NSView::on_draw_rect(fn(me, dirty) { … })
+  ```
+  Every protocol gets hooks; subclassable classes (`NSResponder`, `NSView`,
+  `NSViewController`, `NSWindowController`, `UIResponder`, `UIView`,
+  `UIViewController`; `class.X.subclassable` in the toml) also get
+  `X::subclass(name)`. Blocks in callbacks (`decisionHandler`,
+  `completionHandler`) arrive as MoonBit closures; enum arguments are typed.
+  Names drop the sender piece when unambiguous (`tableView:numberOfRowsInSection:`
+  → `on_number_of_rows_in_section`). `.action("refresh:", fn(me, sender) { … })`
+  adds an app-defined target-action method. Callbacks run under the runtime
+  GIL, on whatever thread calls them. Delegate properties are mostly weak:
+  keep the MoonBit value alive.
 - `CFRetained[T]` implements `Eq` / `Hash` / `Show` (CFEqual / CFHash /
   CFCopyDescription); typed Foundation collections have `iter()`, `arr[i]`
   and (dictionaries) `iter2()`.

@@ -3,6 +3,8 @@
 MoonBit bindings to the [Network](https://developer.apple.com/documentation/network) framework.
 
 Part of [objc2](../README.md).
+
+<!-- hand-written: kept by the generator -->
 ## Typed handles
 
 Every `nw_*_t` object has a distinct type (`NWEndpoint`, `NWParameters`,
@@ -18,7 +20,7 @@ conn.send(Some(@Network.nw_data_of_bytes(b"hi")), NWContentContext::default_mess
 ```
 
 Handlers are MoonBit closures copied into a heap Block that the object keeps
-until it replaces or cancels them. They run on the object's queue, so give it
-`main_queue()` (and run the main loop); MoonBit closures must not run on
-background queues. `NWAsyncListener` / `NWAsyncConnection` (`nw_async.mbt`)
+until it replaces or cancels them. They run on the object's queue under the
+runtime GIL, so any queue works; with `main_queue()` they also run in order
+with the rest of the UI (run the main loop). `NWAsyncListener` / `NWAsyncConnection` (`nw_async.mbt`)
 are the coroutine layer; `.handle()` gives their typed handle.

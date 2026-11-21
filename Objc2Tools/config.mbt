@@ -135,6 +135,9 @@ pub struct TranslationConfig {
   /// (`nw_connection_t` → `NWConnection`), used by `add_object_handles`.
   typedef_renamed : Map[String, String]
   method_unsafe : Map[String, Bool]
+  /// `class.<Name>.subclassable = true`: emit `Name::subclass` and typed
+  /// `Name::on_*` overrides (`emit_impl.mbt`).
+  class_subclassable : Map[String, Bool]
   return_nullability : Map[String, String]
   arg_nullability : Map[String, String]
   root_class : Map[String, String]
@@ -180,6 +183,7 @@ pub fn TranslationConfig::empty() -> TranslationConfig {
     module_skipped: {},
     method_renamed: {},
     typedef_renamed: {},
+    class_subclassable: {},
     method_unsafe: {},
     return_nullability: {},
     arg_nullability: {},
@@ -1009,6 +1013,14 @@ fn apply_class_key(
         Ok(())
       }
       _ => Err("skipped must be a bool")
+    }
+  } else if segs.length() == 3 && segs[2] == "subclassable" {
+    match value {
+      Bool(b) => {
+        cfg.class_subclassable.set(name, b)
+        Ok(())
+      }
+      _ => Err("subclassable must be a bool")
     }
   } else if segs.length() == 3 && segs[2] == "main-thread-only" {
     match value {

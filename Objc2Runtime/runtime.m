@@ -5847,3 +5847,240 @@ void *objc2_class_create_instance(void *cls) {
 int64_t objc2_gil_source_count(void) {
   return atomic_load_explicit(&objc2_gil_sources, memory_order_acquire);
 }
+
+/* ---- Invocation methods (ClassDecl / Methods::add_invocation) ----------
+ * A selector whose shape has no typed trampoline is added with the
+ * forwarding IMP and its SDK types, so -respondsToSelector: is YES and
+ * NSObject's -methodSignatureForSelector: reads the types back; the class's
+ * -forwardInvocation: (a void_id IMP, GIL held) hands the NSInvocation to
+ * MoonBit, which reads typed arguments and sets the result here. */
+int32_t objc2_class_add_forwarded(void *cls, void *sel, moonbit_bytes_t types) {
+  if (cls == NULL || sel == NULL || types == NULL) {
+    return 0;
+  }
+  char *t = objc2_bytes_cstr(types);
+  if (t == NULL) {
+    return 0;
+  }
+  BOOL ok = class_addMethod((Class)cls, (SEL)sel, _objc_msgForward, t);
+  free(t);
+  return ok ? 1 : 0;
+}
+
+static const char *objc2_skip_type_qualifiers(const char *t) {
+  while (t != NULL && *t != 0 && strchr("rnNoORVA", *t) != NULL) {
+    t++;
+  }
+  return t;
+}
+
+static const char *objc2_inv_arg_type(NSInvocation *inv, int32_t i,
+                                      NSUInteger *out_index) {
+  if (inv == nil || i < 0) {
+    return NULL;
+  }
+  NSMethodSignature *sig = [inv methodSignature];
+  NSUInteger idx = (NSUInteger)i + 2;
+  if (sig == nil || idx >= [sig numberOfArguments]) {
+    return NULL;
+  }
+  *out_index = idx;
+  return objc2_skip_type_qualifiers([sig getArgumentTypeAtIndex:idx]);
+}
+
+void *objc2_inv_selector(void *w) {
+  NSInvocation *inv = (NSInvocation *)objc2_unwrap(w);
+  return inv == nil ? NULL : (void *)[inv selector];
+}
+
+int32_t objc2_inv_arg_count(void *w) {
+  NSInvocation *inv = (NSInvocation *)objc2_unwrap(w);
+  if (inv == nil) {
+    return 0;
+  }
+  NSUInteger n = [[inv methodSignature] numberOfArguments];
+  return n >= 2 ? (int32_t)(n - 2) : 0;
+}
+
+int64_t objc2_inv_arg_int(void *w, int32_t i) {
+  NSInvocation *inv = (NSInvocation *)objc2_unwrap(w);
+  NSUInteger idx = 0;
+  const char *t = objc2_inv_arg_type(inv, i, &idx);
+  if (t == NULL) {
+    return 0;
+  }
+#define OBJC2_INV_GET(T) { T v = 0; [inv getArgument:&v atIndex:idx]; return (int64_t)v; }
+  switch (*t) {
+  case 'c': OBJC2_INV_GET(signed char)
+  case 'C': OBJC2_INV_GET(unsigned char)
+  case 'B': { bool v = 0; [inv getArgument:&v atIndex:idx]; return v ? 1 : 0; }
+  case 's': OBJC2_INV_GET(short)
+  case 'S': OBJC2_INV_GET(unsigned short)
+  case 'i': OBJC2_INV_GET(int)
+  case 'I': OBJC2_INV_GET(unsigned int)
+  case 'l': OBJC2_INV_GET(long)
+  case 'L': OBJC2_INV_GET(unsigned long)
+  case 'q': OBJC2_INV_GET(long long)
+  case 'Q': OBJC2_INV_GET(unsigned long long)
+  default: return 0;
+  }
+#undef OBJC2_INV_GET
+}
+
+double objc2_inv_arg_double(void *w, int32_t i) {
+  NSInvocation *inv = (NSInvocation *)objc2_unwrap(w);
+  NSUInteger idx = 0;
+  const char *t = objc2_inv_arg_type(inv, i, &idx);
+  if (t == NULL) {
+    return 0;
+  }
+  if (*t == 'd') {
+    double v = 0;
+    [inv getArgument:&v atIndex:idx];
+    return v;
+  }
+  if (*t == 'f') {
+    float v = 0;
+    [inv getArgument:&v atIndex:idx];
+    return (double)v;
+  }
+  return 0;
+}
+
+/* +1 wrapper (retained; Blocks are copied to the heap), NULL for nil. */
+void *objc2_inv_arg_object(void *w, int32_t i) {
+  NSInvocation *inv = (NSInvocation *)objc2_unwrap(w);
+  NSUInteger idx = 0;
+  const char *t = objc2_inv_arg_type(inv, i, &idx);
+  if (t == NULL || (*t != '@' && *t != '#')) {
+    return NULL;
+  }
+  id v = nil;
+  [inv getArgument:&v atIndex:idx];
+  if (v == nil) {
+    return NULL;
+  }
+  if (t[0] == '@' && t[1] == '?') {
+    return objc2_wrap_returned((void *)[v copy], OBJC2_FAMILY_NEW);
+  }
+  return objc2_wrap_returned((void *)v, OBJC2_FAMILY_OTHER);
+}
+
+void *objc2_inv_arg_sel(void *w, int32_t i) {
+  NSInvocation *inv = (NSInvocation *)objc2_unwrap(w);
+  NSUInteger idx = 0;
+  const char *t = objc2_inv_arg_type(inv, i, &idx);
+  if (t == NULL || *t != ':') {
+    return NULL;
+  }
+  SEL v = NULL;
+  [inv getArgument:&v atIndex:idx];
+  return (void *)v;
+}
+
+/* A by-value struct argument copied into `out` (`n` doubles max):
+ * CGRect / CGPoint / CGSize / NSEdgeInsets are all-double on 64-bit. */
+void objc2_inv_arg_doubles(void *w, int32_t i, double *out, int32_t n) {
+  NSInvocation *inv = (NSInvocation *)objc2_unwrap(w);
+  NSUInteger idx = 0;
+  const char *t = objc2_inv_arg_type(inv, i, &idx);
+  if (t == NULL || *t != '{' || out == NULL || n <= 0) {
+    return;
+  }
+  NSUInteger size = 0;
+  NSGetSizeAndAlignment(t, &size, NULL);
+  if (size == 0) {
+    return;
+  }
+  void *buf = calloc(1, size);
+  if (buf == NULL) {
+    return;
+  }
+  [inv getArgument:buf atIndex:idx];
+  size_t want = (size_t)n * sizeof(double);
+  memcpy(out, buf, size < want ? size : want);
+  free(buf);
+}
+
+static const char *objc2_inv_ret_type(NSInvocation *inv) {
+  if (inv == nil) {
+    return NULL;
+  }
+  return objc2_skip_type_qualifiers([[inv methodSignature] methodReturnType]);
+}
+
+void objc2_inv_ret_int(void *w, int64_t v) {
+  NSInvocation *inv = (NSInvocation *)objc2_unwrap(w);
+  const char *t = objc2_inv_ret_type(inv);
+  if (t == NULL) {
+    return;
+  }
+#define OBJC2_INV_SET(T) { T x = (T)v; [inv setReturnValue:&x]; return; }
+  switch (*t) {
+  case 'c': OBJC2_INV_SET(signed char)
+  case 'C': OBJC2_INV_SET(unsigned char)
+  case 'B': { bool x = v != 0; [inv setReturnValue:&x]; return; }
+  case 's': OBJC2_INV_SET(short)
+  case 'S': OBJC2_INV_SET(unsigned short)
+  case 'i': OBJC2_INV_SET(int)
+  case 'I': OBJC2_INV_SET(unsigned int)
+  case 'l': OBJC2_INV_SET(long)
+  case 'L': OBJC2_INV_SET(unsigned long)
+  case 'q': OBJC2_INV_SET(long long)
+  case 'Q': OBJC2_INV_SET(unsigned long long)
+  default: return;
+  }
+#undef OBJC2_INV_SET
+}
+
+void objc2_inv_ret_double(void *w, double v) {
+  NSInvocation *inv = (NSInvocation *)objc2_unwrap(w);
+  const char *t = objc2_inv_ret_type(inv);
+  if (t == NULL) {
+    return;
+  }
+  if (*t == 'd') {
+    [inv setReturnValue:&v];
+  } else if (*t == 'f') {
+    float f = (float)v;
+    [inv setReturnValue:&f];
+  }
+}
+
+/* +0 result kept alive by the autorelease pool, like a normal getter. */
+void objc2_inv_ret_object(void *w, void *obj) {
+  NSInvocation *inv = (NSInvocation *)objc2_unwrap(w);
+  const char *t = objc2_inv_ret_type(inv);
+  if (t == NULL || (*t != '@' && *t != '#')) {
+    return;
+  }
+  id o = obj == NULL ? nil : (id)objc2_unwrap(obj);
+  if (o != nil) {
+    o = [[o retain] autorelease];
+  }
+  [inv setReturnValue:&o];
+}
+/* Store `host` in an initialized instance's `_mbt` ivar (ClassDecl::
+ * instance_with); no-op when the ivar is absent or already set. */
+int32_t objc2_class_attach_host(void *w, void *host) {
+  OBJC2_GIL_HOLD_SCOPE;
+  id obj = (id)objc2_unwrap(w);
+  if (obj == nil || host == NULL) {
+    return 0;
+  }
+  Class cur = object_getClass(obj);
+  while (cur != Nil) {
+    Ivar ivar = class_getInstanceVariable(cur, OBJC2_IVAR_MBT);
+    if (ivar != NULL) {
+      if (object_getIvar(obj, ivar) != NULL) {
+        return 0;
+      }
+      moonbit_incref(host);
+      object_setIvar(obj, ivar, host);
+      objc2_gil_source_acquire();
+      return 1;
+    }
+    cur = class_getSuperclass(cur);
+  }
+  return 0;
+}

@@ -569,3 +569,8 @@ class.NSWindow.methods.delegate.unsafe = true
 class.NSWindow.methods."setDelegate:".unsafe = true
 class.NSComboButton.methods."setMenu:".unsafe = true
 class.NSResponder.methods."setMenu:".unsafe = true
+# MoonBit subclasses (`X::subclass`, typed `X::on_*` overrides).
+class.NSResponder.subclassable = true
+class.NSView.subclassable = true
+class.NSViewController.subclassable = true
+class.NSWindowController.subclassable = true

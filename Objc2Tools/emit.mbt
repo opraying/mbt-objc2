@@ -360,6 +360,7 @@ pub fn HeaderIr::emit_with_config(
       }
     }
     let doc_cls = doc_names[cls_index]
+    let impl_pending : Array[(MethodIr, String)] = []
     for meth in cls.methods {
       let meth_doc = method_docs_and_link(
         config.doc_links,
@@ -382,6 +383,7 @@ pub fn HeaderIr::emit_with_config(
         used_meth,
       )
       active_method_selectors.val.set("\{cls.name}::\{meth_name}", meth.selector)
+      impl_pending.push((meth, meth_name))
       // Platform-variant methods (see union.mbt) need a C stub so each
       // platform's `.m` branch can carry its own ABI under one signature.
       let forced_c = config.long_tail.contains(item_key(cls.name, meth.selector))
@@ -574,6 +576,9 @@ pub fn HeaderIr::emit_with_config(
         // packages (`as_nsfastenumeration`) name it.
         rewrite_generic_returns(cls, chunks, config, names)
         for ch in new_with_chunks(cls.name, chunks.copy(), used_meth) {
+          chunks.push(ch)
+        }
+        for ch in impl_hook_chunks(cls, impl_pending, used_meth, names, config) {
           chunks.push(ch)
         }
         typed.push(cls)

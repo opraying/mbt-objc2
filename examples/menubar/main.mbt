@@ -6,7 +6,8 @@
 //   the directory + NSFileManager listing, local notification via
 //   UserNotifications),
 //   Open Activity Monitor (NSWorkspace), Quit.
-// Menu items target a define_class'd NSObject subclass (target-action).
+// Menu items target a ClassDecl NSObject subclass (target-action plus the
+// typed NSMenuDelegate hook).
 //
 // `--smoke` (or OBJC2_SMOKE=1) builds the same UI, drives every action
 // once through the real target-action path, prints results and exits 0.
@@ -632,48 +633,22 @@ fn quit(app : App) -> Unit {
 // ---------------------------------------------------------------- controller
 
 ///|
-fn controller_methods(app : App) -> @Objc2Runtime.Methods {
-  let menu_delegate = expect(
-    @Objc2Runtime.protocol_get_str("NSMenuDelegate"),
-    "NSMenuDelegate",
-  )
-  @Objc2Runtime.Methods::new()
-    .add_void_id("refresh:", fn(_me, _sender) {
-      let rows = refresh_info(app)
-      log(app, "refresh: \{rows.length()} rows")
-    })
-    .add_void_id("copyInfo:", fn(_me, _sender) { copy_info(app) })
-    .add_void_id("toggleWatch:", fn(_me, _sender) { toggle_watch(app) })
-    .add_void_id("openActivityMonitor:", fn(_me, _sender) {
-      open_activity_monitor(app)
-    })
-    .add_void_id("quit:", fn(_me, _sender) { quit(app) })
-    .add_protocol_void_id_exn(menu_delegate, "menuWillOpen:", fn(_me, _menu) {
-      ignore(refresh_info(app))
-    })
-}
-
-///|
-fn controller_class(methods : @Objc2Runtime.Methods) -> @Objc2Runtime.Class {
-  match @Objc2Runtime.Class::lookup_str("Obc2MenubarController") {
-    Some(existing) => existing
-    None => {
-      let sup = expect(@Objc2Runtime.Class::lookup_str("NSObject"), "NSObject")
-      let cls = expect(
-        @Objc2Runtime.define_class(b"Obc2MenubarController", sup),
-        "define_class",
-      )
-      if !methods.install(cls) {
-        abort("define_class methods")
-      }
-      match @Objc2Runtime.protocol_get_str("NSMenuDelegate") {
-        Some(p) => ignore(@Objc2Runtime.class_add_protocol(cls, p))
-        None => ()
-      }
-      @Objc2Runtime.register_class_pair(cls)
-      cls
-    }
-  }
+/// Menu-item target-action methods plus the typed `NSMenuDelegate` hook.
+fn controller(app : App) -> @Objc2Runtime.ClassDecl {
+  @Objc2Runtime.ClassDecl::new("Obc2MenubarController")
+  .action("refresh:", fn(_me, _sender) {
+    let rows = refresh_info(app)
+    log(app, "refresh: \{rows.length()} rows")
+  })
+  .action("copyInfo:", fn(_me, _sender) { copy_info(app) })
+  .action("toggleWatch:", fn(_me, _sender) { toggle_watch(app) })
+  .action("openActivityMonitor:", fn(_me, _sender) {
+    open_activity_monitor(app)
+  })
+  .action("quit:", fn(_me, _sender) { quit(app) })
+  |> @AppKit.NSMenuDelegate::on_menu_will_open(fn(_me, _menu) {
+    ignore(refresh_info(app))
+  })
 }
 
 // ---------------------------------------------------------------- UI
@@ -752,10 +727,8 @@ fn build(smoke : Bool) -> (App, @Foundation.NSObject) {
     opened: Ref(false),
     events: [],
   }
-  let methods = controller_methods(app)
-  let cls = controller_class(methods)
   let controller = @Foundation.NSObject::from_object(
-    expect(@Objc2Runtime.class_new(cls, methods.host()), "class_new"),
+    expect(controller(app).instance(), "controller"),
   )
   let target = Some(controller)
   for item in info_items {

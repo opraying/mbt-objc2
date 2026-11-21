@@ -1,8 +1,10 @@
 // macOS AppKit window + Metal shader. `examples/hello` stays the headless
 // smoke test; this program runs until the window closes.
 //
-// MoonBit never calls objc_msgSend. Controls and the table are a
-// `define_class` NSObject (target / data source / window delegate). The
+// MoonBit never calls objc_msgSend. Controls and the table are one
+// `ClassDecl` NSObject (target-action plus the generated, typed
+// NSTableViewDataSource / NSTableViewDelegate / NSWindowDelegate /
+// NSApplicationDelegate `on_*` hooks). The
 // right-hand view's layer is a CAMetalLayer. `NSApplication.run` owns the
 // event loop; the display timer is armed from the main queue once that
 // loop is running, then draws a fullscreen triangle.
@@ -442,24 +444,16 @@ fn configure_cell(field : @AppKit.NSTextField, text : String) -> Unit {
 ///|
 fn cell_view(
   me : @Objc2Runtime.Object,
-  table_obj : @Objc2Runtime.Object?,
-  column_obj : @Objc2Runtime.Object?,
+  table : @AppKit.NSTableView,
+  column : @AppKit.NSTableColumn?,
   row : Int64,
   names : Array[String],
-) -> @Objc2Runtime.Object? {
+) -> @AppKit.NSView? {
   if row < 0L || row >= names.length().to_int64() {
     return None
   }
-  let table = match table_obj {
-    Some(obj) => @AppKit.NSTableView::from_object(obj)
-    None => return None
-  }
-  let ident = match column_obj {
-    Some(obj) =>
-      match @AppKit.NSTableColumn::from_object(obj).identifier() {
-        Some(s) => s
-        None => ns("shader")
-      }
+  let ident = match column.bind(fn(c) { c.identifier() }) {
+    Some(s) => s
     None => ns("shader")
   }
   let text = names[row.to_int()]
@@ -477,7 +471,7 @@ fn cell_view(
     }
   }
   configure_cell(field, text)
-  Some(field.as_object())
+  Some(field.as_nsview())
 }
 
 ///|
@@ -515,109 +509,52 @@ fn on_animate(demo : Demo, sender : @Objc2Runtime.Object?) -> Unit {
 }
 
 ///|
-fn must_methods(r : Result[@Objc2Runtime.Methods, String]) -> @Objc2Runtime.Methods {
-  match r {
-    Ok(methods) => methods
-    Err(why) => abort(why)
-  }
-}
-
-///|
-fn add_protocol(cls : @Objc2Runtime.Class, name : Bytes) -> Unit {
-  match @Objc2Runtime.protocol_get(name) {
-    Some(proto) => ignore(@Objc2Runtime.class_add_protocol(cls, proto))
-    None => ()
-  }
-}
-
-///|
-fn controller_methods(demo : Demo) -> @Objc2Runtime.Methods {
+/// The window's controller: target-action methods plus four protocol
+/// implementations, each typed hook taking its selector and `@encode` from
+/// the SDK (no hand-written selectors or type strings).
+fn make_controller(demo : Demo) -> @Foundation.NSObject {
   let names = demo.names
-  let data = expect(
-    @Objc2Runtime.protocol_get(b"NSTableViewDataSource"),
-    "NSTableViewDataSource",
-  )
-  let table = expect(
-    @Objc2Runtime.protocol_get(b"NSTableViewDelegate"),
-    "NSTableViewDelegate",
-  )
-  let window = expect(
-    @Objc2Runtime.protocol_get(b"NSWindowDelegate"),
-    "NSWindowDelegate",
-  )
-  let app = expect(
-    @Objc2Runtime.protocol_get(b"NSApplicationDelegate"),
-    "NSApplicationDelegate",
-  )
-  let methods = @Objc2Runtime.Methods::new()
-    .add_void_id("tick:", fn(_me, _sender) { draw(demo) })
-    .add_void_id("resetTime:", fn(_me, _sender) {
+  let decl = @Objc2Runtime.ClassDecl::new("Obc2ShowcaseController")
+    .action("tick:", fn(_me, _sender) { draw(demo) })
+    .action("resetTime:", fn(_me, _sender) {
       demo.time.val = 0.0
       refresh_status(demo)
     })
-    .add_void_id("speedChanged:", fn(_me, sender) { on_speed(demo, sender) })
-    .add_void_id("animateChanged:", fn(_me, sender) { on_animate(demo, sender) })
-  must_methods(
-    must_methods(
-      must_methods(
-        must_methods(
-          must_methods(methods.add_protocol_i64_id(
-            data,
-            "numberOfRowsInTableView:",
-            fn(_me, _table) { names.length().to_int64() },
-          )).add_protocol_id_id_id_i64(
-            table,
-            "tableView:viewForTableColumn:row:",
-            fn(me, table_view, column, row) {
-              cell_view(me, table_view, column, row, names)
-            },
-          ),
-        ).add_protocol_void_id(table, "tableViewSelectionDidChange:", fn(_me, _note) {
-          on_selection(demo)
-        }),
-      ).add_protocol_void_id(window, "windowWillClose:", fn(_me, _note) {
-        stop_app()
-      }),
-    ).add_protocol_void_id(app, "applicationDidFinishLaunching:", fn(_me, _note) {
+    .action("speedChanged:", fn(_me, sender) { on_speed(demo, sender) })
+    .action("animateChanged:", fn(_me, sender) { on_animate(demo, sender) })
+    |> @AppKit.NSTableViewDataSource::on_number_of_rows_in_table_view(fn(
+      _me,
+      _table
+    ) {
+      names.length().to_int64()
+    })
+    |> @AppKit.NSTableViewDelegate::on_view_for_table_column_row(fn(
+      me,
+      table,
+      column,
+      row
+    ) {
+      cell_view(me.as_object(), table, column, row, names)
+    })
+    |> @AppKit.NSTableViewDelegate::on_table_view_selection_did_change(fn(
+      _me,
+      _note
+    ) {
+      on_selection(demo)
+    })
+    |> @AppKit.NSWindowDelegate::on_window_will_close(fn(_me, _note) {
+      stop_app()
+    })
+    |> @AppKit.NSApplicationDelegate::on_application_did_finish_launching(fn(
+      _me,
+      _note
+    ) {
       match @AppKit.ns_app() {
         Some(running) => running.activate_ignoring_other_apps(true)
         None => ()
       }
-    }),
-  )
-}
-
-///|
-fn controller_class(methods : @Objc2Runtime.Methods) -> @Objc2Runtime.Class {
-  let name = b"Obc2ShowcaseController"
-  match @Objc2Runtime.adopt_class(@Objc2Runtime.class_get(name)) {
-    Some(existing) => existing
-    None => {
-      let sup = expect(
-        @Objc2Runtime.adopt_class(@Objc2Runtime.class_get(b"NSObject")),
-        "NSObject",
-      )
-      let cls = expect(@Objc2Runtime.define_class(name, sup), "define_class")
-      if !methods.install(cls) {
-        abort("define_class methods")
-      }
-      add_protocol(cls, b"NSTableViewDataSource")
-      add_protocol(cls, b"NSTableViewDelegate")
-      add_protocol(cls, b"NSWindowDelegate")
-      add_protocol(cls, b"NSApplicationDelegate")
-      @Objc2Runtime.register_class_pair(cls)
-      cls
-    }
-  }
-}
-
-///|
-fn make_controller(demo : Demo) -> @Foundation.NSObject {
-  let methods = controller_methods(demo)
-  let cls = controller_class(methods)
-  @Foundation.NSObject::from_object(
-    expect(@Objc2Runtime.class_new(cls, methods.host()), "class_new"),
-  )
+    })
+  @Foundation.NSObject::from_object(expect(decl.instance(), "controller"))
 }
 
 ///|

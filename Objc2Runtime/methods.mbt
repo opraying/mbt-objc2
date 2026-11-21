@@ -370,6 +370,13 @@ struct SlotVoidIdSize {
 }
 
 ///|
+struct SlotInvocation {
+  sel : Sel
+  types : Bytes
+  f : (Object, Invocation) -> Unit
+}
+
+///|
 fn[T] snoc(items : Array[T], item : T) -> Array[T] {
   let out = []
   for it in items {
@@ -409,6 +416,7 @@ pub struct Methods {
   d_id_i64 : Array[SlotF64IdI64]
   v_size : Array[SlotVoidSize]
   v_id_size : Array[SlotVoidIdSize]
+  inv : Array[SlotInvocation]
 }
 
 ///|
@@ -440,6 +448,7 @@ pub fn Methods::new() -> Methods {
     d_id_i64: [],
     v_size: [],
     v_id_size: [],
+    inv: [],
   }
 }
 
@@ -1096,7 +1105,52 @@ pub fn Methods::install(self : Methods, cls : Class) -> Bool {
   if !install_slots(cls, self.d_id_i64, fn(s) { s.sel }, fn(s) { s.types }) { ok = false }
   if !install_slots(cls, self.v_size, fn(s) { s.sel }, fn(s) { s.types }) { ok = false }
   if !install_slots(cls, self.v_id_size, fn(s) { s.sel }, fn(s) { s.types }) { ok = false }
+  if !self.inv.is_empty() {
+    // One -forwardInvocation: (void_id IMP) routes every invocation method;
+    // it may already exist on a reused class.
+    ignore(class_add_method(cls, sel_named("forwardInvocation:"), ImpSig::VoidId.encoding()))
+    for s in self.inv {
+      // `false` when a reused class already has it.
+      ignore(objc2_class_add_forwarded(cls, s.sel, s.types))
+    }
+  }
   ok
+}
+
+///|
+#borrow(cls, sel, types)
+extern "C" fn objc2_class_add_forwarded(
+  cls : Class,
+  sel : Sel,
+  types : Bytes,
+) -> Bool = "objc2_class_add_forwarded"
+
+///|
+/// Add instance method `name` of any shape: `types` is its full `@encode`
+/// (`"v@:@@?"`, generated from the SDK), `f` gets the receiver and the
+/// `Invocation` (typed argument getters, `set_return_*`). Installed with the
+/// forwarding IMP plus one shared `-forwardInvocation:`; slower than the
+/// fixed shapes (an `NSInvocation` per call), fine for delegate callbacks.
+pub fn Methods::add_invocation(
+  self : Methods,
+  name : String,
+  types : Bytes,
+  f : (Object, Invocation) -> Unit,
+) -> Methods {
+  { ..self, inv: snoc(self.inv, { sel: sel_named(name), types, f }) }
+}
+
+///|
+fn find_invocation(
+  items : Array[SlotInvocation],
+  sel : Sel,
+) -> ((Object, Invocation) -> Unit)? {
+  for item in items {
+    if item.sel == sel {
+      return Some(item.f)
+    }
+  }
+  None
 }
 
 ///|
@@ -1438,6 +1492,8 @@ pub fn Methods::host(self : Methods) -> ClassHost {
   let d_id_i64 = self.d_id_i64
   let v_size = self.v_size
   let v_id_size = self.v_id_size
+  let inv = self.inv
+  let forward_sel = sel_named("forwardInvocation:")
   ClassHost::empty()
     .on_void_self(fn(me, sel) {
       match find_unit(v0, sel) {
@@ -1448,7 +1504,21 @@ pub fn Methods::host(self : Methods) -> ClassHost {
     .on_void_id(fn(me, sel, arg) {
       match find_void_id(v_id, sel) {
         Some(f) => f(me, arg)
-        None => ()
+        None =>
+          if sel == forward_sel && !inv.is_empty() {
+            match arg {
+              Some(obj) => {
+                let invocation = Invocation::from_object(obj)
+                match find_invocation(inv, invocation.selector()) {
+                  Some(f) => f(me, invocation)
+                  // Not ours: the zeroed result stands (no exception
+                  // crosses MoonBit frames).
+                  None => ()
+                }
+              }
+              None => ()
+            }
+          }
       }
     })
     .on_void_id_id(fn(me, sel, a, b) {

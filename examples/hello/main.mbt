@@ -89,22 +89,14 @@ fn smoke_block() -> Unit {
 
 ///|
 fn smoke_define_class() -> Unit {
-  let nso = @Objc2Runtime.class_get(b"NSObject")
-  match @Objc2Runtime.define_class(b"Obc2HelloFlag", nso) {
-    None => println("define_class none")
-    Some(cls) => {
+  let obj = @Objc2Runtime.ClassDecl::new("Obc2HelloFlag")
+    .with_methods(fn(m) { m.add_bool("ok", fn(_me) { true }) })
+    .instance()
+  match obj {
+    None => println("class_new none")
+    Some(obj) => {
       let ok = @Objc2Runtime.sel_register(b"ok")
-      ignore(@Objc2Runtime.class_add_imp(cls, "ok", @Objc2Runtime.ImpSig::Bool))
-      @Objc2Runtime.register_class_pair(cls)
-      let host = @Objc2Runtime.class_host(
-        fn(_sel) { () },
-        fn(_sel) { None },
-        fn(_sel) { true },
-      )
-      match @Objc2Runtime.class_new(cls, host) {
-        None => println("class_new none")
-        Some(obj) => println("define_class ok=\{@Objc2Runtime.msg_send_bool(obj, ok)}")
-      }
+      println("define_class ok=\{@Objc2Runtime.msg_send_bool(obj, ok)}")
     }
   }
 }

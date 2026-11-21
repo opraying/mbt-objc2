@@ -386,7 +386,7 @@ MoonBit that pretends they work.
 | bitfields (`NSDecimal`) | no ABI |
 | `va_list` | skip |
 | `NSZone *` (`^{_NSZone=}`) | skip (already in Foundation toml) |
-| calling / creating an IMP or C function pointer (`^?`) | `^?` arguments and returns are a raw `@Objc2Runtime.Ptr` (*Raw pointers on ObjC methods*); MoonBit can neither call nor make one. IMPs for `define_class` are hand-written in runtime (root classes: `define_root_class` + stock `RootImp`) |
+| calling / creating an IMP or C function pointer (`^?`) | `^?` arguments and returns are a raw `@Objc2Runtime.Ptr` (*Raw pointers on ObjC methods*); MoonBit can neither call nor make one. IMPs for `define_class` / `ClassDecl` are hand-written fixed-shape trampolines in runtime, other shapes go through `-forwardInvocation:` (*Implementing protocols and subclasses*) (root classes: `define_root_class` + stock `RootImp`) |
 | `FuncRef` capturing into a Block | generated methods take/return `Block`; callers wrap with `block_void` / `block_id` / `block_id_idx_stop`. Per-signature `@?<…>` FuncRef types stay unparsed |
 | unions as payload | follow objc2 (emit as struct or skip); do not invent a union ABI |
 | `CF_CONSUMED` / `ns_consumed` | keep toml-skipped until we have consume/transfer |
@@ -1083,6 +1083,44 @@ Run by `translate_unit` on the finished package text, before
   (349k `pub fn`): raising `…_error` names 1432 → 70, `T? raise` sync methods
   878 → 0 (8 CF receiver methods keep `T?`), completion-suffixed names 3650 →
   1217, functions with optional arguments 0 → 10184.
+
+### Implementing protocols and subclasses (`emit_impl.mbt`, `EMIT_SCHEMA` 116–123)
+
+For every protocol (a `ClassIr` without superclass that is not a root
+class) and every `class.X.subclassable = true` class, `impl_hook_chunks`
+emits one `Owner::on_<name>(decl : @Objc2Runtime.ClassDecl, f : (Owner, …) -> R)
+-> ClassDecl` per instance method (not class methods, not `init` / `new` /
+`copy` families), plus `Owner::subclass(name)` for subclassable classes
+(`ClassDecl::deriving(name, Owner::static_class())`: `None` from
+`instance` when the class is absent on the platform). Protocol hooks also
+`conform` the class.
+
+- Shapes the runtime has a trampoline for (`@`, `q`, `Q`, `d`, `CGRect`,
+  `CGSize` arguments; `void` / `BOOL` / `id` / `NSInteger` / `double`
+  results, see `impl_add_fn`) use `Methods::add_*`.
+- Everything else (BOOL / small-integer / float / SEL / CGPoint arguments,
+  Block arguments, more arguments) uses `Methods::add_invocation(sel, types,
+  f)`: the selector is added with `_objc_msgForward` and its SDK `@encode`,
+  one `-forwardInvocation:` IMP hands the `NSInvocation` to MoonBit, and the
+  hook reads typed arguments / sets the result (`Invocation::arg_*`,
+  `set_return_*`). Block arguments become closures over
+  `block_call_*` when the signature has a helper (`(Int64) -> Unit` for
+  `decisionHandler`), else `@Objc2Runtime.Block`. Cost (release, M-series,
+  200k calls of an `(id) -> NSInteger` method): fixed shape 132 ns per call,
+  invocation 676 ns: fine for delegate callbacks, use a fixed shape (or
+  `Methods::add_*`) on hot paths.
+- `NSInteger` enum / option arguments and results use the enum newtype
+  (`typed_scalar_of`), also inside Block arguments.
+- Object arguments: non-null ones are guarded (`nil` skips `f` and returns
+  zero), nullable ones are `T?`.
+- Names: `on_` + the method's name, shortened by `impl_short_name` (leading
+  sender piece dropped when it names the first argument's class; trailing
+  `completion_handler` / `decision_handler` / `reply_handler` dropped for a
+  Block last argument). The long name stays when the short one collides in
+  the owner or with an existing method.
+- Coverage: 7405 hooks, 2071 of them invocation-based, 7 `subclass`
+  constructors. Tests: `Objc2Runtime/class_decl_test.mbt`,
+  `AppKit|Foundation|WebKit|UIKit/class_decl_test.mbt`.
 
 ### CoreFoundation types (`EMIT_SCHEMA` 93–98)
 

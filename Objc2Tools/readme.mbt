@@ -1,6 +1,12 @@
 ///|
+/// Line after which a package README is hand-written and kept by the
+/// generator.
+pub const README_HAND_MARKER : String = "<!-- hand-written: kept by the generator -->"
+
+///|
 /// Human introduction for one Apple framework package. The generator
-/// overwrites `<Pkg>/README.md`; do not hand-edit it.
+/// overwrites `<Pkg>/README.md` up to `README_HAND_MARKER`; text after that
+/// line is the package's hand-written guide and is kept.
 pub fn package_readme(name : String) -> String {
   let body = match apple_doc_url(name) {
     Some(url) => "MoonBit bindings to the [\{name}](\{url}) framework."
@@ -38,7 +44,12 @@ fn ascii_lower(s : String) -> String {
 
 ///|
 fn write_package_readme(pkg : String) -> Unit {
-  match write_utf8_file("\{pkg}/README.md", package_readme(pkg)) {
+  let path = "\{pkg}/README.md"
+  let kept = match read_utf8_file(path) {
+    Ok(old) => readme_hand_section(old)
+    Err(_) => ""
+  }
+  match write_utf8_file(path, package_readme(pkg) + kept) {
     Err(e) => die(e)
     Ok(_) => ()
   }
@@ -53,4 +64,15 @@ pub fn write_package_readmes() -> Int {
     n = n + 1
   }
   n
+}
+///|
+/// The marker line and everything after it in `old` (`""` without one).
+fn readme_hand_section(old : String) -> String {
+  match old.find(README_HAND_MARKER) {
+    Some(i) => {
+      let tail = old.exact_view(start=i).to_owned()
+      "\n" + (if tail.has_suffix("\n") { tail } else { tail + "\n" })
+    }
+    None => ""
+  }
 }
