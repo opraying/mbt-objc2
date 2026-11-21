@@ -251,7 +251,7 @@ pub fn HeaderIr::emit_with_config(
   config : TranslationConfig,
 ) -> Result[Emitted, String] {
   let t0 = @env.now()
-  let applied = config.apply(self)
+  let applied = infer_anon_enum_groups(config.apply(self), config)
   set_option_groups(applied.constants, config)
   set_enum_groups(applied.constants, config)
   let cf_opaques : Map[String, Bool] = Map([])
@@ -3301,6 +3301,199 @@ fn emit_options_structs(constants : Array[ConstIr]) -> Array[String] {
 /// Local groups come from this header's constants; dependency groups from
 /// `config.external_class` (the `known` map scans `pub(all) struct`).
 let enum_groups : Ref[Map[String, String]] = Ref(Map([]))
+
+///|
+/// Split an Apple typedef like `NSStringEncoding` into `(prefix="NS", stem="StringEncoding")`
+/// for infix-named anonymous enums (`NSUTF8StringEncoding`).
+fn split_prefix_stem(name : String) -> (String, String)? {
+  let chars = name.to_array()
+  let n = chars.length()
+  if n < 8 {
+    return None
+  }
+  let mut i = 0
+  while i < n && chars[i] >= 'A' && chars[i] <= 'Z' {
+    i = i + 1
+  }
+  // Need at least 2 uppercase letters before a lowercase letter (e.g. `NSString...`: i=3, prefix=`NS`, stem=`String...`).
+  if i < 3 || i >= n || !(chars[i] >= 'a' && chars[i] <= 'z') {
+    return None
+  }
+  let split_at = i - 1
+  if split_at < 2 || split_at > 4 || n - split_at < 6 {
+    return None
+  }
+  Some((name[:split_at].to_owned(), name[split_at:].to_owned()))
+}
+
+///|
+fn is_generic_int_typedef(name : String) -> Bool {
+  match name {
+    "NSInteger" | "NSUInteger" | "CFIndex" | "CGFloat" | "OSStatus" | "OSErr"
+    | "OSType" | "FourCharCode" | "UInt8" | "UInt16" | "UInt32" | "UInt64"
+    | "SInt8" | "SInt16" | "SInt32" | "SInt64" | "UniChar" | "UTF32Char"
+    | "UTF16Char" | "UTF8Char" | "Boolean" | "BOOL" | "ByteCount" | "ItemCount"
+    | "OptionBits" | "ResType" | "GLenum" | "GLint" | "GLuint" | "GLsizei"
+    | "GLbitfield" | "CVReturn" | "SecKeychainStatus" | "AudioDeviceID"
+    | "AudioObjectID" | "CFTypeID" | "CFHashCode" | "CFOptionFlags" => true
+    _ => false
+  }
+}
+
+///|
+fn note_anon_enum_candidate(
+  ty : TypeIr,
+  cands : Map[String, String],
+  blocked : Map[String, Bool],
+) -> Unit {
+  match enum_inner_ty(ty.encode) {
+    None => ()
+    Some(inner) => {
+      let mut sp = ty.spelling
+      if sp.has_prefix("const ") {
+        sp = sp[6:].to_owned()
+      }
+      if sp.has_prefix("enum ") {
+        sp = sp[5:].to_owned()
+      }
+      if sp.length() < 6 || blocked.contains(sp) || is_generic_int_typedef(sp) {
+        return
+      }
+      let ok_ident = match sp.to_array() {
+        [first, .. rest] =>
+          first >= 'A' && first <= 'Z' && rest.iter().all(is_ident_cont)
+        [] => false
+      }
+      if ok_ident && !cands.contains(sp) {
+        cands.set(sp, inner)
+      }
+    }
+  }
+}
+
+///|
+fn anon_const_matches_typedef(const_name : String, td : String) -> Bool {
+  if const_name.has_prefix(td) && const_name.length() > td.length() {
+    return true
+  }
+  if const_name.has_prefix("k\{td}") && const_name.length() > td.length() + 1 {
+    return true
+  }
+  match split_prefix_stem(td) {
+    Some((prefix, stem)) =>
+      (
+        const_name.has_prefix(prefix) &&
+        const_name.has_suffix(stem) &&
+        const_name.length() > td.length()
+      ) || (
+        const_name.has_prefix("k\{prefix}") &&
+        const_name.has_suffix(stem) &&
+        const_name.length() > td.length() + 1
+      )
+    None => false
+  }
+}
+
+fn is_named_enum_group(g : String) -> Bool {
+  match g.to_array() {
+    [first, .. rest] =>
+      first >= 'A' && first <= 'Z' && rest.iter().all(is_ident_cont)
+    [] => false
+  }
+}
+
+///|
+/// Promote typedefs over anonymous enums (such as `NSStringEncoding` backed by
+/// anonymous `enum { NSASCIIStringEncoding = 1, NSUTF8StringEncoding = 4, ... }`)
+/// to typed enum groups when >= 2 anonymous constants match the typedef name
+/// and underlying integer type.
+fn infer_anon_enum_groups(
+  ir : HeaderIr,
+  config : TranslationConfig,
+) -> HeaderIr {
+  let blocked : Map[String, Bool] = Map([])
+  for k, _ in config.external_class {
+    let bare = if k.has_prefix(options_known_prefix) {
+      k[options_known_prefix.length():].to_owned()
+    } else {
+      k
+    }
+    blocked.set(bare, true)
+  }
+  for cls in ir.classes {
+    blocked.set(cls.name, true)
+  }
+  for c in ir.constants {
+    if is_named_enum_group(c.group) {
+      blocked.set(c.group, true)
+    }
+  }
+  let cands : Map[String, String] = Map([])
+  for cls in ir.classes {
+    for m in cls.methods {
+      note_anon_enum_candidate(m.return_ty, cands, blocked)
+      for a in m.args {
+        note_anon_enum_candidate(a.ty, cands, blocked)
+      }
+    }
+  }
+  for f in ir.functions {
+    note_anon_enum_candidate(f.return_ty, cands, blocked)
+    for a in f.args {
+      note_anon_enum_candidate(a.ty, cands, blocked)
+    }
+  }
+  if cands.length() == 0 {
+    return ir
+  }
+  let counts : Map[String, Int] = Map([])
+  let assigned : Array[String] = []
+  for c in ir.constants {
+    if is_named_enum_group(c.group) || c.options {
+      assigned.push("")
+      continue
+    }
+    let c_inner = match enum_inner_ty(c.encode) {
+      Some(t) => t
+      None => {
+        assigned.push("")
+        continue
+      }
+    }
+    let mut best = ""
+    for td, td_inner in cands {
+      if td_inner == c_inner &&
+        td.length() > best.length() &&
+        anon_const_matches_typedef(c.name, td) {
+        best = td
+      }
+    }
+    assigned.push(best)
+    if !best.is_empty() {
+      counts.set(best, counts.get(best).unwrap_or(0) + 1)
+    }
+  }
+  let mut any = false
+  for _, n in counts {
+    if n >= 2 {
+      any = true
+      break
+    }
+  }
+  if !any {
+    return ir
+  }
+  let new_consts : Array[ConstIr] = []
+  for i, c in ir.constants {
+    let g = assigned[i]
+    if !g.is_empty() && counts.get(g).unwrap_or(0) >= 2 {
+      new_consts.push({ ..c, group: g })
+    } else {
+      new_consts.push(c)
+    }
+  }
+  { ..ir, constants: new_consts }
+}
 
 ///|
 fn set_enum_groups(constants : Array[ConstIr], config : TranslationConfig) -> Unit {

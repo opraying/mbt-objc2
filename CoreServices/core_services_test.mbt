@@ -149,7 +149,7 @@ test "TextEncoding create / decompose and internet names" {
   let name = Bytes::make(256, b'\x00')
   assert_eq(
     @CoreServices.tec_get_text_encoding_internet_name(
-      @CoreServices.kTextEncodingISOLatin1,
+      @CoreServices.TextEncoding(@CoreServices.kTextEncodingISOLatin1),
       name,
     ),
     0,
@@ -162,7 +162,7 @@ test "TextEncoding create / decompose and internet names" {
   assert_eq(got.to_string().to_lower(), "iso-8859-1")
   // And back: Pascal "UTF-8" -> TextEncoding.
   let pname = b"\x05UTF-8"
-  let out = Ref(0U)
+  let out = Ref(@CoreServices.TextEncoding(0U))
   assert_eq(@CoreServices.tec_get_text_encoding_from_internet_name(out, pname), 0)
   assert_eq(@CoreServices.get_text_encoding_base(out.val), @CoreServices.kTextEncodingUnicodeDefault)
 }

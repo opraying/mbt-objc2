@@ -14,7 +14,7 @@ pub fn NSString::from_str(utf8 : Bytes) -> NSString? {
       s.init_with_bytes_length_encoding(
         utf8,
         utf8.length().to_uint64(),
-        NSUTF8StringEncoding,
+        NSStringEncoding(NSUTF8StringEncoding),
       )
   }
 }
@@ -28,7 +28,7 @@ pub fn NSString::from_utf8(utf8 : Bytes) -> NSString? {
 ///|
 /// UTF-8 code units (`lengthOfBytesUsingEncoding:`). Not UTF-16 `length`.
 pub fn NSString::len(self : NSString) -> Int64 {
-  self.length_of_bytes_using_encoding(NSUTF8StringEncoding).reinterpret_as_int64()
+  self.length_of_bytes_using_encoding(NSStringEncoding(NSUTF8StringEncoding)).reinterpret_as_int64()
 }
 
 ///|
