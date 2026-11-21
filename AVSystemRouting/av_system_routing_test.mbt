@@ -20,4 +20,14 @@ test "AVSystemRouting reexports Class" {
 test "AVSystemRouting classes are bound but absent off-device" {
   assert_true(@AVSystemRouting.AVSystemRouteController::static_class() is None)
   assert_true(@AVSystemRouting.AVSystemRoute::static_class() is None)
+  assert_true(@AVSystemRouting.av_system_routing_error_domain() is None)
+}
+
+///|
+test "AVSystemRouting enum and error constants match the SDK headers" {
+  assert_eq(@AVSystemRouting.AVSystemRouteEventReasonActivate, 0L)
+  assert_eq(@AVSystemRouting.AVSystemRouteEventReasonDeactivate, 1L)
+  assert_eq(@AVSystemRouting.AVSystemRouteLaunchModeApplication, 0L)
+  assert_eq(@AVSystemRouting.AVSystemRouteLaunchModePlayer, 1L)
+  assert_eq(@AVSystemRouting.AVSystemRoutingErrorConnectionFailed, -73985L)
 }

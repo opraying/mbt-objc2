@@ -18,6 +18,11 @@ test "CompositorServices enum constants match the SDK headers" {
   assert_eq(@CompositorServices.cp_layer_renderer_layout_dedicated, 0U)
   assert_eq(@CompositorServices.cp_layer_renderer_layout_shared, 1U)
   assert_eq(@CompositorServices.cp_layer_renderer_layout_layered, 2U)
+  assert_eq(@CompositorServices.cp_drawable_state_available, 0U)
+  assert_eq(@CompositorServices.cp_drawable_state_rendering, 1U)
+  assert_eq(@CompositorServices.cp_drawable_state_presenting, 2U)
+  assert_eq(@CompositorServices.cp_drawable_target_built_in, 0U)
+  assert_eq(@CompositorServices.cp_drawable_target_capture, 1U)
 }
 
 ///|

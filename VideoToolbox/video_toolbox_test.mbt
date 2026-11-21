@@ -50,24 +50,24 @@ test "VTCopyVideoEncoderList" {
 
 ///|
 test "VTCopySupportedPropertyDictionaryForEncoder returns both outs" {
-  let (id, props) = @VideoToolbox.vt_copy_supported_property_dictionary_for_encoder(
+  let (id_opt, props_opt) = @VideoToolbox.vt_copy_supported_property_dictionary_for_encoder(
     640,
     480,
     AVC1,
     None,
   )
-  let id = need(@CoreFoundation.adopt_cftype(id), "encoderID")
-  let props = need(@CoreFoundation.adopt_cftype(props), "supportedProperties")
-  assert_true(@CoreFoundation.cfstring_to_string(id).length() > 0)
+  let id = need(id_opt, "encoderID")
+  let props = need(props_opt, "supportedProperties")
+  assert_true(@CoreFoundation.cfstring_to_string(id.raw()).length() > 0)
   assert_true(
     @CoreFoundation.cf_dictionary_get(
-      props,
+      props.raw(),
       key(@VideoToolbox.k_vt_compression_property_key_average_bit_rate(), "AverageBitRate"),
     )
     is Some(_),
   )
-  @CoreFoundation.cf_release_now(props)
-  @CoreFoundation.cf_release_now(id)
+  props.release_now()
+  id.release_now()
   // Unknown codec: both outs come back empty.
   let (bad_id, bad_props) = @VideoToolbox.vt_copy_supported_property_dictionary_for_encoder(
     640,
@@ -75,8 +75,8 @@ test "VTCopySupportedPropertyDictionaryForEncoder returns both outs" {
     0x7a7a7a7a,
     None,
   )
-  assert_true(@CoreFoundation.adopt_cftype(bad_id) is None)
-  assert_true(@CoreFoundation.adopt_cftype(bad_props) is None)
+  assert_true(bad_id is None)
+  assert_true(bad_props is None)
 }
 
 ///|

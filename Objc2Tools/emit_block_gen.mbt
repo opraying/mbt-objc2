@@ -241,7 +241,12 @@ fn gen_lane(slot : String, ty : TypeIr, config : TranslationConfig) -> GenLane? 
               ffi: [("void *", t, fn(a) { a })],
               lane_ty: t,
               from_ffi: fn(v) { v[0] },
-              hop: if slot == "cf" { "cf" } else { "x" },
+              hop: if slot == "cf" ||
+                is_known_cf_opaque_mbt(t, active_cf_opaques.val) {
+                "cf"
+              } else {
+                "x"
+              },
             })
         }
       }

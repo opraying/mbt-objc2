@@ -8,7 +8,7 @@
 
 ///|
 /// Bump when emitter output shape changes without an IR schema bump.
-pub const EMIT_SCHEMA : String = "81"
+pub const EMIT_SCHEMA : String = "82"
 
 ///|
 let emit_stamp_skips : Array[Int] = [0]
@@ -26,6 +26,165 @@ pub fn emit_stamp_reset_stats() -> Unit {
 ///|
 fn emit_stamp_path(pkg : String) -> String {
   "_cache/emit-stamps/\{pkg}.stamp"
+}
+
+///|
+fn emit_opaques_sidecar_path(pkg : String) -> String {
+  "_cache/emit-stamps/\{pkg}.opaques"
+}
+
+///|
+pub fn emit_opaques_sidecar_store(
+  pkg : String,
+  unit_opaques : Map[String, Bool],
+  unit_fws : Map[String, String],
+) -> Unit {
+  if pkg.is_empty() {
+    return
+  }
+  let buf = StringBuilder()
+  for k, v in unit_opaques {
+    buf.write_string(if v { "O1\t" } else { "O0\t" })
+    buf.write_string(k)
+    buf.write_char('\n')
+  }
+  for n, fw in unit_fws {
+    buf.write_string("F\t")
+    buf.write_string(n)
+    buf.write_char('\t')
+    buf.write_string(fw)
+    buf.write_char('\n')
+  }
+  ignore(write_utf8_file(emit_opaques_sidecar_path(pkg), buf.to_string()))
+}
+
+///|
+pub fn emit_opaques_sidecar_load(
+  pkg : String,
+  opaques : Map[String, Bool],
+) -> Bool {
+  if pkg.is_empty() {
+    return false
+  }
+  match read_utf8_file(emit_opaques_sidecar_path(pkg)) {
+    Err(_) => false
+    Ok(text) => {
+      for line in text.split("\n") {
+        if line.is_empty() {
+          continue
+        }
+        if line.has_prefix("O1\t") {
+          opaques.set(line[3:].to_owned(), true)
+        } else if line.has_prefix("O0\t") {
+          let k = line[3:].to_owned()
+          if !opaques.contains(k) {
+            opaques.set(k, false)
+          }
+        } else if line.has_prefix("F\t") {
+          let rest = line[2:].to_owned()
+          match rest.find("\t") {
+            Some(i) =>
+              note_opaque_decl_fw(rest[:i].to_owned(), rest[i + 1:].to_owned())
+            None => ()
+          }
+        }
+      }
+      true
+    }
+  }
+}
+
+///|
+fn run_stamp_path() -> String {
+  "_cache/run.stamp"
+}
+
+///|
+/// Top-level digest covering a full generate run so a warm no-op exits in <0.2s
+/// without re-reading `.generated.mbt` or `.hir` caches.
+pub fn run_stamp_digest(
+  slices : Array[Slice],
+  units : Array[TranslateUnit],
+) -> String? {
+  let buf = StringBuilder()
+  buf.write_string("emit=")
+  buf.write_string(EMIT_SCHEMA)
+  buf.write_char('\n')
+  buf.write_string("ir=")
+  buf.write_string(IR_CACHE_SCHEMA)
+  buf.write_char('\n')
+  buf.write_string("doclinks=")
+  buf.write_string(current_doc_links_digest())
+  buf.write_char('\n')
+  buf.write_string("opaques=\n")
+  buf.write_string(current_opaque_table_text())
+  buf.write_char('\n')
+  for s in slices {
+    buf.write_string("slice=")
+    buf.write_string(s.target.name())
+    buf.write_char('|')
+    buf.write_string(s.sdk)
+    buf.write_char('|')
+    buf.write_string(s.triple)
+    buf.write_char('\n')
+  }
+  for u in units {
+    if !u.sdk {
+      continue
+    }
+    let pkg = pkg_of(u)
+    if pkg.is_empty() {
+      continue
+    }
+    if !file_exists_nonempty(u.mbt_out) || !file_exists_nonempty(u.c_out) {
+      return None
+    }
+    let st = match read_utf8_file(emit_stamp_path(pkg)) {
+      Ok(s) => s
+      Err(_) => return None
+    }
+    let cfg_text = match read_utf8_file(u.config) {
+      Ok(s) => s
+      Err(_) => return None
+    }
+    let hw = read_pkg_handwritten_mbt(pkg)
+    buf.write_string("pkg=")
+    buf.write_string(pkg)
+    buf.write_char('|')
+    buf.write_string(st)
+    buf.write_char('\n')
+    buf.write_string(cfg_text)
+    buf.write_char('\n')
+    buf.write_string(hw)
+    buf.write_char('\n')
+  }
+  Some(emit_stamp_digest(buf.to_string()))
+}
+
+///|
+pub fn run_stamp_try_skip(
+  slices : Array[Slice],
+  units : Array[TranslateUnit],
+) -> Bool {
+  match run_stamp_digest(slices, units) {
+    None => false
+    Some(d) =>
+      match read_utf8_file(run_stamp_path()) {
+        Ok(prev) => prev == d
+        Err(_) => false
+      }
+  }
+}
+
+///|
+pub fn run_stamp_store(
+  slices : Array[Slice],
+  units : Array[TranslateUnit],
+) -> Unit {
+  match run_stamp_digest(slices, units) {
+    Some(d) => ignore(write_utf8_file(run_stamp_path(), d))
+    None => ()
+  }
 }
 
 ///|

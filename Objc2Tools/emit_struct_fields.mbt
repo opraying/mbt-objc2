@@ -99,37 +99,109 @@ fn typed_struct_split(ty : TypeIr, config : TranslationConfig) -> SplitStruct? {
 }
 
 ///|
-/// Retype one-leaf integer fields named by a known enum / options group.
+/// Enriched field spellings per struct tag name in the active translation unit
+/// (e.g. `AVCaptionDimension` → `[("CGFloat", "value"), ("AVCaptionUnitsType", "units")]`),
+/// so nested struct fields like `AVCaptionPoint` / `AVCaptionSize` inherit
+/// enum/options typing for their inner fields.
+let active_struct_tails : Ref[Map[String, Array[(String, String)]]] = {
+  val: Map([]),
+}
+
+///|
+fn collect_struct_tail_ty(
+  ty : TypeIr,
+  out : Map[String, Array[(String, String)]],
+) -> Unit {
+  let k = encode_key(ty.encode)
+  let tail = record_tail_fields(k)
+  if tail.length() == 0 {
+    return
+  }
+  match @Objc2Encode.Encoding::parse(struct_layout_encode(k)) {
+    Ok(Struct(tag, fs)) if !tag.is_empty() && tag != "?" &&
+      fs.length() == tail.length() =>
+      if !out.contains(tag) {
+        out.set(tag, tail)
+      }
+    _ => ()
+  }
+}
+
+///|
+fn set_active_struct_tails(ir : HeaderIr) -> Unit {
+  let out : Map[String, Array[(String, String)]] = Map([])
+  for cls in ir.classes {
+    for meth in cls.methods {
+      collect_struct_tail_ty(meth.return_ty, out)
+      for a in meth.args {
+        collect_struct_tail_ty(a.ty, out)
+      }
+    }
+  }
+  for f in ir.functions {
+    collect_struct_tail_ty(f.return_ty, out)
+    for a in f.args {
+      collect_struct_tail_ty(a.ty, out)
+    }
+  }
+  active_struct_tails.val = out
+}
+
+///|
+/// Recursively apply enum / options typing to direct and nested struct fields.
+fn apply_struct_field_types(
+  fields : Array[@Objc2Encode.Encoding],
+  tail : Array[(String, String)],
+  out : Array[SplitField],
+  idx : Ref[Int],
+) -> Bool {
+  for k, f in fields {
+    let leaves = match collect_scalar_leaves(f) {
+      Some(xs) => xs
+      None => return false
+    }
+    if leaves.length() == 1 &&
+      k < tail.length() &&
+      idx.val < out.length() &&
+      out[idx.val].pub_ty == "" &&
+      (out[idx.val].mbt_ty == "Int32" || out[idx.val].mbt_ty == "Int64") {
+      match typed_scalar_of(leaves[0].tag, tail[k].0) {
+        Some(ts) => out[idx.val] = { ..out[idx.val], pub_ty: ts.pub_ty() }
+        None => ()
+      }
+      idx.val = idx.val + 1
+    } else {
+      match f {
+        Struct(sub_tag, sub_fs) =>
+          match active_struct_tails.val.get(sub_tag) {
+            Some(sub_tail) if sub_tail.length() == sub_fs.length() =>
+              if !apply_struct_field_types(sub_fs, sub_tail, out, idx) {
+                return false
+              }
+            _ => idx.val = idx.val + leaves.length()
+          }
+        _ => idx.val = idx.val + leaves.length()
+      }
+    }
+  }
+  true
+}
+
+///|
+/// Retype one-leaf integer fields (direct or inside nested structs) named by a
+/// known enum / options group.
 fn type_struct_fields(sp : SplitStruct, encode : String) -> SplitStruct {
   let tail = record_tail_fields(encode)
-  if tail.length() == 0 {
-    return sp
-  }
   let fields = match @Objc2Encode.Encoding::parse(struct_layout_encode(encode)) {
     Ok(Struct(_, fs)) => fs
     _ => return sp
   }
-  if fields.length() != tail.length() {
+  if tail.length() != 0 && fields.length() != tail.length() {
     return sp
   }
   let out = sp.fields.copy()
-  let mut idx = 0
-  for k, f in fields {
-    let leaves = match collect_scalar_leaves(f) {
-      Some(xs) => xs
-      None => return sp
-    }
-    if leaves.length() == 1 && idx < out.length() &&
-      out[idx].pub_ty == "" &&
-      (out[idx].mbt_ty == "Int32" || out[idx].mbt_ty == "Int64") {
-      match typed_scalar_of(leaves[0].tag, tail[k].0) {
-        Some(ts) => out[idx] = { ..out[idx], pub_ty: ts.pub_ty() }
-        None => ()
-      }
-    }
-    idx = idx + leaves.length()
-  }
-  if idx != out.length() {
+  let idx : Ref[Int] = { val: 0 }
+  if !apply_struct_field_types(fields, tail, out, idx) || idx.val != out.length() {
     return sp
   }
   { ..sp, fields: out }

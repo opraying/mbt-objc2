@@ -58,6 +58,29 @@ test "iTunesLibrary enum values match the SDK headers" {
   assert_eq(@iTunesLibrary.ITLibMediaItemMediaKindAlertTone, 21UL)
   assert_eq(@iTunesLibrary.ITLibMediaItemLyricsContentRatingClean, 2UL)
 }
+
+///|
+test "iTunesLibrary class hierarchy and selector metadata" {
+  guard @iTunesLibrary.ITLibrary::static_class() is Some(_) else { return }
+  assert_true(@iTunesLibrary.ITLibMediaItem::static_class() is Some(_))
+  assert_true(@iTunesLibrary.ITLibPlaylist::static_class() is Some(_))
+  assert_true(@iTunesLibrary.ITLibArtwork::static_class() is Some(_))
+  assert_true(
+    @iTunesLibrary.ITLibMediaItem::is_subclass_of_class(
+      @iTunesLibrary.ITLibMediaEntity::class(),
+    ),
+  )
+  assert_true(
+    @iTunesLibrary.ITLibPlaylist::is_subclass_of_class(
+      @iTunesLibrary.ITLibMediaEntity::class(),
+    ),
+  )
+  assert_true(
+    @iTunesLibrary.ITLibrary::instances_respond_to_selector(
+      @Objc2Runtime.sel_register(b"allMediaItems"),
+    ),
+  )
+}
 ///|
 /// Full round-trip once Media & Apple Music access works; otherwise skip.
 test "ITLibrary library round-trip (needs Media & Apple Music access)" {

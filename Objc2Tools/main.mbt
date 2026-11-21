@@ -242,19 +242,35 @@ fn with_device_fallback(
 }
 
 ///|
+extern "C" fn objc2_fork() -> Int = "objc2_fork"
+
+///|
+extern "C" fn objc2_wait_any() -> Int = "objc2_wait_any"
+
+///|
+extern "C" fn objc2_exit_now(code : Int) -> Unit = "objc2_exit_now"
+
+///|
 /// Named opaques of an emit-stamp-skipped unit, from the (cached) IR.
+/// Also persists `_cache/emit-stamps/<Pkg>.opaques` so future skips do not
+/// re-decode `.hir` files.
 fn note_unit_opaques(
   u : TranslateUnit,
   slices : Array[Slice],
   cfg : TranslationConfig,
   opaques : Map[String, Bool],
 ) -> Unit {
+  let pkg = pkg_of(u)
+  if emit_opaques_sidecar_load(pkg, opaques) {
+    return
+  }
   let framework = match cfg.unit.get("framework") {
     Some(f) => f
-    None => pkg_of(u)
+    None => pkg
   }
   let slices = with_device_fallback(slices, cfg, framework)
   let irs : Array[HeaderIr] = []
+  let unit_opaques : Map[String, Bool] = Map([])
   for s in slices {
     let fw_in_sdk = sdk_framework_link_kind(
         s.sdk,
@@ -278,12 +294,21 @@ fn note_unit_opaques(
       ) {
       Err(_) => ()
       Ok(ir) => {
-        note_named_opaques(ir, opaques)
+        note_named_opaques(ir, unit_opaques)
         irs.push(ir)
       }
     }
   }
-  note_opaque_refs(pkg_of(u), irs)
+  for k, v in unit_opaques {
+    if v || !opaques.contains(k) {
+      opaques.set(k, v)
+    }
+  }
+  let unit_fws = opaque_typedef_frameworks(irs)
+  for n, fw in unit_fws {
+    note_opaque_decl_fw(n, fw)
+  }
+  emit_opaques_sidecar_store(pkg, unit_opaques, unit_fws)
 }
 
 ///|
@@ -377,12 +402,23 @@ fn translate_sdk_unit(
       sync_pkg_moon_pkg(u, cfg, mbt_out, primary, pkg_configs)
     }
     gen_phase_add_write_ms(@env.now() - t_write)
+    emit_opaques_sidecar_store(pkg, Map([]), Map([]))
     return true
   }
+  let unit_opaques : Map[String, Bool] = Map([])
   for p in parsed {
-    note_named_opaques(p.ir, opaques)
+    note_named_opaques(p.ir, unit_opaques)
   }
-  note_opaque_refs(pkg, parsed.map(fn(p) { p.ir }))
+  for k, v in unit_opaques {
+    if v || !opaques.contains(k) {
+      opaques.set(k, v)
+    }
+  }
+  let unit_fws = opaque_typedef_frameworks(parsed.map(fn(p) { p.ir }))
+  for n, fw in unit_fws {
+    note_opaque_decl_fw(n, fw)
+  }
+  emit_opaques_sidecar_store(pkg, unit_opaques, unit_fws)
   // A class declared in this unit's own framework headers belongs to this
   // package, whatever a stale `known` map says. `generate -j` seeds
   // `known` from the previous generated/ tree; a class another package once
@@ -674,10 +710,33 @@ fn cli_opt(args : Array[String], name : String) -> String? {
   None
 }
 
+fn parse_cli_jobs(args : Array[String]) -> Int {
+  let raw = match cli_opt(args, "--jobs") {
+    Some(s) => Some(s)
+    None => cli_opt(args, "-j")
+  }
+  match raw {
+    None => 1
+    Some(s) => {
+      let mut v = 0
+      for ch in s {
+        if ch >= '0' && ch <= '9' {
+          v = v * 10 + (ch.to_int() - '0'.to_int())
+        } else {
+          return 1
+        }
+      }
+      if v < 1 { 1 } else { v }
+    }
+  }
+}
+
+///|
 fn main {
   ir_cache_reset_stats()
   emit_stamp_reset_stats()
   let args = @env.args()
+  let jobs = parse_cli_jobs(args)
   if cli_flag(args, "--readmes") {
     println("readmes \{write_package_readmes()}")
     return
@@ -760,11 +819,160 @@ fn main {
     }
   }
   let label = names.join(",")
+  let units = translate_units()
+  if !partial &&
+    !skip_opaques &&
+    !skip_moon_pkg &&
+    known_file is None &&
+    slices.length() != 0 &&
+    run_stamp_try_skip(slices, units) {
+    println(
+      "generate slices=\{label} ok=\{units.length()} fail=0 skip=0 reused=0 ir-cache hit=0 miss=0 emit-stamp skip=\{units.length()} (run-stamp fast path)",
+    )
+    return
+  }
   let mut ok = 0
   let mut failed = 0
   let mut skipped = 0
   let mut reused = 0
-  for u in translate_units() {
+  if jobs > 1 && !partial && slices.length() != 0 {
+    let unit_by_pkg : Map[String, TranslateUnit] = Map([])
+    let fixture_units : Array[TranslateUnit] = []
+    for u in units {
+      if u.sdk {
+        unit_by_pkg.set(pkg_of(u), u)
+      } else {
+        fixture_units.push(u)
+      }
+    }
+    for u in fixture_units {
+      ignore(translate_fixture_unit(u, known, opaques))
+      ok = ok + 1
+    }
+    for wave in topo_pkg_waves() {
+      let todo : Array[(TranslateUnit, TranslationConfig)] = []
+      for pkg in wave {
+        let u = match unit_by_pkg.get(pkg) {
+          Some(u) => u
+          None => continue
+        }
+        let cfg = load_config(u.config)
+        if emit_stamp_try_skip(u, slices, cfg, known) {
+          write_package_readme(pkg)
+          if !skip_opaques {
+            note_unit_opaques(u, slices, cfg, opaques)
+          }
+          if !skip_moon_pkg {
+            match read_utf8_file(u.mbt_out) {
+              Ok(text) =>
+                sync_pkg_moon_pkg(u, cfg, text, slices[0].target, pkg_configs)
+              Err(_) => ()
+            }
+          }
+          ok = ok + 1
+        } else {
+          todo.push((u, cfg))
+        }
+      }
+      if todo.length() == 1 {
+        let (u, cfg) = todo[0]
+        if translate_sdk_unit(
+          u,
+          slices,
+          pkg_configs,
+          known,
+          opaques,
+          skip_moon_pkg,
+          wave_of,
+        ) {
+          write_package_readme(pkg_of(u))
+          emit_stamp_store(u, slices, cfg)
+          ok = ok + 1
+        } else {
+          failed = failed + 1
+        }
+      } else if todo.length() > 1 {
+        let mut active = 0
+        let mut wave_fails = 0
+        for item in todo {
+          while active >= jobs {
+            let rc = objc2_wait_any()
+            if rc != 0 {
+              wave_fails = wave_fails + 1
+            }
+            active = active - 1
+          }
+          let (u, cfg) = item
+          let pid = objc2_fork()
+          if pid == 0 {
+            let unit_ok = translate_sdk_unit(
+              u,
+              slices,
+              pkg_configs,
+              known,
+              opaques,
+              true,
+              wave_of,
+            )
+            if unit_ok {
+              write_package_readme(pkg_of(u))
+              emit_stamp_store(u, slices, cfg)
+              objc2_exit_now(0)
+            } else {
+              objc2_exit_now(1)
+            }
+          } else if pid > 0 {
+            active = active + 1
+          } else {
+            // fork failed: fall back to inline
+            if translate_sdk_unit(
+              u,
+              slices,
+              pkg_configs,
+              known,
+              opaques,
+              true,
+              wave_of,
+            ) {
+              write_package_readme(pkg_of(u))
+              emit_stamp_store(u, slices, cfg)
+            } else {
+              wave_fails = wave_fails + 1
+            }
+          }
+        }
+        while active > 0 {
+          let rc = objc2_wait_any()
+          if rc != 0 {
+            wave_fails = wave_fails + 1
+          }
+          active = active - 1
+        }
+        failed = failed + wave_fails
+        // Collect generated classes, opaques sidecars, and sync moon.pkg in parent.
+        for item in todo {
+          let (u, cfg) = item
+          let pkg = pkg_of(u)
+          match read_utf8_file(u.mbt_out) {
+            Ok(text) => {
+              for name in generated_owned_classes(text) {
+                known_add(known, name, pkg)
+              }
+              if !skip_opaques {
+                note_unit_opaques(u, slices, cfg, opaques)
+              }
+              if !skip_moon_pkg {
+                sync_pkg_moon_pkg(u, cfg, text, slices[0].target, pkg_configs)
+              }
+              ok = ok + 1
+            }
+            Err(_) => ()
+          }
+        }
+      }
+    }
+  } else {
+  for u in units {
     if u.sdk && partial && !selected.contains(pkg_of(u)) {
       // Not selected: reuse its existing output for the `known` map,
       // unless a --known-file already supplied the map (parallel workers).
@@ -834,11 +1042,12 @@ fn main {
       ok = ok + 1
     }
   }
+  }
   if slices.length() != 0 && !skip_opaques {
     let written = write_opaque_files(opaques, pkg_configs)
     // Owner packages' imports now cover their opaques file too.
     if !skip_moon_pkg {
-      for u in translate_units() {
+      for u in units {
         if u.sdk && written.contains(pkg_of(u)) {
           match read_utf8_file(u.mbt_out) {
             Ok(text) =>
@@ -857,6 +1066,14 @@ fn main {
     if !partial {
       update_opaque_table(opaques, pkg_configs, wave_of)
     }
+  }
+  if failed == 0 &&
+    !partial &&
+    !skip_opaques &&
+    !skip_moon_pkg &&
+    known_file is None &&
+    slices.length() != 0 {
+    run_stamp_store(slices, units)
   }
   let (hits, misses) = ir_cache_stats()
   let stamp_skips = emit_stamp_skip_count()

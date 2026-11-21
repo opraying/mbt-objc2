@@ -378,21 +378,23 @@ test "CFDataGetBytePtr returns Ptr and CFStringGetCStringPtr safely wraps const 
 ///|
 test "CFStreamCreateBoundPair: two out-params as a tuple, bytes round-trip" {
   let alloc = @CoreFoundation.cf_null()
-  let (rd, wr) = @CoreFoundation.cf_stream_create_bound_pair(alloc, 64L)
+  let (rd_opt, wr_opt) = @CoreFoundation.cf_stream_create_bound_pair(alloc, 64L)
+  let rd = need(rd_opt, "read stream")
+  let wr = need(wr_opt, "write stream")
   assert_eq(
-    @CoreFoundation.cf_get_type_id(rd),
+    @CoreFoundation.cf_get_type_id(rd.raw()),
     @CoreFoundation.cf_read_stream_get_type_id(),
   )
   assert_eq(
-    @CoreFoundation.cf_get_type_id(wr),
+    @CoreFoundation.cf_get_type_id(wr.raw()),
     @CoreFoundation.cf_write_stream_get_type_id(),
   )
-  assert_true(@CoreFoundation.cf_read_stream_open(rd))
-  assert_true(@CoreFoundation.cf_write_stream_open(wr))
-  assert_eq(@CoreFoundation.cf_write_stream_write(wr, b"objc2", 5L), 5L)
+  assert_true(@CoreFoundation.cf_read_stream_open(rd.raw()))
+  assert_true(@CoreFoundation.cf_write_stream_open(wr.raw()))
+  assert_eq(@CoreFoundation.cf_write_stream_write(wr.raw(), b"objc2", 5L), 5L)
   let buf = Bytes::make(8, b'\x00')
-  assert_eq(@CoreFoundation.cf_read_stream_read(rd, buf, 8L), 5L)
+  assert_eq(@CoreFoundation.cf_read_stream_read(rd.raw(), buf, 8L), 5L)
   assert_eq(buf[0:5].to_owned(), b"objc2")
-  @CoreFoundation.cf_release_now(rd)
-  @CoreFoundation.cf_release_now(wr)
+  rd.release_now()
+  wr.release_now()
 }

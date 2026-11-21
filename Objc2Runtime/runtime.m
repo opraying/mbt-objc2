@@ -48,47 +48,111 @@
  * main thread so worker threads never race with main-thread RC/mimalloc.
  */
 
-/* --- MoonBit lock (see runtime.h) --- */
+/* --- Scoped MoonBit GIL (see runtime.h) ---
+ *
+ * Per-thread state; invariant: the thread holds `objc2_gil` (exactly once)
+ * iff OBJC2_GIL_HELD(), i.e. objc2_gil_depth > 0 || objc2_gil_base != 0.
+ *
+ * When no foreign-callback source is live (`objc2_gil_sources == 0`), the
+ * main thread runs completely lock-free (`objc2_gil_release` / `restore` /
+ * `enter` / `exit` skip pthread_mutex ops). As soon as a MoonBit-closure
+ * Block, custom `define_class` instance, or `CFRunLoopDriver` is live, the
+ * home thread adopts the GIL (`objc2_gil_base = 1`) and releases it around
+ * every ObjC send. On restore, we ALWAYS re-acquire the mutex before calling
+ * `objc2_gil_maybe_drop()` to prevent racing with a foreign thread that
+ * decremented `objc2_gil_sources` to 0 before releasing the mutex.
+ */
 static pthread_mutex_t objc2_gil = PTHREAD_MUTEX_INITIALIZER;
-static _Thread_local int objc2_gil_held = 0;
+static _Thread_local int32_t objc2_gil_depth = 0;
+static _Thread_local int32_t objc2_gil_base = 0;
+static _Thread_local int32_t objc2_gil_foreign = 0;
+static _Atomic int64_t objc2_gil_sources = 0;
+
+#define OBJC2_GIL_HELD() (objc2_gil_depth > 0 || objc2_gil_base != 0)
+
+static inline void objc2_gil_maybe_drop(void) {
+  if (objc2_gil_base &&
+      atomic_load_explicit(&objc2_gil_sources, memory_order_acquire) <= 0) {
+    objc2_gil_base = 0;
+    if (objc2_gil_depth == 0) {
+      pthread_mutex_unlock(&objc2_gil);
+    }
+  }
+}
+
+static void objc2_gil_source_acquire(void) {
+  atomic_fetch_add_explicit(&objc2_gil_sources, 1, memory_order_acq_rel);
+  if (!objc2_gil_foreign && !objc2_gil_base && pthread_main_np() != 0) {
+    if (!OBJC2_GIL_HELD()) {
+      pthread_mutex_lock(&objc2_gil);
+    }
+    objc2_gil_base = 1;
+  }
+}
+
+static void objc2_gil_source_release(void) {
+  atomic_fetch_sub_explicit(&objc2_gil_sources, 1, memory_order_acq_rel);
+  objc2_gil_maybe_drop();
+}
 
 int32_t objc2_gil_release(void) {
-  if (!objc2_gil_held) {
+  if (!OBJC2_GIL_HELD()) {
     return 0;
   }
-  objc2_gil_held = 0;
+  int32_t token = (objc2_gil_depth << 1) | (objc2_gil_base ? 1 : 0);
+  objc2_gil_depth = 0;
+  objc2_gil_base = 0;
   pthread_mutex_unlock(&objc2_gil);
-  return 1;
+  return token;
 }
 
 void objc2_gil_restore(int32_t token) {
-  if (objc2_gil_held) {
+  if (token <= 0) {
     return;
   }
-  /* The main thread claims the lock on its first return from ObjC: from then
-   * on it holds it whenever it runs MoonBit. */
-  if (token || pthread_main_np() != 0) {
+  if (!OBJC2_GIL_HELD()) {
     pthread_mutex_lock(&objc2_gil);
-    objc2_gil_held = 1;
   }
+  objc2_gil_depth = token >> 1;
+  if (token & 1) {
+    objc2_gil_base = 1;
+  }
+  objc2_gil_maybe_drop();
 }
 
 void objc2_gil_restore_ptr(int32_t *token) { objc2_gil_restore(*token); }
 
 int32_t objc2_gil_enter(void) {
-  if (objc2_gil_held) {
+  if (OBJC2_GIL_HELD()) {
+    objc2_gil_depth += 1;
     return 0;
   }
+  if (atomic_load_explicit(&objc2_gil_sources, memory_order_acquire) <= 0 &&
+      pthread_main_np() != 0) {
+    return 2; /* single-threaded fast path */
+  }
   pthread_mutex_lock(&objc2_gil);
-  objc2_gil_held = 1;
+  objc2_gil_depth = 1;
+  if (pthread_main_np() == 0) {
+    objc2_gil_foreign += 1;
+  }
   return 1;
 }
 
 void objc2_gil_exit(int32_t acquired) {
-  if (acquired && objc2_gil_held) {
-    objc2_gil_held = 0;
-    pthread_mutex_unlock(&objc2_gil);
+  if (acquired == 2) {
+    return;
   }
+  if (acquired == 1 && pthread_main_np() == 0 && objc2_gil_foreign > 0) {
+    objc2_gil_foreign -= 1;
+  }
+  if (objc2_gil_depth > 0) {
+    objc2_gil_depth -= 1;
+    if (!OBJC2_GIL_HELD()) {
+      pthread_mutex_unlock(&objc2_gil);
+    }
+  }
+  objc2_gil_maybe_drop();
 }
 
 void objc2_gil_exit_ptr(int32_t *acquired) { objc2_gil_exit(*acquired); }
@@ -1167,6 +1231,7 @@ void objc2_block_copy_helper(void *dst, void *src) {
   (void)src;
   if (d->closure != NULL) {
     moonbit_incref(d->closure);
+    objc2_gil_source_acquire();
   }
 }
 
@@ -1176,6 +1241,7 @@ void objc2_block_dispose_helper(void *src) {
     void *c = s->closure;
     s->closure = NULL;
     objc2_release_mbt_ptr(c);
+    objc2_gil_source_release();
   }
 }
 
@@ -2859,6 +2925,7 @@ static void objc2_imp_dealloc(id self, SEL _cmd) {
       if (host != NULL) {
         object_setIvar(self, ivar, NULL);
         objc2_release_mbt_ptr(host);
+        objc2_gil_source_release();
       }
       break;
     }
@@ -3225,6 +3292,7 @@ void *objc2_class_new(void *cls, void *host) {
       if (host != NULL) {
         moonbit_incref(host);
         object_setIvar(obj, ivar, host);
+        objc2_gil_source_acquire();
       }
       break;
     }
@@ -4871,6 +4939,8 @@ static void objc2_cfrl_ensure_syms(void) {
   });
 }
 
+static _Atomic int objc2_cfrl_gil_source_held = 0;
+
 int32_t objc2_cfrunloop_driver_init(void) {
   objc2_cfrl_ensure_syms();
   atomic_store_explicit(&objc2_cfrl_pending_wakeup, 0, memory_order_release);
@@ -4878,6 +4948,10 @@ int32_t objc2_cfrunloop_driver_init(void) {
       objc2_cfrl_syms.get_main != NULL ? objc2_cfrl_syms.get_main() : NULL;
   if (rl == NULL) {
     return -1;
+  }
+  if (atomic_exchange_explicit(&objc2_cfrl_gil_source_held, 1,
+                               memory_order_acq_rel) == 0) {
+    objc2_gil_source_acquire();
   }
   if (objc2_cfrl_wake_source != NULL && objc2_cfrl_syms.add_source != NULL &&
       objc2_cfrl_syms.default_mode != NULL) {
@@ -4898,6 +4972,10 @@ void objc2_cfrunloop_driver_destroy(void) {
                                objc2_cfrl_syms.default_mode);
   }
   atomic_store_explicit(&objc2_cfrl_pending_wakeup, 0, memory_order_release);
+  if (atomic_exchange_explicit(&objc2_cfrl_gil_source_held, 0,
+                               memory_order_acq_rel) == 1) {
+    objc2_gil_source_release();
+  }
 }
 
 void objc2_cfrunloop_driver_wakeup(void) {

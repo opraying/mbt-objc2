@@ -246,6 +246,13 @@ pub fn note_opaque_refs(_pkg : String, irs : Array[HeaderIr]) -> Unit {
 }
 
 ///|
+/// Record a single declaring framework entry (used when loading per-package
+/// `.opaques` sidecars on emit-stamp skips).
+pub fn note_opaque_decl_fw(name : String, fw : String) -> Unit {
+  note_decl_fw(opaque_refs.owner_fw, name, fw)
+}
+
+///|
 /// Record package `pkg` as a user of every `@Pkg.Name` its MoonBit source
 /// (generated + handwritten) names: the packages that must be able to
 /// import a named opaque's owner. Exact, unlike the IR, which also holds

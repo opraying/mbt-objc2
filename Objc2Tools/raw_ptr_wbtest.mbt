@@ -61,7 +61,8 @@ test "pointer-to-pointer arguments: Ref[Ptr] slots, char ** tables stay Bytes" {
   inspect(out.mbt.contains("pub fn RPThing::get_planes(self : RPThing, planes : Bytes) -> Unit {"), content="true")
   // Empty `Bytes` is NULL (`initWithBitmapDataPlanes:` allocates then).
   inspect(
-    out.c.contains("sel_registerName(\"getPlanes:\"), objc2_bytes_or_null(planes));"),
+    out.c.contains("sel_registerName(\"getPlanes:\");") &&
+    out.c.contains("objc2_s_, objc2_bytes_or_null(planes));"),
     content="true",
   )
 }
@@ -147,7 +148,7 @@ test "scalar outs next to several pointer outs: lanes after the slots" {
   let out = rp_out()
   inspect(
     out.mbt.contains(
-      "pub fn rp_copy_status(op : @Objc2Runtime.RPObject) -> (CFType, CFType, UInt, Int32) {",
+      "pub fn rp_copy_status(op : @Objc2Runtime.RPObject) -> (@Objc2Runtime.CFRetained[CFType]?, CFType, UInt, Int32) {",
     ),
     content="true",
   )

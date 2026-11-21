@@ -241,6 +241,10 @@ pub fn HeaderIr::emit(
 }
 
 ///|
+///|
+let active_cf_opaques : Ref[Map[String, Bool]] = { val: Map([]) }
+
+///|
 pub fn HeaderIr::emit_with_config(
   self : HeaderIr,
   stub_filename : String,
@@ -250,6 +254,10 @@ pub fn HeaderIr::emit_with_config(
   let applied = config.apply(self)
   set_option_groups(applied.constants, config)
   set_enum_groups(applied.constants, config)
+  let cf_opaques : Map[String, Bool] = Map([])
+  note_named_opaques(self, cf_opaques)
+  active_cf_opaques.val = cf_opaques
+  set_active_struct_tails(applied)
   let t_apply = @env.now()
   // Categories declared here on a class from another framework
   // (`NSUserActivity(AppClip)`) emit as free functions on the foreign type.
@@ -606,8 +614,6 @@ pub fn HeaderIr::emit_with_config(
     }
   }
   let fn_protos : Array[String] = []
-  let cf_opaques : Map[String, Bool] = Map([])
-  note_named_opaques(self, cf_opaques)
   let mut need_cftype = false
   let mut need_objc = need_c_msgsend
   let taken_fn : Map[String, Bool] = Map([])
@@ -1284,6 +1290,9 @@ fn opaque_struct_tag(encode : String) -> String? {
 /// Spelling `TRef` wins over encode (`CVPixelBufferRef` vs
 /// `^{__CVBuffer=}`). `CF*` stays `CFType`.
 fn named_opaque_mbt(ty : TypeIr) -> String? {
+  if is_block_encode(ty.encode) {
+    return None
+  }
   match named_opaque_bare(ty) {
     None => None
     Some(n) => Some("@\{opaque_pkg(n)}.\{opaque_ident(n)}")
@@ -2617,6 +2626,9 @@ fn fn_mbt_return_type(ty : TypeIr) -> Result[String, String] {
 
 ///|
 fn fn_mbt_arg_type(ty : TypeIr) -> Result[String, String] {
+  if is_block_encode(ty.encode) {
+    return Ok("@Objc2Runtime.Block")
+  }
   match named_opaque_mbt(ty) {
     Some(t) => return Ok(t)
     None => ()
@@ -2627,8 +2639,6 @@ fn fn_mbt_arg_type(ty : TypeIr) -> Result[String, String] {
     Ok("Sel")
   } else if is_cstring_type(ty) {
     Ok("Bytes")
-  } else if is_block_encode(ty.encode) {
-    Ok("@Objc2Runtime.Block")
   } else if encode_key(ty.encode) == "^?" {
     // C function pointer (`FSEventStreamCallback`): no MoonBit value is a
     // valid one, so it is a raw `Ptr` (NULL, or a C trampoline from a cover),
@@ -3946,6 +3956,8 @@ fn emit_mbt_free_fn(
     }
     return Ok(
       emit_mbt_multi_out(
+        f,
+        cf_opaques,
         multi_out_primary_ty(f),
         plan.out_tys,
         plan.out_exprs,
@@ -4190,17 +4202,23 @@ fn emit_c_fn(
   }
   let send_tys : Array[String] = ["void *", "void *"]
   let send_args : Array[String] = []
+  let pack_buf = StringBuilder()
   if meth.class_method {
-    send_args.push("objc_getClass(\{c_string_literal(class_name)})")
+    pack_buf.write_string(
+      "  static void *objc2_cls_ = 0;\n  void *objc2_c_ = __atomic_load_n(&objc2_cls_, __ATOMIC_RELAXED);\n  if (!objc2_c_) {\n    objc2_c_ = (void *)objc_getClass(\{c_string_literal(class_name)});\n    __atomic_store_n(&objc2_cls_, objc2_c_, __ATOMIC_RELAXED);\n  }\n",
+    )
+    send_args.push("objc2_c_")
   } else if encode_key(meth.return_ty.encode) == "@" &&
     retain_family(meth.selector) is Init {
     send_args.push("objc2_unwrap_init(obj)")
   } else {
     send_args.push("objc2_unwrap(obj)")
   }
-  send_args.push("sel_registerName(\{c_string_literal(meth.selector)})")
+  pack_buf.write_string(
+    "  static void *objc2_sel_ = 0;\n  void *objc2_s_ = __atomic_load_n(&objc2_sel_, __ATOMIC_RELAXED);\n  if (!objc2_s_) {\n    objc2_s_ = (void *)sel_registerName(\{c_string_literal(meth.selector)});\n    __atomic_store_n(&objc2_sel_, objc2_s_, __ATOMIC_RELAXED);\n  }\n",
+  )
+  send_args.push("objc2_s_")
   let err_i = error_out_index(meth)
-  let pack_buf = StringBuilder()
   let out_init_buf = StringBuilder()
   let out_stash_buf = StringBuilder()
   let mut out_idx = 0

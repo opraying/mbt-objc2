@@ -178,10 +178,9 @@ run_generate() {
   fi
   # Generation always runs on the host.
   if [[ "${JOBS}" -gt 1 && ${#PKGS[@]} -eq 0 ]]; then
-    run_generate_parallel "${args[@]+"${args[@]}"}"
-  else
-    env -u MOON_CC OBJC2_TARGET=macos moon run Objc2Tools --target native -- ${args[@]+"${args[@]}"}
+    args+=(--jobs "${JOBS}")
   fi
+  env -u MOON_CC OBJC2_TARGET=macos moon run Objc2Tools --target native -- ${args[@]+"${args[@]}"}
 }
 
 run_generate_parallel() {

@@ -24,10 +24,22 @@ fn type_split(ty : TypeIr, config : TranslationConfig) -> SplitStruct? {
         match struct_split(ty.encode, config) {
           // Anonymous typedefs (`typedef struct {…} CFRange`) take their
           // typedef name, so they map to a named MoonBit struct.
-          Some(sp) if sp.type_name.has_prefix("anon") &&
-            anon_struct_typedef(last_c_ident(ty.spelling)) =>
-            Some({ ..sp, type_name: last_c_ident(ty.spelling) })
-          other => other
+          Some(sp) => {
+            let sp = if sp.type_name.has_prefix("anon") &&
+              anon_struct_typedef(last_c_ident(ty.spelling)) {
+              { ..sp, type_name: last_c_ident(ty.spelling) }
+            } else {
+              sp
+            }
+            Some(
+              if active_struct_tails.val.length() > 0 && k.has_prefix("{") {
+                type_struct_fields(sp, k)
+              } else {
+                sp
+              },
+            )
+          }
+          None => None
         }
       }
   }

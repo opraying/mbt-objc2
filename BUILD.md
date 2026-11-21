@@ -43,8 +43,9 @@ moon run Objc2Tools --target native -- --only Foundation --slices macos   # debu
 Default slices: `macos,ios-sim,tvos-sim,visionos-sim,watchos-sim` (one
 platform-neutral tree; C functions absent from a slice resolve at run time).
 Stub compile check per platform: `./scripts/check-stubs.sh macos ios-sim
-tvos-sim visionos-sim maccatalyst` (watchos-sim: handwritten IOSurface /
-CoreVideo C fails there, IOSurface does not exist on watchOS).
+tvos-sim visionos-sim maccatalyst` (`watchos-sim`: `CoreVideo` passes
+10/10 with Metal-only tests guarded; handwritten `IOSurface` C fails there
+because `IOSurface` does not exist on watchOS).
 
 | Mode | When | Typical wall (this machine) |
 | --- | --- | --- |

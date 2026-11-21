@@ -133,6 +133,8 @@ fn emit_c_multi_out(
 
 ///|
 fn emit_mbt_multi_out(
+  f : FnIr,
+  cf_opaques : Map[String, Bool],
   primary : String?,
   sp_out_tys : Array[String],
   sp_out_exprs : Array[String],
@@ -147,8 +149,20 @@ fn emit_mbt_multi_out(
   taken : Map[String, Bool],
 ) -> String {
   let tys = outs.map(fn(o) { out_slot_mbt_type(o.ty) })
+  let adopt : Array[Bool] = outs.map(fn(o) {
+    let pt = out_pointee_ty(o.ty)
+    let t = out_slot_mbt_type(o.ty)
+    is_cf_ref_type(pt) &&
+    !pt.spelling.has_prefix("void") &&
+    !pt.spelling.has_prefix("const void") &&
+    is_owned_cf_create_copy_ty(f.name, pt) &&
+    is_known_cf_opaque_mbt(t, cf_opaques)
+  })
   match primary {
-    Some(t) => tys.insert(0, t)
+    Some(t) => {
+      tys.insert(0, t)
+      adopt.insert(0, false)
+    }
     None => ()
   }
   let first_fn = uniquify_ident("objc2_multi_\{snake}", taken)
@@ -169,7 +183,14 @@ fn emit_mbt_multi_out(
     )
     k = k + 1
   }
-  let all_tys = tys.copy()
+  let all_tys : Array[String] = []
+  for i, t in tys {
+    if adopt[i] {
+      all_tys.push("@Objc2Runtime.CFRetained[\{t}]?")
+    } else {
+      all_tys.push(t)
+    }
+  }
   for t in sp_out_tys {
     all_tys.push(t)
   }
@@ -178,10 +199,15 @@ fn emit_mbt_multi_out(
   )
   buf.write_string(pre)
   buf.write_string("  let r0 = \{first_fn}(\{join_comma(arg_names)})\n")
-  let parts = ["r0"]
+  let parts = [
+    if adopt[0] { "@Objc2Runtime.CFRetained::adopt(r0)" } else { "r0" },
+  ]
   k = 1
   while k < tys.length() {
-    parts.push("\{lane_fns[k - 1]}(\{k})")
+    let expr = "\{lane_fns[k - 1]}(\{k})"
+    parts.push(
+      if adopt[k] { "@Objc2Runtime.CFRetained::adopt(\{expr})" } else { expr },
+    )
     k = k + 1
   }
   for e in sp_out_exprs {

@@ -396,13 +396,12 @@ test "CFStreamCreatePairWithSocketToCFHost returns unopened streams" {
     host.raw(),
     9,
   )
-  let rs = need(@CoreFoundation.adopt_cftype(rs), "read stream")
-  let ws = need(@CoreFoundation.adopt_cftype(ws), "write stream")
-  assert_eq(@CoreFoundation.cf_get_type_id(rs), @CoreFoundation.cf_read_stream_get_type_id())
-  assert_eq(@CoreFoundation.cf_get_type_id(ws), @CoreFoundation.cf_write_stream_get_type_id())
+  let rs = need(rs, "read stream")
+  let ws = need(ws, "write stream")
+  assert_eq(@CoreFoundation.cf_get_type_id(rs.raw()), @CoreFoundation.cf_read_stream_get_type_id())
+  assert_eq(@CoreFoundation.cf_get_type_id(ws.raw()), @CoreFoundation.cf_write_stream_get_type_id())
   // kCFStreamStatusNotOpen
-  assert_eq(@CoreFoundation.cf_read_stream_get_status(rs), 0L)
-  for o in [ws, rs] {
-    @CoreFoundation.cf_release_now(o)
-  }
+  assert_eq(@CoreFoundation.cf_read_stream_get_status(rs.raw()), 0L)
+  ws.release_now()
+  rs.release_now()
 }

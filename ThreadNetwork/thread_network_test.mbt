@@ -28,3 +28,24 @@ test "THClient new" {
   let desc = need(client.as_nsobject().description(), "description")
   assert_true(desc.len() > 0L)
 }
+
+///|
+test "THClient and THCredentials class metadata and selectors" {
+  guard @ThreadNetwork.THClient::static_class() is Some(_) else { return }
+  assert_true(@ThreadNetwork.THCredentials::static_class() is Some(_))
+  assert_true(
+    @ThreadNetwork.THClient::instances_respond_to_selector(
+      @Objc2Runtime.sel_register(b"retrievePreferredCredentials:"),
+    ),
+  )
+  assert_true(
+    @ThreadNetwork.THClient::instances_respond_to_selector(
+      @Objc2Runtime.sel_register(b"isPreferredNetworkAvailableWithCompletion:"),
+    ),
+  )
+  assert_true(
+    @ThreadNetwork.THCredentials::instances_respond_to_selector(
+      @Objc2Runtime.sel_register(b"networkName"),
+    ),
+  )
+}

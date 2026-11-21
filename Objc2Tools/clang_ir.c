@@ -30,6 +30,7 @@
 #include <stdlib.h>
 #include <string.h>
 #include <sys/stat.h>
+#include <sys/wait.h>
 #include <unistd.h>
 
 typedef struct {
@@ -104,6 +105,7 @@ enum {
    * emitted as a class property as well. */
   CXObjCPropertyAttr_class = 0x1000,
   CXTranslationUnit_DetailedPreprocessingRecord = 0x01,
+  CXTranslationUnit_ForSerialization = 0x10,
   CXTranslationUnit_SkipFunctionBodies = 0x40,
   CXTranslationUnit_KeepGoing = 0x200,
   /* Keep AttributedType sugar so clang_Type_getNullability sees
@@ -160,6 +162,8 @@ static void (*p_disposeIndex)(CXIndex);
 static CXTranslationUnit (*p_parseTranslationUnit)(
     CXIndex, const char *, const char *const *, int, struct CXUnsavedFile *,
     unsigned, unsigned);
+static unsigned (*p_defaultSaveOptions)(CXTranslationUnit);
+static int (*p_saveTranslationUnit)(CXTranslationUnit, const char *, unsigned);
 static void (*p_disposeTranslationUnit)(CXTranslationUnit);
 static CXCursor (*p_getTranslationUnitCursor)(CXTranslationUnit);
 static unsigned (*p_visitChildren)(CXCursor, CXCursorVisitor, CXClientData);
@@ -495,6 +499,11 @@ static int load_syms(char *err, size_t errlen) {
   OBJC2_DLSYM(p_createIndex, "clang_createIndex");
   OBJC2_DLSYM(p_disposeIndex, "clang_disposeIndex");
   OBJC2_DLSYM(p_parseTranslationUnit, "clang_parseTranslationUnit");
+  p_defaultSaveOptions = (unsigned (*)(CXTranslationUnit))dlsym(
+      g_lib, "clang_defaultSaveOptions");
+  p_saveTranslationUnit = (int (*)(CXTranslationUnit, const char *,
+                                   unsigned))dlsym(g_lib,
+                                                   "clang_saveTranslationUnit");
   OBJC2_DLSYM(p_disposeTranslationUnit, "clang_disposeTranslationUnit");
   OBJC2_DLSYM(p_getTranslationUnitCursor, "clang_getTranslationUnitCursor");
   OBJC2_DLSYM(p_visitChildren, "clang_visitChildren");
@@ -2896,6 +2905,115 @@ int32_t objc2_pkg_has_test_mbt(moonbit_string_t dir) {
   return ok;
 }
 
+static uint64_t fnv1a_update(uint64_t h, const char *s) {
+  if (s == NULL) {
+    return h;
+  }
+  while (*s) {
+    h ^= (uint8_t)(*s++);
+    h *= 1099511628211ULL;
+  }
+  h ^= 0xff;
+  h *= 1099511628211ULL;
+  return h;
+}
+
+static int src_eligible_for_foundation_pch(const char *src) {
+  if (src == NULL || strstr(src, "#import <") == NULL) {
+    return 0;
+  }
+  if (strstr(src, "<Foundation/Foundation.h>") != NULL ||
+      strstr(src, "<CoreFoundation/CoreFoundation.h>") != NULL ||
+      strstr(src, "<Security/Security.h>") != NULL ||
+      strstr(src, "<Darwin/") != NULL ||
+      strstr(src, "<Dispatch/") != NULL ||
+      strstr(src, "<objc/") != NULL ||
+      strstr(src, "<System/") != NULL ||
+      strstr(src, "<os/") != NULL) {
+    return 0;
+  }
+  return 1;
+}
+
+static int ensure_foundation_pch(CXIndex idx, const char *sdk,
+                                 const char *triple, int catalyst,
+                                 const char *ios_inc, const char *ios_fwork,
+                                 const char *fwork, const char *dev_fwork,
+                                 char *out_path, size_t out_cap) {
+  struct stat st;
+  uint64_t h = 14695981039346656037ULL;
+  char tmp_path[1024];
+  const char *pch_args[32];
+  int pch_nargs = 0;
+  struct CXUnsavedFile pch_unsaved;
+  static const char pch_src[] = "#import <Foundation/Foundation.h>\n";
+  CXTranslationUnit pch_tu;
+  int save_rc;
+
+  h = fnv1a_update(h, "v1");
+  h = fnv1a_update(h, sdk);
+  h = fnv1a_update(h, triple);
+  h = fnv1a_update(h, catalyst ? "1" : "0");
+  h = fnv1a_update(h, dev_fwork);
+  snprintf(out_path, out_cap, "_cache/clang-pch/foundation_%016llx.pch",
+           (unsigned long long)h);
+  if (stat(out_path, &st) == 0 && st.st_size > 0) {
+    return 1;
+  }
+  (void)mkdir("_cache", 0755);
+  (void)mkdir("_cache/clang-pch", 0755);
+
+  pch_args[pch_nargs++] = "-x";
+  pch_args[pch_nargs++] = "objective-c-header";
+  pch_args[pch_nargs++] = "-fno-modules";
+  pch_args[pch_nargs++] = "-Wno-objc-root-class";
+  pch_args[pch_nargs++] = "-Wno-everything";
+  pch_args[pch_nargs++] = "-fretain-comments-from-system-headers";
+  pch_args[pch_nargs++] = "-target";
+  pch_args[pch_nargs++] = triple;
+  pch_args[pch_nargs++] = "-isysroot";
+  pch_args[pch_nargs++] = sdk;
+  if (catalyst) {
+    pch_args[pch_nargs++] = "-isystem";
+    pch_args[pch_nargs++] = ios_inc;
+    pch_args[pch_nargs++] = "-F";
+    pch_args[pch_nargs++] = ios_fwork;
+  }
+  pch_args[pch_nargs++] = "-F";
+  pch_args[pch_nargs++] = fwork;
+  if (dev_fwork && dev_fwork[0] != '\0') {
+    pch_args[pch_nargs++] = "-F";
+    pch_args[pch_nargs++] = dev_fwork;
+  }
+
+  pch_unsaved.Filename = "objc2_foundation_pch.h";
+  pch_unsaved.Contents = pch_src;
+  pch_unsaved.Length = (unsigned long)(sizeof(pch_src) - 1);
+  pch_tu = p_parseTranslationUnit(
+      idx, "objc2_foundation_pch.h", pch_args, pch_nargs, &pch_unsaved, 1,
+      (unsigned)(CXTranslationUnit_ForSerialization |
+                 CXTranslationUnit_DetailedPreprocessingRecord |
+                 CXTranslationUnit_SkipFunctionBodies |
+                 CXTranslationUnit_KeepGoing |
+                 CXTranslationUnit_IncludeAttributedTypes));
+  if (pch_tu == NULL) {
+    return 0;
+  }
+  snprintf(tmp_path, sizeof tmp_path, "%s.%d.tmp", out_path, (int)getpid());
+  save_rc = p_saveTranslationUnit(pch_tu, tmp_path,
+                                  p_defaultSaveOptions(pch_tu));
+  p_disposeTranslationUnit(pch_tu);
+  if (save_rc != 0) {
+    unlink(tmp_path);
+    return 0;
+  }
+  if (rename(tmp_path, out_path) != 0) {
+    unlink(tmp_path);
+    return stat(out_path, &st) == 0 && st.st_size > 0;
+  }
+  return 1;
+}
+
 static moonbit_string_t clang_ir_json_impl(moonbit_string_t filename,
                                            moonbit_string_t source,
                                            const char *sdk,
@@ -2919,6 +3037,13 @@ static moonbit_string_t clang_ir_json_impl(moonbit_string_t filename,
   char ios_inc[1024];
   char ios_fwork[1024];
   char default_triple[128];
+  char pch_path[1024];
+  const char *effective_triple = NULL;
+  dev_fwork[0] = '\0';
+  ios_inc[0] = '\0';
+  ios_fwork[0] = '\0';
+  fwork[0] = '\0';
+  pch_path[0] = '\0';
   class_entry *cls;
   int nclasses;
   moonbit_string_t result;
@@ -2966,11 +3091,13 @@ static moonbit_string_t clang_ir_json_impl(moonbit_string_t filename,
   if (target_triple && target_triple[0] != '\0') {
     args[nargs++] = "-target";
     args[nargs++] = target_triple;
+    effective_triple = target_triple;
   } else if (sdk && sdk[0] != '\0') {
     snprintf(default_triple, sizeof default_triple, "%s-apple-macos11.0",
              host_arch_cstr());
     args[nargs++] = "-target";
     args[nargs++] = default_triple;
+    effective_triple = default_triple;
   }
   if (sdk && sdk[0] != '\0') {
     args[nargs++] = "-isysroot";
@@ -3011,6 +3138,21 @@ static moonbit_string_t clang_ir_json_impl(moonbit_string_t filename,
   }
 
   idx = p_createIndex(0, 0);
+  {
+    const char *pch_env = getenv("OBJC2_PCH");
+    int use_pch = (pch_env == NULL || strcmp(pch_env, "0") != 0);
+    if (use_pch && sdk && sdk[0] != '\0' && effective_triple != NULL &&
+        (extra_flags_buf == NULL || extra_flags_buf[0] == '\0') &&
+        p_saveTranslationUnit != NULL && p_defaultSaveOptions != NULL &&
+        src_eligible_for_foundation_pch(src) && nargs + 2 <= 64) {
+      if (ensure_foundation_pch(idx, sdk, effective_triple, catalyst, ios_inc,
+                                ios_fwork, fwork, dev_fwork, pch_path,
+                                sizeof pch_path)) {
+        args[nargs++] = "-include-pch";
+        args[nargs++] = pch_path;
+      }
+    }
+  }
   unsaved.Filename = fname;
   unsaved.Contents = src;
   unsaved.Length = (unsigned long)src_len;
@@ -3144,4 +3286,25 @@ moonbit_string_t objc2_clang_ir_json_with_target(moonbit_string_t filename,
   free(triple);
   free(flags);
   return res;
+}
+
+int32_t objc2_fork(void) {
+  fflush(stdout);
+  fflush(stderr);
+  return (int32_t)fork();
+}
+
+int32_t objc2_wait_any(void) {
+  int status = 0;
+  pid_t p = waitpid(-1, &status, 0);
+  if (p <= 0) {
+    return -1;
+  }
+  return (WIFEXITED(status) && WEXITSTATUS(status) == 0) ? 0 : 1;
+}
+
+void objc2_exit_now(int32_t code) {
+  fflush(stdout);
+  fflush(stderr);
+  _exit(code);
 }
