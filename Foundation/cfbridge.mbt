@@ -3,9 +3,10 @@
 /// twins: `NSString::to_cf(s)` is the same object as a `CFRetained[CFString]`
 /// (+1, released by the GC), `NSString::from_cf(cf)` the same object as an
 /// `NSString` (retained by the wrapper). No copy either way. `from_cf`
-/// aborts on a NULL handle; `CFBoolean` bridges to `NSNumber`. A
+/// is `None` for a NULL handle; `CFBoolean` bridges to `NSNumber`. A
 /// `CFString` / `CFMutableString` is also `ToNSString`, so it passes where
-/// an `NSString` parameter is expected.
+/// an `NSString` parameter is expected (a NULL one aborts there: the
+/// parameter needs an object).
 
 ///|
 /// The toll-free bridged `CFStringRef` of `self` (same object, +1 owned).
@@ -15,12 +16,9 @@ pub fn NSString::to_cf(self : NSString) -> @Objc2Runtime.CFRetained[@CoreFoundat
 
 ///|
 /// The `NSString` view of a `CFStringRef` (same object, retained by the wrapper).
-/// Aborts on NULL.
-pub fn NSString::from_cf(cf : @CoreFoundation.CFString) -> NSString {
-  match @Objc2Runtime.bridge_from_cf(cf) {
-    Some(o) => o
-    None => abort("NSString::from_cf: NULL CFStringRef")
-  }
+/// `None` for a NULL handle.
+pub fn NSString::from_cf(cf : @CoreFoundation.CFString) -> NSString? {
+  @Objc2Runtime.bridge_from_cf(cf)
 }
 
 ///|
@@ -31,12 +29,9 @@ pub fn NSMutableString::to_cf(self : NSMutableString) -> @Objc2Runtime.CFRetaine
 
 ///|
 /// The `NSMutableString` view of a `CFMutableStringRef` (same object, retained by the wrapper).
-/// Aborts on NULL.
-pub fn NSMutableString::from_cf(cf : @CoreFoundation.CFMutableString) -> NSMutableString {
-  match @Objc2Runtime.bridge_from_cf(cf) {
-    Some(o) => o
-    None => abort("NSMutableString::from_cf: NULL CFMutableStringRef")
-  }
+/// `None` for a NULL handle.
+pub fn NSMutableString::from_cf(cf : @CoreFoundation.CFMutableString) -> NSMutableString? {
+  @Objc2Runtime.bridge_from_cf(cf)
 }
 
 ///|
@@ -47,12 +42,9 @@ pub fn NSArray::to_cf(self : NSArray) -> @Objc2Runtime.CFRetained[@CoreFoundatio
 
 ///|
 /// The `NSArray` view of a `CFArrayRef` (same object, retained by the wrapper).
-/// Aborts on NULL.
-pub fn NSArray::from_cf(cf : @CoreFoundation.CFArray) -> NSArray {
-  match @Objc2Runtime.bridge_from_cf(cf) {
-    Some(o) => o
-    None => abort("NSArray::from_cf: NULL CFArrayRef")
-  }
+/// `None` for a NULL handle.
+pub fn NSArray::from_cf(cf : @CoreFoundation.CFArray) -> NSArray? {
+  @Objc2Runtime.bridge_from_cf(cf)
 }
 
 ///|
@@ -63,12 +55,9 @@ pub fn NSMutableArray::to_cf(self : NSMutableArray) -> @Objc2Runtime.CFRetained[
 
 ///|
 /// The `NSMutableArray` view of a `CFMutableArrayRef` (same object, retained by the wrapper).
-/// Aborts on NULL.
-pub fn NSMutableArray::from_cf(cf : @CoreFoundation.CFMutableArray) -> NSMutableArray {
-  match @Objc2Runtime.bridge_from_cf(cf) {
-    Some(o) => o
-    None => abort("NSMutableArray::from_cf: NULL CFMutableArrayRef")
-  }
+/// `None` for a NULL handle.
+pub fn NSMutableArray::from_cf(cf : @CoreFoundation.CFMutableArray) -> NSMutableArray? {
+  @Objc2Runtime.bridge_from_cf(cf)
 }
 
 ///|
@@ -79,12 +68,9 @@ pub fn NSDictionary::to_cf(self : NSDictionary) -> @Objc2Runtime.CFRetained[@Cor
 
 ///|
 /// The `NSDictionary` view of a `CFDictionaryRef` (same object, retained by the wrapper).
-/// Aborts on NULL.
-pub fn NSDictionary::from_cf(cf : @CoreFoundation.CFDictionary) -> NSDictionary {
-  match @Objc2Runtime.bridge_from_cf(cf) {
-    Some(o) => o
-    None => abort("NSDictionary::from_cf: NULL CFDictionaryRef")
-  }
+/// `None` for a NULL handle.
+pub fn NSDictionary::from_cf(cf : @CoreFoundation.CFDictionary) -> NSDictionary? {
+  @Objc2Runtime.bridge_from_cf(cf)
 }
 
 ///|
@@ -95,12 +81,9 @@ pub fn NSMutableDictionary::to_cf(self : NSMutableDictionary) -> @Objc2Runtime.C
 
 ///|
 /// The `NSMutableDictionary` view of a `CFMutableDictionaryRef` (same object, retained by the wrapper).
-/// Aborts on NULL.
-pub fn NSMutableDictionary::from_cf(cf : @CoreFoundation.CFMutableDictionary) -> NSMutableDictionary {
-  match @Objc2Runtime.bridge_from_cf(cf) {
-    Some(o) => o
-    None => abort("NSMutableDictionary::from_cf: NULL CFMutableDictionaryRef")
-  }
+/// `None` for a NULL handle.
+pub fn NSMutableDictionary::from_cf(cf : @CoreFoundation.CFMutableDictionary) -> NSMutableDictionary? {
+  @Objc2Runtime.bridge_from_cf(cf)
 }
 
 ///|
@@ -111,12 +94,9 @@ pub fn NSData::to_cf(self : NSData) -> @Objc2Runtime.CFRetained[@CoreFoundation.
 
 ///|
 /// The `NSData` view of a `CFDataRef` (same object, retained by the wrapper).
-/// Aborts on NULL.
-pub fn NSData::from_cf(cf : @CoreFoundation.CFData) -> NSData {
-  match @Objc2Runtime.bridge_from_cf(cf) {
-    Some(o) => o
-    None => abort("NSData::from_cf: NULL CFDataRef")
-  }
+/// `None` for a NULL handle.
+pub fn NSData::from_cf(cf : @CoreFoundation.CFData) -> NSData? {
+  @Objc2Runtime.bridge_from_cf(cf)
 }
 
 ///|
@@ -127,12 +107,9 @@ pub fn NSMutableData::to_cf(self : NSMutableData) -> @Objc2Runtime.CFRetained[@C
 
 ///|
 /// The `NSMutableData` view of a `CFMutableDataRef` (same object, retained by the wrapper).
-/// Aborts on NULL.
-pub fn NSMutableData::from_cf(cf : @CoreFoundation.CFMutableData) -> NSMutableData {
-  match @Objc2Runtime.bridge_from_cf(cf) {
-    Some(o) => o
-    None => abort("NSMutableData::from_cf: NULL CFMutableDataRef")
-  }
+/// `None` for a NULL handle.
+pub fn NSMutableData::from_cf(cf : @CoreFoundation.CFMutableData) -> NSMutableData? {
+  @Objc2Runtime.bridge_from_cf(cf)
 }
 
 ///|
@@ -143,12 +120,9 @@ pub fn NSNumber::to_cf(self : NSNumber) -> @Objc2Runtime.CFRetained[@CoreFoundat
 
 ///|
 /// The `NSNumber` view of a `CFNumberRef` (same object, retained by the wrapper).
-/// Aborts on NULL.
-pub fn NSNumber::from_cf(cf : @CoreFoundation.CFNumber) -> NSNumber {
-  match @Objc2Runtime.bridge_from_cf(cf) {
-    Some(o) => o
-    None => abort("NSNumber::from_cf: NULL CFNumberRef")
-  }
+/// `None` for a NULL handle.
+pub fn NSNumber::from_cf(cf : @CoreFoundation.CFNumber) -> NSNumber? {
+  @Objc2Runtime.bridge_from_cf(cf)
 }
 
 ///|
@@ -159,12 +133,9 @@ pub fn NSURL::to_cf(self : NSURL) -> @Objc2Runtime.CFRetained[@CoreFoundation.CF
 
 ///|
 /// The `NSURL` view of a `CFURLRef` (same object, retained by the wrapper).
-/// Aborts on NULL.
-pub fn NSURL::from_cf(cf : @CoreFoundation.CFURL) -> NSURL {
-  match @Objc2Runtime.bridge_from_cf(cf) {
-    Some(o) => o
-    None => abort("NSURL::from_cf: NULL CFURLRef")
-  }
+/// `None` for a NULL handle.
+pub fn NSURL::from_cf(cf : @CoreFoundation.CFURL) -> NSURL? {
+  @Objc2Runtime.bridge_from_cf(cf)
 }
 
 ///|
@@ -175,12 +146,9 @@ pub fn NSDate::to_cf(self : NSDate) -> @Objc2Runtime.CFRetained[@CoreFoundation.
 
 ///|
 /// The `NSDate` view of a `CFDateRef` (same object, retained by the wrapper).
-/// Aborts on NULL.
-pub fn NSDate::from_cf(cf : @CoreFoundation.CFDate) -> NSDate {
-  match @Objc2Runtime.bridge_from_cf(cf) {
-    Some(o) => o
-    None => abort("NSDate::from_cf: NULL CFDateRef")
-  }
+/// `None` for a NULL handle.
+pub fn NSDate::from_cf(cf : @CoreFoundation.CFDate) -> NSDate? {
+  @Objc2Runtime.bridge_from_cf(cf)
 }
 
 ///|
@@ -191,12 +159,9 @@ pub fn NSSet::to_cf(self : NSSet) -> @Objc2Runtime.CFRetained[@CoreFoundation.CF
 
 ///|
 /// The `NSSet` view of a `CFSetRef` (same object, retained by the wrapper).
-/// Aborts on NULL.
-pub fn NSSet::from_cf(cf : @CoreFoundation.CFSet) -> NSSet {
-  match @Objc2Runtime.bridge_from_cf(cf) {
-    Some(o) => o
-    None => abort("NSSet::from_cf: NULL CFSetRef")
-  }
+/// `None` for a NULL handle.
+pub fn NSSet::from_cf(cf : @CoreFoundation.CFSet) -> NSSet? {
+  @Objc2Runtime.bridge_from_cf(cf)
 }
 
 ///|
@@ -207,12 +172,9 @@ pub fn NSMutableSet::to_cf(self : NSMutableSet) -> @Objc2Runtime.CFRetained[@Cor
 
 ///|
 /// The `NSMutableSet` view of a `CFMutableSetRef` (same object, retained by the wrapper).
-/// Aborts on NULL.
-pub fn NSMutableSet::from_cf(cf : @CoreFoundation.CFMutableSet) -> NSMutableSet {
-  match @Objc2Runtime.bridge_from_cf(cf) {
-    Some(o) => o
-    None => abort("NSMutableSet::from_cf: NULL CFMutableSetRef")
-  }
+/// `None` for a NULL handle.
+pub fn NSMutableSet::from_cf(cf : @CoreFoundation.CFMutableSet) -> NSMutableSet? {
+  @Objc2Runtime.bridge_from_cf(cf)
 }
 
 ///|
@@ -223,12 +185,9 @@ pub fn NSError::to_cf(self : NSError) -> @Objc2Runtime.CFRetained[@CoreFoundatio
 
 ///|
 /// The `NSError` view of a `CFErrorRef` (same object, retained by the wrapper).
-/// Aborts on NULL.
-pub fn NSError::from_cf(cf : @CoreFoundation.CFError) -> NSError {
-  match @Objc2Runtime.bridge_from_cf(cf) {
-    Some(o) => o
-    None => abort("NSError::from_cf: NULL CFErrorRef")
-  }
+/// `None` for a NULL handle.
+pub fn NSError::from_cf(cf : @CoreFoundation.CFError) -> NSError? {
+  @Objc2Runtime.bridge_from_cf(cf)
 }
 
 ///|
@@ -239,12 +198,9 @@ pub fn NSAttributedString::to_cf(self : NSAttributedString) -> @Objc2Runtime.CFR
 
 ///|
 /// The `NSAttributedString` view of a `CFAttributedStringRef` (same object, retained by the wrapper).
-/// Aborts on NULL.
-pub fn NSAttributedString::from_cf(cf : @CoreFoundation.CFAttributedString) -> NSAttributedString {
-  match @Objc2Runtime.bridge_from_cf(cf) {
-    Some(o) => o
-    None => abort("NSAttributedString::from_cf: NULL CFAttributedStringRef")
-  }
+/// `None` for a NULL handle.
+pub fn NSAttributedString::from_cf(cf : @CoreFoundation.CFAttributedString) -> NSAttributedString? {
+  @Objc2Runtime.bridge_from_cf(cf)
 }
 
 ///|
@@ -255,12 +211,9 @@ pub fn NSMutableAttributedString::to_cf(self : NSMutableAttributedString) -> @Ob
 
 ///|
 /// The `NSMutableAttributedString` view of a `CFMutableAttributedStringRef` (same object, retained by the wrapper).
-/// Aborts on NULL.
-pub fn NSMutableAttributedString::from_cf(cf : @CoreFoundation.CFMutableAttributedString) -> NSMutableAttributedString {
-  match @Objc2Runtime.bridge_from_cf(cf) {
-    Some(o) => o
-    None => abort("NSMutableAttributedString::from_cf: NULL CFMutableAttributedStringRef")
-  }
+/// `None` for a NULL handle.
+pub fn NSMutableAttributedString::from_cf(cf : @CoreFoundation.CFMutableAttributedString) -> NSMutableAttributedString? {
+  @Objc2Runtime.bridge_from_cf(cf)
 }
 
 ///|
@@ -271,12 +224,9 @@ pub fn NSCharacterSet::to_cf(self : NSCharacterSet) -> @Objc2Runtime.CFRetained[
 
 ///|
 /// The `NSCharacterSet` view of a `CFCharacterSetRef` (same object, retained by the wrapper).
-/// Aborts on NULL.
-pub fn NSCharacterSet::from_cf(cf : @CoreFoundation.CFCharacterSet) -> NSCharacterSet {
-  match @Objc2Runtime.bridge_from_cf(cf) {
-    Some(o) => o
-    None => abort("NSCharacterSet::from_cf: NULL CFCharacterSetRef")
-  }
+/// `None` for a NULL handle.
+pub fn NSCharacterSet::from_cf(cf : @CoreFoundation.CFCharacterSet) -> NSCharacterSet? {
+  @Objc2Runtime.bridge_from_cf(cf)
 }
 
 ///|
@@ -287,12 +237,9 @@ pub fn NSMutableCharacterSet::to_cf(self : NSMutableCharacterSet) -> @Objc2Runti
 
 ///|
 /// The `NSMutableCharacterSet` view of a `CFMutableCharacterSetRef` (same object, retained by the wrapper).
-/// Aborts on NULL.
-pub fn NSMutableCharacterSet::from_cf(cf : @CoreFoundation.CFMutableCharacterSet) -> NSMutableCharacterSet {
-  match @Objc2Runtime.bridge_from_cf(cf) {
-    Some(o) => o
-    None => abort("NSMutableCharacterSet::from_cf: NULL CFMutableCharacterSetRef")
-  }
+/// `None` for a NULL handle.
+pub fn NSMutableCharacterSet::from_cf(cf : @CoreFoundation.CFMutableCharacterSet) -> NSMutableCharacterSet? {
+  @Objc2Runtime.bridge_from_cf(cf)
 }
 
 ///|
@@ -303,12 +250,9 @@ pub fn NSLocale::to_cf(self : NSLocale) -> @Objc2Runtime.CFRetained[@CoreFoundat
 
 ///|
 /// The `NSLocale` view of a `CFLocaleRef` (same object, retained by the wrapper).
-/// Aborts on NULL.
-pub fn NSLocale::from_cf(cf : @CoreFoundation.CFLocale) -> NSLocale {
-  match @Objc2Runtime.bridge_from_cf(cf) {
-    Some(o) => o
-    None => abort("NSLocale::from_cf: NULL CFLocaleRef")
-  }
+/// `None` for a NULL handle.
+pub fn NSLocale::from_cf(cf : @CoreFoundation.CFLocale) -> NSLocale? {
+  @Objc2Runtime.bridge_from_cf(cf)
 }
 
 ///|
@@ -319,12 +263,9 @@ pub fn NSTimeZone::to_cf(self : NSTimeZone) -> @Objc2Runtime.CFRetained[@CoreFou
 
 ///|
 /// The `NSTimeZone` view of a `CFTimeZoneRef` (same object, retained by the wrapper).
-/// Aborts on NULL.
-pub fn NSTimeZone::from_cf(cf : @CoreFoundation.CFTimeZone) -> NSTimeZone {
-  match @Objc2Runtime.bridge_from_cf(cf) {
-    Some(o) => o
-    None => abort("NSTimeZone::from_cf: NULL CFTimeZoneRef")
-  }
+/// `None` for a NULL handle.
+pub fn NSTimeZone::from_cf(cf : @CoreFoundation.CFTimeZone) -> NSTimeZone? {
+  @Objc2Runtime.bridge_from_cf(cf)
 }
 
 ///|
@@ -335,12 +276,9 @@ pub fn NSCalendar::to_cf(self : NSCalendar) -> @Objc2Runtime.CFRetained[@CoreFou
 
 ///|
 /// The `NSCalendar` view of a `CFCalendarRef` (same object, retained by the wrapper).
-/// Aborts on NULL.
-pub fn NSCalendar::from_cf(cf : @CoreFoundation.CFCalendar) -> NSCalendar {
-  match @Objc2Runtime.bridge_from_cf(cf) {
-    Some(o) => o
-    None => abort("NSCalendar::from_cf: NULL CFCalendarRef")
-  }
+/// `None` for a NULL handle.
+pub fn NSCalendar::from_cf(cf : @CoreFoundation.CFCalendar) -> NSCalendar? {
+  @Objc2Runtime.bridge_from_cf(cf)
 }
 
 ///|
@@ -351,12 +289,9 @@ pub fn NSInputStream::to_cf(self : NSInputStream) -> @Objc2Runtime.CFRetained[@C
 
 ///|
 /// The `NSInputStream` view of a `CFReadStreamRef` (same object, retained by the wrapper).
-/// Aborts on NULL.
-pub fn NSInputStream::from_cf(cf : @CoreFoundation.CFReadStream) -> NSInputStream {
-  match @Objc2Runtime.bridge_from_cf(cf) {
-    Some(o) => o
-    None => abort("NSInputStream::from_cf: NULL CFReadStreamRef")
-  }
+/// `None` for a NULL handle.
+pub fn NSInputStream::from_cf(cf : @CoreFoundation.CFReadStream) -> NSInputStream? {
+  @Objc2Runtime.bridge_from_cf(cf)
 }
 
 ///|
@@ -367,12 +302,9 @@ pub fn NSOutputStream::to_cf(self : NSOutputStream) -> @Objc2Runtime.CFRetained[
 
 ///|
 /// The `NSOutputStream` view of a `CFWriteStreamRef` (same object, retained by the wrapper).
-/// Aborts on NULL.
-pub fn NSOutputStream::from_cf(cf : @CoreFoundation.CFWriteStream) -> NSOutputStream {
-  match @Objc2Runtime.bridge_from_cf(cf) {
-    Some(o) => o
-    None => abort("NSOutputStream::from_cf: NULL CFWriteStreamRef")
-  }
+/// `None` for a NULL handle.
+pub fn NSOutputStream::from_cf(cf : @CoreFoundation.CFWriteStream) -> NSOutputStream? {
+  @Objc2Runtime.bridge_from_cf(cf)
 }
 
 ///|
@@ -383,12 +315,9 @@ pub fn NSTimer::to_cf(self : NSTimer) -> @Objc2Runtime.CFRetained[@CoreFoundatio
 
 ///|
 /// The `NSTimer` view of a `CFRunLoopTimerRef` (same object, retained by the wrapper).
-/// Aborts on NULL.
-pub fn NSTimer::from_cf(cf : @CoreFoundation.CFRunLoopTimer) -> NSTimer {
-  match @Objc2Runtime.bridge_from_cf(cf) {
-    Some(o) => o
-    None => abort("NSTimer::from_cf: NULL CFRunLoopTimerRef")
-  }
+/// `None` for a NULL handle.
+pub fn NSTimer::from_cf(cf : @CoreFoundation.CFRunLoopTimer) -> NSTimer? {
+  @Objc2Runtime.bridge_from_cf(cf)
 }
 
 ///|
@@ -399,29 +328,29 @@ pub fn NSNull::to_cf(self : NSNull) -> @Objc2Runtime.CFRetained[@CoreFoundation.
 
 ///|
 /// The `NSNull` view of a `CFNullRef` (same object, retained by the wrapper).
-/// Aborts on NULL.
-pub fn NSNull::from_cf(cf : @CoreFoundation.CFNull) -> NSNull {
-  match @Objc2Runtime.bridge_from_cf(cf) {
-    Some(o) => o
-    None => abort("NSNull::from_cf: NULL CFNullRef")
-  }
+/// `None` for a NULL handle.
+pub fn NSNull::from_cf(cf : @CoreFoundation.CFNull) -> NSNull? {
+  @Objc2Runtime.bridge_from_cf(cf)
 }
 
 ///|
 /// `kCFBooleanTrue` / `kCFBooleanFalse` as an `NSNumber` (`__NSCFBoolean`).
-pub fn NSNumber::from_cfboolean(cf : @CoreFoundation.CFBoolean) -> NSNumber {
-  match @Objc2Runtime.bridge_from_cf(cf) {
-    Some(o) => o
-    None => abort("NSNumber::from_cfboolean: NULL CFBooleanRef")
-  }
+pub fn NSNumber::from_cfboolean(cf : @CoreFoundation.CFBoolean) -> NSNumber? {
+  @Objc2Runtime.bridge_from_cf(cf)
 }
 
 ///|
 pub impl ToNSString for @CoreFoundation.CFString with to_nsstring(self) {
-  NSString::from_cf(self)
+  match NSString::from_cf(self) {
+    Some(s) => s
+    None => abort("ToNSString: NULL CFStringRef")
+  }
 }
 
 ///|
 pub impl ToNSString for @CoreFoundation.CFMutableString with to_nsstring(self) {
-  NSMutableString::from_cf(self).as_nsstring()
+  match NSMutableString::from_cf(self) {
+    Some(s) => s.as_nsstring()
+    None => abort("ToNSString: NULL CFMutableStringRef")
+  }
 }
