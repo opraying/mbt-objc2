@@ -10,7 +10,7 @@ pub fn NSUserDefaults::standard() -> NSUserDefaults? {
 ///|
 /// Return the string associated with `key`, or `None` if absent or non-string.
 pub fn NSUserDefaults::get_string(self : NSUserDefaults, key : String) -> String? {
-  match self.string_for_key(NSString::of(key)) {
+  match self.string_for_key(key) {
     Some(s) => Some(s.to_str())
     None => None
   }
@@ -32,7 +32,7 @@ pub fn NSUserDefaults::set_string(
 ///|
 /// Return the boolean value associated with `key` (`false` if absent).
 pub fn NSUserDefaults::get_bool(self : NSUserDefaults, key : String) -> Bool {
-  self.bool_for_key(NSString::of(key))
+  self.bool_for_key(key)
 }
 
 ///|
@@ -42,11 +42,11 @@ pub fn NSUserDefaults::set_bool(
   value : Bool,
   key : String,
 ) -> Unit {
-  self.set_bool_for_key(value, NSString::of(key))
+  self.set_bool_for_key(value, key)
 }
 
 ///|
 /// Remove any value stored for `key` (`-[NSUserDefaults removeObjectForKey:]`).
 pub fn NSUserDefaults::remove(self : NSUserDefaults, key : String) -> Unit {
-  self.remove_object_for_key(NSString::of(key))
+  self.remove_object_for_key(key)
 }

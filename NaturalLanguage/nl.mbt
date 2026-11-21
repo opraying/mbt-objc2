@@ -34,7 +34,7 @@ pub fn language_hypotheses(
   match NLLanguageRecognizer::new() {
     None => out
     Some(rec) => {
-      rec.process_string(@Foundation.NSString::of(text))
+      rec.process_string(text)
       match rec.language_hypotheses_with_maximum(max_count.to_uint64()) {
         None => out
         Some(dict) => {

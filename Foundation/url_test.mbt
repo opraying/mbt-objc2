@@ -42,7 +42,7 @@ test "NSURLRequest NSMutableURLRequest and offline NSURLSession task properties"
     @Foundation.NSMutableURLRequest::request_with_url(url),
     "NSMutableURLRequest",
   )
-  mreq.set_http_method(@Foundation.NSString::of("POST"))
+  mreq.set_http_method("POST")
   mreq.set_timeout_interval(15.0)
   mreq.set_value_for_http_header_field(
     Some(@Foundation.NSString::of("application/json")),
@@ -56,7 +56,7 @@ test "NSURLRequest NSMutableURLRequest and offline NSURLSession task properties"
   assert_eq(as_req.timeout_interval(), 15.0)
   assert_eq(
     need(
-      as_req.value_for_http_header_field(@Foundation.NSString::of("Content-Type")),
+      as_req.value_for_http_header_field("Content-Type"),
       "Content-Type header",
     ).to_str(),
     "application/json",

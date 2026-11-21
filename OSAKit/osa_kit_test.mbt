@@ -16,7 +16,7 @@ fn[T] need(value : T?, what : String) -> T {
 ///|
 fn applescript() -> @OSAKit.OSALanguage {
   need(
-    @OSAKit.OSALanguage::language_for_name(@Foundation.NSString::of("AppleScript")),
+    @OSAKit.OSALanguage::language_for_name("AppleScript"),
     "AppleScript language",
   )
 }
@@ -85,7 +85,7 @@ test "OSAScript handler call with arguments" {
     need(@Foundation.NSAppleEventDescriptor::descriptor_with_int32(2), "2"),
   ])
   let r = need(
-    s.execute_handler_with_name_arguments_error(@Foundation.NSString::of("add"), args, err),
+    s.execute_handler_with_name_arguments_error("add", args, err),
     "executeHandlerWithName:",
   )
   assert_eq(r.int32_value(), 42)

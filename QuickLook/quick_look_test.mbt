@@ -103,7 +103,7 @@ test "QLPreviewReply and QLPreviewReplyAttachment value objects" {
     need(@QuickLook.QLPreviewReply::alloc(), "alloc").init_with_file_url(url),
     "QLPreviewReply",
   )
-  reply.set_title(@Foundation.NSString::of("System Version"))
+  reply.set_title("System Version")
   assert_eq(need(reply.title(), "title").to_str(), "System Version")
   reply.set_string_encoding(4UL) // NSUTF8StringEncoding
   assert_eq(reply.string_encoding(), 4UL)

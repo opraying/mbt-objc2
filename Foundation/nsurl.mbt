@@ -23,19 +23,19 @@ pub fn NSURL::from_str(url_string : NSString) -> NSURL? {
 ///|
 /// Parse a URL directly from a MoonBit `String`.
 pub fn NSURL::parse(url : String) -> NSURL? {
-  NSURL::url_with_string(NSString::of(url))
+  NSURL::url_with_string(url)
 }
 
 ///|
 /// Create a file URL directly from a MoonBit filesystem path `String`.
 pub fn NSURL::file_path(path : String) -> NSURL? {
-  NSURL::file_url_with_path(NSString::of(path))
+  NSURL::file_url_with_path(path)
 }
 
 ///|
 /// Create a directory file URL directly from a MoonBit path `String`.
 pub fn NSURL::dir_path(path : String) -> NSURL? {
-  NSURL::file_url_with_path_is_directory(NSString::of(path), true)
+  NSURL::file_url_with_path_is_directory(path, true)
 }
 
 ///|

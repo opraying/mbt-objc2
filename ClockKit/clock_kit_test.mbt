@@ -81,7 +81,7 @@ test "watchOS providers present in the iOS runtime round-trip" {
   )
   assert_eq(need(text.text(), "text").to_str(), "Wednesday")
   assert_eq(need(text.short_text(), "shortText").to_str(), "Wed")
-  text.set_text(@Foundation.NSString::of("Thursday"))
+  text.set_text("Thursday")
   text.set_short_text(None)
   assert_eq(need(text.text(), "text").to_str(), "Thursday")
   assert_true(text.short_text() is None)

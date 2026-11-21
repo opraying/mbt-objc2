@@ -7,7 +7,7 @@ pub fn LAContext::set_localized_reason_str(
   self : LAContext,
   reason : String,
 ) -> Unit {
-  self.set_localized_reason(@Foundation.NSString::of(reason))
+  self.set_localized_reason(reason)
 }
 
 ///|

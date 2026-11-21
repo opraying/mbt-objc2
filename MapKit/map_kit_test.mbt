@@ -147,7 +147,7 @@ test "MKDistanceFormatter formats and parses metric distances" {
   let f = need(@MapKit.MKDistanceFormatter::new(), "MKDistanceFormatter")
   f.set_locale(
     need(
-      @Foundation.NSLocale::locale_with_locale_identifier(@Foundation.NSString::of("en_US")),
+      @Foundation.NSLocale::locale_with_locale_identifier("en_US"),
       "en_US",
     ),
   )
@@ -156,7 +156,7 @@ test "MKDistanceFormatter formats and parses metric distances" {
   assert_eq(f.units(), @MapKit.MKDistanceFormatterUnitsMetric)
   assert_eq(f.unit_style(), @MapKit.MKDistanceFormatterUnitStyleAbbreviated)
   assert_eq(need(f.string_from_distance(1500.0), "1500 m").to_str(), "1.5 km")
-  assert_eq(f.distance_from_string(@Foundation.NSString::of("2 km")), 2000.0)
+  assert_eq(f.distance_from_string("2 km"), 2000.0)
   f.set_unit_style(@MapKit.MKDistanceFormatterUnitStyleFull)
   assert_true(
     need(f.string_from_distance(1500.0), "full").to_str().contains("kilometers"),

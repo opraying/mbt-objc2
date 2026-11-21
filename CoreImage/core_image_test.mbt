@@ -48,7 +48,7 @@ test "CIImage solid color crop, CIFilter pipeline, and CIContext CGImage render"
   assert_eq(cropped.extent(), area)
 
   let invert = need(
-    @CoreImage.CIFilter::filter_with_name(@Foundation.NSString::of("CIColorInvert")),
+    @CoreImage.CIFilter::filter_with_name("CIColorInvert"),
     "CIColorInvert",
   )
   invert.set_input("inputImage", cropped)

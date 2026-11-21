@@ -68,7 +68,7 @@ test "QLPreviewView preview item and flags" {
   )
   let view = @QuickLookUI.QLPreviewView::from_object(raw.as_object())
   let url = need(
-    @Foundation.NSURL::file_url_with_path(@Foundation.NSString::of("/etc/hosts")),
+    @Foundation.NSURL::file_url_with_path("/etc/hosts"),
     "NSURL",
   )
   view.set_autostarts(false)

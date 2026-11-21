@@ -253,7 +253,7 @@ fn set_status_title(app : App, text : String) -> Unit {
     None => ()
     Some(item) =>
       match item.button() {
-        Some(button) => button.as_nsbutton().set_title(ns(text))
+        Some(button) => button.as_nsbutton().set_title(text)
         // Fallback: the deprecated NSStatusItem.title setter.
         None => item.set_title(Some(ns(text)))
       }
@@ -277,7 +277,7 @@ fn refresh_info(app : App) -> Array[InfoRow] {
   let rows = collect_info()
   for i, row in rows {
     if i < app.info_items.length() {
-      app.info_items[i].set_title(ns("\{row.label}: \{row.value}"))
+      app.info_items[i].set_title("\{row.label}: \{row.value}")
     }
   }
   rows
@@ -312,7 +312,7 @@ fn copy_info(app : App) -> Unit {
   }
   let kind = expect(@AppKit.ns_pasteboard_type_string(), "NSPasteboardTypeString")
   ignore(pb.clear_contents())
-  let ok = pb.set_string_for_type(ns(text), kind)
+  let ok = pb.set_string_for_type(text, kind)
   let back = ns_opt(pb.string_for_type(kind), "")
   app.last_copy.val = back
   log(
@@ -343,8 +343,8 @@ fn make_request(
     Some(c) => c
     None => return None
   }
-  content.set_title(ns(title))
-  content.set_body(ns(body))
+  content.set_title(title)
+  content.set_body(body)
   content.set_sound(@UserNotifications.UNNotificationSound::default_sound())
   @UserNotifications.UNNotificationRequest::request_with_identifier_content_trigger(
     ns("objc2.menubar.\{process_info().system_uptime()}"),
@@ -451,7 +451,7 @@ async fn smoke_notification(app : App) -> Unit {
 ///|
 fn list_dir(path : String) -> Result[Array[String], String] {
   let fm = expect(@Foundation.NSFileManager::default_manager(), "NSFileManager")
-  let arr = try fm.contents_of_directory_at_path_error(ns(path)) catch {
+  let arr = try fm.contents_of_directory_at_path_error(path) catch {
     e => return Err(e.message())
   }
   match arr {
@@ -469,7 +469,7 @@ fn list_dir(path : String) -> Result[Array[String], String] {
 ///|
 fn downloads_dir() -> String {
   let home = ns_opt(@Foundation.ns_home_directory(), "/tmp")
-  ns_opt(ns(home).string_by_appending_path_component(ns("Downloads")), home + "/Downloads")
+  ns_opt(ns(home).string_by_appending_path_component("Downloads"), home + "/Downloads")
 }
 
 ///|
@@ -525,7 +525,7 @@ fn start_watch(app : App) -> Unit {
   source.resume_()
   app.watch_source.val = Some(source)
   app.watch_item.set_state(1L)
-  app.watch_item.set_title(ns("Watching \{app.watch_dir.val}"))
+  app.watch_item.set_title("Watching \{app.watch_dir.val}")
   log(app, "watch: started on \{app.watch_dir.val} (\{app.known.length()} existing entries)")
 }
 
@@ -537,7 +537,7 @@ fn stop_watch(app : App) -> Unit {
   }
   app.watch_source.val = None
   app.watch_item.set_state(0L)
-  app.watch_item.set_title(ns("Watch ~/Downloads"))
+  app.watch_item.set_title("Watch ~/Downloads")
   log(app, "watch: stopped")
 }
 
@@ -558,7 +558,7 @@ fn activity_monitor_url() -> @Foundation.NSURL? {
     Some(ws) => ws
     None => return None
   }
-  ws.url_for_application_with_bundle_identifier(ns("com.apple.ActivityMonitor"))
+  ws.url_for_application_with_bundle_identifier("com.apple.ActivityMonitor")
 }
 
 ///|
@@ -731,7 +731,7 @@ fn build(smoke : Bool) -> (App, @Foundation.NSObject) {
     None => None
   }
   let menu = expect(
-    expect(@AppKit.NSMenu::alloc(), "NSMenu").init_with_title(ns("objc2")),
+    expect(@AppKit.NSMenu::alloc(), "NSMenu").init_with_title("objc2"),
     "NSMenu init",
   )
   menu.set_autoenables_items(false)
@@ -913,7 +913,7 @@ async fn smoke_run(app : App, controller : @Foundation.NSObject) -> Int {
   check(failures, "perform Watch", perform(app, "Watch ~/Downloads"))
   check(failures, "watch source armed", app.watch_source.val is Some(_))
   let file = ns_opt(
-    ns(dir).string_by_appending_path_component(ns("report.pdf")),
+    ns(dir).string_by_appending_path_component("report.pdf"),
     dir + "/report.pdf",
   )
   let wrote = try
@@ -939,7 +939,7 @@ async fn smoke_run(app : App, controller : @Foundation.NSObject) -> Int {
   let title = "Watching \{dir}"
   check(failures, "perform stop watch", perform(app, title))
   check(failures, "watch source cancelled", app.watch_source.val is None)
-  try fm.remove_item_at_path_error(ns(dir)) catch {
+  try fm.remove_item_at_path_error(dir) catch {
     e => println("cleanup failed: \{e.message()}")
   }
   println("== notifications")

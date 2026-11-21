@@ -112,7 +112,7 @@ test "MAImageCaptioning set / copy caption on a PNG file" {
     ),
     "png",
   )
-  assert_true(png.write_to_file_atomically(@Foundation.NSString::of(path), true))
+  assert_true(png.write_to_file_atomically(path, true))
   let url = need(
     @CoreFoundation.cf_url_from_file_path(@Foundation.NSString::of(path).to_bytes(), is_directory=false),
     "CFURL",
@@ -125,7 +125,7 @@ test "MAImageCaptioning set / copy caption on a PNG file" {
   )
   assert_eq(@CoreFoundation.cfstring_to_string(got.raw()), "A single red pixel")
   let fm = need(@Foundation.NSFileManager::default_manager(), "file manager")
-  ignore(fm.remove_item_at_path_error(@Foundation.NSString::of(path)))
+  ignore(fm.remove_item_at_path_error(path))
 }
 
 ///|

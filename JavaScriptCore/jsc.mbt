@@ -4,7 +4,7 @@
 ///|
 /// Evaluate a JavaScript source string in `self` (`-[JSContext evaluateScript:]`).
 pub fn JSContext::eval(self : JSContext, script : String) -> JSValue? {
-  self.evaluate_script(@Foundation.NSString::of(script))
+  self.evaluate_script(script)
 }
 
 ///|

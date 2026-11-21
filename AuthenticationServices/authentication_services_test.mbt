@@ -184,7 +184,7 @@ test "ASAuthorizationPlatformPublicKeyCredentialProvider registration and assert
     need(
       @AuthenticationServices.ASAuthorizationPlatformPublicKeyCredentialProvider::alloc(),
       "alloc",
-    ).init_with_relying_party_identifier(@Foundation.NSString::of("example.com")),
+    ).init_with_relying_party_identifier("example.com"),
     "provider",
   )
   assert_eq(need(provider.relying_party_identifier(), "rp").to_str(), "example.com")

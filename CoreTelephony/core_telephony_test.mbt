@@ -73,7 +73,7 @@ test "CTCellularPlanProvisioningRequest fields and secure-coding round-trip" {
   }
   let req = need(@CoreTelephony.CTCellularPlanProvisioningRequest::new(), "request")
   assert_true(@CoreTelephony.CTCellularPlanProvisioningRequest::supports_secure_coding())
-  req.set_address(@Foundation.NSString::of("smdp.example.com"))
+  req.set_address("smdp.example.com")
   req.set_matching_id(Some(@Foundation.NSString::of("MATCH-1234")))
   req.set_oid(Some(@Foundation.NSString::of("1.2.3.4")))
   req.set_confirmation_code(Some(@Foundation.NSString::of("0000")))

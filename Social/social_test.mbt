@@ -78,9 +78,9 @@ test "SLComposeSheetConfigurationItem title / value / pending round-trip (iOS)" 
     return
   }
   let item = need(@Social.SLComposeSheetConfigurationItem::new(), "item")
-  item.set_title(@Foundation.NSString::of("Album"))
+  item.set_title("Album")
   assert_eq(need(item.title(), "title").to_str(), "Album")
-  item.set_value(@Foundation.NSString::of("Holidays"))
+  item.set_value("Holidays")
   assert_eq(need(item.value(), "value").to_str(), "Holidays")
   item.set_value_pending(true)
   assert_true(item.value_pending())

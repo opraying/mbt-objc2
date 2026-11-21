@@ -185,7 +185,7 @@ fn compile_library(
   source : String,
 ) -> @Metal.MTLLibrary raise @Objc2Runtime.CocoaError {
   expect(
-    device.new_library_with_source_options_error(ns(source), None),
+    device.new_library_with_source_options_error(source, None),
     "newLibraryWithSource",
   )
 }
@@ -196,8 +196,8 @@ fn make_pipeline(
   lib : @Metal.MTLLibrary,
   fragment : String,
 ) -> @Metal.MTLRenderPipelineState raise @Objc2Runtime.CocoaError {
-  let vs = expect(lib.new_function_with_name(ns("fullscreen_vs")), "fullscreen_vs")
-  let fs = expect(lib.new_function_with_name(ns(fragment)), fragment)
+  let vs = expect(lib.new_function_with_name("fullscreen_vs"), "fullscreen_vs")
+  let fs = expect(lib.new_function_with_name(fragment), fragment)
   let desc = expect(@Metal.MTLRenderPipelineDescriptor::new(), "pipeline descriptor")
   desc.set_vertex_function(Some(vs))
   desc.set_fragment_function(Some(fs))
@@ -433,7 +433,7 @@ fn configure_cell(field : @AppKit.NSTextField, text : String) -> Unit {
   field.set_bordered(false)
   field.set_bezeled(false)
   field.set_draws_background(false)
-  field.as_nscontrol().set_string_value(ns(text))
+  field.as_nscontrol().set_string_value(text)
   field.as_nscontrol().set_alignment(@AppKit.NS_TEXT_ALIGNMENT_LEFT)
   match @AppKit.NSFont::system_font_of_size(13.0) {
     Some(font) => field.as_nscontrol().set_font(Some(font))
@@ -703,7 +703,7 @@ fn open_window(gpu : Gpu, budget : Int) -> Chrome {
     ),
     "NSWindow",
   )
-  win.set_title(ns("objc2 — AppKit + Metal"))
+  win.set_title("objc2 — AppKit + Metal")
   win.set_content_min_size(@CoreGraphics.CGSize::new(760.0, 480.0))
   let content = expect(win.content_view(), "contentView")
   let height = content.bounds().size.height
@@ -783,7 +783,7 @@ fn open_window(gpu : Gpu, budget : Int) -> Chrome {
     ),
     "column init",
   )
-  column.set_title(ns("Shader"))
+  column.set_title("Shader")
   column.set_width(inner_w)
   column.set_resizing_mask(@AppKit.NSTableColumnResizingOptions::autoresizing_mask())
   table.add_table_column(column)

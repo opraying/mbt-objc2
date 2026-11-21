@@ -4,7 +4,7 @@
 ///|
 /// Look up a built-in `CIFilter` by MoonBit `String` name (`+[CIFilter filterWithName:]`).
 pub fn CIFilter::named(name : String) -> CIFilter? {
-  CIFilter::filter_with_name(@Foundation.NSString::of(name))
+  CIFilter::filter_with_name(name)
 }
 
 ///|

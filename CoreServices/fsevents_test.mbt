@@ -93,7 +93,7 @@ test "FSEventWatcher reports a file created in a watched directory" {
   watcher.invalidate() // idempotent
   assert_false(watcher.is_valid())
   assert_false(watcher.start())
-  try fm.remove_item_at_path_error(@Foundation.NSString::of(dir)) |> ignore catch {
+  try fm.remove_item_at_path_error(dir) |> ignore catch {
     _ => ()
   }
 }

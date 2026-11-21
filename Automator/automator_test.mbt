@@ -19,7 +19,7 @@ fn temp_url(name : String) -> @Foundation.NSURL {
   let fm = need(@Foundation.NSFileManager::default(), "NSFileManager")
   let dir = need(fm.temporary_directory(), "temporaryDirectory")
   need(
-    dir.url_by_appending_path_component(@Foundation.NSString::of(name)),
+    dir.url_by_appending_path_component(name),
     "URLByAppendingPathComponent",
   )
 }
@@ -44,7 +44,7 @@ test "AMWorkflow new has no actions, file URL, or input" {
     ),
   )
   assert_true(
-    wf.value_for_variable_with_name(@Foundation.NSString::of("NoSuchVariable"))
+    wf.value_for_variable_with_name("NoSuchVariable")
     is None,
   )
 }

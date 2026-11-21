@@ -20,7 +20,7 @@ let red_png : Bytes = b"\x89\x50\x4e\x47\x0d\x0a\x1a\x0a\x00\x00\x00\x0d\x49\x48
 ///|
 fn write_png(path : String) -> @Foundation.NSURL {
   let data = need(@Foundation.NSData::from_bytes(red_png), "png")
-  if !data.write_to_file_atomically(@Foundation.NSString::of(path), true) {
+  if !data.write_to_file_atomically(path, true) {
     abort("write png")
   }
   need(@Foundation.NSURL::file_path(path), "file url")
@@ -67,7 +67,7 @@ test "QLThumbnailGenerationRequest properties round-trip" {
     @QuickLookThumbnailing.QLThumbnailReply::reply_with_image_file_url(url),
     "replyWithImageFileURL:",
   )
-  reply.set_extension_badge(@Foundation.NSString::of("PNG"))
+  reply.set_extension_badge("PNG")
   assert_eq(need(reply.extension_badge(), "extensionBadge").to_str(), "PNG")
 }
 
@@ -103,7 +103,7 @@ test "QLThumbnailGenerator renders and saves a thumbnail for a PNG" {
     ignore(rep.content_rect())
     assert_true(@CoreGraphics.adopt_cgimage(rep.cg_image()) is Some(_))
     let png_type = need(
-      @UniformTypeIdentifiers.UTType::type_with_identifier(@Foundation.NSString::of("public.png")),
+      @UniformTypeIdentifiers.UTType::type_with_identifier("public.png"),
       "UTType public.png",
     )
     // A request is single-use: reusing the one above never completes
@@ -114,8 +114,8 @@ test "QLThumbnailGenerator renders and saves a thumbnail for a PNG" {
       png_type,
     )
   })
-  assert_true(fm.file_exists_at_path(@Foundation.NSString::of(out_path)))
-  try ignore(fm.remove_item_at_path_error(@Foundation.NSString::of(out_path))) catch {
+  assert_true(fm.file_exists_at_path(out_path))
+  try ignore(fm.remove_item_at_path_error(out_path)) catch {
     _ => ()
   }
 }

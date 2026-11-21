@@ -21,7 +21,7 @@ test "HKUnit algebra and HKQuantity unit conversions & compare" {
   assert_eq(need(g.unit_string(), "g.unit_string").to_str(), "g")
 
   let kg = need(
-    @HealthKit.HKUnit::unit_from_string(@Foundation.NSString::of("kg")),
+    @HealthKit.HKUnit::unit_from_string("kg"),
     "kg unit",
   )
   let q_2kg = need(
@@ -45,7 +45,7 @@ test "HKUnit algebra and HKQuantity unit conversions & compare" {
   let s = need(@HealthKit.HKUnit::second_unit(), "second_unit")
   let m_per_s = need(m.unit_divided_by_unit(s), "m/s")
   let parsed_mps = need(
-    @HealthKit.HKUnit::unit_from_string(@Foundation.NSString::of("m/s")),
+    @HealthKit.HKUnit::unit_from_string("m/s"),
     "parsed m/s",
   )
   let speed = need(

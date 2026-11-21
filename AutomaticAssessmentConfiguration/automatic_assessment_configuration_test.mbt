@@ -101,7 +101,7 @@ test "AEAssessmentApplication and per-application participant configuration" {
 ///|
 test "AEAssessmentBinaryExecutable URL and team identifier" {
   let url = need(
-    @Foundation.NSURL::file_url_with_path(@Foundation.NSString::of("/usr/bin/true")),
+    @Foundation.NSURL::file_url_with_path("/usr/bin/true"),
     "NSURL",
   )
   let exe = need(

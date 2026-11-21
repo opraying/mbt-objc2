@@ -15,7 +15,7 @@ pub fn NSAttributeDescription::new_attribute(
     None => None
     Some(attr) => {
       let prop = attr.as_nspropertydescription()
-      prop.set_name(@Foundation.NSString::of(name))
+      prop.set_name(name)
       prop.set_optional(optional)
       attr.set_attribute_type(attribute_type)
       Some(attr)
@@ -96,7 +96,7 @@ pub fn NSManagedObject::get_str(
   self : NSManagedObject,
   key : String,
 ) -> String? {
-  match self.value_for_key(@Foundation.NSString::of(key)) {
+  match self.value_for_key(key) {
     None => None
     Some(obj) =>
       match (@Objc2Runtime.cast(obj) : @Foundation.NSString?) {
@@ -115,7 +115,7 @@ pub fn NSManagedObject::set_i64(
 ) -> Unit {
   match @Foundation.NSNumber::new_i64(val) {
     Some(num) =>
-      self.set_value_for_key(Some(num.as_nsobject()), @Foundation.NSString::of(key))
+      self.set_value_for_key(Some(num.as_nsobject()), key)
     None => abort("NSNumber::new_i64 returned nil")
   }
 }
@@ -123,7 +123,7 @@ pub fn NSManagedObject::set_i64(
 ///|
 /// Read a 64-bit integer attribute from `self` via Key-Value Coding.
 pub fn NSManagedObject::get_i64(self : NSManagedObject, key : String) -> Int64? {
-  match self.value_for_key(@Foundation.NSString::of(key)) {
+  match self.value_for_key(key) {
     None => None
     Some(obj) =>
       match (@Objc2Runtime.cast(obj) : @Foundation.NSNumber?) {

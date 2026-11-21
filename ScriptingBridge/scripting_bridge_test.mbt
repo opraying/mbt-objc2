@@ -81,7 +81,7 @@ test "SBApplication scripting classes and unknown bundle ids" {
     return
   }
   let app = text_edit()
-  let doc = app.class_for_scripting_class(@Foundation.NSString::of("document"))
+  let doc = app.class_for_scripting_class("document")
   let name = @Objc2Runtime.class_name(doc)
   // Generated on the fly from TextEdit's sdef, e.g. "TextEditDocument".
   // The sdef read goes through a system helper that sometimes refuses

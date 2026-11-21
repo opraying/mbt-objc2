@@ -17,13 +17,13 @@ fn[T] need(value : T?, what : String) -> T {
 ///|
 test "CNMutableContact, CNLabeledValue, CNPhoneNumber, CNMutablePostalAddress, and formatters" {
   let contact = need(@Contacts.CNMutableContact::new(), "CNMutableContact")
-  contact.set_name_prefix(@Foundation.NSString::of("Dr."))
-  contact.set_given_name(@Foundation.NSString::of("Ada"))
-  contact.set_middle_name(@Foundation.NSString::of("Augusta"))
-  contact.set_family_name(@Foundation.NSString::of("Lovelace"))
-  contact.set_organization_name(@Foundation.NSString::of("Analytical Engine Lab"))
-  contact.set_department_name(@Foundation.NSString::of("Mathematics"))
-  contact.set_job_title(@Foundation.NSString::of("Chief Programmer"))
+  contact.set_name_prefix("Dr.")
+  contact.set_given_name("Ada")
+  contact.set_middle_name("Augusta")
+  contact.set_family_name("Lovelace")
+  contact.set_organization_name("Analytical Engine Lab")
+  contact.set_department_name("Mathematics")
+  contact.set_job_title("Chief Programmer")
 
   let phone = need(
     @Contacts.CNPhoneNumber::phone_number_with_string_value(
@@ -68,11 +68,11 @@ test "CNMutableContact, CNLabeledValue, CNPhoneNumber, CNMutablePostalAddress, a
     @Contacts.CNMutablePostalAddress::new(),
     "CNMutablePostalAddress",
   )
-  addr.set_street(@Foundation.NSString::of("10 St James's Square"))
-  addr.set_city(@Foundation.NSString::of("London"))
-  addr.set_postal_code(@Foundation.NSString::of("SW1Y 4LE"))
-  addr.set_country(@Foundation.NSString::of("United Kingdom"))
-  addr.set_iso_country_code(@Foundation.NSString::of("GB"))
+  addr.set_street("10 St James's Square")
+  addr.set_city("London")
+  addr.set_postal_code("SW1Y 4LE")
+  addr.set_country("United Kingdom")
+  addr.set_iso_country_code("GB")
 
   assert_eq(need(addr.street(), "street").to_str(), "10 St James's Square")
   assert_eq(need(addr.city(), "city").to_str(), "London")
@@ -112,9 +112,9 @@ test "CNMutableContact, CNLabeledValue, CNPhoneNumber, CNMutablePostalAddress, a
 ///|
 test "CNContactVCardSerialization round-trip (dataWithContacts and contactsWithData)" {
   let c = need(@Contacts.CNMutableContact::new(), "CNMutableContact")
-  c.set_given_name(@Foundation.NSString::of("Grace"))
-  c.set_family_name(@Foundation.NSString::of("Hopper"))
-  c.set_organization_name(@Foundation.NSString::of("US Navy"))
+  c.set_given_name("Grace")
+  c.set_family_name("Hopper")
+  c.set_organization_name("US Navy")
 
   let vcard_data = match
     @Contacts.CNContactVCardSerialization::data_with_contacts_error(
@@ -190,7 +190,7 @@ test "CNSocialProfile, CNInstantMessageAddress, CNContactRelation, CNMutableGrou
   assert_eq(need(rel.name(), "rel.name").to_str(), "Charles Babbage")
 
   let grp = need(@Contacts.CNMutableGroup::new(), "CNMutableGroup")
-  grp.set_name(@Foundation.NSString::of("Compilers Team"))
+  grp.set_name("Compilers Team")
   assert_eq(need(grp.name(), "grp.name").to_str(), "Compilers Team")
   assert_true(need(grp.as_cngroup().identifier(), "grp.identifier").length() > 0UL)
 

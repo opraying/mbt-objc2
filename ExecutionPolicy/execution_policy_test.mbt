@@ -33,7 +33,7 @@ test "addPolicyExceptionForURL returns Ok without an NSError" {
   let p = need(@ExecutionPolicy.EPExecutionPolicy::new(), "EPExecutionPolicy")
   for path in ["/nonexistent/moonbit-objc2/not-a-binary"] {
     let url = need(
-      @Foundation.NSURL::file_url_with_path(@Foundation.NSString::of(path)),
+      @Foundation.NSURL::file_url_with_path(path),
       "NSURL",
     )
     p.add_policy_exception_for_url_error(url) catch {

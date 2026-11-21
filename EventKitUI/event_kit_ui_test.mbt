@@ -49,7 +49,7 @@ test "EKEventViewController and EKEventEditViewController properties round-trip"
   let mtm = @Objc2Runtime.MainThreadMarker::assert_main()
   let store = need(@EventKit.EKEventStore::new(), "EKEventStore")
   let event = need(@EventKit.EKEvent::event_with_event_store(store), "EKEvent")
-  event.as_ekcalendaritem().set_title(@Foundation.NSString::of("Standup"))
+  event.as_ekcalendaritem().set_title("Standup")
 
   let viewer = need(@EventKitUI.EKEventViewController::new_on_main(mtm), "EKEventViewController")
   assert_true(viewer.event() is None)

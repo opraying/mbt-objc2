@@ -177,13 +177,13 @@ pub fn pump_main_run_loop_once() -> Unit {
 ///|
 /// `[NSImage imageNamed:]` from a MoonBit `String`.
 pub fn NSImage::from_named(name : String) -> NSImage? {
-  NSImage::image_named(@Foundation.NSString::of(name))
+  NSImage::image_named(name)
 }
 
 ///|
 /// `[NSTextField labelWithString:]` from a MoonBit `String`.
 pub fn NSTextField::label(text : String) -> NSTextField? {
-  NSTextField::label_with_string(@Foundation.NSString::of(text))
+  NSTextField::label_with_string(text)
 }
 
 ///|

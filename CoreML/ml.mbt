@@ -115,7 +115,7 @@ pub fn MLMultiArray::set_at(
 /// Construct a string `MLFeatureValue` from a MoonBit `String`
 /// (`+[MLFeatureValue featureValueWithString:]`).
 pub fn MLFeatureValue::of_str(value : String) -> MLFeatureValue? {
-  MLFeatureValue::feature_value_with_string(@Foundation.NSString::of(value))
+  MLFeatureValue::feature_value_with_string(value)
 }
 
 ///|

@@ -23,7 +23,7 @@ test "BGAppRefreshTaskRequest identifier and earliest begin date" {
     "BGAppRefreshTaskRequest::alloc",
   )
   let req = need(
-    alloc.init_with_identifier(@Foundation.NSString::of("com.objc2.refresh")),
+    alloc.init_with_identifier("com.objc2.refresh"),
     "initWithIdentifier:",
   )
   let base = req.as_bgtaskrequest()
@@ -49,7 +49,7 @@ test "BGProcessingTaskRequest network and power flags" {
     "BGProcessingTaskRequest::alloc",
   )
   let req = need(
-    alloc.init_with_identifier(@Foundation.NSString::of("com.objc2.process")),
+    alloc.init_with_identifier("com.objc2.process"),
     "initWithIdentifier:",
   )
   assert_false(req.requires_network_connectivity())
@@ -88,7 +88,7 @@ test "BGContinuedProcessingTaskRequest title, strategy, resources" {
   )
   assert_eq(need(req.title(), "title").to_str(), "Exporting")
   assert_eq(need(req.subtitle(), "subtitle").to_str(), "0 of 10")
-  req.set_subtitle(@Foundation.NSString::of("5 of 10"))
+  req.set_subtitle("5 of 10")
   assert_eq(need(req.subtitle(), "subtitle").to_str(), "5 of 10")
   req.set_strategy(
     @BackgroundTasks.BGContinuedProcessingTaskRequestSubmissionStrategyQueue,
@@ -133,7 +133,7 @@ test "BGTaskScheduler submit fails without permitted identifiers" {
     "BGAppRefreshTaskRequest::alloc",
   )
   let req = need(
-    alloc.init_with_identifier(@Foundation.NSString::of("com.objc2.unlisted")),
+    alloc.init_with_identifier("com.objc2.unlisted"),
     "initWithIdentifier:",
   )
   try sched.submit_task_request_error(req.as_bgtaskrequest()) catch {

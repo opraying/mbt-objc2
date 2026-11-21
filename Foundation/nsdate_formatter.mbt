@@ -9,7 +9,7 @@ pub fn NSDateFormatter::iso8601() -> NSDateFormatter? {
   match NSDateFormatter::new() {
     None => None
     Some(fmt) => {
-      match NSLocale::locale_with_locale_identifier(NSString::of("en_US_POSIX")) {
+      match NSLocale::locale_with_locale_identifier("en_US_POSIX") {
         Some(loc) => fmt.set_locale(loc)
         None => ()
       }
@@ -17,7 +17,7 @@ pub fn NSDateFormatter::iso8601() -> NSDateFormatter? {
         Some(tz) => fmt.set_time_zone(tz)
         None => ()
       }
-      fmt.set_date_format(NSString::of("yyyy-MM-dd'T'HH:mm:ss'Z'"))
+      fmt.set_date_format("yyyy-MM-dd'T'HH:mm:ss'Z'")
       Some(fmt)
     }
   }
@@ -35,5 +35,5 @@ pub fn NSDateFormatter::format(self : NSDateFormatter, date : NSDate) -> String 
 ///|
 /// Parse a MoonBit `String` into an `NSDate` (`-[NSDateFormatter dateFromString:]`).
 pub fn NSDateFormatter::parse(self : NSDateFormatter, string : String) -> NSDate? {
-  self.date_from_string(NSString::of(string))
+  self.date_from_string(string)
 }

@@ -4,19 +4,19 @@
 ///|
 /// Look up a `UTType` by identifier string (e.g. `"public.json"`), wrapping `+[UTType typeWithIdentifier:]`.
 pub fn UTType::from_identifier(identifier : String) -> UTType? {
-  UTType::type_with_identifier(@Foundation.NSString::of(identifier))
+  UTType::type_with_identifier(identifier)
 }
 
 ///|
 /// Look up a `UTType` by filename extension (e.g. `"png"`), wrapping `+[UTType typeWithFilenameExtension:]`.
 pub fn UTType::from_extension(ext : String) -> UTType? {
-  UTType::type_with_filename_extension(@Foundation.NSString::of(ext))
+  UTType::type_with_filename_extension(ext)
 }
 
 ///|
 /// Look up a `UTType` by MIME type (e.g. `"text/plain"`), wrapping `+[UTType typeWithMIMEType:]`.
 pub fn UTType::from_mime_type(mime_type : String) -> UTType? {
-  UTType::type_with_mime_type(@Foundation.NSString::of(mime_type))
+  UTType::type_with_mime_type(mime_type)
 }
 
 ///|

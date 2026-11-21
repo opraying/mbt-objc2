@@ -29,7 +29,7 @@ test "FSFileName from C string, bytes, NSString, and NSData" {
   assert_eq(need(name.data(), "data").to_bytes(), b"hello")
 
   let from_str = need(
-    @FSKit.FSFileName::name_with_string(@Foundation.NSString::of("caf\u{e9}.txt")),
+    @FSKit.FSFileName::name_with_string("caf\u{e9}.txt"),
     "name_with_string",
   )
   // UTF-8 bytes of "café.txt".

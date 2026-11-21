@@ -61,7 +61,7 @@ test "SKScene size, SKLabelNode position, and child lookup" {
   assert_eq(children.len(), 1)
 
   let found = need(
-    scene_node.child_node_with_name(@Foundation.NSString::of("scoreLabel")),
+    scene_node.child_node_with_name("scoreLabel"),
     "childNodeWithName:",
   )
   assert_true(found == label_node)

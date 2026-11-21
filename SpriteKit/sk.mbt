@@ -19,7 +19,7 @@ pub fn SKLabelNode::text_str(self : SKLabelNode) -> String? {
 ///|
 /// Find a descendant or child `SKNode` by name or path pattern (`-[SKNode childNodeWithName:]`).
 pub fn SKNode::find_child(self : SKNode, name : String) -> SKNode? {
-  self.child_node_with_name(@Foundation.NSString::of(name))
+  self.child_node_with_name(name)
 }
 
 ///|

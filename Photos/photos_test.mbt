@@ -109,7 +109,7 @@ test "PHAssetResourceCreationOptions filename and UTType" {
   c.set_uniform_type_identifier(Some(@Foundation.NSString::of("public.jpeg")))
   assert_eq(need(c.uniform_type_identifier(), "uti").to_str(), "public.jpeg")
   let heic = need(
-    @UniformTypeIdentifiers.UTType::type_with_identifier(@Foundation.NSString::of("public.heic")),
+    @UniformTypeIdentifiers.UTType::type_with_identifier("public.heic"),
     "UTType heic",
   )
   c.set_content_type(Some(heic))

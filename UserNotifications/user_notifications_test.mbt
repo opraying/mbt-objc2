@@ -20,11 +20,11 @@ test "UNMutableNotificationContent properties, sound, userInfo, and copy round-t
     @UserNotifications.UNMutableNotificationContent::new(),
     "UNMutableNotificationContent",
   )
-  content.set_title(@Foundation.NSString::of("Build Complete"))
-  content.set_subtitle(@Foundation.NSString::of("objc2 native target"))
-  content.set_body(@Foundation.NSString::of("All 196 framework bindings compiled."))
-  content.set_category_identifier(@Foundation.NSString::of("BUILD_STATUS"))
-  content.set_thread_identifier(@Foundation.NSString::of("ci-thread-1"))
+  content.set_title("Build Complete")
+  content.set_subtitle("objc2 native target")
+  content.set_body("All 196 framework bindings compiled.")
+  content.set_category_identifier("BUILD_STATUS")
+  content.set_thread_identifier("ci-thread-1")
   content.set_target_content_identifier(Some(@Foundation.NSString::of("target-42")))
   content.set_badge(need(Some(@Foundation.NSNumber::new_i64(3L)), "badge 3"))
   content.set_interruption_level(1UL) // UNNotificationInterruptionLevelActive
@@ -174,7 +174,7 @@ test "UNTimeIntervalNotificationTrigger, UNCalendarNotificationTrigger, UNNotifi
     @UserNotifications.UNMutableNotificationContent::new(),
     "UNMutableNotificationContent",
   )
-  content.set_title(@Foundation.NSString::of("Reminder"))
+  content.set_title("Reminder")
   let req = need(
     @UserNotifications.UNNotificationRequest::request_with_identifier_content_trigger(
       @Foundation.NSString::of("req-001"),

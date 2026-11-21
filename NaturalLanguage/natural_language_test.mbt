@@ -168,11 +168,11 @@ test "NLTagger request_assets_for_language_tag_scheme_async and NLGazetteer dict
     "NLGazetteer nil",
   )
   let got_lbl = need(
-    gaz.label_for_string(@Foundation.NSString::of("MoonBit")),
+    gaz.label_for_string("MoonBit"),
     "label_for_string(MoonBit)",
   )
   assert_eq(got_lbl.to_str(), "PROGRAMMING_LANG")
-  assert_true(gaz.label_for_string(@Foundation.NSString::of("UnknownWord")) is None)
+  assert_true(gaz.label_for_string("UnknownWord") is None)
 
   @Objc2Runtime.run_async(() => {
     let scheme = need(

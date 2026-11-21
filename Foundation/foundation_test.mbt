@@ -134,7 +134,7 @@ test "ObjCObject universal Eq Hash Show and dynamic cast" {
 ///|
 test "single-call tuple range_of_string and generated .m exception catching" {
   let s = @Foundation.NSString::of("hello, moonbit world")
-  let found = s.range_of_string(@Foundation.NSString::of("moonbit"))
+  let found = s.range_of_string("moonbit")
   assert_eq(found, @Foundation.NSRange::new(7UL, 7UL))
 
   // Out-of-bounds range inside a long-tail `.generated.m` stub throws

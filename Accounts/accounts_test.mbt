@@ -32,7 +32,7 @@ test "ACAccountCredential OAuth init and oauthToken round-trip" {
     "initWithOAuthToken:tokenSecret:",
   )
   assert_eq(need(cred.oauth_token(), "oauthToken").to_str(), "tok-123")
-  cred.set_oauth_token(@Foundation.NSString::of("tok-789"))
+  cred.set_oauth_token("tok-789")
   assert_eq(need(cred.oauth_token(), "oauthToken'").to_str(), "tok-789")
 
   let expiry = need(
@@ -53,8 +53,8 @@ test "ACAccountCredential OAuth init and oauthToken round-trip" {
 ///|
 test "ACAccount username, description, credential round-trip" {
   let acct = need(@Accounts.ACAccount::new(), "ACAccount")
-  acct.set_username(@Foundation.NSString::of("ada@example.com"))
-  acct.set_account_description(@Foundation.NSString::of("Ada's account"))
+  acct.set_username("ada@example.com")
+  acct.set_account_description("Ada's account")
   assert_eq(need(acct.username(), "username").to_str(), "ada@example.com")
   assert_eq(
     need(acct.account_description(), "accountDescription").to_str(),

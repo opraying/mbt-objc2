@@ -18,7 +18,7 @@ fn[T] need(value : T?, what : String) -> T {
 ///|
 fn uuid(s : String) -> @CoreBluetooth.CBUUID {
   need(
-    @CoreBluetooth.CBUUID::uuid_with_string(@Foundation.NSString::of(s)),
+    @CoreBluetooth.CBUUID::uuid_with_string(s),
     "CBUUID " + s,
   )
 }

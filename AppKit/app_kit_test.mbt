@@ -68,7 +68,7 @@ test "headless NSWindow buffered_rect, NSApplicationDelegate, and RunLoop pump" 
     "window",
   )
   assert_false(win.is_released_when_closed())
-  win.set_title(@Foundation.NSString::of("objc2 Headless Window"))
+  win.set_title("objc2 Headless Window")
   assert_eq(need(win.title(), "title").to_str(), "objc2 Headless Window")
   let content = need(win.content_view(), "contentView")
   assert_eq(content.frame().size, @CoreFoundation.CGSize::new(400.0, 300.0))
@@ -142,7 +142,7 @@ test "NSButton creation, title, checkbox state, and NSAlert buttons" {
   ignore(need(@AppKit.ns_app(), "NSApp"))
 
   let btn = need(@AppKit.NSButton::new(), "NSButton::new")
-  btn.set_title(@Foundation.NSString::of("Submit"))
+  btn.set_title("Submit")
   assert_eq(need(btn.title(), "btn.title").to_str(), "Submit")
 
   let target = need(@Foundation.NSObject::new(), "target")
@@ -161,11 +161,11 @@ test "NSButton creation, title, checkbox state, and NSAlert buttons" {
   assert_eq(checkbox.state(), 1L)
 
   let alert = need(@AppKit.NSAlert::new(), "NSAlert::new")
-  alert.set_message_text(@Foundation.NSString::of("Confirm Action"))
-  alert.set_informative_text(@Foundation.NSString::of("Proceed with operation?"))
+  alert.set_message_text("Confirm Action")
+  alert.set_informative_text("Proceed with operation?")
   assert_eq(need(alert.message_text(), "messageText").to_str(), "Confirm Action")
   let ok_btn = need(
-    alert.add_button_with_title(@Foundation.NSString::of("OK")),
+    alert.add_button_with_title("OK"),
     "OK button",
   )
   assert_eq(need(ok_btn.title(), "ok_btn.title").to_str(), "OK")
@@ -202,7 +202,7 @@ test "NSPasteboard generalPasteboard read-only inspection" {
 test "NSMenu and NSMenuItem hierarchy, separator, and lookup" {
   let menu_raw = need(@AppKit.NSMenu::alloc(), "NSMenu::alloc")
   let menu = need(
-    menu_raw.init_with_title(@Foundation.NSString::of("File")),
+    menu_raw.init_with_title("File"),
     "NSMenu::init_with_title",
   )
   assert_eq(need(menu.title(), "menu.title").to_str(), "File")
@@ -236,7 +236,7 @@ test "NSMenu and NSMenuItem hierarchy, separator, and lookup" {
   menu.add_item(item2)
 
   assert_eq(menu.number_of_items(), 3L)
-  assert_eq(menu.index_of_item_with_title(@Foundation.NSString::of("Quit")), 2L)
+  assert_eq(menu.index_of_item_with_title("Quit"), 2L)
   let found = need(menu.item_with_tag(101L), "item_with_tag(101)")
   assert_eq(need(found.title(), "found.title").to_str(), "Open")
   assert_eq(need(found.key_equivalent(), "keyEquivalent").to_str(), "o")
@@ -287,11 +287,11 @@ test "MainThreadMarker synchronous UI covers and background thread obtain None" 
     )
 
     let btn = need(@AppKit.NSButton::new_on_main(mtm), "NSButton::new_on_main")
-    btn.set_title(@Foundation.NSString::of("Apply"))
+    btn.set_title("Apply")
     assert_eq(need(btn.title(), "btn title").to_str(), "Apply")
 
     let alert = need(@AppKit.NSAlert::new_on_main(mtm), "NSAlert::new_on_main")
-    alert.set_message_text(@Foundation.NSString::of("MTM Verified"))
+    alert.set_message_text("MTM Verified")
     assert_eq(need(alert.message_text(), "alert message").to_str(), "MTM Verified")
   })
 
@@ -330,7 +330,7 @@ test "run_async_with_runloop + with_main_thread_ui_async offscreen NSWindow hier
         "buffered_rect_on_main",
       )
       assert_false(win.is_released_when_closed())
-      win.set_title(@Foundation.NSString::of("Loading Workspace..."))
+      win.set_title("Loading Workspace...")
 
       let content = need(win.content_view(), "contentView")
       let toolbar = need(
@@ -519,7 +519,7 @@ test "run_async_with_runloop concurrent NSOperationQueue barrier and dynamic NSV
         j = j + 1
       }
       win.set_frame_display(@CoreFoundation.CGRect::new(0.0, 0.0, 520.0, 320.0), false)
-      win.set_title(@Foundation.NSString::of("Layout Synchronized"))
+      win.set_title("Layout Synchronized")
 
       assert_eq(need(win.title(), "win title").to_str(), "Layout Synchronized")
       assert_eq(

@@ -104,7 +104,7 @@ test "in-memory CoreData stack: model, store, insert, save, and fetch round-trip
     @Foundation.NSString::of("name"),
   )
   let age_30 = need(@Foundation.NSNumber::new_i64(30L), "30")
-  alice.set_value_for_key(Some(age_30.as_nsobject()), @Foundation.NSString::of("age"))
+  alice.set_value_for_key(Some(age_30.as_nsobject()), "age")
 
   let bob = need(
     @CoreData.NSManagedObject::insert_into("Person", ctx),

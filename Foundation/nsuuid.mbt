@@ -13,7 +13,7 @@ pub fn NSUUID::random() -> NSUUID? {
 pub fn NSUUID::from_string(s : String) -> NSUUID? {
   match NSUUID::alloc() {
     None => None
-    Some(u) => u.init_with_uuid_string(NSString::of(s))
+    Some(u) => u.init_with_uuid_string(s)
   }
 }
 

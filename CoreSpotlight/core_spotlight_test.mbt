@@ -47,7 +47,7 @@ test "CSLocalizedString initWithLocalizedStrings, copy, and mutableCopy (attribu
     @Objc2Runtime.cast(mcopy_obj),
     "cast mutable_copy to NSMutableString",
   )
-  mstr.append_string(@Foundation.NSString::of("bar"))
+  mstr.append_string("bar")
   assert_eq(mstr.as_nsstring().to_str(), "foobar")
 }
 
@@ -169,7 +169,7 @@ test "CSSearchableIndex fetch_last_client_state_async" {
       "CSSearchableIndex::alloc",
     )
     let idx = need(
-      idx_alloc.init_with_name(@Foundation.NSString::of("objc2-test-index")),
+      idx_alloc.init_with_name("objc2-test-index"),
       "init_with_name",
     )
     try idx.fetch_last_client_state_async() catch {

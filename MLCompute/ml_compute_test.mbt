@@ -23,7 +23,7 @@ test "MLCTensor tensorWithShape:dataType: and MLCTensorDescriptor (tensor.rs)" {
     @MLCompute.MLCTensor::tensor_with_shape_data_type(shape, 1),
     "tensor_with_shape_data_type",
   )
-  tensor.set_label(@Foundation.NSString::of("weights_4x4"))
+  tensor.set_label("weights_4x4")
   assert_eq(need(tensor.label(), "tensor.label").to_str(), "weights_4x4")
 
   let desc = need(tensor.descriptor(), "tensor.descriptor")

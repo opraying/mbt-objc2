@@ -168,7 +168,7 @@ test "DispatchSource::watch_path reports DISPATCH_VNODE_WRITE when a file appear
   assert_true(events.length() > 0)
   assert_true((events[0] & @Dispatch.DISPATCH_VNODE_WRITE) != 0UL)
   assert_true(closed.val)
-  try fm.remove_item_at_path_error(@Foundation.NSString::of(dir)) |> ignore catch {
+  try fm.remove_item_at_path_error(dir) |> ignore catch {
     _ => ()
   }
 }

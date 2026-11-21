@@ -28,8 +28,8 @@ fn keys() -> @Foundation.NSArrayOf[@Foundation.NSString] {
 ///|
 fn sample_contact() -> @Contacts.CNContact {
   let c = need(@Contacts.CNMutableContact::new(), "CNMutableContact")
-  c.set_given_name(@Foundation.NSString::of("Ada"))
-  c.set_family_name(@Foundation.NSString::of("Lovelace"))
+  c.set_given_name("Ada")
+  c.set_family_name("Lovelace")
   c.as_cncontact()
 }
 
