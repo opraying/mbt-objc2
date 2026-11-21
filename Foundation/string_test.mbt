@@ -392,3 +392,24 @@ test "NSString::of and to_str UTF-16 roundtrip with CJK emoji and interior NUL" 
   assert_eq(nul.len_utf16(), 3L)
   assert_eq(nul.to_str(), "A\u{0000}B")
 }
+
+///|
+test "ToNSString: generated NSString parameters take String, NSString, NSMutableString" {
+  let base = @Foundation.NSString::of("objc2")
+  // String literal, no NSString::of.
+  assert_true(base.has_prefix("obj"))
+  assert_false(base.has_prefix("xyz"))
+  // NSString passes through unchanged.
+  assert_true(base.has_prefix(@Foundation.NSString::of("ob")))
+  let joined = base.string_by_appending_string("-rt").unwrap()
+  assert_eq(joined.to_str(), "objc2-rt")
+  // NSMutableString both as receiver and as argument.
+  let m = @Foundation.NSMutableString::of("ab").unwrap()
+  m.append_string("cd")
+  m.append_string(base)
+  assert_eq(m.to_str(), "abcdobjc2")
+  assert_eq(base.string_by_appending_string(m).unwrap().to_str(), "objc2abcdobjc2")
+  // The trait itself.
+  let s : &@Foundation.ToNSString = "dyn"
+  assert_eq(s.to_nsstring().to_str(), "dyn")
+}

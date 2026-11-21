@@ -76,6 +76,13 @@ fn main {
   let arr = @Foundation.NSArrayOf::from_array([s, @Foundation.NSString::of("two")])
   let joined = arr.iter().map(fn(x) { x.to_str() }).collect().join(",")
   println("NSArrayOf iter=\{joined} first=\{arr[0].unwrap().to_str()}")
+  // ToNSString: generated NSString parameters take string literals.
+  let m = @Foundation.NSMutableString::of("to").unwrap()
+  m.append_string("-nsstring")
+  if !s.has_prefix("packed") || m.to_str() != "to-nsstring" {
+    abort("ToNSString literal arguments")
+  }
+  println("ToNSString=\{m.to_str()}")
   println("demo: ok")
 }
 EOF

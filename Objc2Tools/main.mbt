@@ -480,15 +480,14 @@ fn translate_sdk_unit(
   } else {
     (out.c, out.mbt)
   }
-  let mbt_text = if needs_cftype_using(
-      pkg,
-      mbt_text,
-      read_pkg_handwritten_mbt(pkg),
-    ) {
+  let handwritten = read_pkg_handwritten_mbt(pkg)
+  let mbt_text = if needs_cftype_using(pkg, mbt_text, handwritten) {
     "\{mbt_text}\{CFTYPE_USING}"
   } else {
     mbt_text
   }
+  let mbt_text = add_cf_receiver_methods(pkg, mbt_text, handwritten)
+  let mbt_text = rewrite_nsstring_params(mbt_text)
   let mbt_text = localize_pkg_refs(pkg, mbt_text)
   let t_write = @env.now()
   write_out(u.c_out, c_text)

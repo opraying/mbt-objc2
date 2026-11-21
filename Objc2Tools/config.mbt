@@ -1090,14 +1090,25 @@ pub fn TranslationConfig::note_handwritten_mbt(
 ) -> Unit {
   for raw in text.split("\n") {
     let line = raw.trim().to_owned()
-    let rest = if line.has_prefix("pub async fn ") {
-      line[13:].trim().to_owned()
-    } else if line.has_prefix("pub fn ") {
-      line[7:].trim().to_owned()
-    } else if line.has_prefix("async fn ") {
-      line[9:].trim().to_owned()
-    } else if line.has_prefix("fn ") {
-      line[3:].trim().to_owned()
+    let rest = if line.has_prefix("pub async fn") {
+      line[12:].to_owned()
+    } else if line.has_prefix("pub fn") {
+      line[6:].to_owned()
+    } else if line.has_prefix("async fn") {
+      line[8:].to_owned()
+    } else if line.has_prefix("fn") {
+      line[2:].to_owned()
+    } else {
+      continue
+    }
+    // `pub fn[T : Bound] Cls::m(`: drop the type-parameter list.
+    let rest = if rest.has_prefix("[") {
+      match rest.find("] ") {
+        Some(i) => rest[i + 2:].trim().to_owned()
+        None => continue
+      }
+    } else if rest.has_prefix(" ") {
+      rest.trim().to_owned()
     } else {
       continue
     }

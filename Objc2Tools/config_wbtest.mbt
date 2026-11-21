@@ -254,3 +254,20 @@ test "empty config emit matches B2 Tiny goldens" {
   assert_true(out.c == plain.c)
   assert_true(out.mbt == plain.mbt)
 }
+
+///|
+test "note_handwritten_mbt records generic and async methods" {
+  let cfg = TranslationConfig::empty()
+  cfg.note_handwritten_mbt(
+    (
+      #|pub fn[T : Show] NSArrayOf::iter(self : NSArrayOf[T]) -> Iter[T] {
+      #|pub async fn NSURLSession::fetch(self : NSURLSession) -> Unit {
+      #|pub fn NSString::of(s : String) -> NSString {
+      #|fnord(x)
+    ),
+  )
+  assert_true(cfg.handwritten_methods.contains("NSArrayOf\titer"))
+  assert_true(cfg.handwritten_methods.contains("NSURLSession\tfetch"))
+  assert_true(cfg.handwritten_methods.contains("NSString\tof"))
+  assert_eq(cfg.handwritten_methods.length(), 3)
+}

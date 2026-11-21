@@ -90,10 +90,43 @@ pub fn NSString::to_str(self : NSString) -> String {
 
 ///|
 pub fn NSMutableString::of(s : String) -> NSMutableString? {
-  NSMutableString::string_with_string(NSString::of(s))
+  NSMutableString::string_with_string(s)
 }
 
 ///|
 pub fn NSMutableString::to_str(self : NSMutableString) -> String {
   self.as_nsstring().to_str()
 }
+
+///|
+/// Anything usable where an `NSString` parameter is expected. Generated
+/// methods take `S : ToNSString` instead of `NSString`, so string literals
+/// work directly: `label.set_string_value("Hi")` rather than
+/// `label.set_string_value("Hi")`. Implemented for `String`
+/// (copied into a new `NSString`), `NSString` (no copy) and
+/// `NSMutableString` (no copy: the receiver sees the live mutable string,
+/// as in Objective-C). Implement it for your own string-like wrappers.
+pub(open) trait ToNSString {
+  to_nsstring(Self) -> NSString
+}
+
+///|
+pub impl ToNSString for String with to_nsstring(self) {
+  NSString::of(self)
+}
+
+///|
+pub impl ToNSString for NSString with to_nsstring(self) {
+  self
+}
+
+///|
+pub extend NSString with ToNSString::{to_nsstring}
+
+///|
+pub impl ToNSString for NSMutableString with to_nsstring(self) {
+  self.as_nsstring()
+}
+
+///|
+pub extend NSMutableString with ToNSString::{to_nsstring}

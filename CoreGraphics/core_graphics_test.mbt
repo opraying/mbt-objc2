@@ -442,3 +442,35 @@ test "CoreGraphics defines its opaques (CGColor, CGContext) with their helpers" 
   let ctx : @CoreGraphics.CGContext = @CoreGraphics.null_cgcontext()
   inspect(@CoreGraphics.adopt_cgcontext(ctx) is None, content="true")
 }
+
+///|
+test "CF receiver methods: CGContext / CGImage / CGColor method forms" {
+  let ctx = need(@CoreGraphics.cg_bitmap_context_rgba8(40, 30), "bitmap ctx").raw()
+  ctx.save_g_state()
+  ctx.translate_ctm(5.0, 7.0)
+  assert_eq(ctx.ctm().tx, 5.0)
+  ctx.clip_to_rect(@CoreGraphics.CGRect::new(0.0, 0.0, 10.0, 8.0))
+  assert_eq(ctx.clip_bounding_box().size, @CoreGraphics.CGSize::new(10.0, 8.0))
+  ctx.restore_g_state()
+  assert_eq(ctx.ctm().tx, 0.0)
+
+  let color = need(@CoreGraphics.cg_color_srgb(0.1, 0.2, 0.3, 0.5), "srgb").raw()
+  assert_eq(color.alpha(), 0.5)
+  assert_eq(color.number_of_components(), 4UL)
+  ctx.set_fill_color_with_color(Some(color))
+  ctx.fill_rect(@CoreGraphics.CGRect::new(0.0, 0.0, 40.0, 30.0))
+  ctx.set_stroke_color_with_color(Some(color))
+  ctx.set_line_width(1.5)
+  ctx.begin_path()
+  assert_true(ctx.is_path_empty())
+  ctx.move_to_point(1.0, 2.0)
+  ctx.add_line_to_point(30.0, 20.0)
+  assert_eq(ctx.path_current_point(), @CoreGraphics.CGPoint::new(30.0, 20.0))
+  ctx.stroke_path()
+  assert_true(ctx.is_path_empty())
+
+  let img = need(@CoreGraphics.cg_bitmap_to_image(ctx), "image").raw()
+  assert_eq(img.width(), 40UL)
+  assert_eq(img.height(), 30UL)
+  assert_eq(img.bits_per_pixel(), 32UL)
+}

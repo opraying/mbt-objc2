@@ -36,6 +36,20 @@ moon run examples/hello --target native
 ./scripts/new-app.sh my-app
 ```
 
+## API conventions
+
+- Generated methods are snake_case receiver methods (`win.set_title(…)`);
+  nullable returns are `T?`, `NSError**` methods `raise`.
+- `NSString` parameters take any `@Foundation.ToNSString` (`String`,
+  `NSString`, `NSMutableString`), so string literals work directly:
+  `win.set_title("Hello")`.
+- CF-style functions on a framework's own opaque types also have method
+  forms: `@CoreGraphics.cg_context_fill_rect(Some(ctx), r)` is
+  `ctx.fill_rect(r)`, `cg_image_get_width(Some(img))` is `img.width()`.
+- `CFRetained[T]` implements `Eq` / `Hash` / `Show` (CFEqual / CFHash /
+  CFCopyDescription); typed Foundation collections have `iter()`, `arr[i]`
+  and (dictionaries) `iter2()`.
+
 ## Key packages
 
 Each framework package links to its reference in the [Apple Developer Documentation](https://developer.apple.com/documentation/):

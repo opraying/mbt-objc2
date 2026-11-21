@@ -974,6 +974,31 @@ Beyond by-value arguments (`emit_typed_scalar.mbt`, test
 - Test: `raw_ptr_wbtest.mbt`. `clang_ir.c` output changed: `IR_CACHE_SCHEMA`
   `hir22`.
 
+### Idiom post-passes (`idiom.mbt`)
+
+Run by `translate_unit` on the finished package text, before
+`localize_pkg_refs` (types still `@Pkg.Name`). Both read single-line
+`pub [async ]fn` headers, which every emitter writes.
+
+- `rewrite_nsstring_params`: each non-optional `NSString` parameter (not
+  `self`) becomes a type parameter bounded by `@Foundation.ToNSString`
+  (`String`, `NSString`, `NSMutableString`; the trait is hand-written in
+  `Foundation/nsstring.mbt`), and the body starts with
+  `let p = p.to_nsstring()`, so the rest of the emitted body is unchanged:
+  `win.set_title("Hi")`. `NSString?` stays (a bare `None` would leave
+  the type parameter unresolved). ~24k functions; `moon check` time did not
+  change measurably (full tree, cold: 17.3 s before, 16.3 s after).
+- `add_cf_receiver_methods`: for `pub fn <type_snake>_<rest>(p : T[?], …)`
+  where `T` is a named CF opaque this package owns (`opaque-owners.tsv`),
+  also emit `pub fn T::<rest>(self : T, …)` forwarding to it (`Some(self)`
+  for a nullable first parameter): `ctx.fill_rect(r)`,
+  `img.width()` (a leading `get_` is dropped unless taken). Longest owned
+  prefix wins (`cg_color_space_*` → `CGColorSpace`). Never shadows a
+  generated / hand-written method or an opaque builtin (`as_*`, `from_*`,
+  `equal`, …); `retain` / `release` stay free functions. CoreFoundation's
+  own types are erased to `@Objc2Runtime.CFType`, so they get none.
+- Test: `idiom_wbtest.mbt`. `EMIT_SCHEMA` `87`.
+
 ## Remaining skips
 
 After generate (macOS + simulator union) twelve `/* skip */` comments are
