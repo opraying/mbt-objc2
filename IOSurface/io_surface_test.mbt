@@ -64,20 +64,14 @@ test "IOSurfaceCreate width height" {
   let seed0 = @IOSurface.io_surface_get_seed(surf)
   // `uint32_t *seed` is `Ref[UInt]?`; `None` passes NULL.
   let seed_out = Ref(0U)
-  assert_eq(
-    @IOSurface.io_surface_lock(surf, @Objc2Runtime.Bitflags::empty(), Some(seed_out)),
-    0,
-  )
+  @IOSurface.io_surface_lock(surf, @Objc2Runtime.Bitflags::empty(), Some(seed_out))
   assert_eq(seed_out.val, @IOSurface.io_surface_get_seed(surf))
   assert_true(@IOSurface.io_surface_get_bytes_per_row(surf) >= 128UL)
   assert_true(@IOSurface.io_surface_get_alloc_size(surf) >= 128UL * 16UL)
   let base = @IOSurface.io_surface_get_base_address(surf).as_ptr()
   @Objc2Runtime.ptr_write_bytes(base, b"objc2")
   assert_eq(@Objc2Runtime.ptr_read_bytes(base, 5), b"objc2")
-  assert_eq(
-    @IOSurface.io_surface_unlock(surf, @Objc2Runtime.Bitflags::empty(), None),
-    0,
-  )
+  @IOSurface.io_surface_unlock(surf, @Objc2Runtime.Bitflags::empty(), None)
   assert_true(@IOSurface.io_surface_get_seed(surf) != seed0)
   assert_eq(@IOSurface.io_surface_get_use_count(surf), 0)
   @IOSurface.io_surface_increment_use_count(surf)

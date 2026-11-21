@@ -2336,8 +2336,13 @@ test "CFErrorRef * is stripped; Create still returns" {
 }
   let out = emit(ir, "x.c").unwrap()
   inspect(out.c.contains("/* skip"), content="false")
-  inspect(out.c.contains("CFURLCreateBookmarkData(allocator, 0)"), content="true")
-  inspect(out.mbt.contains("error"), content="false")
+  // The CFErrorRef lands in a TLS slot and is raised as CocoaError.
+  inspect(
+    out.c.contains("CFURLCreateBookmarkData(allocator, (void **)objc2_cferror_slot())"),
+    content="true",
+  )
+  inspect(out.mbt.contains("error :"), content="false")
+  inspect(out.mbt.contains("raise @Objc2Runtime.CocoaError"), content="true")
   inspect(out.mbt.contains("cfurl_create_bookmark_data"), content="true")
 }
 
@@ -2743,8 +2748,8 @@ test "CFIndex plus data out-param returns the slot without 0-success" {
   inspect(out.c.contains("os_status"), content="false")
   inspect(out.c.contains("&parsed"), content="true")
   inspect(out.c.contains("&url"), content="true")
-  inspect(out.c.contains("&url, 0)"), content="true")
-  inspect(out.mbt.contains("error"), content="false")
+  inspect(out.c.contains("&url, (void **)objc2_cferror_slot())"), content="true")
+  inspect(out.mbt.contains("error :"), content="false")
   inspect(out.mbt.contains("cfftp_create_parsed_resource_listing"), content="true")
   inspect(out.mbt.contains("cfurl_enumerator_get_next_url"), content="true")
 }

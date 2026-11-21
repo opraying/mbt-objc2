@@ -122,17 +122,16 @@ test "AUGraphNodeInfo returns the node's AudioUnit slot and description" {
     0U,
     0U,
   )
-  let (status, node) = @AudioToolbox.au_graph_add_node(graph, desc)
-  assert_eq(status, 0)
+  let node = @AudioToolbox.au_graph_add_node(graph, desc)
   let count = Ref(0U)
-  assert_eq(@AudioToolbox.au_graph_get_node_count(graph, count), 0)
+  @AudioToolbox.au_graph_get_node_count(graph, count)
   assert_eq(count.val, 1)
   // Struct out + AudioUnit * out in one call; the unit is NULL until opened.
   let (_, (ty, sub, manu, _, _)) = @AudioToolbox.au_graph_node_info(graph, node)
   assert_eq(ty, @AudioToolbox.kAudioUnitType_Effect)
   assert_eq(sub, @AudioToolbox.kAudioUnitSubType_Delay)
   assert_eq(manu, @AudioToolbox.kAudioUnitManufacturer_Apple)
-  assert_eq(@AudioToolbox.dispose_au_graph(graph), 0)
+  @AudioToolbox.dispose_au_graph(graph)
 }
 
 ///|
@@ -164,8 +163,7 @@ test "AUAudioUnit instantiates Apple AUDelay in-process" {
   let name : @Foundation.NSString = need(@Objc2Runtime.bridge_from_cf(name_cf.raw()), "AudioComponentCopyName")
   assert_true(name.to_str().contains("AUDelay"))
   name_cf.release_now()
-  let (status, ver) = @AudioToolbox.audio_component_get_version(comp)
-  assert_eq(status, 0)
+  let ver = @AudioToolbox.audio_component_get_version(comp)
   assert_eq(ver, au.component_version())
 
   // Parameter tree bridged from the v2 unit.
@@ -193,31 +191,29 @@ test "MusicSequence tracks, tempo, and Standard MIDI File round-trip" {
   let seq = @AudioToolbox.new_music_sequence()
   assert_true(@AudioToolbox.adopt_musicsequence(seq) is Some(_))
   let count = Ref(0U)
-  assert_eq(@AudioToolbox.music_sequence_get_track_count(seq, count), 0)
+  @AudioToolbox.music_sequence_get_track_count(seq, count)
   assert_eq(count.val, 0)
   let t1 = @AudioToolbox.music_sequence_new_track(seq)
   let t2 = @AudioToolbox.music_sequence_new_track(seq)
   assert_true(@AudioToolbox.adopt_musictrack(t1) is Some(_))
-  assert_eq(@AudioToolbox.music_sequence_get_track_count(seq, count), 0)
+  @AudioToolbox.music_sequence_get_track_count(seq, count)
   assert_eq(count.val, 2)
-  let (status, idx) = @AudioToolbox.music_sequence_get_track_index(seq, t2)
-  assert_eq(status, 0)
+  let idx = @AudioToolbox.music_sequence_get_track_index(seq, t2)
   assert_eq(idx, 1)
   assert_true(@AudioToolbox.music_sequence_get_ind_track(seq, 0) == t1)
   assert_true(@AudioToolbox.music_track_get_sequence(t1) == seq)
 
-  let (status, ty) = @AudioToolbox.music_sequence_get_sequence_type(seq)
-  assert_eq(status, 0)
+  let ty = @AudioToolbox.music_sequence_get_sequence_type(seq)
   assert_eq(ty, @AudioToolbox.kMusicSequenceType_Beats)
 
   // 120 BPM: 4 beats == 2 seconds.
   let tempo = @AudioToolbox.music_sequence_get_tempo_track(seq)
-  assert_eq(@AudioToolbox.music_track_new_extended_tempo_event(tempo, 0.0, 120.0), 0)
+  @AudioToolbox.music_track_new_extended_tempo_event(tempo, 0.0, 120.0)
   let secs = Bytes::make(8, b'\x00')
-  assert_eq(@AudioToolbox.music_sequence_get_seconds_for_beats(seq, 4.0, secs), 0)
+  @AudioToolbox.music_sequence_get_seconds_for_beats(seq, 4.0, secs)
   assert_eq(f64_le(secs), 2.0)
   let beats = Bytes::make(8, b'\x00')
-  assert_eq(@AudioToolbox.music_sequence_get_beats_for_seconds(seq, 3.0, beats), 0)
+  @AudioToolbox.music_sequence_get_beats_for_seconds(seq, 3.0, beats)
   assert_eq(f64_le(beats), 6.0)
 
   // Write SMF data, check the header, and load it into a fresh sequence.
@@ -235,19 +231,16 @@ test "MusicSequence tracks, tempo, and Standard MIDI File round-trip" {
   assert_true(bytes.length() > 14)
   assert_eq(bytes[0:4].to_owned(), b"MThd")
   let seq2 = @AudioToolbox.new_music_sequence()
-  assert_eq(
-    @AudioToolbox.music_sequence_file_load_data(
-      seq2,
-      data_cf.raw(),
-      @AudioToolbox.kMusicSequenceFile_MIDIType,
-      @Objc2Runtime.Bitflags::new(0L),
-    ),
-    0,
+  @AudioToolbox.music_sequence_file_load_data(
+    seq2,
+    data_cf.raw(),
+    @AudioToolbox.kMusicSequenceFile_MIDIType,
+    @Objc2Runtime.Bitflags::new(0L),
   )
   data_cf.release_now()
   let secs2 = Bytes::make(8, b'\x00')
-  assert_eq(@AudioToolbox.music_sequence_get_seconds_for_beats(seq2, 4.0, secs2), 0)
+  @AudioToolbox.music_sequence_get_seconds_for_beats(seq2, 4.0, secs2)
   assert_eq(f64_le(secs2), 2.0)
-  assert_eq(@AudioToolbox.dispose_music_sequence(seq2), 0)
-  assert_eq(@AudioToolbox.dispose_music_sequence(seq), 0)
+  @AudioToolbox.dispose_music_sequence(seq2)
+  @AudioToolbox.dispose_music_sequence(seq)
 }

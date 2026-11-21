@@ -154,6 +154,7 @@ let runtime_c_decls : Array[(String, String)] = [
   ("objc2_gil_release", "int32_t objc2_gil_release(void);"),
   ("objc2_gil_restore_ptr", "void objc2_gil_restore_ptr(int32_t *token);"),
   ("objc2_weak_symbol", "void *objc2_weak_symbol(void **cache, const char *name, void *fallback);"),
+  ("objc2_cferror_slot", "void **objc2_cferror_slot(void);"),
 ]
 
 ///|
@@ -701,7 +702,7 @@ pub fn HeaderIr::emit_with_config(
                 c_fns.push(skip_comment(f.name, "", e))
               }
               Ok(ms) =>
-                for ch in fn_block_forms(rewrite_generic_fn(ms, f, config, emitted_names), docs_and_link(config.doc_links, self.docs, doc_key_fn(f.name)), f, emitted_names, config, taken_fn) {
+                for ch in apply_error_model(fn_block_forms(rewrite_generic_fn(ms, f, config, emitted_names), docs_and_link(config.doc_links, self.docs, doc_key_fn(f.name)), f, emitted_names, config, taken_fn), f, taken_fn) {
                   mbt_fns.push(ch)
                 }
             }
@@ -733,7 +734,7 @@ pub fn HeaderIr::emit_with_config(
                 match emit_mbt_free_fn(f, config, taken_fn, emitted_names, cf_opaques) {
                   Err(e) => skips.push("\{f.name}: \{e}")
                   Ok(ms) =>
-                    for ch in fn_block_forms(rewrite_generic_fn(ms, f, config, emitted_names), docs_and_link(config.doc_links, self.docs, doc_key_fn(f.name)), f, emitted_names, config, taken_fn) {
+                    for ch in apply_error_model(fn_block_forms(rewrite_generic_fn(ms, f, config, emitted_names), docs_and_link(config.doc_links, self.docs, doc_key_fn(f.name)), f, emitted_names, config, taken_fn), f, taken_fn) {
                       mbt_fns.push(ch)
                     }
                 }
@@ -2853,7 +2854,9 @@ fn apple_call_args_keeping_outs(
     if is_in {
       j = j + 1
     }
-    if is_stripped_out(a) {
+    if is_cferror_out(a) && captures_cferror(f) {
+      names.push("(void **)objc2_cferror_slot()")
+    } else if is_stripped_out(a) {
       names.push("0")
     } else if is_out_param(a.ty) {
       if use_slot {

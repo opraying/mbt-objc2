@@ -46,13 +46,7 @@ test "CVPixelBuffer lock, base address write/read, bytes per row" {
   let named = @CoreVideo.cftype_as_cvpixelbuffer(pb.raw())
   assert_false(@CoreVideo.cv_pixel_buffer_is_planar(named))
   assert_eq(@CoreVideo.cv_pixel_buffer_get_plane_count(named), 0UL)
-  assert_eq(
-    @CoreVideo.cv_pixel_buffer_lock_base_address(
-      named,
-      @Objc2Runtime.Bitflags::new(0L),
-    ),
-    0,
-  )
+  @CoreVideo.cv_pixel_buffer_lock_base_address(named, @Objc2Runtime.Bitflags::new(0L))
   let bpr = @CoreVideo.cv_pixel_buffer_get_bytes_per_row(named)
   assert_true(bpr >= 16UL)
   assert_true(@CoreVideo.cv_pixel_buffer_get_data_size(named) >= bpr * 2UL)
@@ -60,13 +54,7 @@ test "CVPixelBuffer lock, base address write/read, bytes per row" {
   assert_false(@Objc2Runtime.ptr_is_null(base))
   @Objc2Runtime.ptr_write_bytes(base, b"\x01\x02\x03\xFF")
   assert_eq(@Objc2Runtime.ptr_read_bytes(base, 4), b"\x01\x02\x03\xFF")
-  assert_eq(
-    @CoreVideo.cv_pixel_buffer_unlock_base_address(
-      named,
-      @Objc2Runtime.Bitflags::new(0L),
-    ),
-    0,
-  )
+  @CoreVideo.cv_pixel_buffer_unlock_base_address(named, @Objc2Runtime.Bitflags::new(0L))
 }
 ///|
 fn cf_key(k : @Objc2Runtime.CFType?) -> @Objc2Runtime.CFType {
@@ -114,7 +102,7 @@ fn make_pb(
   width : Int64,
   height : Int64,
   format : UInt,
-) -> @Objc2Runtime.CFRetained[@CoreVideo.CVPixelBuffer] {
+) -> @Objc2Runtime.CFRetained[@CoreVideo.CVPixelBuffer] raise {
   let attrs = pb_attrs(width, height, format)
   need(
     @CoreVideo.cv_pixel_buffer_create(
@@ -173,15 +161,31 @@ test "CVPixelBuffer getters (generated create)" {
   assert_true(@CoreVideo.cv_pixel_buffer_is_compatible_with_attributes(pb, Some(same.raw())))
   let other = pb_attrs(64L, 20L, @CoreVideo.kCVPixelFormatType_32BGRA)
   assert_false(@CoreVideo.cv_pixel_buffer_is_compatible_with_attributes(pb, Some(other.raw())))
-  // Invalid size fails: generated create returns None on non-zero CVReturn.
-  let bad = @CoreVideo.cv_pixel_buffer_create(
+  // Invalid size fails: the generated create raises the CVReturn, and the
+  // `_status` form returns it with `None`.
+  let (code, bad) = @CoreVideo.cv_pixel_buffer_create_status(
     @Objc2Runtime.null_cftype(),
     0UL,
     0UL,
     @CoreVideo.kCVPixelFormatType_32BGRA,
     None,
   )
+  assert_eq(code, @CoreVideo.CV_RETURN_INVALID_ARGUMENT)
   assert_true(bad is None)
+  let msg = try {
+    @CoreVideo.cv_pixel_buffer_create(
+      @Objc2Runtime.null_cftype(),
+      0UL,
+      0UL,
+      @CoreVideo.kCVPixelFormatType_32BGRA,
+      None,
+    )
+    |> ignore
+    ""
+  } catch {
+    e => e.to_string()
+  }
+  inspect(msg, content="CVReturn -6661: kCVReturnInvalidArgument")
 }
 
 ///|
@@ -201,13 +205,7 @@ test "CVPixelBuffer 420YpCbCr8BiPlanarFullRange planes" {
   assert_true(@CoreVideo.cv_pixel_buffer_get_bytes_per_row_of_plane(pb, 0UL) >= 64UL)
   // CbCr plane: 32 two-byte samples per row.
   assert_true(@CoreVideo.cv_pixel_buffer_get_bytes_per_row_of_plane(pb, 1UL) >= 64UL)
-  assert_eq(
-    @CoreVideo.cv_pixel_buffer_lock_base_address(
-      pb,
-      @Objc2Runtime.Bitflags::new(0L),
-    ),
-    0,
-  )
+  @CoreVideo.cv_pixel_buffer_lock_base_address(pb, @Objc2Runtime.Bitflags::new(0L))
   let y = @CoreVideo.cv_pixel_buffer_get_base_address_of_plane(pb, 0UL).as_ptr()
   let uv = @CoreVideo.cv_pixel_buffer_get_base_address_of_plane(pb, 1UL).as_ptr()
   assert_false(@Objc2Runtime.ptr_is_null(y))
@@ -217,13 +215,7 @@ test "CVPixelBuffer 420YpCbCr8BiPlanarFullRange planes" {
   @Objc2Runtime.ptr_write_bytes(uv, b"\x80\x81")
   assert_eq(@Objc2Runtime.ptr_read_bytes(y, 2), b"\x10\x20")
   assert_eq(@Objc2Runtime.ptr_read_bytes(uv, 2), b"\x80\x81")
-  assert_eq(
-    @CoreVideo.cv_pixel_buffer_unlock_base_address(
-      pb,
-      @Objc2Runtime.Bitflags::new(0L),
-    ),
-    0,
-  )
+  @CoreVideo.cv_pixel_buffer_unlock_base_address(pb, @Objc2Runtime.Bitflags::new(0L))
   if @Objc2Runtime.target_os() is @Objc2Runtime.WatchOS {
     ()
   } else {

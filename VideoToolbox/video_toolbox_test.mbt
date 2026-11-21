@@ -110,27 +110,24 @@ test "VTCompressionSession configure and prepare" {
   assert_true(@CoreFoundation.cf_dictionary_get(supported.raw(), realtime) is Some(_))
   supported.release_now()
 
-  assert_eq(@VideoToolbox.vt_session_set_property(vt, realtime, Some(@CoreFoundation.cf_boolean(true))), 0)
+  @VideoToolbox.vt_session_set_property(vt, realtime, Some(@CoreFoundation.cf_boolean(true)))
   let rate = need(@CoreFoundation.cf_number_i32(1_000_000), "rate")
-  assert_eq(
-    @VideoToolbox.vt_session_set_property(
-      vt,
-      key(@VideoToolbox.k_vt_compression_property_key_average_bit_rate(), "AverageBitRate"),
-      Some(rate.raw()),
-    ),
-    0,
+  @VideoToolbox.vt_session_set_property(
+    vt,
+    key(@VideoToolbox.k_vt_compression_property_key_average_bit_rate(), "AverageBitRate"),
+    Some(rate.raw()),
   )
   // A read-only / unknown key is rejected with a VT error code.
   let pending = key(
     @VideoToolbox.k_vt_compression_property_key_number_of_pending_frames(),
     "NumberOfPendingFrames",
   )
-  let status = @VideoToolbox.vt_session_set_property(vt, pending, Some(rate.raw()))
+  let status = @VideoToolbox.vt_session_set_property_status(vt, pending, Some(rate.raw()))
   assert_true(
     status == @VideoToolbox.kVTPropertyReadOnlyErr ||
     status == @VideoToolbox.kVTPropertyNotSupportedErr,
   )
-  assert_eq(@VideoToolbox.vt_compression_session_prepare_to_encode_frames(session), 0)
+  @VideoToolbox.vt_compression_session_prepare_to_encode_frames(session)
   assert_true(
     @Objc2Runtime.CFType::from_ptr(
       @VideoToolbox.vt_compression_session_get_pixel_buffer_pool(session).as_ptr(),

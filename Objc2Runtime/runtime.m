@@ -29,6 +29,7 @@
 #include <dispatch/dispatch.h>
 #include <dlfcn.h>
 #include <mach/mach.h>
+#include <mach/mach_error.h>
 #include <errno.h>
 #include <moonbit.h>
 #include <pthread.h>
@@ -1111,6 +1112,79 @@ static _Thread_local int32_t objc2_tls_last_status;
 void objc2_set_last_status(int32_t status) { objc2_tls_last_status = status; }
 
 int32_t objc2_last_status(void) { return objc2_tls_last_status; }
+
+static moonbit_string_t objc2_copy_nsstring_utf16(NSString *ns);
+
+/* `CFErrorRef *` out-parameter of generated C stubs. The stub passes this
+ * slot (cleared first, dropping an error nobody took); the MoonBit wrapper
+ * drains it with `objc2_take_cferror` (`CFError` is toll-free bridged to
+ * `NSError`; the Create-rule +1 transfers to the wrapper). */
+static _Thread_local void *objc2_tls_cferror = NULL;
+
+void **objc2_cferror_slot(void) {
+  if (objc2_tls_cferror != NULL) {
+    CFRelease(objc2_tls_cferror);
+    objc2_tls_cferror = NULL;
+  }
+  return &objc2_tls_cferror;
+}
+
+void *objc2_take_cferror(void) {
+  void *e = objc2_tls_cferror;
+  objc2_tls_cferror = NULL;
+  if (e == NULL) {
+    return NULL;
+  }
+  return objc2_wrap_returned(e, OBJC2_FAMILY_ALLOC);
+}
+
+/* `SecCopyErrorMessageString` (Security, looked up at run time so the
+ * runtime does not link Security) for an `OSStatus`. Empty when the
+ * function or a message is unavailable. */
+typedef CFStringRef (*objc2_sec_msg_fn)(int32_t, void *);
+
+static objc2_sec_msg_fn objc2_get_sec_msg(void) {
+  static objc2_sec_msg_fn fn = NULL;
+  static dispatch_once_t once;
+  dispatch_once(&once, ^{
+    void *h = dlopen("/System/Library/Frameworks/Security.framework/Security",
+                     RTLD_LAZY | RTLD_LOCAL);
+    if (h != NULL) {
+      fn = (objc2_sec_msg_fn)dlsym(h, "SecCopyErrorMessageString");
+    }
+  });
+  return fn;
+}
+
+void *objc2_sec_error_message(int32_t code) {
+  objc2_sec_msg_fn fn = objc2_get_sec_msg();
+  CFStringRef s = NULL;
+  if (fn != NULL) {
+    OBJC2_GIL_RELEASE_SCOPE;
+    s = fn(code, NULL);
+  }
+  OBJC2_GIL_HOLD_SCOPE;
+  if (s == NULL) {
+    return moonbit_make_string_raw(0);
+  }
+  moonbit_string_t out = objc2_copy_nsstring_utf16((NSString *)s);
+  CFRelease(s);
+  return out;
+}
+
+/* `mach_error_string` (Mach and IOKit codes). */
+void *objc2_mach_error_text(int32_t code) {
+  const char *s = mach_error_string((mach_error_t)code);
+  OBJC2_GIL_HOLD_SCOPE;
+  CFStringRef cf = CFStringCreateWithCString(NULL, s != NULL ? s : "",
+                                             kCFStringEncodingUTF8);
+  if (cf == NULL) {
+    return moonbit_make_string_raw(0);
+  }
+  moonbit_string_t out = objc2_copy_nsstring_utf16((NSString *)cf);
+  CFRelease(cf);
+  return out;
+}
 
 typedef struct {
   id receiver;

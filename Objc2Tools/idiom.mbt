@@ -341,6 +341,11 @@ pub fn add_cf_receiver_methods(
     if h.kw != "pub fn" || h.name.contains("::") || h.params.is_empty() {
       continue
     }
+    // Raw `_status` forms of raising status functions stay free functions.
+    if h.name.has_suffix("_status") &&
+      text.contains("pub fn \{h.name[:h.name.length() - 7]}(") {
+      continue
+    }
     let (_, p0_ty) = match split_param(h.params[0]) {
       None => continue
       Some(x) => x

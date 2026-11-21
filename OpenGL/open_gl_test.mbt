@@ -63,8 +63,7 @@ fn utf8(b : Bytes) -> String {
 ///|
 test "CGLSetOption" {
   // kCGLGOUseErrorHandler = 505; disable the global error handler.
-  let err = @OpenGL.cgl_set_option(505, 0)
-  assert_eq(err, 0)
+  @OpenGL.cgl_set_option(505, 0)
 }
 
 ///|
@@ -84,11 +83,11 @@ test "CGLGetVersion and CGLErrorString" {
 test "CGLSetOption / CGLGetOption round-trip" {
   let opt = @OpenGL.kCGLGOUseErrorHandler.reinterpret_as_int()
   let out = Ref(-1)
-  assert_eq(@OpenGL.cgl_set_option(opt, 1), 0)
-  assert_eq(@OpenGL.cgl_get_option(opt, out), 0)
+  @OpenGL.cgl_set_option(opt, 1)
+  @OpenGL.cgl_get_option(opt, out)
   assert_eq(out.val, 1)
-  assert_eq(@OpenGL.cgl_set_option(opt, 0), 0)
-  assert_eq(@OpenGL.cgl_get_option(opt, out), 0)
+  @OpenGL.cgl_set_option(opt, 0)
+  @OpenGL.cgl_get_option(opt, out)
   assert_eq(out.val, 0)
 }
 
@@ -101,20 +100,17 @@ test "CGLQueryRendererInfo describes every renderer" {
   assert_true(n >= 1)
   for i in 0..<n {
     let id = Ref(0)
-    assert_eq(
-      @OpenGL.cgl_describe_renderer(info, i, @OpenGL.kCGLRPRendererID.reinterpret_as_int(), Some(id)),
-      0,
-    )
+    @OpenGL.cgl_describe_renderer(info, i, @OpenGL.kCGLRPRendererID.reinterpret_as_int(), Some(id))
     // Renderer IDs carry a vendor in the 0x00FF0000 bits.
     assert_true((id.val & 0x00FF0000) != 0)
   }
   // Out-of-range renderer index is a CGL error, not a crash.
   let junk = Ref(0)
   assert_true(
-    @OpenGL.cgl_describe_renderer(info, n + 5, @OpenGL.kCGLRPRendererID.reinterpret_as_int(), Some(junk)) !=
+    @OpenGL.cgl_describe_renderer_status(info, n + 5, @OpenGL.kCGLRPRendererID.reinterpret_as_int(), Some(junk)) !=
     0,
   )
-  assert_eq(@OpenGL.cgl_destroy_renderer_info(info), 0)
+  @OpenGL.cgl_destroy_renderer_info(info)
 }
 
 ///|
@@ -135,16 +131,10 @@ test "pixel format -> context lifecycle and parameter round-trip" {
   assert_false(is_null(pix))
   assert_true(npix.val >= 1)
   let color = Ref(0)
-  assert_eq(
-    @OpenGL.cgl_describe_pixel_format(pix, 0, @OpenGL.kCGLPFAColorSize.reinterpret_as_int(), color),
-    0,
-  )
+  @OpenGL.cgl_describe_pixel_format(pix, 0, @OpenGL.kCGLPFAColorSize.reinterpret_as_int(), color)
   assert_true(color.val >= 24)
   let depth = Ref(0)
-  assert_eq(
-    @OpenGL.cgl_describe_pixel_format(pix, 0, @OpenGL.kCGLPFADepthSize.reinterpret_as_int(), depth),
-    0,
-  )
+  @OpenGL.cgl_describe_pixel_format(pix, 0, @OpenGL.kCGLPFADepthSize.reinterpret_as_int(), depth)
   assert_true(depth.val >= 16)
 
   let ctx = @OpenGL.cgl_create_context(
@@ -159,27 +149,27 @@ test "pixel format -> context lifecycle and parameter round-trip" {
   @OpenGL.cgl_release_context(ctx)
   assert_eq(@OpenGL.cgl_get_context_retain_count(ctx), 1)
 
-  assert_eq(@OpenGL.cgl_set_current_context(Some(ctx)), 0)
+  @OpenGL.cgl_set_current_context(Some(ctx))
   let cur = @OpenGL.cgl_get_current_context()
   assert_eq(
     cur == ctx,
     true,
   )
   let swap = @OpenGL.kCGLCPSwapInterval.reinterpret_as_int()
-  assert_eq(@OpenGL.cgl_set_parameter(ctx, swap, le32([1])), 0)
+  @OpenGL.cgl_set_parameter(ctx, swap, le32([1]))
   let got = Bytes::make(4, b'\xFF')
-  assert_eq(@OpenGL.cgl_get_parameter(ctx, swap, got), 0)
+  @OpenGL.cgl_get_parameter(ctx, swap, got)
   assert_eq(read32(got, 0), 1)
-  assert_eq(@OpenGL.cgl_set_parameter(ctx, swap, le32([0])), 0)
-  assert_eq(@OpenGL.cgl_get_parameter(ctx, swap, got), 0)
+  @OpenGL.cgl_set_parameter(ctx, swap, le32([0]))
+  @OpenGL.cgl_get_parameter(ctx, swap, got)
   assert_eq(read32(got, 0), 0)
-  assert_eq(@OpenGL.cgl_lock_context(ctx), 0)
-  assert_eq(@OpenGL.cgl_unlock_context(ctx), 0)
+  @OpenGL.cgl_lock_context(ctx)
+  @OpenGL.cgl_unlock_context(ctx)
 
-  assert_eq(@OpenGL.cgl_set_current_context(None), 0)
+  @OpenGL.cgl_set_current_context(None)
   assert_true(is_null(@OpenGL.cgl_get_current_context()))
-  assert_eq(@OpenGL.cgl_destroy_context(ctx), 0)
-  assert_eq(@OpenGL.cgl_destroy_pixel_format(pix), 0)
+  @OpenGL.cgl_destroy_context(ctx)
+  @OpenGL.cgl_destroy_pixel_format(pix)
 }
 
 ///|

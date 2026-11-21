@@ -52,28 +52,25 @@ test "PMPrintSettings copies, page range, collate, job name" {
     @ApplicationServices.adopt_pmprintsettings(@ApplicationServices.pm_create_print_settings()),
     "PMCreatePrintSettings",
   )
-  let ok = @ApplicationServices.kPMNoError
-  assert_eq(@ApplicationServices.pm_set_copies(settings, 3, false), ok)
+  @ApplicationServices.pm_set_copies(settings, 3, false)
   let copies = Bytes::make(4, 0)
-  assert_eq(@ApplicationServices.pm_get_copies(settings, copies), ok)
+  @ApplicationServices.pm_get_copies(settings, copies)
   assert_eq(le_u32(copies), 3)
 
-  assert_eq(@ApplicationServices.pm_set_page_range(settings, 2, 9), ok)
+  @ApplicationServices.pm_set_page_range(settings, 2, 9)
   // `UInt32 *first, UInt32 *last`: a trailing run of outs, returned.
-  let (st, lo, hi) = @ApplicationServices.pm_get_page_range(settings)
-  assert_eq(st, ok)
+  let (lo, hi) = @ApplicationServices.pm_get_page_range(settings)
   assert_eq((lo, hi), (2, 9))
 
-  assert_eq(@ApplicationServices.pm_set_collate(settings, true), ok)
-  let (st, collate) = @ApplicationServices.pm_get_collate(settings)
-  assert_eq(st, ok)
+  @ApplicationServices.pm_set_collate(settings, true)
+  let collate = @ApplicationServices.pm_get_collate(settings)
   assert_true(collate)
 
   let name = need(@CoreFoundation.cf_string_from_utf8(b"objc2 job"), "name")
-  assert_eq(@ApplicationServices.pm_print_settings_set_job_name(settings, name.raw()), ok)
+  @ApplicationServices.pm_print_settings_set_job_name(settings, name.raw())
   let got = @ApplicationServices.pm_print_settings_get_job_name(settings)
   assert_eq(@CoreFoundation.cfstring_to_string(got), "objc2 job")
-  assert_eq(@ApplicationServices.pm_release(@Objc2Runtime.CFType::from_ptr(settings.as_ptr())), ok)
+  @ApplicationServices.pm_release(@Objc2Runtime.CFType::from_ptr(settings.as_ptr()))
 }
 
 ///|
@@ -82,14 +79,10 @@ test "PMPrintSettings data representation round-trip" {
     @ApplicationServices.adopt_pmprintsettings(@ApplicationServices.pm_create_print_settings()),
     "PMCreatePrintSettings",
   )
-  let ok = @ApplicationServices.kPMNoError
-  assert_eq(@ApplicationServices.pm_set_copies(settings, 7, false), ok)
-  assert_eq(
-    @ApplicationServices.pm_set_duplex(
-      settings,
-      @ApplicationServices.kPMDuplexNoTumble,
-    ),
-    ok,
+  @ApplicationServices.pm_set_copies(settings, 7, false)
+  @ApplicationServices.pm_set_duplex(
+    settings,
+    @ApplicationServices.kPMDuplexNoTumble,
   )
   let data = need(
     @ApplicationServices.pm_print_settings_create_data_representation(
@@ -106,13 +99,13 @@ test "PMPrintSettings data representation round-trip" {
     "PMPrintSettingsCreateWithDataRepresentation",
   )
   let copies = Bytes::make(4, 0)
-  assert_eq(@ApplicationServices.pm_get_copies(back, copies), ok)
+  @ApplicationServices.pm_get_copies(back, copies)
   assert_eq(le_u32(copies), 7)
   let duplex = Ref(0U)
-  assert_eq(@ApplicationServices.pm_get_duplex(back, duplex), ok)
+  @ApplicationServices.pm_get_duplex(back, duplex)
   assert_eq(duplex.val, @ApplicationServices.kPMDuplexNoTumble)
-  assert_eq(@ApplicationServices.pm_release(@Objc2Runtime.CFType::from_ptr(back.as_ptr())), ok)
-  assert_eq(@ApplicationServices.pm_release(@Objc2Runtime.CFType::from_ptr(settings.as_ptr())), ok)
+  @ApplicationServices.pm_release(@Objc2Runtime.CFType::from_ptr(back.as_ptr()))
+  @ApplicationServices.pm_release(@Objc2Runtime.CFType::from_ptr(settings.as_ptr()))
 }
 
 ///|
@@ -121,26 +114,22 @@ test "PMPageFormat scale and orientation" {
     @ApplicationServices.adopt_pmpageformat(@ApplicationServices.pm_create_page_format()),
     "PMCreatePageFormat",
   )
-  let ok = @ApplicationServices.kPMNoError
-  assert_eq(@ApplicationServices.pm_set_scale(format, 150.0), ok)
+  @ApplicationServices.pm_set_scale(format, 150.0)
   let scale = Ref(0.0)
-  assert_eq(@ApplicationServices.pm_get_scale(format, scale), ok)
+  @ApplicationServices.pm_get_scale(format, scale)
   assert_eq(scale.val, 150.0)
-  assert_eq(
-    @ApplicationServices.pm_set_orientation(
-      format,
-      @ApplicationServices.kPMLandscape.reinterpret_as_int().to_uint16(),
-      false,
-    ),
-    ok,
+  @ApplicationServices.pm_set_orientation(
+    format,
+    @ApplicationServices.kPMLandscape.reinterpret_as_int().to_uint16(),
+    false,
   )
   let orient : Ref[UInt16] = Ref(0)
-  assert_eq(@ApplicationServices.pm_get_orientation(format, orient), ok)
+  @ApplicationServices.pm_get_orientation(format, orient)
   assert_eq(
     orient.val.to_int(),
     @ApplicationServices.kPMLandscape.reinterpret_as_int(),
   )
-  assert_eq(@ApplicationServices.pm_release(@Objc2Runtime.CFType::from_ptr(format.as_ptr())), ok)
+  @ApplicationServices.pm_release(@Objc2Runtime.CFType::from_ptr(format.as_ptr()))
 }
 
 ///|

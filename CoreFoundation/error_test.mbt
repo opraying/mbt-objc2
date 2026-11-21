@@ -15,3 +15,22 @@ test "error: null" {
 }
 
 // ------------------------------------------------------------ geometry.rs
+
+///|
+test "CFErrorRef * out raises CocoaError::Failed" {
+  let url = need(
+    @CoreFoundation.cf_url_from_string("file:///nonexistent/objc2-cferror-probe"),
+    "url",
+  )
+  let got = try {
+    @CoreFoundation.cfurl_resource_is_reachable(url.raw()) |> ignore
+    "no error"
+  } catch {
+    Failed(err) => @Objc2Runtime.CocoaError::Failed(err).to_string()
+    e => "other: \{e}"
+  }
+  // NSCocoaErrorDomain 260: NSFileReadNoSuchFileError.
+  inspect(got.contains("NSCocoaErrorDomain") && got.contains("260"), content="true")
+  // The slot is consumed by the raise.
+  assert_true(@Objc2Runtime.take_cferror() is None)
+}

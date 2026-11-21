@@ -276,11 +276,9 @@ Emit does not parse `@?<…>` into per-signature FuncRef types.
   `domain(code): message`. Use `try … catch { … } noraise { … }`. The runtime helper is
   `objc2_stash_nserror_failed(err, failed)`. Every `send.m` `*_error*`
   trampoline and every long-tail stub passes `failed` from the return.
-- **Discarded C status.** When a C function's `CGLError` / `OSStatus` /
-  `kern_return_t` return is dropped so that a struct or out value can be
-  returned (`cgl_choose_pixel_format(attribs, npix) -> CGLPixelFormatObj`),
-  the stub stores that status in a thread-local slot. Read it with
-  `@Objc2Runtime.last_status()`, the way `errno` works.
+- **C status returns raise.** See "Error model" below: status-returning C
+  functions raise `@Objc2Runtime.StatusError` and keep a `name_status`
+  raw form; `CFErrorRef *` outs raise `CocoaError`.
 - Every emitted class/protocol implements `@Objc2Runtime.ObjCObject`,
   `Eq` (`isEqual:`), `Hash` (`hash`), and collision-safe `Show`
   (`description`), plus `static_class()` enabling `@Objc2Runtime.cast`.
@@ -998,6 +996,38 @@ Run by `translate_unit` on the finished package text, before
   `equal`, …); `retain` / `release` stay free functions. CoreFoundation's
   own types are erased to `@Objc2Runtime.CFType`, so they get none.
 - Test: `idiom_wbtest.mbt`. `EMIT_SCHEMA` `87`.
+
+### Error model (`error_model.mbt`)
+
+`apply_error_model` rewrites the finished chunks of one C function (after
+Block / generic forms, before the idiom passes), keyed on the declared C
+return type:
+
+| C shape | raising form | raw form |
+| --- | --- | --- |
+| `OSStatus`/`OSErr`, `CVReturn`, `IOReturn`, `kern_return_t`, `CGError`, `CGLError`; no data out | `name(…) -> Unit raise StatusError` | `name_status(…) -> Int32` (or the typed `CGError` enum) |
+| same, status first in a scalar-out tuple | `name(…) -> (A, B) raise StatusError` | `name_status(…) -> (Int32, A, B)` |
+| same, folded into `T **` out(s) (stub parks status in TLS) | `name(…) -> T? raise StatusError` | `name_status(…) -> (Int, T?)` |
+| `CFErrorRef *` out, no status return | `name(…) -> T raise CocoaError` (`Failed(NSError)`) | none: catch to ignore |
+| BOOL / pointer / wide-int returns, `vImage_Error`, `DNSServiceErrorType` | unchanged | — |
+
+- `StatusError(kind, code)` (`Objc2Runtime/status.mbt`): `code()`,
+  `kind()`, `message()`; `Show` is `"OSStatus -25300: The specified item
+  could not be found in the keychain."`. Messages: `OSStatus` via
+  `SecCopyErrorMessageString` (Security loaded lazily, `dlsym`),
+  `IOReturn` / `kern_return_t` via `mach_error_string`, `CVReturn` /
+  `CGError` / `CGLError` from name tables; printable four-char codes are
+  shown (`'fmt?'`).
+- `CFErrorRef *`: the stub passes `(void **)objc2_cferror_slot()` (clears
+  the thread's slot) instead of `NULL`; the wrapper calls
+  `@Objc2Runtime.check_cferror()`, which takes the error (+1, wrapped as
+  `NSError`) and raises. `take_cferror()` exposes it without raising.
+- Forwarding forms (Block closure wrappers) that call a renamed function
+  gain the same `raise` (and the new return type). `add_cf_receiver_methods`
+  skips `_status` forms whose raising function exists.
+- Count (macOS + sims union): 3031 raising status functions (1951 with a
+  separate `_status` raw form), 144 `CFErrorRef` raisers.
+- Test: `error_model_wbtest.mbt`. `EMIT_SCHEMA` `92`.
 
 ## Remaining skips
 

@@ -26,11 +26,17 @@ test "integer Ref handles are Int32; XRef * outs are typed results" {
   let out = ty_out()
   assert_true(
     out.mbt.contains(
-      "pub fn midi_client_dispose(client : UInt) -> Int32 {",
+      "pub fn midi_client_dispose_status(client : UInt) -> Int32 {",
     ),
   )
   assert_true(
-    out.mbt.contains("pub fn midi_client_create(name : CFType) -> (Int32, UInt) {"),
+    out.mbt.contains("pub fn midi_client_create_status(name : CFType) -> (Int32, UInt) {"),
+  )
+  // Leading status of a scalar-out tuple: raise, return the rest.
+  assert_true(
+    out.mbt.contains(
+      "pub fn midi_client_create(name : CFType) -> UInt raise @Objc2Runtime.StatusError {",
+    ),
   )
   assert_true(out.c.contains("objc2_struct_scalar_u32 out_client;"))
 }

@@ -58,10 +58,9 @@ test "AudioHardware FourCC constants match AudioHardwareBase.h" {
 
 ///|
 test "AudioHardwareGetPropertyInfo(kAudioHardwarePropertyDevices) size is a list of AudioObjectID" {
-  let (status, size, writable) = @CoreAudio.audio_hardware_get_property_info(
+  let (size, writable) = @CoreAudio.audio_hardware_get_property_info(
     @CoreAudio.kAudioHardwarePropertyDevices,
   )
-  assert_eq(status, @CoreAudio.kAudioHardwareNoError)
   let n = size.to_uint64().reinterpret_as_int64()
   // 0xffffffff sentinel was overwritten with n * sizeof(AudioObjectID).
   assert_true(n != 0xffffffffL)
@@ -72,11 +71,31 @@ test "AudioHardwareGetPropertyInfo(kAudioHardwarePropertyDevices) size is a list
 
 ///|
 test "AudioDeviceGetPropertyInfo on kAudioObjectUnknown fails" {
-  let (status, _size, _writable) = @CoreAudio.audio_device_get_property_info(
+  // A failing OSStatus raises StatusError; the _status form keeps the code.
+  let (status, _size, _writable) = @CoreAudio.audio_device_get_property_info_status(
     @CoreAudio.kAudioObjectUnknown,
     0U,
     false,
     @CoreAudio.kAudioDevicePropertyNominalSampleRate,
   )
   assert_true(status != @CoreAudio.kAudioHardwareNoError)
+  let raised = try {
+    @CoreAudio.audio_device_get_property_info(
+      @CoreAudio.kAudioObjectUnknown,
+      0U,
+      false,
+      @CoreAudio.kAudioDevicePropertyNominalSampleRate,
+    )
+    |> ignore
+    None
+  } catch {
+    e => Some(e)
+  }
+  match raised {
+    Some(StatusError(OSStatus, c)) => {
+      assert_eq(c, status)
+      inspect(raised.unwrap().to_string().has_prefix("OSStatus \{status}"), content="true")
+    }
+    _ => abort("expected StatusError")
+  }
 }

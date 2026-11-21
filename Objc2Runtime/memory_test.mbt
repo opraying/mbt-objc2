@@ -452,3 +452,31 @@ test "CFRetained Eq, Hash (Map key), and Show (CFCopyDescription)" {
   b.release_now()
   c.release_now()
 }
+
+///|
+test "StatusError: kind, code, Show with platform messages" {
+  let e = @Objc2Runtime.StatusError(@Objc2Runtime.StatusKind::OSStatus, -25300)
+  assert_eq(e.code(), -25300)
+  assert_eq(e.kind(), @Objc2Runtime.StatusKind::OSStatus)
+  // errSecItemNotFound: SecCopyErrorMessageString knows it.
+  assert_true(e.message().length() > 0)
+  assert_true(e.to_string().has_prefix("OSStatus -25300: "))
+  // 'fmt?' (kAudioConverterErr_FormatNotSupported) spells a four-char code.
+  let f = @Objc2Runtime.StatusError(@Objc2Runtime.StatusKind::OSStatus, 0x666d743f)
+  assert_true(f.to_string().contains("('fmt?')"))
+  let k = @Objc2Runtime.StatusError(@Objc2Runtime.StatusKind::KernReturn, 4)
+  assert_eq(k.message(), "(os/kern) invalid argument")
+  let cv = @Objc2Runtime.StatusError(@Objc2Runtime.StatusKind::CVReturn, -6661)
+  assert_eq(cv.to_string(), "CVReturn -6661: kCVReturnInvalidArgument")
+  @Objc2Runtime.check_status(@Objc2Runtime.StatusKind::OSStatus, 0)
+  let r : Result[Unit, @Objc2Runtime.StatusError] = try
+    Ok(@Objc2Runtime.check_status(@Objc2Runtime.StatusKind::IOReturn, -536870206))
+  catch {
+    e => Err(e)
+  }
+  match r {
+    Err(StatusError(IOReturn, c)) => assert_eq(c, -536870206)
+    _ => abort("expected StatusError")
+  }
+  assert_true(@Objc2Runtime.take_cferror() is None)
+}

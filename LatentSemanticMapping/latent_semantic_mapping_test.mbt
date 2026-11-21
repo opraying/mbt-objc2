@@ -25,7 +25,7 @@ fn text_of(
   )
   for w in words {
     let cf = need(@CoreFoundation.cfstring_from_string(w), "word")
-    guard @LatentSemanticMapping.lsm_text_add_word(text.raw(), cf.raw()) == 0 else {
+    guard @LatentSemanticMapping.lsm_text_add_word_status(text.raw(), cf.raw()) == 0 else {
       abort("LSMTextAddWord")
     }
     cf.release_now()
@@ -51,24 +51,24 @@ fn trained_map() -> (@Objc2Runtime.CFRetained[@LatentSemanticMapping.LSMMap], UI
     "LSMMapCreate",
   )
   let m = map.raw()
-  guard @LatentSemanticMapping.lsm_map_start_training(m) == 0 else {
+  guard @LatentSemanticMapping.lsm_map_start_training_status(m) == 0 else {
     abort("start training")
   }
   let c_fruit = @LatentSemanticMapping.lsm_map_add_category(m)
   let c_cars = @LatentSemanticMapping.lsm_map_add_category(m)
   for _ in 0..<3 {
     let t1 = text_of(m, fruit)
-    guard @LatentSemanticMapping.lsm_map_add_text(m, t1.raw(), c_fruit) == 0 else {
+    guard @LatentSemanticMapping.lsm_map_add_text_status(m, t1.raw(), c_fruit) == 0 else {
       abort("add fruit")
     }
     t1.release_now()
     let t2 = text_of(m, cars)
-    guard @LatentSemanticMapping.lsm_map_add_text(m, t2.raw(), c_cars) == 0 else {
+    guard @LatentSemanticMapping.lsm_map_add_text_status(m, t2.raw(), c_cars) == 0 else {
       abort("add cars")
     }
     t2.release_now()
   }
-  guard @LatentSemanticMapping.lsm_map_compile(m) == 0 else { abort("compile") }
+  guard @LatentSemanticMapping.lsm_map_compile_status(m) == 0 else { abort("compile") }
   (map, c_fruit, c_cars)
 }
 
@@ -105,7 +105,7 @@ test "LSMMap category and text" {
     @CoreFoundation.cf_get_type_id(@LatentSemanticMapping.lsmmap_as_cftype(map.raw())),
     @LatentSemanticMapping.lsm_map_get_type_id(),
   )
-  assert_eq(@LatentSemanticMapping.lsm_map_start_training(map.raw()), 0)
+  @LatentSemanticMapping.lsm_map_start_training(map.raw())
   let cat = @LatentSemanticMapping.lsm_map_add_category(map.raw())
   assert_true(cat >= 0)
   assert_eq(@LatentSemanticMapping.lsm_map_get_category_count(map.raw()), 1L)
@@ -114,7 +114,7 @@ test "LSMMap category and text" {
     "LSMTextCreate",
   )
   let word = need(@CoreFoundation.cf_string_from_utf8(b"hello"), "word")
-  assert_eq(@LatentSemanticMapping.lsm_text_add_word(text.raw(), word.raw()), 0)
+  @LatentSemanticMapping.lsm_text_add_word(text.raw(), word.raw())
 }
 
 ///|
@@ -139,7 +139,7 @@ test "write map to file and reload" {
     @CoreFoundation.cf_url_from_path_str(path, is_directory=false),
     "CFURL",
   )
-  assert_eq(@LatentSemanticMapping.lsm_map_write_to_url(map.raw(), url.raw(), 0UL), 0)
+  @LatentSemanticMapping.lsm_map_write_to_url(map.raw(), url.raw(), 0UL)
   map.release_now()
   let loaded = need(
     @LatentSemanticMapping.lsm_map_create_from_url(
@@ -169,7 +169,7 @@ test "LSM error values and flags" {
   let (map, _, _) = trained_map()
   let t = text_of(map.raw(), ["apple"])
   assert_eq(
-    @LatentSemanticMapping.lsm_map_add_text(map.raw(), t.raw(), 99),
+    @LatentSemanticMapping.lsm_map_add_text_status(map.raw(), t.raw(), 99),
     @LatentSemanticMapping.kLSMMapOutOfState,
   )
   t.release_now()

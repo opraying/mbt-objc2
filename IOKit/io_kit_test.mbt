@@ -59,8 +59,8 @@ test "IOReturn success and error" {
 
 ///|
 test "IOObjectRelease / IOObjectRetain on an invalid port" {
-  assert_true(@IOKit.io_object_release(100) != 0)
-  assert_true(@IOKit.io_object_retain(100) != 0)
+  assert_true(@IOKit.io_object_release_status(100) != 0)
+  assert_true(@IOKit.io_object_retain_status(100) != 0)
 }
 
 ///|
@@ -72,11 +72,11 @@ test "IOObjectGetClass out buffer matches IOObjectCopyClass" {
     return
   }
   let name = Bytes::make(128, b'\x00')
-  assert_eq(@IOKit.io_object_get_class(obj, name), 0)
+  @IOKit.io_object_get_class(obj, name)
   let cf_name = @IOKit.io_object_copy_class(obj).unwrap()
   assert_eq(until_nul(name), @CoreFoundation.cfstring_to_string(cf_name.raw()))
   assert_eq(until_nul(name), "IORegistryEntry")
-  assert_eq(@IOKit.io_object_release(obj), 0)
+  @IOKit.io_object_release(obj)
 }
 
 ///|
@@ -91,7 +91,7 @@ test "IOObjectConformsTo in-strings" {
   // in_pointer_too_long: a 1000-byte class name is rejected, not truncated.
   let long = cstr(String::make(1000, 'x'))
   assert_true(@IOKit.io_object_conforms_to(obj, long) == 0)
-  assert_eq(@IOKit.io_object_release(obj), 0)
+  @IOKit.io_object_release(obj)
 }
 
 ///|
@@ -103,9 +103,9 @@ test "IORegistryEntryFromPath / GetPath round-trip" {
     return
   }
   let out = Bytes::make(512, b'\x00')
-  assert_eq(@IOKit.io_registry_entry_get_path(obj, cstr("IOService"), out), 0)
+  @IOKit.io_registry_entry_get_path(obj, cstr("IOService"), out)
   assert_eq(until_nul(out), path)
-  assert_eq(@IOKit.io_object_release(obj), 0)
+  @IOKit.io_object_release(obj)
   // entry_path_too_long
   let bad = @IOKit.io_registry_entry_from_path(main_port, cstr(String::make(1000, 'x')))
   assert_eq(bad, 0)

@@ -83,7 +83,7 @@ test "CoreVideo skiplist default emits stub symbols" {
   inspect(out.c.contains("objc_msgSend"), content="false")
   inspect(out.c.contains("objc2_msg_send"), content="false")
   inspect(
-    out.mbt.contains("extern \"C\" fn cv_metal_texture_cache_create"),
+    out.mbt.contains("extern \"C\" fn objc2_st_cv_metal_texture_cache_create"),
     content="true",
   )
   inspect(

@@ -147,12 +147,9 @@ test "TextEncoding create / decompose and internet names" {
   assert_eq(@CoreServices.get_text_encoding_format(utf8), @CoreServices.kUnicodeUTF8Format)
   // Str255 (Pascal) output buffer.
   let name = Bytes::make(256, b'\x00')
-  assert_eq(
-    @CoreServices.tec_get_text_encoding_internet_name(
-      @CoreServices.TextEncoding(@CoreServices.kTextEncodingISOLatin1),
-      name,
-    ),
-    0,
+  @CoreServices.tec_get_text_encoding_internet_name(
+    @CoreServices.TextEncoding(@CoreServices.kTextEncodingISOLatin1),
+    name,
   )
   let len = name[0].to_int()
   let got = StringBuilder()
@@ -163,7 +160,7 @@ test "TextEncoding create / decompose and internet names" {
   // And back: Pascal "UTF-8" -> TextEncoding.
   let pname = b"\x05UTF-8"
   let out = Ref(@CoreServices.TextEncoding(0U))
-  assert_eq(@CoreServices.tec_get_text_encoding_from_internet_name(out, pname), 0)
+  @CoreServices.tec_get_text_encoding_from_internet_name(out, pname)
   assert_eq(@CoreServices.get_text_encoding_base(out.val), @CoreServices.kTextEncodingUnicodeDefault)
 }
 
@@ -175,17 +172,17 @@ test "UCCompareTextDefault orders UTF-16 text" {
   let a = utf16("apple")
   let b = utf16("banana")
   let opts = @CoreServices.kUCCollateStandardOptions
-  assert_eq(@CoreServices.uc_compare_text_default(opts, a, 5UL, b, 6UL, eq, order), 0)
+  @CoreServices.uc_compare_text_default(opts, a, 5UL, b, 6UL, eq, order)
   assert_false(eq.val)
   assert_true(order.val < 0)
-  assert_eq(@CoreServices.uc_compare_text_default(opts, b, 6UL, a, 5UL, eq, order), 0)
+  @CoreServices.uc_compare_text_default(opts, b, 6UL, a, 5UL, eq, order)
   assert_true(order.val > 0)
   // Case differs under standard options, equal with the case-insensitive mask.
   let a2 = utf16("Apple")
-  assert_eq(@CoreServices.uc_compare_text_default(opts, a, 5UL, a2, 5UL, eq, order), 0)
+  @CoreServices.uc_compare_text_default(opts, a, 5UL, a2, 5UL, eq, order)
   assert_false(eq.val)
   let ci = opts | @CoreServices.kUCCollateCaseInsensitiveMask
-  assert_eq(@CoreServices.uc_compare_text_default(ci, a, 5UL, a2, 5UL, eq, order), 0)
+  @CoreServices.uc_compare_text_default(ci, a, 5UL, a2, 5UL, eq, order)
   assert_true(eq.val)
 }
 
@@ -195,16 +192,13 @@ test "UTCDateTime: CFAbsoluteTime <-> local_secs seconds since 1904 round-trip" 
   // Seconds are local time since 1904-01-01; 2001-01-01 UTC is 3061152000 s
   // after 1904-01-01 UTC, so the result is that plus the zone offset (<= 14 h).
   let secs = Bytes::make(4, b'\x00')
-  assert_eq(@CoreServices.uc_convert_cf_absolute_time_to_seconds(0.0, secs), 0)
+  @CoreServices.uc_convert_cf_absolute_time_to_seconds(0.0, secs)
   let local_secs = le32(secs).reinterpret_as_uint().to_int64()
   assert_true((local_secs - 3061152000L).abs() <= 14L * 3600L)
   let cf = Ref(0.0)
-  assert_eq(
-    @CoreServices.uc_convert_seconds_to_cf_absolute_time(
-      le32(secs).reinterpret_as_uint() + 86400U,
-      cf,
-    ),
-    0,
+  @CoreServices.uc_convert_seconds_to_cf_absolute_time(
+    le32(secs).reinterpret_as_uint() + 86400U,
+    cf,
   )
   assert_eq(cf.val, 86400.0)
 }

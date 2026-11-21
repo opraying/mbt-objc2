@@ -18,7 +18,7 @@ fn[T] need(value : T?, what : String) -> T {
 }
 
 ///|
-fn new_event(class_ : UInt, kind : UInt, when : Double) -> @Carbon.Event {
+fn new_event(class_ : UInt, kind : UInt, when : Double) -> @Carbon.Event raise {
   need(
     @Carbon.adopt_event(
       @Carbon.create_event(
@@ -55,7 +55,7 @@ test "CreateEvent copy class kind" {
 test "CopyEventAs, event time, and retain count" {
   let ev = new_event(@Carbon.kEventClassMouse, @Carbon.kEventMouseDown, 12.5)
   assert_eq(@Carbon.get_event_time(ev), 12.5)
-  assert_eq(@Carbon.set_event_time(ev, 99.25), 0)
+  @Carbon.set_event_time(ev, 99.25)
   assert_eq(@Carbon.get_event_time(ev), 99.25)
 
   // kEventClassKeyboard = 'keyb', kEventRawKeyDown = 1
@@ -93,32 +93,30 @@ test "PostEventToQueue, IsEventInQueue, RemoveEventFromQueue" {
   let ev = new_event(@Carbon.kEventClassMouse, @Carbon.kEventMouseDown, 0.0)
   assert_false(@Carbon.is_event_in_queue(queue, ev))
   let before = @Carbon.get_num_events_in_queue(queue)
-  assert_eq(
-    @Carbon.post_event_to_queue(
-      queue,
-      ev,
-      @Carbon.kEventPriorityStandard.reinterpret_as_int(),
-    ),
-    0,
+  @Carbon.post_event_to_queue(
+    queue,
+    ev,
+    @Carbon.kEventPriorityStandard.reinterpret_as_int(),
   )
   assert_true(@Carbon.is_event_in_queue(queue, ev))
   assert_eq(@Carbon.get_num_events_in_queue(queue), before + 1UL)
-  assert_eq(@Carbon.remove_event_from_queue(queue, ev), 0)
+  @Carbon.remove_event_from_queue(queue, ev)
   assert_false(@Carbon.is_event_in_queue(queue, ev))
   assert_eq(@Carbon.get_num_events_in_queue(queue), before)
-  assert_eq(
-    @Carbon.remove_event_from_queue(queue, ev),
-    @Carbon.eventNotInQueueErr,
-  )
+  // A failing status raises StatusError carrying the OSStatus.
+  let code = try {
+    @Carbon.remove_event_from_queue(queue, ev)
+    0
+  } catch {
+    StatusError(_, c) => c
+  }
+  assert_eq(code, @Carbon.eventNotInQueueErr)
   @Carbon.release_event(ev)
 }
 
 ///|
 test "GetThemeMetric writes SInt32 out-param" {
-  let (status, metric) = @Carbon.get_theme_metric(
-    @Carbon.kThemeMetricCheckBoxWidth,
-  )
-  assert_eq(status, 0)
+  let metric = @Carbon.get_theme_metric(@Carbon.kThemeMetricCheckBoxWidth)
   assert_true(metric > 0 && metric < 64)
 }
 

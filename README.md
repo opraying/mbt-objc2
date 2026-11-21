@@ -46,6 +46,12 @@ moon run examples/hello --target native
 - CF-style functions on a framework's own opaque types also have method
   forms: `@CoreGraphics.cg_context_fill_rect(Some(ctx), r)` is
   `ctx.fill_rect(r)`, `cg_image_get_width(Some(img))` is `img.width()`.
+- Status-returning C functions (`OSStatus`, `CVReturn`, `IOReturn`,
+  `kern_return_t`, `CGError`, `CGLError`) raise
+  `@Objc2Runtime.StatusError` (code + platform message, e.g.
+  `OSStatus -25300: The specified item could not be found in the
+  keychain.`); `name_status(…)` returns the raw code. `CFErrorRef *`
+  out-parameters raise `CocoaError::Failed(NSError)`.
 - `CFRetained[T]` implements `Eq` / `Hash` / `Show` (CFEqual / CFHash /
   CFCopyDescription); typed Foundation collections have `iter()`, `arr[i]`
   and (dictionaries) `iter2()`.
