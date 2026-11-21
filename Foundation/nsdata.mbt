@@ -8,16 +8,19 @@ pub fn NSData::from_bytes(bytes : Bytes) -> NSData? {
 }
 
 ///|
+/// New mutable data holding a copy of `bytes`. `None` only if allocation fails.
 pub fn NSMutableData::from_bytes(bytes : Bytes) -> NSMutableData? {
   NSMutableData::data_with_bytes_length(bytes, bytes.length().to_uint64())
 }
 
 ///|
+/// Length in bytes (`length`).
 pub fn NSData::len(self : NSData) -> Int64 {
   self.length().reinterpret_as_int64()
 }
 
 ///|
+/// `true` when the data has no bytes.
 pub fn NSData::is_empty(self : NSData) -> Bool {
   self.len() == 0L
 }

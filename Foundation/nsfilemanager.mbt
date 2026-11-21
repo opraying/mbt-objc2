@@ -3,6 +3,7 @@
 /// (the generated method already returns `(exists, is_dir)`).
 
 ///|
+/// The shared file manager (`defaultManager`).
 pub fn NSFileManager::default() -> NSFileManager? {
   NSFileManager::default_manager()
 }

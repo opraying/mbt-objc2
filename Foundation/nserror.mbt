@@ -15,6 +15,7 @@ pub fn NSError::from_runtime(err : @Objc2Runtime.NSError) -> NSError {
 }
 
 ///|
+/// Error domain as a MoonBit `String` (empty when nil).
 pub fn NSError::domain_str(self : NSError) -> String {
   match self.domain() {
     Some(d) => NSString::from_object(d.as_object()).to_str()
@@ -23,6 +24,7 @@ pub fn NSError::domain_str(self : NSError) -> String {
 }
 
 ///|
+/// `localizedDescription` as a MoonBit `String` (empty when nil).
 pub fn NSError::localized_description_str(self : NSError) -> String {
   match self.localized_description() {
     Some(s) => s.to_str()

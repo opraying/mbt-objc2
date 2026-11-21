@@ -38,6 +38,7 @@ pub fn NSString::len_utf16(self : NSString) -> Int64 {
 }
 
 ///|
+/// `true` for the empty string.
 pub fn NSString::is_empty(self : NSString) -> Bool {
   self.len() == 0L
 }
@@ -68,6 +69,7 @@ pub fn NSString::lowercase(self : NSString) -> NSString? {
 }
 
 ///|
+/// New mutable string decoded from UTF-8 `utf8` (interior NULs kept). `None` when `utf8` is not valid UTF-8.
 pub fn NSMutableString::from_str(utf8 : Bytes) -> NSMutableString? {
   match NSString::from_str(utf8) {
     None => None
@@ -89,11 +91,13 @@ pub fn NSString::to_str(self : NSString) -> String {
 }
 
 ///|
+/// New mutable string with the contents of `s` (`stringWithString:`).
 pub fn NSMutableString::of(s : String) -> NSMutableString? {
   NSMutableString::string_with_string(s)
 }
 
 ///|
+/// Contents as a MoonBit `String`.
 pub fn NSMutableString::to_str(self : NSMutableString) -> String {
   self.as_nsstring().to_str()
 }

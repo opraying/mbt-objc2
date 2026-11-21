@@ -39,6 +39,7 @@ pub fn NSURL::dir_path(path : String) -> NSURL? {
 }
 
 ///|
+/// The URL's path as a MoonBit `String` (`path`), or `None`.
 pub fn NSURL::path_str(self : NSURL) -> String? {
   match self.path() {
     Some(s) => Some(s.to_str())
@@ -47,6 +48,7 @@ pub fn NSURL::path_str(self : NSURL) -> String? {
 }
 
 ///|
+/// The absolute URL string (`absoluteString`), or `None`.
 pub fn NSURL::absolute_str(self : NSURL) -> String? {
   match self.absolute_string() {
     Some(s) => Some(s.to_str())

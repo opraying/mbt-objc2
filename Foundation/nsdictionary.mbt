@@ -4,11 +4,13 @@
 /// `setObject:forKey:` on `NSMutableDictionary`.
 
 ///|
+/// Number of entries (`count`).
 pub fn NSDictionary::len(self : NSDictionary) -> Int64 {
   self.count().reinterpret_as_int64()
 }
 
 ///|
+/// `true` when the dictionary has no entries.
 pub fn NSDictionary::is_empty(self : NSDictionary) -> Bool {
   self.len() == 0L
 }
@@ -119,6 +121,7 @@ pub fn[V : @Objc2Runtime.ObjCObject] NSDictionary::get_str(
 }
 
 ///|
+/// Sets `key` to `val` (`setObject:forKey:`; the key is copied, as in Objective-C).
 pub fn[K : @Objc2Runtime.ObjCObject, V : @Objc2Runtime.ObjCObject] NSMutableDictionary::put_obj(
   self : NSMutableDictionary,
   key : K,
@@ -138,6 +141,7 @@ pub struct NSDictionaryOf[K, V] {
 }
 
 ///|
+/// Typed view of `dict`. No copy and no entry check: the caller asserts every key is a `K` and every value a `V`.
 pub fn[K, V] NSDictionaryOf::from_nsdictionary(
   dict : NSDictionary,
 ) -> NSDictionaryOf[K, V] {
@@ -145,6 +149,7 @@ pub fn[K, V] NSDictionaryOf::from_nsdictionary(
 }
 
 ///|
+/// The untyped `NSDictionary` behind this view (no copy).
 pub fn[K, V] NSDictionaryOf::as_nsdictionary(
   self : NSDictionaryOf[K, V],
 ) -> NSDictionary {
@@ -297,6 +302,7 @@ pub struct NSMutableDictionaryOf[K, V] {
 }
 
 ///|
+/// Typed view of `dict`. No copy and no entry check: the caller asserts every key is a `K` and every value a `V`.
 pub fn[K, V] NSMutableDictionaryOf::from_nsmutabledictionary(
   dict : NSMutableDictionary,
 ) -> NSMutableDictionaryOf[K, V] {
@@ -304,6 +310,7 @@ pub fn[K, V] NSMutableDictionaryOf::from_nsmutabledictionary(
 }
 
 ///|
+/// The untyped `NSMutableDictionary` behind this view (no copy).
 pub fn[K, V] NSMutableDictionaryOf::as_nsmutabledictionary(
   self : NSMutableDictionaryOf[K, V],
 ) -> NSMutableDictionary {
@@ -311,6 +318,7 @@ pub fn[K, V] NSMutableDictionaryOf::as_nsmutabledictionary(
 }
 
 ///|
+/// The same dictionary as an untyped `NSDictionary` (no copy).
 pub fn[K, V] NSMutableDictionaryOf::as_nsdictionary(
   self : NSMutableDictionaryOf[K, V],
 ) -> NSDictionary {
@@ -318,6 +326,7 @@ pub fn[K, V] NSMutableDictionaryOf::as_nsdictionary(
 }
 
 ///|
+/// Immutable typed view of the same dictionary (no copy; later mutations are visible through it).
 pub fn[K, V] NSMutableDictionaryOf::as_nsdictionary_of(
   self : NSMutableDictionaryOf[K, V],
 ) -> NSDictionaryOf[K, V] {
@@ -400,6 +409,7 @@ pub fn[K : @Objc2Runtime.ObjCObject, V : @Objc2Runtime.ObjCObject] NSMutableDict
 }
 
 ///|
+/// Number of entries (`count`).
 pub fn[K, V] NSMutableDictionaryOf::len(
   self : NSMutableDictionaryOf[K, V],
 ) -> Int {
@@ -407,6 +417,7 @@ pub fn[K, V] NSMutableDictionaryOf::len(
 }
 
 ///|
+/// `true` when the dictionary has no entries.
 pub fn[K, V] NSMutableDictionaryOf::is_empty(
   self : NSMutableDictionaryOf[K, V],
 ) -> Bool {
@@ -415,6 +426,7 @@ pub fn[K, V] NSMutableDictionaryOf::is_empty(
 
 ///|
 #alias("_[_]")
+/// Value for `key` (`objectForKey:`), or `None` when absent.
 pub fn[K : @Objc2Runtime.ObjCObject, V : @Objc2Runtime.ObjCObject] NSMutableDictionaryOf::get(
   self : NSMutableDictionaryOf[K, V],
   key : K,

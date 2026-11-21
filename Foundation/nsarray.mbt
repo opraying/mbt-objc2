@@ -3,11 +3,13 @@
 /// `initWithObjects:count:` is skipped (`r^@`); we build via `NSMutableArray`.
 
 ///|
+/// Number of elements (`count`).
 pub fn NSArray::len(self : NSArray) -> Int64 {
   self.count().reinterpret_as_int64()
 }
 
 ///|
+/// `true` when the array has no elements.
 pub fn NSArray::is_empty(self : NSArray) -> Bool {
   self.len() == 0L
 }
@@ -48,6 +50,7 @@ pub fn NSArray::to_objects(self : NSArray) -> Array[NSObject] {
 }
 
 ///|
+/// New mutable array holding `objs` in order. `None` only if allocation fails.
 pub fn NSMutableArray::from_objects(objs : Array[NSObject]) -> NSMutableArray? {
   match NSMutableArray::array() {
     None => None
@@ -108,6 +111,7 @@ pub fn[T : @Objc2Runtime.ObjCObject] NSArray::to_array(
 }
 
 ///|
+/// Calls `f(element, index)` for each element in order.
 pub fn NSArray::each(self : NSArray, f : (NSObject, Int) -> Unit) -> Unit {
   let n = self.len().to_int()
   let mut i = 0
@@ -129,6 +133,7 @@ pub fn NSArray::iter(self : NSArray) -> Iter[NSObject] {
 }
 
 ///|
+/// New mutable array holding `items` in order (each upcast to `NSObject`).
 pub fn[T : @Objc2Runtime.ObjCObject] NSMutableArray::of(
   items : Array[T],
 ) -> NSMutableArray {
@@ -143,6 +148,7 @@ pub fn[T : @Objc2Runtime.ObjCObject] NSMutableArray::of(
 }
 
 ///|
+/// Appends `item` (`addObject:`).
 pub fn[T : @Objc2Runtime.ObjCObject] NSMutableArray::push_obj(
   self : NSMutableArray,
   item : T,
@@ -162,11 +168,13 @@ pub struct NSArrayOf[T] {
 }
 
 ///|
+/// Typed view of `arr`. No copy and no element check: the caller asserts every element is a `T`.
 pub fn[T] NSArrayOf::from_nsarray(arr : NSArray) -> NSArrayOf[T] {
   { raw: arr }
 }
 
 ///|
+/// The untyped `NSArray` behind this view (no copy).
 pub fn[T] NSArrayOf::as_nsarray(self : NSArrayOf[T]) -> NSArray {
   self.raw
 }
@@ -338,6 +346,7 @@ pub struct NSMutableArrayOf[T] {
 }
 
 ///|
+/// Typed view of `arr`. No copy and no element check: the caller asserts every element is a `T`.
 pub fn[T] NSMutableArrayOf::from_nsmutablearray(
   arr : NSMutableArray,
 ) -> NSMutableArrayOf[T] {
@@ -345,6 +354,7 @@ pub fn[T] NSMutableArrayOf::from_nsmutablearray(
 }
 
 ///|
+/// The untyped `NSMutableArray` behind this view (no copy).
 pub fn[T] NSMutableArrayOf::as_nsmutablearray(
   self : NSMutableArrayOf[T],
 ) -> NSMutableArray {
@@ -358,6 +368,7 @@ pub fn[T] NSMutableArrayOf::as_nsarray(self : NSMutableArrayOf[T]) -> NSArray {
 }
 
 ///|
+/// Immutable typed view of the same array (no copy; later mutations are visible through it).
 pub fn[T] NSMutableArrayOf::as_nsarray_of(
   self : NSMutableArrayOf[T],
 ) -> NSArrayOf[T] {
@@ -432,17 +443,20 @@ pub fn[T : @Objc2Runtime.ObjCObject] NSMutableArrayOf::from_array(
 }
 
 ///|
+/// Number of elements (`count`).
 pub fn[T] NSMutableArrayOf::len(self : NSMutableArrayOf[T]) -> Int {
   self.raw.as_nsarray().len().to_int()
 }
 
 ///|
+/// `true` when the array has no elements.
 pub fn[T] NSMutableArrayOf::is_empty(self : NSMutableArrayOf[T]) -> Bool {
   self.raw.as_nsarray().is_empty()
 }
 
 ///|
 #alias("_[_]")
+/// Element at `index`, or `None` when `index` is out of range.
 pub fn[T : @Objc2Runtime.ObjCObject] NSMutableArrayOf::get(
   self : NSMutableArrayOf[T],
   index : Int,
@@ -452,6 +466,7 @@ pub fn[T : @Objc2Runtime.ObjCObject] NSMutableArrayOf::get(
 
 ///|
 #alias("_[_]=_")
+/// Replaces the element at `index` (`replaceObjectAtIndex:withObject:`).
 pub fn[T : @Objc2Runtime.ObjCObject] NSMutableArrayOf::set(
   self : NSMutableArrayOf[T],
   index : Int,

@@ -19,11 +19,13 @@ pub struct NSOrderedSetOf[T] {
 }
 
 ///|
+/// Typed view of `s`. No copy and no element check: the caller asserts every element is a `T`.
 pub fn[T] NSOrderedSetOf::from_nsorderedset(s : NSOrderedSet) -> NSOrderedSetOf[T] {
   { raw: s }
 }
 
 ///|
+/// The untyped `NSOrderedSet` behind this view (no copy).
 pub fn[T] NSOrderedSetOf::as_nsorderedset(self : NSOrderedSetOf[T]) -> NSOrderedSet {
   self.raw
 }
@@ -103,11 +105,13 @@ pub fn[T] NSOrderedSetOf::count(self : NSOrderedSetOf[T]) -> UInt64 {
 }
 
 ///|
+/// Number of elements (`count`).
 pub fn[T] NSOrderedSetOf::len(self : NSOrderedSetOf[T]) -> Int {
   self.raw.count().to_int()
 }
 
 ///|
+/// `true` when the set has no elements.
 pub fn[T] NSOrderedSetOf::is_empty(self : NSOrderedSetOf[T]) -> Bool {
   self.raw.count() == 0UL
 }

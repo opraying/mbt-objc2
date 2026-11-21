@@ -12,6 +12,7 @@ pub(all) struct NSRange {
 }
 
 ///|
+/// Range starting at `location` spanning `length` elements.
 pub fn NSRange::new(location : UInt64, length : UInt64) -> NSRange {
   { location, length }
 }
@@ -51,6 +52,7 @@ pub fn NSRange::contains(self : NSRange, index : UInt64) -> Bool {
 }
 
 ///|
+/// `true` when `length` is zero.
 pub fn NSRange::is_empty(self : NSRange) -> Bool {
   self.length == 0UL
 }
@@ -66,6 +68,7 @@ pub(all) struct NSEdgeInsets {
 }
 
 ///|
+/// Insets in `top, left, bottom, right` order (as `NSEdgeInsetsMake`).
 pub fn NSEdgeInsets::new(top : Double, left : Double, bottom : Double, right : Double) -> NSEdgeInsets {
   { top, left, bottom, right }
 }
@@ -105,6 +108,7 @@ pub(all) struct NSOperatingSystemVersion {
 }
 
 ///|
+/// Version `major.minor.patch`.
 pub fn NSOperatingSystemVersion::new(
   major_version : Int64,
   minor_version : Int64,

@@ -12,6 +12,7 @@
 ///   traits, generics (`NSArray<T>`), macros (`ns_string!`), Send/Sync
 ///   (`user_defaults.rs`), util pointer casts, value.rs generic Encode.
 pub using @Objc2Runtime { type Object, type NullableObject, type Class, type Sel }
+/// Re-export of `@CoreFoundation.CFType` so Foundation users can name CF values without importing CoreFoundation.
 pub using @CoreFoundation { type CFType }
 
 ///|

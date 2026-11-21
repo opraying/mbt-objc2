@@ -2,16 +2,19 @@
 /// Handwritten NSSet entry points (objc2 `set.rs`).
 
 ///|
+/// Number of elements (`count`).
 pub fn NSSet::len(self : NSSet) -> Int64 {
   self.count().reinterpret_as_int64()
 }
 
 ///|
+/// `true` when the set has no elements.
 pub fn NSSet::is_empty(self : NSSet) -> Bool {
   self.len() == 0L
 }
 
 ///|
+/// New set holding `objs` (duplicates by `isEqual:` collapse). `None` only if allocation fails.
 pub fn NSSet::from_objects(objs : Array[NSObject]) -> NSSet? {
   match NSMutableSet::from_objects(objs) {
     None => None
@@ -27,6 +30,7 @@ pub fn NSSet::iter(self : NSSet) -> Iter[NSObject] {
 }
 
 ///|
+/// New mutable set holding `objs` (duplicates by `isEqual:` collapse). `None` only if allocation fails.
 pub fn NSMutableSet::from_objects(objs : Array[NSObject]) -> NSMutableSet? {
   match NSMutableSet::set() {
     None => None
@@ -47,11 +51,13 @@ pub struct NSSetOf[T] {
 }
 
 ///|
+/// Typed view of `s`. No copy and no element check: the caller asserts every element is a `T`.
 pub fn[T] NSSetOf::from_nsset(s : NSSet) -> NSSetOf[T] {
   { raw: s }
 }
 
 ///|
+/// The untyped `NSSet` behind this view (no copy).
 pub fn[T] NSSetOf::as_nsset(self : NSSetOf[T]) -> NSSet {
   self.raw
 }
@@ -124,16 +130,19 @@ pub fn[T : @Objc2Runtime.ObjCObject] NSSetOf::from_array(
 }
 
 ///|
+/// Number of elements (`count`).
 pub fn[T] NSSetOf::len(self : NSSetOf[T]) -> Int {
   self.raw.len().to_int()
 }
 
 ///|
+/// `true` when the set has no elements.
 pub fn[T] NSSetOf::is_empty(self : NSSetOf[T]) -> Bool {
   self.raw.is_empty()
 }
 
 ///|
+/// `true` when the set holds an element equal (`isEqual:`) to `item`.
 pub fn[T : @Objc2Runtime.ObjCObject] NSSetOf::contains(
   self : NSSetOf[T],
   item : T,
@@ -142,6 +151,7 @@ pub fn[T : @Objc2Runtime.ObjCObject] NSSetOf::contains(
 }
 
 ///|
+/// The elements in unspecified order (`allObjects`).
 pub fn[T : @Objc2Runtime.ObjCObject] NSSetOf::to_array(
   self : NSSetOf[T],
 ) -> Array[T] {
@@ -225,6 +235,7 @@ pub struct NSMutableSetOf[T] {
 }
 
 ///|
+/// Typed view of `s`. No copy and no element check: the caller asserts every element is a `T`.
 pub fn[T] NSMutableSetOf::from_nsmutableset(
   s : NSMutableSet,
 ) -> NSMutableSetOf[T] {
@@ -232,6 +243,7 @@ pub fn[T] NSMutableSetOf::from_nsmutableset(
 }
 
 ///|
+/// The untyped `NSMutableSet` behind this view (no copy).
 pub fn[T] NSMutableSetOf::as_nsmutableset(
   self : NSMutableSetOf[T],
 ) -> NSMutableSet {
@@ -239,11 +251,13 @@ pub fn[T] NSMutableSetOf::as_nsmutableset(
 }
 
 ///|
+/// The same set as an untyped `NSSet` (no copy).
 pub fn[T] NSMutableSetOf::as_nsset(self : NSMutableSetOf[T]) -> NSSet {
   self.raw.as_nsset()
 }
 
 ///|
+/// Immutable typed view of the same set (no copy; later mutations are visible through it).
 pub fn[T] NSMutableSetOf::as_nsset_of(self : NSMutableSetOf[T]) -> NSSetOf[T] {
   { raw: self.raw.as_nsset() }
 }
@@ -316,16 +330,19 @@ pub fn[T : @Objc2Runtime.ObjCObject] NSMutableSetOf::from_array(
 }
 
 ///|
+/// Number of elements (`count`).
 pub fn[T] NSMutableSetOf::len(self : NSMutableSetOf[T]) -> Int {
   self.raw.as_nsset().len().to_int()
 }
 
 ///|
+/// `true` when the set has no elements.
 pub fn[T] NSMutableSetOf::is_empty(self : NSMutableSetOf[T]) -> Bool {
   self.raw.as_nsset().is_empty()
 }
 
 ///|
+/// `true` when the set holds an element equal (`isEqual:`) to `item`.
 pub fn[T : @Objc2Runtime.ObjCObject] NSMutableSetOf::contains(
   self : NSMutableSetOf[T],
   item : T,
@@ -334,6 +351,7 @@ pub fn[T : @Objc2Runtime.ObjCObject] NSMutableSetOf::contains(
 }
 
 ///|
+/// Adds `item` (`addObject:`; no-op when an equal element is present).
 pub fn[T : @Objc2Runtime.ObjCObject] NSMutableSetOf::insert(
   self : NSMutableSetOf[T],
   item : T,
@@ -342,6 +360,7 @@ pub fn[T : @Objc2Runtime.ObjCObject] NSMutableSetOf::insert(
 }
 
 ///|
+/// Removes the element equal to `item`, if any (`removeObject:`).
 pub fn[T : @Objc2Runtime.ObjCObject] NSMutableSetOf::remove(
   self : NSMutableSetOf[T],
   item : T,
@@ -350,11 +369,13 @@ pub fn[T : @Objc2Runtime.ObjCObject] NSMutableSetOf::remove(
 }
 
 ///|
+/// Removes every element (`removeAllObjects`).
 pub fn[T] NSMutableSetOf::clear(self : NSMutableSetOf[T]) -> Unit {
   self.raw.remove_all_objects()
 }
 
 ///|
+/// The elements in unspecified order (`allObjects`).
 pub fn[T : @Objc2Runtime.ObjCObject] NSMutableSetOf::to_array(
   self : NSMutableSetOf[T],
 ) -> Array[T] {

@@ -2,11 +2,13 @@
 /// `NSRange` itself is defined in `values.mbt` (`NSRange.h`).
 
 ///|
+/// Boxes `r` (`valueWithRange:`).
 pub fn NSValue::from_range(r : NSRange) -> NSValue? {
   NSValue::value_with_range(r)
 }
 
 ///|
+/// The boxed `NSRange` (`rangeValue`).
 pub fn NSValue::range(self : NSValue) -> NSRange {
   self.range_value()
 }
