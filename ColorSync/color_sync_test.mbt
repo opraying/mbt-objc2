@@ -19,9 +19,7 @@ fn named(name : @CoreFoundation.CFType?) -> @Objc2Runtime.CFRetained[
   @ColorSync.ColorSyncProfile,
 ] {
   need(
-    @ColorSync.adopt_colorsyncprofile_retained(
-      @ColorSync.color_sync_profile_create_with_name(need(name, "profile name")),
-    ),
+    @ColorSync.color_sync_profile_create_with_name(need(name, "profile name")),
     "ColorSyncProfileCreateWithName",
   )
 }
@@ -39,9 +37,7 @@ test "ColorSync sRGB profile" {
 ///|
 test "ColorSync mutable profile" {
   let prof = need(
-    @ColorSync.adopt_colorsyncmutableprofile_retained(
-      @ColorSync.color_sync_profile_create_mutable(),
-    ),
+    @ColorSync.color_sync_profile_create_mutable(),
     "mutable",
   )
   assert_true(@ColorSync.color_sync_profile_get_type_id() > 0UL)
@@ -81,9 +77,7 @@ test "ColorSyncProfileCopyData -> ColorSyncProfileCreate round-trip" {
   let data = need(@ColorSync.color_sync_profile_copy_data(srgb.raw()), "data")
   assert_true(@CoreFoundation.cf_data_length(data.raw()) > 128L)
   let back = need(
-    @ColorSync.adopt_colorsyncprofile_retained(
-      @ColorSync.color_sync_profile_create(data.raw()),
-    ),
+    @ColorSync.color_sync_profile_create(data.raw()),
     "ColorSyncProfileCreate",
   )
   assert_eq(
@@ -95,19 +89,14 @@ test "ColorSyncProfileCopyData -> ColorSyncProfileCreate round-trip" {
   assert_true(@CoreFoundation.cf_equal(a.raw(), b.raw()))
   // Garbage bytes are not a profile.
   let junk = need(@CoreFoundation.cf_data_from_bytes(b"not an icc profile"), "junk")
-  assert_true(
-    @ColorSync.adopt_colorsyncprofile(@ColorSync.color_sync_profile_create(junk.raw()))
-    is None,
-  )
+  assert_true(@ColorSync.color_sync_profile_create(junk.raw()) is None)
 }
 
 ///|
 test "mutable profile copy: set, copy, contains, and remove a tag" {
   let srgb = named(@ColorSync.k_color_sync_srgb_profile())
   let m = need(
-    @ColorSync.adopt_colorsyncmutableprofile_retained(
-      @ColorSync.color_sync_profile_create_mutable_copy(srgb.raw()),
-    ),
+    @ColorSync.color_sync_profile_create_mutable_copy(srgb.raw()),
     "mutable copy",
   )
   let as_profile = @ColorSync.ColorSyncProfile::from_cftype(m.raw().as_cftype())
@@ -160,9 +149,7 @@ test "ColorSyncTransformCreate keeps its profile sequence" {
   )
   let seq = need(@CoreFoundation.cf_array_from_values([src.raw(), dst.raw()]), "seq")
   let xf = need(
-    @ColorSync.adopt_colorsynctransform_retained(
-      @ColorSync.color_sync_transform_create(Some(seq.raw()), None),
-    ),
+    @ColorSync.color_sync_transform_create(Some(seq.raw()), None),
     "ColorSyncTransformCreate",
   )
   assert_eq(

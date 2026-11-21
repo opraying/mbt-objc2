@@ -62,19 +62,15 @@ test "MACaptionAppearance read-only queries and behavior out-param" {
     None,
   )
   assert_true(edge.0 >= 0L && edge.0 <= 5L)
-  let color = @CoreGraphics.adopt_cgcolor(
-    @MediaAccessibility.ma_caption_appearance_copy_foreground_color(
-      user,
-      None,
-    ),
+  let color = @MediaAccessibility.ma_caption_appearance_copy_foreground_color(
+    user,
+    None,
   )
   assert_true(color is Some(_))
-  let font = @CoreText.adopt_ctfontdescriptor(
-    @MediaAccessibility.ma_caption_appearance_copy_font_descriptor_for_style(
-      user,
-      None,
-      @MediaAccessibility.kMACaptionAppearanceFontStyleDefault,
-    ),
+  let font = @MediaAccessibility.ma_caption_appearance_copy_font_descriptor_for_style(
+    user,
+    None,
+    @MediaAccessibility.kMACaptionAppearanceFontStyleDefault,
   )
   assert_true(font is Some(_))
 }

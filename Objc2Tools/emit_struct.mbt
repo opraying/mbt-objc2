@@ -730,15 +730,16 @@ fn mixed_default_names(tags : String, n : Int) -> Array[String] {
 }
 
 ///|
-/// Mixed integer structs and homogeneous aggregates exceeding ARM64 register
-/// limits (>4 doubles HFA, >2 int64_t = >16 bytes) are passed as structs in C
-/// rather than flattened scalars; pack before the Apple call.
+/// Mixed integer structs and homogeneous aggregates exceeding 16 bytes
+/// (>2 doubles, >2 int64_t) are passed as structs in C rather than flattened
+/// scalars; pack before the Apple call so both ARM64 (HFA) and x86_64
+/// (System V AMD64 MEMORY class for >16B structs like `CGRect`) match ABI.
 fn struct_needs_pack(split : SplitStruct) -> Bool {
   if split_uses_simd(split) || split_has_converted_lanes(split) {
     return true
   }
   match split_uniform_c_ty(split) {
-    Some("double") => split.fields.length() > 4
+    Some("double") => split.fields.length() > 2
     Some("int64_t") => split.fields.length() > 2
     _ => true
   }

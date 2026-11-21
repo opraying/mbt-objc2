@@ -4047,7 +4047,6 @@ static void objc2_dispatch_hop(int32_t kind, struct objc2_mbt_block *block,
 }
 
 static void objc2_block_main_invoke_void(struct objc2_mbt_block *block) {
-  OBJC2_GIL_HOLD_SCOPE;
   if (block == NULL || block->call == NULL || block->closure == NULL) {
     return;
   }
@@ -4060,7 +4059,6 @@ static void objc2_block_main_invoke_void(struct objc2_mbt_block *block) {
 
 static void objc2_block_main_invoke_bool(struct objc2_mbt_block *block,
                                          BOOL v) {
-  OBJC2_GIL_HOLD_SCOPE;
   if (block == NULL || block->call == NULL || block->closure == NULL) {
     return;
   }
@@ -4073,7 +4071,6 @@ static void objc2_block_main_invoke_bool(struct objc2_mbt_block *block,
 
 static void objc2_block_main_invoke_i64(struct objc2_mbt_block *block,
                                         NSInteger v) {
-  OBJC2_GIL_HOLD_SCOPE;
   if (block == NULL || block->call == NULL || block->closure == NULL) {
     return;
   }
@@ -4085,7 +4082,6 @@ static void objc2_block_main_invoke_i64(struct objc2_mbt_block *block,
 }
 
 static void objc2_block_main_invoke_id(struct objc2_mbt_block *block, id a) {
-  OBJC2_GIL_HOLD_SCOPE;
   if (block == NULL || block->call == NULL || block->closure == NULL) {
     return;
   }
@@ -4098,7 +4094,6 @@ static void objc2_block_main_invoke_id(struct objc2_mbt_block *block, id a) {
 
 static void objc2_block_main_invoke_id_id(struct objc2_mbt_block *block, id a,
                                           id b) {
-  OBJC2_GIL_HOLD_SCOPE;
   if (block == NULL || block->call == NULL || block->closure == NULL) {
     return;
   }
@@ -4111,7 +4106,6 @@ static void objc2_block_main_invoke_id_id(struct objc2_mbt_block *block, id a,
 
 static void objc2_block_main_invoke_id_id_id(struct objc2_mbt_block *block,
                                              id a, id b, id c) {
-  OBJC2_GIL_HOLD_SCOPE;
   if (block == NULL || block->call == NULL || block->closure == NULL) {
     return;
   }
@@ -4124,7 +4118,6 @@ static void objc2_block_main_invoke_id_id_id(struct objc2_mbt_block *block,
 
 static void objc2_block_main_invoke_bool_id(struct objc2_mbt_block *block,
                                             BOOL ok, id err) {
-  OBJC2_GIL_HOLD_SCOPE;
   if (block == NULL || block->call == NULL || block->closure == NULL) {
     return;
   }
@@ -4137,7 +4130,6 @@ static void objc2_block_main_invoke_bool_id(struct objc2_mbt_block *block,
 
 static void objc2_block_main_invoke_id_bool(struct objc2_mbt_block *block,
                                             id arg, BOOL flag) {
-  OBJC2_GIL_HOLD_SCOPE;
   if (block == NULL || block->call == NULL || block->closure == NULL) {
     return;
   }
@@ -4151,7 +4143,6 @@ static void objc2_block_main_invoke_id_bool(struct objc2_mbt_block *block,
 
 static void objc2_block_main_invoke_i64_id(struct objc2_mbt_block *block,
                                            NSInteger v, id obj) {
-  OBJC2_GIL_HOLD_SCOPE;
   if (block == NULL || block->call == NULL || block->closure == NULL) {
     return;
   }

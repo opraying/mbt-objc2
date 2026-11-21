@@ -29,9 +29,7 @@ test "CTTypesetter invalid indices" {
   )
   assert_eq(@CoreFoundation.cf_attributed_string_get_length(attr.raw()), 3L)
   let ts = need(
-    @CoreText.adopt_cttypesetter_retained(
-      @CoreText.ct_typesetter_create_with_attributed_string(attr.raw()),
-    ),
+    @CoreText.ct_typesetter_create_with_attributed_string(attr.raw()),
     "typesetter",
   )
   ignore(
@@ -54,9 +52,7 @@ test "CTTypesetter invalid indices" {
 test "CTLine from attributed string" {
   let attr = need(@CoreFoundation.cf_attributed_string_from_str(b"A"), "attr")
   let line = need(
-    @CoreText.adopt_ctline_retained(
-      @CoreText.ct_line_create_with_attributed_string(attr.raw()),
-    ),
+    @CoreText.ct_line_create_with_attributed_string(attr.raw()),
     "line",
   )
   assert_true(@CoreText.ct_line_get_glyph_count(line.raw()) > 0L)
@@ -113,9 +109,7 @@ test "CTLine string range, typographic bounds, carets, and CTRun inspection" {
     "attr_str",
   )
   let line : @Objc2Runtime.CFRetained[@CoreText.CTLine] = need(
-    @Objc2Runtime.CFRetained::adopt(
-      @CoreText.ct_line_create_with_attributed_string(attr_str.raw()),
-    ),
+    @CoreText.ct_line_create_with_attributed_string(attr_str.raw()),
     "CTLine",
   )
 

@@ -26,7 +26,7 @@ fn le_u32(b : Bytes) -> Int {
 ///|
 test "HIShape empty create copy" {
   let empty = need(
-    @ApplicationServices.adopt_hishape_retained(@ApplicationServices.hi_shape_create_empty()),
+    @ApplicationServices.hi_shape_create_empty(),
     "HIShapeCreateEmpty",
   )
   assert_true(@ApplicationServices.hi_shape_is_empty(empty.raw()))
@@ -35,14 +35,12 @@ test "HIShape empty create copy" {
     @ApplicationServices.hi_shape_get_type_id(),
   )
   let copy = need(
-    @ApplicationServices.adopt_hishape_retained(@ApplicationServices.hi_shape_create_copy(empty.raw())),
+    @ApplicationServices.hi_shape_create_copy(empty.raw()),
     "HIShapeCreateCopy",
   )
   assert_true(@ApplicationServices.hi_shape_is_empty(copy.raw()))
   let union = need(
-    @ApplicationServices.adopt_hishape_retained(
-      @ApplicationServices.hi_shape_create_union(empty.raw(), copy.raw()),
-    ),
+    @ApplicationServices.hi_shape_create_union(empty.raw(), copy.raw()),
     "HIShapeCreateUnion",
   )
   assert_true(@ApplicationServices.hi_shape_is_empty(union.raw()))
@@ -94,11 +92,9 @@ test "PMPrintSettings data representation round-trip" {
     ok,
   )
   let data = need(
-    @Objc2Runtime.CFRetained::adopt(
-      @ApplicationServices.pm_print_settings_create_data_representation(
-        settings,
-        @ApplicationServices.PMDataFormat::xml_default(),
-      ),
+    @ApplicationServices.pm_print_settings_create_data_representation(
+      settings,
+      @ApplicationServices.PMDataFormat::xml_default(),
     ),
     "PMPrintSettingsCreateDataRepresentation",
   )
@@ -150,69 +146,55 @@ test "PMPageFormat scale and orientation" {
 ///|
 test "AXTextMarker and AXTextMarkerRange from bytes" {
   let start = need(
-    @ApplicationServices.adopt_axtextmarker(
-      @ApplicationServices.ax_text_marker_create(
-        @CoreFoundation.cf_null(),
-        b"hello",
-        5L,
-      ),
+    @ApplicationServices.ax_text_marker_create(
+      @CoreFoundation.cf_null(),
+      b"hello",
+      5L,
     ),
     "AXTextMarkerCreate",
   )
-  assert_eq(@ApplicationServices.ax_text_marker_get_length(start), 5L)
+  assert_eq(@ApplicationServices.ax_text_marker_get_length(start.raw()), 5L)
   let end_ = need(
-    @ApplicationServices.adopt_axtextmarker(
-      @ApplicationServices.ax_text_marker_create(
-        @CoreFoundation.cf_null(),
-        b"world!!",
-        7L,
-      ),
+    @ApplicationServices.ax_text_marker_create(
+      @CoreFoundation.cf_null(),
+      b"world!!",
+      7L,
     ),
     "AXTextMarkerCreate end",
   )
   let range = need(
-    @ApplicationServices.adopt_axtextmarkerrange(
-      @ApplicationServices.ax_text_marker_range_create(
-        @CoreFoundation.cf_null(),
-        start,
-        end_,
-      ),
+    @ApplicationServices.ax_text_marker_range_create(
+      @CoreFoundation.cf_null(),
+      start.raw(),
+      end_.raw(),
     ),
     "AXTextMarkerRangeCreate",
   )
   let s2 = need(
-    @ApplicationServices.adopt_axtextmarker(
-      @ApplicationServices.ax_text_marker_range_copy_start_marker(range),
-    ),
+    @ApplicationServices.ax_text_marker_range_copy_start_marker(range.raw()),
     "copy start",
   )
   let e2 = need(
-    @ApplicationServices.adopt_axtextmarker(
-      @ApplicationServices.ax_text_marker_range_copy_end_marker(range),
-    ),
+    @ApplicationServices.ax_text_marker_range_copy_end_marker(range.raw()),
     "copy end",
   )
-  assert_eq(@ApplicationServices.ax_text_marker_get_length(s2), 5L)
-  assert_eq(@ApplicationServices.ax_text_marker_get_length(e2), 7L)
+  assert_eq(@ApplicationServices.ax_text_marker_get_length(s2.raw()), 5L)
+  assert_eq(@ApplicationServices.ax_text_marker_get_length(e2.raw()), 7L)
   let range2 = need(
-    @ApplicationServices.adopt_axtextmarkerrange(
-      @ApplicationServices.ax_text_marker_range_create_with_bytes(
-        @CoreFoundation.cf_null(),
-        b"ab",
-        2L,
-        b"abc",
-        3L,
-      ),
+    @ApplicationServices.ax_text_marker_range_create_with_bytes(
+      @CoreFoundation.cf_null(),
+      b"ab",
+      2L,
+      b"abc",
+      3L,
     ),
     "AXTextMarkerRangeCreateWithBytes",
   )
   let e3 = need(
-    @ApplicationServices.adopt_axtextmarker(
-      @ApplicationServices.ax_text_marker_range_copy_end_marker(range2),
-    ),
+    @ApplicationServices.ax_text_marker_range_copy_end_marker(range2.raw()),
     "copy end 2",
   )
-  assert_eq(@ApplicationServices.ax_text_marker_get_length(e3), 3L)
+  assert_eq(@ApplicationServices.ax_text_marker_get_length(e3.raw()), 3L)
   assert_true(
     @ApplicationServices.ax_text_marker_get_type_id() !=
     @ApplicationServices.ax_text_marker_range_get_type_id(),

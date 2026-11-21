@@ -20,9 +20,7 @@ fn text_of(
   words : Array[String],
 ) -> @Objc2Runtime.CFRetained[@LatentSemanticMapping.LSMText] {
   let text = need(
-    @LatentSemanticMapping.adopt_lsmtext_retained(
-      @LatentSemanticMapping.lsm_text_create(@CoreFoundation.cf_null(), map),
-    ),
+    @LatentSemanticMapping.lsm_text_create(@CoreFoundation.cf_null(), map),
     "LSMTextCreate",
   )
   for w in words {
@@ -49,9 +47,7 @@ let cars : Array[String] = [
 /// Returns (map, fruit category, car category), compiled.
 fn trained_map() -> (@Objc2Runtime.CFRetained[@LatentSemanticMapping.LSMMap], UInt, UInt) {
   let map = need(
-    @LatentSemanticMapping.adopt_lsmmap_retained(
-      @LatentSemanticMapping.lsm_map_create(@CoreFoundation.cf_null(), 0UL),
-    ),
+    @LatentSemanticMapping.lsm_map_create(@CoreFoundation.cf_null(), 0UL),
     "LSMMapCreate",
   )
   let m = map.raw()
@@ -80,14 +76,12 @@ fn trained_map() -> (@Objc2Runtime.CFRetained[@LatentSemanticMapping.LSMMap], UI
 fn best_category(m : @LatentSemanticMapping.LSMMap, words : Array[String]) -> (UInt, Double) {
   let t = text_of(m, words)
   let r = need(
-    @LatentSemanticMapping.adopt_lsmresult_retained(
-      @LatentSemanticMapping.lsm_result_create(
-        @CoreFoundation.cf_null(),
-        m,
-        t.raw(),
-        2L,
-        0UL,
-      ),
+    @LatentSemanticMapping.lsm_result_create(
+      @CoreFoundation.cf_null(),
+      m,
+      t.raw(),
+      2L,
+      0UL,
     ),
     "LSMResultCreate",
   )
@@ -104,9 +98,7 @@ fn best_category(m : @LatentSemanticMapping.LSMMap, words : Array[String]) -> (U
 ///|
 test "LSMMap category and text" {
   let map = need(
-    @LatentSemanticMapping.adopt_lsmmap_retained(
-      @LatentSemanticMapping.lsm_map_create(@CoreFoundation.cf_null(), 0UL),
-    ),
+    @LatentSemanticMapping.lsm_map_create(@CoreFoundation.cf_null(), 0UL),
     "LSMMapCreate",
   )
   assert_eq(
@@ -118,9 +110,7 @@ test "LSMMap category and text" {
   assert_true(cat >= 0)
   assert_eq(@LatentSemanticMapping.lsm_map_get_category_count(map.raw()), 1L)
   let text = need(
-    @LatentSemanticMapping.adopt_lsmtext_retained(
-      @LatentSemanticMapping.lsm_text_create(@CoreFoundation.cf_null(), map.raw()),
-    ),
+    @LatentSemanticMapping.lsm_text_create(@CoreFoundation.cf_null(), map.raw()),
     "LSMTextCreate",
   )
   let word = need(@CoreFoundation.cf_string_from_utf8(b"hello"), "word")
@@ -152,12 +142,10 @@ test "write map to file and reload" {
   assert_eq(@LatentSemanticMapping.lsm_map_write_to_url(map.raw(), url.raw(), 0UL), 0)
   map.release_now()
   let loaded = need(
-    @LatentSemanticMapping.adopt_lsmmap_retained(
-      @LatentSemanticMapping.lsm_map_create_from_url(
-        @CoreFoundation.cf_null(),
-        url.raw(),
-        0UL,
-      ),
+    @LatentSemanticMapping.lsm_map_create_from_url(
+      @CoreFoundation.cf_null(),
+      url.raw(),
+      0UL,
     ),
     "LSMMapCreateFromURL",
   )

@@ -48,19 +48,10 @@ fn u32_le(b : Bytes) -> Int64 {
 }
 
 ///|
-fn reach_name(name : String) -> @SystemConfiguration.SCNetworkReachability? {
-  @SystemConfiguration.adopt_scnetworkreachability(
-    @SystemConfiguration.sc_network_reachability_create_with_name(
-      @CoreFoundation.cf_null(),
-      name,
-    ),
-  )
-}
-
-///|
-fn release_reach(r : @SystemConfiguration.SCNetworkReachability) -> Unit {
-  @CoreFoundation.cf_release_now(
-    @SystemConfiguration.scnetworkreachability_as_cftype(r),
+fn reach_name(name : String) -> @Objc2Runtime.CFRetained[@SystemConfiguration.SCNetworkReachability]? {
+  @SystemConfiguration.sc_network_reachability_create_with_name(
+    @CoreFoundation.cf_null(),
+    name,
   )
 }
 
@@ -98,11 +89,11 @@ test "SCNetworkReachability create with name" {
   let target = need(reach_name("localhost"), "SCNetworkReachabilityCreateWithName")
   assert_eq(
     @CoreFoundation.cf_get_type_id(
-      @SystemConfiguration.scnetworkreachability_as_cftype(target),
+      @SystemConfiguration.scnetworkreachability_as_cftype(target.raw()),
     ),
     @SystemConfiguration.sc_network_reachability_get_type_id(),
   )
-  release_reach(target)
+  target.release_now()
 }
 
 ///|
@@ -110,7 +101,7 @@ test "SCNetworkReachability create with name" {
 test "SCNetworkReachability name (upstream)" {
   assert_true(reach_name("") is None)
   for n in ["example.com", "something", "en0"] {
-    release_reach(need(reach_name(n), n))
+    need(reach_name(n), n).release_now()
   }
 }
 
@@ -118,12 +109,10 @@ test "SCNetworkReachability name (upstream)" {
 /// Upstream `optional_sockaddr_pair_reachability`, the all-NULL case.
 test "SCNetworkReachability address pair (NULL, NULL)" {
   assert_true(
-    @SystemConfiguration.adopt_scnetworkreachability(
-      @SystemConfiguration.sc_network_reachability_create_with_address_pair(
-        @CoreFoundation.cf_null(),
-        None,
-        None,
-      ),
+    @SystemConfiguration.sc_network_reachability_create_with_address_pair(
+      @CoreFoundation.cf_null(),
+      None,
+      None,
     )
     is None,
   )
@@ -134,7 +123,7 @@ test "SCNetworkReachabilityGetFlags localhost is reachable" {
   let target = need(reach_name("localhost"), "localhost")
   let flags = Bytes::make(4, 0)
   assert_true(
-    @SystemConfiguration.sc_network_reachability_get_flags(target, flags),
+    @SystemConfiguration.sc_network_reachability_get_flags(target.raw(), flags),
   )
   let f = u32_le(flags)
   assert_true(
@@ -145,20 +134,18 @@ test "SCNetworkReachabilityGetFlags localhost is reachable" {
     ) !=
       0L,
   )
-  release_reach(target)
+  target.release_now()
 }
 
 ///|
 test "SCDynamicStore local host name, IPv4 key" {
   guard is_macos() else { return }
   let store = need(
-    @SystemConfiguration.adopt_scdynamicstore_retained(
-      @SystemConfiguration.sc_dynamic_store_create(
-        @CoreFoundation.cf_null(),
-        cfs("objc2-test").raw(),
-        @Objc2Runtime.Ptr::null(),
-        @CoreFoundation.cf_null(),
-      ),
+    @SystemConfiguration.sc_dynamic_store_create(
+      @CoreFoundation.cf_null(),
+      cfs("objc2-test").raw(),
+      @Objc2Runtime.Ptr::null(),
+      @CoreFoundation.cf_null(),
     ),
     "SCDynamicStoreCreate",
   )
@@ -191,12 +178,10 @@ test "SCDynamicStore local host name, IPv4 key" {
 test "SCPreferences read-only key list" {
   guard is_macos() else { return }
   let prefs = need(
-    @SystemConfiguration.adopt_scpreferences_retained(
-      @SystemConfiguration.sc_preferences_create(
-        @CoreFoundation.cf_null(),
-        cfs("objc2-test").raw(),
-        None,
-      ),
+    @SystemConfiguration.sc_preferences_create(
+      @CoreFoundation.cf_null(),
+      cfs("objc2-test").raw(),
+      None,
     ),
     "SCPreferencesCreate",
   )

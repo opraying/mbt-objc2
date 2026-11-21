@@ -37,10 +37,11 @@ test "const struct pointer: flattened fields, Option when nullable" {
   )
   inspect(
     out.c.contains(
-      "CGPathAddRect(path, (m_some ? (void *)&m : (void *)0), rect_f0, rect_f1, rect_f2, rect_f3);",
+      "CGPathAddRect(path, (m_some ? (void *)&m : (void *)0), rect);",
     ),
     content="true",
   )
+  inspect(out.c.contains("objc2_struct_CGRect rect;\n  rect.f0 = rect_f0;"), content="true")
   inspect(out.c.contains("objc2_struct_CGAffineTransform m;\n  m.f0 = m_f0;"), content="true")
   // Non-null: plain fields, no wrapper.
   inspect(

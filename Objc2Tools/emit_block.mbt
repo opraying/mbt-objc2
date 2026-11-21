@@ -450,11 +450,25 @@ fn block_lanes(
 }
 
 ///|
+/// Selectors whose completion handler receives a temporary file URL that Apple
+/// deletes as soon as the Block returns (`NSURLSession` download tasks,
+/// `NSItemProvider` file representations). Hopping asynchronously to the main
+/// queue would return on the delegate queue and delete the file before the
+/// MoonBit closure runs; keep these inline (under the MoonBit lock).
+fn is_scoped_temp_resource_completion(selector : String) -> Bool {
+  selector.has_prefix("downloadTaskWith") ||
+  selector.has_prefix("loadFileRepresentationFor")
+}
+
+///|
 /// Block parameter `i` of `meth` that runs on the main queue: a completion
-/// handler on a method without a `queue` parameter.
+/// handler on a method without a `queue` parameter (and without a temporary
+/// file whose lifetime ends when the Block returns).
 fn method_block_completion(meth : MethodIr, i : Int, a : ArgIr) -> Bool {
   let has_queue = meth.args.iter().any(fn(x) { x.name.to_lower().contains("queue") })
-  !has_queue && is_completion_block_arg(meth.selector, i, a)
+  !has_queue &&
+  !is_scoped_temp_resource_completion(meth.selector) &&
+  is_completion_block_arg(meth.selector, i, a)
 }
 
 ///|

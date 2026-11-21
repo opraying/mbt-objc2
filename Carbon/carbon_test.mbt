@@ -125,9 +125,7 @@ test "GetThemeMetric writes SInt32 out-param" {
 ///|
 test "TISCopyCurrentKeyboardInputSource input source id" {
   let src = need(
-    @Carbon.adopt_tisinputsource_retained(
-      @Carbon.tis_copy_current_keyboard_input_source(),
-    ),
+    @Carbon.tis_copy_current_keyboard_input_source(),
     "TISCopyCurrentKeyboardInputSource",
   )
   assert_eq(

@@ -30,12 +30,10 @@ test "CGImageSource 1x1 PNG" {
   let src = need(@ImageIO.cg_image_source_from_data(data.raw()), "source")
   assert_eq(@ImageIO.cg_image_source_get_count(src.raw()), 1UL)
   let img = need(
-    @CoreGraphics.adopt_cgimage_retained(
-      @ImageIO.cg_image_source_create_image_at_index(
-        src.raw(),
-        0UL,
-        None,
-      ),
+    @ImageIO.cg_image_source_create_image_at_index(
+      src.raw(),
+      0UL,
+      None,
     ),
     "image",
   )
@@ -47,11 +45,9 @@ test "in-memory PNG decode properties and CGImageDestination PNG/TIFF round-trip
   // 1. Decode 1x1 PNG via CFRetained[CGImageSource]
   let cf_data = need(@CoreFoundation.cf_data_from_bytes(png_1x1()), "cf_data")
   let src = need(
-    @Objc2Runtime.CFRetained::adopt(
-      @ImageIO.cg_image_source_create_with_data(
-        cf_data.raw(),
-        None,
-      ),
+    @ImageIO.cg_image_source_create_with_data(
+      cf_data.raw(),
+      None,
     ),
     "CGImageSource",
   )
@@ -104,13 +100,11 @@ test "in-memory PNG decode properties and CGImageDestination PNG/TIFF round-trip
     "public.png CFString",
   )
   let dest = need(
-    @Objc2Runtime.CFRetained::adopt(
-      @ImageIO.cg_image_destination_create_with_data(
-        out_png_data.raw(),
-        png_uti.raw(),
-        1UL,
-        None,
-      ),
+    @ImageIO.cg_image_destination_create_with_data(
+      out_png_data.raw(),
+      png_uti.raw(),
+      1UL,
+      None,
     ),
     "CGImageDestination",
   )

@@ -117,14 +117,12 @@ fn make_pb(
 ) -> @Objc2Runtime.CFRetained[@CoreVideo.CVPixelBuffer] {
   let attrs = pb_attrs(width, height, format)
   need(
-    @CoreVideo.adopt_cvpixelbuffer_retained(
-      @CoreVideo.cv_pixel_buffer_create(
-        @Objc2Runtime.null_cftype(),
-        width.reinterpret_as_uint64(),
-        height.reinterpret_as_uint64(),
-        format,
-        Some(attrs.raw()),
-      ),
+    @CoreVideo.cv_pixel_buffer_create(
+      @Objc2Runtime.null_cftype(),
+      width.reinterpret_as_uint64(),
+      height.reinterpret_as_uint64(),
+      format,
+      Some(attrs.raw()),
     ),
     "CVPixelBufferCreate",
   )
@@ -175,7 +173,7 @@ test "CVPixelBuffer getters (generated create)" {
   assert_true(@CoreVideo.cv_pixel_buffer_is_compatible_with_attributes(pb, Some(same.raw())))
   let other = pb_attrs(64L, 20L, @CoreVideo.kCVPixelFormatType_32BGRA)
   assert_false(@CoreVideo.cv_pixel_buffer_is_compatible_with_attributes(pb, Some(other.raw())))
-  // Invalid size fails: generated create returns NULL on non-zero CVReturn.
+  // Invalid size fails: generated create returns None on non-zero CVReturn.
   let bad = @CoreVideo.cv_pixel_buffer_create(
     @Objc2Runtime.null_cftype(),
     0UL,
@@ -183,7 +181,7 @@ test "CVPixelBuffer getters (generated create)" {
     @CoreVideo.kCVPixelFormatType_32BGRA,
     None,
   )
-  assert_true(@Objc2Runtime.ptr_is_null(bad.as_ptr()))
+  assert_true(bad is None)
 }
 
 ///|
@@ -300,12 +298,10 @@ test "CVBuffer attachments set / get / propagate / remove" {
 test "CVPixelBufferPool create and vend pixel buffers" {
   let attrs = pb_attrs(32L, 16L, @CoreVideo.kCVPixelFormatType_32BGRA)
   let pool = need(
-    @CoreVideo.adopt_cvpixelbufferpool_retained(
-      @CoreVideo.cv_pixel_buffer_pool_create(
-        @Objc2Runtime.null_cftype(),
-        None,
-        Some(attrs.raw()),
-      ),
+    @CoreVideo.cv_pixel_buffer_pool_create(
+      @Objc2Runtime.null_cftype(),
+      None,
+      Some(attrs.raw()),
     ),
     "CVPixelBufferPoolCreate",
   )
@@ -325,20 +321,16 @@ test "CVPixelBufferPool create and vend pixel buffers" {
   )
   assert_eq(@CoreFoundation.cf_number_get_i64(w), 32L)
   let a = need(
-    @CoreVideo.adopt_cvpixelbuffer_retained(
-      @CoreVideo.cv_pixel_buffer_pool_create_pixel_buffer(
-        @Objc2Runtime.null_cftype(),
-        pool.raw(),
-      ),
+    @CoreVideo.cv_pixel_buffer_pool_create_pixel_buffer(
+      @Objc2Runtime.null_cftype(),
+      pool.raw(),
     ),
     "pool buffer a",
   )
   let b = need(
-    @CoreVideo.adopt_cvpixelbuffer_retained(
-      @CoreVideo.cv_pixel_buffer_pool_create_pixel_buffer(
-        @Objc2Runtime.null_cftype(),
-        pool.raw(),
-      ),
+    @CoreVideo.cv_pixel_buffer_pool_create_pixel_buffer(
+      @Objc2Runtime.null_cftype(),
+      pool.raw(),
     ),
     "pool buffer b",
   )
@@ -380,13 +372,11 @@ test "CVMetalTextureCache texture from pixel buffer" {
     Some(d) => d
   }
   let cache = need(
-    @CoreVideo.adopt_cvmetaltexturecache_retained(
-      @CoreVideo.cv_metal_texture_cache_create(
-        @Objc2Runtime.null_cftype(),
-        None,
-        device,
-        None,
-      ),
+    @CoreVideo.cv_metal_texture_cache_create(
+      @Objc2Runtime.null_cftype(),
+      None,
+      device,
+      None,
     ),
     "CVMetalTextureCacheCreate",
   )
@@ -397,17 +387,15 @@ test "CVMetalTextureCache texture from pixel buffer" {
   // BGRA8Unorm = 80.
   let pb = make_pb(40L, 24L, @CoreVideo.kCVPixelFormatType_32BGRA)
   let cvtex = need(
-    @CoreVideo.adopt_cvmetaltexture_retained(
-      @CoreVideo.cv_metal_texture_cache_create_texture_from_image(
-        @Objc2Runtime.null_cftype(),
-        cache.raw(),
-        pb.raw().as_cvimagebuffer(),
-        None,
-        80UL,
-        40UL,
-        24UL,
-        0UL,
-      ),
+    @CoreVideo.cv_metal_texture_cache_create_texture_from_image(
+      @Objc2Runtime.null_cftype(),
+      cache.raw(),
+      pb.raw().as_cvimagebuffer(),
+      None,
+      80UL,
+      40UL,
+      24UL,
+      0UL,
     ),
     "CVMetalTextureCacheCreateTextureFromImage",
   )
@@ -441,13 +429,11 @@ test "CVMetalTextureCache bi-planar luma / chroma textures" {
     Some(d) => d
   }
   let cache = need(
-    @CoreVideo.adopt_cvmetaltexturecache_retained(
-      @CoreVideo.cv_metal_texture_cache_create(
-        @Objc2Runtime.null_cftype(),
-        None,
-        device,
-        None,
-      ),
+    @CoreVideo.cv_metal_texture_cache_create(
+      @Objc2Runtime.null_cftype(),
+      None,
+      device,
+      None,
     ),
     "cache",
   )
@@ -455,32 +441,28 @@ test "CVMetalTextureCache bi-planar luma / chroma textures" {
   let image = pb.raw().as_cvimagebuffer()
   // R8Unorm = 10 (Y), RG8Unorm = 30 (CbCr).
   let y = need(
-    @CoreVideo.adopt_cvmetaltexture_retained(
-      @CoreVideo.cv_metal_texture_cache_create_texture_from_image(
-        @Objc2Runtime.null_cftype(),
-        cache.raw(),
-        image,
-        None,
-        10UL,
-        64UL,
-        32UL,
-        0UL,
-      ),
+    @CoreVideo.cv_metal_texture_cache_create_texture_from_image(
+      @Objc2Runtime.null_cftype(),
+      cache.raw(),
+      image,
+      None,
+      10UL,
+      64UL,
+      32UL,
+      0UL,
     ),
     "Y texture",
   )
   let uv = need(
-    @CoreVideo.adopt_cvmetaltexture_retained(
-      @CoreVideo.cv_metal_texture_cache_create_texture_from_image(
-        @Objc2Runtime.null_cftype(),
-        cache.raw(),
-        image,
-        None,
-        30UL,
-        32UL,
-        16UL,
-        1UL,
-      ),
+    @CoreVideo.cv_metal_texture_cache_create_texture_from_image(
+      @Objc2Runtime.null_cftype(),
+      cache.raw(),
+      image,
+      None,
+      30UL,
+      32UL,
+      16UL,
+      1UL,
     ),
     "CbCr texture",
   )

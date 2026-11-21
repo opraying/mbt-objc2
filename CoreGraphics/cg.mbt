@@ -71,7 +71,7 @@ pub const CG_IMAGE_ALPHA_PREMULTIPLIED_LAST : UInt = 1U
 ///|
 /// GC-managed `CFRetained[CGColorSpace]` (`CGColorSpaceCreateDeviceRGB`).
 pub fn cg_color_space_device_rgb() -> @Objc2Runtime.CFRetained[CGColorSpace]? {
-  @Objc2Runtime.CFRetained::adopt(cg_color_space_create_device_rgb())
+  cg_color_space_create_device_rgb()
 }
 
 ///|
@@ -82,9 +82,7 @@ pub fn cg_color_generic_rgb(
   blue : Double,
   alpha : Double,
 ) -> @Objc2Runtime.CFRetained[CGColor]? {
-  @Objc2Runtime.CFRetained::adopt(
-    cg_color_create_generic_rgb(red, green, blue, alpha),
-  )
+  cg_color_create_generic_rgb(red, green, blue, alpha)
 }
 
 ///|
@@ -95,20 +93,20 @@ pub fn cg_color_srgb(
   blue : Double,
   alpha : Double,
 ) -> @Objc2Runtime.CFRetained[CGColor]? {
-  @Objc2Runtime.CFRetained::adopt(cg_color_create_srgb(red, green, blue, alpha))
+  cg_color_create_srgb(red, green, blue, alpha)
 }
 
 ///|
 /// GC-managed `CFRetained[CGMutablePath]` (`CGPathCreateMutable`).
 pub fn cg_path_mutable() -> @Objc2Runtime.CFRetained[CGMutablePath]? {
-  @Objc2Runtime.CFRetained::adopt(cg_path_create_mutable())
+  cg_path_create_mutable()
 }
 
 ///|
 /// GC-managed `CFRetained[CGPath]` (`CGPathCreateWithRect`, `transform`
 /// NULL).
 pub fn cg_path_with_rect(rect : CGRect) -> @Objc2Runtime.CFRetained[CGPath]? {
-  @Objc2Runtime.CFRetained::adopt(cg_path_create_with_rect(rect, None))
+  cg_path_create_with_rect(rect, None)
 }
 
 ///|
@@ -126,16 +124,14 @@ pub fn cg_bitmap_context_rgba8(
       CG_IMAGE_ALPHA_PREMULTIPLIED_LAST | CG_BITMAP_BYTE_ORDER_32_HOST
     ).to_int64(),
   )
-  @Objc2Runtime.CFRetained::adopt(
-    cg_bitmap_context_create(
-      b"", // NULL data: CoreGraphics allocates the bitmap
-      width.to_uint64(),
-      height.to_uint64(),
-      8UL,
-      (width * 4).to_uint64(),
-      Some(space.raw()),
-      info,
-    ),
+  cg_bitmap_context_create(
+    b"", // NULL data: CoreGraphics allocates the bitmap
+    width.to_uint64(),
+    height.to_uint64(),
+    8UL,
+    (width * 4).to_uint64(),
+    Some(space.raw()),
+    info,
   )
 }
 
@@ -144,6 +140,6 @@ pub fn cg_bitmap_context_rgba8(
 pub fn cg_bitmap_to_image(
   ctx : CGContext,
 ) -> @Objc2Runtime.CFRetained[CGImage]? {
-  @Objc2Runtime.CFRetained::adopt(cg_bitmap_context_create_image(Some(ctx)))
+  cg_bitmap_context_create_image(Some(ctx))
 }
 

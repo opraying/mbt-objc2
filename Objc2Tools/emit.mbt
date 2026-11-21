@@ -606,6 +606,8 @@ pub fn HeaderIr::emit_with_config(
     }
   }
   let fn_protos : Array[String] = []
+  let cf_opaques : Map[String, Bool] = Map([])
+  note_named_opaques(self, cf_opaques)
   let mut need_cftype = false
   let mut need_objc = need_c_msgsend
   let taken_fn : Map[String, Bool] = Map([])
@@ -687,7 +689,7 @@ pub fn HeaderIr::emit_with_config(
         }
         if fn_binds_directly(f, config) {
           if config.emit_mbt {
-            match emit_mbt_free_fn(f, config, taken_fn, emitted_names) {
+            match emit_mbt_free_fn(f, config, taken_fn, emitted_names, cf_opaques) {
               Err(e) => {
                 skips.push("\{f.name}: \{e}")
                 c_fns.push(skip_comment(f.name, "", e))
@@ -722,7 +724,7 @@ pub fn HeaderIr::emit_with_config(
               }
               c_fns.push(cs)
               if config.emit_mbt {
-                match emit_mbt_free_fn(f, config, taken_fn, emitted_names) {
+                match emit_mbt_free_fn(f, config, taken_fn, emitted_names, cf_opaques) {
                   Err(e) => skips.push("\{f.name}: \{e}")
                   Ok(ms) =>
                     for ch in fn_block_forms(rewrite_generic_fn(ms, f, config, emitted_names), docs_and_link(config.doc_links, self.docs, doc_key_fn(f.name)), f, emitted_names, config, taken_fn) {
@@ -1054,12 +1056,13 @@ fn strip_one_ptr_spelling(s : String) -> String {
 fn out_pointee_ty(ty : TypeIr) -> TypeIr {
   let k = encode_key(ty.encode)
   let encode = if k.has_prefix("^") { k[1:].to_owned() } else { k }
-  // `MusicTrack _Nullable *`: drop the pointee's nullability qualifier so
-  // the named opaque (`MusicTrack`) resolves like an argument does.
-  let mut sp = strip_one_ptr_spelling(ty.spelling)
+  // `CVPixelBufferRef _Nullable * _Nonnull`: drop nullability qualifiers before
+  // stripping the trailing `*` so both inner and outer annotations are removed.
+  let mut sp = ty.spelling
   for q in ["_Nullable", "_Nonnull", "_Null_unspecified"] {
     sp = sp.replace_all(old=q, new="")
   }
+  sp = strip_one_ptr_spelling(sp.trim().to_owned())
   {
     spelling: sp.trim().to_owned(),
     encode: encode,
@@ -2391,20 +2394,20 @@ fn is_true_cstring_type(ty : TypeIr) -> Bool {
 }
 
 ///|
-/// CF Create / Copy rule for C functions returning a CF object: the name
-/// contains `Create` or `Copy` and the result is spelled as a CF-style
-/// `…Ref` (or `CFTypeRef` / `CFPropertyListRef`). Carbon `New…UPP`,
-/// `Handle` and `Ptr` results are not CF objects and stay raw.
-fn is_owned_cf_create_copy(f : FnIr) -> Bool {
+/// CF Create / Copy rule for C functions returning a CF object (direct return
+/// or single `T **` out-param): the name contains `Create` or `Copy` and the
+/// result is spelled as a CF-style `…Ref` (or `CFTypeRef` / `CFPropertyListRef`).
+/// Carbon `New…UPP`, `Handle` and `Ptr` results are not CF objects and stay raw.
+fn is_owned_cf_create_copy_ty(fn_name : String, ty : TypeIr) -> Bool {
   if !(
-      f.name.contains("Create") ||
-      f.name.contains("Copy") ||
-      f.name.contains("_create") ||
-      f.name.contains("_copy")
+      fn_name.contains("Create") ||
+      fn_name.contains("Copy") ||
+      fn_name.contains("_create") ||
+      fn_name.contains("_copy")
     ) {
     return false
   }
-  let mut sp = f.return_ty.spelling
+  let mut sp = ty.spelling
   for q in ["_Nullable", "_Nonnull", "_Null_unspecified", "const "] {
     sp = sp.replace_all(old=q, new="")
   }
@@ -2413,6 +2416,45 @@ fn is_owned_cf_create_copy(f : FnIr) -> Bool {
     return false
   }
   sp.has_suffix("Ref") || sp.has_prefix("CF") || sp.contains("__CF")
+}
+
+///|
+/// True if `mbt_ty` is `CFType` or a named opaque proven to implement `IsCFType`
+/// (via own `<T>GetTypeID`, mutable base, or CF subtype ancestor).
+fn is_known_cf_opaque_mbt(
+  mbt_ty : String,
+  cf_opaques : Map[String, Bool],
+) -> Bool {
+  if mbt_ty == "CFType" || mbt_ty == "@Objc2Runtime.CFType" {
+    return true
+  }
+  let ident = match mbt_ty.rev_find(".") {
+    Some(i) => mbt_ty[i + 1:].to_owned()
+    None => mbt_ty
+  }
+  if ident.is_empty() || ident.contains("[") || ident.contains("?") ||
+    ident == "Ptr" || ident == "Object" || ident == "NullableObject" {
+    return false
+  }
+  let raw = opaque_raw(ident)
+  if cf_opaques.get(raw) == Some(true) || cf_opaques.get("@cf:\{raw}") == Some(true) {
+    return true
+  }
+  match mutable_base_name(raw) {
+    Some(base) =>
+      if cf_opaques.get(base) == Some(true) ||
+        cf_opaques.get("@cf:\{base}") == Some(true) {
+        return true
+      }
+    None => ()
+  }
+  for base in opaque_ancestors(raw, cf_opaques) {
+    if cf_opaques.get(base) == Some(true) ||
+      cf_opaques.get("@cf:\{base}") == Some(true) {
+      return true
+    }
+  }
+  false
 }
 
 ///|
@@ -3801,6 +3843,7 @@ fn emit_mbt_free_fn(
   config : TranslationConfig,
   taken : Map[String, Bool],
   names : Map[String, Bool],
+  cf_opaques : Map[String, Bool],
 ) -> Result[String, String] {
   let split = match split_out_args(f) {
     Err(e) => return Err(e)
@@ -3964,26 +4007,32 @@ fn emit_mbt_free_fn(
   } else {
     scalar_pub_ret(f.return_ty, mbt_ret)
   }
-  // Create / Copy rule: a CF object returned at +1 is owned by the caller.
-  // Publish it as `CFRetained[CFType]?` (released when dropped; `None` for
-  // NULL) instead of a bare `CFType` the caller must `CFRelease`.
-  if outs.length() == 0 &&
+  // Create / Copy rule: a CF object returned at +1 (direct return or single
+  // `T **` out-param) is owned by the caller. Publish `CFType` and every known
+  // `IsCFType` named opaque as `CFRetained[T]?` (released when dropped; `None`
+  // for NULL) instead of a bare raw handle the caller must `CFRelease`.
+  let cf_ret_ty = if uses_data_out_slot(f, outs) {
+    out_pointee_ty(outs[0].ty)
+  } else {
+    f.return_ty
+  }
+  if (outs.length() == 0 || uses_data_out_slot(f, outs)) &&
     plan.out_tys.length() == 0 &&
     uret is None &&
-    mbt_ret == "CFType" &&
-    is_cf_ref_type(f.return_ty) &&
-    !f.return_ty.spelling.has_prefix("void") &&
-    !f.return_ty.spelling.has_prefix("const void") &&
-    is_owned_cf_create_copy(f) {
+    is_cf_ref_type(cf_ret_ty) &&
+    !cf_ret_ty.spelling.has_prefix("void") &&
+    !cf_ret_ty.spelling.has_prefix("const void") &&
+    is_owned_cf_create_copy_ty(f.name, cf_ret_ty) &&
+    is_known_cf_opaque_mbt(mbt_ret, cf_opaques) {
     let ffi_fn = uniquify_ident("objc2_ffi_\{snake}", taken)
     if borrows.length() != 0 {
       buf.write_string("#borrow(\{join_comma(borrows)})\n")
     }
     buf.write_string(
-      "extern \"C\" fn \{ffi_fn}(\{join_comma(params)}) -> CFType = \"\{cname}\"\n\n",
+      "extern \"C\" fn \{ffi_fn}(\{join_comma(params)}) -> \{mbt_ret} = \"\{cname}\"\n\n",
     )
     buf.write_string(
-      "pub fn \{snake}(\{join_comma(plan.pub_params)}) -> @Objc2Runtime.CFRetained[CFType]? {\n",
+      "pub fn \{snake}(\{join_comma(plan.pub_params)}) -> @Objc2Runtime.CFRetained[\{mbt_ret}]? {\n",
     )
     buf.write_string(plan.pre)
     buf.write_string(

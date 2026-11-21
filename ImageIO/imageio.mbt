@@ -5,7 +5,7 @@
 ///|
 /// GC-managed `CGImageSource` over a `CFData` (`CGImageSourceCreateWithData`).
 pub fn cg_image_source_from_data(data : CFType) -> CFRetained[CGImageSource]? {
-  CFRetained::adopt(cg_image_source_create_with_data(data, None))
+  cg_image_source_create_with_data(data, None)
 }
 
 ///|
@@ -13,10 +13,7 @@ pub fn cg_image_source_from_data(data : CFType) -> CFRetained[CGImageSource]? {
 pub fn cg_image_source_from_bytes(bytes : Bytes) -> CFRetained[CGImageSource]? {
   match @CoreFoundation.cf_data_from_bytes(bytes) {
     None => None
-    Some(data) =>
-      CFRetained::adopt(
-        cg_image_source_create_with_data(data.raw(), None),
-      )
+    Some(data) => cg_image_source_create_with_data(data.raw(), None)
   }
 }
 
@@ -79,9 +76,7 @@ pub fn cg_image_source_image_at(
   src : CGImageSource,
   index : UInt64,
 ) -> CFRetained[CGImage]? {
-  CFRetained::adopt(
-    cg_image_source_create_image_at_index(src, index, None),
-  )
+  cg_image_source_create_image_at_index(src, index, None)
 }
 
 ///|
@@ -98,13 +93,11 @@ pub fn cg_image_encode_to_bytes(image : CGImage, uti : String) -> Bytes? {
     None => return None
   }
   let dest = match
-    CFRetained::adopt(
-      cg_image_destination_create_with_data(
-        mut_data.raw(),
-        uti_cf.raw(),
-        1UL,
-        None,
-      ),
+    cg_image_destination_create_with_data(
+      mut_data.raw(),
+      uti_cf.raw(),
+      1UL,
+      None,
     ) {
     Some(d) => d
     None => return None

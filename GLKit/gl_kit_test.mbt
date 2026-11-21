@@ -142,9 +142,7 @@ test "GLKMatrix3Invert flattens the (_GLKMatrix3=[9f]) union" {
 ///|
 test "GLKMatrixStack load, translate, push/pop, inverse" {
   let stack = need(
-    @GLKit.adopt_glkmatrixstack_retained(
-      @GLKit.glk_matrix_stack_create(@CoreFoundation.cf_null()),
-    ),
+    @GLKit.glk_matrix_stack_create(@CoreFoundation.cf_null()),
     "GLKMatrixStackCreate",
   )
   let s = stack.raw()

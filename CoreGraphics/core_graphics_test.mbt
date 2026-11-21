@@ -264,19 +264,17 @@ test "CGPath arcs, curves, rounded rect, contains_point, and copy equality" {
   )
 
   let copy : @Objc2Runtime.CFRetained[@CoreGraphics.CGPath] = need(
-    @Objc2Runtime.CFRetained::adopt(@CoreGraphics.cg_path_create_copy(Some(closed_curve))),
+    @CoreGraphics.cg_path_create_copy(Some(closed_curve)),
     "path copy",
   )
   assert_true(@CoreGraphics.cg_path_equal_to_path(Some(closed_curve), Some(copy.raw())))
 
   let rrect : @Objc2Runtime.CFRetained[@CoreGraphics.CGPath] = need(
-    @Objc2Runtime.CFRetained::adopt(
-      @CoreGraphics.cg_path_create_with_rounded_rect(
-        @CoreGraphics.CGRect::new(0.0, 0.0, 100.0, 100.0),
-        20.0,
-        20.0,
-        None,
-      ),
+    @CoreGraphics.cg_path_create_with_rounded_rect(
+      @CoreGraphics.CGRect::new(0.0, 0.0, 100.0, 100.0),
+      20.0,
+      20.0,
+      None,
     ),
     "rounded rect",
   )
@@ -312,12 +310,10 @@ test "CGGradient linear gradient creation and bitmap rendering" {
     "colors array",
   )
   let grad : @Objc2Runtime.CFRetained[@CoreGraphics.CGGradient] = need(
-    @Objc2Runtime.CFRetained::adopt(
-      @CoreGraphics.cg_gradient_create_with_colors(
-        Some(space.raw()),
-        Some(colors.raw()),
-        None, // NULL locations: evenly spaced
-      ),
+    @CoreGraphics.cg_gradient_create_with_colors(
+      Some(space.raw()),
+      Some(colors.raw()),
+      None, // NULL locations: evenly spaced
     ),
     "linear gradient",
   )
@@ -359,15 +355,18 @@ test "struct pointer args: CGPathAddRect transform vs NULL, CGRectDivide outs" {
     @CoreGraphics.CGRect::new(102.0, 206.0, 20.0, 60.0),
   )
   // Same transform through CGPathCreateCopyByTransformingPath.
-  let copy = @CoreGraphics.cg_path_create_copy_by_transforming_path(
-    Some(plain.raw().as_cgpath()),
-    Some(scale_translate),
+  let copy = need(
+    @CoreGraphics.cg_path_create_copy_by_transforming_path(
+      Some(plain.raw().as_cgpath()),
+      Some(scale_translate),
+    ),
+    "transformed copy",
   )
   assert_eq(
-    @CoreGraphics.cg_path_get_bounding_box(Some(copy)),
+    @CoreGraphics.cg_path_get_bounding_box(Some(copy.raw())),
     @CoreGraphics.CGRect::new(102.0, 206.0, 20.0, 60.0),
   )
-  @CoreGraphics.cg_path_release(Some(copy))
+  copy.release_now()
   // `CGRect *slice, CGRect *remainder` outs come back as a tuple of CGRects.
   let (slice, remainder) = @CoreGraphics.cg_rect_divide(
     @CoreGraphics.CGRect::new(0.0, 0.0, 100.0, 50.0),
@@ -417,18 +416,24 @@ test "checked CF downcasts: try_from_cftype compares CFGetTypeID" {
 ///|
 test "scalar array args: CGColorCreate components, gradient component lists" {
   let space = need(@CoreGraphics.cg_color_space_device_rgb(), "rgb")
-  let c = @CoreGraphics.cg_color_create(Some(space.raw()), Some([0.25, 0.5, 0.75, 1.0]))
-  assert_eq(@CoreGraphics.cg_color_get_number_of_components(Some(c)), 4UL)
-  assert_eq(@CoreGraphics.cg_color_get_alpha(Some(c)), 1.0)
-  @CoreGraphics.cg_color_release(Some(c))
-  // Two arrays sharing `count`: components (4 per stop) and locations.
-  let g = @CoreGraphics.cg_gradient_create_with_color_components(
-    Some(space.raw()),
-    Some([1.0, 0.0, 0.0, 1.0, 0.0, 0.0, 1.0, 1.0]),
-    Some([0.0, 1.0]),
-    2UL,
+  let c = need(
+    @CoreGraphics.cg_color_create(Some(space.raw()), Some([0.25, 0.5, 0.75, 1.0])),
+    "CGColorCreate",
   )
-  @CoreGraphics.cg_gradient_release(Some(g))
+  assert_eq(@CoreGraphics.cg_color_get_number_of_components(Some(c.raw())), 4UL)
+  assert_eq(@CoreGraphics.cg_color_get_alpha(Some(c.raw())), 1.0)
+  c.release_now()
+  // Two arrays sharing `count`: components (4 per stop) and locations.
+  let g = need(
+    @CoreGraphics.cg_gradient_create_with_color_components(
+      Some(space.raw()),
+      Some([1.0, 0.0, 0.0, 1.0, 0.0, 0.0, 1.0, 1.0]),
+      Some([0.0, 1.0]),
+      2UL,
+    ),
+    "CGGradientCreateWithColorComponents",
+  )
+  g.release_now()
 }
 ///|
 test "CoreGraphics defines its opaques (CGColor, CGContext) with their helpers" {

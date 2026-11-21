@@ -36,13 +36,11 @@ test "QLThumbnail create from system plist" {
     "plist url",
   )
   let thumb = need(
-    @QuickLook.adopt_qlthumbnail_retained(
-      @QuickLook.ql_thumbnail_create(
-        @CoreFoundation.cf_null(),
-        url.raw(),
-        @CoreFoundation.CGSize::new(32.0, 32.0),
-        @CoreFoundation.cf_null(),
-      ),
+    @QuickLook.ql_thumbnail_create(
+      @CoreFoundation.cf_null(),
+      url.raw(),
+      @CoreFoundation.CGSize::new(32.0, 32.0),
+      @CoreFoundation.cf_null(),
     ),
     "QLThumbnailCreate",
   )
@@ -72,13 +70,11 @@ test "QLThumbnailImageCreate renders a PNG thumbnail" {
       b"/System/Library/CoreServices/Dock.app/Contents/Resources/url@2x.png", is_directory=false),
     "png url",
   )
-  let img = @CoreGraphics.adopt_cgimage_retained(
-    @QuickLook.ql_thumbnail_image_create(
-      @CoreFoundation.cf_null(),
-      url.raw(),
-      @CoreFoundation.CGSize::new(64.0, 64.0),
-      @CoreFoundation.cf_null(),
-    ),
+  let img = @QuickLook.ql_thumbnail_image_create(
+    @CoreFoundation.cf_null(),
+    url.raw(),
+    @CoreFoundation.CGSize::new(64.0, 64.0),
+    @CoreFoundation.cf_null(),
   )
   assert_true(img is Some(_))
   // A missing file yields no thumbnail.
@@ -87,13 +83,11 @@ test "QLThumbnailImageCreate renders a PNG thumbnail" {
     "missing url",
   )
   assert_true(
-    @CoreGraphics.adopt_cgimage(
-      @QuickLook.ql_thumbnail_image_create(
-        @CoreFoundation.cf_null(),
-        missing.raw(),
-        @CoreFoundation.CGSize::new(64.0, 64.0),
-        @CoreFoundation.cf_null(),
-      ),
+    @QuickLook.ql_thumbnail_image_create(
+      @CoreFoundation.cf_null(),
+      missing.raw(),
+      @CoreFoundation.CGSize::new(64.0, 64.0),
+      @CoreFoundation.cf_null(),
     )
     is None,
   )

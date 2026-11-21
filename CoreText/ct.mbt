@@ -13,9 +13,7 @@ pub fn ct_font_with_name(
     Some(s) => s
     None => return None
   }
-  @Objc2Runtime.CFRetained::adopt(
-    ct_font_create_with_name(cf_name.raw(), size, None),
-  )
+  ct_font_create_with_name(cf_name.raw(), size, None)
 }
 
 ///|

@@ -27,18 +27,16 @@ fn key(k : @Objc2Runtime.CFType?, what : String) -> @Objc2Runtime.CFType {
 ///|
 test "VTCopyVideoEncoderList" {
   let list = need(
-    @CoreFoundation.adopt_cftype(
-      @VideoToolbox.vt_copy_video_encoder_list(None),
-    ),
+    @VideoToolbox.vt_copy_video_encoder_list(None),
     "VTCopyVideoEncoderList",
   )
-  let n = @CoreFoundation.cf_array_get_count(list)
+  let n = @CoreFoundation.cf_array_get_count(list.raw())
   assert_true(n > 0L)
   let codec_key = key(@VideoToolbox.k_vt_video_encoder_list_codec_type(), "CodecType")
   let id_key = key(@VideoToolbox.k_vt_video_encoder_list_encoder_id(), "EncoderID")
   let mut h264 = false
   for i in 0L..<n {
-    let entry = need(@CoreFoundation.cf_array_get_value(list, i), "entry")
+    let entry = need(@CoreFoundation.cf_array_get_value(list.raw(), i), "entry")
     let codec = need(@CoreFoundation.cf_dictionary_get(entry, codec_key), "codec")
     let id = need(@CoreFoundation.cf_dictionary_get(entry, id_key), "id")
     assert_true(@CoreFoundation.cfstring_length(id) > 0L)
@@ -47,7 +45,7 @@ test "VTCopyVideoEncoderList" {
     }
   }
   assert_true(h264)
-  @CoreFoundation.cf_release_now(list)
+  list.release_now()
 }
 
 ///|
@@ -83,22 +81,21 @@ test "VTCopySupportedPropertyDictionaryForEncoder returns both outs" {
 
 ///|
 test "VTCompressionSession configure and prepare" {
-  let session = need(
-    @VideoToolbox.adopt_vtcompressionsession(
-      @VideoToolbox.vt_compression_session_create(
-        @CoreFoundation.cf_null(),
-        640,
-        480,
-        AVC1,
-        None,
-        None,
-        @CoreFoundation.cf_null(),
-        @Objc2Runtime.Ptr::null(),
-        @Objc2Runtime.Ptr::null(),
-      ),
+  let session_owned = need(
+    @VideoToolbox.vt_compression_session_create(
+      @CoreFoundation.cf_null(),
+      640,
+      480,
+      AVC1,
+      None,
+      None,
+      @CoreFoundation.cf_null(),
+      @Objc2Runtime.Ptr::null(),
+      @Objc2Runtime.Ptr::null(),
     ),
     "VTCompressionSessionCreate",
   )
+  let session = session_owned.raw()
   let cf = @Objc2Runtime.CFType::from_ptr(session.as_ptr())
   assert_eq(
     @CoreFoundation.cf_get_type_id(cf),
@@ -106,12 +103,12 @@ test "VTCompressionSession configure and prepare" {
   )
   let vt = @VideoToolbox.VTSession::from_ptr(session.as_ptr())
   let supported = need(
-    @CoreFoundation.adopt_cftype(@VideoToolbox.vt_session_copy_supported_property_dictionary(vt)),
+    @VideoToolbox.vt_session_copy_supported_property_dictionary(vt),
     "supported",
   )
   let realtime = key(@VideoToolbox.k_vt_compression_property_key_real_time(), "RealTime")
-  assert_true(@CoreFoundation.cf_dictionary_get(supported, realtime) is Some(_))
-  @CoreFoundation.cf_release_now(supported)
+  assert_true(@CoreFoundation.cf_dictionary_get(supported.raw(), realtime) is Some(_))
+  supported.release_now()
 
   assert_eq(@VideoToolbox.vt_session_set_property(vt, realtime, Some(@CoreFoundation.cf_boolean(true))), 0)
   let rate = need(@CoreFoundation.cf_number_i32(1_000_000), "rate")
@@ -141,38 +138,32 @@ test "VTCompressionSession configure and prepare" {
     @CoreFoundation.cf_null(),
   )
   @VideoToolbox.vt_compression_session_invalidate(session)
-  @CoreFoundation.cf_release_now(cf)
+  session_owned.release_now()
 }
 
 ///|
 test "VTPixelTransferSession create" {
   let session = need(
-    @VideoToolbox.adopt_vtpixeltransfersession(
-      @VideoToolbox.vt_pixel_transfer_session_create(@CoreFoundation.cf_null()),
-    ),
+    @VideoToolbox.vt_pixel_transfer_session_create(@CoreFoundation.cf_null()),
     "VTPixelTransferSessionCreate",
   )
   assert_eq(
     @CoreFoundation.cf_get_type_id(
-      @VideoToolbox.vtpixeltransfersession_as_cftype(session),
+      @VideoToolbox.vtpixeltransfersession_as_cftype(session.raw()),
     ),
     @VideoToolbox.vt_pixel_transfer_session_get_type_id(),
   )
-  @VideoToolbox.vt_pixel_transfer_session_invalidate(session)
-  @CoreFoundation.cf_release_now(
-    @VideoToolbox.vtpixeltransfersession_as_cftype(session),
-  )
+  @VideoToolbox.vt_pixel_transfer_session_invalidate(session.raw())
+  session.release_now()
 }
 
 ///|
 test "VTPixelRotationSession create" {
   let session = need(
-    @VideoToolbox.adopt_vtpixelrotationsession(
-      @VideoToolbox.vt_pixel_rotation_session_create(@CoreFoundation.cf_null()),
-    ),
+    @VideoToolbox.vt_pixel_rotation_session_create(@CoreFoundation.cf_null()),
     "VTPixelRotationSessionCreate",
   )
-  let cf = @Objc2Runtime.CFType::from_ptr(session.as_ptr())
+  let cf = @Objc2Runtime.CFType::from_ptr(session.raw().as_ptr())
   assert_eq(
     @CoreFoundation.cf_get_type_id(cf),
     @VideoToolbox.vt_pixel_rotation_session_get_type_id(),
@@ -181,8 +172,8 @@ test "VTPixelRotationSession create" {
     @VideoToolbox.vt_pixel_rotation_session_get_type_id() !=
     @VideoToolbox.vt_pixel_transfer_session_get_type_id(),
   )
-  @VideoToolbox.vt_pixel_rotation_session_invalidate(session)
-  @CoreFoundation.cf_release_now(cf)
+  @VideoToolbox.vt_pixel_rotation_session_invalidate(session.raw())
+  session.release_now()
 }
 
 ///|

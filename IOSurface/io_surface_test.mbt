@@ -52,10 +52,11 @@ test "IOSurfaceCreate width height" {
     @IOSurface.k_iosurface_pixel_format(),
     fmt.raw(),
   )
-  let surf = need(
-    @IOSurface.adopt_iosurface(@IOSurface.io_surface_create(dict.raw())),
+  let surf_owned = need(
+    @IOSurface.io_surface_create(dict.raw()),
     "IOSurfaceCreate",
   )
+  let surf = surf_owned.raw()
   assert_eq(@IOSurface.io_surface_get_width(surf), 32UL)
   assert_eq(@IOSurface.io_surface_get_height(surf), 16UL)
   assert_eq(@IOSurface.io_surface_get_bytes_per_element(surf), 4UL)
@@ -91,10 +92,10 @@ test "IOSurfaceCreate width height" {
   )
   assert_eq(plane.0, 32L)
   assert_eq(plane.1, 16L)
-  @CoreFoundation.cf_release_now(@IOSurface.iosurface_as_cftype(surf))
+  surf_owned.release_now()
 }
 ///|
-fn make_surface(w : Int64, h : Int64) -> @IOSurface.IOSurface {
+fn make_surface(w : Int64, h : Int64) -> @Objc2Runtime.CFRetained[@IOSurface.IOSurface] {
   let dict = need(@CoreFoundation.cf_mutable_dictionary(), "dict")
   let keys = [
     (@IOSurface.k_iosurface_width(), w),
@@ -105,15 +106,13 @@ fn make_surface(w : Int64, h : Int64) -> @IOSurface.IOSurface {
     let n = need(@CoreFoundation.cf_number_i64(kv.1), "number")
     @CoreFoundation.cf_dictionary_set_value(dict.raw(), kv.0, n.raw())
   }
-  need(
-    @IOSurface.adopt_iosurface(@IOSurface.io_surface_create(dict.raw())),
-    "IOSurfaceCreate",
-  )
+  need(@IOSurface.io_surface_create(dict.raw()), "IOSurfaceCreate")
 }
 
 ///|
 test "IOSurface attachments set / copy / remove" {
-  let surf = make_surface(8L, 8L)
+  let surf_owned = make_surface(8L, 8L)
+  let surf = surf_owned.raw()
   let key = need(@CoreFoundation.cf_string_from_utf8(b"objc2.test.key"), "key")
   let value = need(@CoreFoundation.cf_number_i64(42L), "value")
   // IOSurface keeps a few values of its own; count ours relative to them.

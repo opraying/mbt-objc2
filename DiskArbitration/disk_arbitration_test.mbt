@@ -18,9 +18,7 @@ fn[T] need(value : T?, what : String) -> T {
 ///|
 test "DASession and DADissenter" {
   let session = need(
-    @DiskArbitration.adopt_dasession_retained(
-      @DiskArbitration.da_session_create(@CoreFoundation.cf_null()),
-    ),
+    @DiskArbitration.da_session_create(@CoreFoundation.cf_null()),
     "DASessionCreate",
   )
   assert_eq(
@@ -53,9 +51,7 @@ fn bytes_str(b : Bytes) -> String {
 ///|
 test "DAApprovalSession type id" {
   let s = need(
-    @DiskArbitration.adopt_daapprovalsession_retained(
-      @DiskArbitration.da_approval_session_create(@CoreFoundation.cf_null()),
-    ),
+    @DiskArbitration.da_approval_session_create(@CoreFoundation.cf_null()),
     "DAApprovalSessionCreate",
   )
   assert_eq(
@@ -73,19 +69,15 @@ test "DAApprovalSession type id" {
 ///|
 test "DADisk for root volume: BSD name, whole disk, description" {
   let session = need(
-    @DiskArbitration.adopt_dasession_retained(
-      @DiskArbitration.da_session_create(@CoreFoundation.cf_null()),
-    ),
+    @DiskArbitration.da_session_create(@CoreFoundation.cf_null()),
     "DASessionCreate",
   )
   let root = need(@CoreFoundation.cf_url_from_file_path(b"/", is_directory=true), "root url")
   let disk = need(
-    @DiskArbitration.adopt_dadisk_retained(
-      @DiskArbitration.da_disk_create_from_volume_path(
-        @CoreFoundation.cf_null(),
-        session.raw(),
-        root.raw(),
-      ),
+    @DiskArbitration.da_disk_create_from_volume_path(
+      @CoreFoundation.cf_null(),
+      session.raw(),
+      root.raw(),
     ),
     "DADiskCreateFromVolumePath",
   )
@@ -98,21 +90,17 @@ test "DADisk for root volume: BSD name, whole disk, description" {
 
   // Same BSD name through DADiskCreateFromBSDName.
   let again = need(
-    @DiskArbitration.adopt_dadisk_retained(
-      @DiskArbitration.da_disk_create_from_bsd_name(
-        @CoreFoundation.cf_null(),
-        session.raw(),
-        bsd,
-      ),
+    @DiskArbitration.da_disk_create_from_bsd_name(
+      @CoreFoundation.cf_null(),
+      session.raw(),
+      bsd,
     ),
     "DADiskCreateFromBSDName",
   )
   assert_eq(bytes_str(@DiskArbitration.da_disk_get_bsd_name(again.raw())), bsd)
 
   let whole = need(
-    @DiskArbitration.adopt_dadisk_retained(
-      @DiskArbitration.da_disk_copy_whole_disk(disk.raw()),
-    ),
+    @DiskArbitration.da_disk_copy_whole_disk(disk.raw()),
     "DADiskCopyWholeDisk",
   )
   let whole_bsd = bytes_str(@DiskArbitration.da_disk_get_bsd_name(whole.raw()))

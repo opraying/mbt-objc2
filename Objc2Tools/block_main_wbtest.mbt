@@ -305,3 +305,41 @@ test "typedef'd Blocks carry their return spelling in the encode" {
     content="true",
   )
 }
+
+///|
+test "NSURLSession downloadTask completion handler stays inline to preserve temp file" {
+  let ir : HeaderIr = {
+    classes: [
+      { name: "NSObject", super_name: None, framework: "", methods: [] },
+      { name: "NSURL", super_name: Some("NSObject"), framework: "", methods: [] },
+      { name: "NSURLResponse", super_name: Some("NSObject"), framework: "", methods: [] },
+      { name: "NSURLSessionDownloadTask", super_name: Some("NSObject"), framework: "", methods: [] },
+      {
+        name: "NSURLSession",
+        super_name: Some("NSObject"),
+        framework: "",
+        methods: [
+          {
+            class_method: false,
+            selector: "downloadTaskWithURL:completionHandler:",
+            return_ty: blk_ty("NSURLSessionDownloadTask * _Nonnull", "@"),
+            args: [
+              blk_arg("url", "NSURL * _Nonnull", "@"),
+              blk_arg(
+                "completionHandler",
+                "void (^ _Nonnull)(NSURL * _Nullable, NSURLResponse * _Nullable, NSError * _Nullable)",
+                "@?\tv\t@\tNSURL * _Nullable\t@\tNSURLResponse * _Nullable\t@\tNSError * _Nullable",
+              ),
+            ],
+          },
+        ],
+      },
+    ],
+    functions: [],
+    constants: [],
+    docs: Map([]),
+  }
+  let out = emit(ir, "sess.generated.m").unwrap()
+  inspect(out.mbt.contains("@Objc2Runtime.block_id_id_id("), content="true")
+  inspect(out.mbt.contains("@Objc2Runtime.block_main_id_id_id("), content="false")
+}

@@ -160,10 +160,10 @@ test "AUAudioUnit instantiates Apple AUDelay in-process" {
 
   // C AudioComponent API on the same component.
   let comp = au.component()
-  let name_cf = @AudioToolbox.audio_component_copy_name(comp)
-  let name : @Foundation.NSString = need(@Objc2Runtime.bridge_from_cf(name_cf), "AudioComponentCopyName")
+  let name_cf = need(@AudioToolbox.audio_component_copy_name(comp), "AudioComponentCopyName")
+  let name : @Foundation.NSString = need(@Objc2Runtime.bridge_from_cf(name_cf.raw()), "AudioComponentCopyName")
   assert_true(name.to_str().contains("AUDelay"))
-  @Objc2Runtime.cf_raw_release(name_cf)
+  name_cf.release_now()
   let (status, ver) = @AudioToolbox.audio_component_get_version(comp)
   assert_eq(status, 0)
   assert_eq(ver, au.component_version())
@@ -221,13 +221,16 @@ test "MusicSequence tracks, tempo, and Standard MIDI File round-trip" {
   assert_eq(f64_le(beats), 6.0)
 
   // Write SMF data, check the header, and load it into a fresh sequence.
-  let data_cf = @AudioToolbox.music_sequence_file_create_data(
-    seq,
-    @AudioToolbox.kMusicSequenceFile_MIDIType,
-    @Objc2Runtime.Bitflags::new(0L),
-    480,
+  let data_cf = need(
+    @AudioToolbox.music_sequence_file_create_data(
+      seq,
+      @AudioToolbox.kMusicSequenceFile_MIDIType,
+      @Objc2Runtime.Bitflags::new(0L),
+      480,
+    ),
+    "SMF data",
   )
-  let data : @Foundation.NSData = need(@Objc2Runtime.bridge_from_cf(data_cf), "SMF data")
+  let data : @Foundation.NSData = need(@Objc2Runtime.bridge_from_cf(data_cf.raw()), "SMF data")
   let bytes = data.to_bytes()
   assert_true(bytes.length() > 14)
   assert_eq(bytes[0:4].to_owned(), b"MThd")
@@ -235,13 +238,13 @@ test "MusicSequence tracks, tempo, and Standard MIDI File round-trip" {
   assert_eq(
     @AudioToolbox.music_sequence_file_load_data(
       seq2,
-      data_cf,
+      data_cf.raw(),
       @AudioToolbox.kMusicSequenceFile_MIDIType,
       @Objc2Runtime.Bitflags::new(0L),
     ),
     0,
   )
-  @Objc2Runtime.cf_raw_release(data_cf)
+  data_cf.release_now()
   let secs2 = Bytes::make(8, b'\x00')
   assert_eq(@AudioToolbox.music_sequence_get_seconds_for_beats(seq2, 4.0, secs2), 0)
   assert_eq(f64_le(secs2), 2.0)

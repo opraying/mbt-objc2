@@ -88,7 +88,7 @@ pub fn sec_error_message(status : Int) -> String? {
 ///|
 /// Create a GC-managed basic X.509 `SecPolicy` (`SecPolicyCreateBasicX509`).
 pub fn sec_policy_basic_x509() -> CFRetained[SecPolicy]? {
-  CFRetained::adopt(sec_policy_create_basic_x509())
+  sec_policy_create_basic_x509()
 }
 
 ///|
@@ -100,12 +100,12 @@ pub fn sec_policy_ssl(
   hostname? : String = "",
 ) -> CFRetained[SecPolicy]? {
   if hostname == "" {
-    CFRetained::adopt(sec_policy_create_ssl(server, None))
+    sec_policy_create_ssl(server, None)
   } else {
     match @CoreFoundation.cfstring_from_string(hostname) {
       None => None
       Some(cf_host) => {
-        let pol = CFRetained::adopt(sec_policy_create_ssl(server, Some(cf_host.raw())))
+        let pol = sec_policy_create_ssl(server, Some(cf_host.raw()))
         cf_host.release_now()
         pol
       }
