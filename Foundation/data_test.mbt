@@ -16,6 +16,16 @@ test "data: test_no_bytes" {
   assert_eq(data.to_bytes(), b"")
 }
 
+///|
+test "NSMutableData::to_bytes" {
+  let empty = @Foundation.NSMutableData::from_bytes(b"")
+  assert_eq(empty.to_bytes(), b"")
+  let m = @Foundation.NSMutableData::from_bytes(b"\x00\x01\x02\x00\xFF")
+  assert_eq(m.to_bytes(), b"\x00\x01\x02\x00\xFF")
+  m.append_bytes(b"\x0A", length=1UL)
+  assert_eq(m.to_bytes(), b"\x00\x01\x02\x00\xFF\x0A")
+}
+
 // --------------------------------------------------------- mutable_data.rs
 
 ///|

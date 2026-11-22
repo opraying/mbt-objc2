@@ -140,4 +140,23 @@ test "dictionary: heterogenous" {
   dict.release()
 }
 
+///|
+test "dictionary: cf_dictionary_from_pairs loop with_raw" {
+  let k1 = port_str("k1")
+  let k2 = port_str("k2")
+  let v1 = port_str("v1")
+  let v2 = port_str("v2")
+  for _ in 0..<200 {
+    let dict = need(
+      @CoreFoundation.cf_dictionary_from_pairs([
+        (k1.raw(), v1.raw()),
+        (k2.raw(), v2.raw()),
+      ]),
+      "dict",
+    )
+    assert_eq(@CoreFoundation.cf_dictionary_count(dict.raw()), 2L)
+    dict.release()
+  }
+}
+
 // ------------------------------------------------------------ error.rs

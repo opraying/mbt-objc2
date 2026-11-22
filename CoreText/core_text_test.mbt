@@ -296,3 +296,123 @@ test "CoreText out-buffer functions accept @Objc2Runtime.Ptr without IsCFType" {
   assert_true(total_rect.size.width > 0.0)
   assert_eq(rect_ptr.read_f64(offset=16L), total_rect.size.width)
 }
+
+///|
+test "OC-08: CTRunDelegate fixed metrics and closure-driven callbacks" {
+  let obj_replacement = "\u{FFFC}"
+  let del_fixed = need(
+    @CoreText.ct_run_delegate_new(ascent=12.0, descent=4.0, width=20.0),
+    "ct_run_delegate_new",
+  )
+  let key = need(
+    @CoreText.k_ct_run_delegate_attribute_name(),
+    "kCTRunDelegateAttributeName",
+  )
+  let attrs1 = need(
+    @CoreFoundation.cf_dictionary_from_pairs([
+      (key, del_fixed.raw().as_cftype()),
+    ]),
+    "attrs1",
+  )
+  let s1 = need(@CoreFoundation.cfstring_from_string(obj_replacement), "s1")
+  let attr1 = need(
+    @CoreFoundation.cf_attributed_string_create(
+      @CoreFoundation.cf_null(),
+      s1.raw(),
+      attrs1.raw(),
+    ),
+    "attr1",
+  )
+  let line1 = need(
+    @CoreText.ct_line_create_with_attributed_string(attr1.raw()),
+    "line1",
+  )
+  let (w1, a1, d1, _l1) = @CoreText.ct_line_get_typographic_bounds(line1.raw())
+  assert_true((w1 - 20.0).abs() < 1.0e-6)
+  assert_true((a1 - 12.0).abs() < 1.0e-6)
+  assert_true((d1 - 4.0).abs() < 1.0e-6)
+  line1.release()
+  attr1.release()
+  attrs1.release()
+  del_fixed.release()
+
+  // Closure-driven CTRunDelegate callbacks with GIL + Perceus RC.
+  let calls = Ref(0)
+  let del_cb = need(
+    @CoreText.ct_run_delegate_with_callbacks(
+      get_ascent=fn() {
+        calls.val = calls.val + 1
+        14.0
+      },
+      get_descent=fn() {
+        calls.val = calls.val + 1
+        5.0
+      },
+      get_width=fn() {
+        calls.val = calls.val + 1
+        33.0
+      },
+    ),
+    "ct_run_delegate_with_callbacks",
+  )
+  let attrs2 = need(
+    @CoreFoundation.cf_dictionary_from_pairs([
+      (key, del_cb.raw().as_cftype()),
+    ]),
+    "attrs2",
+  )
+  let s2 = need(@CoreFoundation.cfstring_from_string(obj_replacement), "s2")
+  let attr2 = need(
+    @CoreFoundation.cf_attributed_string_create(
+      @CoreFoundation.cf_null(),
+      s2.raw(),
+      attrs2.raw(),
+    ),
+    "attr2",
+  )
+  let line2 = need(
+    @CoreText.ct_line_create_with_attributed_string(attr2.raw()),
+    "line2",
+  )
+  let (w2, a2, d2, _l2) = @CoreText.ct_line_get_typographic_bounds(line2.raw())
+  assert_true(calls.val >= 3)
+  assert_true((w2 - 33.0).abs() < 1.0e-6)
+  assert_true((a2 - 14.0).abs() < 1.0e-6)
+  assert_true((d2 - 5.0).abs() < 1.0e-6)
+  line2.release()
+  attr2.release()
+  attrs2.release()
+  del_cb.release()
+}
+
+///|
+test "CoreText: ct_attributed_string_create and CTFramesetter safe constructors" {
+  let font = need(@CoreText.ct_font_with_name("Helvetica", 18.0), "Helvetica 18")
+  let attr = need(
+    @CoreText.ct_attributed_string_create("Hello Holt!", font.raw()),
+    "ct_attributed_string_create",
+  )
+  let fs1 = need(
+    @CoreText.CTFramesetter::create_with_attributed_string_safe(attr.raw()),
+    "CTFramesetter::create_with_attributed_string_safe",
+  )
+  let fs2 = need(
+    @CoreText.ct_framesetter_with_attributed_string(attr.raw()),
+    "ct_framesetter_with_attributed_string",
+  )
+  let path = need(
+    @CoreGraphics.cg_path_with_rect(@CoreFoundation.CGRect::new(0.0, 0.0, 200.0, 100.0)),
+    "path",
+  )
+  let frame = need(
+    fs1.raw().create_frame(@CoreFoundation.CFRange::new(0L, 11L), path.raw(), None),
+    "frame",
+  )
+  assert_true(@CoreFoundation.cf_array_count(@CoreText.ct_frame_get_lines(frame.raw())) >= 1L)
+  frame.release()
+  path.release()
+  fs2.release()
+  fs1.release()
+  attr.release()
+  font.release()
+}

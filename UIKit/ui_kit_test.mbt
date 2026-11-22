@@ -131,3 +131,58 @@ test "UIView frame, bounds, hierarchy, alpha, hidden, tag, and UILabel text" {
     inspect(@UIKit.UILabel::with_text("Hello UIKit") == None, content="true")
   }
 }
+
+///|
+test "OC-09: UIView::on_user_interface_style_change Subscription" {
+  if @UIKit.is_uikit_available() {
+    let view = @UIKit.UIView::with_frame(0.0, 0.0, 50.0, 50.0).unwrap()
+    let sub = view.on_user_interface_style_change(fn(_v) { () })
+    assert_true(sub.is_active())
+    sub.cancel()
+    sub.cancel()
+    assert_false(sub.is_active())
+  } else {
+    let stub = @UIKit.UIView::from_object(@Foundation.NSObject::new().as_object())
+    let sub = stub.on_user_interface_style_change(fn(_v) { () })
+    assert_false(sub.is_active())
+    sub.cancel()
+  }
+}
+
+///|
+test "UIKit convenience wrappers: contentMode, clipsToBounds, accessibilityLabel, secureTextEntry, run_app" {
+  // Typecheck reference for @UIKit.run_app without launching UIApplicationMain.
+  let _run_app_fn : (Array[String]?, String?, String?) -> Int raise @Objc2Runtime.CocoaError = (
+    _a,
+    _p,
+    _d,
+  ) => @UIKit.run_app()
+  if @UIKit.is_uikit_available() {
+    let view = @UIKit.UIView::with_frame(0.0, 0.0, 80.0, 40.0).unwrap()
+    view.set_content_mode(@UIKit.UIViewContentMode::scale_aspect_fit())
+    assert_eq(view.content_mode(), @UIKit.UIViewContentMode::scale_aspect_fit())
+    view.set_clips_to_bounds(true)
+    assert_true(view.clips_to_bounds())
+    view.set_accessibility_label(Some("HeroBanner"))
+    assert_eq(view.accessibility_label_string(), Some("HeroBanner"))
+
+    let tf = @UIKit.UITextField::new()
+    tf.set_secure_text_entry(true)
+    assert_true(tf.is_secure_text_entry())
+
+    let tv = @UIKit.UITextView::new()
+    tv.set_secure_text_entry(true)
+    assert_true(tv.is_secure_text_entry())
+  } else {
+    let stub = @UIKit.UIView::from_object(@Foundation.NSObject::new().as_object())
+    stub.set_content_mode(@UIKit.UIViewContentMode::scale_aspect_fit())
+    stub.set_clips_to_bounds(true)
+    stub.set_accessibility_label(Some("Stub"))
+    let tf_stub = @UIKit.UITextField::from_object(@Foundation.NSObject::new().as_object())
+    tf_stub.set_secure_text_entry(true)
+    assert_false(tf_stub.is_secure_text_entry())
+    let tv_stub = @UIKit.UITextView::from_object(@Foundation.NSObject::new().as_object())
+    tv_stub.set_secure_text_entry(true)
+    assert_false(tv_stub.is_secure_text_entry())
+  }
+}

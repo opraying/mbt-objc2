@@ -87,3 +87,48 @@ pub impl Show for CMTimeRange with output(self, logger) {
 
 ///|
 pub extend CMTimeRange with Show::{output, to_string}
+
+///|
+/// `CMVideoDimensions` (`width`, `height`).
+#derive(Eq, Debug, Default)
+pub(all) struct CMVideoDimensions {
+  width : Int32
+  height : Int32
+}
+
+///|
+pub fn CMVideoDimensions::new(width : Int32, height : Int32) -> CMVideoDimensions {
+  { width, height }
+}
+
+///|
+pub fn CMVideoDimensions::to_tuple(self : CMVideoDimensions) -> (Int32, Int32) {
+  (self.width, self.height)
+}
+
+///|
+pub fn CMVideoDimensions::from_tuple(t : (Int32, Int32)) -> CMVideoDimensions {
+  { width: t.0, height: t.1 }
+}
+
+///|
+pub extend CMVideoDimensions with Eq::{equal, not_equal}
+
+///|
+pub extend CMVideoDimensions with Default::{default}
+
+///|
+pub extend CMVideoDimensions with @debug.Debug::{to_repr}
+
+///|
+pub impl Show for CMVideoDimensions with output(self, logger) {
+  logger.write_string("CMVideoDimensions { ")
+  logger.write_string("width: ")
+  logger.write_string(self.width.to_string())
+  logger.write_string(", height: ")
+  logger.write_string(self.height.to_string())
+  logger.write_string(" }")
+}
+
+///|
+pub extend CMVideoDimensions with Show::{output, to_string}

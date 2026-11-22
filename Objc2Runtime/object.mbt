@@ -143,6 +143,17 @@ pub fn adopt_class(p : Class) -> Class? {
 }
 
 ///|
+#borrow(obj, cls)
+extern "C" fn objc2_object_set_class(obj : Object, cls : Class) -> Class = "objc2_object_set_class"
+
+///|
+/// Dynamically change `obj`'s Objective-C class (`object_setClass`), returning
+/// the previous `Class` (or `None` if `Nil`).
+pub fn object_set_class(obj : Object, cls : Class) -> Class? {
+  adopt_class(objc2_object_set_class(obj, cls))
+}
+
+///|
 /// Interned selector. Runtime-owned; do not release.
 #external
 pub type Sel
@@ -2553,6 +2564,18 @@ extern "C" fn objc2_msg_send_super_d4_id_pack(
 
 ///|
 #borrow(receiver, superclass, sel)
+extern "C" fn objc2_msg_send_super_d4_d4_pack(
+  receiver : Object,
+  superclass : Class,
+  sel : Sel,
+  d0 : Double,
+  d1 : Double,
+  d2 : Double,
+  d3 : Double,
+) -> Double = "objc2_msg_send_super_d4_d4_pack"
+
+///|
+#borrow(receiver, superclass, sel)
 extern "C" fn objc2_msg_send_super_q2_pack(
   receiver : Object,
   superclass : Class,
@@ -2958,6 +2981,28 @@ pub fn msg_send_super_d4_id_tuple(
   arg : Object,
 ) -> (Double, Double, Double, Double) {
   let f0 = objc2_msg_send_super_d4_id_pack(receiver, superclass, sel, arg)
+  (f0, lane_f64(1), lane_f64(2), lane_f64(3))
+}
+
+///|
+pub fn msg_send_super_d4_d4_tuple(
+  receiver : Object,
+  superclass : Class,
+  sel : Sel,
+  d0 : Double,
+  d1 : Double,
+  d2 : Double,
+  d3 : Double,
+) -> (Double, Double, Double, Double) {
+  let f0 = objc2_msg_send_super_d4_d4_pack(
+    receiver,
+    superclass,
+    sel,
+    d0,
+    d1,
+    d2,
+    d3,
+  )
   (f0, lane_f64(1), lane_f64(2), lane_f64(3))
 }
 

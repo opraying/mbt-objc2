@@ -5,40 +5,11 @@
 /// threads via `@Objc2Runtime.AsyncBox` and wake the coroutine over a pipe.
 
 ///|
-#borrow(pointer)
-extern "C" fn av_nsvalue_with_pointer_ffi(
-  pointer : @Objc2Runtime.Ptr,
-) -> NullableObject = "objc2_NSValue_valueWithPointer_"
-
-///|
-#borrow(obj, sel, dst)
-extern "C" fn av_msg_send_void_ptr_i64_ffi(
+#borrow(obj, key)
+extern "C" fn objc2_av_status_of_value_for_key_error(
   obj : Object,
-  sel : Sel,
-  dst : @Objc2Runtime.Ptr,
-  size : Int64,
-) -> Unit = "objc2_msg_send_void_ptr_i64"
-
-///|
-#borrow(obj, sel, key, err_holder)
-extern "C" fn av_msg_send_i64_id_holder_ffi(
-  obj : Object,
-  sel : Sel,
   key : Object,
-  err_holder : @Objc2Runtime.Ptr,
-) -> Int64 = "objc2_msg_send_i64_id_id"
-
-///|
-#borrow(slot)
-extern "C" fn av_read_ptr_slot_ffi(
-  slot : @Objc2Runtime.Ptr,
-) -> @Objc2Runtime.Ptr = "objc2_unwrap"
-
-///|
-#borrow(raw_err)
-extern "C" fn av_nserror_take_ffi(
-  raw_err : @Objc2Runtime.Ptr,
-) -> NullableObject = "objc2_nserror_take"
+) -> Int64 = "objc2_av_status_of_value_for_key_error"
 
 ///|
 /// Wrap a `CMTime` (`{value, timescale, flags, epoch}`, `@encode` = `{?=qiIq}`)
@@ -76,56 +47,14 @@ pub fn AVAsynchronousKeyValueLoading::status_of_value_for_key_error(
   self : AVAsynchronousKeyValueLoading,
   key : @Foundation.NSString,
 ) -> (Int64, @Foundation.NSError?) {
-  let slot_data = match @Foundation.NSMutableData::data_with_length(8UL) {
-    Some(d) => d
-    None =>
-      abort(
-        "AVAsynchronousKeyValueLoading::status_of_value_for_key_error failed to allocate slot",
-      )
-  }
-  let holder_data = match @Foundation.NSMutableData::data_with_length(8UL) {
-    Some(d) => d
-    None =>
-      abort(
-        "AVAsynchronousKeyValueLoading::status_of_value_for_key_error failed to allocate holder",
-      )
-  }
-  let mutable_bytes_sel = @Objc2Runtime.sel_register(b"mutableBytes")
-  let slot_ptr = @Objc2Runtime.msg_send_ptr(
-    slot_data.as_object(),
-    mutable_bytes_sel,
-  )
-  let holder_ptr = @Objc2Runtime.msg_send_ptr(
-    holder_data.as_object(),
-    mutable_bytes_sel,
-  )
-  let ptr_val = match
-    @Foundation.NSValue::adopt(av_nsvalue_with_pointer_ffi(slot_ptr)) {
-    Some(v) => v
-    None =>
-      abort(
-        "AVAsynchronousKeyValueLoading::status_of_value_for_key_error failed to wrap pointer",
-      )
-  }
-  av_msg_send_void_ptr_i64_ffi(
-    ptr_val.as_object(),
-    @Objc2Runtime.sel_register(b"getValue:size:"),
-    holder_ptr,
-    8L,
-  )
-  let status = av_msg_send_i64_id_holder_ffi(
+  let status = objc2_av_status_of_value_for_key_error(
     self.as_object(),
-    @Objc2Runtime.sel_register(b"statusOfValueForKey:error:"),
     key.as_object(),
-    holder_ptr,
   )
-  let raw_err = av_read_ptr_slot_ffi(slot_ptr)
-  let err_opt = match @Objc2Runtime.adopt_nserror(av_nserror_take_ffi(raw_err)) {
+  let err_opt = match @Objc2Runtime.take_nserror() {
     Some(e) => Some(@Foundation.NSError::from_runtime(e))
     None => None
   }
-  ignore(slot_data.as_nsdata().len())
-  ignore(holder_data.as_nsdata().len())
   (status, err_opt)
 }
 

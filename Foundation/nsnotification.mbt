@@ -33,3 +33,23 @@ pub fn NSNotificationCenter::observe_name(
     using_block=handler,
   )
 }
+
+///|
+/// Register a block observer for `name` (with optional sender `object` and
+/// `queue`) and return an idempotent `@Objc2Runtime.Subscription` whose
+/// `cancel()` calls `remove_observer`.
+pub fn NSNotificationCenter::on_notification(
+  self : NSNotificationCenter,
+  name : String,
+  object? : NSObject,
+  queue? : NSOperationQueue,
+  handler : (NSNotification) -> Unit,
+) -> @Objc2Runtime.Subscription {
+  let token = self.add_observer_for_name(
+    Some(NSString::of(name)),
+    object=object,
+    queue=queue,
+    using_block=handler,
+  )
+  @Objc2Runtime.Subscription::new(fn() { self.remove_observer(token) })
+}

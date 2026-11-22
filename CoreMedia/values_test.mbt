@@ -8,3 +8,11 @@ test "CMTime value struct" {
   )
   assert_eq(range.duration.seconds(), 2.0)
 }
+
+///|
+test "OC-10: CMVideoDimensions value struct" {
+  let dims = @CoreMedia.CMVideoDimensions::new(1920, 1080)
+  assert_eq(dims.to_tuple(), (1920, 1080))
+  assert_eq(@CoreMedia.CMVideoDimensions::from_tuple((1920, 1080)), dims)
+  assert_true(dims.to_string().contains("CMVideoDimensions"))
+}

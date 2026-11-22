@@ -37,3 +37,9 @@ pub fn NSData::to_bytes(self : NSData) -> Bytes {
     buf
   }
 }
+
+///|
+/// Copy of the mutable buffer (`getBytes:length:`). Empty data → empty `Bytes`.
+pub fn NSMutableData::to_bytes(self : NSMutableData) -> Bytes {
+  self.as_nsdata().to_bytes()
+}

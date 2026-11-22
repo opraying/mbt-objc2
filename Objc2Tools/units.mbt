@@ -770,6 +770,18 @@ pub fn uikit_unsupported_stub_mbt() -> String {
       framework: "UIKit",
       methods: [],
     },
+    {
+      name: "UITextField",
+      super_name: Some("UIView"),
+      framework: "UIKit",
+      methods: [],
+    },
+    {
+      name: "UITextView",
+      super_name: Some("UIView"),
+      framework: "UIKit",
+      methods: [],
+    },
   ]
   let ir : HeaderIr = { classes, functions: [], constants: [], docs: Map([]) }
   let names : Map[String, Bool] = Map([])

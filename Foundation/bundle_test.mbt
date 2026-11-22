@@ -14,7 +14,14 @@ test "bundle: try_running_functions" {
 test "NSBundle main name" {
   let bundle = @Foundation.NSBundle::main_bundle()
   match bundle.name() {
-    None => ()
-    Some(_) => ()
+    None => assert_true(bundle.name_string() is None)
+    Some(n) => assert_eq(bundle.name_string(), Some(n.to_string()))
   }
+  ignore(bundle.bundle_id())
+  ignore(bundle.short_version())
+  ignore(bundle.build_version())
+  assert_true(
+    bundle.path_for_resource_string("__nonexistent_objc2_res__", of_type="txt")
+    is None,
+  )
 }

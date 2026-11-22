@@ -56,6 +56,50 @@ ALIASES = {
     "macabi": "maccatalyst",
 }
 
+APPLE_MBT_TARGETS = {
+    "macos": "macos",
+    "macos-arm64": "macos",
+    "macos-x86_64": "macos",
+    "macosx": "macos",
+    "ios": "ios",
+    "ios-arm64": "ios",
+    "iphoneos": "ios",
+    "ios-sim": "ios-sim",
+    "ios-sim-arm64": "ios-sim",
+    "ios-sim-x86_64": "ios-sim",
+    "iphonesimulator": "ios-sim",
+    "ios-simulator": "ios-sim",
+    "visionos": "visionos",
+    "visionos-arm64": "visionos",
+    "xros": "visionos",
+    "visionos-sim": "visionos-sim",
+    "visionos-sim-arm64": "visionos-sim",
+    "visionos-sim-x86_64": "visionos-sim",
+    "xrsimulator": "visionos-sim",
+    "visionos-simulator": "visionos-sim",
+    "tvos": "tvos",
+    "tvos-arm64": "tvos",
+    "appletvos": "tvos",
+    "tvos-sim": "tvos-sim",
+    "tvos-sim-arm64": "tvos-sim",
+    "tvos-sim-x86_64": "tvos-sim",
+    "appletvsimulator": "tvos-sim",
+    "tvos-simulator": "tvos-sim",
+    "watchos": "watchos",
+    "watchos-arm64_32": "watchos",
+    "watchos-arm64": "watchos",
+    "watchos-sim": "watchos-sim",
+    "watchos-sim-arm64": "watchos-sim",
+    "watchos-sim-x86_64": "watchos-sim",
+    "watchsimulator": "watchos-sim",
+    "watchos-simulator": "watchos-sim",
+    "maccatalyst": "maccatalyst",
+    "maccatalyst-arm64": "maccatalyst",
+    "maccatalyst-x86_64": "maccatalyst",
+    "catalyst": "maccatalyst",
+    "macabi": "maccatalyst",
+}
+
 # Packages whose framework flags come from somewhere other than
 # translation-config.toml. Objc2Runtime links Foundation + libobjc once for
 # everyone (every package imports it), so other packages never repeat them.
@@ -114,10 +158,17 @@ def fw_linkable(fw_dir, name):
 
 
 def main():
-    raw = os.environ.get("OBJC2_TARGET", "").strip().lower() or "macos"
-    target = ALIASES.get(raw, raw)
+    mbt_target = os.environ.get("MBT_TARGET", "").strip().lower()
+    if mbt_target:
+        if mbt_target not in APPLE_MBT_TARGETS:
+            emit({"vars": {"OBJC2_TARGET": "inactive", "OBJC2_SDKROOT": ""}, "link_configs": []})
+            return
+        target = APPLE_MBT_TARGETS[mbt_target]
+    else:
+        raw = os.environ.get("OBJC2_TARGET", "").strip().lower() or "macos"
+        target = ALIASES.get(raw, raw)
     if target not in PLATFORMS:
-        log("unknown OBJC2_TARGET=%r (expected %s)" % (raw, ", ".join(PLATFORMS)))
+        log("unknown OBJC2_TARGET=%r (expected %s)" % (target, ", ".join(PLATFORMS)))
         sys.exit(1)
     if os.environ.get("MOON_BACKEND", "native") not in ("native", "llvm"):
         emit({"vars": {"OBJC2_TARGET": target}})

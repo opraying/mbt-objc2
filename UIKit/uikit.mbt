@@ -571,3 +571,82 @@ pub fn run_application_main(
     ui_application_main(argc, argv, principal, delegate)
   })
 }
+
+///|
+/// Short ergonomic entry point forwarding to `run_application_main`.
+pub fn run_app(
+  args? : Array[String] = ["app"],
+  principal_class? : String? = None,
+  delegate_class? : String? = None,
+) -> Int raise @Objc2Runtime.CocoaError {
+  run_application_main(args~, principal_class~, delegate_class~)
+}
+
+///|
+/// `-[UIView setAccessibilityLabel:]` from a MoonBit `String?`.
+pub fn UIView::set_accessibility_label(self : UIView, label : String?) -> Unit {
+  let obj = label.map(fn(s) { @Foundation.NSString::of(s).as_object() })
+  @Objc2Runtime.msg_send_void_id(
+    self.as_object(),
+    @Objc2Runtime.sel_register(b"setAccessibilityLabel:"),
+    @Objc2Runtime.object_or_none(obj),
+  )
+}
+
+///|
+/// `-[UIView accessibilityLabel]` as a MoonBit `String?`.
+pub fn UIView::accessibility_label_string(self : UIView) -> String? {
+  match
+    @Objc2Runtime.msg_send_id_object(
+      self.as_object(),
+      @Objc2Runtime.sel_register(b"accessibilityLabel"),
+      @Objc2Runtime.Other,
+    ) {
+    None => None
+    Some(o) => Some(@Foundation.NSString::from_object(o).to_string())
+  }
+}
+
+///|
+/// `-[UITextField setSecureTextEntry:]`.
+pub fn UITextField::set_secure_text_entry(
+  self : UITextField,
+  secure : Bool,
+) -> Unit {
+  @Objc2Runtime.msg_send_void_bool(
+    self.as_object(),
+    @Objc2Runtime.sel_register(b"setSecureTextEntry:"),
+    secure,
+  )
+}
+
+///|
+/// `-[UITextField isSecureTextEntry]`.
+pub fn UITextField::is_secure_text_entry(self : UITextField) -> Bool {
+  @Objc2Runtime.msg_send_bool(
+    self.as_object(),
+    @Objc2Runtime.sel_register(b"isSecureTextEntry"),
+  )
+}
+
+///|
+/// `-[UITextView setSecureTextEntry:]`.
+pub fn UITextView::set_secure_text_entry(
+  self : UITextView,
+  secure : Bool,
+) -> Unit {
+  @Objc2Runtime.msg_send_void_bool(
+    self.as_object(),
+    @Objc2Runtime.sel_register(b"setSecureTextEntry:"),
+    secure,
+  )
+}
+
+///|
+/// `-[UITextView isSecureTextEntry]`.
+pub fn UITextView::is_secure_text_entry(self : UITextView) -> Bool {
+  @Objc2Runtime.msg_send_bool(
+    self.as_object(),
+    @Objc2Runtime.sel_register(b"isSecureTextEntry"),
+  )
+}

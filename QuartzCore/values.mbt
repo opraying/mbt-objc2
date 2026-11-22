@@ -84,3 +84,68 @@ pub impl Show for CATransform3D with output(self, logger) {
 
 ///|
 pub extend CATransform3D with Show::{output, to_string}
+
+///|
+/// `CAFrameRateRange` (`minimum`, `maximum`, `preferred` in Hz).
+#derive(Eq, Debug, Default)
+pub(all) struct CAFrameRateRange {
+  minimum : Double
+  maximum : Double
+  preferred : Double
+}
+
+///|
+pub fn CAFrameRateRange::new(
+  minimum : Double,
+  maximum : Double,
+  preferred : Double,
+) -> CAFrameRateRange {
+  { minimum, maximum, preferred }
+}
+
+///|
+pub fn CAFrameRateRange::to_tuple(
+  self : CAFrameRateRange,
+) -> (Double, Double, Double) {
+  (self.minimum, self.maximum, self.preferred)
+}
+
+///|
+pub fn CAFrameRateRange::from_tuple(
+  t : (Double, Double, Double),
+) -> CAFrameRateRange {
+  { minimum: t.0, maximum: t.1, preferred: t.2 }
+}
+
+///|
+pub extend CAFrameRateRange with Eq::{equal, not_equal}
+
+///|
+pub extend CAFrameRateRange with Default::{default}
+
+///|
+pub extend CAFrameRateRange with @debug.Debug::{to_repr}
+
+///|
+pub impl Show for CAFrameRateRange with output(self, logger) {
+  logger.write_string("CAFrameRateRange { ")
+  logger.write_string("minimum: ")
+  logger.write_string(self.minimum.to_string())
+  logger.write_string(", maximum: ")
+  logger.write_string(self.maximum.to_string())
+  logger.write_string(", preferred: ")
+  logger.write_string(self.preferred.to_string())
+  logger.write_string(" }")
+}
+
+///|
+pub extend CAFrameRateRange with Show::{output, to_string}
+
+///|
+/// Ergonomic `CAFrameRateRange` struct wrapper around `CADisplayLink::set_preferred_frame_rate_range`.
+pub fn CADisplayLink::set_preferred_frame_rate_range_struct(
+  self : CADisplayLink,
+  range : CAFrameRateRange,
+) -> Unit {
+  self.set_preferred_frame_rate_range(range.to_tuple())
+}

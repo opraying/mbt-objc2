@@ -8,7 +8,7 @@
 
 ///|
 /// Bump when emitter output shape changes without an IR schema bump.
-pub const EMIT_SCHEMA : String = "138"
+pub const EMIT_SCHEMA : String = "139"
 
 ///|
 let emit_stamp_skips : Array[Int] = [0]

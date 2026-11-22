@@ -508,3 +508,120 @@ test "A1 Ptr getters: cg_bitmap_context_get_data pixel reads & cg_color_get_comp
   assert_true((comps.read_f64(offset=16L) - 0.5).abs() < 1.0e-6)
   assert_true((comps.read_f64(offset=24L) - 1.0).abs() < 1.0e-6)
 }
+
+///|
+test "OC-08: cg_data_provider_from_bytes, cg_data_provider_sequential, cg_main_display_id, cg_event_tap_create_with_handler" {
+  // UAF-safe CFData-backed CGDataProvider.
+  let payload = b"0123456789ABCDEF"
+  let dp = need(@CoreGraphics.cg_data_provider_from_bytes(payload), "dp")
+  let copied = need(@CoreGraphics.cg_data_provider_copy_data(Some(dp.raw())), "copy_data")
+  assert_eq(@CoreFoundation.cf_data_to_bytes(copied.raw()), payload)
+  dp.release()
+
+  // Sequential CGDataProvider with MoonBit closures & C releaseInfo cleanup.
+  let src = b"ABCDEFGHIJKLMNOPQRSTUVWXYZ"
+  let cursor = Ref(0)
+  let rewinds = Ref(0)
+  let seq_dp = need(
+    @CoreGraphics.cg_data_provider_sequential(
+      get_bytes=fn(buf) {
+        let avail = src.length() - cursor.val
+        if avail <= 0 {
+          return 0
+        }
+        let n = if buf.length() < avail { buf.length() } else { avail }
+        for i in 0..<n {
+          buf[i] = src[cursor.val + i]
+        }
+        cursor.val = cursor.val + n
+        n
+      },
+      skip_forward=fn(count) {
+        let remain = (src.length() - cursor.val).to_int64()
+        let step = if count < 0L {
+          0L
+        } else if count > remain {
+          remain
+        } else {
+          count
+        }
+        cursor.val = cursor.val + step.to_int()
+        step
+      },
+      rewind=fn() {
+        cursor.val = 0
+        rewinds.val = rewinds.val + 1
+      },
+    ),
+    "seq_dp",
+  )
+  let seq_bytes = need(
+    @CoreGraphics.cg_data_provider_copy_data(Some(seq_dp.raw())),
+    "seq copy_data",
+  )
+  assert_eq(@CoreFoundation.cf_data_to_bytes(seq_bytes.raw()), src)
+  seq_dp.release()
+
+  // cg_main_display_id compiles across all slices and returns display ID on macOS.
+  let did = @CoreGraphics.cg_main_display_id()
+  ignore(did)
+
+  // Event tap bridge: may return None without Accessibility permission, or Some + Subscription.
+  let tap_res = @CoreGraphics.cg_event_tap_create_with_handler(
+    @CoreGraphics.CGEventTapLocation::session_event_tap(),
+    @CoreGraphics.CGEventTapPlacement::head_insert_event_tap(),
+    @CoreGraphics.CGEventTapOptions::listen_only(),
+    1UL << 1,
+    fn(_proxy, _ty, ev) { Some(ev) },
+  )
+  match tap_res {
+    None => ()
+    Some((port, sub)) => {
+      sub.cancel()
+      sub.cancel()
+      assert_false(sub.is_active())
+      ignore(port)
+    }
+  }
+}
+
+///|
+test "CGDataProvider::with_bytes and CGImage::create_rgba8" {
+  let payload = b"\x00\x11\x22\x33\x44\x55\x66\x77"
+  let dp = need(@CoreGraphics.CGDataProvider::with_bytes(payload), "dp with_bytes")
+  let copied = need(@CoreGraphics.cg_data_provider_copy_data(Some(dp.raw())), "dp copy")
+  assert_eq(@CoreFoundation.cf_data_to_bytes(copied.raw()), payload)
+  dp.release()
+
+  let rgba = b"\xFF\x00\x00\xFF\x00\xFF\x00\xFF\x00\x00\xFF\xFF\xFF\xFF\xFF\x80"
+  let img = need(@CoreGraphics.CGImage::create_rgba8(2, 2, rgba), "rgba8 2x2")
+  assert_eq(@CoreGraphics.cg_image_get_width(Some(img.raw())), 2UL)
+  assert_eq(@CoreGraphics.cg_image_get_height(Some(img.raw())), 2UL)
+  assert_eq(@CoreGraphics.cg_image_get_bits_per_pixel(Some(img.raw())), 32UL)
+  assert_eq(
+    @CoreGraphics.cg_image_get_alpha_info(Some(img.raw())),
+    @CoreGraphics.CGImageAlphaInfo::premultiplied_last(),
+  )
+  img.release()
+
+  let non_premul = need(
+    @CoreGraphics.CGImage::create_rgba8(
+      2,
+      2,
+      rgba,
+      bytes_per_row=8,
+      premultiplied=false,
+    ),
+    "rgba8 non-premul",
+  )
+  assert_eq(
+    @CoreGraphics.cg_image_get_alpha_info(Some(non_premul.raw())),
+    @CoreGraphics.CGImageAlphaInfo::last(),
+  )
+  non_premul.release()
+
+  // Invalid dimensions / stride / truncated buffer safely return None.
+  assert_true(@CoreGraphics.CGImage::create_rgba8(0, 2, rgba) is None)
+  assert_true(@CoreGraphics.CGImage::create_rgba8(2, 2, b"\x00\x01") is None)
+  assert_true(@CoreGraphics.CGImage::create_rgba8(2, 2, rgba, bytes_per_row=4) is None)
+}

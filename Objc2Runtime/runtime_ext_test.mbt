@@ -458,3 +458,167 @@ test "Invocation: arg_ptr, arg_u64s, set_return_ptr, set_return_u64s, set_return
     (1.5, 2.5, 3.5, 4.5),
   )
 }
+
+///|
+test "Ptr: binary16 read_f16/write_f16 and zero-copy copy_bytes_from" {
+  let (owner, p) = mut_data_buffer(64L)
+  assert_false(p.is_null())
+
+  // Normal & negative zero binary16 values.
+  p.write_f16(Float::from_double(1.0), offset=0L)
+  assert_eq(p.read_u16(offset=0L), (0x3C00).to_uint16())
+  assert_eq(p.read_f16(offset=0L), Float::from_double(1.0))
+
+  p.write_f16(Float::from_double(-2.5), offset=2L)
+  assert_eq(p.read_u16(offset=2L), (0xC100).to_uint16())
+  assert_eq(p.read_f16(offset=2L), Float::from_double(-2.5))
+
+  p.write_f16(Float::from_double(65504.0), offset=4L)
+  assert_eq(p.read_u16(offset=4L), (0x7BFF).to_uint16())
+  assert_eq(p.read_f16(offset=4L), Float::from_double(65504.0))
+
+  // Subnormal smallest positive binary16 (2^-24).
+  p.write_u16((0x0001).to_uint16(), offset=6L)
+  let sub = p.read_f16(offset=6L)
+  assert_true(sub > Float::from_double(0.0))
+  p.write_f16(sub, offset=8L)
+  assert_eq(p.read_u16(offset=8L), (0x0001).to_uint16())
+
+  // Overflow -> +Inf (0x7C00), NaN -> quiet NaN.
+  p.write_f16(Float::from_double(100000.0), offset=10L)
+  assert_eq(p.read_u16(offset=10L), (0x7C00).to_uint16())
+  assert_true(p.read_f16(offset=10L).is_pos_inf())
+
+  p.write_f16(Float::from_double(0.0 / 0.0), offset=12L)
+  assert_true(p.read_f16(offset=12L).is_nan())
+
+  // Zero-copy Bytes memcpy with offset and prefix len.
+  p.fill(b'\x00', 32)
+  p.copy_bytes_from(b"Hello, Metal!", offset=16L)
+  assert_eq(p.offset(16L).read_bytes(13), b"Hello, Metal!")
+  p.copy_bytes_from(b"ABCDEF", len=3, offset=20L)
+  assert_eq(p.offset(16L).read_bytes(13), b"HellABCMetal!")
+  // Clamps len > src.length() and skips len <= 0.
+  p.copy_bytes_from(b"XY", len=99, offset=30L)
+  assert_eq(p.offset(30L).read_bytes(2), b"XY")
+  p.copy_bytes_from(b"ZZ", len=0, offset=30L)
+  assert_eq(p.offset(30L).read_bytes(2), b"XY")
+
+  // NULL safety.
+  let np = @Objc2Runtime.Ptr::null()
+  np.write_f16(Float::from_double(1.0))
+  assert_eq(np.read_f16(), Float::from_double(0.0))
+  np.copy_bytes_from(b"abc")
+  ignore(owner)
+}
+
+///|
+test "object_set_class swaps ObjC isa and returns previous Class" {
+  let cls_a = @Objc2Runtime.ClassDecl::new("Obc2SetClassA")
+    .with_methods(fn(m) { m.add_i64("tag", fn(_me) { 10L }) })
+    .register()
+    .unwrap()
+  let cls_b = @Objc2Runtime.ClassDecl::new("Obc2SetClassB", superclass=cls_a)
+    .with_methods(fn(m) { m.add_i64("tag", fn(_me) { 20L }) })
+    .register()
+    .unwrap()
+  let obj = @Objc2Runtime.msg_send_id(
+    cls_a,
+    @Objc2Runtime.sel_register(b"new"),
+    @Objc2Runtime.New,
+  ).unwrap()
+  assert_eq(
+    @Objc2Runtime.msg_send_i64(obj, @Objc2Runtime.sel_register(b"tag")),
+    10L,
+  )
+  let prev = @Objc2Runtime.object_set_class(obj, cls_b).unwrap()
+  assert_true(prev == cls_a)
+  assert_true(@Objc2Runtime.msg_send_class(obj, ext_sel("class")) == cls_b)
+  assert_eq(
+    @Objc2Runtime.msg_send_i64(obj, @Objc2Runtime.sel_register(b"tag")),
+    20L,
+  )
+}
+
+///|
+fn attach_on_dealloc_scoped(
+  cls : @Objc2Runtime.Class,
+  fired : Ref[Int],
+) -> @Objc2Runtime.Subscription {
+  let obj = @Objc2Runtime.msg_send_id(
+    cls,
+    @Objc2Runtime.sel_register(b"new"),
+    @Objc2Runtime.New,
+  ).unwrap()
+  @Objc2Runtime.on_dealloc(obj, fn() { fired.val = fired.val + 1 })
+}
+
+///|
+test "on_dealloc fires on target release and cancel() disarms cleanly" {
+  let nsobj = @Objc2Runtime.Class::lookup(b"NSObject").unwrap()
+  let fired = Ref(0)
+  let sub1 = attach_on_dealloc_scoped(nsobj, fired)
+  assert_eq(fired.val, 1)
+  assert_true(sub1.is_active())
+  sub1.cancel()
+  assert_false(sub1.is_active())
+
+  let canceled_fired = Ref(0)
+  let obj2 = @Objc2Runtime.msg_send_id(
+    nsobj,
+    @Objc2Runtime.sel_register(b"new"),
+    @Objc2Runtime.New,
+  ).unwrap()
+  let sub2 = @Objc2Runtime.on_dealloc(obj2, fn() {
+    canceled_fired.val = canceled_fired.val + 1
+  })
+  sub2.cancel()
+  sub2.cancel()
+  assert_false(sub2.is_active())
+  ignore(obj2)
+  assert_eq(canceled_fired.val, 0)
+}
+
+///|
+test "ClassDecl::call_super_d4_d4 dispatches CGRect -> CGRect super call" {
+  let base = @Objc2Runtime.ClassDecl::new("Obc2SuperD4D4Base")
+    .with_methods(fn(m) {
+      m.add_invocation(
+        "insetRect:",
+        b"{CGRect={CGPoint=dd}{CGSize=dd}}@:{CGRect={CGPoint=dd}{CGSize=dd}}",
+        fn(_me, inv) {
+          let r = inv.arg_doubles(0, 4)
+          inv.set_return_doubles([r[0] + 1.0, r[1] + 2.0, r[2] - 2.0, r[3] - 4.0])
+        },
+      )
+    })
+  let base_cls = base.register().unwrap()
+  let sub_ref : Ref[@Objc2Runtime.ClassDecl?] = { val: None }
+  let sub = @Objc2Runtime.ClassDecl::new("Obc2SuperD4D4Sub", superclass=base_cls)
+    .with_methods(fn(m) {
+      m.add_invocation(
+        "insetRect:",
+        b"{CGRect={CGPoint=dd}{CGSize=dd}}@:{CGRect={CGPoint=dd}{CGSize=dd}}",
+        fn(me, inv) {
+          let r = inv.arg_doubles(0, 4)
+          let (x, y, w, h) = sub_ref.val
+            .unwrap()
+            .call_super_d4_d4(me, "insetRect:", r[0], r[1], r[2], r[3])
+          inv.set_return_doubles([x * 10.0, y * 10.0, w * 10.0, h * 10.0])
+        },
+      ).add_invocation(
+        "runInsetTest",
+        b"{CGRect={CGPoint=dd}{CGSize=dd}}@:",
+        fn(me, inv) {
+          let (x, y, w, h) = sub_ref.val
+            .unwrap()
+            .call_super_d4_d4(me, "insetRect:", 5.0, 6.0, 20.0, 30.0)
+          inv.set_return_doubles([x * 10.0, y * 10.0, w * 10.0, h * 10.0])
+        },
+      )
+    })
+  sub_ref.val = Some(sub)
+  let inst = sub.instance().unwrap()
+  let (x, y, w, h) = @Objc2Runtime.msg_send_d4_tuple(inst, ext_sel("runInsetTest"))
+  assert_eq((x, y, w, h), (60.0, 80.0, 180.0, 260.0))
+}

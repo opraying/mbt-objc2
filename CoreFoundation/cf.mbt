@@ -228,9 +228,11 @@ pub fn[C : @Objc2Runtime.IsCFType] cf_array_from_values(
   match cf_mutable_array(capacity=values.length().to_int64()) {
     None => None
     Some(arr) => {
-      for v in values {
-        cf_array_append_value(arr.raw(), v)
-      }
+      arr.with_raw(fn(raw_arr) {
+        for v in values {
+          cf_array_append_value(raw_arr, v)
+        }
+      })
       Some(arr.cast_unchecked())
     }
   }
@@ -288,10 +290,12 @@ pub fn[K : @Objc2Runtime.IsCFType, V : @Objc2Runtime.IsCFType] cf_dictionary_fro
   match cf_mutable_dictionary(capacity=pairs.length().to_int64()) {
     None => None
     Some(dict) => {
-      for pair in pairs {
-        let (k, v) = pair
-        cf_dictionary_set_value(dict.raw(), k, v)
-      }
+      dict.with_raw(fn(raw_dict) {
+        for pair in pairs {
+          let (k, v) = pair
+          cf_dictionary_set_value(raw_dict, k, v)
+        }
+      })
       Some(dict.cast_unchecked())
     }
   }
@@ -367,7 +371,9 @@ pub fn cf_url_from_string(s : String) -> CFRetained[CFURL]? {
   match cfstring_from_string(s) {
     None => None
     Some(cf_s) =>
-      cfurl_create_with_string(objc2_cf_null(), cf_s.raw(), null_cfurl())
+      cf_s.with_raw(fn(raw) {
+        cfurl_create_with_string(objc2_cf_null(), raw, null_cfurl())
+      })
   }
 }
 
@@ -396,12 +402,14 @@ pub fn cf_url_from_path_str(
   match cfstring_from_string(path) {
     None => None
     Some(cf_path) =>
-      cfurl_create_with_file_system_path(
-        objc2_cf_null(),
-        cf_path.raw(),
-        kCFURLPOSIXPathStyle,
-        is_directory,
-      )
+      cf_path.with_raw(fn(raw) {
+        cfurl_create_with_file_system_path(
+          objc2_cf_null(),
+          raw,
+          kCFURLPOSIXPathStyle,
+          is_directory,
+        )
+      })
   }
 }
 
@@ -417,7 +425,7 @@ pub fn cf_url_string(url : CFURL) -> String {
 /// (`CFURLCopyFileSystemPath` + `kCFURLPOSIXPathStyle`).
 pub fn cf_url_path_str(url : CFURL) -> String? {
   match cfurl_copy_file_system_path(url, kCFURLPOSIXPathStyle) {
-    Some(cf_s) => Some(cfstring_to_string(cf_s.raw()))
+    Some(cf_s) => Some(cf_s.with_raw(fn(raw) { cfstring_to_string(raw) }))
     None => None
   }
 }

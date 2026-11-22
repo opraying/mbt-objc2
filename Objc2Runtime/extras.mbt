@@ -88,6 +88,23 @@ extern "C" fn objc2_ptr_copy_from(dst : Ptr, src : Ptr, len : Int32) -> Unit = "
 extern "C" fn objc2_ptr_fill(dst : Ptr, byte_val : Int32, len : Int32) -> Unit = "objc2_ptr_fill"
 
 ///|
+#borrow(p)
+extern "C" fn objc2_ptr_read_f16(p : Ptr, offset : Int64) -> Double = "objc2_ptr_read_f16"
+
+///|
+#borrow(p)
+extern "C" fn objc2_ptr_write_f16(p : Ptr, offset : Int64, v : Double) -> Unit = "objc2_ptr_write_f16"
+
+///|
+#borrow(dst, src)
+extern "C" fn objc2_ptr_copy_bytes_from(
+  dst : Ptr,
+  offset : Int64,
+  src : Bytes,
+  len : Int32,
+) -> Unit = "objc2_ptr_copy_bytes_from"
+
+///|
 pub fn Ptr::read_u8(self : Ptr, offset? : Int64 = 0L) -> Byte {
   objc2_ptr_read_u8(self, offset).to_byte()
 }
@@ -199,6 +216,38 @@ pub fn Ptr::copy_from(self : Ptr, src : Ptr, len : Int) -> Unit {
 /// No-op when `self` is NULL or `len <= 0`.
 pub fn Ptr::fill(self : Ptr, byte : Byte, len : Int) -> Unit {
   objc2_ptr_fill(self, byte.to_int(), len)
+}
+
+///|
+/// Read an IEEE-754 binary16 float at `self + offset` and promote to `Float`.
+/// Returns `0.0` when `self` is NULL.
+pub fn Ptr::read_f16(self : Ptr, offset? : Int64 = 0L) -> Float {
+  Float::from_double(objc2_ptr_read_f16(self, offset))
+}
+
+///|
+/// Convert `val` to IEEE-754 binary16 (round-to-nearest-even) and write at `self + offset`.
+/// No-op when `self` is NULL.
+pub fn Ptr::write_f16(self : Ptr, val : Float, offset? : Int64 = 0L) -> Unit {
+  objc2_ptr_write_f16(self, offset, val.to_double())
+}
+
+///|
+/// Zero-copy `memcpy` of `src` (or `len` prefix bytes) into `self + offset`.
+/// No-op when `self` is NULL or `len <= 0`.
+pub fn Ptr::copy_bytes_from(
+  self : Ptr,
+  src : Bytes,
+  len? : Int,
+  offset? : Int64 = 0L,
+) -> Unit {
+  let n = match len {
+    Some(l) => l
+    None => src.length()
+  }
+  if n > 0 {
+    objc2_ptr_copy_bytes_from(self, offset, src, n)
+  }
 }
 
 ///|
@@ -328,6 +377,47 @@ pub fn[T : ObjCObject] get_associated_object(obj : T, key : Ptr) -> Object? {
 /// Remove every associated object from `obj` (`objc_removeAssociatedObjects`).
 pub fn[T : ObjCObject] remove_associated_objects(obj : T) -> Unit {
   objc2_remove_associated_objects(obj.as_object())
+}
+
+///|
+priv struct DeallocHandlerBox {
+  handler : () -> Unit
+}
+
+///|
+#borrow(obj, box)
+extern "C" fn objc2_on_dealloc(
+  obj : Object,
+  box : DeallocHandlerBox,
+  invoke : FuncRef[(DeallocHandlerBox) -> Unit],
+) -> NullableObject = "objc2_on_dealloc"
+
+///|
+#borrow(obs)
+extern "C" fn objc2_dealloc_observer_disarm(obs : Object) -> Unit = "objc2_dealloc_observer_disarm"
+
+///|
+/// Register `handler` to run when `obj` is deallocated by Objective-C
+/// (`Obc2DeallocObserver` attached with `OBJC_ASSOCIATION_RETAIN_NONATOMIC`).
+/// Returns a `Subscription` whose `cancel()` disarms and drops the closure
+/// immediately.
+pub fn on_dealloc(obj : Object, handler : () -> Unit) -> Subscription {
+  let box : DeallocHandlerBox = { handler, }
+  let obs_opt = adopt_object(
+    objc2_on_dealloc(obj, box, fn(b) { (b.handler)() }),
+  )
+  match obs_opt {
+    None => Subscription::new(fn() { () })
+    Some(obs) => {
+      let weak_obs = WeakRef::new(obs)
+      Subscription::new(fn() {
+        match weak_obs.get() {
+          Some(o) => objc2_dealloc_observer_disarm(o)
+          None => ()
+        }
+      })
+    }
+  }
 }
 
 ///|

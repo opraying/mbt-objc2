@@ -62,6 +62,15 @@ fn arg_slot(ty : TypeIr) -> String? {
 }
 
 ///|
+fn ret_slot(ty : TypeIr) -> String? {
+  if is_raw_byte_ptr_type(ty) {
+    Some("ptr")
+  } else {
+    encode_slot(ty.encode)
+  }
+}
+
+///|
 fn family_mbt(sel : String) -> String {
   match retain_family(sel) {
     Alloc => "@Objc2Runtime.Alloc"
@@ -92,7 +101,7 @@ fn send_of(meth : MethodIr) -> SendTrampoline? {
   if args_have_scalar_out(meth.args) {
     return None
   }
-  let ret = match encode_slot(meth.return_ty.encode) {
+  let ret = match ret_slot(meth.return_ty) {
     None => return None
     Some(s) => s
   }

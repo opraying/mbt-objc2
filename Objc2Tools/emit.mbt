@@ -436,7 +436,8 @@ pub fn HeaderIr::emit_with_config(
                 }
                 Ok(ms) => {
                   nmethods = nmethods + 1
-                  if is_scalar_ptr_encode(meth.return_ty.encode) {
+                  if is_scalar_ptr_encode(meth.return_ty.encode) ||
+                    is_raw_byte_ptr_type(meth.return_ty) {
                     need_ptr = true
                   }
                   let ms = guard_chunk(
@@ -533,7 +534,8 @@ pub fn HeaderIr::emit_with_config(
               }
               Ok(ms) => {
                 nmethods = nmethods + 1
-                if is_scalar_ptr_encode(meth.return_ty.encode) {
+                if is_scalar_ptr_encode(meth.return_ty.encode) ||
+                  is_raw_byte_ptr_type(meth.return_ty) {
                   need_ptr = true
                 }
                 let ms = guard_chunk(
@@ -2118,7 +2120,12 @@ fn mbt_return_type(ty : TypeIr) -> Result[String, String] {
     "d" | "f" => Ok("Double")
     "B" | "c" | "C" => Ok("Bool")
     "v" => Ok("Unit")
-    "*" => Ok("Bytes")
+    "*" =>
+      if is_raw_byte_ptr_type(ty) {
+        Ok("@Objc2Runtime.Ptr")
+      } else {
+        Ok("Bytes")
+      }
     _ =>
       if is_scalar_ptr_encode(ty.encode) || is_opaque_ptr_encode(ty.encode) ||
         is_scalar_ptr_ptr_return(ty.encode) || is_fn_ptr_encode(ty.encode) {
@@ -2529,11 +2536,29 @@ fn is_cstring_type(ty : TypeIr) -> Bool {
 }
 
 ///|
+/// Raw byte buffer pointers (`unsigned char *`, `uint8_t *`, `UInt8 *`,
+/// `signed char *`, `int8_t *`, `Byte *`) share `@encode` `"*"` with
+/// NUL-terminated C strings. Returning `Ptr` avoids `strlen` truncation
+/// at interior `0x00` bytes (e.g., `NSBitmapImageRep.bitmapData`).
+fn is_raw_byte_ptr_type(ty : TypeIr) -> Bool {
+  encode_key(ty.encode) == "*" &&
+  (
+    ty.spelling.contains("unsigned char") ||
+    ty.spelling.contains("uint8_t") ||
+    ty.spelling.contains("UInt8") ||
+    ty.spelling.contains("signed char") ||
+    ty.spelling.contains("int8_t") ||
+    ty.spelling.contains("Byte")
+  )
+}
+
+///|
 /// NUL-terminated C string (`char *` / `const char *`), excluding raw
 /// byte buffers (`UInt8 *`, `uint8_t *`, `unsigned char *`) and Carbon
 /// `Ptr` / Pascal `StringPtr` typedefs that share `@encode` `*`.
 fn is_true_cstring_type(ty : TypeIr) -> Bool {
   encode_key(ty.encode) == "*" &&
+  !is_raw_byte_ptr_type(ty) &&
   ty.spelling.contains("char") &&
   !ty.spelling.contains("unsigned") &&
   !ty.spelling.contains("signed")
@@ -4630,9 +4655,13 @@ fn emit_c_fn(
   let send_ret = match ret_split {
     Some(sp) => split_pack_ty(sp)
     None =>
-      match c_send_ret_type(meth.return_ty.encode) {
-        Err(e) => return Err(e)
-        Ok(t) => t
+      if is_raw_byte_ptr_type(meth.return_ty) {
+        "void *"
+      } else {
+        match c_send_ret_type(meth.return_ty.encode) {
+          Err(e) => return Err(e)
+          Ok(t) => t
+        }
       }
   }
   let c_ret = match ret_split {
@@ -4864,7 +4893,7 @@ fn emit_c_fn(
           buf.write_string("  return objc2_wrap_returned(r, \{family});\n")
         }
         buf.write_string("  OBJC2_END_CATCH_RET(0)\n")
-      } else if encode == "*" {
+      } else if encode == "*" && !is_raw_byte_ptr_type(meth.return_ty) {
         if out_stashes.is_empty() {
           buf.write_string("  return objc2_cstr_to_bytes(\{invoke});\n")
         } else {
@@ -4923,7 +4952,7 @@ fn emit_c_fn(
         )
         buf.write_string("  return objc2_wrap_returned(r, \{family});\n")
         buf.write_string("  OBJC2_END_CATCH_ERR_RET(0)\n")
-      } else if encode == "*" {
+      } else if encode == "*" && !is_raw_byte_ptr_type(meth.return_ty) {
         buf.write_string("  const char *r = \{invoke};\n")
         buf.write_string(out_stashes)
         buf.write_string(

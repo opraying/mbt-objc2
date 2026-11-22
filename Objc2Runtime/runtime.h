@@ -380,6 +380,9 @@ double objc2_msg_send_super_d2_id_pack(void *obj, void *superclass, void *sel,
 double objc2_msg_send_super_d4_pack(void *obj, void *superclass, void *sel);
 double objc2_msg_send_super_d4_id_pack(void *obj, void *superclass, void *sel,
                                        void *arg);
+double objc2_msg_send_super_d4_d4_pack(void *obj, void *superclass, void *sel,
+                                       double d0, double d1, double d2,
+                                       double d3);
 int64_t objc2_msg_send_super_q2_pack(void *obj, void *superclass, void *sel);
 int64_t objc2_msg_send_super_q2_id_pack(void *obj, void *superclass, void *sel,
                                         void *arg);
@@ -582,6 +585,13 @@ void objc2_ptr_write_f32(void *p, int64_t offset, double v);
 void objc2_ptr_write_f64(void *p, int64_t offset, double v);
 void objc2_ptr_copy_from(void *dst, void *src, int32_t len);
 void objc2_ptr_fill(void *dst, int32_t byte_val, int32_t len);
+double objc2_ptr_read_f16(void *p, int64_t offset);
+void objc2_ptr_write_f16(void *p, int64_t offset, double val);
+void objc2_ptr_copy_bytes_from(void *dst, int64_t offset, void *src, int32_t len);
+
+/* Native C-callback closure lifetime + Scoped GIL source helpers. */
+void objc2_callback_box_acquire(void *box);
+void objc2_callback_box_release(void *box);
 
 void *objc2_weak_new(void *wrapped);
 void *objc2_weak_load(void *wp);
@@ -590,6 +600,9 @@ void objc2_set_associated_object(void *obj, void *key, void *value,
                                  int32_t policy);
 void *objc2_get_associated_object(void *obj, void *key);
 void objc2_remove_associated_objects(void *obj);
+void *objc2_object_set_class(void *obj, void *cls);
+void *objc2_on_dealloc(void *obj, void *box, void (*invoke)(void *));
+void objc2_dealloc_observer_disarm(void *obs_wrapper);
 
 int32_t objc2_load_framework(void *name);
 void *objc2_dlopen(void *path);

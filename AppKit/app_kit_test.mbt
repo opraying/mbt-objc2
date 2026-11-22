@@ -627,3 +627,31 @@ test "NSControl::on_action and NSMenuItem::on_action fire and cancel cleanly" {
   menu.perform_action_for_item_at_index(0L)
   assert_eq(item_hits.val, 1)
 }
+
+///|
+test "NSBitmapImageRep::bitmap_data returns Ptr and preserves interior 0x00 RGBA bytes" {
+  let rep = need(
+    @AppKit.NSBitmapImageRep::new_with_bitmap_data_planes(
+      Bytes::new(0),
+      pixels_wide=2L,
+      pixels_high=2L,
+      bits_per_sample=8L,
+      samples_per_pixel=4L,
+      has_alpha=true,
+      is_planar=false,
+      color_space_name=need(
+        @AppKit.ns_device_rgb_color_space(),
+        "NSDeviceRGBColorSpace",
+      ),
+      bytes_per_row=8L,
+      bits_per_pixel=32L,
+    ),
+    "rep",
+  )
+  let ptr : @Objc2Runtime.Ptr = rep.bitmap_data()
+  assert_false(ptr.is_null())
+  let rgba = b"\x00\xFF\x00\xFF\x12\x00\x34\x80\x00\x00\x00\x00\xAA\xBB\xCC\xDD"
+  ptr.copy_bytes_from(rgba)
+  assert_eq(ptr.read_bytes(16), rgba)
+  ignore(rep)
+}

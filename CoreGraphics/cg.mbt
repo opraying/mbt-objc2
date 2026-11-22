@@ -124,15 +124,17 @@ pub fn cg_bitmap_context_rgba8(
       CG_IMAGE_ALPHA_PREMULTIPLIED_LAST | CG_BITMAP_BYTE_ORDER_32_HOST
     ).to_int64(),
   )
-  cg_bitmap_context_create(
-    b"", // NULL data: CoreGraphics allocates the bitmap
-    width.to_uint64(),
-    height.to_uint64(),
-    8UL,
-    (width * 4).to_uint64(),
-    Some(space.raw()),
-    info,
-  )
+  space.with_raw(fn(raw_space) {
+    cg_bitmap_context_create(
+      b"", // NULL data: CoreGraphics allocates the bitmap
+      width.to_uint64(),
+      height.to_uint64(),
+      8UL,
+      (width * 4).to_uint64(),
+      Some(raw_space),
+      info,
+    )
+  })
 }
 
 ///|
@@ -141,5 +143,236 @@ pub fn cg_bitmap_to_image(
   ctx : CGContext,
 ) -> @Objc2Runtime.CFRetained[CGImage]? {
   cg_bitmap_context_create_image(Some(ctx))
+}
+
+///|
+/// Safe `CGDataProvider` backed by a `CFData` copy of `bytes`
+/// (`CFDataCreate` + `CGDataProviderCreateWithCFData`). Keeps pixel/PDF data
+/// alive even after MoonBit GC collects `bytes`.
+pub fn cg_data_provider_from_bytes(
+  bytes : Bytes,
+) -> @Objc2Runtime.CFRetained[CGDataProvider]? {
+  match @CoreFoundation.cf_data_from_bytes(bytes) {
+    None => None
+    Some(data) =>
+      data.with_raw(fn(raw) { cg_data_provider_create_with_cf_data(Some(raw)) })
+  }
+}
+
+///|
+/// Safe `CGDataProvider` backed by a `CFData` copy of `bytes`.
+pub fn CGDataProvider::with_bytes(
+  bytes : Bytes,
+) -> @Objc2Runtime.CFRetained[CGDataProvider]? {
+  cg_data_provider_from_bytes(bytes)
+}
+
+///|
+/// Create a GC-managed 8-bpc RGBA `CGImage` (`DeviceRGB`) backed safely by a
+/// `CFData` copy of `bytes`. Returns `None` if dimensions, stride, or byte
+/// length are invalid.
+pub fn CGImage::create_rgba8(
+  width : Int,
+  height : Int,
+  bytes : Bytes,
+  bytes_per_row? : Int,
+  premultiplied? : Bool = true,
+) -> @Objc2Runtime.CFRetained[CGImage]? {
+  if width <= 0 || height <= 0 {
+    return None
+  }
+  let bpr = match bytes_per_row {
+    Some(v) => v
+    None => width * 4
+  }
+  if bpr < width * 4 {
+    return None
+  }
+  if bytes.length().to_int64() < bpr.to_int64() * height.to_int64() {
+    return None
+  }
+  let cs = match cg_color_space_device_rgb() {
+    Some(c) => c
+    None => return None
+  }
+  let dp = match CGDataProvider::with_bytes(bytes) {
+    Some(d) => d
+    None => return None
+  }
+  let alpha = if premultiplied {
+    CGImageAlphaInfo::premultiplied_last().to_raw()
+  } else {
+    CGImageAlphaInfo::last().to_raw()
+  }
+  let bitmap_info = CGBitmapInfo::byte_order_default() |
+    @Objc2Runtime.Bitflags::new(alpha)
+  cs.with_raw(fn(raw_cs) {
+    dp.with_raw(fn(raw_dp) {
+      cg_image_create(
+        width.to_uint64(),
+        height.to_uint64(),
+        8UL,
+        32UL,
+        bpr.to_uint64(),
+        Some(raw_cs),
+        bitmap_info,
+        Some(raw_dp),
+        None,
+        false,
+        CGColorRenderingIntent::rendering_intent_default(),
+      )
+    })
+  })
+}
+
+///|
+priv struct CGSeqCallbacksBox {
+  get_bytes : (FixedArray[Byte]) -> Int
+  skip_forward : ((Int64) -> Int64)?
+  rewind : (() -> Unit)?
+}
+
+///|
+#borrow(src)
+extern "C" fn objc2_cg_copy_fixed_bytes(
+  dst : @Objc2Runtime.Ptr,
+  src : FixedArray[Byte],
+  len : Int32,
+) -> Unit = "objc2_cg_copy_fixed_bytes"
+
+///|
+#borrow(box)
+extern "C" fn objc2_cg_data_provider_sequential(
+  box : CGSeqCallbacksBox,
+  get_bytes_fn : FuncRef[(CGSeqCallbacksBox, @Objc2Runtime.Ptr, Int64) -> Int64],
+  skip_forward_fn : FuncRef[(CGSeqCallbacksBox, Int64) -> Int64],
+  rewind_fn : FuncRef[(CGSeqCallbacksBox) -> Unit],
+  has_skip : Bool,
+  has_rewind : Bool,
+) -> CGDataProvider = "objc2_cg_data_provider_sequential"
+
+///|
+/// GC-managed sequential `CGDataProvider` backed by MoonBit closures
+/// (`CGDataProviderCreateSequential`). The C release callback frees the
+/// closure box automatically when CoreGraphics releases the provider.
+pub fn cg_data_provider_sequential(
+  get_bytes~ : (FixedArray[Byte]) -> Int,
+  skip_forward? : (Int64) -> Int64,
+  rewind? : () -> Unit,
+) -> @Objc2Runtime.CFRetained[CGDataProvider]? {
+  let box : CGSeqCallbacksBox = { get_bytes, skip_forward, rewind }
+  let dp = objc2_cg_data_provider_sequential(
+    box,
+    fn(b, dst, count) {
+      if count <= 0L {
+        return 0L
+      }
+      let n = count.to_int()
+      let buf = FixedArray::make(n, b'\x00')
+      let got = (b.get_bytes)(buf)
+      let clamped = if got < 0 { 0 } else if got > n { n } else { got }
+      if clamped > 0 {
+        objc2_cg_copy_fixed_bytes(dst, buf, clamped)
+      }
+      clamped.to_int64()
+    },
+    fn(b, count) {
+      match b.skip_forward {
+        Some(f) => f(count)
+        None => 0L
+      }
+    },
+    fn(b) {
+      match b.rewind {
+        Some(f) => f()
+        None => ()
+      }
+    },
+    skip_forward is Some(_),
+    rewind is Some(_),
+  )
+  @Objc2Runtime.CFRetained::adopt(dp)
+}
+
+///|
+priv type CGEventTapHandle
+
+///|
+priv struct CGEventTapBox {
+  handler : (CGEventTapProxy, CGEventType, CGEvent) -> CGEvent?
+}
+
+///|
+#borrow(h)
+extern "C" fn objc2_cg_event_tap_is_null(h : NullableObject) -> Bool = "objc2_is_null"
+
+///|
+#borrow(h)
+extern "C" fn objc2_assume_cg_event_tap(h : NullableObject) -> CGEventTapHandle = "objc2_assume_object"
+
+///|
+#borrow(box)
+extern "C" fn objc2_cg_event_tap_create_with_handler(
+  tap : Int32,
+  place : Int32,
+  options : Int32,
+  events_of_interest : Int64,
+  box : CGEventTapBox,
+  invoke : FuncRef[(CGEventTapBox, CGEventTapProxy, UInt, CGEvent) -> @Objc2Runtime.Ptr],
+) -> NullableObject = "objc2_cg_event_tap_create_with_handler"
+
+///|
+#borrow(handle)
+extern "C" fn objc2_cg_event_tap_port(
+  handle : CGEventTapHandle,
+) -> @CoreFoundation.CFMachPort = "objc2_cg_event_tap_port"
+
+///|
+#borrow(handle)
+extern "C" fn objc2_cg_event_tap_cancel(handle : CGEventTapHandle) -> Unit = "objc2_cg_event_tap_cancel"
+
+///|
+/// Create a macOS `CGEventTap` (`CGEventTapCreate`) driven by a MoonBit
+/// `handler` closure, returning `(CFMachPort, Subscription)`. Calling
+/// `Subscription::cancel()` disables the tap, invalidates the `CFMachPort`,
+/// and releases the closure box. Returns `None` if tap creation is denied
+/// or on non-macOS platforms.
+pub fn cg_event_tap_create_with_handler(
+  tap : CGEventTapLocation,
+  place : CGEventTapPlacement,
+  options : CGEventTapOptions,
+  events_of_interest : UInt64,
+  handler : (CGEventTapProxy, CGEventType, CGEvent) -> CGEvent?,
+) -> (@Objc2Runtime.CFRetained[@CoreFoundation.CFMachPort], @Objc2Runtime.Subscription)? {
+  let box : CGEventTapBox = { handler, }
+  let raw_handle = objc2_cg_event_tap_create_with_handler(
+    @Objc2Runtime.enum_to_i32(tap),
+    @Objc2Runtime.enum_to_i32(place),
+    @Objc2Runtime.enum_to_i32(options),
+    events_of_interest.reinterpret_as_int64(),
+    box,
+    fn(b, proxy, ev_ty, ev) {
+      match (b.handler)(proxy, CGEventType(ev_ty), ev) {
+        Some(out_ev) => out_ev.as_ptr()
+        None => @Objc2Runtime.Ptr::null()
+      }
+    },
+  )
+  if objc2_cg_event_tap_is_null(raw_handle) {
+    return None
+  }
+  let handle = objc2_assume_cg_event_tap(raw_handle)
+  let port = match
+    @Objc2Runtime.CFRetained::adopt(objc2_cg_event_tap_port(handle)) {
+    Some(p) => p
+    None => {
+      objc2_cg_event_tap_cancel(handle)
+      return None
+    }
+  }
+  let sub = @Objc2Runtime.Subscription::new(fn() {
+    objc2_cg_event_tap_cancel(handle)
+  })
+  Some((port, sub))
 }
 

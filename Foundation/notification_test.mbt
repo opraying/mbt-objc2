@@ -120,3 +120,26 @@ test "NSNotificationCenter notifications sender object filter and buffered drain
     sub.close()
   })
 }
+
+///|
+test "NSNotificationCenter on_notification Subscription cancel is idempotent" {
+  let center = @Foundation.NSNotificationCenter::default()
+  let uid = @Foundation.NSUUID::random().to_str()
+  let note_name = "com.objc2.test.on_notification.\{uid}"
+  let sender = @Foundation.NSObject::new()
+  let count = Ref(0)
+  let sub = center.on_notification(note_name, object=sender, fn(_note) {
+    count.val = count.val + 1
+  })
+  assert_true(sub.is_active())
+  center.post_name(note_name, Some(sender))
+  assert_eq(count.val, 1)
+  center.post_name(note_name, None)
+  assert_eq(count.val, 1)
+
+  sub.cancel()
+  assert_false(sub.is_active())
+  sub.cancel()
+  center.post_name(note_name, Some(sender))
+  assert_eq(count.val, 1)
+}

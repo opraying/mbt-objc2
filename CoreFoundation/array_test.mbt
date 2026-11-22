@@ -147,4 +147,15 @@ test "array: mutate" {
   array.release()
 }
 
+///|
+test "array: cf_array_from_values loop with_raw no autorelease buildup" {
+  let s1 = port_str("k1")
+  let s2 = port_str("k2")
+  for _ in 0..<200 {
+    let arr = need(@CoreFoundation.cf_array_from_values([s1.raw(), s2.raw()]), "arr")
+    assert_eq(@CoreFoundation.cf_array_count(arr.raw()), 2L)
+    arr.release()
+  }
+}
+
 // ----------------------------------------------------------- bundle.rs

@@ -99,3 +99,33 @@ test "AudioDeviceGetPropertyInfo on kAudioObjectUnknown fails" {
     _ => abort("expected StatusError")
   }
 }
+
+///|
+test "OC-08: AudioObjectPropertyAddress and on_audio_property_changed Subscription" {
+  let addr = @CoreAudio.AudioObjectPropertyAddress::new(
+    @CoreAudio.K_AUDIO_HARDWARE_PROPERTY_DEFAULT_OUTPUT_DEVICE,
+  )
+  assert_eq(
+    addr.selector,
+    @CoreAudio.K_AUDIO_HARDWARE_PROPERTY_DEFAULT_OUTPUT_DEVICE,
+  )
+  assert_eq(@CoreAudio.K_AUDIO_OBJECT_SYSTEM_OBJECT, 1U)
+  assert_eq(
+    @CoreAudio.K_AUDIO_HARDWARE_PROPERTY_DEFAULT_INPUT_DEVICE,
+    fourcc("dIn "),
+  )
+  assert_eq(@CoreAudio.K_AUDIO_HARDWARE_PROPERTY_DEVICES, fourcc("dev#"))
+  assert_true(addr.to_string().contains("AudioObjectPropertyAddress"))
+
+  let sub = @CoreAudio.on_audio_property_changed(
+    @CoreAudio.K_AUDIO_OBJECT_SYSTEM_OBJECT,
+    addr,
+    fn(_addrs) { () },
+  )
+  if @Objc2Runtime.target_os() is MacOS {
+    assert_true(sub.is_active())
+  }
+  sub.cancel()
+  sub.cancel()
+  assert_false(sub.is_active())
+}

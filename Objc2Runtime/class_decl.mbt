@@ -751,6 +751,27 @@ pub fn ClassDecl::call_super_d4_id(
 }
 
 ///|
+pub fn ClassDecl::call_super_d4_d4(
+  self : ClassDecl,
+  me : Object,
+  sel : String,
+  d0 : Double,
+  d1 : Double,
+  d2 : Double,
+  d3 : Double,
+) -> (Double, Double, Double, Double) {
+  msg_send_super_d4_d4_tuple(
+    me,
+    self.superclass(),
+    sel_register(cstring(sel)),
+    d0,
+    d1,
+    d2,
+    d3,
+  )
+}
+
+///|
 pub fn ClassDecl::call_super_q2(
   self : ClassDecl,
   me : Object,

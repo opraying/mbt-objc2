@@ -124,3 +124,37 @@ test "IOServiceMatching builds a matching dictionary" {
       )
   }
 }
+
+///|
+test "OC-09: IOKit safe helpers and K_IO_RETURN_* constants" {
+  assert_eq(@IOKit.K_IO_RETURN_SUCCESS, 0)
+  assert_eq(@IOKit.K_IO_RETURN_ERROR, @IOKit.IO_RETURN_ERROR)
+  assert_true(@IOKit.K_IO_RETURN_NOT_FOUND != 0)
+  assert_true(@IOKit.K_IO_RETURN_INVALID != 0)
+  assert_true(@IOKit.K_IO_RETURN_UNSUPPORTED != 0)
+
+  let port = @IOKit.io_main_port_default()
+  assert_eq(port, 0U)
+  if is_macos() {
+    let dict = @IOKit.io_service_matching_dict("IOPlatformExpertDevice").unwrap()
+    let svc = dict.with_raw(fn(raw) {
+      @IOKit.io_service_get_matching_service(port, raw)
+    })
+    if svc != 0U {
+      match @IOKit.io_registry_entry_cf_property(svc, "IOClass") {
+        Some(cf) => {
+          assert_true(
+            cf.with_raw(fn(raw) {
+              @Objc2Runtime.cfstring_to_string(raw)
+            }).length() >
+            0,
+          )
+        }
+        None => ()
+      }
+      assert_eq(@IOKit.io_object_release_code(svc), @IOKit.K_IO_RETURN_SUCCESS)
+    }
+  } else {
+    assert_true(@IOKit.io_service_matching_dict("IOPlatformExpertDevice") is None)
+  }
+}

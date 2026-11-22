@@ -979,3 +979,45 @@ test "named opaque behind ^v (ABRecordRef) skips the Ptr trampoline" {
   }
   inspect(send_of(plain) is Some(_), content="true")
 }
+
+///|
+test "unsigned char * / uint8_t * returns classify as ptr while const char * stays cstr" {
+  let bitmap_data : MethodIr = {
+    class_method: false,
+    selector: "bitmapData",
+    return_ty: {
+      spelling: "unsigned char * _Nullable",
+      encode: "*",
+      nullability: Some("nullable"),
+    },
+    args: [],
+  }
+  inspect(send_of(bitmap_data).unwrap().name, content="msg_send_ptr")
+  assert_eq(mbt_return_type(bitmap_data.return_ty), Ok("@Objc2Runtime.Ptr"))
+
+  let raw_u8 : MethodIr = {
+    class_method: false,
+    selector: "mutableBytes",
+    return_ty: {
+      spelling: "const uint8_t *",
+      encode: "r*",
+      nullability: None,
+    },
+    args: [],
+  }
+  inspect(send_of(raw_u8).unwrap().name, content="msg_send_ptr")
+  assert_eq(mbt_return_type(raw_u8.return_ty), Ok("@Objc2Runtime.Ptr"))
+
+  let utf8 : MethodIr = {
+    class_method: false,
+    selector: "UTF8String",
+    return_ty: {
+      spelling: "const char * _Nullable",
+      encode: "r*",
+      nullability: Some("nullable"),
+    },
+    args: [],
+  }
+  inspect(send_of(utf8).unwrap().name, content="msg_send_cstr")
+  assert_eq(mbt_return_type(utf8.return_ty), Ok("Bytes"))
+}

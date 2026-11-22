@@ -245,6 +245,21 @@ static void objc2_release_mbt_ptr(void *p) {
   }
 }
 
+void objc2_callback_box_acquire(void *box) {
+  OBJC2_GIL_HOLD_SCOPE;
+  if (box != NULL) {
+    moonbit_incref(box);
+    objc2_gil_source_acquire();
+  }
+}
+
+void objc2_callback_box_release(void *box) {
+  if (box != NULL) {
+    objc2_release_mbt_ptr(box);
+    objc2_gil_source_release();
+  }
+}
+
 typedef struct {
   id obj;
 } objc2_object_t;
@@ -420,6 +435,105 @@ void objc2_ptr_fill(void *dst, int32_t byte_val, int32_t len) {
   memset(dst, byte_val & 0xFF, (size_t)len);
 }
 
+static inline float objc2_f16_to_f32(uint16_t h) {
+  uint32_t sign = (uint32_t)(h & 0x8000u) << 16;
+  uint32_t exp = (h >> 10) & 0x1Fu;
+  uint32_t mant = h & 0x03FFu;
+  uint32_t bits;
+  if (exp == 0) {
+    if (mant == 0) {
+      bits = sign;
+    } else {
+      exp = 1;
+      while ((mant & 0x0400u) == 0) {
+        mant <<= 1;
+        exp--;
+      }
+      mant &= 0x03FFu;
+      uint32_t exp32 = (uint32_t)(127 - 15 + (int32_t)exp);
+      bits = sign | (exp32 << 23) | (mant << 13);
+    }
+  } else if (exp == 31) {
+    bits = sign | 0x7F800000u | (mant << 13);
+  } else {
+    uint32_t exp32 = exp + (127 - 15);
+    bits = sign | (exp32 << 23) | (mant << 13);
+  }
+  float out;
+  memcpy(&out, &bits, sizeof(out));
+  return out;
+}
+
+static inline uint16_t objc2_f32_to_f16(float f) {
+  uint32_t bits;
+  memcpy(&bits, &f, sizeof(bits));
+  uint16_t sign = (uint16_t)((bits >> 16) & 0x8000u);
+  uint32_t exp = (bits >> 23) & 0xFFu;
+  uint32_t mant = bits & 0x7FFFFFu;
+  if (exp == 255) {
+    if (mant == 0) {
+      return sign | 0x7C00u;
+    }
+    uint16_t nan_mant = (uint16_t)(mant >> 13);
+    if (nan_mant == 0) {
+      nan_mant = 1;
+    }
+    return sign | 0x7C00u | 0x0200u | nan_mant;
+  }
+  int32_t new_exp = (int32_t)exp - 127 + 15;
+  if (new_exp >= 31) {
+    return sign | 0x7C00u;
+  }
+  if (new_exp <= 0) {
+    if (new_exp < -10) {
+      return sign;
+    }
+    uint32_t m = (mant | 0x800000u) >> (1 - new_exp);
+    uint32_t round_bit = 1u << 12;
+    uint32_t sticky_mask = round_bit - 1u;
+    if ((m & round_bit) != 0 &&
+        ((m & sticky_mask) != 0 || ((m >> 13) & 1u) != 0)) {
+      m += (1u << 13);
+    }
+    return sign | (uint16_t)(m >> 13);
+  }
+  uint32_t h = ((uint32_t)new_exp << 10) | (mant >> 13);
+  uint32_t rem = mant & 0x1FFFu;
+  if (rem > 0x1000u || (rem == 0x1000u && (h & 1u) != 0)) {
+    h++;
+  }
+  return sign | (uint16_t)h;
+}
+
+double objc2_ptr_read_f16(void *p, int64_t offset) {
+  if (p == NULL) {
+    return 0.0;
+  }
+  uint16_t h = 0;
+  memcpy(&h, (const char *)p + offset, sizeof(h));
+  return (double)objc2_f16_to_f32(h);
+}
+
+void objc2_ptr_write_f16(void *p, int64_t offset, double val) {
+  if (p == NULL) {
+    return;
+  }
+  uint16_t h = objc2_f32_to_f16((float)val);
+  memcpy((char *)p + offset, &h, sizeof(h));
+}
+
+void objc2_ptr_copy_bytes_from(void *dst, int64_t offset, void *src,
+                               int32_t len) {
+  if (dst == NULL || src == NULL || len <= 0) {
+    return;
+  }
+  int32_t avail = (int32_t)Moonbit_array_length((moonbit_bytes_t)src);
+  int32_t n = len < avail ? len : avail;
+  if (n > 0) {
+    memcpy((char *)dst + offset, src, (size_t)n);
+  }
+}
+
 /* --- WeakRef (GC-finalized weak reference; never #external) --- */
 
 typedef struct {
@@ -526,6 +640,83 @@ void objc2_remove_associated_objects(void *obj) {
     objc_removeAssociatedObjects(target);
   }
   OBJC2_CATCH_VOID
+}
+
+void *objc2_object_set_class(void *obj, void *cls) {
+  id target = (id)objc2_unwrap(obj);
+  if (target == nil || cls == NULL) {
+    return NULL;
+  }
+  Class prev = object_setClass(target, (Class)cls);
+  return (void *)prev;
+}
+
+typedef void (*objc2_dealloc_invoke_fn)(void *box);
+
+@interface Obc2DeallocObserver : NSObject {
+@public
+  _Atomic(void *) _box;
+  objc2_dealloc_invoke_fn _invoke;
+}
+- (void)disarm;
+@end
+
+@implementation Obc2DeallocObserver
+- (void)disarm {
+  void *b = atomic_exchange_explicit(&_box, NULL, memory_order_acq_rel);
+  if (b != NULL) {
+    objc2_callback_box_release(b);
+  }
+}
+
+- (void)dealloc {
+  void *b = atomic_exchange_explicit(&_box, NULL, memory_order_acq_rel);
+  if (b != NULL) {
+    {
+      OBJC2_GIL_HOLD_SCOPE;
+      if (_invoke != NULL) {
+        moonbit_incref(b);
+        _invoke(b);
+        moonbit_decref(b);
+      }
+    }
+    objc2_callback_box_release(b);
+  }
+  [super dealloc];
+}
+@end
+
+void *objc2_on_dealloc(void *obj, void *box, void (*invoke)(void *)) {
+  id target = (id)objc2_unwrap(obj);
+  if (target == nil || box == NULL || invoke == NULL) {
+    return NULL;
+  }
+  objc2_callback_box_acquire(box);
+  Obc2DeallocObserver *obs = [[Obc2DeallocObserver alloc] init];
+  if (obs == nil) {
+    objc2_callback_box_release(box);
+    return NULL;
+  }
+  atomic_init(&obs->_box, box);
+  obs->_invoke = invoke;
+  OBJC2_GIL_RELEASE_SCOPE; @try {
+    objc_setAssociatedObject(target, obs, obs,
+                             OBJC_ASSOCIATION_RETAIN_NONATOMIC);
+  }
+  @catch (NSException *e) {
+    (void)e;
+    [obs disarm];
+    [obs release];
+    return NULL;
+  }
+  return objc2_wrap(obs);
+}
+
+void objc2_dealloc_observer_disarm(void *obs_wrapper) {
+  id obs = (id)objc2_unwrap(obs_wrapper);
+  if (obs != nil && [obs isKindOfClass:[Obc2DeallocObserver class]]) {
+    [(Obc2DeallocObserver *)obs disarm];
+  }
 }
 
 /* --- Dynamic loading (dlopen / dlsym / load_framework) and C argv --- */
@@ -4601,6 +4792,31 @@ double objc2_msg_send_super_d4_id_pack(void *obj, void *superclass, void *sel,
   OBJC2_GIL_RELEASE_SCOPE; @try {
     objc2_d4 r = ((objc2_d4 (*)(struct objc_super *, SEL, id))
                       OBJC2_MSGSENDSUPER_STRET)(&s, op, (id)objc2_unwrap(arg));
+    objc2_set_lane_f64(1, r.f1);
+    objc2_set_lane_f64(2, r.f2);
+    objc2_set_lane_f64(3, r.f3);
+    return r.f0;
+  }
+  OBJC2_CATCH_RET(0.0)
+}
+
+double objc2_msg_send_super_d4_d4_pack(void *obj, void *superclass, void *sel,
+                                       double d0, double d1, double d2,
+                                       double d3) {
+  objc2_set_lane_f64(1, 0.0);
+  objc2_set_lane_f64(2, 0.0);
+  objc2_set_lane_f64(3, 0.0);
+  id receiver;
+  SEL op;
+  if (!objc2_instance(obj, sel, &receiver, &op) || superclass == NULL) {
+    return 0.0;
+  }
+  objc2_d4 arg = {d0, d1, d2, d3};
+  struct objc_super s = {receiver, (Class)superclass};
+  OBJC2_SUPER_SCOPE(receiver, op, superclass);
+  OBJC2_GIL_RELEASE_SCOPE; @try {
+    objc2_d4 r = ((objc2_d4 (*)(struct objc_super *, SEL, objc2_d4))
+                      OBJC2_MSGSENDSUPER_STRET)(&s, op, arg);
     objc2_set_lane_f64(1, r.f1);
     objc2_set_lane_f64(2, r.f2);
     objc2_set_lane_f64(3, r.f3);

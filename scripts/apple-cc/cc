@@ -13,8 +13,45 @@ SCRIPT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
 REPO_ROOT="$(cd "${SCRIPT_DIR}/../.." && pwd)"
 SHIMS_DIR="${REPO_ROOT}/scripts/ios-shims"
 
-TARGET="${OBJC2_TARGET:-${OBJC2_CC_TARGET:-macos}}"
-HOST_ARCH="${OBJC2_CC_ARCH:-$(uname -m)}"
+MBT_PARSED_TARGET=""
+MBT_PARSED_ARCH=""
+if [[ -n "${MBT_TARGET:-}" ]]; then
+  _mbt_lower="$(printf '%s' "${MBT_TARGET}" | tr '[:upper:]' '[:lower:]')"
+  case "${_mbt_lower}" in
+    macos-arm64) MBT_PARSED_TARGET="macos"; MBT_PARSED_ARCH="arm64" ;;
+    macos-x86_64) MBT_PARSED_TARGET="macos"; MBT_PARSED_ARCH="x86_64" ;;
+    macos|macosx) MBT_PARSED_TARGET="macos" ;;
+    ios-arm64) MBT_PARSED_TARGET="ios"; MBT_PARSED_ARCH="arm64" ;;
+    ios|iphoneos) MBT_PARSED_TARGET="ios" ;;
+    ios-sim-arm64) MBT_PARSED_TARGET="ios-sim"; MBT_PARSED_ARCH="arm64" ;;
+    ios-sim-x86_64) MBT_PARSED_TARGET="ios-sim"; MBT_PARSED_ARCH="x86_64" ;;
+    ios-sim|iphonesimulator|ios-simulator) MBT_PARSED_TARGET="ios-sim" ;;
+    visionos-arm64) MBT_PARSED_TARGET="visionos"; MBT_PARSED_ARCH="arm64" ;;
+    visionos|xros) MBT_PARSED_TARGET="visionos" ;;
+    visionos-sim-arm64) MBT_PARSED_TARGET="visionos-sim"; MBT_PARSED_ARCH="arm64" ;;
+    visionos-sim-x86_64) MBT_PARSED_TARGET="visionos-sim"; MBT_PARSED_ARCH="x86_64" ;;
+    visionos-sim|xrsimulator|visionos-simulator) MBT_PARSED_TARGET="visionos-sim" ;;
+    tvos-arm64) MBT_PARSED_TARGET="tvos"; MBT_PARSED_ARCH="arm64" ;;
+    tvos|appletvos) MBT_PARSED_TARGET="tvos" ;;
+    tvos-sim-arm64) MBT_PARSED_TARGET="tvos-sim"; MBT_PARSED_ARCH="arm64" ;;
+    tvos-sim-x86_64) MBT_PARSED_TARGET="tvos-sim"; MBT_PARSED_ARCH="x86_64" ;;
+    tvos-sim|appletvsimulator|tvos-simulator) MBT_PARSED_TARGET="tvos-sim" ;;
+    watchos-arm64_32) MBT_PARSED_TARGET="watchos"; MBT_PARSED_ARCH="arm64_32" ;;
+    watchos-arm64) MBT_PARSED_TARGET="watchos"; MBT_PARSED_ARCH="arm64" ;;
+    watchos) MBT_PARSED_TARGET="watchos" ;;
+    watchos-sim-arm64) MBT_PARSED_TARGET="watchos-sim"; MBT_PARSED_ARCH="arm64" ;;
+    watchos-sim-x86_64) MBT_PARSED_TARGET="watchos-sim"; MBT_PARSED_ARCH="x86_64" ;;
+    watchos-sim|watchsimulator|watchos-simulator) MBT_PARSED_TARGET="watchos-sim" ;;
+    maccatalyst-arm64) MBT_PARSED_TARGET="maccatalyst"; MBT_PARSED_ARCH="arm64" ;;
+    maccatalyst-x86_64) MBT_PARSED_TARGET="maccatalyst"; MBT_PARSED_ARCH="x86_64" ;;
+    maccatalyst|catalyst|macabi) MBT_PARSED_TARGET="maccatalyst" ;;
+    *) MBT_PARSED_TARGET="${_mbt_lower}" ;;
+  esac
+fi
+
+TARGET="${OBJC2_TARGET:-${OBJC2_CC_TARGET:-${MBT_PARSED_TARGET:-macos}}}"
+EXPLICIT_ARCH="${OBJC2_CC_ARCH:-${MBT_PARSED_ARCH:-}}"
+HOST_ARCH="${EXPLICIT_ARCH:-$(uname -m)}"
 
 # Deployment floor per platform: scripts/min-os.env (env vars override).
 # shellcheck source=../min-os.env
@@ -29,7 +66,7 @@ case "${TARGET}" in
     ;;
   ios|iphoneos)
     SDK_NAME="iphoneos"
-    TRIPLE="arm64-apple-ios${OBJC2_MIN_IOS}"
+    TRIPLE="${EXPLICIT_ARCH:-arm64}-apple-ios${OBJC2_MIN_IOS}"
     EXTRA_FLAGS+=("-isystem" "${SHIMS_DIR}")
     ;;
   ios-sim|iphonesimulator|ios-simulator)
@@ -39,7 +76,7 @@ case "${TARGET}" in
     ;;
   visionos|xros)
     SDK_NAME="xros"
-    TRIPLE="arm64-apple-xros${OBJC2_MIN_VISIONOS}"
+    TRIPLE="${EXPLICIT_ARCH:-arm64}-apple-xros${OBJC2_MIN_VISIONOS}"
     EXTRA_FLAGS+=("-isystem" "${SHIMS_DIR}")
     ;;
   visionos-sim|xrsimulator|visionos-simulator)
@@ -49,7 +86,7 @@ case "${TARGET}" in
     ;;
   tvos|appletvos)
     SDK_NAME="appletvos"
-    TRIPLE="arm64-apple-tvos${OBJC2_MIN_TVOS}"
+    TRIPLE="${EXPLICIT_ARCH:-arm64}-apple-tvos${OBJC2_MIN_TVOS}"
     EXTRA_FLAGS+=("-isystem" "${SHIMS_DIR}")
     ;;
   tvos-sim|appletvsimulator|tvos-simulator)
@@ -59,7 +96,7 @@ case "${TARGET}" in
     ;;
   watchos)
     SDK_NAME="watchos"
-    TRIPLE="arm64_32-apple-watchos${OBJC2_MIN_WATCHOS}"
+    TRIPLE="${EXPLICIT_ARCH:-arm64_32}-apple-watchos${OBJC2_MIN_WATCHOS}"
     EXTRA_FLAGS+=("-isystem" "${SHIMS_DIR}")
     ;;
   watchos-sim|watchsimulator|watchos-simulator)
