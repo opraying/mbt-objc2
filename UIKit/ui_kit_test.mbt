@@ -186,3 +186,63 @@ test "UIKit convenience wrappers: contentMode, clipsToBounds, accessibilityLabel
     assert_false(tv_stub.is_secure_text_entry())
   }
 }
+
+///|
+test "UIPasteboard, clipboard helpers, UIButton::on_click, UITextField::on_text_changed" {
+  if @UIKit.is_uikit_available() {
+    let pb = @UIKit.UIPasteboard::pasteboard_with_unique_name()
+    pb.set_text("uikit-clip")
+    assert_true(pb.has_text())
+    assert_eq(pb.text(), Some("uikit-clip"))
+    ignore(@UIKit.has_clipboard_text())
+    ignore(@UIKit.clipboard_text())
+
+    let btn = @UIKit.UIButton::new()
+    let bsub = btn.on_click(fn(_b) { () })
+    assert_true(bsub.is_active())
+    bsub.cancel()
+    assert_false(bsub.is_active())
+
+    let tf = @UIKit.UITextField::new()
+    let tsub = tf.on_text_changed(fn(_f, _s) { () })
+    assert_true(tsub.is_active())
+    tsub.cancel()
+    assert_false(tsub.is_active())
+  } else {
+    let pb_stub = @UIKit.UIPasteboard::from_object(
+      @Foundation.NSObject::new().as_object(),
+    )
+    assert_false(pb_stub.has_text())
+    assert_eq(pb_stub.text(), None)
+    pb_stub.set_text("noop")
+    assert_eq(@UIKit.clipboard_text(), None)
+    assert_false(@UIKit.has_clipboard_text())
+    @UIKit.set_clipboard_text("noop")
+
+    let btn_stub = @UIKit.UIButton::from_object(
+      @Foundation.NSObject::new().as_object(),
+    )
+    let bsub = btn_stub.on_click(fn(_b) { () })
+    assert_false(bsub.is_active())
+    bsub.cancel()
+
+    let tf_stub = @UIKit.UITextField::from_object(
+      @Foundation.NSObject::new().as_object(),
+    )
+    let tsub = tf_stub.on_text_changed(fn(_f, _s) { () })
+    assert_false(tsub.is_active())
+    tsub.cancel()
+  }
+
+  ignore(@UIKit.is_reduce_motion_enabled())
+  let dl_view = @UIKit.UIView::from_object(@Foundation.NSObject::new().as_object())
+  let dl_sub = dl_view.on_display_frame(fn(_ts_ms) { () })
+  if @UIKit.is_uikit_available() {
+    assert_true(dl_sub.is_active())
+    dl_sub.cancel()
+    assert_false(dl_sub.is_active())
+  } else {
+    assert_false(dl_sub.is_active())
+    dl_sub.cancel()
+  }
+}

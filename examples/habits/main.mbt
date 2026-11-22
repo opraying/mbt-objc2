@@ -42,9 +42,9 @@ fn habit_timeout(url : String) -> Unit {
 /// §3.4 Handle a button click.
 fn habit_button(label : @AppKit.NSTextField, count : Ref[Int]) -> @Objc2Runtime.Subscription {
   let button = @AppKit.NSButton::button_with_title("Increment")
-  button.as_nscontrol().on_action(fn(_sender) {
+  button.on_click(fn(_btn) {
     count.val += 1
-    label.as_nscontrol().set_string_value("Count: \{count.val}")
+    label.set_text("Count: \{count.val}")
   })
 }
 

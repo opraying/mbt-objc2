@@ -43,3 +43,13 @@ pub fn NSData::to_bytes(self : NSData) -> Bytes {
 pub fn NSMutableData::to_bytes(self : NSMutableData) -> Bytes {
   self.as_nsdata().to_bytes()
 }
+
+///|
+/// Write the bytes in `self` to `path` (`-[NSData writeToFile:atomically:]`).
+pub fn[S : ToNSString] NSData::write_to_file(
+  self : NSData,
+  path : S,
+  atomically? : Bool = true,
+) -> Bool {
+  self.write_to_file_atomically(path, atomically)
+}

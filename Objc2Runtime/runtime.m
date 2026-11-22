@@ -653,59 +653,108 @@ void *objc2_object_set_class(void *obj, void *cls) {
 
 typedef void (*objc2_dealloc_invoke_fn)(void *box);
 
-@interface Obc2DeallocObserver : NSObject {
-@public
-  _Atomic(void *) _box;
-  objc2_dealloc_invoke_fn _invoke;
+uint64_t objc2_image_id(void) {
+  return (uint64_t)(uintptr_t)&objc2_gil_enter;
 }
-- (void)disarm;
-@end
 
-@implementation Obc2DeallocObserver
-- (void)disarm {
-  void *b = atomic_exchange_explicit(&_box, NULL, memory_order_acq_rel);
+static Class objc2_dealloc_cls = Nil;
+static ptrdiff_t objc2_dealloc_box_off = 0;
+static ptrdiff_t objc2_dealloc_inv_off = 0;
+
+static void objc2_dealloc_obs_disarm(id self, SEL _cmd) {
+  (void)_cmd;
+  if (self == nil) {
+    return;
+  }
+  _Atomic(void *) *box_slot =
+      (_Atomic(void *) *)((char *)(void *)self + objc2_dealloc_box_off);
+  void *b = atomic_exchange_explicit(box_slot, NULL, memory_order_acq_rel);
   if (b != NULL) {
     objc2_callback_box_release(b);
   }
 }
 
-- (void)dealloc {
-  void *b = atomic_exchange_explicit(&_box, NULL, memory_order_acq_rel);
+static void objc2_dealloc_obs_dealloc(id self, SEL _cmd) {
+  _Atomic(void *) *box_slot =
+      (_Atomic(void *) *)((char *)(void *)self + objc2_dealloc_box_off);
+  objc2_dealloc_invoke_fn *inv_slot =
+      (objc2_dealloc_invoke_fn *)((char *)(void *)self + objc2_dealloc_inv_off);
+  void *b = atomic_exchange_explicit(box_slot, NULL, memory_order_acq_rel);
   if (b != NULL) {
-    {
+    objc2_dealloc_invoke_fn inv = *inv_slot;
+    if (inv != NULL) {
       OBJC2_GIL_HOLD_SCOPE;
-      if (_invoke != NULL) {
-        moonbit_incref(b);
-        _invoke(b);
-        moonbit_decref(b);
-      }
+      moonbit_incref(b);
+      inv(b);
+      moonbit_decref(b);
     }
     objc2_callback_box_release(b);
   }
-  [super dealloc];
+  struct objc_super sup = {self, [NSObject class]};
+  ((void (*)(struct objc_super *, SEL))objc_msgSendSuper)(&sup, _cmd);
 }
-@end
+
+static Class objc2_ensure_dealloc_observer_class(void) {
+  static dispatch_once_t once;
+  dispatch_once(&once, ^{
+    char cls_name[64];
+    snprintf(cls_name, sizeof(cls_name), "Obc2DeallocObserver_%llx",
+             (unsigned long long)objc2_image_id());
+    Class cls = objc_lookUpClass(cls_name);
+    if (cls == Nil) {
+      cls = objc_allocateClassPair([NSObject class], cls_name, 0);
+      if (cls != Nil) {
+        uint8_t align = (uint8_t)__builtin_ctz((unsigned int)sizeof(void *));
+        (void)class_addIvar(cls, "_box", sizeof(void *), align, "^v");
+        (void)class_addIvar(cls, "_invoke", sizeof(void *), align, "^v");
+        (void)class_addMethod(cls, sel_registerName("disarm"),
+                              (IMP)objc2_dealloc_obs_disarm, "v@:");
+        (void)class_addMethod(cls, sel_registerName("dealloc"),
+                              (IMP)objc2_dealloc_obs_dealloc, "v@:");
+        objc_registerClassPair(cls);
+      }
+    }
+    if (cls != Nil) {
+      Ivar iv_box = class_getInstanceVariable(cls, "_box");
+      Ivar iv_inv = class_getInstanceVariable(cls, "_invoke");
+      if (iv_box != NULL && iv_inv != NULL) {
+        objc2_dealloc_box_off = ivar_getOffset(iv_box);
+        objc2_dealloc_inv_off = ivar_getOffset(iv_inv);
+        objc2_dealloc_cls = cls;
+      }
+    }
+  });
+  return objc2_dealloc_cls;
+}
 
 void *objc2_on_dealloc(void *obj, void *box, void (*invoke)(void *)) {
   id target = (id)objc2_unwrap(obj);
   if (target == nil || box == NULL || invoke == NULL) {
     return NULL;
   }
+  Class cls = objc2_ensure_dealloc_observer_class();
+  if (cls == Nil) {
+    return NULL;
+  }
   objc2_callback_box_acquire(box);
-  Obc2DeallocObserver *obs = [[Obc2DeallocObserver alloc] init];
+  id obs = [[cls alloc] init];
   if (obs == nil) {
     objc2_callback_box_release(box);
     return NULL;
   }
-  atomic_init(&obs->_box, box);
-  obs->_invoke = invoke;
+  _Atomic(void *) *box_slot =
+      (_Atomic(void *) *)((char *)(void *)obs + objc2_dealloc_box_off);
+  objc2_dealloc_invoke_fn *inv_slot =
+      (objc2_dealloc_invoke_fn *)((char *)(void *)obs + objc2_dealloc_inv_off);
+  atomic_init(box_slot, box);
+  *inv_slot = invoke;
   OBJC2_GIL_RELEASE_SCOPE; @try {
     objc_setAssociatedObject(target, obs, obs,
                              OBJC_ASSOCIATION_RETAIN_NONATOMIC);
   }
   @catch (NSException *e) {
     (void)e;
-    [obs disarm];
+    objc2_dealloc_obs_disarm(obs, NULL);
     [obs release];
     return NULL;
   }
@@ -714,8 +763,9 @@ void *objc2_on_dealloc(void *obj, void *box, void (*invoke)(void *)) {
 
 void objc2_dealloc_observer_disarm(void *obs_wrapper) {
   id obs = (id)objc2_unwrap(obs_wrapper);
-  if (obs != nil && [obs isKindOfClass:[Obc2DeallocObserver class]]) {
-    [(Obc2DeallocObserver *)obs disarm];
+  if (obs != nil && objc2_dealloc_cls != Nil &&
+      [obs isKindOfClass:objc2_dealloc_cls]) {
+    objc2_dealloc_obs_disarm(obs, NULL);
   }
 }
 
@@ -7783,4 +7833,426 @@ void *objc2_async_box_take_cancel(void *box) {
     return NULL;
   }
   return objc2_wrap(t);
+}
+
+/* --- Main-runloop CFRunLoopTimer support (`on_timeout`) --- */
+
+typedef struct {
+  _Atomic int32_t refcnt;
+  _Atomic(void *) box;
+  void (*invoke)(void *);
+  int32_t once;
+  _Atomic int32_t active;
+} objc2_timer_state_t;
+
+typedef struct {
+  void *timer;
+  objc2_timer_state_t *state;
+} objc2_timer_wrap_t;
+
+typedef double (*objc2_cf_abs_time_fn)(void);
+typedef void *(*objc2_cfrl_timer_create_fn)(const void *alloc, double fire_date,
+                                            double interval, CFOptionFlags flags,
+                                            CFIndex order,
+                                            void (*callout)(void *timer, void *info),
+                                            CFRunLoopTimerContext *context);
+typedef void (*objc2_cfrl_timer_invalidate_fn)(void *timer);
+typedef void (*objc2_cfrl_add_timer_fn)(void *rl, void *timer, const void *mode);
+typedef void (*objc2_cf_timer_release_fn)(const void *cf);
+
+static struct {
+  objc2_cf_abs_time_fn abs_time;
+  objc2_cfrl_timer_create_fn timer_create;
+  objc2_cfrl_timer_invalidate_fn timer_invalidate;
+  objc2_cfrl_add_timer_fn add_timer;
+  objc2_cf_timer_release_fn cf_release;
+  const void *common_modes;
+} objc2_timer_syms;
+
+static void objc2_timer_ensure_syms(void) {
+  objc2_cfrl_ensure_syms();
+  static dispatch_once_t once;
+  dispatch_once(&once, ^{
+    objc2_timer_syms.abs_time =
+        (objc2_cf_abs_time_fn)dlsym(RTLD_DEFAULT, "CFAbsoluteTimeGetCurrent");
+    objc2_timer_syms.timer_create =
+        (objc2_cfrl_timer_create_fn)dlsym(RTLD_DEFAULT, "CFRunLoopTimerCreate");
+    objc2_timer_syms.timer_invalidate = (objc2_cfrl_timer_invalidate_fn)dlsym(
+        RTLD_DEFAULT, "CFRunLoopTimerInvalidate");
+    objc2_timer_syms.add_timer =
+        (objc2_cfrl_add_timer_fn)dlsym(RTLD_DEFAULT, "CFRunLoopAddTimer");
+    objc2_timer_syms.cf_release =
+        (objc2_cf_timer_release_fn)dlsym(RTLD_DEFAULT, "CFRelease");
+    void **mode_sym = (void **)dlsym(RTLD_DEFAULT, "kCFRunLoopCommonModes");
+    if (mode_sym != NULL) {
+      objc2_timer_syms.common_modes = *mode_sym;
+    }
+  });
+}
+
+static void objc2_timer_state_release(objc2_timer_state_t *st) {
+  if (st == NULL) {
+    return;
+  }
+  if (atomic_fetch_sub_explicit(&st->refcnt, 1, memory_order_acq_rel) == 1) {
+    void *b = atomic_exchange_explicit(&st->box, NULL, memory_order_acq_rel);
+    if (b != NULL) {
+      objc2_callback_box_release(b);
+    }
+    free(st);
+  }
+}
+
+static void objc2_timer_ctx_release(const void *info) {
+  objc2_timer_state_t *st = (objc2_timer_state_t *)info;
+  if (st != NULL) {
+    atomic_store_explicit(&st->active, 0, memory_order_release);
+    void *b = atomic_exchange_explicit(&st->box, NULL, memory_order_acq_rel);
+    if (b != NULL) {
+      objc2_callback_box_release(b);
+    }
+    objc2_timer_state_release(st);
+  }
+}
+
+static void objc2_timer_wrap_finalize(void *p) {
+  objc2_timer_wrap_t *w = (objc2_timer_wrap_t *)p;
+  if (w->timer != NULL) {
+    if (objc2_timer_syms.cf_release != NULL) {
+      objc2_timer_syms.cf_release(w->timer);
+    }
+    w->timer = NULL;
+  }
+  if (w->state != NULL) {
+    objc2_timer_state_release(w->state);
+    w->state = NULL;
+  }
+}
+
+static void objc2_timer_fire(void *timer, void *info) {
+  objc2_timer_state_t *st = (objc2_timer_state_t *)info;
+  if (st == NULL) {
+    return;
+  }
+  atomic_fetch_add_explicit(&st->refcnt, 1, memory_order_relaxed);
+  if (st->once) {
+    atomic_store_explicit(&st->active, 0, memory_order_release);
+    void *b = atomic_exchange_explicit(&st->box, NULL, memory_order_acq_rel);
+    void (*inv)(void *) = st->invoke;
+    if (b != NULL) {
+      if (inv != NULL) {
+        OBJC2_GIL_HOLD_SCOPE;
+        moonbit_incref(b);
+        inv(b);
+        moonbit_decref(b);
+      }
+      objc2_callback_box_release(b);
+    }
+    if (objc2_timer_syms.timer_invalidate != NULL && timer != NULL) {
+      objc2_timer_syms.timer_invalidate(timer);
+    }
+  } else {
+    OBJC2_GIL_HOLD_SCOPE;
+    if (atomic_load_explicit(&st->active, memory_order_acquire) != 0) {
+      void *b = atomic_load_explicit(&st->box, memory_order_acquire);
+      void (*inv)(void *) = st->invoke;
+      if (b != NULL && inv != NULL) {
+        moonbit_incref(b);
+        inv(b);
+        moonbit_decref(b);
+      }
+    }
+  }
+  objc2_timer_state_release(st);
+}
+
+void *objc2_on_timeout(int32_t ms, int32_t once, void *box,
+                       void (*invoke)(void *)) {
+  OBJC2_GIL_HOLD_SCOPE;
+  objc2_timer_ensure_syms();
+  objc2_timer_wrap_t *w = (objc2_timer_wrap_t *)moonbit_make_external_object(
+      objc2_timer_wrap_finalize, sizeof(objc2_timer_wrap_t));
+  w->timer = NULL;
+  w->state = NULL;
+  void *rl = objc2_cfrl_syms.get_main != NULL ? objc2_cfrl_syms.get_main() : NULL;
+  if (box == NULL || invoke == NULL || rl == NULL ||
+      objc2_timer_syms.abs_time == NULL ||
+      objc2_timer_syms.timer_create == NULL ||
+      objc2_timer_syms.add_timer == NULL ||
+      objc2_timer_syms.common_modes == NULL) {
+    return w;
+  }
+  objc2_timer_state_t *st =
+      (objc2_timer_state_t *)calloc(1, sizeof(objc2_timer_state_t));
+  if (st == NULL) {
+    return w;
+  }
+  atomic_init(&st->refcnt, 2); /* 1 for CFRunLoopTimerContext, 1 for wrapper `w` */
+  objc2_callback_box_acquire(box);
+  atomic_init(&st->box, box);
+  st->invoke = invoke;
+  st->once = once ? 1 : 0;
+  atomic_init(&st->active, 1);
+
+  double delay_sec = ms <= 0 ? 0.0 : ((double)ms / 1000.0);
+  double repeat_sec = st->once ? 0.0 : (ms <= 0 ? 0.001 : delay_sec);
+  double fire_date = objc2_timer_syms.abs_time() + delay_sec;
+
+  CFRunLoopTimerContext ctx;
+  memset(&ctx, 0, sizeof(ctx));
+  ctx.version = 0;
+  ctx.info = st;
+  ctx.release = objc2_timer_ctx_release;
+
+  void *timer = objc2_timer_syms.timer_create(NULL, fire_date, repeat_sec, 0, 0,
+                                              objc2_timer_fire, &ctx);
+  if (timer == NULL) {
+    atomic_store_explicit(&st->active, 0, memory_order_release);
+    void *b = atomic_exchange_explicit(&st->box, NULL, memory_order_acq_rel);
+    if (b != NULL) {
+      objc2_callback_box_release(b);
+    }
+    free(st);
+    return w;
+  }
+  w->timer = timer;
+  w->state = st;
+  objc2_timer_syms.add_timer(rl, timer, objc2_timer_syms.common_modes);
+  if (objc2_cfrl_syms.wakeup != NULL) {
+    objc2_cfrl_syms.wakeup(rl);
+  }
+  return w;
+}
+
+void objc2_timer_cancel(void *wrap_ptr) {
+  if (wrap_ptr == NULL) {
+    return;
+  }
+  objc2_timer_wrap_t *w = (objc2_timer_wrap_t *)wrap_ptr;
+  objc2_timer_state_t *st = w->state;
+  void *timer = w->timer;
+  if (st != NULL) {
+    atomic_store_explicit(&st->active, 0, memory_order_release);
+    void *b = atomic_exchange_explicit(&st->box, NULL, memory_order_acq_rel);
+    if (b != NULL) {
+      objc2_callback_box_release(b);
+    }
+  }
+  if (timer != NULL && objc2_timer_syms.timer_invalidate != NULL) {
+    OBJC2_GIL_RELEASE_SCOPE;
+    objc2_timer_syms.timer_invalidate(timer);
+  }
+}
+
+int32_t objc2_timer_is_active(void *wrap_ptr) {
+  if (wrap_ptr == NULL) {
+    return 0;
+  }
+  objc2_timer_wrap_t *w = (objc2_timer_wrap_t *)wrap_ptr;
+  if (w->state == NULL) {
+    return 0;
+  }
+  return atomic_load_explicit(&w->state->active, memory_order_acquire) != 0 ? 1
+                                                                            : 0;
+}
+
+/* --- Symmetric lock-free MainLoopWaker (`CFRunLoopSource`) --- */
+
+typedef struct {
+  _Atomic int32_t refcnt;
+  _Atomic(void *) box;
+  void (*invoke)(void *);
+  _Atomic int32_t active;
+  _Atomic int32_t pending;
+} objc2_waker_state_t;
+
+typedef struct {
+  void *source;
+  void *rl;
+  objc2_waker_state_t *state;
+} objc2_waker_wrap_t;
+
+typedef void (*objc2_cfrl_src_invalidate_fn)(void *src);
+
+static objc2_cfrl_src_invalidate_fn objc2_cfrl_src_invalidate = NULL;
+
+static void objc2_waker_ensure_syms(void) {
+  objc2_timer_ensure_syms();
+  static dispatch_once_t once;
+  dispatch_once(&once, ^{
+    objc2_cfrl_src_invalidate = (objc2_cfrl_src_invalidate_fn)dlsym(
+        RTLD_DEFAULT, "CFRunLoopSourceInvalidate");
+  });
+}
+
+static void objc2_waker_state_release(objc2_waker_state_t *st) {
+  if (st == NULL) {
+    return;
+  }
+  if (atomic_fetch_sub_explicit(&st->refcnt, 1, memory_order_acq_rel) == 1) {
+    void *b = atomic_exchange_explicit(&st->box, NULL, memory_order_acq_rel);
+    if (b != NULL) {
+      objc2_callback_box_release(b);
+    }
+    free(st);
+  }
+}
+
+static void objc2_waker_ctx_release(const void *info) {
+  objc2_waker_state_t *st = (objc2_waker_state_t *)info;
+  if (st != NULL) {
+    atomic_store_explicit(&st->active, 0, memory_order_release);
+    void *b = atomic_exchange_explicit(&st->box, NULL, memory_order_acq_rel);
+    if (b != NULL) {
+      objc2_callback_box_release(b);
+    }
+    objc2_waker_state_release(st);
+  }
+}
+
+static void objc2_waker_perform(void *info) {
+  objc2_waker_state_t *st = (objc2_waker_state_t *)info;
+  if (st == NULL) {
+    return;
+  }
+  if (atomic_load_explicit(&st->active, memory_order_acquire) == 0) {
+    return;
+  }
+  /* Clear pending before acquiring MoonBit GIL so concurrent worker wakes
+     occurring during on_wake() re-arm cleanly for the next loop turn. */
+  atomic_store_explicit(&st->pending, 0, memory_order_release);
+  OBJC2_GIL_HOLD_SCOPE;
+  if (atomic_load_explicit(&st->active, memory_order_acquire) == 0) {
+    return;
+  }
+  void *b = atomic_load_explicit(&st->box, memory_order_acquire);
+  void (*inv)(void *) = st->invoke;
+  if (b == NULL || inv == NULL) {
+    return;
+  }
+  moonbit_incref(b);
+  inv(b);
+  moonbit_decref(b);
+}
+
+static void objc2_waker_wrap_finalize(void *p) {
+  objc2_waker_wrap_t *w = (objc2_waker_wrap_t *)p;
+  if (w->source != NULL) {
+    if (objc2_timer_syms.cf_release != NULL) {
+      objc2_timer_syms.cf_release(w->source);
+    }
+    w->source = NULL;
+  }
+  w->rl = NULL;
+  if (w->state != NULL) {
+    objc2_waker_state_release(w->state);
+    w->state = NULL;
+  }
+}
+
+void *objc2_main_loop_waker_new(void *box, void (*invoke)(void *)) {
+  OBJC2_GIL_HOLD_SCOPE;
+  objc2_waker_ensure_syms();
+  objc2_waker_wrap_t *w = (objc2_waker_wrap_t *)moonbit_make_external_object(
+      objc2_waker_wrap_finalize, sizeof(objc2_waker_wrap_t));
+  w->source = NULL;
+  w->rl = NULL;
+  w->state = NULL;
+  void *rl = objc2_cfrl_syms.get_main != NULL ? objc2_cfrl_syms.get_main() : NULL;
+  if (box == NULL || invoke == NULL || rl == NULL ||
+      objc2_cfrl_syms.source_create == NULL ||
+      objc2_cfrl_syms.add_source == NULL ||
+      objc2_timer_syms.common_modes == NULL) {
+    return w;
+  }
+  objc2_waker_state_t *st =
+      (objc2_waker_state_t *)calloc(1, sizeof(objc2_waker_state_t));
+  if (st == NULL) {
+    return w;
+  }
+  atomic_init(&st->refcnt, 2); /* 1 for CFRunLoopSourceContext, 1 for wrapper `w` */
+  objc2_callback_box_acquire(box);
+  atomic_init(&st->box, box);
+  st->invoke = invoke;
+  atomic_init(&st->active, 1);
+  atomic_init(&st->pending, 0);
+
+  objc2_cfrl_source_ctx_t ctx;
+  memset(&ctx, 0, sizeof(ctx));
+  ctx.version = 0;
+  ctx.info = st;
+  ctx.release = objc2_waker_ctx_release;
+  ctx.perform = objc2_waker_perform;
+
+  void *src = objc2_cfrl_syms.source_create(NULL, 0, &ctx);
+  if (src == NULL) {
+    atomic_store_explicit(&st->active, 0, memory_order_release);
+    void *b = atomic_exchange_explicit(&st->box, NULL, memory_order_acq_rel);
+    if (b != NULL) {
+      objc2_callback_box_release(b);
+    }
+    free(st);
+    return w;
+  }
+  objc2_cfrl_syms.add_source(rl, src, objc2_timer_syms.common_modes);
+  w->source = src;
+  w->rl = rl;
+  w->state = st;
+  return w;
+}
+
+void objc2_main_loop_waker_wake(void *wrap_ptr) {
+  /* 100% lock-free & heap-free: safe from any thread without MoonBit GIL. */
+  if (wrap_ptr == NULL) {
+    return;
+  }
+  objc2_waker_wrap_t *w = (objc2_waker_wrap_t *)wrap_ptr;
+  objc2_waker_state_t *st = w->state;
+  if (st == NULL || w->source == NULL || w->rl == NULL) {
+    return;
+  }
+  if (atomic_load_explicit(&st->active, memory_order_acquire) == 0) {
+    return;
+  }
+  if (atomic_exchange_explicit(&st->pending, 1, memory_order_acq_rel) == 0) {
+    if (atomic_load_explicit(&st->active, memory_order_acquire) != 0) {
+      if (objc2_cfrl_syms.sig_source != NULL) {
+        objc2_cfrl_syms.sig_source(w->source);
+      }
+      if (objc2_cfrl_syms.wakeup != NULL) {
+        objc2_cfrl_syms.wakeup(w->rl);
+      }
+    }
+  }
+}
+
+int32_t objc2_main_loop_waker_is_active(void *wrap_ptr) {
+  if (wrap_ptr == NULL) {
+    return 0;
+  }
+  objc2_waker_wrap_t *w = (objc2_waker_wrap_t *)wrap_ptr;
+  if (w->state == NULL) {
+    return 0;
+  }
+  return atomic_load_explicit(&w->state->active, memory_order_acquire) != 0 ? 1
+                                                                            : 0;
+}
+
+void objc2_main_loop_waker_close(void *wrap_ptr) {
+  if (wrap_ptr == NULL) {
+    return;
+  }
+  objc2_waker_wrap_t *w = (objc2_waker_wrap_t *)wrap_ptr;
+  objc2_waker_state_t *st = w->state;
+  if (st != NULL) {
+    atomic_store_explicit(&st->active, 0, memory_order_release);
+    void *b = atomic_exchange_explicit(&st->box, NULL, memory_order_acq_rel);
+    if (b != NULL) {
+      objc2_callback_box_release(b);
+    }
+  }
+  if (w->source != NULL && objc2_cfrl_src_invalidate != NULL) {
+    OBJC2_GIL_RELEASE_SCOPE;
+    objc2_cfrl_src_invalidate(w->source);
+  }
 }

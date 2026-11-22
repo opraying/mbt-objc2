@@ -1430,3 +1430,93 @@ pub async fn AsyncStream::next_item(self : AsyncStream) -> (Int64, Int64, Object
     None
   }
 }
+
+///|
+priv type TimerHandle
+
+///|
+#borrow(closure)
+extern "C" fn objc2_on_timeout(
+  ms : Int,
+  once : Int32,
+  closure : () -> Unit,
+  invoke : FuncRef[(() -> Unit) -> Unit],
+) -> TimerHandle = "objc2_on_timeout"
+
+///|
+#borrow(h)
+extern "C" fn objc2_timer_cancel(h : TimerHandle) -> Unit = "objc2_timer_cancel"
+
+///|
+#borrow(h)
+extern "C" fn objc2_timer_is_active(h : TimerHandle) -> Int32 = "objc2_timer_is_active"
+
+///|
+/// Schedule `f` on the main `CFRunLoop` (`kCFRunLoopCommonModes`) after `ms`
+/// milliseconds. When `once` is `true` (default), fires once and deactivates;
+/// when `once` is `false`, repeats until `Subscription::cancel()` is called.
+pub fn on_timeout(ms : Int, f : () -> Unit, once? : Bool = true) -> Subscription {
+  let h = objc2_on_timeout(ms, if once { 1 } else { 0 }, f, fn(g) { g() })
+  if objc2_timer_is_active(h) == (0 : Int32) {
+    return Subscription::empty()
+  }
+  Subscription::with_active(
+    fn() { objc2_timer_cancel(h) },
+    fn() { objc2_timer_is_active(h) != (0 : Int32) },
+  )
+}
+
+///|
+/// Lock-free, heap-free cross-thread main-runloop waker backed by a
+/// `CFRunLoopSource` on `CFRunLoopGetMain()` in `kCFRunLoopCommonModes`.
+pub type MainLoopWaker
+
+///|
+#borrow(closure)
+extern "C" fn objc2_main_loop_waker_new(
+  closure : () -> Unit,
+  invoke : FuncRef[(() -> Unit) -> Unit],
+) -> MainLoopWaker = "objc2_main_loop_waker_new"
+
+///|
+#borrow(w)
+extern "C" fn objc2_main_loop_waker_wake(w : MainLoopWaker) -> Unit = "objc2_main_loop_waker_wake"
+
+///|
+#borrow(w)
+extern "C" fn objc2_main_loop_waker_is_active(w : MainLoopWaker) -> Int32 = "objc2_main_loop_waker_is_active"
+
+///|
+#borrow(w)
+extern "C" fn objc2_main_loop_waker_close(w : MainLoopWaker) -> Unit = "objc2_main_loop_waker_close"
+
+///|
+/// Create a `MainLoopWaker` invoking `on_wake()` on the main run loop.
+pub fn MainLoopWaker::new(on_wake : () -> Unit) -> MainLoopWaker {
+  objc2_main_loop_waker_new(on_wake, fn(g) { g() })
+}
+
+///|
+/// Signal the main run loop to invoke `on_wake()`. Safe to call from any thread
+/// without acquiring the MoonBit GIL; coalesces multiple wakes while pending.
+pub fn MainLoopWaker::wake(self : MainLoopWaker) -> Unit {
+  objc2_main_loop_waker_wake(self)
+}
+
+///|
+/// `true` until `close()` has been called.
+pub fn MainLoopWaker::is_active(self : MainLoopWaker) -> Bool {
+  objc2_main_loop_waker_is_active(self) != (0 : Int32)
+}
+
+///|
+/// Invalidate the underlying `CFRunLoopSource` and release the callback.
+pub fn MainLoopWaker::close(self : MainLoopWaker) -> Unit {
+  objc2_main_loop_waker_close(self)
+}
+
+///|
+/// Wrap `self` as a `Subscription` whose `cancel()` calls `close()`.
+pub fn MainLoopWaker::to_subscription(self : MainLoopWaker) -> Subscription {
+  Subscription::with_active(fn() { self.close() }, fn() { self.is_active() })
+}

@@ -655,3 +655,108 @@ test "NSBitmapImageRep::bitmap_data returns Ptr and preserves interior 0x00 RGBA
   assert_eq(ptr.read_bytes(16), rgba)
   ignore(rep)
 }
+
+///|
+test "NSPasteboard text/set_text/has_text and clipboard helpers" {
+  let pb = @AppKit.NSPasteboard::pasteboard_with_unique_name()
+  assert_false(pb.has_text())
+  assert_eq(pb.text(), None)
+  assert_true(pb.set_text("hello objc2"))
+  assert_true(pb.has_text())
+  assert_eq(pb.text(), Some("hello objc2"))
+  ignore(pb.clear_contents())
+  assert_false(pb.has_text())
+  assert_eq(pb.text(), None)
+  pb.release_globally()
+
+  // Read-only probe on general pasteboard helpers
+  ignore(@AppKit.has_clipboard_text())
+  ignore(@AppKit.clipboard_text())
+}
+
+///|
+test "AppKit dark mode, on_appearance_change, button on_click, text field, window events" {
+  let app = @AppKit.ns_app()
+  ignore(app.is_dark_mode())
+  let app_sub = app.on_appearance_change(fn(_dark) { () })
+  assert_true(app_sub.is_active())
+  app_sub.cancel()
+  assert_false(app_sub.is_active())
+
+  let btn = @AppKit.NSButton::button_with_title("Tap")
+  let clicks = Ref(0)
+  let seen_title = Ref("")
+  let click_sub = btn.on_click(fn(b) {
+    seen_title.val = b.title()
+    clicks.val = clicks.val + 1
+  })
+  btn.as_nscontrol().perform_click()
+  assert_eq(seen_title.val, "Tap")
+  assert_eq(clicks.val, 1)
+  click_sub.cancel()
+  btn.as_nscontrol().perform_click()
+  assert_eq(clicks.val, 1)
+
+  let tf = @AppKit.NSTextField::label("init")
+  assert_eq(tf.text(), "init")
+  tf.set_text("updated")
+  assert_eq(tf.text(), "updated")
+
+  let changed : Array[String] = []
+  let tf_sub = tf.on_change(fn(_field, s) { changed.push(s) })
+  let change_name = @AppKit.ns_control_text_did_change_notification().unwrap_or(
+    "NSControlTextDidChangeNotification",
+  )
+  @Foundation.NSNotificationCenter::default_center().post_name(
+    change_name,
+    Some(tf.as_nsobject()),
+  )
+  assert_eq(changed, ["updated"])
+  tf_sub.cancel()
+  @Foundation.NSNotificationCenter::default_center().post_name(
+    change_name,
+    Some(tf.as_nsobject()),
+  )
+  assert_eq(changed, ["updated"])
+
+  let style = @AppKit.NSWindowStyleMask::titled() |
+    @AppKit.NSWindowStyleMask::closable() |
+    @AppKit.NSWindowStyleMask::resizable()
+  let win = @AppKit.NSWindow::buffered_rect(
+    @CoreFoundation.CGRect::new(0.0, 0.0, 200.0, 120.0),
+    style,
+  )
+  ignore(win.is_dark_mode())
+
+  let resized = Ref(0)
+  let resize_sub = win.on_resize(fn(_w) { resized.val = resized.val + 1 })
+  win.set_frame(
+    @CoreFoundation.CGRect::new(0.0, 0.0, 260.0, 160.0),
+    display=false,
+  )
+  assert_true(resized.val >= 1)
+  let before_cancel_resize = resized.val
+  resize_sub.cancel()
+  win.set_frame(
+    @CoreFoundation.CGRect::new(0.0, 0.0, 300.0, 180.0),
+    display=false,
+  )
+  assert_eq(resized.val, before_cancel_resize)
+
+  let closed = Ref(0)
+  let close_sub = win.on_will_close(fn(_w) { closed.val = closed.val + 1 })
+  win.close()
+  assert_eq(closed.val, 1)
+  close_sub.cancel()
+  win.close()
+  assert_eq(closed.val, 1)
+
+  ignore(@AppKit.is_reduce_motion_enabled())
+  let dl_view = @AppKit.NSView::with_frame(
+    @CoreFoundation.CGRect::new(0.0, 0.0, 40.0, 40.0),
+  )
+  let dl_sub = dl_view.on_display_frame(fn(_ts_ms) { () })
+  assert_true(dl_sub.is_active())
+  dl_sub.cancel()
+  assert_false(dl_sub.is_active())
+}

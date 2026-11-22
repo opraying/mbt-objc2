@@ -275,12 +275,52 @@ pub struct WeakRef[T] {
 pub struct Subscription {
   priv cancel_fn : () -> Unit
   priv active : Ref[Bool]
+  priv active_fn : (() -> Bool)?
 }
 
 ///|
 /// Create a subscription with the given `cancel` cleanup closure.
 pub fn Subscription::new(cancel : () -> Unit) -> Subscription {
-  { cancel_fn: cancel, active: Ref(true) }
+  { cancel_fn: cancel, active: Ref(true), active_fn: None }
+}
+
+///|
+/// Create a subscription with a `cancel` closure and a dynamic `is_active`
+/// predicate (e.g. one-shot timers that deactivate after firing).
+pub fn Subscription::with_active(
+  cancel : () -> Unit,
+  is_active : () -> Bool,
+) -> Subscription {
+  { cancel_fn: cancel, active: Ref(true), active_fn: Some(is_active) }
+}
+
+///|
+/// An already-inactive no-op subscription.
+pub fn Subscription::empty() -> Subscription {
+  { cancel_fn: fn() { () }, active: Ref(false), active_fn: None }
+}
+
+///|
+/// Combine multiple subscriptions into one; `cancel()` cancels all of them.
+pub fn Subscription::combine(subs : Array[Subscription]) -> Subscription {
+  if subs.is_empty() {
+    return Subscription::empty()
+  }
+  Subscription::with_active(
+    fn() {
+      for s in subs {
+        s.cancel()
+      }
+    },
+    fn() {
+      for s in subs {
+        if s.is_active() {
+          return true
+        }
+      }
+      false
+    },
+  )
 }
 
 ///|
@@ -293,9 +333,16 @@ pub fn Subscription::cancel(self : Subscription) -> Unit {
 }
 
 ///|
-/// `true` until `cancel()` has been called.
+/// `true` until `cancel()` has been called (and the dynamic predicate, if any,
+/// still reports active).
 pub fn Subscription::is_active(self : Subscription) -> Bool {
-  self.active.val
+  if !self.active.val {
+    return false
+  }
+  match self.active_fn {
+    Some(f) => f()
+    None => true
+  }
 }
 
 ///|
@@ -380,8 +427,18 @@ pub fn[T : ObjCObject] remove_associated_objects(obj : T) -> Unit {
 }
 
 ///|
+extern "C" fn objc2_image_id_ffi() -> UInt64 = "objc2_image_id"
+
+///|
+/// Per-image identifier (`&objc2_gil_enter` address) for isolating Objective-C
+/// runtime class names across multiple loaded MoonBit images (e.g. `.node` addons).
+pub fn image_id() -> UInt64 {
+  objc2_image_id_ffi()
+}
+
+///|
 priv struct DeallocHandlerBox {
-  handler : () -> Unit
+  mut handler : () -> Unit
 }
 
 ///|

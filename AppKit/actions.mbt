@@ -13,7 +13,9 @@ pub fn NSControl::on_action(
   handler : (NSControl) -> Unit,
 ) -> @Objc2Runtime.Subscription {
   let weak_self = @Objc2Runtime.WeakRef::new(self)
-  let target = @Objc2Runtime.ClassDecl::new("Obc2AppKitActionTarget")
+  let target = @Objc2Runtime.ClassDecl::new(
+      "Obc2AppKitActionTarget_\{@Objc2Runtime.image_id()}",
+    )
     .action("invokeAction:", fn(_me, sender) {
       match sender {
         Some(obj) => handler(NSControl::from_object(obj))
@@ -64,7 +66,9 @@ pub fn NSMenuItem::on_action(
   handler : (NSMenuItem) -> Unit,
 ) -> @Objc2Runtime.Subscription {
   let weak_self = @Objc2Runtime.WeakRef::new(self)
-  let target = @Objc2Runtime.ClassDecl::new("Obc2AppKitActionTarget")
+  let target = @Objc2Runtime.ClassDecl::new(
+      "Obc2AppKitActionTarget_\{@Objc2Runtime.image_id()}",
+    )
     .action("invokeAction:", fn(_me, sender) {
       match sender {
         Some(obj) => handler(NSMenuItem::from_object(obj))
@@ -105,4 +109,58 @@ pub fn NSMenuItem::on_action(
       })
     }
   }
+}
+
+///|
+/// Register a typed click handler on `self`, returning a `Subscription` whose
+/// `cancel()` clears `target`/`action` and detaches the closure.
+pub fn NSButton::on_click(
+  self : NSButton,
+  handler : (NSButton) -> Unit,
+) -> @Objc2Runtime.Subscription {
+  self
+  .as_nscontrol()
+  .on_action(fn(ctrl) { handler(NSButton::from_object(ctrl.as_object())) })
+}
+
+///|
+/// Read the field's text (`-[NSControl stringValue]`).
+pub fn NSTextField::text(self : NSTextField) -> String {
+  self.as_nscontrol().string_value()
+}
+
+///|
+/// Set the field's text (`-[NSControl setStringValue:]`).
+pub fn NSTextField::set_text(self : NSTextField, text : String) -> Unit {
+  self.as_nscontrol().set_string_value(text)
+}
+
+///|
+/// Subscribe to `NSControlTextDidChangeNotification` for `self`, delivering
+/// `(field, current_text)` until `Subscription::cancel()` is called.
+pub fn NSTextField::on_change(
+  self : NSTextField,
+  handler : (NSTextField, String) -> Unit,
+) -> @Objc2Runtime.Subscription {
+  let weak_self = @Objc2Runtime.WeakRef::new(self)
+  let name = ns_control_text_did_change_notification().unwrap_or(
+    "NSControlTextDidChangeNotification",
+  )
+  @Foundation.NSNotificationCenter::default_center().on_notification(
+    name,
+    object=self.as_nsobject(),
+    fn(note) {
+      match note.object() {
+        Some(obj) => {
+          let tf = NSTextField::from_object(obj.as_object())
+          handler(tf, tf.text())
+        }
+        None =>
+          match weak_self.get() {
+            Some(tf) => handler(tf, tf.text())
+            None => ()
+          }
+      }
+    },
+  )
 }

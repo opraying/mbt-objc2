@@ -617,6 +617,17 @@ void objc2_class_register_default(void *cls, void *host, int32_t overwrite);
 void objc2_class_set_factory(void *cls, void *factory);
 void objc2_class_bind_factory_ext(void *(*invoke_factory)(void *, void *));
 
+/* Main-runloop CFRunLoopTimer & MainLoopWaker support, plus per-image ID. */
+uint64_t objc2_image_id(void);
+void *objc2_on_timeout(int32_t ms, int32_t once, void *box,
+                       void (*invoke)(void *));
+void objc2_timer_cancel(void *wrap_ptr);
+int32_t objc2_timer_is_active(void *wrap_ptr);
+void *objc2_main_loop_waker_new(void *box, void (*invoke)(void *));
+void objc2_main_loop_waker_wake(void *wrap_ptr);
+int32_t objc2_main_loop_waker_is_active(void *wrap_ptr);
+void objc2_main_loop_waker_close(void *wrap_ptr);
+
 /* Invocation pointer and packed-struct extensions. */
 void *objc2_inv_arg_ptr(void *w, int32_t i);
 void objc2_inv_arg_u64s(void *w, int32_t i, int64_t *out, int32_t n);

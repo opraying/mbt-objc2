@@ -121,3 +121,178 @@ pub fn sec_policy_properties(
 ) -> CFRetained[@CoreFoundation.CFDictionary]? {
   sec_policy_copy_properties(policy)
 }
+
+///|
+#borrow(data, out)
+extern "C" fn objc2_sec_sha1(
+  data : Bytes,
+  out : FixedArray[Byte],
+) -> Unit = "objc2_sec_sha1"
+
+///|
+#borrow(data, out)
+extern "C" fn objc2_sec_sha256(
+  data : Bytes,
+  out : FixedArray[Byte],
+) -> Unit = "objc2_sec_sha256"
+
+///|
+#borrow(data, out)
+extern "C" fn objc2_sec_sha384(
+  data : Bytes,
+  out : FixedArray[Byte],
+) -> Unit = "objc2_sec_sha384"
+
+///|
+#borrow(data, out)
+extern "C" fn objc2_sec_sha512(
+  data : Bytes,
+  out : FixedArray[Byte],
+) -> Unit = "objc2_sec_sha512"
+
+///|
+#borrow(key, data, out)
+extern "C" fn objc2_sec_hmac_sha1(
+  key : Bytes,
+  data : Bytes,
+  out : FixedArray[Byte],
+) -> Unit = "objc2_sec_hmac_sha1"
+
+///|
+#borrow(key, data, out)
+extern "C" fn objc2_sec_hmac_sha256(
+  key : Bytes,
+  data : Bytes,
+  out : FixedArray[Byte],
+) -> Unit = "objc2_sec_hmac_sha256"
+
+///|
+#borrow(key, data, out)
+extern "C" fn objc2_sec_hmac_sha384(
+  key : Bytes,
+  data : Bytes,
+  out : FixedArray[Byte],
+) -> Unit = "objc2_sec_hmac_sha384"
+
+///|
+#borrow(key, data, out)
+extern "C" fn objc2_sec_hmac_sha512(
+  key : Bytes,
+  data : Bytes,
+  out : FixedArray[Byte],
+) -> Unit = "objc2_sec_hmac_sha512"
+
+///|
+#borrow(password, salt, out)
+extern "C" fn objc2_sec_pbkdf2_hmac_sha256(
+  password : Bytes,
+  salt : Bytes,
+  iterations : Int,
+  out : FixedArray[Byte],
+) -> Int = "objc2_sec_pbkdf2_hmac_sha256"
+
+///|
+/// Compute the 20-byte SHA-1 digest of `data` via CommonCrypto (`CC_SHA1`).
+pub fn sha1(data : Bytes) -> Bytes {
+  let out = FixedArray::make(20, b'\x00')
+  objc2_sec_sha1(data, out)
+  Bytes::from_array(out)
+}
+
+///|
+/// Compute the 32-byte SHA-256 digest of `data` via CommonCrypto (`CC_SHA256`).
+pub fn sha256(data : Bytes) -> Bytes {
+  let out = FixedArray::make(32, b'\x00')
+  objc2_sec_sha256(data, out)
+  Bytes::from_array(out)
+}
+
+///|
+/// Compute the 48-byte SHA-384 digest of `data` via CommonCrypto (`CC_SHA384`).
+pub fn sha384(data : Bytes) -> Bytes {
+  let out = FixedArray::make(48, b'\x00')
+  objc2_sec_sha384(data, out)
+  Bytes::from_array(out)
+}
+
+///|
+/// Compute the 64-byte SHA-512 digest of `data` via CommonCrypto (`CC_SHA512`).
+pub fn sha512(data : Bytes) -> Bytes {
+  let out = FixedArray::make(64, b'\x00')
+  objc2_sec_sha512(data, out)
+  Bytes::from_array(out)
+}
+
+///|
+/// Compute the 20-byte HMAC-SHA-1 MAC of `data` under `key` via CommonCrypto.
+pub fn hmac_sha1(key : Bytes, data : Bytes) -> Bytes {
+  let out = FixedArray::make(20, b'\x00')
+  objc2_sec_hmac_sha1(key, data, out)
+  Bytes::from_array(out)
+}
+
+///|
+/// Compute the 32-byte HMAC-SHA-256 MAC of `data` under `key` via CommonCrypto
+/// (`CCHmac(kCCHmacAlgSHA256, ...)`).
+pub fn hmac_sha256(key : Bytes, data : Bytes) -> Bytes {
+  let out = FixedArray::make(32, b'\x00')
+  objc2_sec_hmac_sha256(key, data, out)
+  Bytes::from_array(out)
+}
+
+///|
+/// Compute the 48-byte HMAC-SHA-384 MAC of `data` under `key` via CommonCrypto.
+pub fn hmac_sha384(key : Bytes, data : Bytes) -> Bytes {
+  let out = FixedArray::make(48, b'\x00')
+  objc2_sec_hmac_sha384(key, data, out)
+  Bytes::from_array(out)
+}
+
+///|
+/// Compute the 64-byte HMAC-SHA-512 MAC of `data` under `key` via CommonCrypto.
+pub fn hmac_sha512(key : Bytes, data : Bytes) -> Bytes {
+  let out = FixedArray::make(64, b'\x00')
+  objc2_sec_hmac_sha512(key, data, out)
+  Bytes::from_array(out)
+}
+
+///|
+/// Derive a `key_len`-byte key using PBKDF2-HMAC-SHA-256
+/// (`CCKeyDerivationPBKDF` + `kCCPRFHmacAlgSHA256`).
+/// Raises `@Objc2Runtime.CocoaError` if `iterations <= 0`, `key_len < 0`,
+/// or `CCKeyDerivationPBKDF` returns a non-zero status.
+pub fn pbkdf2_hmac_sha256(
+  password : Bytes,
+  salt : Bytes,
+  iterations : Int,
+  key_len : Int,
+) -> Bytes raise @Objc2Runtime.CocoaError {
+  if iterations <= 0 || key_len < 0 {
+    let err_obj = @Objc2Runtime.msg_send_id_id_i64_id_class(
+      @Objc2Runtime.class_get(b"NSError"),
+      @Objc2Runtime.sel_register(b"errorWithDomain:code:userInfo:"),
+      @Objc2Runtime.nsstring_from_string("CommonCryptoError"),
+      -4300L,
+      @Objc2Runtime.object_or_none(None),
+      @Objc2Runtime.Other,
+    )
+    raise @Objc2Runtime.CocoaError::from_object(err_obj).unwrap()
+  }
+  if key_len == 0 {
+    return b""
+  }
+  let out = FixedArray::make(key_len, b'\x00')
+  let status = objc2_sec_pbkdf2_hmac_sha256(password, salt, iterations, out)
+  if status != 0 {
+    let err_obj = @Objc2Runtime.msg_send_id_id_i64_id_class(
+      @Objc2Runtime.class_get(b"NSError"),
+      @Objc2Runtime.sel_register(b"errorWithDomain:code:userInfo:"),
+      @Objc2Runtime.nsstring_from_string("CommonCryptoError"),
+      status.to_int64(),
+      @Objc2Runtime.object_or_none(None),
+      @Objc2Runtime.Other,
+    )
+    raise @Objc2Runtime.CocoaError::from_object(err_obj).unwrap()
+  }
+  Bytes::from_array(out)
+}

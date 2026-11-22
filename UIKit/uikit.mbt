@@ -650,3 +650,132 @@ pub fn UITextView::is_secure_text_entry(self : UITextView) -> Bool {
     @Objc2Runtime.sel_register(b"isSecureTextEntry"),
   )
 }
+
+///|
+/// Read plain text from `self` (`-[UIPasteboard string]`).
+/// Returns `None` when UIKit/UIPasteboard is unavailable or no string is set.
+pub fn UIPasteboard::text(self : UIPasteboard) -> String? {
+  guard UIPasteboard::static_class() is Some(_) else { return None }
+  self.string()
+}
+
+///|
+/// Write plain `text` onto `self` (`-[UIPasteboard setString:]`).
+pub fn UIPasteboard::set_text(self : UIPasteboard, text : String) -> Unit {
+  guard UIPasteboard::static_class() is Some(_) else { return () }
+  self.set_string(Some(@Foundation.NSString::of(text)))
+}
+
+///|
+/// `true` when `self` currently contains strings (`-[UIPasteboard hasStrings]`).
+pub fn UIPasteboard::has_text(self : UIPasteboard) -> Bool {
+  guard UIPasteboard::static_class() is Some(_) else { return false }
+  self.has_strings()
+}
+
+///|
+/// Read plain text from `UIPasteboard.generalPasteboard`.
+pub fn clipboard_text() -> String? {
+  guard UIPasteboard::static_class() is Some(_) else { return None }
+  UIPasteboard::general_pasteboard().text()
+}
+
+///|
+/// Write plain `text` to `UIPasteboard.generalPasteboard`.
+pub fn set_clipboard_text(text : String) -> Unit {
+  guard UIPasteboard::static_class() is Some(_) else { return () }
+  UIPasteboard::general_pasteboard().set_text(text)
+}
+
+///|
+/// `true` when `UIPasteboard.generalPasteboard` currently contains strings.
+pub fn has_clipboard_text() -> Bool {
+  guard UIPasteboard::static_class() is Some(_) else { return false }
+  UIPasteboard::general_pasteboard().has_text()
+}
+
+///|
+/// Register a typed `touchUpInside` (`1UL << 6`) click handler on `self`.
+/// On macOS without UIKit, returns an inactive `Subscription::empty()`.
+pub fn UIButton::on_click(
+  self : UIButton,
+  handler : (UIButton) -> Unit,
+) -> @Objc2Runtime.Subscription {
+  guard is_uikit_available() else { return @Objc2Runtime.Subscription::empty() }
+  self
+  .as_uicontrol()
+  .on_event(UIControlEvents::touch_up_inside(), fn(ctrl) {
+    handler(UIButton::from_object(ctrl.as_object()))
+  })
+}
+
+///|
+/// Register a typed `editingChanged` (`1UL << 17`) handler on `self`, delivering
+/// `(field, current_text)`. On macOS without UIKit, returns `Subscription::empty()`.
+pub fn UITextField::on_text_changed(
+  self : UITextField,
+  handler : (UITextField, String) -> Unit,
+) -> @Objc2Runtime.Subscription {
+  guard is_uikit_available() else { return @Objc2Runtime.Subscription::empty() }
+  self
+  .as_uicontrol()
+  .on_event(UIControlEvents::editing_changed(), fn(ctrl) {
+    let tf = UITextField::from_object(ctrl.as_object())
+    handler(tf, tf.text().unwrap_or(""))
+  })
+}
+
+///|
+/// `true` when the system "Reduce Motion" accessibility setting is enabled
+/// (`UIAccessibilityIsReduceMotionEnabled()`). Returns `false` on macOS without UIKit.
+pub fn is_reduce_motion_enabled() -> Bool {
+  guard is_uikit_available() else { return false }
+  ui_accessibility_is_reduce_motion_enabled()
+}
+
+///|
+/// Schedule a `CADisplayLink` on `NSRunLoop.mainRunLoop` in
+/// `NSRunLoopCommonModes`, invoking `handler(timestamp_ms)` on each frame until
+/// `Subscription::cancel()` calls `invalidate()`. On macOS without UIKit,
+/// returns `Subscription::empty()`.
+pub fn UIView::on_display_frame(
+  self : UIView,
+  handler : (Double) -> Unit,
+) -> @Objc2Runtime.Subscription {
+  ignore(self)
+  guard is_uikit_available() else { return @Objc2Runtime.Subscription::empty() }
+  let target_opt = @Objc2Runtime.ClassDecl::new(
+      "Obc2UIKitDisplayLinkTarget_\{@Objc2Runtime.image_id()}",
+    )
+    .action("onDisplayLink:", fn(_me, sender) {
+      let ts_ms = match sender {
+        Some(obj) => @QuartzCore.CADisplayLink::from_object(obj).timestamp() * 1000.0
+        None => 0.0
+      }
+      handler(ts_ms)
+    })
+    .instance()
+  match target_opt {
+    None => @Objc2Runtime.Subscription::empty()
+    Some(target_obj) => {
+      let link = @QuartzCore.CADisplayLink::display_link_with_target(
+        @Foundation.NSObject::from_object(target_obj),
+        selector=@Objc2Runtime.sel_register(b"onDisplayLink:"),
+      )
+      let mode = @Foundation.NSRunLoop::common_modes().unwrap_or(
+        @Foundation.NSString::of("kCFRunLoopCommonModes"),
+      )
+      link.add_to_run_loop(@Foundation.NSRunLoop::main_run_loop(), for_mode=mode)
+      let link_slot : Ref[@QuartzCore.CADisplayLink?] = { val: Some(link) }
+      @Objc2Runtime.Subscription::new(fn() {
+        match link_slot.val {
+          Some(l) => {
+            link_slot.val = None
+            l.invalidate()
+          }
+          None => ()
+        }
+      })
+    }
+  }
+}

@@ -31,7 +31,9 @@ pub fn NSView::with_frame(frame : @CoreFoundation.CGRect) -> NSView {
 
 ///|
 fn ensure_app_delegate_class(methods : @Objc2Runtime.Methods) -> @Objc2Runtime.Class? {
-  let name = b"Obc2AppDelegate"
+  let name = @Objc2Runtime.cstring(
+    "Obc2AppDelegate_\{@Objc2Runtime.image_id()}",
+  )
   match @Objc2Runtime.adopt_class(@Objc2Runtime.class_get(name)) {
     Some(existing) => Some(existing)
     None => {
@@ -305,4 +307,182 @@ pub fn run_app(
   app.set_delegate(delegate)
   app.run()
   ignore(delegate)
+}
+
+///|
+/// `true` when `NSApplication.effectiveAppearance.name` indicates a Dark appearance.
+pub fn NSApplication::is_dark_mode(self : NSApplication) -> Bool {
+  self.effective_appearance().name().contains("Dark")
+}
+
+///|
+/// `true` when `NSWindow.effectiveAppearance.name` indicates a Dark appearance.
+pub fn NSWindow::is_dark_mode(self : NSWindow) -> Bool {
+  self.as_nsappearancecustomization().effective_appearance().name().contains("Dark")
+}
+
+///|
+/// Observe `NSApplication.effectiveAppearance` changes via KVO, invoking
+/// `f(is_dark_mode)` on changes until `Subscription::cancel()` is called.
+pub fn NSApplication::on_appearance_change(
+  self : NSApplication,
+  f : (Bool) -> Unit,
+) -> @Objc2Runtime.Subscription {
+  let weak_self = @Objc2Runtime.WeakRef::new(self)
+  let observer_decl = @Objc2Runtime.ClassDecl::new(
+      "Obc2AppKitAppearanceObserver_\{@Objc2Runtime.image_id()}",
+    )
+    |> @Foundation.NSObject::on_observe_value_for_key_path(fn(
+      _me,
+      _key_path,
+      _obj,
+      _change,
+      _ctx,
+    ) {
+      match weak_self.get() {
+        Some(app) => f(app.is_dark_mode())
+        None => ()
+      }
+    })
+  match observer_decl.instance() {
+    None => @Objc2Runtime.Subscription::empty()
+    Some(obs_obj) => {
+      let observer = @Foundation.NSObject::from_object(obs_obj)
+      let ctx = @Objc2Runtime.Ptr::from_addr(0x4F42324150504101L)
+      let opts = @Foundation.NSKeyValueObservingOptions::new()
+      self
+      .as_nsobject()
+      .add_observer(
+        observer,
+        for_key_path="effectiveAppearance",
+        options=opts,
+        context=ctx,
+      )
+      let obs_slot : Ref[@Foundation.NSObject?] = { val: Some(observer) }
+      @Objc2Runtime.Subscription::new(fn() {
+        match obs_slot.val {
+          Some(obs) => {
+            obs_slot.val = None
+            match weak_self.get() {
+              Some(app) =>
+                app
+                .as_nsobject()
+                .remove_observer_for_key_path_context(
+                  obs,
+                  "effectiveAppearance",
+                  ctx,
+                )
+              None => ()
+            }
+          }
+          None => ()
+        }
+      })
+    }
+  }
+}
+
+///|
+/// Subscribe to `NSWindowWillCloseNotification` for `self`, returning a
+/// `Subscription` whose `cancel()` removes the notification observer.
+pub fn NSWindow::on_will_close(
+  self : NSWindow,
+  handler : (NSWindow) -> Unit,
+) -> @Objc2Runtime.Subscription {
+  let weak_self = @Objc2Runtime.WeakRef::new(self)
+  let name = ns_window_will_close_notification().unwrap_or(
+    "NSWindowWillCloseNotification",
+  )
+  @Foundation.NSNotificationCenter::default_center().on_notification(
+    name,
+    object=self.as_nsobject(),
+    fn(note) {
+      match note.object() {
+        Some(obj) => handler(NSWindow::from_object(obj.as_object()))
+        None =>
+          match weak_self.get() {
+            Some(win) => handler(win)
+            None => ()
+          }
+      }
+    },
+  )
+}
+
+///|
+/// Subscribe to `NSWindowDidResizeNotification` for `self`, returning a
+/// `Subscription` whose `cancel()` removes the notification observer.
+pub fn NSWindow::on_resize(
+  self : NSWindow,
+  handler : (NSWindow) -> Unit,
+) -> @Objc2Runtime.Subscription {
+  let weak_self = @Objc2Runtime.WeakRef::new(self)
+  let name = ns_window_did_resize_notification().unwrap_or(
+    "NSWindowDidResizeNotification",
+  )
+  @Foundation.NSNotificationCenter::default_center().on_notification(
+    name,
+    object=self.as_nsobject(),
+    fn(note) {
+      match note.object() {
+        Some(obj) => handler(NSWindow::from_object(obj.as_object()))
+        None =>
+          match weak_self.get() {
+            Some(win) => handler(win)
+            None => ()
+          }
+      }
+    },
+  )
+}
+
+///|
+/// `true` when the system "Reduce motion" accessibility setting is enabled
+/// (`NSWorkspace.sharedWorkspace.accessibilityDisplayShouldReduceMotion`).
+pub fn is_reduce_motion_enabled() -> Bool {
+  NSWorkspace::shared_workspace().accessibility_display_should_reduce_motion()
+}
+
+///|
+/// Schedule a `CADisplayLink` bound to `self` on `NSRunLoop.mainRunLoop` in
+/// `NSRunLoopCommonModes`, invoking `handler(timestamp_ms)` on each frame until
+/// `Subscription::cancel()` calls `invalidate()`.
+pub fn NSView::on_display_frame(
+  self : NSView,
+  handler : (Double) -> Unit,
+) -> @Objc2Runtime.Subscription {
+  let target_opt = @Objc2Runtime.ClassDecl::new(
+      "Obc2AppKitDisplayLinkTarget_\{@Objc2Runtime.image_id()}",
+    )
+    .action("onDisplayLink:", fn(_me, sender) {
+      let ts_ms = match sender {
+        Some(obj) => @QuartzCore.CADisplayLink::from_object(obj).timestamp() * 1000.0
+        None => 0.0
+      }
+      handler(ts_ms)
+    })
+    .instance()
+  match target_opt {
+    None => @Objc2Runtime.Subscription::empty()
+    Some(target_obj) => {
+      let link = self.display_link_with_target(
+        @Foundation.NSObject::from_object(target_obj),
+        selector=@Objc2Runtime.sel_register(b"onDisplayLink:"),
+      )
+      let mode = @Foundation.NSRunLoop::common_modes().unwrap_or(
+        @Foundation.NSString::of("kCFRunLoopCommonModes"),
+      )
+      link.add_to_run_loop(@Foundation.NSRunLoop::main_run_loop(), for_mode=mode)
+      let link_slot : Ref[@QuartzCore.CADisplayLink?] = { val: Some(link) }
+      @Objc2Runtime.Subscription::new(fn() {
+        match link_slot.val {
+          Some(l) => {
+            link_slot.val = None
+            l.invalidate()
+          }
+          None => ()
+        }
+      })
+    }
+  }
 }

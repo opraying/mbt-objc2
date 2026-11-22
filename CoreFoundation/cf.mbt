@@ -429,3 +429,92 @@ pub fn cf_url_path_str(url : CFURL) -> String? {
     None => None
   }
 }
+
+///|
+/// `kCFStringTokenizerUnitWord`.
+pub const TOKENIZER_UNIT_WORD : UInt64 = 0UL
+
+///|
+/// `kCFStringTokenizerUnitSentence`.
+pub const TOKENIZER_UNIT_SENTENCE : UInt64 = 1UL
+
+///|
+/// `kCFStringTokenizerUnitParagraph`.
+pub const TOKENIZER_UNIT_PARAGRAPH : UInt64 = 2UL
+
+///|
+/// `kCFStringTokenizerUnitLineBreak`.
+pub const TOKENIZER_UNIT_LINEBREAK : UInt64 = 3UL
+
+///|
+/// `kCFStringTokenizerUnitWordBoundary`.
+pub const TOKENIZER_UNIT_WORD_BOUNDARY : UInt64 = 4UL
+
+///|
+/// Segment `text` into UTF-16 ranges `(start_utf16, len_utf16, token_type)` via
+/// `CFStringTokenizer` (`Intl.Segmenter` foundation).
+pub fn segment_utf16(
+  text : String,
+  unit~ : UInt64 = TOKENIZER_UNIT_WORD,
+  locale? : String,
+) -> Array[(Int, Int, UInt64)] {
+  let cf_text = match cfstring_from_string(text) {
+    Some(s) => s
+    None => return []
+  }
+  let out : Array[(Int, Int, UInt64)] = []
+  cf_text.with_raw(fn(raw_text) {
+    let len = cf_string_get_length(raw_text)
+    if len <= 0L {
+      return
+    }
+    let cf_loc_opt : CFRetained[CFLocale]? = match locale {
+      Some(loc_id) =>
+        match cfstring_from_string(loc_id) {
+          Some(cf_loc_id) =>
+            cf_loc_id.with_raw(fn(raw_id) {
+              cf_locale_create(objc2_cf_null(), raw_id)
+            })
+          None => cf_locale_copy_current()
+        }
+      None => cf_locale_copy_current()
+    }
+    let tok_opt = match cf_loc_opt {
+      Some(cf_loc) =>
+        cf_loc.with_raw(fn(raw_loc) {
+          cf_string_tokenizer_create(
+            objc2_cf_null(),
+            raw_text,
+            { location: 0L, length: len },
+            unit,
+            raw_loc,
+          )
+        })
+      None =>
+        cf_string_tokenizer_create(
+          objc2_cf_null(),
+          raw_text,
+          { location: 0L, length: len },
+          unit,
+          null_cflocale(),
+        )
+    }
+    match tok_opt {
+      Some(tok) =>
+        tok.with_raw(fn(raw_tok) {
+          while true {
+            let token_type = cf_string_tokenizer_advance_to_next_token(raw_tok)
+            if token_type == 0UL {
+              break
+            }
+            let r = cf_string_tokenizer_get_current_token_range(raw_tok)
+            if r.location >= 0L && r.length >= 0L {
+              out.push((r.location.to_int(), r.length.to_int(), token_type))
+            }
+          }
+        })
+      None => ()
+    }
+  })
+  out
+}

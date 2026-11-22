@@ -124,3 +124,83 @@ test "SecCopyErrorMessageString errSecItemNotFound" {
   assert_true(param_msg.length() > 0)
   assert_true(msg != param_msg)
 }
+
+///|
+fn bytes_to_hex(b : Bytes) -> String {
+  let hex = "0123456789abcdef"
+  let sb = StringBuilder()
+  for i in 0..<b.length() {
+    let v = b[i].to_int()
+    sb.write_char(hex[v >> 4].to_int().unsafe_to_char())
+    sb.write_char(hex[v & 0xf].to_int().unsafe_to_char())
+  }
+  sb.to_string()
+}
+
+///|
+test "CommonCrypto sha256, sha512, and hmac_sha256 NIST / RFC 4231 vectors" {
+  assert_eq(
+    bytes_to_hex(@Security.sha256(b"")),
+    "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+  )
+  assert_eq(
+    bytes_to_hex(@Security.sha256(b"abc")),
+    "ba7816bf8f01cfea414140de5dae2223b00361a396177a9cb410ff61f20015ad",
+  )
+  assert_eq(
+    bytes_to_hex(@Security.sha512(b"")),
+    "cf83e1357eefb8bdf1542850d66d8007d620e4050b5715dc83f4a921d36ce9ce47d0d13c5d85f2b0ff8318d2877eec2f63b931bd47417a81a538327af927da3e",
+  )
+  assert_eq(
+    bytes_to_hex(@Security.sha512(b"abc")),
+    "ddaf35a193617abacc417349ae20413112e6fa4e89a97ea20a9eeee64b55d39a2192992a274fc1a836ba3c23a3feebbd454d4423643ce80e2a9ac94fa54ca49f",
+  )
+  let rfc_key1 = Bytes::make(20, b'\x0b')
+  assert_eq(
+    bytes_to_hex(@Security.hmac_sha256(rfc_key1, b"Hi There")),
+    "b0344c61d8db38535ca8afceaf0bf12b881dc200c9833da726e9376c2e32cff7",
+  )
+  assert_eq(
+    bytes_to_hex(@Security.hmac_sha256(b"Jefe", b"what do ya want for nothing?")),
+    "5bdcc146bf60754e6a042426089575c75a003f089d2739839dec58b964ec3843",
+  )
+  assert_eq(
+    bytes_to_hex(@Security.sha1(b"abc")),
+    "a9993e364706816aba3e25717850c26c9cd0d89d",
+  )
+  assert_eq(
+    bytes_to_hex(@Security.sha384(b"abc")),
+    "cb00753f45a35e8bb5a03d699ac65007272c32ab0eded1631a8b605a43ff5bed8086072ba1e7cc2358baeca134c825a7",
+  )
+  assert_eq(
+    bytes_to_hex(@Security.hmac_sha1(rfc_key1, b"Hi There")),
+    "b617318655057264e28bc0b6fb378c8ef146be00",
+  )
+  assert_eq(
+    bytes_to_hex(@Security.hmac_sha384(rfc_key1, b"Hi There")),
+    "afd03944d84895626b0825f4ab46907f15f9dadbe4101ec682aa034c7cebc59cfaea9ea9076ede7f4af152e8b2fa9cb6",
+  )
+  assert_eq(
+    bytes_to_hex(@Security.hmac_sha512(rfc_key1, b"Hi There")),
+    "87aa7cdea5ef619d4ff0b4241a1d6cb02379f4e2ce4ec2787ad0b30545e17cdedaa833b7d6b8a702038b274eaea3f4e4be9d914eeb61f1702e696c203a126854",
+  )
+  // RFC 6070 / PBKDF2-HMAC-SHA256 test vectors
+  assert_eq(
+    bytes_to_hex(@Security.pbkdf2_hmac_sha256(b"password", b"salt", 1, 32)),
+    "120fb6cffcf8b32c43e7225256c4f837a86548c92ccc35480805987cb70be17b",
+  )
+  assert_eq(
+    bytes_to_hex(@Security.pbkdf2_hmac_sha256(b"password", b"salt", 2, 32)),
+    "ae4d0c95af6b46d32d0adff928f06dd02a303f8ef3c251dfd6e2d85a95474c43",
+  )
+  assert_eq(
+    bytes_to_hex(@Security.pbkdf2_hmac_sha256(b"password", b"salt", 4096, 32)),
+    "c5e478d59288c841aa530db6845c4c8d962893a001ce4e11a4963873aa98134a",
+  )
+  let bad = try {
+    Ok(@Security.pbkdf2_hmac_sha256(b"password", b"salt", 0, 32))
+  } catch {
+    e => Err(e)
+  }
+  assert_true(bad is Err(_))
+}
