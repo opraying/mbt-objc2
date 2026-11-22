@@ -85,8 +85,8 @@ test "array-like struct pointers keep the untyped shape" {
   let out = sp_out()
   // plural name + count is a typed input array now (struct_array_wbtest.mbt)
   inspect(out.mbt.contains("points : CFType, count : Int64"), content="false")
-  // `CGPoint buffer[]`
-  inspect(out.mbt.contains("range_length : Int64, buffer : CFType)"), content="true")
+  // `CGPoint buffer[]` (non-opaque struct pointer)
+  inspect(out.mbt.contains("range_length : Int64, buffer : @Objc2Runtime.Ptr)"), content="true")
   // ObjC `drawRects:count:`: typed input array now
   inspect(out.mbt.contains("rects : @Objc2Runtime.Ptr, count : Int64"), content="false")
 }

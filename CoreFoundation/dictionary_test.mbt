@@ -22,11 +22,12 @@ test "cf_dictionary: duplicate_keys" {
 ///|
 test "dictionary: empty" {
   let alloc = @CoreFoundation.cf_null()
+  let null_p = @Objc2Runtime.Ptr::null()
   let dict1 = need(
-    @CoreFoundation.cf_dictionary_create(alloc, alloc, alloc, 0L, alloc, alloc),
+    @CoreFoundation.cf_dictionary_create(alloc, null_p, null_p, 0L, null_p, null_p),
     "dict1")
   let dict2 = need(
-    @CoreFoundation.cf_dictionary_create(alloc, alloc, alloc, 0L, alloc, alloc),
+    @CoreFoundation.cf_dictionary_create(alloc, null_p, null_p, 0L, null_p, null_p),
     "dict2")
   assert_true(dict1 == dict2)
   assert_eq(@CoreFoundation.cf_dictionary_count(dict1.raw()), 0L)

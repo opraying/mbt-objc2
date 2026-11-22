@@ -165,13 +165,13 @@ extern "C" fn objc2_cf_number_from_f64(v : Double) -> CFType = "objc2_cf_number_
 extern "C" fn objc2_cf_number_as_f64(n : CFType) -> Double = "objc2_cf_number_as_f64"
 
 ///|
-extern "C" fn objc2_cf_type_array_callbacks() -> CFType = "objc2_cf_type_array_callbacks"
+extern "C" fn objc2_cf_type_array_callbacks() -> @Objc2Runtime.Ptr = "objc2_cf_type_array_callbacks"
 
 ///|
-extern "C" fn objc2_cf_type_dictionary_key_callbacks() -> CFType = "objc2_cf_type_dictionary_key_callbacks"
+extern "C" fn objc2_cf_type_dictionary_key_callbacks() -> @Objc2Runtime.Ptr = "objc2_cf_type_dictionary_key_callbacks"
 
 ///|
-extern "C" fn objc2_cf_type_dictionary_value_callbacks() -> CFType = "objc2_cf_type_dictionary_value_callbacks"
+extern "C" fn objc2_cf_type_dictionary_value_callbacks() -> @Objc2Runtime.Ptr = "objc2_cf_type_dictionary_value_callbacks"
 
 ///|
 /// `CFArrayGetCount` (objc2 `CFArray::len`).

@@ -207,3 +207,92 @@ test "CTFont multiple families (Courier, Times, Menlo) sizes and traits" {
   }
   assert_eq(times_traits.to_int64() & mono, 0L)
 }
+
+///|
+test "CoreText out-buffer functions accept @Objc2Runtime.Ptr without IsCFType" {
+  let font = need(@CoreText.ct_font_with_name("Helvetica", 16.0), "Helvetica 16")
+  let font_key = need(@CoreText.k_ct_font_attribute_name(), "kCTFontAttributeName")
+  let attrs = need(
+    @CoreFoundation.cf_dictionary_from_pairs([(font_key, font.raw().as_cftype())]),
+    "attrs",
+  )
+  let text = need(@CoreFoundation.cfstring_from_string("Hello"), "text")
+  let attr_str = need(
+    @CoreFoundation.cf_attributed_string_create(
+      @CoreFoundation.cf_null(),
+      text.raw(),
+      attrs.raw(),
+    ),
+    "attr_str",
+  )
+  let fs = need(
+    @CoreText.ct_framesetter_create_with_attributed_string(attr_str.raw()),
+    "framesetter",
+  )
+  let box_path = need(
+    @CoreGraphics.cg_path_with_rect(@CoreFoundation.CGRect::new(0.0, 0.0, 200.0, 100.0)),
+    "cg_path",
+  )
+  let frame = need(
+    @CoreText.ct_framesetter_create_frame(
+      fs.raw(),
+      @CoreFoundation.CFRange::new(0L, 5L),
+      box_path.raw(),
+      None,
+    ),
+    "CTFrame",
+  )
+  let lines = @CoreText.ct_frame_get_lines(frame.raw())
+  assert_true(@CoreFoundation.cf_array_count(lines) >= 1L)
+  let line = @CoreText.CTLine::from_cftype(
+    need(@CoreFoundation.cf_array_get_value(lines, 0L), "line 0"),
+  )
+
+  // ct_frame_get_line_origins writes CGPoint (16 bytes) via Ptr
+  let origins_buf = need(
+    @CoreFoundation.cf_data_create_mutable(@CoreFoundation.cf_null(), 0L),
+    "origins_buf",
+  )
+  @CoreFoundation.cf_data_set_length(origins_buf.raw(), 16L)
+  let origins_ptr = @CoreFoundation.cf_data_get_mutable_byte_ptr(origins_buf.raw())
+  @CoreText.ct_frame_get_line_origins(
+    frame.raw(),
+    @CoreFoundation.CFRange::new(0L, 1L),
+    origins_ptr,
+  )
+  assert_true(origins_ptr.read_f64(offset=8L) > 0.0)
+
+  // ct_run_get_positions writes CGPoint array (5 * 16 = 80 bytes) via Ptr
+  let runs = @CoreText.ct_line_get_glyph_runs(line)
+  let run = @CoreText.CTRun::from_cftype(
+    need(@CoreFoundation.cf_array_get_value(runs, 0L), "run 0"),
+  )
+  let pos_buf = need(
+    @CoreFoundation.cf_data_create_mutable(@CoreFoundation.cf_null(), 0L),
+    "pos_buf",
+  )
+  @CoreFoundation.cf_data_set_length(pos_buf.raw(), 80L)
+  let pos_ptr = @CoreFoundation.cf_data_get_mutable_byte_ptr(pos_buf.raw())
+  @CoreText.ct_run_get_positions(run, @CoreFoundation.CFRange::new(0L, 5L), pos_ptr)
+  // Second glyph x-position (offset 16 bytes) must be strictly positive.
+  assert_true(pos_ptr.read_f64(offset=16L) > 0.0)
+
+  // ct_font_get_bounding_rects_for_glyphs writes CGRect (32 bytes) via Ptr
+  let glyphs = Bytes::make(2, b'\x00')
+  @CoreText.ct_run_get_glyphs(run, @CoreFoundation.CFRange::new(0L, 1L), glyphs)
+  let rect_buf = need(
+    @CoreFoundation.cf_data_create_mutable(@CoreFoundation.cf_null(), 0L),
+    "rect_buf",
+  )
+  @CoreFoundation.cf_data_set_length(rect_buf.raw(), 32L)
+  let rect_ptr = @CoreFoundation.cf_data_get_mutable_byte_ptr(rect_buf.raw())
+  let total_rect = @CoreText.ct_font_get_bounding_rects_for_glyphs(
+    font.raw(),
+    @CoreText.CTFontOrientation::default(),
+    glyphs,
+    rect_ptr,
+    1L,
+  )
+  assert_true(total_rect.size.width > 0.0)
+  assert_eq(rect_ptr.read_f64(offset=16L), total_rect.size.width)
+}

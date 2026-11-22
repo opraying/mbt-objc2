@@ -283,3 +283,12 @@ pub const NS_TEXT_ALIGNMENT_JUSTIFIED : Int64 = 3L
 ///|
 /// `NSTextAlignmentNatural`.
 pub const NS_TEXT_ALIGNMENT_NATURAL : Int64 = 4L
+
+///|
+/// Convert MoonBit `args` to a NUL-terminated C `argv` array and call
+/// `NSApplicationMain(argc, argv)`. Never returns during normal GUI runs.
+pub fn run_application_main(args? : Array[String] = ["app"]) -> Int {
+  @Objc2Runtime.with_c_argv(args, fn(argc, argv) {
+    ns_application_main(argc, argv)
+  })
+}

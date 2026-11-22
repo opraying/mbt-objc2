@@ -1,0 +1,460 @@
+///|
+fn ext_sel(s : String) -> @Objc2Runtime.Sel {
+  @Objc2Runtime.sel_register(@Objc2Runtime.cstring(s))
+}
+
+///|
+fn mut_data_buffer(size : Int64) -> (@Objc2Runtime.Object, @Objc2Runtime.Ptr) {
+  let cls = @Objc2Runtime.class_get(b"NSMutableData")
+  let alloc_obj = @Objc2Runtime.msg_send_id(cls, ext_sel("alloc"), @Objc2Runtime.Alloc).unwrap()
+  let obj = @Objc2Runtime.msg_send_id_u64(
+    alloc_obj,
+    ext_sel("initWithLength:"),
+    size,
+    @Objc2Runtime.Init,
+  ).unwrap()
+  let ptr = @Objc2Runtime.msg_send_ptr(obj, ext_sel("mutableBytes"))
+  (obj, ptr)
+}
+
+///|
+test "Ptr: typed accessors, unaligned offsets, copy_from, fill, NULL safety" {
+  let (owner, p) = mut_data_buffer(128L)
+  assert_false(p.is_null())
+
+  p.fill(b'\xAA', 16)
+  assert_eq(p.read_bytes(4), b"\xAA\xAA\xAA\xAA")
+  assert_eq(p.read_u8(offset=15L), b'\xAA')
+
+  p.write_u8(b'\xFE', offset=1L)
+  assert_eq(p.read_u8(offset=1L), b'\xFE')
+  p.write_i8(-5, offset=2L)
+  assert_eq(p.read_i8(offset=2L), -5)
+
+  p.write_u16((0xBEEF).to_uint16(), offset=3L)
+  assert_eq(p.read_u16(offset=3L), (0xBEEF).to_uint16())
+  p.write_i16(-1234, offset=5L)
+  assert_eq(p.read_i16(offset=5L), -1234)
+
+  p.write_u32(0xDEAD_BEEFU, offset=7L)
+  assert_eq(p.read_u32(offset=7L), 0xDEAD_BEEFU)
+  p.write_i32(-987654, offset=11L)
+  assert_eq(p.read_i32(offset=11L), -987654)
+
+  p.write_u64(0x0102_0304_0506_0708UL, offset=15L)
+  assert_eq(p.read_u64(offset=15L), 0x0102_0304_0506_0708UL)
+  p.write_i64(-1_234_567_890_123L, offset=23L)
+  assert_eq(p.read_i64(offset=23L), -1_234_567_890_123L)
+
+  p.write_f32(Float::from_double(3.5), offset=31L)
+  assert_eq(p.read_f32(offset=31L), Float::from_double(3.5))
+  p.write_f64(123.75, offset=35L)
+  assert_eq(p.read_f64(offset=35L), 123.75)
+
+  // Overlapping memmove via copy_from.
+  let dst = p.offset(64L)
+  dst.write_bytes(b"abcdefgh")
+  dst.offset(2L).copy_from(dst, 6)
+  assert_eq(dst.read_bytes(8), b"ababcdef")
+
+  // NULL safety.
+  let np = @Objc2Runtime.Ptr::null()
+  np.fill(b'\x01', 8)
+  np.copy_from(p, 8)
+  p.copy_from(np, 8)
+  np.write_i64(42L)
+  assert_eq(np.read_u8(), b'\x00')
+  assert_eq(np.read_i64(), 0L)
+  assert_eq(np.read_f64(), 0.0)
+  ignore(owner)
+}
+
+///|
+test "with_c_argv: builds NUL-terminated char** and frees on exit" {
+  let seen : Array[String] = []
+  let argc_out = @Objc2Runtime.with_c_argv(["prog", "--flag"], fn(argc, argv) {
+    assert_eq(argc, 2) catch { _ => abort("argc") }
+    assert_false(argv.is_null()) catch { _ => abort("argv non-null") }
+    let p0 = argv.read_ptr(0L)
+    let p1 = argv.read_ptr(1L)
+    let p2 = argv.read_ptr(2L)
+    assert_true(p2.is_null()) catch { _ => abort("argv terminator") }
+    seen.push(p0.read_bytes(4).to_unchecked_string())
+    assert_eq(p0.read_bytes(5), b"prog\x00") catch { _ => abort("argv0") }
+    assert_eq(p1.read_bytes(7), b"--flag\x00") catch { _ => abort("argv1") }
+    argc
+  })
+  assert_eq(argc_out, 2)
+  assert_eq(seen.length(), 1)
+}
+
+///|
+test "WeakRef: returns Some while retained, None once target deallocs" {
+  let weak_box : Ref[@Objc2Runtime.WeakRef[@Objc2Runtime.Object]?] = { val: None }
+  let decl = @Objc2Runtime.ClassDecl::new("Obc2TestWeakTarget")
+    .with_methods(fn(m) {
+      m.add_i64("ping", fn(_me) { 77L })
+    })
+  let make_drop = fn() raise {
+    let obj = decl.instance().unwrap()
+    let w = @Objc2Runtime.WeakRef::new(obj)
+    let loaded = w.get().unwrap()
+    assert_eq(@Objc2Runtime.msg_send_i64(loaded, ext_sel("ping")), 77L)
+    // Keep `obj` live across `w.get()` so Perceus drops it only when `make_drop` exits.
+    assert_eq(@Objc2Runtime.msg_send_i64(obj, ext_sel("ping")), 77L)
+    weak_box.val = Some(w)
+  }
+  @Objc2Runtime.autoreleasepool(fn() raise { make_drop() })
+  assert_true(weak_box.val.unwrap().get() is None)
+}
+
+///|
+test "AssociatedObjects: Retain keeps alive until cleared/removed; Assign and Copy work" {
+  let host = @Objc2Runtime.msg_send_id(
+    @Objc2Runtime.class_get(b"NSObject"),
+    ext_sel("new"),
+    @Objc2Runtime.New,
+  ).unwrap()
+  let key1 = @Objc2Runtime.Ptr::from_addr(0x10101L)
+  let key2 = @Objc2Runtime.Ptr::from_addr(0x20202L)
+  let weak_val : Ref[@Objc2Runtime.WeakRef[@Objc2Runtime.Object]?] = { val: None }
+
+  let attach = fn() {
+    let val = @Objc2Runtime.ClassDecl::new("Obc2TestAssocVal")
+      .with_methods(fn(m) { m.add_i64("v", fn(_me) { 99L }) })
+      .instance()
+      .unwrap()
+    weak_val.val = Some(@Objc2Runtime.WeakRef::new(val))
+    @Objc2Runtime.set_associated_object(
+      host,
+      key1,
+      Some(val),
+      @Objc2Runtime.Retain,
+    )
+  }
+  attach()
+  // Strong local dropped, but associated object still retains it!
+  let got = @Objc2Runtime.get_associated_object(host, key1).unwrap()
+  assert_eq(@Objc2Runtime.msg_send_i64(got, ext_sel("v")), 99L)
+  assert_true(weak_val.val.unwrap().get() is Some(_))
+
+  // Copy policy with mutable string: copied string is unaffected if original mutates.
+  let mstr_cls = @Objc2Runtime.class_get(b"NSMutableString")
+  let mstr = @Objc2Runtime.msg_send_id_id_class(
+    mstr_cls,
+    ext_sel("stringWithString:"),
+    @Objc2Runtime.nsstring_from_string("init"),
+    @Objc2Runtime.Other,
+  ).unwrap()
+  @Objc2Runtime.set_associated_object(
+    host,
+    key2,
+    Some(mstr),
+    @Objc2Runtime.CopyNonatomic,
+  )
+  @Objc2Runtime.msg_send_void_id(
+    mstr,
+    ext_sel("appendString:"),
+    @Objc2Runtime.nsstring_from_string("-mutated"),
+  )
+  let copied = @Objc2Runtime.get_associated_object(host, key2).unwrap()
+  assert_eq(@Objc2Runtime.nsstring_to_string(copied), "init")
+
+  // Remove associated objects releases key1 value.
+  @Objc2Runtime.set_associated_object(host, key1, None, @Objc2Runtime.Retain)
+  assert_true(@Objc2Runtime.get_associated_object(host, key1) is None)
+  @Objc2Runtime.remove_associated_objects(host)
+  assert_true(@Objc2Runtime.get_associated_object(host, key2) is None)
+  ignore(got)
+  ignore(copied)
+}
+
+///|
+test "dlopen / dlsym / dlclose / load_framework" {
+  assert_true(@Objc2Runtime.load_framework("CoreFoundation"))
+  assert_false(@Objc2Runtime.load_framework("NoSuchFrameworkXYZ999"))
+  let h = @Objc2Runtime.dlopen("/usr/lib/libSystem.B.dylib").unwrap()
+  assert_true(@Objc2Runtime.dlsym(h, "strlen") is Some(_))
+  assert_true(@Objc2Runtime.dlsym(h, "nonexistent_symbol_xyz_123") is None)
+  assert_true(@Objc2Runtime.dlclose(h))
+  assert_true(@Objc2Runtime.dlsym(@Objc2Runtime.Ptr::null(), "getpid") is Some(_))
+}
+
+///|
+test "ClassDecl: super dispatch with args and struct returns (d2, d4, q2)" {
+  // Base MoonBit class exposing methods with various signatures & struct returns.
+  let log : Array[String] = []
+  let base_decl_ref : Ref[@Objc2Runtime.ClassDecl?] = { val: None }
+  let base_decl = @Objc2Runtime.ClassDecl::new("Obc2SuperTestBase")
+    .with_methods(fn(m) {
+      let m = m
+        .add_void("ping", fn(_me) { log.push("base:ping") })
+        .add_void_id("voidId:", fn(_me, a) {
+          let s = match a {
+            Some(o) => @Objc2Runtime.nsstring_to_string(o)
+            None => "nil"
+          }
+          log.push("base:voidId:\{s}")
+        })
+        .add_bool_id("boolId:", fn(_me, a) { a is Some(_) })
+        .add_i64_id("i64Id:", fn(_me, a) {
+          match a {
+            Some(o) => @Objc2Runtime.nsstring_to_string(o).length().to_int64()
+            None => 0L
+          }
+        })
+        .add_id("idZero", fn(_me) {
+          Some(@Objc2Runtime.nsstring_from_string("base-id"))
+        })
+        .add_id_id("idId:", fn(_me, a) {
+          let s = match a {
+            Some(o) => @Objc2Runtime.nsstring_to_string(o)
+            None => "nil"
+          }
+          Some(@Objc2Runtime.nsstring_from_string("base:" + s))
+        })
+        .add_invocation("voidBool:", b"v@:B", fn(_me, inv) {
+          log.push("base:bool:\{inv.arg_bool(0)}")
+        })
+        .add_invocation("voidF64:", b"v@:d", fn(_me, inv) {
+          log.push("base:f64:\{inv.arg_double(0)}")
+        })
+        .add_invocation("voidD2:", b"v@:{CGPoint=dd}", fn(_me, inv) {
+          let d = inv.arg_doubles(0, 2)
+          log.push("base:d2:\{d[0]},\{d[1]}")
+        })
+        .add_invocation("voidD4:", b"v@:{CGRect={CGPoint=dd}{CGSize=dd}}", fn(
+          _me,
+          inv,
+        ) {
+          let d = inv.arg_doubles(0, 4)
+          log.push("base:d4:\{d[0]},\{d[1]},\{d[2]},\{d[3]}")
+        })
+        .add_invocation("boolD2:id:", b"B@:{CGPoint=dd}@", fn(_me, inv) {
+          let d = inv.arg_doubles(0, 2)
+          inv.set_return_bool(d[0] > 0.0 && inv.arg_object(1) is Some(_))
+        })
+        .add_invocation("f64Id:", b"d@:@", fn(_me, inv) {
+          let ok = inv.arg_object(0) is Some(_)
+          inv.set_return_double(if ok { 3.5 } else { 1.5 })
+        })
+        .add_invocation("d2Val", b"{CGSize=dd}@:", fn(_me, inv) {
+          inv.set_return_doubles([11.0, 22.0])
+        })
+        .add_invocation("d2Id:", b"{CGSize=dd}@:@", fn(_me, inv) {
+          let bump = if inv.arg_object(0) is Some(_) { 1.0 } else { 0.0 }
+          inv.set_return_doubles([5.0 + bump, 6.0 + bump])
+        })
+        .add_invocation("d4Val", b"{CGRect={CGPoint=dd}{CGSize=dd}}@:", fn(
+          _me,
+          inv,
+        ) {
+          inv.set_return_doubles([1.0, 2.0, 30.0, 40.0])
+        })
+        .add_invocation("d4Id:", b"{CGRect={CGPoint=dd}{CGSize=dd}}@:@", fn(
+          _me,
+          inv,
+        ) {
+          let bump = if inv.arg_object(0) is Some(_) { 10.0 } else { 0.0 }
+          inv.set_return_doubles([1.0, 2.0, 30.0 + bump, 40.0 + bump])
+        })
+        .add_invocation("q2Val", b"{_NSRange=QQ}@:", fn(_me, inv) {
+          inv.set_return_u64s([7L, 19L])
+        })
+        .add_invocation("q2Id:", b"{_NSRange=QQ}@:@", fn(_me, inv) {
+          let add = if inv.arg_object(0) is Some(_) { 3L } else { 0L }
+          inv.set_return_u64s([10L + add, 20L + add])
+        })
+      let _ = base_decl_ref.val
+      m
+    })
+  let base_cls = base_decl.register().unwrap()
+  base_decl_ref.val = Some(base_decl)
+
+  let sub_ref : Ref[@Objc2Runtime.ClassDecl?] = { val: None }
+  let get_sub = fn() { sub_ref.val.unwrap() }
+  let sub_decl = @Objc2Runtime.ClassDecl::new(
+      "Obc2SuperTestSub",
+      superclass=base_cls,
+    )
+    .with_methods(fn(m) {
+      m
+        .add_void_id("voidId:", fn(me, a) {
+          log.push("sub:voidId")
+          get_sub().call_super_void_id(me, "voidId:", a)
+        })
+        .add_bool_id("boolId:", fn(me, a) {
+          !get_sub().call_super_bool_id(me, "boolId:", a)
+        })
+        .add_i64_id("i64Id:", fn(me, a) {
+          get_sub().call_super_i64_id(me, "i64Id:", a) + 100L
+        })
+        .add_id_id("idId:", fn(me, a) {
+          get_sub().call_super_id_id(me, "idId:", a)
+        })
+        .add_invocation("f64Id:", b"d@:@", fn(me, inv) {
+          let v = get_sub().call_super_f64_id(me, "f64Id:", inv.arg_object(0))
+          inv.set_return_double(v * 2.0)
+        })
+        .add_invocation("d2Val", b"{CGSize=dd}@:", fn(me, inv) {
+          let (w, h) = get_sub().call_super_d2(me, "d2Val")
+          inv.set_return_doubles([w + 1.0, h + 1.0])
+        })
+        .add_invocation("d4Val", b"{CGRect={CGPoint=dd}{CGSize=dd}}@:", fn(
+          me,
+          inv,
+        ) {
+          let (x, y, w, h) = get_sub().call_super_d4(me, "d4Val")
+          inv.set_return_doubles([x + 1.0, y, w, h])
+        })
+        .add_invocation("q2Val", b"{_NSRange=QQ}@:", fn(me, inv) {
+          let (loc, len) = get_sub().call_super_q2(me, "q2Val")
+          inv.set_return_u64s([loc + 1L, len + 2L])
+        })
+        .add_invocation("q2Id:", b"{_NSRange=QQ}@:@", fn(me, inv) {
+          let (loc, len) = get_sub().call_super_q2_id(
+            me,
+            "q2Id:",
+            inv.arg_object(0),
+          )
+          inv.set_return_u64s([loc + 100L, len])
+        })
+    })
+  sub_ref.val = Some(sub_decl)
+  let obj = sub_decl.instance().unwrap()
+
+  // Inherited non-overridden method from Base still dispatches!
+  @Objc2Runtime.msg_send_void(obj, ext_sel("ping"))
+  let s_arg = @Objc2Runtime.nsstring_from_string("abc")
+  @Objc2Runtime.msg_send_void_id(obj, ext_sel("voidId:"), s_arg)
+  assert_eq(log, ["base:ping", "sub:voidId", "base:voidId:abc"])
+
+  assert_false(@Objc2Runtime.msg_send_bool_id(obj, ext_sel("boolId:"), s_arg))
+  assert_eq(@Objc2Runtime.msg_send_i64_id(obj, ext_sel("i64Id:"), s_arg), 103L)
+  let id_r = @Objc2Runtime.msg_send_id_id(
+    obj,
+    ext_sel("idId:"),
+    s_arg,
+    @Objc2Runtime.Other,
+  ).unwrap()
+  assert_eq(@Objc2Runtime.nsstring_to_string(id_r), "base:abc")
+  assert_eq(@Objc2Runtime.msg_send_f64_id(obj, ext_sel("f64Id:"), s_arg), 7.0)
+  assert_eq(@Objc2Runtime.msg_send_d2_tuple(obj, ext_sel("d2Val")), (12.0, 23.0))
+  assert_eq(
+    @Objc2Runtime.msg_send_d4_tuple(obj, ext_sel("d4Val")),
+    (2.0, 2.0, 30.0, 40.0),
+  )
+  assert_eq(@Objc2Runtime.msg_send_q2_tuple(obj, ext_sel("q2Val")), (8L, 21L))
+  assert_eq(
+    sub_decl.call_super_q2_id(obj, "q2Id:", Some(s_arg)),
+    (13L, 23L),
+  )
+  // Also test NSObject / NSIndexSet super on Foundation class!
+  let idx_cls = @Objc2Runtime.class_get(b"NSIndexSet")
+  let idx_sub_ref : Ref[@Objc2Runtime.ClassDecl?] = { val: None }
+  let idx_decl = @Objc2Runtime.ClassDecl::new(
+      "Obc2IndexSetSuperSub",
+      superclass=idx_cls,
+    )
+    .with_methods(fn(m) {
+      m.add_bool_id("isEqual:", fn(me, other) {
+        idx_sub_ref.val.unwrap().call_super_bool_id(me, "isEqual:", other)
+      })
+    })
+  idx_sub_ref.val = Some(idx_decl)
+  let idx_obj = idx_decl.instance_with(fn(o) {
+    @Objc2Runtime.msg_send_id_q2(o, ext_sel("initWithIndexesInRange:"), 10L, 5L, @Objc2Runtime.Init)
+  }).unwrap()
+  assert_true(@Objc2Runtime.msg_send_bool_id(idx_obj, ext_sel("isEqual:"), idx_obj))
+  assert_true(idx_decl.call_super_bool_i64(idx_obj, "containsIndex:", 12L))
+  assert_false(idx_decl.call_super_bool_i64(idx_obj, "containsIndex:", 2L))
+}
+
+///|
+test "ClassDecl: attach before init, system register_default, and with_factory" {
+  let seen_during_init : Array[Int64] = []
+  let d_before = @Objc2Runtime.ClassDecl::new("Obc2InitAttached")
+    .with_methods(fn(m) {
+      m
+        .add_i64("secretCode", fn(_me) { 4242L })
+        .add_id("init", fn(me) {
+          let code = @Objc2Runtime.msg_send_i64(me, ext_sel("secretCode"))
+          seen_during_init.push(code)
+          Some(me)
+        })
+    })
+  ignore(d_before.instance().unwrap())
+  ignore(
+    d_before.instance_with(fn(o) {
+      @Objc2Runtime.msg_send_id_object(o, ext_sel("init"), @Objc2Runtime.Init)
+    }).unwrap(),
+  )
+  assert_eq(seen_during_init, [4242L, 4242L])
+
+  // System `+alloc/-init` dispatch via register_default.
+  let def_decl = @Objc2Runtime.ClassDecl::new("Obc2SysDefaultCls")
+    .with_methods(fn(m) { m.add_i64("magic", fn(_me) { 8080L }) })
+  let def_cls = def_decl.register_default().unwrap()
+  let sys_inst = @Objc2Runtime.msg_send_id(
+    def_cls,
+    ext_sel("new"),
+    @Objc2Runtime.New,
+  ).unwrap()
+  assert_eq(@Objc2Runtime.msg_send_i64(sys_inst, ext_sel("magic")), 8080L)
+
+  // System `+alloc/-init` with lazy per-instance factory isolation!
+  let fac_decl = @Objc2Runtime.ClassDecl::new("Obc2SysFactoryCls")
+    .with_methods(fn(m) { m.add_i64("bump", fn(_me) { -1L }) })
+    .with_factory(fn(_me) {
+      let c = Ref(0L)
+      @Objc2Runtime.Methods::new().add_i64("bump", fn(_me) {
+        c.val = c.val + 1L
+        c.val
+      })
+    })
+  let fac_cls = fac_decl.register().unwrap()
+  let a = @Objc2Runtime.msg_send_id(fac_cls, ext_sel("new"), @Objc2Runtime.New).unwrap()
+  let b = @Objc2Runtime.msg_send_id(fac_cls, ext_sel("new"), @Objc2Runtime.New).unwrap()
+  assert_eq(@Objc2Runtime.msg_send_i64(a, ext_sel("bump")), 1L)
+  assert_eq(@Objc2Runtime.msg_send_i64(a, ext_sel("bump")), 2L)
+  assert_eq(@Objc2Runtime.msg_send_i64(b, ext_sel("bump")), 1L)
+  assert_eq(@Objc2Runtime.msg_send_i64(a, ext_sel("bump")), 3L)
+}
+
+///|
+test "Invocation: arg_ptr, arg_u64s, set_return_ptr, set_return_u64s, set_return_doubles" {
+  let seen_bytes : Ref[Bytes] = { val: b"" }
+  let seen_range : Ref[(Int64, Int64)] = { val: (0L, 0L) }
+  let cls_decl = @Objc2Runtime.ClassDecl::new("Obc2InvExtTest")
+    .with_methods(fn(m) {
+      m
+        .add_invocation("readPtr:", b"v@:^v", fn(_me, inv) {
+          let p = inv.arg_ptr(0)
+          seen_bytes.val = @Objc2Runtime.ptr_read_bytes(p, 5)
+        })
+        .add_invocation("ptrVal", b"^v@:", fn(_me, inv) {
+          inv.set_return_ptr(@Objc2Runtime.Ptr::from_addr(0x1008L))
+        })
+        .add_invocation("takeRange:", b"v@:{_NSRange=QQ}", fn(_me, inv) {
+          let r = inv.arg_u64s(0, 2)
+          seen_range.val = (r[0], r[1])
+        })
+        .add_invocation("rectVal", b"{CGRect={CGPoint=dd}{CGSize=dd}}@:", fn(
+          _me,
+          inv,
+        ) {
+          inv.set_return_doubles([1.5, 2.5, 3.5, 4.5])
+        })
+    })
+  let obj = cls_decl.instance().unwrap()
+  @Objc2Runtime.msg_send_void_ptr(obj, ext_sel("readPtr:"), b"hello")
+  assert_eq(seen_bytes.val, b"hello")
+  let out_p = @Objc2Runtime.msg_send_ptr(obj, ext_sel("ptrVal"))
+  assert_eq(out_p.addr(), 0x1008L)
+  @Objc2Runtime.msg_send_void_q2(obj, ext_sel("takeRange:"), 10L, 20L)
+  assert_eq(seen_range.val, (10L, 20L))
+  assert_eq(
+    @Objc2Runtime.msg_send_d4_tuple(obj, ext_sel("rectVal")),
+    (1.5, 2.5, 3.5, 4.5),
+  )
+}

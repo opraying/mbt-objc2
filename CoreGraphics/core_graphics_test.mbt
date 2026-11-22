@@ -474,3 +474,37 @@ test "CF receiver methods: CGContext / CGImage / CGColor method forms" {
   assert_eq(img.height(), 30UL)
   assert_eq(img.bits_per_pixel(), 32UL)
 }
+
+///|
+test "A1 Ptr getters: cg_bitmap_context_get_data pixel reads & cg_color_get_components" {
+  let ctx_owned = need(@CoreGraphics.cg_bitmap_context_rgba8(4, 4), "rgba8 ctx")
+  let ctx = ctx_owned.raw()
+  let fill = need(@CoreGraphics.cg_color_srgb(1.0, 0.0, 0.5, 1.0), "srgb")
+  @CoreGraphics.cg_context_set_fill_color_with_color(
+    Some(ctx),
+    Some(fill.raw()),
+  )
+  @CoreGraphics.cg_context_fill_rect(
+    Some(ctx),
+    @CoreGraphics.CGRect::new(0.0, 0.0, 4.0, 4.0),
+  )
+
+  let data = @CoreGraphics.cg_bitmap_context_get_data(Some(ctx))
+  assert_false(@Objc2Runtime.ptr_is_null(data))
+  // `cg_bitmap_context_rgba8` uses `PREMULTIPLIED_LAST | BYTE_ORDER_32_HOST`
+  // (little-endian `0xRRGGBBAA` u32, so bytes are `[A, B, G, R]`).
+  let word = data.read_u32(offset=0L)
+  let r = ((word >> 24) & 0xFFU).reinterpret_as_int()
+  let g = ((word >> 16) & 0xFFU).reinterpret_as_int()
+  let b = ((word >> 8) & 0xFFU).reinterpret_as_int()
+  let a = (word & 0xFFU).reinterpret_as_int()
+  // sRGB->DeviceRGB conversions can round slightly; red ~255, green ~0, blue ~128, alpha 255
+  assert_true(r >= 240 && g <= 10 && b >= 110 && b <= 165 && a == 255)
+
+  let comps = @CoreGraphics.cg_color_get_components(Some(fill.raw()))
+  assert_false(@Objc2Runtime.ptr_is_null(comps))
+  assert_true((comps.read_f64(offset=0L) - 1.0).abs() < 1.0e-6)
+  assert_true((comps.read_f64(offset=8L) - 0.0).abs() < 1.0e-6)
+  assert_true((comps.read_f64(offset=16L) - 0.5).abs() < 1.0e-6)
+  assert_true((comps.read_f64(offset=24L) - 1.0).abs() < 1.0e-6)
+}

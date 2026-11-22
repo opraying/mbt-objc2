@@ -29,8 +29,8 @@ test "IOSurfaceCreate width height" {
   let dict = @CoreFoundation.cf_dictionary_create_mutable(
     @CoreFoundation.cf_null(),
     0L,
-    @CoreFoundation.cf_null(),
-    @CoreFoundation.cf_null(),
+    @Objc2Runtime.Ptr::null(),
+    @Objc2Runtime.Ptr::null(),
   ).unwrap()
   @CoreFoundation.cf_dictionary_set_value(
     dict.raw(),
@@ -68,7 +68,7 @@ test "IOSurfaceCreate width height" {
   assert_eq(seed_out.val, @IOSurface.io_surface_get_seed(surf))
   assert_true(@IOSurface.io_surface_get_bytes_per_row(surf) >= 128UL)
   assert_true(@IOSurface.io_surface_get_alloc_size(surf) >= 128UL * 16UL)
-  let base = @IOSurface.io_surface_get_base_address(surf).as_ptr()
+  let base = @IOSurface.io_surface_get_base_address(surf)
   @Objc2Runtime.ptr_write_bytes(base, b"objc2")
   assert_eq(@Objc2Runtime.ptr_read_bytes(base, 5), b"objc2")
   @IOSurface.io_surface_unlock(surf, @Objc2Runtime.Bitflags::empty(), None)

@@ -78,6 +78,9 @@ fn send_of(meth : MethodIr) -> SendTrampoline? {
   if meth.args.length() > 6 {
     return None
   }
+  if meth.args.iter().any(fn(a) { is_kvo_context_arg(meth.selector, a) }) {
+    return None
+  }
   // A spelling-named opaque behind a plain pointer encode (`ABRecordRef` is
   // `^v`) is typed `@Objc2Runtime.ABRecord`, not `Ptr`: use the long-tail
   // stub, whose extern carries the named type.

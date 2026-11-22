@@ -539,3 +539,19 @@ pub fn UILabel::set_text_string(self : UILabel, text : String) -> Unit {
     ns.as_object(),
   )
 }
+
+///|
+/// Convert MoonBit `args` to a NUL-terminated C `argv` array and call
+/// `UIApplicationMain(argc, argv, principalClassName, delegateClassName)`.
+/// Never returns during normal GUI runs.
+pub fn run_application_main(
+  args? : Array[String] = ["app"],
+  principal_class? : String? = None,
+  delegate_class? : String? = None,
+) -> Int {
+  let principal = principal_class.map(fn(s) { @Foundation.NSString::of(s) })
+  let delegate = delegate_class.map(fn(s) { @Foundation.NSString::of(s) })
+  @Objc2Runtime.with_c_argv(args, fn(argc, argv) {
+    ui_application_main(argc, argv, principal, delegate)
+  })
+}

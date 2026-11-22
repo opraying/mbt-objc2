@@ -2536,18 +2536,100 @@ fn is_known_cf_opaque_mbt(
 }
 
 ///|
-fn is_cf_ref_type(ty : TypeIr) -> Bool {
-  if is_cstring_type(ty) {
-    false
-  } else if !is_ptr_encode(ty.encode) {
-    // `MIDIClientRef` / `MIDIObjectRef` are `UInt32`: a `…Ref` spelling
-    // over an integer encode is a handle number, never a CF object.
-    false
-  } else if ty.spelling.has_suffix("Ref") {
-    true
-  } else {
-    is_ptr_encode(ty.encode) && encode_key(ty.encode) != "@"
+///|
+fn has_ref_spelling(spelling : String) -> Bool {
+  if spelling.contains("*") || spelling.contains("[") {
+    return false
   }
+  for tok in spelling.split(" ") {
+    let s = tok.trim(chars=" ").to_owned()
+    if s.has_suffix("Ref") {
+      return true
+    }
+  }
+  false
+}
+
+///|
+fn is_cf_ref_type(ty : TypeIr) -> Bool {
+  if is_cstring_type(ty) ||
+    is_block_encode(ty.encode) ||
+    is_id_encode(ty.encode) {
+    return false
+  }
+  let k = encode_key(ty.encode)
+  if !k.has_prefix("^") ||
+    k == "^?" ||
+    k.has_prefix("^^") ||
+    k == "^*" ||
+    k.has_prefix("^@") ||
+    k.has_prefix("^[") ||
+    k.has_prefix("^(") {
+    return false
+  }
+  if is_empty_opaque_ptr_encode(ty.encode) {
+    true
+  } else if k == "^v" {
+    has_ref_spelling(ty.spelling)
+  } else {
+    false
+  }
+}
+
+///|
+/// CoreFoundation collection `GetValue*` / `GetMinimum` C functions returning
+/// `const void *` carrying an element (`CFType`).
+fn is_cf_collection_value_ret(fn_name : String) -> Bool {
+  match fn_name {
+    "CFArrayGetValueAtIndex"
+    | "CFDictionaryGetValue"
+    | "CFBagGetValue"
+    | "CFSetGetValue"
+    | "CFBinaryHeapGetMinimum" => true
+    _ => false
+  }
+}
+
+///|
+/// CoreFoundation collection `const void *value` / `key` / `candidate` args
+/// carrying an arbitrary CF/ObjC object (`IsCFType`).
+fn is_cf_collection_value_arg(fn_name : String, a : ArgIr) -> Bool {
+  if encode_key(a.ty.encode) != "^v" || a.ty.spelling.contains("**") {
+    return false
+  }
+  if !(a.ty.encode.has_prefix("r^") || is_const_spelling(a.ty.spelling)) {
+    return false
+  }
+  let is_cf_container = fn_name.has_prefix("CFArray") ||
+    fn_name.has_prefix("CFDictionary") ||
+    fn_name.has_prefix("CFSet") ||
+    fn_name.has_prefix("CFBag") ||
+    fn_name.has_prefix("CFBinaryHeap") ||
+    fn_name.has_prefix("CFTree") ||
+    fn_name == "SPSetContext"
+  if !is_cf_container {
+    return false
+  }
+  let n = a.name.to_lower()
+  n == "value" || n == "key" || n == "candidate"
+}
+
+///|
+/// KVO `void *context` parameters on `addObserver:...`, `removeObserver:...`,
+/// and `observeValueForKeyPath:...` cross as `@Objc2Runtime.Ptr`.
+fn is_kvo_context_arg(selector : String, a : ArgIr) -> Bool {
+  if encode_key(a.ty.encode) != "^v" ||
+    a.ty.spelling.contains("**") ||
+    has_ref_spelling(a.ty.spelling) {
+    return false
+  }
+  a.name == "context" &&
+  (
+    selector.has_prefix("addObserver:") ||
+    selector.has_prefix("addSharedObserver:") ||
+    selector.has_prefix("removeObserver:") ||
+    selector.has_prefix("observeValueForKeyPath:")
+  )
 }
 
 ///|
@@ -2632,11 +2714,13 @@ fn fn_binds_directly(f : FnIr, config : TranslationConfig) -> Bool {
 
 ///|
 fn fn_uses_cftype(f : FnIr) -> Bool {
-  if is_cf_ref_type(f.return_ty) {
+  if is_cf_ref_type(f.return_ty) || is_cf_collection_value_ret(f.name) {
     return true
   }
   for a in f.args {
-    if is_cf_ref_type(a.ty) {
+    if is_cf_ref_type(a.ty) ||
+      is_cf_collection_value_arg(f.name, a) ||
+      is_handle_typedef(a.ty) {
       return true
     }
   }
@@ -2674,21 +2758,29 @@ fn fn_mbt_return_type(ty : TypeIr) -> Result[String, String] {
       Some("nullable") | None => Ok("NullableObject")
       Some(other) => Err("unsupported nullability \{other}")
     }
+  } else if encode_key(ty.encode) == "^?" {
+    Ok("@Objc2Runtime.Ptr")
   } else if is_cf_ref_type(ty) {
     match ty.nullability {
       Some("nonnull") => Ok("CFType")
       Some("nullable") | None => Ok("CFType")
       Some(other) => Err("unsupported nullability \{other}")
     }
+  } else if is_handle_typedef(ty) {
+    Ok("CFType")
   } else {
-    match encode_key(ty.encode) {
-      "*" => Ok("@Objc2Runtime.Ptr")
-      "i" | "I" | "s" | "S" => Ok("Int32")
-      "q" | "Q" | "l" | "L" => Ok("Int64")
-      "d" | "f" => Ok("Double")
-      "B" | "c" | "C" => Ok("Bool")
-      "v" => Ok("Unit")
-      _ => Err("unsupported C return encode \{ty.encode} (\{ty.spelling})")
+    let k = encode_key(ty.encode)
+    if k == "*" || k.has_prefix("^") {
+      Ok("@Objc2Runtime.Ptr")
+    } else {
+      match k {
+        "i" | "I" | "s" | "S" => Ok("Int32")
+        "q" | "Q" | "l" | "L" => Ok("Int64")
+        "d" | "f" => Ok("Double")
+        "B" | "c" | "C" => Ok("Bool")
+        "v" => Ok("Unit")
+        _ => Err("unsupported C return encode \{ty.encode} (\{ty.spelling})")
+      }
     }
   }
 }
@@ -2734,13 +2826,19 @@ fn fn_mbt_arg_type(ty : TypeIr) -> Result[String, String] {
   } else if is_handle_typedef(ty) {
     Ok("CFType")
   } else {
-    match encode_key(ty.encode) {
-      "*" | "^v" => Ok("Bytes")
-      "q" | "Q" | "l" | "L" => Ok("Int64")
-      "i" | "I" | "s" | "S" => Ok("Int32")
-      "B" | "c" | "C" => Ok("Bool")
-      "d" | "f" => Ok("Double")
-      _ => Err("unsupported C arg encode \{ty.encode} (\{ty.spelling})")
+    let k = encode_key(ty.encode)
+    if k == "*" {
+      Ok("Bytes")
+    } else if k.has_prefix("^") {
+      Ok("@Objc2Runtime.Ptr")
+    } else {
+      match k {
+        "q" | "Q" | "l" | "L" => Ok("Int64")
+        "i" | "I" | "s" | "S" => Ok("Int32")
+        "B" | "c" | "C" => Ok("Bool")
+        "d" | "f" => Ok("Double")
+        _ => Err("unsupported C arg encode \{ty.encode} (\{ty.spelling})")
+      }
     }
   }
 }
@@ -3911,6 +4009,7 @@ priv struct FnMbtPlan {
 
 ///|
 fn fn_mbt_plan(
+  fn_name : String,
   ins : Array[ArgIr],
   config : TranslationConfig,
   names? : Map[String, Bool] = Map([]),
@@ -3990,7 +4089,7 @@ fn fn_mbt_plan(
       }
       None => {
         let ty = if is_cf_ref_type(a.ty) || is_cstring_type(a.ty) ||
-          is_id_like_encode(a.ty.encode) {
+          is_id_like_encode(a.ty.encode) || is_ptr_encode(a.ty.encode) {
           match fn_mbt_arg_type(a.ty) {
             Err(e) => return Err(e)
             Ok(t) => t
@@ -4005,18 +4104,20 @@ fn fn_mbt_plan(
               }
           }
         }
-        // Plain `void *` (not `CFTypeRef` / `const void *`): a caller
-        // buffer (`CFNumberGetValue(…, void *valuePtr)`) is `Bytes`; a
-        // context / refcon pointer is a raw `Ptr`. Never a CF object.
+        // Plain `void *` buffer vs context (`raw_void_ptr_mbt`) and CF container
+        // `const void *` keys/values (`is_cf_collection_value_arg`).
         let ty = match raw_void_ptr_mbt(a) {
-          Some(t) if ty == "CFType" => t
-          _ => ty
+          Some(t) if ty == "CFType" || ty == "@Objc2Runtime.Ptr" => t
+          _ =>
+            if ty == "@Objc2Runtime.Ptr" &&
+              is_cf_collection_value_arg(fn_name, a) {
+              "CFType"
+            } else {
+              ty
+            }
         }
-        if ty != "@Objc2Runtime.Ptr" {
-          match fn_mbt_arg_type(a.ty) {
-            Err(e) => return Err(e)
-            Ok(bt) => if is_borrowable(bt) { borrows.push(name) }
-          }
+        if is_borrowable(ty) {
+          borrows.push(name)
         }
         ffi_params.push("\{name} : \{ty}")
         // `const char *` C strings: `String` publicly, UTF-8 + NUL via
@@ -4134,7 +4235,7 @@ fn emit_mbt_free_fn(
     Some(sp) => sp.fields.length()
     None => multi_out_lane_end(f, outs)
   }
-  let plan = match fn_mbt_plan(ins, config, names~, lane_base~) {
+  let plan = match fn_mbt_plan(f.name, ins, config, names~, lane_base~) {
     Err(e) => return Err(e)
     Ok(p) => p
   }
@@ -4239,6 +4340,8 @@ fn emit_mbt_free_fn(
   }
   let mbt_ret = if uses_data_out_slot(f, outs) {
     out_slot_mbt_type(outs[0].ty)
+  } else if outs.length() == 0 && is_cf_collection_value_ret(f.name) {
+    "CFType"
   } else {
     match fn_mbt_return_type(f.return_ty) {
       Err(e) => return Err(e)
@@ -5061,9 +5164,13 @@ fn emit_mbt_fn(
       }
       None => {
         let name = arg_ident_taken(a, i, taken)
-        let ffi_ty = match meth_arg_mbt_type(a.ty) {
-          Err(e) => return Err(e)
-          Ok(t) => t
+        let ffi_ty = if is_kvo_context_arg(meth.selector, a) {
+          "@Objc2Runtime.Ptr"
+        } else {
+          match meth_arg_mbt_type(a.ty) {
+            Err(e) => return Err(e)
+            Ok(t) => t
+          }
         }
         // A nullable `id` crosses the stub as `Object` (nil sentinel from
         // `object_or_none`); the public parameter is `T?`.

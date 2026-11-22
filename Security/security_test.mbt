@@ -24,7 +24,7 @@ test "SecCopyErrorMessageString param" {
   let msg = need(
     @Security.sec_copy_error_message_string(
         err_sec_param,
-        @CoreFoundation.cf_null(),
+        @Objc2Runtime.Ptr::null(),
       ),
     "SecCopyErrorMessageString",
   )

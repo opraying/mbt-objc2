@@ -584,12 +584,17 @@ call keep `Bytes`. `Boolean *` flags skip the array rules.
 - C functions whose name contains `Create` / `Copy` (or `_create` /
   `_copy`) and whose result is spelled `…Ref` / `CF…` publish
   `CFRetained[T]?` (adopted at +1; `T` the named opaque, `CFType` for
-  `CFTypeRef`); nullable Get results are `T?`. `void *` results are untouched.
+  `CFTypeRef`); nullable Get results are `T?`. Raw `void *`, scalar,
+  non-opaque struct, fixed-array, and pointer-to-pointer returns/params
+  become `@Objc2Runtime.Ptr` (while CF `*Ref` / `CFTypeRef` /
+  `CFPropertyListRef` / `CFAllocatorRef` and CF container `const void *`
+  value/key parameters and element getters keep `CFType`/`IsCFType`).
 - `SEL _Nullable` arguments are `Sel?` (IR keeps `:` argument nullability).
 - Every published `init…` (on a class that publishes `alloc()`) gets
   `Cls::new_with_…(args) -> Cls?` = `alloc` + `init…` (`emit_new_with.mbt`).
-- Plain `void *` C arguments: buffer-like names are `Bytes`, context /
-  refcon names `Ptr`, others stay `CFType`.
+- Plain `void *` C arguments: buffer-like names are `Bytes`, raw pointers
+  are `@Objc2Runtime.Ptr`, and ObjC KVO `void *context` parameters are
+  `@Objc2Runtime.Ptr`.
 - Lightweight generics (`emit_generic.mbt`): `NSArray<T *> *` →
   `NSArrayOf[T]`, `NSDictionary<K *, V *> *` → `NSDictionaryOf[K, V]`,
   `NSSet<T *> *` → `NSSetOf[T]` (nullable → `Option`) for method /
@@ -1125,17 +1130,17 @@ emits one `Owner::on_<name>(decl : @Objc2Runtime.ClassDecl, f : (Owner, …) -> 
 - Shapes the runtime has a trampoline for (`@`, `q`, `Q`, `d`, `CGRect`,
   `CGSize` arguments; `void` / `BOOL` / `id` / `NSInteger` / `double`
   results, see `impl_add_fn`) use `Methods::add_*`.
-- Everything else (BOOL / small-integer / float / SEL / CGPoint arguments,
-  Block arguments, more arguments) uses `Methods::add_invocation(sel, types,
-  f)`: the selector is added with `_objc_msgForward` and its SDK `@encode`,
-  one `-forwardInvocation:` IMP hands the `NSInvocation` to MoonBit, and the
-  hook reads typed arguments / sets the result (`Invocation::arg_*`,
-  `set_return_*`). Block arguments become closures over
-  `block_call_*` when the signature has a helper (`(Int64) -> Unit` for
-  `decisionHandler`), else `@Objc2Runtime.Block`. Cost (release, M-series,
-  200k calls of an `(id) -> NSInteger` method): fixed shape 132 ns per call,
-  invocation 676 ns: fine for delegate callbacks, use a fixed shape (or
-  `Methods::add_*`) on hot paths.
+- Everything else (BOOL / small-integer / float / SEL / `NSRange` /
+  `CFRange` / named CF-opaque / `Ptr` / `CGPoint` / `CGRect` / `CGSize`
+  arguments & returns, Block arguments, more arguments) uses
+  `Methods::add_invocation(sel, types, f)`: the selector is added with
+  `_objc_msgForward` and its SDK `@encode`, one `-forwardInvocation:` IMP
+  hands the `NSInvocation` to MoonBit, and the hook reads typed arguments /
+  sets the result (`Invocation::arg_*`, `set_return_*`). `ClassDecl` attaches
+  the `_mbt` host before `init`, supports class-level defaults
+  (`register_default`) and lazy per-instance factories (`with_factory`) for
+  system `+alloc/-init`, and `ClassDecl::call_super_*` exposes `[super ...]`
+  trampolines for scalar, id, `d2`, `d4`, and `q2` signatures (`EMIT_SCHEMA` 133).
 - `NSInteger` enum / option arguments and results use the enum newtype
   (`typed_scalar_of`), also inside Block arguments.
 - Object arguments: non-null ones are guarded (`nil` skips `f` and returns

@@ -433,9 +433,27 @@ fn inv_block_closure(
 }
 
 ///|
+fn is_inv_nsrange(enc : String, ty : TypeIr) -> Bool {
+  enc.has_prefix("{_NSRange=") ||
+  enc.has_prefix("{NSRange=") ||
+  ((enc.has_prefix("{?=QQ}") || enc.has_prefix("{?=qq}")) &&
+    ty.spelling.contains("NSRange"))
+}
+
+///|
+fn is_inv_cfrange(enc : String, ty : TypeIr) -> Bool {
+  enc.has_prefix("{_CFRange=") ||
+  enc.has_prefix("{CFRange=") ||
+  ((enc.has_prefix("{?=qq}") || enc.has_prefix("{?=QQ}")) &&
+    ty.spelling.contains("CFRange"))
+}
+
+///|
 /// Invocation-based hook (`Methods::add_invocation`) for shapes without a
 /// fixed trampoline: `BOOL` / small-integer / `float` / `SEL` / struct
-/// arguments and Blocks (`decisionHandler`, `completionHandler`) as closures.
+/// arguments, struct returns (`CGRect`/`CGPoint`/`CGSize`/`NSRange`/`CFRange`),
+/// pointer/CF-opaque arguments & returns, and Blocks (`decisionHandler`,
+/// `completionHandler`) as closures.
 fn emit_inv_hook(
   owner : String,
   is_protocol : Bool,
@@ -517,9 +535,33 @@ fn emit_inv_hook(
       tys.push("@CoreFoundation.CGSize")
       pre.push("      let \{v} = inv.arg_doubles(\{i}, 2)")
       conv.push("@CoreFoundation.CGSize::new(\{v}[0], \{v}[1])")
+    } else if is_inv_nsrange(e, a.ty) {
+      tys.push("@Foundation.NSRange")
+      pre.push("      let \{v} = inv.arg_u64s(\{i}, 2)")
+      conv.push(
+        "@Foundation.NSRange::new(\{v}[0].reinterpret_as_uint64(), \{v}[1].reinterpret_as_uint64())",
+      )
+    } else if is_inv_cfrange(e, a.ty) {
+      tys.push("@CoreFoundation.CFRange")
+      pre.push("      let \{v} = inv.arg_u64s(\{i}, 2)")
+      conv.push("@CoreFoundation.CFRange::new(\{v}[0], \{v}[1])")
     } else if typed_scalar_of(e, a.ty.spelling) is Some(ts) {
       tys.push(ts.pub_ty())
       conv.push(ts.from_i64("inv.arg_int(\{i})"))
+    } else if e.has_prefix("^") && named_opaque_mbt(a.ty) is Some(t) {
+      if nullable {
+        tys.push("\{t}?")
+        pre.push("      let \{v}_p = inv.arg_ptr(\{i})")
+        conv.push(
+          "if @Objc2Runtime.ptr_is_null(\{v}_p) { None } else { Some(\{t}::from_ptr(\{v}_p)) }",
+        )
+      } else {
+        tys.push(t)
+        conv.push("\{t}::from_ptr(inv.arg_ptr(\{i}))")
+      }
+    } else if e.has_prefix("^") {
+      tys.push("@Objc2Runtime.Ptr")
+      conv.push("inv.arg_ptr(\{i})")
     } else {
       match inv_scalar(e) {
         Some((t, read, _)) => {
@@ -540,8 +582,36 @@ fn emit_inv_hook(
     ("Double", "inv.set_return_double(\{call})")
   } else if ret_enc == "f" {
     ("Float", "inv.set_return_double(\{call}.to_double())")
+  } else if ret_enc.has_prefix("{CGRect=") {
+    (
+      "@CoreFoundation.CGRect",
+      "inv.set_return_doubles([r.origin.x, r.origin.y, r.size.width, r.size.height])",
+    )
+  } else if ret_enc.has_prefix("{CGPoint=") {
+    ("@CoreFoundation.CGPoint", "inv.set_return_doubles([r.x, r.y])")
+  } else if ret_enc.has_prefix("{CGSize=") {
+    ("@CoreFoundation.CGSize", "inv.set_return_doubles([r.width, r.height])")
+  } else if is_inv_nsrange(ret_enc, meth.return_ty) {
+    (
+      "@Foundation.NSRange",
+      "inv.set_return_u64s([r.location.reinterpret_as_int64(), r.length.reinterpret_as_int64()])",
+    )
+  } else if is_inv_cfrange(ret_enc, meth.return_ty) {
+    ("@CoreFoundation.CFRange", "inv.set_return_u64s([r.location, r.length])")
   } else if typed_scalar_of(ret_enc, meth.return_ty.spelling) is Some(ts) {
     (ts.pub_ty(), "inv.set_return_int(\{ts.to_i64("r")})")
+  } else if ret_enc.has_prefix("^") &&
+    named_opaque_mbt(meth.return_ty) is Some(t) {
+    if meth.return_ty.nullability == Some("nullable") {
+      (
+        "\{t}?",
+        "inv.set_return_ptr(match r { Some(x) => x.as_ptr(); None => @Objc2Runtime.Ptr::null() })",
+      )
+    } else {
+      (t, "inv.set_return_ptr(r.as_ptr())")
+    }
+  } else if ret_enc.has_prefix("^") {
+    ("@Objc2Runtime.Ptr", "inv.set_return_ptr(r)")
   } else {
     match inv_scalar(ret_enc) {
       Some((t, _, to_i64)) if t != "Double" && t != "Float" =>

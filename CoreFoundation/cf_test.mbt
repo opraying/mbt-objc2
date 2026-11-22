@@ -59,7 +59,7 @@ test "CFArray countOfValue takes CFRange" {
     @CoreFoundation.cf_array_create_mutable(
       @CoreFoundation.cf_null(),
       0L,
-      @CoreFoundation.cf_null(),
+      @Objc2Runtime.Ptr::null(),
     ),
     "arr",
   )
@@ -112,8 +112,8 @@ test "CFDictionary mutable set get" {
     @CoreFoundation.cf_dictionary_create_mutable(
       @CoreFoundation.cf_null(),
       0L,
-      @CoreFoundation.cf_null(),
-      @CoreFoundation.cf_null(),
+      @Objc2Runtime.Ptr::null(),
+      @Objc2Runtime.Ptr::null(),
     ),
     "dict",
   )

@@ -56,6 +56,39 @@ extern "C" fn objc2_inv_ret_double(inv : Object, v : Double) -> Unit = "objc2_in
 extern "C" fn objc2_inv_ret_object(inv : Object, obj : Object) -> Unit = "objc2_inv_ret_object"
 
 ///|
+#borrow(inv)
+extern "C" fn objc2_inv_arg_ptr(inv : Object, i : Int) -> Ptr = "objc2_inv_arg_ptr"
+
+///|
+#borrow(inv, out)
+extern "C" fn objc2_inv_arg_u64s(
+  inv : Object,
+  i : Int,
+  out : FixedArray[Int64],
+  n : Int,
+) -> Unit = "objc2_inv_arg_u64s"
+
+///|
+#borrow(inv, vals)
+extern "C" fn objc2_inv_ret_doubles(
+  inv : Object,
+  vals : FixedArray[Double],
+  n : Int,
+) -> Unit = "objc2_inv_ret_doubles"
+
+///|
+#borrow(inv, vals)
+extern "C" fn objc2_inv_ret_u64s(
+  inv : Object,
+  vals : FixedArray[Int64],
+  n : Int,
+) -> Unit = "objc2_inv_ret_u64s"
+
+///|
+#borrow(inv, p)
+extern "C" fn objc2_inv_ret_ptr(inv : Object, p : Ptr) -> Unit = "objc2_inv_ret_ptr"
+
+///|
 /// Wrap an `NSInvocation` object.
 pub fn Invocation::from_object(obj : Object) -> Invocation {
   { obj, }
@@ -152,4 +185,46 @@ pub fn Invocation::set_return_double(self : Invocation, v : Double) -> Unit {
 /// Set an object result (returned +0 and autoreleased, like a getter).
 pub fn Invocation::set_return_object(self : Invocation, v : Object?) -> Unit {
   objc2_inv_ret_object(self.obj, object_or_none(v))
+}
+
+///|
+/// Pointer (`^...` / `*`) argument `i` (`Ptr::null()` when mismatched or NULL).
+pub fn Invocation::arg_ptr(self : Invocation, i : Int) -> Ptr {
+  objc2_inv_arg_ptr(self.obj, i)
+}
+
+///|
+/// First `n` 64-bit integer words of struct argument `i` (`NSRange` / `CFRange` = 2).
+pub fn Invocation::arg_u64s(
+  self : Invocation,
+  i : Int,
+  n : Int,
+) -> FixedArray[Int64] {
+  let out = FixedArray::make(n, 0L)
+  objc2_inv_arg_u64s(self.obj, i, out, n)
+  out
+}
+
+///|
+/// Set a by-value floating-point struct result (`CGPoint` / `CGSize` = 2, `CGRect` = 4).
+pub fn Invocation::set_return_doubles(
+  self : Invocation,
+  vals : FixedArray[Double],
+) -> Unit {
+  objc2_inv_ret_doubles(self.obj, vals, vals.length())
+}
+
+///|
+/// Set a by-value 64-bit integer struct result (`NSRange` / `CFRange` = 2).
+pub fn Invocation::set_return_u64s(
+  self : Invocation,
+  vals : FixedArray[Int64],
+) -> Unit {
+  objc2_inv_ret_u64s(self.obj, vals, vals.length())
+}
+
+///|
+/// Set a raw pointer (`^...` / `*`) return value.
+pub fn Invocation::set_return_ptr(self : Invocation, p : Ptr) -> Unit {
+  objc2_inv_ret_ptr(self.obj, p)
 }

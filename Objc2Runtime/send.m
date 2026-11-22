@@ -806,20 +806,8 @@ int32_t objc2_msg_send_bool_bytes_class(void *cls, void *sel, void *bytes) {
 typedef struct {
   double f0;
   double f1;
-} objc2_d2;
-
-typedef struct {
-  double f0;
-  double f1;
   double f2;
 } objc2_d3;
-
-typedef struct {
-  double f0;
-  double f1;
-  double f2;
-  double f3;
-} objc2_d4;
 
 typedef struct {
   double f0;
@@ -829,11 +817,6 @@ typedef struct {
   double f4;
   double f5;
 } objc2_d6;
-
-typedef struct {
-  int64_t f0;
-  int64_t f1;
-} objc2_q2;
 
 typedef struct {
   int64_t f0;

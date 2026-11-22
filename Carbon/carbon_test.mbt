@@ -134,7 +134,9 @@ test "TISCopyCurrentKeyboardInputSource input source id" {
   // Get rule: the property is owned by the input source.
   let id = need(
     @CoreFoundation.adopt_cftype(
-      @Carbon.tis_get_input_source_property(src.raw(), key),
+      @Objc2Runtime.cftype_from_ptr(
+        @Carbon.tis_get_input_source_property(src.raw(), key),
+      ),
     ),
     "TISGetInputSourceProperty",
   )

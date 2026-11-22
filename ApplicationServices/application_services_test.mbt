@@ -70,7 +70,7 @@ test "PMPrintSettings copies, page range, collate, job name" {
   @ApplicationServices.pm_print_settings_set_job_name(settings, name.raw())
   let got = @ApplicationServices.pm_print_settings_get_job_name(settings)
   assert_eq(@CoreFoundation.cfstring_to_string(got), "objc2 job")
-  @ApplicationServices.pm_release(@Objc2Runtime.CFType::from_ptr(settings.as_ptr()))
+  @ApplicationServices.pm_release(settings.as_ptr())
 }
 
 ///|
@@ -104,8 +104,8 @@ test "PMPrintSettings data representation round-trip" {
   let duplex = Ref(0U)
   @ApplicationServices.pm_get_duplex(back, duplex)
   assert_eq(duplex.val, @ApplicationServices.kPMDuplexNoTumble)
-  @ApplicationServices.pm_release(@Objc2Runtime.CFType::from_ptr(back.as_ptr()))
-  @ApplicationServices.pm_release(@Objc2Runtime.CFType::from_ptr(settings.as_ptr()))
+  @ApplicationServices.pm_release(back.as_ptr())
+  @ApplicationServices.pm_release(settings.as_ptr())
 }
 
 ///|
@@ -129,7 +129,7 @@ test "PMPageFormat scale and orientation" {
     orient.val.to_int(),
     @ApplicationServices.kPMLandscape.reinterpret_as_int(),
   )
-  @ApplicationServices.pm_release(@Objc2Runtime.CFType::from_ptr(format.as_ptr()))
+  @ApplicationServices.pm_release(format.as_ptr())
 }
 
 ///|

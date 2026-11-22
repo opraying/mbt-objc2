@@ -104,3 +104,63 @@ test "hook names: fewest selector pieces no other hook of the owner shares" {
   inspect(out.contains("MySessionDelegate::on_draw_patches_start_count("), content="true")
   inspect(out.contains("MySessionDelegate::on_draw_patches("), content="false")
 }
+
+///|
+test "invocation hooks support CGContextRef / Ptr args and NSRange / CGRect / Ptr returns" {
+  let ctx_ty = impl_ty("CGContextRef", "^{CGContext=}")
+  let layer_ty = impl_ty("MyLayer *", "@")
+  let rect_ty = impl_ty("CGRect", "{CGRect={CGPoint=dd}{CGSize=dd}}")
+  let range_ty = impl_ty("NSRange", "{_NSRange=QQ}")
+  let ptr_ty = impl_ty("void *", "^v")
+  let ir : HeaderIr = {
+    classes: [
+      {
+        name: "MyLayerDelegate",
+        super_name: None,
+        framework: "",
+        methods: [
+          {
+            class_method: false,
+            selector: "drawLayer:inContext:",
+            return_ty: impl_ty("void", "v"),
+            args: [
+              { name: "layer", ty: layer_ty },
+              { name: "ctx", ty: ctx_ty },
+            ],
+          },
+          {
+            class_method: false,
+            selector: "documentVisibleRect",
+            return_ty: rect_ty,
+            args: [],
+          },
+          {
+            class_method: false,
+            selector: "markedRangeForInput:",
+            return_ty: range_ty,
+            args: [{ name: "r", ty: range_ty }],
+          },
+          {
+            class_method: false,
+            selector: "handleContextPtr:",
+            return_ty: ptr_ty,
+            args: [{ name: "ctx", ty: ptr_ty }],
+          },
+        ],
+      },
+    ],
+    functions: [],
+    constants: [],
+    docs: Map([]),
+  }
+  let out = emit(ir, "layer.generated.m").unwrap().mbt
+  inspect(out.contains("MyLayerDelegate::on_draw_layer(decl : @Objc2Runtime.ClassDecl, f : (MyLayerDelegate, Object, @Objc2Runtime.CGContext) -> Unit)"), content="true")
+  inspect(out.contains("inv.arg_ptr(1)"), content="true")
+  inspect(out.contains("MyLayerDelegate::on_document_visible_rect(decl : @Objc2Runtime.ClassDecl, f : (MyLayerDelegate) -> @CoreFoundation.CGRect)"), content="true")
+  inspect(out.contains("inv.set_return_doubles([r.origin.x, r.origin.y, r.size.width, r.size.height])"), content="true")
+  inspect(out.contains("MyLayerDelegate::on_marked_range_for_input(decl : @Objc2Runtime.ClassDecl, f : (MyLayerDelegate, @Foundation.NSRange) -> @Foundation.NSRange)"), content="true")
+  inspect(out.contains("inv.arg_u64s(0, 2)"), content="true")
+  inspect(out.contains("inv.set_return_u64s([r.location.reinterpret_as_int64(), r.length.reinterpret_as_int64()])"), content="true")
+  inspect(out.contains("MyLayerDelegate::on_handle_context_ptr(decl : @Objc2Runtime.ClassDecl, f : (MyLayerDelegate, @Objc2Runtime.Ptr) -> @Objc2Runtime.Ptr)"), content="true")
+  inspect(out.contains("inv.set_return_ptr(r)"), content="true")
+}

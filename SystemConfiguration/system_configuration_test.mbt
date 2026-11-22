@@ -145,7 +145,7 @@ test "SCDynamicStore local host name, IPv4 key" {
       @CoreFoundation.cf_null(),
       cfs("objc2-test").raw(),
       @Objc2Runtime.Ptr::null(),
-      @CoreFoundation.cf_null(),
+      @Objc2Runtime.Ptr::null(),
     ),
     "SCDynamicStoreCreate",
   )

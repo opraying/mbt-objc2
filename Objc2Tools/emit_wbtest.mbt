@@ -2295,7 +2295,7 @@ test "const void ** is an input array, not an out-param" {
   let out = emit(ir, "x.c").unwrap()
   inspect(out.c.contains("/* skip"), content="false")
   inspect(out.mbt.contains("= \"CFArrayCreate\""), content="true")
-  inspect(out.mbt.contains("values : CFType"), content="true")
+  inspect(out.mbt.contains("values : @Objc2Runtime.Ptr"), content="true")
 }
 
 ///|
@@ -2587,7 +2587,7 @@ test "OSErr plus data out-param returns the slot" {
   inspect(out.c.contains("FSNewAlias"), content="true")
   inspect(out.c.contains("os_status"), content="true")
   inspect(out.c.contains("&alias"), content="true")
-  inspect(out.mbt.contains("-> CFType"), content="true")
+  inspect(out.mbt.contains("-> @Objc2Runtime.Ptr"), content="true")
 }
 
 ///|
@@ -3049,7 +3049,7 @@ test "GLKVector4 union spelling flattens as 4-float struct" {
   )
   inspect(out.mbt.contains("vectors_x"), content="false")
   inspect(
-    out.mbt.contains("glk_quaternion_rotate_vector3_array(vectors : CFType)"),
+    out.mbt.contains("glk_quaternion_rotate_vector3_array(vectors : @Objc2Runtime.Ptr)"),
     content="true",
   )
   inspect(out.c.contains("typedef struct {\n  float x;\n  float y;\n  float z;\n  float w;\n} objc2_struct_GLKVector4;"), content="true")
@@ -4045,4 +4045,108 @@ test "dispatch_queue_t / dispatch_data_t are the Dispatch handles when nameable"
   let own = TranslationConfig::empty()
   add_dispatch_externals(own, "Dispatch")
   inspect(own.is_external("DispatchQueue"), content="false")
+}
+
+///|
+test "A1 tighter is_cf_ref_type: non-opaque structs, ^^, ^*, ^[, void * getters become Ptr; CF refs & containers keep CFType" {
+  let ir : HeaderIr = {
+    classes: [
+      {
+        name: "NSObject",
+        super_name: None,
+        framework: "Foundation",
+        methods: [
+          {
+            selector: "addObserver:forKeyPath:options:context:",
+            class_method: false,
+            return_ty: { spelling: "void", encode: "v", nullability: None },
+            args: [
+              { name: "observer", ty: { spelling: "NSObject *", encode: "@", nullability: Some("nonnull") } },
+              { name: "keyPath", ty: { spelling: "NSString *", encode: "@", nullability: Some("nonnull") } },
+              { name: "options", ty: { spelling: "NSUInteger", encode: "Q", nullability: None } },
+              { name: "context", ty: { spelling: "void * _Nullable", encode: "^v", nullability: Some("nullable") } },
+            ],
+          },
+          {
+            selector: "observeValueForKeyPath:ofObject:change:context:",
+            class_method: false,
+            return_ty: { spelling: "void", encode: "v", nullability: None },
+            args: [
+              { name: "keyPath", ty: { spelling: "NSString * _Nullable", encode: "@", nullability: Some("nullable") } },
+              { name: "object", ty: { spelling: "id _Nullable", encode: "@", nullability: Some("nullable") } },
+              { name: "change", ty: { spelling: "NSDictionary * _Nullable", encode: "@", nullability: Some("nullable") } },
+              { name: "context", ty: { spelling: "void * _Nullable", encode: "^v", nullability: Some("nullable") } },
+            ],
+          },
+        ],
+      },
+    ],
+    functions: [
+      {
+        name: "UIApplicationMain",
+        framework: "UIKit",
+        return_ty: { spelling: "int", encode: "i", nullability: None },
+        args: [
+          { name: "argc", ty: { spelling: "int", encode: "i", nullability: None } },
+          { name: "argv", ty: { spelling: "char * _Nullable * _Nonnull", encode: "^*", nullability: Some("nonnull") } },
+        ],
+      },
+      {
+        name: "CGBitmapContextGetData",
+        framework: "CoreGraphics",
+        return_ty: { spelling: "void * _Nullable", encode: "^v", nullability: Some("nullable") },
+        args: [{ name: "ctx", ty: { spelling: "CGContextRef", encode: "^{CGContext=}", nullability: None } }],
+      },
+      {
+        name: "CGColorGetComponents",
+        framework: "CoreGraphics",
+        return_ty: { spelling: "const double * _Nullable", encode: "r^d", nullability: Some("nullable") },
+        args: [{ name: "color", ty: { spelling: "CGColorRef", encode: "^{CGColor=}", nullability: None } }],
+      },
+      {
+        name: "CTParagraphStyleCreate",
+        framework: "CoreText",
+        return_ty: { spelling: "CTParagraphStyleRef", encode: "^{__CTParagraphStyle=}", nullability: None },
+        args: [
+          { name: "settings", ty: { spelling: "const CTParagraphStyleSetting *", encode: "r^{CTParagraphStyleSetting=IQ^v}", nullability: None } },
+          { name: "settingCount", ty: { spelling: "CFIndex", encode: "q", nullability: None } },
+        ],
+      },
+      {
+        name: "MatrixUpload",
+        framework: "Test",
+        return_ty: { spelling: "void", encode: "v", nullability: None },
+        args: [
+          { name: "arr", ty: { spelling: "int (*)[4]", encode: "^[4i]", nullability: None } },
+        ],
+      },
+      {
+        name: "CFArrayGetValueAtIndex",
+        framework: "CoreFoundation",
+        return_ty: { spelling: "const void *", encode: "r^v", nullability: None },
+        args: [
+          { name: "theArray", ty: { spelling: "CFArrayRef", encode: "^{__CFArray=}", nullability: None } },
+          { name: "idx", ty: { spelling: "CFIndex", encode: "q", nullability: None } },
+        ],
+      },
+    ],
+    constants: [],
+    docs: Map([]),
+  }
+  let out = emit(ir, "a1.generated.m").unwrap()
+  let ui_line = out.mbt.split("\n").find_first(fn(l) { l.contains("ui_application_main(") }).unwrap().to_owned()
+  inspect(
+    ui_line,
+    content="pub extern \"C\" fn ui_application_main(argc : Int32, argv : @Objc2Runtime.Ptr) -> Int32 = \"objc2_UIApplicationMain\"",
+  )
+  inspect(out.mbt.contains("cg_bitmap_context_get_data(ctx : @Objc2Runtime.CGContext) -> @Objc2Runtime.Ptr"), content="true")
+  inspect(out.mbt.contains("cg_color_get_components(color : @Objc2Runtime.CGColor) -> @Objc2Runtime.Ptr"), content="true")
+  inspect(out.mbt.contains("settings : @Objc2Runtime.Ptr"), content="true")
+  inspect(out.mbt.contains("arr : @Objc2Runtime.Ptr"), content="true")
+  inspect(out.mbt.contains("cf_array_get_value_at_index(the_array : @Objc2Runtime.CFArray, idx : Int64) -> CFType"), content="true")
+  let add_line = out.mbt.split("\n").find_first(fn(l) { l.contains("pub fn NSObject::add_observer") }).unwrap().to_owned()
+  inspect(add_line.contains("context : @Objc2Runtime.Ptr"), content="true")
+  let obs_line = out.mbt.split("\n").find_first(fn(l) { l.contains("pub fn NSObject::observe_value_for_key_path") }).unwrap().to_owned()
+  inspect(obs_line.contains("context : @Objc2Runtime.Ptr"), content="true")
+  inspect(out.mbt.contains("[S : @Objc2Runtime.IsCFType]"), content="false")
 }

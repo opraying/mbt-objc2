@@ -50,7 +50,7 @@ test "CVPixelBuffer lock, base address write/read, bytes per row" {
   let bpr = @CoreVideo.cv_pixel_buffer_get_bytes_per_row(named)
   assert_true(bpr >= 16UL)
   assert_true(@CoreVideo.cv_pixel_buffer_get_data_size(named) >= bpr * 2UL)
-  let base = @CoreVideo.cv_pixel_buffer_get_base_address(named).as_ptr()
+  let base = @CoreVideo.cv_pixel_buffer_get_base_address(named)
   assert_false(@Objc2Runtime.ptr_is_null(base))
   @Objc2Runtime.ptr_write_bytes(base, b"\x01\x02\x03\xFF")
   assert_eq(@Objc2Runtime.ptr_read_bytes(base, 4), b"\x01\x02\x03\xFF")
@@ -206,8 +206,8 @@ test "CVPixelBuffer 420YpCbCr8BiPlanarFullRange planes" {
   // CbCr plane: 32 two-byte samples per row.
   assert_true(@CoreVideo.cv_pixel_buffer_get_bytes_per_row_of_plane(pb, 1UL) >= 64UL)
   @CoreVideo.cv_pixel_buffer_lock_base_address(pb, @Objc2Runtime.Bitflags::new(0L))
-  let y = @CoreVideo.cv_pixel_buffer_get_base_address_of_plane(pb, 0UL).as_ptr()
-  let uv = @CoreVideo.cv_pixel_buffer_get_base_address_of_plane(pb, 1UL).as_ptr()
+  let y = @CoreVideo.cv_pixel_buffer_get_base_address_of_plane(pb, 0UL)
+  let uv = @CoreVideo.cv_pixel_buffer_get_base_address_of_plane(pb, 1UL)
   assert_false(@Objc2Runtime.ptr_is_null(y))
   assert_false(@Objc2Runtime.ptr_is_null(uv))
   assert_false(y == uv)
@@ -481,8 +481,8 @@ test "CVMetalTextureCache bi-planar luma / chroma textures" {
 //   `CVImageBuffer` / `CVBuffer`); tests rebuild them via `from_ptr`.
 // - CoreVideo does not import Metal (tests do), so `cv_metal_texture_get_texture`
 //   returns an untyped `NullableObject`.
-// - `cv_pixel_buffer_get_base_address*` return the `void *` as `CFType`
-//   (raw memory, not a CF object); tests go through `.as_ptr()`.
+// - `cv_pixel_buffer_get_base_address*` returns `@Objc2Runtime.Ptr` (raw pixel
+//   memory, not a CF object).
 
 ///|
 test "CVPixelBuffer upcasts to CVImageBuffer and CVBuffer (typedef chain)" {

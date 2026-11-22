@@ -477,3 +477,36 @@ test "CALayer upcasts to its adopted CAMediaTiming protocol" {
   // Same object: reading back through a fresh upcast sees the write.
   assert_eq(layer.as_camediatiming().speed(), 2.5)
 }
+
+///|
+test "CALayerDelegate::on_draw_layer receives CALayer and CGContextRef" {
+  let drew_dims : Array[(Double, Double)] = []
+  let del_decl = @Objc2Runtime.ClassDecl::new("Obc2TestLayerDelegate")
+    |> @QuartzCore.CALayerDelegate::on_draw_layer(fn(_me, lyr, ctx) {
+      let b = lyr.bounds()
+      drew_dims.push((b.size.width, b.size.height))
+      let color = need(@CoreGraphics.cg_color_srgb(0.0, 1.0, 0.0, 1.0), "green")
+      @CoreGraphics.cg_context_set_fill_color_with_color(
+        Some(ctx),
+        Some(color.raw()),
+      )
+      @CoreGraphics.cg_context_fill_rect(Some(ctx), b)
+    })
+  let del = @QuartzCore.CALayerDelegate::from_object(
+    need(del_decl.instance(), "delegate"),
+  )
+  let layer = need(@QuartzCore.CALayer::new(), "CALayer")
+  layer.set_bounds(@CoreFoundation.CGRect::new(0.0, 0.0, 8.0, 8.0))
+  layer.set_delegate(Some(del))
+  let bm = need(@CoreGraphics.cg_bitmap_context_rgba8(8, 8), "bitmap ctx")
+  layer.draw_in_context(bm.raw())
+  assert_eq(drew_dims, [(8.0, 8.0)])
+  let px = @CoreGraphics.cg_bitmap_context_get_data(Some(bm.raw()))
+  assert_false(@Objc2Runtime.ptr_is_null(px))
+  // Green channel (byte 2 = G, byte 0 = A in little-endian 0xRRGGBBAA)
+  let word = px.read_u32(offset=0L)
+  let g = ((word >> 16) & 0xFFU).reinterpret_as_int()
+  let a = (word & 0xFFU).reinterpret_as_int()
+  assert_true(g >= 240 && a == 255)
+  ignore(del)
+}

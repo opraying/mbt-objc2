@@ -58,11 +58,11 @@ test "plain C struct-pointer typedefs are named opaques" {
 }
 
 ///|
-test "void * data buffers are Bytes; void *…Out in Copy is a CF result" {
+test "void * buffers are Bytes; raw void * is Ptr; void *…Out in Copy is CF" {
   let out = ty_out()
   assert_true(
     out.mbt.contains(
-      "set_event_parameter(in_event : CFType, in_size : Int32, in_data_ptr : Bytes) -> Int32",
+      "set_event_parameter(in_event : @Objc2Runtime.Ptr, in_size : Int32, in_data_ptr : Bytes) -> Int32",
     ),
   )
   assert_true(

@@ -31,6 +31,6 @@ test "C function-pointer parameters are a raw Ptr, not CFType" {
     .to_owned()
   inspect(
     line,
-    content="pub extern \"C\" fn sp_stream_create(callback : @Objc2Runtime.Ptr, context : CFType, raw : @Objc2Runtime.Ptr, flags : Int32) -> CFType = \"SPStreamCreate\"",
+    content="pub extern \"C\" fn sp_stream_create(callback : @Objc2Runtime.Ptr, context : @Objc2Runtime.Ptr, raw : @Objc2Runtime.Ptr, flags : Int32) -> @Objc2Runtime.Ptr = \"SPStreamCreate\"",
   )
 }

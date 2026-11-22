@@ -293,15 +293,96 @@ void *objc2_block_id_id_stop(int32_t (*invoke)(void *, void *, void *),
 void *objc2_block_i64_id(void (*invoke)(void *, int64_t, void *),
                          void *closure);
 
+/*
+ * Homogeneous struct layouts shared between send.m and runtime.m super sends.
+ */
+typedef struct {
+  double f0;
+  double f1;
+} objc2_d2;
+
+typedef struct {
+  double f0;
+  double f1;
+  double f2;
+  double f3;
+} objc2_d4;
+
+typedef struct {
+  int64_t f0;
+  int64_t f1;
+} objc2_q2;
+
 /* Protocol lookup / conformance and `objc_msgSendSuper` helpers. */
 void *objc2_protocol_get(void *name);
 int32_t objc2_class_add_protocol(void *cls, void *proto);
 int32_t objc2_class_conforms_to_protocol(void *cls, void *proto);
 void objc2_msg_send_super_void(void *obj, void *superclass, void *sel);
+void objc2_msg_send_super_void_id(void *obj, void *superclass, void *sel,
+                                  void *arg);
+void objc2_msg_send_super_void_id_id(void *obj, void *superclass, void *sel,
+                                     void *a, void *b);
+void objc2_msg_send_super_void_bool(void *obj, void *superclass, void *sel,
+                                    int32_t v);
+void objc2_msg_send_super_void_i64(void *obj, void *superclass, void *sel,
+                                   int64_t x);
+void objc2_msg_send_super_void_f64(void *obj, void *superclass, void *sel,
+                                   double x);
+void objc2_msg_send_super_void_d2(void *obj, void *superclass, void *sel,
+                                  double d0, double d1);
+void objc2_msg_send_super_void_d4(void *obj, void *superclass, void *sel,
+                                  double d0, double d1, double d2, double d3);
+void objc2_msg_send_super_void_id_bool(void *obj, void *superclass, void *sel,
+                                       void *arg, int32_t v);
+void objc2_msg_send_super_void_d4_id(void *obj, void *superclass, void *sel,
+                                     double d0, double d1, double d2, double d3,
+                                     void *arg);
 void *objc2_msg_send_super_id(void *obj, void *superclass, void *sel,
                               int32_t family);
+void *objc2_msg_send_super_id_id(void *obj, void *superclass, void *sel,
+                                 void *arg, int32_t family);
+void *objc2_msg_send_super_id_id_id(void *obj, void *superclass, void *sel,
+                                    void *a, void *b, int32_t family);
+void *objc2_msg_send_super_id_d2(void *obj, void *superclass, void *sel,
+                                 double d0, double d1, int32_t family);
+void *objc2_msg_send_super_id_d4(void *obj, void *superclass, void *sel,
+                                 double d0, double d1, double d2, double d3,
+                                 int32_t family);
+void *objc2_msg_send_super_id_d2_id(void *obj, void *superclass, void *sel,
+                                    double d0, double d1, void *arg,
+                                    int32_t family);
+void *objc2_msg_send_super_id_i64(void *obj, void *superclass, void *sel,
+                                  int64_t x, int32_t family);
+void *objc2_msg_send_super_id_id_sel(void *obj, void *superclass, void *sel,
+                                     void *arg, void *sel_arg, int32_t family);
 int32_t objc2_msg_send_super_bool(void *obj, void *superclass, void *sel);
+int32_t objc2_msg_send_super_bool_id(void *obj, void *superclass, void *sel,
+                                     void *arg);
+int32_t objc2_msg_send_super_bool_sel(void *obj, void *superclass, void *sel,
+                                      void *sel_arg);
+int32_t objc2_msg_send_super_bool_sel_id(void *obj, void *superclass, void *sel,
+                                         void *sel_arg, void *arg);
+int32_t objc2_msg_send_super_bool_d2_id(void *obj, void *superclass, void *sel,
+                                        double d0, double d1, void *arg);
+int32_t objc2_msg_send_super_bool_id_id(void *obj, void *superclass, void *sel,
+                                        void *a, void *b);
+int32_t objc2_msg_send_super_bool_i64(void *obj, void *superclass, void *sel,
+                                      int64_t x);
 int64_t objc2_msg_send_super_i64(void *obj, void *superclass, void *sel);
+int64_t objc2_msg_send_super_i64_id(void *obj, void *superclass, void *sel,
+                                    void *arg);
+double objc2_msg_send_super_f64(void *obj, void *superclass, void *sel);
+double objc2_msg_send_super_f64_id(void *obj, void *superclass, void *sel,
+                                   void *arg);
+double objc2_msg_send_super_d2_pack(void *obj, void *superclass, void *sel);
+double objc2_msg_send_super_d2_id_pack(void *obj, void *superclass, void *sel,
+                                       void *arg);
+double objc2_msg_send_super_d4_pack(void *obj, void *superclass, void *sel);
+double objc2_msg_send_super_d4_id_pack(void *obj, void *superclass, void *sel,
+                                       void *arg);
+int64_t objc2_msg_send_super_q2_pack(void *obj, void *superclass, void *sel);
+int64_t objc2_msg_send_super_q2_id_pack(void *obj, void *superclass, void *sel,
+                                        void *arg);
 
 /* Universal NSObject traits (`isEqual:`, `hash`, `description`, `isKindOfClass:`). */
 int32_t objc2_object_is_equal(void *a, void *b);
@@ -477,5 +558,57 @@ void *objc2_fast_enum_current(void *e);
 void *objc2_root_class_allocate(void *name);
 int32_t objc2_root_class_add_stock(void *cls, void *sel, int32_t which);
 void *objc2_class_create_instance(void *cls);
+
+/* Typed Ptr accessors, bulk ops, WeakRef, associated objects, dlopen/dlsym. */
+int32_t objc2_ptr_read_u8(void *p, int64_t offset);
+int32_t objc2_ptr_read_i8(void *p, int64_t offset);
+int32_t objc2_ptr_read_u16(void *p, int64_t offset);
+int32_t objc2_ptr_read_i16(void *p, int64_t offset);
+int32_t objc2_ptr_read_u32(void *p, int64_t offset);
+int32_t objc2_ptr_read_i32(void *p, int64_t offset);
+int64_t objc2_ptr_read_u64(void *p, int64_t offset);
+int64_t objc2_ptr_read_i64(void *p, int64_t offset);
+double objc2_ptr_read_f32(void *p, int64_t offset);
+double objc2_ptr_read_f64(void *p, int64_t offset);
+void objc2_ptr_write_u8(void *p, int64_t offset, int32_t v);
+void objc2_ptr_write_i8(void *p, int64_t offset, int32_t v);
+void objc2_ptr_write_u16(void *p, int64_t offset, int32_t v);
+void objc2_ptr_write_i16(void *p, int64_t offset, int32_t v);
+void objc2_ptr_write_u32(void *p, int64_t offset, int32_t v);
+void objc2_ptr_write_i32(void *p, int64_t offset, int32_t v);
+void objc2_ptr_write_u64(void *p, int64_t offset, int64_t v);
+void objc2_ptr_write_i64(void *p, int64_t offset, int64_t v);
+void objc2_ptr_write_f32(void *p, int64_t offset, double v);
+void objc2_ptr_write_f64(void *p, int64_t offset, double v);
+void objc2_ptr_copy_from(void *dst, void *src, int32_t len);
+void objc2_ptr_fill(void *dst, int32_t byte_val, int32_t len);
+
+void *objc2_weak_new(void *wrapped);
+void *objc2_weak_load(void *wp);
+
+void objc2_set_associated_object(void *obj, void *key, void *value,
+                                 int32_t policy);
+void *objc2_get_associated_object(void *obj, void *key);
+void objc2_remove_associated_objects(void *obj);
+
+int32_t objc2_load_framework(void *name);
+void *objc2_dlopen(void *path);
+void *objc2_dlsym(void *handle, void *name);
+int32_t objc2_dlclose(void *handle);
+
+void *objc2_c_argv_alloc(void *bytes_arr, int32_t count);
+void objc2_c_argv_free(void *argv, int32_t count);
+
+/* Class-level default ClassHost and per-instance lazy factory. */
+void objc2_class_register_default(void *cls, void *host, int32_t overwrite);
+void objc2_class_set_factory(void *cls, void *factory);
+void objc2_class_bind_factory_ext(void *(*invoke_factory)(void *, void *));
+
+/* Invocation pointer and packed-struct extensions. */
+void *objc2_inv_arg_ptr(void *w, int32_t i);
+void objc2_inv_arg_u64s(void *w, int32_t i, int64_t *out, int32_t n);
+void objc2_inv_ret_doubles(void *w, double *vals, int32_t n);
+void objc2_inv_ret_u64s(void *w, int64_t *vals, int32_t n);
+void objc2_inv_ret_ptr(void *w, void *p);
 
 #endif

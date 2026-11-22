@@ -495,7 +495,7 @@ test "macro-qualified property types keep their class spelling" {
   }
 }
 ///|
-test "C scalar pointer args are Bytes (const + count: Array); void * stays CFType" {
+test "C scalar pointer args are Bytes (const + count: Array); bare void * is Ptr, CFTypeRef stays CFType" {
   let src =
     #|typedef unsigned int UInt32;
     #|typedef const void *CFTypeRef;
@@ -507,7 +507,7 @@ test "C scalar pointer args are Bytes (const + count: Array); void * stays CFTyp
       let out = ir.emit("sp.generated.m").unwrap()
       inspect(out.mbt.contains("old_state : Bytes"), content="true")
       inspect(out.mbt.contains("values : Array[Double]"), content="true")
-      inspect(out.mbt.contains("surface : CFType"), content="true")
+      inspect(out.mbt.contains("surface : @Objc2Runtime.Ptr"), content="true")
       inspect(out.mbt.contains("obj : CFType"), content="true")
       inspect(out.c.contains("objc2_bytes_or_null(old_state)"), content="true")
       inspect(out.mbt.contains("= \"objc2_SurfSetPurgeable\""), content="true")

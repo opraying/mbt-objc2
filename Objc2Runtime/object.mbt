@@ -2223,6 +2223,310 @@ extern "C" fn objc2_msg_send_super_i64(
 ) -> Int64 = "objc2_msg_send_super_i64"
 
 ///|
+#borrow(receiver, superclass, sel, arg)
+extern "C" fn objc2_msg_send_super_void_id(
+  receiver : Object,
+  superclass : Class,
+  sel : Sel,
+  arg : Object,
+) -> Unit = "objc2_msg_send_super_void_id"
+
+///|
+#borrow(receiver, superclass, sel, a, b)
+extern "C" fn objc2_msg_send_super_void_id_id(
+  receiver : Object,
+  superclass : Class,
+  sel : Sel,
+  a : Object,
+  b : Object,
+) -> Unit = "objc2_msg_send_super_void_id_id"
+
+///|
+#borrow(receiver, superclass, sel)
+extern "C" fn objc2_msg_send_super_void_bool(
+  receiver : Object,
+  superclass : Class,
+  sel : Sel,
+  v : Bool,
+) -> Unit = "objc2_msg_send_super_void_bool"
+
+///|
+#borrow(receiver, superclass, sel)
+extern "C" fn objc2_msg_send_super_void_i64(
+  receiver : Object,
+  superclass : Class,
+  sel : Sel,
+  x : Int64,
+) -> Unit = "objc2_msg_send_super_void_i64"
+
+///|
+#borrow(receiver, superclass, sel)
+extern "C" fn objc2_msg_send_super_void_f64(
+  receiver : Object,
+  superclass : Class,
+  sel : Sel,
+  x : Double,
+) -> Unit = "objc2_msg_send_super_void_f64"
+
+///|
+#borrow(receiver, superclass, sel)
+extern "C" fn objc2_msg_send_super_void_d2(
+  receiver : Object,
+  superclass : Class,
+  sel : Sel,
+  d0 : Double,
+  d1 : Double,
+) -> Unit = "objc2_msg_send_super_void_d2"
+
+///|
+#borrow(receiver, superclass, sel)
+extern "C" fn objc2_msg_send_super_void_d4(
+  receiver : Object,
+  superclass : Class,
+  sel : Sel,
+  d0 : Double,
+  d1 : Double,
+  d2 : Double,
+  d3 : Double,
+) -> Unit = "objc2_msg_send_super_void_d4"
+
+///|
+#borrow(receiver, superclass, sel, arg)
+extern "C" fn objc2_msg_send_super_void_id_bool(
+  receiver : Object,
+  superclass : Class,
+  sel : Sel,
+  arg : Object,
+  v : Bool,
+) -> Unit = "objc2_msg_send_super_void_id_bool"
+
+///|
+#borrow(receiver, superclass, sel, arg)
+extern "C" fn objc2_msg_send_super_void_d4_id(
+  receiver : Object,
+  superclass : Class,
+  sel : Sel,
+  d0 : Double,
+  d1 : Double,
+  d2 : Double,
+  d3 : Double,
+  arg : Object,
+) -> Unit = "objc2_msg_send_super_void_d4_id"
+
+///|
+#borrow(receiver, superclass, sel, arg)
+extern "C" fn objc2_msg_send_super_id_id(
+  receiver : Object,
+  superclass : Class,
+  sel : Sel,
+  arg : Object,
+  family : RetainFamily,
+) -> NullableObject = "objc2_msg_send_super_id_id"
+
+///|
+#borrow(receiver, superclass, sel, a, b)
+extern "C" fn objc2_msg_send_super_id_id_id(
+  receiver : Object,
+  superclass : Class,
+  sel : Sel,
+  a : Object,
+  b : Object,
+  family : RetainFamily,
+) -> NullableObject = "objc2_msg_send_super_id_id_id"
+
+///|
+#borrow(receiver, superclass, sel)
+extern "C" fn objc2_msg_send_super_id_d2(
+  receiver : Object,
+  superclass : Class,
+  sel : Sel,
+  d0 : Double,
+  d1 : Double,
+  family : RetainFamily,
+) -> NullableObject = "objc2_msg_send_super_id_d2"
+
+///|
+#borrow(receiver, superclass, sel)
+extern "C" fn objc2_msg_send_super_id_d4(
+  receiver : Object,
+  superclass : Class,
+  sel : Sel,
+  d0 : Double,
+  d1 : Double,
+  d2 : Double,
+  d3 : Double,
+  family : RetainFamily,
+) -> NullableObject = "objc2_msg_send_super_id_d4"
+
+///|
+#borrow(receiver, superclass, sel, arg)
+extern "C" fn objc2_msg_send_super_id_d2_id(
+  receiver : Object,
+  superclass : Class,
+  sel : Sel,
+  d0 : Double,
+  d1 : Double,
+  arg : Object,
+  family : RetainFamily,
+) -> NullableObject = "objc2_msg_send_super_id_d2_id"
+
+///|
+#borrow(receiver, superclass, sel)
+extern "C" fn objc2_msg_send_super_id_i64(
+  receiver : Object,
+  superclass : Class,
+  sel : Sel,
+  x : Int64,
+  family : RetainFamily,
+) -> NullableObject = "objc2_msg_send_super_id_i64"
+
+///|
+#borrow(receiver, superclass, sel, arg, sel_arg)
+extern "C" fn objc2_msg_send_super_id_id_sel(
+  receiver : Object,
+  superclass : Class,
+  sel : Sel,
+  arg : Object,
+  sel_arg : Sel,
+  family : RetainFamily,
+) -> NullableObject = "objc2_msg_send_super_id_id_sel"
+
+///|
+#borrow(receiver, superclass, sel, arg)
+extern "C" fn objc2_msg_send_super_bool_id(
+  receiver : Object,
+  superclass : Class,
+  sel : Sel,
+  arg : Object,
+) -> Bool = "objc2_msg_send_super_bool_id"
+
+///|
+#borrow(receiver, superclass, sel, sel_arg)
+extern "C" fn objc2_msg_send_super_bool_sel(
+  receiver : Object,
+  superclass : Class,
+  sel : Sel,
+  sel_arg : Sel,
+) -> Bool = "objc2_msg_send_super_bool_sel"
+
+///|
+#borrow(receiver, superclass, sel, sel_arg, arg)
+extern "C" fn objc2_msg_send_super_bool_sel_id(
+  receiver : Object,
+  superclass : Class,
+  sel : Sel,
+  sel_arg : Sel,
+  arg : Object,
+) -> Bool = "objc2_msg_send_super_bool_sel_id"
+
+///|
+#borrow(receiver, superclass, sel, arg)
+extern "C" fn objc2_msg_send_super_bool_d2_id(
+  receiver : Object,
+  superclass : Class,
+  sel : Sel,
+  d0 : Double,
+  d1 : Double,
+  arg : Object,
+) -> Bool = "objc2_msg_send_super_bool_d2_id"
+
+///|
+#borrow(receiver, superclass, sel, a, b)
+extern "C" fn objc2_msg_send_super_bool_id_id(
+  receiver : Object,
+  superclass : Class,
+  sel : Sel,
+  a : Object,
+  b : Object,
+) -> Bool = "objc2_msg_send_super_bool_id_id"
+
+///|
+#borrow(receiver, superclass, sel)
+extern "C" fn objc2_msg_send_super_bool_i64(
+  receiver : Object,
+  superclass : Class,
+  sel : Sel,
+  x : Int64,
+) -> Bool = "objc2_msg_send_super_bool_i64"
+
+///|
+#borrow(receiver, superclass, sel, arg)
+extern "C" fn objc2_msg_send_super_i64_id(
+  receiver : Object,
+  superclass : Class,
+  sel : Sel,
+  arg : Object,
+) -> Int64 = "objc2_msg_send_super_i64_id"
+
+///|
+#borrow(receiver, superclass, sel)
+extern "C" fn objc2_msg_send_super_f64(
+  receiver : Object,
+  superclass : Class,
+  sel : Sel,
+) -> Double = "objc2_msg_send_super_f64"
+
+///|
+#borrow(receiver, superclass, sel, arg)
+extern "C" fn objc2_msg_send_super_f64_id(
+  receiver : Object,
+  superclass : Class,
+  sel : Sel,
+  arg : Object,
+) -> Double = "objc2_msg_send_super_f64_id"
+
+///|
+#borrow(receiver, superclass, sel)
+extern "C" fn objc2_msg_send_super_d2_pack(
+  receiver : Object,
+  superclass : Class,
+  sel : Sel,
+) -> Double = "objc2_msg_send_super_d2_pack"
+
+///|
+#borrow(receiver, superclass, sel, arg)
+extern "C" fn objc2_msg_send_super_d2_id_pack(
+  receiver : Object,
+  superclass : Class,
+  sel : Sel,
+  arg : Object,
+) -> Double = "objc2_msg_send_super_d2_id_pack"
+
+///|
+#borrow(receiver, superclass, sel)
+extern "C" fn objc2_msg_send_super_d4_pack(
+  receiver : Object,
+  superclass : Class,
+  sel : Sel,
+) -> Double = "objc2_msg_send_super_d4_pack"
+
+///|
+#borrow(receiver, superclass, sel, arg)
+extern "C" fn objc2_msg_send_super_d4_id_pack(
+  receiver : Object,
+  superclass : Class,
+  sel : Sel,
+  arg : Object,
+) -> Double = "objc2_msg_send_super_d4_id_pack"
+
+///|
+#borrow(receiver, superclass, sel)
+extern "C" fn objc2_msg_send_super_q2_pack(
+  receiver : Object,
+  superclass : Class,
+  sel : Sel,
+) -> Int64 = "objc2_msg_send_super_q2_pack"
+
+///|
+#borrow(receiver, superclass, sel, arg)
+extern "C" fn objc2_msg_send_super_q2_id_pack(
+  receiver : Object,
+  superclass : Class,
+  sel : Sel,
+  arg : Object,
+) -> Int64 = "objc2_msg_send_super_q2_id_pack"
+
+///|
 /// `objc_msgSendSuper`: call `superclass`'s implementation of `sel` on
 /// `receiver`, returning `Unit` (`define_class`
 /// overrides that chain to `super`).
@@ -2277,6 +2581,363 @@ pub fn msg_send_super_i64(
   sel : Sel,
 ) -> Int64 {
   objc2_msg_send_super_i64(receiver, superclass, sel)
+}
+
+///|
+pub fn msg_send_super_void_id(
+  receiver : Object,
+  superclass : Class,
+  sel : Sel,
+  arg : Object,
+) -> Unit {
+  objc2_msg_send_super_void_id(receiver, superclass, sel, arg)
+}
+
+///|
+pub fn msg_send_super_void_id_id(
+  receiver : Object,
+  superclass : Class,
+  sel : Sel,
+  a : Object,
+  b : Object,
+) -> Unit {
+  objc2_msg_send_super_void_id_id(receiver, superclass, sel, a, b)
+}
+
+///|
+pub fn msg_send_super_void_bool(
+  receiver : Object,
+  superclass : Class,
+  sel : Sel,
+  v : Bool,
+) -> Unit {
+  objc2_msg_send_super_void_bool(receiver, superclass, sel, v)
+}
+
+///|
+pub fn msg_send_super_void_i64(
+  receiver : Object,
+  superclass : Class,
+  sel : Sel,
+  x : Int64,
+) -> Unit {
+  objc2_msg_send_super_void_i64(receiver, superclass, sel, x)
+}
+
+///|
+pub fn msg_send_super_void_f64(
+  receiver : Object,
+  superclass : Class,
+  sel : Sel,
+  x : Double,
+) -> Unit {
+  objc2_msg_send_super_void_f64(receiver, superclass, sel, x)
+}
+
+///|
+pub fn msg_send_super_void_d2(
+  receiver : Object,
+  superclass : Class,
+  sel : Sel,
+  d0 : Double,
+  d1 : Double,
+) -> Unit {
+  objc2_msg_send_super_void_d2(receiver, superclass, sel, d0, d1)
+}
+
+///|
+pub fn msg_send_super_void_d4(
+  receiver : Object,
+  superclass : Class,
+  sel : Sel,
+  d0 : Double,
+  d1 : Double,
+  d2 : Double,
+  d3 : Double,
+) -> Unit {
+  objc2_msg_send_super_void_d4(receiver, superclass, sel, d0, d1, d2, d3)
+}
+
+///|
+pub fn msg_send_super_void_id_bool(
+  receiver : Object,
+  superclass : Class,
+  sel : Sel,
+  arg : Object,
+  v : Bool,
+) -> Unit {
+  objc2_msg_send_super_void_id_bool(receiver, superclass, sel, arg, v)
+}
+
+///|
+pub fn msg_send_super_void_d4_id(
+  receiver : Object,
+  superclass : Class,
+  sel : Sel,
+  d0 : Double,
+  d1 : Double,
+  d2 : Double,
+  d3 : Double,
+  arg : Object,
+) -> Unit {
+  objc2_msg_send_super_void_d4_id(receiver, superclass, sel, d0, d1, d2, d3, arg)
+}
+
+///|
+pub fn msg_send_super_id_id(
+  receiver : Object,
+  superclass : Class,
+  sel : Sel,
+  arg : Object,
+  family : RetainFamily,
+) -> Object? {
+  adopt_object(objc2_msg_send_super_id_id(receiver, superclass, sel, arg, family))
+}
+
+///|
+pub fn msg_send_super_id_id_id(
+  receiver : Object,
+  superclass : Class,
+  sel : Sel,
+  a : Object,
+  b : Object,
+  family : RetainFamily,
+) -> Object? {
+  adopt_object(
+    objc2_msg_send_super_id_id_id(receiver, superclass, sel, a, b, family),
+  )
+}
+
+///|
+pub fn msg_send_super_id_d2(
+  receiver : Object,
+  superclass : Class,
+  sel : Sel,
+  d0 : Double,
+  d1 : Double,
+  family : RetainFamily,
+) -> Object? {
+  adopt_object(
+    objc2_msg_send_super_id_d2(receiver, superclass, sel, d0, d1, family),
+  )
+}
+
+///|
+pub fn msg_send_super_id_d4(
+  receiver : Object,
+  superclass : Class,
+  sel : Sel,
+  d0 : Double,
+  d1 : Double,
+  d2 : Double,
+  d3 : Double,
+  family : RetainFamily,
+) -> Object? {
+  adopt_object(
+    objc2_msg_send_super_id_d4(
+      receiver, superclass, sel, d0, d1, d2, d3, family,
+    ),
+  )
+}
+
+///|
+pub fn msg_send_super_id_d2_id(
+  receiver : Object,
+  superclass : Class,
+  sel : Sel,
+  d0 : Double,
+  d1 : Double,
+  arg : Object,
+  family : RetainFamily,
+) -> Object? {
+  adopt_object(
+    objc2_msg_send_super_id_d2_id(receiver, superclass, sel, d0, d1, arg, family),
+  )
+}
+
+///|
+pub fn msg_send_super_id_i64(
+  receiver : Object,
+  superclass : Class,
+  sel : Sel,
+  x : Int64,
+  family : RetainFamily,
+) -> Object? {
+  adopt_object(
+    objc2_msg_send_super_id_i64(receiver, superclass, sel, x, family),
+  )
+}
+
+///|
+pub fn msg_send_super_id_id_sel(
+  receiver : Object,
+  superclass : Class,
+  sel : Sel,
+  arg : Object,
+  sel_arg : Sel,
+  family : RetainFamily,
+) -> Object? {
+  adopt_object(
+    objc2_msg_send_super_id_id_sel(
+      receiver, superclass, sel, arg, sel_arg, family,
+    ),
+  )
+}
+
+///|
+pub fn msg_send_super_bool_id(
+  receiver : Object,
+  superclass : Class,
+  sel : Sel,
+  arg : Object,
+) -> Bool {
+  objc2_msg_send_super_bool_id(receiver, superclass, sel, arg)
+}
+
+///|
+pub fn msg_send_super_bool_sel(
+  receiver : Object,
+  superclass : Class,
+  sel : Sel,
+  sel_arg : Sel,
+) -> Bool {
+  objc2_msg_send_super_bool_sel(receiver, superclass, sel, sel_arg)
+}
+
+///|
+pub fn msg_send_super_bool_sel_id(
+  receiver : Object,
+  superclass : Class,
+  sel : Sel,
+  sel_arg : Sel,
+  arg : Object,
+) -> Bool {
+  objc2_msg_send_super_bool_sel_id(receiver, superclass, sel, sel_arg, arg)
+}
+
+///|
+pub fn msg_send_super_bool_d2_id(
+  receiver : Object,
+  superclass : Class,
+  sel : Sel,
+  d0 : Double,
+  d1 : Double,
+  arg : Object,
+) -> Bool {
+  objc2_msg_send_super_bool_d2_id(receiver, superclass, sel, d0, d1, arg)
+}
+
+///|
+pub fn msg_send_super_bool_id_id(
+  receiver : Object,
+  superclass : Class,
+  sel : Sel,
+  a : Object,
+  b : Object,
+) -> Bool {
+  objc2_msg_send_super_bool_id_id(receiver, superclass, sel, a, b)
+}
+
+///|
+pub fn msg_send_super_bool_i64(
+  receiver : Object,
+  superclass : Class,
+  sel : Sel,
+  x : Int64,
+) -> Bool {
+  objc2_msg_send_super_bool_i64(receiver, superclass, sel, x)
+}
+
+///|
+pub fn msg_send_super_i64_id(
+  receiver : Object,
+  superclass : Class,
+  sel : Sel,
+  arg : Object,
+) -> Int64 {
+  objc2_msg_send_super_i64_id(receiver, superclass, sel, arg)
+}
+
+///|
+pub fn msg_send_super_f64(
+  receiver : Object,
+  superclass : Class,
+  sel : Sel,
+) -> Double {
+  objc2_msg_send_super_f64(receiver, superclass, sel)
+}
+
+///|
+pub fn msg_send_super_f64_id(
+  receiver : Object,
+  superclass : Class,
+  sel : Sel,
+  arg : Object,
+) -> Double {
+  objc2_msg_send_super_f64_id(receiver, superclass, sel, arg)
+}
+
+///|
+pub fn msg_send_super_d2_tuple(
+  receiver : Object,
+  superclass : Class,
+  sel : Sel,
+) -> (Double, Double) {
+  let f0 = objc2_msg_send_super_d2_pack(receiver, superclass, sel)
+  (f0, lane_f64(1))
+}
+
+///|
+pub fn msg_send_super_d2_id_tuple(
+  receiver : Object,
+  superclass : Class,
+  sel : Sel,
+  arg : Object,
+) -> (Double, Double) {
+  let f0 = objc2_msg_send_super_d2_id_pack(receiver, superclass, sel, arg)
+  (f0, lane_f64(1))
+}
+
+///|
+pub fn msg_send_super_d4_tuple(
+  receiver : Object,
+  superclass : Class,
+  sel : Sel,
+) -> (Double, Double, Double, Double) {
+  let f0 = objc2_msg_send_super_d4_pack(receiver, superclass, sel)
+  (f0, lane_f64(1), lane_f64(2), lane_f64(3))
+}
+
+///|
+pub fn msg_send_super_d4_id_tuple(
+  receiver : Object,
+  superclass : Class,
+  sel : Sel,
+  arg : Object,
+) -> (Double, Double, Double, Double) {
+  let f0 = objc2_msg_send_super_d4_id_pack(receiver, superclass, sel, arg)
+  (f0, lane_f64(1), lane_f64(2), lane_f64(3))
+}
+
+///|
+pub fn msg_send_super_q2_tuple(
+  receiver : Object,
+  superclass : Class,
+  sel : Sel,
+) -> (Int64, Int64) {
+  let f0 = objc2_msg_send_super_q2_pack(receiver, superclass, sel)
+  (f0, lane_i64(1))
+}
+
+///|
+pub fn msg_send_super_q2_id_tuple(
+  receiver : Object,
+  superclass : Class,
+  sel : Sel,
+  arg : Object,
+) -> (Int64, Int64) {
+  let f0 = objc2_msg_send_super_q2_id_pack(receiver, superclass, sel, arg)
+  (f0, lane_i64(1))
 }
 
 ///|
@@ -3003,7 +3664,33 @@ fn bind_class_imps() -> Unit {
       objc2_mbt_imp_void_id_d2(host, me, sel, arg, a, b)
     },
   )
+  objc2_class_bind_factory_ext(fn(f, me) { (f.call)(me) })
 }
+
+///|
+priv struct ClassFactory {
+  call : (Object) -> ClassHost
+}
+
+///|
+extern "C" fn objc2_class_bind_factory_ext(
+  invoke : FuncRef[(ClassFactory, Object) -> ClassHost],
+) -> Unit = "objc2_class_bind_factory_ext"
+
+///|
+#borrow(cls, host)
+extern "C" fn objc2_class_register_default(
+  cls : Class,
+  host : ClassHost,
+  overwrite : Int32,
+) -> Unit = "objc2_class_register_default"
+
+///|
+#borrow(cls, factory)
+extern "C" fn objc2_class_set_factory(
+  cls : Class,
+  factory : ClassFactory,
+) -> Unit = "objc2_class_set_factory"
 
 ///|
 #borrow(name, superclass)

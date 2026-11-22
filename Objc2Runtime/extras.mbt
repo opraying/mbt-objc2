@@ -1,0 +1,368 @@
+///|
+/// Zero-allocation typed accessors and bulk memory operations on `Ptr`.
+#borrow(p)
+extern "C" fn objc2_ptr_read_u8(p : Ptr, offset : Int64) -> Int32 = "objc2_ptr_read_u8"
+
+///|
+#borrow(p)
+extern "C" fn objc2_ptr_read_i8(p : Ptr, offset : Int64) -> Int32 = "objc2_ptr_read_i8"
+
+///|
+#borrow(p)
+extern "C" fn objc2_ptr_read_u16(p : Ptr, offset : Int64) -> Int32 = "objc2_ptr_read_u16"
+
+///|
+#borrow(p)
+extern "C" fn objc2_ptr_read_i16(p : Ptr, offset : Int64) -> Int32 = "objc2_ptr_read_i16"
+
+///|
+#borrow(p)
+extern "C" fn objc2_ptr_read_u32(p : Ptr, offset : Int64) -> Int32 = "objc2_ptr_read_u32"
+
+///|
+#borrow(p)
+extern "C" fn objc2_ptr_read_i32(p : Ptr, offset : Int64) -> Int32 = "objc2_ptr_read_i32"
+
+///|
+#borrow(p)
+extern "C" fn objc2_ptr_read_u64(p : Ptr, offset : Int64) -> Int64 = "objc2_ptr_read_u64"
+
+///|
+#borrow(p)
+extern "C" fn objc2_ptr_read_i64(p : Ptr, offset : Int64) -> Int64 = "objc2_ptr_read_i64"
+
+///|
+#borrow(p)
+extern "C" fn objc2_ptr_read_f32(p : Ptr, offset : Int64) -> Double = "objc2_ptr_read_f32"
+
+///|
+#borrow(p)
+extern "C" fn objc2_ptr_read_f64(p : Ptr, offset : Int64) -> Double = "objc2_ptr_read_f64"
+
+///|
+#borrow(p)
+extern "C" fn objc2_ptr_write_u8(p : Ptr, offset : Int64, v : Int32) -> Unit = "objc2_ptr_write_u8"
+
+///|
+#borrow(p)
+extern "C" fn objc2_ptr_write_i8(p : Ptr, offset : Int64, v : Int32) -> Unit = "objc2_ptr_write_i8"
+
+///|
+#borrow(p)
+extern "C" fn objc2_ptr_write_u16(p : Ptr, offset : Int64, v : Int32) -> Unit = "objc2_ptr_write_u16"
+
+///|
+#borrow(p)
+extern "C" fn objc2_ptr_write_i16(p : Ptr, offset : Int64, v : Int32) -> Unit = "objc2_ptr_write_i16"
+
+///|
+#borrow(p)
+extern "C" fn objc2_ptr_write_u32(p : Ptr, offset : Int64, v : Int32) -> Unit = "objc2_ptr_write_u32"
+
+///|
+#borrow(p)
+extern "C" fn objc2_ptr_write_i32(p : Ptr, offset : Int64, v : Int32) -> Unit = "objc2_ptr_write_i32"
+
+///|
+#borrow(p)
+extern "C" fn objc2_ptr_write_u64(p : Ptr, offset : Int64, v : Int64) -> Unit = "objc2_ptr_write_u64"
+
+///|
+#borrow(p)
+extern "C" fn objc2_ptr_write_i64(p : Ptr, offset : Int64, v : Int64) -> Unit = "objc2_ptr_write_i64"
+
+///|
+#borrow(p)
+extern "C" fn objc2_ptr_write_f32(p : Ptr, offset : Int64, v : Double) -> Unit = "objc2_ptr_write_f32"
+
+///|
+#borrow(p)
+extern "C" fn objc2_ptr_write_f64(p : Ptr, offset : Int64, v : Double) -> Unit = "objc2_ptr_write_f64"
+
+///|
+#borrow(dst, src)
+extern "C" fn objc2_ptr_copy_from(dst : Ptr, src : Ptr, len : Int32) -> Unit = "objc2_ptr_copy_from"
+
+///|
+#borrow(dst)
+extern "C" fn objc2_ptr_fill(dst : Ptr, byte_val : Int32, len : Int32) -> Unit = "objc2_ptr_fill"
+
+///|
+pub fn Ptr::read_u8(self : Ptr, offset? : Int64 = 0L) -> Byte {
+  objc2_ptr_read_u8(self, offset).to_byte()
+}
+
+///|
+pub fn Ptr::read_i8(self : Ptr, offset? : Int64 = 0L) -> Int {
+  objc2_ptr_read_i8(self, offset)
+}
+
+///|
+pub fn Ptr::read_u16(self : Ptr, offset? : Int64 = 0L) -> UInt16 {
+  objc2_ptr_read_u16(self, offset).to_uint16()
+}
+
+///|
+pub fn Ptr::read_i16(self : Ptr, offset? : Int64 = 0L) -> Int {
+  objc2_ptr_read_i16(self, offset)
+}
+
+///|
+pub fn Ptr::read_u32(self : Ptr, offset? : Int64 = 0L) -> UInt {
+  objc2_ptr_read_u32(self, offset).reinterpret_as_uint()
+}
+
+///|
+pub fn Ptr::read_i32(self : Ptr, offset? : Int64 = 0L) -> Int {
+  objc2_ptr_read_i32(self, offset)
+}
+
+///|
+pub fn Ptr::read_u64(self : Ptr, offset? : Int64 = 0L) -> UInt64 {
+  objc2_ptr_read_u64(self, offset).reinterpret_as_uint64()
+}
+
+///|
+pub fn Ptr::read_i64(self : Ptr, offset? : Int64 = 0L) -> Int64 {
+  objc2_ptr_read_i64(self, offset)
+}
+
+///|
+pub fn Ptr::read_f32(self : Ptr, offset? : Int64 = 0L) -> Float {
+  Float::from_double(objc2_ptr_read_f32(self, offset))
+}
+
+///|
+pub fn Ptr::read_f64(self : Ptr, offset? : Int64 = 0L) -> Double {
+  objc2_ptr_read_f64(self, offset)
+}
+
+///|
+pub fn Ptr::write_u8(self : Ptr, val : Byte, offset? : Int64 = 0L) -> Unit {
+  objc2_ptr_write_u8(self, offset, val.to_int())
+}
+
+///|
+pub fn Ptr::write_i8(self : Ptr, val : Int, offset? : Int64 = 0L) -> Unit {
+  objc2_ptr_write_i8(self, offset, val)
+}
+
+///|
+pub fn Ptr::write_u16(self : Ptr, val : UInt16, offset? : Int64 = 0L) -> Unit {
+  objc2_ptr_write_u16(self, offset, val.to_int())
+}
+
+///|
+pub fn Ptr::write_i16(self : Ptr, val : Int, offset? : Int64 = 0L) -> Unit {
+  objc2_ptr_write_i16(self, offset, val)
+}
+
+///|
+pub fn Ptr::write_u32(self : Ptr, val : UInt, offset? : Int64 = 0L) -> Unit {
+  objc2_ptr_write_u32(self, offset, val.reinterpret_as_int())
+}
+
+///|
+pub fn Ptr::write_i32(self : Ptr, val : Int, offset? : Int64 = 0L) -> Unit {
+  objc2_ptr_write_i32(self, offset, val)
+}
+
+///|
+pub fn Ptr::write_u64(self : Ptr, val : UInt64, offset? : Int64 = 0L) -> Unit {
+  objc2_ptr_write_u64(self, offset, val.reinterpret_as_int64())
+}
+
+///|
+pub fn Ptr::write_i64(self : Ptr, val : Int64, offset? : Int64 = 0L) -> Unit {
+  objc2_ptr_write_i64(self, offset, val)
+}
+
+///|
+pub fn Ptr::write_f32(self : Ptr, val : Float, offset? : Int64 = 0L) -> Unit {
+  objc2_ptr_write_f32(self, offset, val.to_double())
+}
+
+///|
+pub fn Ptr::write_f64(self : Ptr, val : Double, offset? : Int64 = 0L) -> Unit {
+  objc2_ptr_write_f64(self, offset, val)
+}
+
+///|
+/// Copy `len` bytes from `src` to `self` (`memmove`, overlap-safe).
+/// No-op when `self` or `src` is NULL or `len <= 0`.
+pub fn Ptr::copy_from(self : Ptr, src : Ptr, len : Int) -> Unit {
+  objc2_ptr_copy_from(self, src, len)
+}
+
+///|
+/// Fill `len` bytes starting at `self` with `byte` (`memset`).
+/// No-op when `self` is NULL or `len <= 0`.
+pub fn Ptr::fill(self : Ptr, byte : Byte, len : Int) -> Unit {
+  objc2_ptr_fill(self, byte.to_int(), len)
+}
+
+///|
+/// GC-tracked weak reference slot (`objc_initWeak` / `objc_destroyWeak`).
+/// Never marked `#external` because it is allocated with `moonbit_make_external_object`.
+type WeakStorage
+
+///|
+#borrow(obj)
+extern "C" fn objc2_weak_new(obj : Object) -> WeakStorage = "objc2_weak_new"
+
+///|
+#borrow(w)
+extern "C" fn objc2_weak_load(w : WeakStorage) -> NullableObject = "objc2_weak_load"
+
+///|
+/// Zeroing weak reference to an Objective-C object of type `T`.
+#warnings("-unused_type_variable")
+pub struct WeakRef[T] {
+  priv box : WeakStorage
+}
+
+///|
+/// Create a zeroing weak reference to `obj`.
+pub fn[T : ObjCObject] WeakRef::new(obj : T) -> WeakRef[T] {
+  { box: objc2_weak_new(obj.as_object()) }
+}
+
+///|
+/// Strongly load the referenced object if still alive (`None` once deallocated).
+pub fn[T : ObjCObject] WeakRef::get(self : WeakRef[T]) -> T? {
+  adopt_object(objc2_weak_load(self.box)).map(fn(o) { T::from_object(o) })
+}
+
+///|
+/// Objective-C runtime `objc_AssociationPolicy`.
+pub(all) enum AssociationPolicy {
+  Assign
+  RetainNonatomic
+  CopyNonatomic
+  Retain
+  Copy
+}
+
+///|
+fn AssociationPolicy::raw_tag(self : AssociationPolicy) -> Int32 {
+  match self {
+    Assign => 0
+    RetainNonatomic => 1
+    CopyNonatomic => 2
+    Retain => 3
+    Copy => 4
+  }
+}
+
+///|
+#borrow(obj, key, value)
+extern "C" fn objc2_set_associated_object(
+  obj : Object,
+  key : Ptr,
+  value : Object,
+  policy : Int32,
+) -> Unit = "objc2_set_associated_object"
+
+///|
+#borrow(obj, key)
+extern "C" fn objc2_get_associated_object(
+  obj : Object,
+  key : Ptr,
+) -> NullableObject = "objc2_get_associated_object"
+
+///|
+#borrow(obj)
+extern "C" fn objc2_remove_associated_objects(obj : Object) -> Unit = "objc2_remove_associated_objects"
+
+///|
+/// Attach or clear (`None`) an associated object on `obj` under raw pointer `key`.
+pub fn[T : ObjCObject] set_associated_object(
+  obj : T,
+  key : Ptr,
+  value : Object?,
+  policy : AssociationPolicy,
+) -> Unit {
+  objc2_set_associated_object(
+    obj.as_object(),
+    key,
+    object_or_none(value),
+    policy.raw_tag(),
+  )
+}
+
+///|
+/// Read an associated object on `obj` for `key` (`None` if absent).
+pub fn[T : ObjCObject] get_associated_object(obj : T, key : Ptr) -> Object? {
+  adopt_object(objc2_get_associated_object(obj.as_object(), key))
+}
+
+///|
+/// Remove every associated object from `obj` (`objc_removeAssociatedObjects`).
+pub fn[T : ObjCObject] remove_associated_objects(obj : T) -> Unit {
+  objc2_remove_associated_objects(obj.as_object())
+}
+
+///|
+#borrow(name)
+extern "C" fn objc2_load_framework(name : Bytes) -> Bool = "objc2_load_framework"
+
+///|
+#borrow(path)
+extern "C" fn objc2_dlopen(path : Bytes) -> Ptr = "objc2_dlopen"
+
+///|
+#borrow(handle, name)
+extern "C" fn objc2_dlsym(handle : Ptr, name : Bytes) -> Ptr = "objc2_dlsym"
+
+///|
+#borrow(handle)
+extern "C" fn objc2_dlclose(handle : Ptr) -> Bool = "objc2_dlclose"
+
+///|
+/// Load an Apple system framework by name (e.g. `"AppKit"`, `"WebKit"`) or path
+/// into the global symbol namespace (`dlopen(..., RTLD_LAZY | RTLD_GLOBAL)`).
+pub fn load_framework(name : String) -> Bool {
+  objc2_load_framework(cstring(name))
+}
+
+///|
+/// Dynamically open a shared library / framework dylib (`dlopen(..., RTLD_LAZY | RTLD_LOCAL)`).
+pub fn dlopen(path : String) -> Ptr? {
+  let p = objc2_dlopen(cstring(path))
+  if p.is_null() { None } else { Some(p) }
+}
+
+///|
+/// Look up symbol `name` in `handle` (pass `Ptr::null()` for `RTLD_DEFAULT`).
+pub fn dlsym(handle : Ptr, name : String) -> Ptr? {
+  let p = objc2_dlsym(handle, cstring(name))
+  if p.is_null() { None } else { Some(p) }
+}
+
+///|
+/// Close a dynamic library handle previously returned by `dlopen`.
+pub fn dlclose(handle : Ptr) -> Bool {
+  objc2_dlclose(handle)
+}
+
+///|
+#borrow(bytes_arr)
+extern "C" fn objc2_c_argv_alloc(
+  bytes_arr : FixedArray[Bytes],
+  count : Int32,
+) -> Ptr = "objc2_c_argv_alloc"
+
+///|
+#borrow(argv)
+extern "C" fn objc2_c_argv_free(argv : Ptr, count : Int32) -> Unit = "objc2_c_argv_free"
+
+///|
+/// Build a NUL-terminated `char *argv[]` table from `args`, pass `(argc, argv)`
+/// to `f`, and free the C allocation when `f` returns.
+pub fn[R] with_c_argv(args : Array[String], f : (Int, Ptr) -> R) -> R {
+  let n = args.length()
+  let cstrs = FixedArray::makei(n, fn(i) { cstring(args[i]) })
+  let argv = objc2_c_argv_alloc(cstrs, n)
+  defer objc2_c_argv_free(argv, n)
+  f(n, argv)
+}

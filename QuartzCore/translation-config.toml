@@ -88,3 +88,6 @@ class.NSValue.unsafe = true
 
 # objc2 overlay: homogeneous-double struct field names (MoonBit has no struct FFI).
 struct.CGSize.fields = ["width", "height"]
+
+# MoonBit subclasses (`X::subclass`, typed `X::on_*` overrides).
+class.CALayer.subclassable = true

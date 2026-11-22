@@ -75,7 +75,7 @@ pub fn sec_random_bytes(count : Int) -> Result[Bytes, Int] {
 /// (`SecCopyErrorMessageString`).
 pub fn sec_error_message(status : Int) -> String? {
   match
-    sec_copy_error_message_string(status, @CoreFoundation.cf_null()) {
+    sec_copy_error_message_string(status, @Objc2Runtime.Ptr::null()) {
     Some(cf_msg) => {
       let s = @CoreFoundation.cfstring_to_string(cf_msg.raw())
       cf_msg.release_now()

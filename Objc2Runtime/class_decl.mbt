@@ -27,12 +27,20 @@ pub struct ClassDecl {
   priv methods : Methods
   priv protocols : Array[String]
   priv super_missing : Bool
+  priv factory : ((Object) -> Methods)?
 }
 
 ///|
 /// A class `name` deriving from `superclass` (`NSObject` by default).
 pub fn ClassDecl::new(name : String, superclass? : Class) -> ClassDecl {
-  { name, superclass, methods: Methods::new(), protocols: [], super_missing: false }
+  {
+    name,
+    superclass,
+    methods: Methods::new(),
+    protocols: [],
+    super_missing: false,
+    factory: None,
+  }
 }
 
 ///|
@@ -47,6 +55,7 @@ pub fn ClassDecl::deriving(name : String, superclass : Class?) -> ClassDecl {
     methods: Methods::new(),
     protocols: [],
     super_missing: superclass is None,
+    factory: None,
   }
 }
 
@@ -87,13 +96,37 @@ pub fn ClassDecl::with_methods(
 }
 
 ///|
+/// Register a lazy per-instance factory for Objective-C-instantiated objects
+/// (`+alloc/-init` from nibs, `UIApplicationMain`, etc.). Declare method shapes
+/// on `ClassDecl` with `on_*` / `with_methods` before registering; the first
+/// dispatched message on an unattached instance invokes `f(me)` and caches its
+/// `ClassHost` in the `_mbt` ivar.
+pub fn ClassDecl::with_factory(
+  self : ClassDecl,
+  f : (Object) -> Methods,
+) -> ClassDecl {
+  { ..self, factory: Some(f) }
+}
+
+///|
 pub fn ClassDecl::methods(self : ClassDecl) -> Methods {
   self.methods
 }
 
 ///|
+fn ClassDecl::install_class_hooks(self : ClassDecl, cls : Class) -> Unit {
+  bind_class_imps()
+  objc2_class_register_default(cls, self.methods.host(), 0)
+  match self.factory {
+    Some(f) => objc2_class_set_factory(cls, { call: fn(o) { f(o).host() } })
+    None => ()
+  }
+}
+
+///|
 /// The Objective-C class: created and registered on first use, else the
 /// existing one with this declaration's missing methods and protocols added.
+/// Also stores `self.methods` as the class's default host when none is set yet.
 pub fn ClassDecl::register(self : ClassDecl) -> Class? {
   if self.super_missing {
     return None
@@ -118,6 +151,7 @@ pub fn ClassDecl::register(self : ClassDecl) -> Class? {
         }
       }
       register_class_pair(c)
+      self.install_class_hooks(c)
       return Some(c)
     }
   }
@@ -127,16 +161,69 @@ pub fn ClassDecl::register(self : ClassDecl) -> Class? {
       None => ()
     }
   }
+  self.install_class_hooks(cls)
   Some(cls)
+}
+
+///|
+/// Register the class and unconditionally set `self.methods` as its class-level
+/// default host so system-instantiated objects (`[[Cls alloc] init]`, nibs,
+/// `UIApplicationMain`) dispatch to MoonBit even without an `_mbt` ivar.
+pub fn ClassDecl::register_default(self : ClassDecl) -> Class? {
+  match self.register() {
+    None => None
+    Some(cls) => {
+      bind_class_imps()
+      objc2_class_register_default(cls, self.methods.host(), 1)
+      Some(cls)
+    }
+  }
 }
 
 ///|
 /// A new instance (`alloc` + `init`) whose methods run this
 /// declaration's closures. `None` if the class cannot be registered.
 pub fn ClassDecl::instance(self : ClassDecl) -> Object? {
-  match self.register() {
-    Some(cls) => class_new(cls, self.methods.host())
-    None => None
+  match self.factory {
+    Some(_) =>
+      self.instance_with(fn(o) {
+        msg_send_id_object(o, sel_register(b"init"), Init)
+      })
+    None =>
+      match self.register() {
+        Some(cls) => class_new(cls, self.methods.host())
+        None => None
+      }
+  }
+}
+
+///|
+fn sel_retain_family(sel : String) -> RetainFamily {
+  let ident = match sel.find(":") {
+    None => sel
+    Some(i) => sel[:i].to_owned()
+  }
+  let has = fn(prefix : String) {
+    if !ident.has_prefix(prefix) {
+      false
+    } else if ident.length() == prefix.length() {
+      true
+    } else {
+      !ident.to_array()[prefix.length()].is_ascii_lowercase()
+    }
+  }
+  if has("init") {
+    Init
+  } else if has("copy") {
+    Copy
+  } else if has("mutableCopy") {
+    MutableCopy
+  } else if has("new") {
+    New
+  } else if has("alloc") {
+    Alloc
+  } else {
+    Other
   }
 }
 
@@ -147,6 +234,546 @@ pub fn ClassDecl::instance(self : ClassDecl) -> Object? {
 pub fn ClassDecl::call_super(self : ClassDecl, me : Object, sel : String) -> Unit {
   msg_send_super_void(me, self.superclass(), sel_register(cstring(sel)))
 }
+
+///|
+pub fn ClassDecl::call_super_void_id(
+  self : ClassDecl,
+  me : Object,
+  sel : String,
+  arg : Object?,
+) -> Unit {
+  msg_send_super_void_id(
+    me,
+    self.superclass(),
+    sel_register(cstring(sel)),
+    object_or_none(arg),
+  )
+}
+
+///|
+pub fn ClassDecl::call_super_void_id_id(
+  self : ClassDecl,
+  me : Object,
+  sel : String,
+  a : Object?,
+  b : Object?,
+) -> Unit {
+  msg_send_super_void_id_id(
+    me,
+    self.superclass(),
+    sel_register(cstring(sel)),
+    object_or_none(a),
+    object_or_none(b),
+  )
+}
+
+///|
+pub fn ClassDecl::call_super_void_bool(
+  self : ClassDecl,
+  me : Object,
+  sel : String,
+  v : Bool,
+) -> Unit {
+  msg_send_super_void_bool(me, self.superclass(), sel_register(cstring(sel)), v)
+}
+
+///|
+pub fn ClassDecl::call_super_void_i64(
+  self : ClassDecl,
+  me : Object,
+  sel : String,
+  x : Int64,
+) -> Unit {
+  msg_send_super_void_i64(me, self.superclass(), sel_register(cstring(sel)), x)
+}
+
+///|
+pub fn ClassDecl::call_super_void_f64(
+  self : ClassDecl,
+  me : Object,
+  sel : String,
+  x : Double,
+) -> Unit {
+  msg_send_super_void_f64(me, self.superclass(), sel_register(cstring(sel)), x)
+}
+
+///|
+pub fn ClassDecl::call_super_void_d2(
+  self : ClassDecl,
+  me : Object,
+  sel : String,
+  d0 : Double,
+  d1 : Double,
+) -> Unit {
+  msg_send_super_void_d2(
+    me,
+    self.superclass(),
+    sel_register(cstring(sel)),
+    d0,
+    d1,
+  )
+}
+
+///|
+pub fn ClassDecl::call_super_void_d4(
+  self : ClassDecl,
+  me : Object,
+  sel : String,
+  d0 : Double,
+  d1 : Double,
+  d2 : Double,
+  d3 : Double,
+) -> Unit {
+  msg_send_super_void_d4(
+    me,
+    self.superclass(),
+    sel_register(cstring(sel)),
+    d0,
+    d1,
+    d2,
+    d3,
+  )
+}
+
+///|
+pub fn ClassDecl::call_super_void_id_bool(
+  self : ClassDecl,
+  me : Object,
+  sel : String,
+  arg : Object?,
+  v : Bool,
+) -> Unit {
+  msg_send_super_void_id_bool(
+    me,
+    self.superclass(),
+    sel_register(cstring(sel)),
+    object_or_none(arg),
+    v,
+  )
+}
+
+///|
+pub fn ClassDecl::call_super_void_d4_id(
+  self : ClassDecl,
+  me : Object,
+  sel : String,
+  d0 : Double,
+  d1 : Double,
+  d2 : Double,
+  d3 : Double,
+  arg : Object?,
+) -> Unit {
+  msg_send_super_void_d4_id(
+    me,
+    self.superclass(),
+    sel_register(cstring(sel)),
+    d0,
+    d1,
+    d2,
+    d3,
+    object_or_none(arg),
+  )
+}
+
+///|
+pub fn ClassDecl::call_super_bool(
+  self : ClassDecl,
+  me : Object,
+  sel : String,
+) -> Bool {
+  msg_send_super_bool(me, self.superclass(), sel_register(cstring(sel)))
+}
+
+///|
+pub fn ClassDecl::call_super_bool_id(
+  self : ClassDecl,
+  me : Object,
+  sel : String,
+  arg : Object?,
+) -> Bool {
+  msg_send_super_bool_id(
+    me,
+    self.superclass(),
+    sel_register(cstring(sel)),
+    object_or_none(arg),
+  )
+}
+
+///|
+pub fn ClassDecl::call_super_bool_sel(
+  self : ClassDecl,
+  me : Object,
+  sel : String,
+  sel_arg : Sel,
+) -> Bool {
+  msg_send_super_bool_sel(
+    me,
+    self.superclass(),
+    sel_register(cstring(sel)),
+    sel_arg,
+  )
+}
+
+///|
+pub fn ClassDecl::call_super_bool_sel_id(
+  self : ClassDecl,
+  me : Object,
+  sel : String,
+  sel_arg : Sel,
+  arg : Object?,
+) -> Bool {
+  msg_send_super_bool_sel_id(
+    me,
+    self.superclass(),
+    sel_register(cstring(sel)),
+    sel_arg,
+    object_or_none(arg),
+  )
+}
+
+///|
+pub fn ClassDecl::call_super_bool_d2_id(
+  self : ClassDecl,
+  me : Object,
+  sel : String,
+  d0 : Double,
+  d1 : Double,
+  arg : Object?,
+) -> Bool {
+  msg_send_super_bool_d2_id(
+    me,
+    self.superclass(),
+    sel_register(cstring(sel)),
+    d0,
+    d1,
+    object_or_none(arg),
+  )
+}
+
+///|
+pub fn ClassDecl::call_super_bool_id_id(
+  self : ClassDecl,
+  me : Object,
+  sel : String,
+  a : Object?,
+  b : Object?,
+) -> Bool {
+  msg_send_super_bool_id_id(
+    me,
+    self.superclass(),
+    sel_register(cstring(sel)),
+    object_or_none(a),
+    object_or_none(b),
+  )
+}
+
+///|
+pub fn ClassDecl::call_super_bool_i64(
+  self : ClassDecl,
+  me : Object,
+  sel : String,
+  x : Int64,
+) -> Bool {
+  msg_send_super_bool_i64(me, self.superclass(), sel_register(cstring(sel)), x)
+}
+
+///|
+pub fn ClassDecl::call_super_id(
+  self : ClassDecl,
+  me : Object,
+  sel : String,
+  family? : RetainFamily,
+) -> Object? {
+  let fam = match family {
+    Some(f) => f
+    None => sel_retain_family(sel)
+  }
+  msg_send_super_id(me, self.superclass(), sel_register(cstring(sel)), fam)
+}
+
+///|
+pub fn ClassDecl::call_super_id_id(
+  self : ClassDecl,
+  me : Object,
+  sel : String,
+  arg : Object?,
+  family? : RetainFamily,
+) -> Object? {
+  let fam = match family {
+    Some(f) => f
+    None => sel_retain_family(sel)
+  }
+  msg_send_super_id_id(
+    me,
+    self.superclass(),
+    sel_register(cstring(sel)),
+    object_or_none(arg),
+    fam,
+  )
+}
+
+///|
+pub fn ClassDecl::call_super_id_id_id(
+  self : ClassDecl,
+  me : Object,
+  sel : String,
+  a : Object?,
+  b : Object?,
+  family? : RetainFamily,
+) -> Object? {
+  let fam = match family {
+    Some(f) => f
+    None => sel_retain_family(sel)
+  }
+  msg_send_super_id_id_id(
+    me,
+    self.superclass(),
+    sel_register(cstring(sel)),
+    object_or_none(a),
+    object_or_none(b),
+    fam,
+  )
+}
+
+///|
+pub fn ClassDecl::call_super_id_d2(
+  self : ClassDecl,
+  me : Object,
+  sel : String,
+  d0 : Double,
+  d1 : Double,
+  family? : RetainFamily,
+) -> Object? {
+  let fam = match family {
+    Some(f) => f
+    None => sel_retain_family(sel)
+  }
+  msg_send_super_id_d2(
+    me,
+    self.superclass(),
+    sel_register(cstring(sel)),
+    d0,
+    d1,
+    fam,
+  )
+}
+
+///|
+pub fn ClassDecl::call_super_id_d4(
+  self : ClassDecl,
+  me : Object,
+  sel : String,
+  d0 : Double,
+  d1 : Double,
+  d2 : Double,
+  d3 : Double,
+  family? : RetainFamily,
+) -> Object? {
+  let fam = match family {
+    Some(f) => f
+    None => sel_retain_family(sel)
+  }
+  msg_send_super_id_d4(
+    me,
+    self.superclass(),
+    sel_register(cstring(sel)),
+    d0,
+    d1,
+    d2,
+    d3,
+    fam,
+  )
+}
+
+///|
+pub fn ClassDecl::call_super_id_d2_id(
+  self : ClassDecl,
+  me : Object,
+  sel : String,
+  d0 : Double,
+  d1 : Double,
+  arg : Object?,
+  family? : RetainFamily,
+) -> Object? {
+  let fam = match family {
+    Some(f) => f
+    None => sel_retain_family(sel)
+  }
+  msg_send_super_id_d2_id(
+    me,
+    self.superclass(),
+    sel_register(cstring(sel)),
+    d0,
+    d1,
+    object_or_none(arg),
+    fam,
+  )
+}
+
+///|
+pub fn ClassDecl::call_super_id_i64(
+  self : ClassDecl,
+  me : Object,
+  sel : String,
+  x : Int64,
+  family? : RetainFamily,
+) -> Object? {
+  let fam = match family {
+    Some(f) => f
+    None => sel_retain_family(sel)
+  }
+  msg_send_super_id_i64(
+    me,
+    self.superclass(),
+    sel_register(cstring(sel)),
+    x,
+    fam,
+  )
+}
+
+///|
+pub fn ClassDecl::call_super_id_id_sel(
+  self : ClassDecl,
+  me : Object,
+  sel : String,
+  arg : Object?,
+  sel_arg : Sel,
+  family? : RetainFamily,
+) -> Object? {
+  let fam = match family {
+    Some(f) => f
+    None => sel_retain_family(sel)
+  }
+  msg_send_super_id_id_sel(
+    me,
+    self.superclass(),
+    sel_register(cstring(sel)),
+    object_or_none(arg),
+    sel_arg,
+    fam,
+  )
+}
+
+///|
+pub fn ClassDecl::call_super_i64(
+  self : ClassDecl,
+  me : Object,
+  sel : String,
+) -> Int64 {
+  msg_send_super_i64(me, self.superclass(), sel_register(cstring(sel)))
+}
+
+///|
+pub fn ClassDecl::call_super_i64_id(
+  self : ClassDecl,
+  me : Object,
+  sel : String,
+  arg : Object?,
+) -> Int64 {
+  msg_send_super_i64_id(
+    me,
+    self.superclass(),
+    sel_register(cstring(sel)),
+    object_or_none(arg),
+  )
+}
+
+///|
+pub fn ClassDecl::call_super_f64(
+  self : ClassDecl,
+  me : Object,
+  sel : String,
+) -> Double {
+  msg_send_super_f64(me, self.superclass(), sel_register(cstring(sel)))
+}
+
+///|
+pub fn ClassDecl::call_super_f64_id(
+  self : ClassDecl,
+  me : Object,
+  sel : String,
+  arg : Object?,
+) -> Double {
+  msg_send_super_f64_id(
+    me,
+    self.superclass(),
+    sel_register(cstring(sel)),
+    object_or_none(arg),
+  )
+}
+
+///|
+pub fn ClassDecl::call_super_d2(
+  self : ClassDecl,
+  me : Object,
+  sel : String,
+) -> (Double, Double) {
+  msg_send_super_d2_tuple(me, self.superclass(), sel_register(cstring(sel)))
+}
+
+///|
+pub fn ClassDecl::call_super_d2_id(
+  self : ClassDecl,
+  me : Object,
+  sel : String,
+  arg : Object?,
+) -> (Double, Double) {
+  msg_send_super_d2_id_tuple(
+    me,
+    self.superclass(),
+    sel_register(cstring(sel)),
+    object_or_none(arg),
+  )
+}
+
+///|
+pub fn ClassDecl::call_super_d4(
+  self : ClassDecl,
+  me : Object,
+  sel : String,
+) -> (Double, Double, Double, Double) {
+  msg_send_super_d4_tuple(me, self.superclass(), sel_register(cstring(sel)))
+}
+
+///|
+pub fn ClassDecl::call_super_d4_id(
+  self : ClassDecl,
+  me : Object,
+  sel : String,
+  arg : Object?,
+) -> (Double, Double, Double, Double) {
+  msg_send_super_d4_id_tuple(
+    me,
+    self.superclass(),
+    sel_register(cstring(sel)),
+    object_or_none(arg),
+  )
+}
+
+///|
+pub fn ClassDecl::call_super_q2(
+  self : ClassDecl,
+  me : Object,
+  sel : String,
+) -> (Int64, Int64) {
+  msg_send_super_q2_tuple(me, self.superclass(), sel_register(cstring(sel)))
+}
+
+///|
+pub fn ClassDecl::call_super_q2_id(
+  self : ClassDecl,
+  me : Object,
+  sel : String,
+  arg : Object?,
+) -> (Int64, Int64) {
+  msg_send_super_q2_id_tuple(
+    me,
+    self.superclass(),
+    sel_register(cstring(sel)),
+    object_or_none(arg),
+  )
+}
+
 ///|
 #borrow(obj, host)
 extern "C" fn objc2_class_attach_host(obj : Object, host : ClassHost) -> Bool = "objc2_class_attach_host"
@@ -154,9 +781,10 @@ extern "C" fn objc2_class_attach_host(obj : Object, host : ClassHost) -> Bool = 
 ///|
 /// Like `instance`, with a custom initializer: `init` gets the `+alloc`ed
 /// object and returns the initialized one (`initWithFrame:`, `initWithNibName:bundle:`
-/// through the generated `init_*` wrappers). The methods are attached after
-/// `init` returns, so overrides the initializer itself calls run the
-/// superclass behaviour.
+/// through the generated `init_*` wrappers). The methods host is attached to
+/// the allocated instance before `init` runs so overridden methods invoked
+/// during initialization already dispatch to MoonBit (and re-attached if
+/// `init` returns a distinct replacement object).
 ///
 /// ```moonbit
 /// let view = @AppKit.NSView::subclass("MyView")
@@ -177,15 +805,21 @@ pub fn ClassDecl::instance_with(
     Some(o) => o
     None => return None
   }
+  let host = match self.factory {
+    Some(f) => f(allocated).host()
+    None => self.methods.host()
+  }
+  bind_class_imps()
+  ignore(objc2_class_attach_host(allocated, host))
   match init(allocated) {
     None => None
     Some(obj) => {
-      bind_class_imps()
-      ignore(objc2_class_attach_host(obj, self.methods.host()))
+      ignore(objc2_class_attach_host(obj, host))
       Some(obj)
     }
   }
 }
+
 ///|
 /// Add an app-defined target-action method `name` (`"refresh:"`,
 /// `- (void)refresh:(id)sender`), the one shape the SDK cannot describe:

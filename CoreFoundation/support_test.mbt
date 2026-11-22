@@ -62,7 +62,7 @@ fn port_number(ty : Int64, raw : Bytes) -> @Objc2Runtime.CFRetained[@CoreFoundat
     @CoreFoundation.cf_number_create(
       @CoreFoundation.cf_null(),
       ty,
-      @Objc2Runtime.cftype_from_ptr(p),
+      p,
     ),
     "CFNumber")
   buf.release_now()
