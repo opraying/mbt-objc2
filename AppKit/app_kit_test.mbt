@@ -954,3 +954,190 @@ test "NSView::begin_file_drag validation and windowless rejection" {
   assert_false(view.begin_file_drag([], ev))
   assert_false(view.begin_file_drag(["relative/path.txt", "https://example.com/a"], ev))
 }
+
+///|
+test "Wave 15: cursor extensions, local event monitor, mouse tracking, and file_drop_events" {
+  ignore(@AppKit.ns_app())
+
+  // Cursor helpers
+  let inv = @AppKit.NSCursor::invisible()
+  assert_true(inv == @AppKit.NSCursor::invisible())
+  ignore(@AppKit.NSCursor::zoom_in())
+  ignore(@AppKit.NSCursor::zoom_out())
+  ignore(@AppKit.NSCursor::frame_resize_nwse())
+  ignore(@AppKit.NSCursor::frame_resize_nesw())
+
+  // Local event monitor Subscription
+  let mon_sub = @AppKit.NSEvent::on_local_events(
+    @AppKit.NSEventMask::mouse_moved(),
+    fn(ev) { Some(ev) },
+  )
+  assert_true(mon_sub.is_active())
+  mon_sub.cancel()
+  assert_false(mon_sub.is_active())
+  mon_sub.cancel()
+
+  // Mouse tracking Subscription
+  let view = @AppKit.NSView::with_frame(
+    @CoreFoundation.CGRect::new(0.0, 0.0, 120.0, 60.0),
+  )
+  let track_sub = view.on_mouse_tracking(
+    on_moved=fn(_) { () },
+    on_entered=fn(_) { () },
+    on_exited=fn(_) { () },
+    on_cursor_update=fn(_) { () },
+  )
+  assert_true(track_sub.is_active())
+  assert_eq(view.tracking_areas().len(), 1)
+  track_sub.cancel()
+  assert_false(track_sub.is_active())
+  assert_eq(view.tracking_areas().len(), 0)
+
+  // File drop lifecycle events (enter, exit, perform, end)
+  let phases : Array[String] = []
+  let drop_sub = view.on_file_drop_events(
+    on_entered=fn(paths, _pt) {
+      phases.push("enter:" + paths[0])
+      true
+    },
+    on_exited=fn() { phases.push("exit") },
+    on_perform=fn(paths, _pt) {
+      phases.push("perform:" + paths[0])
+      true
+    },
+    on_ended=fn() { phases.push("end") },
+  )
+  let drop_view = need(view.subviews()[0], "drop_view")
+  let ptype = @AppKit.ns_pasteboard_type_file_url().unwrap_or(
+    "public.file-url",
+  )
+  let pb = @AppKit.NSPasteboard::pasteboard_with_unique_name()
+  defer pb.release_globally()
+  ignore(pb.clear_contents())
+  assert_true(pb.set_string("file:///tmp/objc2-w15-drop.txt", for_type=ptype))
+
+  let drag_info_obj = need(
+    @Objc2Runtime.ClassDecl::new(
+      "Obc2TestDraggingInfoW15_\{@Objc2Runtime.image_id()}",
+    )
+    .conform("NSDraggingInfo")
+    |> @AppKit.NSDraggingInfo::on_dragging_pasteboard(fn(_me) { Some(pb) })
+    |> @AppKit.NSDraggingInfo::on_dragging_location(fn(_me) {
+      @CoreFoundation.CGPoint::new(10.0, 20.0)
+    })
+    |> @AppKit.NSDraggingInfo::on_dragging_source_operation_mask(fn(_me) {
+      @AppKit.NSDragOperation::copy()
+    })
+    |> @Objc2Runtime.ClassDecl::instance(),
+    "drag_info_w15",
+  )
+  let drag_info = @AppKit.NSDraggingInfo::from_object(drag_info_obj)
+  let dest = drop_view.as_nsdraggingdestination()
+  assert_false(dest.wants_periodic_dragging_updates())
+  assert_eq(dest.dragging_entered(drag_info), @AppKit.NSDragOperation::copy())
+  dest.dragging_exited()
+  assert_true(dest.perform_drag_operation(drag_info))
+  dest.dragging_ended(drag_info)
+  assert_eq(
+    phases,
+    [
+      "enter:/tmp/objc2-w15-drop.txt",
+      "exit",
+      "perform:/tmp/objc2-w15-drop.txt",
+      "end",
+    ],
+  )
+  drop_sub.cancel()
+}
+
+///|
+test "Wave 15: panels config, passthrough vibrancy/glass, and NSWindow titlebar/safe area" {
+  ignore(@AppKit.ns_app())
+  assert_eq(@AppKit.NS_MODAL_RESPONSE_CANCEL, 0L)
+  assert_eq(@AppKit.NS_MODAL_RESPONSE_OK, 1L)
+
+  let open_panel = need(
+    @AppKit.NSOpenPanel::new_configured(
+      title="Open Test",
+      extensions=["png", "txt"],
+      can_choose_files=true,
+      can_choose_directories=true,
+      allows_multiple_selection=true,
+    ),
+    "open_panel",
+  )
+  assert_true(open_panel.can_choose_files())
+  assert_true(open_panel.can_choose_directories())
+  assert_true(open_panel.allows_multiple_selection())
+  let _open_present = fn(
+    p : @AppKit.NSOpenPanel,
+    w : @AppKit.NSWindow?,
+    cb : (Array[@Foundation.NSURL]) -> Unit,
+  ) {
+    p.present(window?=w, cb)
+  }
+  let _open_async : async (@AppKit.NSOpenPanel, @AppKit.NSWindow?) -> Array[
+    @Foundation.NSURL,
+  ] raise @Objc2Runtime.CocoaError = (p, w) => { p.pick_urls_async(window?=w) }
+  ignore(_open_present)
+  ignore(_open_async)
+
+  let save_panel = need(
+    @AppKit.NSSavePanel::new_configured(
+      title="Save Test",
+      default_name="out.png",
+      extensions=["png"],
+    ),
+    "save_panel",
+  )
+  assert_eq(save_panel.name_field_string_value(), "out.png")
+  let _save_present = fn(
+    p : @AppKit.NSSavePanel,
+    w : @AppKit.NSWindow?,
+    cb : (@Foundation.NSURL?) -> Unit,
+  ) {
+    p.present(window?=w, cb)
+  }
+  let _save_async : async (@AppKit.NSSavePanel, @AppKit.NSWindow?) -> @Foundation.NSURL? raise @Objc2Runtime.CocoaError = (
+    p,
+    w,
+  ) => {
+    p.pick_url_async(window?=w)
+  }
+  ignore(_save_present)
+  ignore(_save_async)
+
+  // Passthrough view & vibrancy / glass fallback
+  let frame = @CoreFoundation.CGRect::new(0.0, 0.0, 200.0, 120.0)
+  let pt = @AppKit.NSView::new_passthrough(frame)
+  assert_true(pt.hit_test(@CoreFoundation.CGPoint::new(10.0, 10.0)) is None)
+
+  let vev = @AppKit.make_visual_effect_view(frame, passthrough_hit_test=true)
+  assert_true(vev.hit_test(@CoreFoundation.CGPoint::new(10.0, 10.0)) is None)
+
+  let (glass_or_vev, _used_glass) = @AppKit.make_glass_or_visual_effect_view(
+    frame,
+    clear_glass=true,
+    corner_radius=12.0,
+    passthrough_hit_test=true,
+  )
+  assert_true(
+    glass_or_vev.hit_test(@CoreFoundation.CGPoint::new(10.0, 10.0)) is None,
+  )
+
+  // Window titlebar & safe area
+  let mask = @AppKit.NSWindowStyleMask::titled() |
+    @AppKit.NSWindowStyleMask::closable() |
+    @AppKit.NSWindowStyleMask::resizable()
+  let win = @AppKit.NSWindow::buffered_rect(
+    @CoreFoundation.CGRect::new(0.0, 0.0, 320.0, 240.0),
+    mask,
+  )
+  win.set_titlebar_style(transparent=true, hide_title=true)
+  assert_true(win.titlebar_appears_transparent())
+  assert_eq(win.title_visibility(), @AppKit.NSWindowTitleVisibility::hidden())
+  let insets = win.effective_safe_area_insets()
+  assert_true(insets.left > 0.0)
+  win.set_titlebar_style(transparent=false)
+  assert_false(win.titlebar_appears_transparent())
+}

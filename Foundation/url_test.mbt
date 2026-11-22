@@ -189,3 +189,35 @@ test "all_async 8 concurrent data_from_url_async + NSOperationQueue barrier" {
     assert_eq(counter.val, 4)
   })
 }
+
+///|
+test "NSURL resource_value, is_directory, file_size, and bookmark roundtrip" {
+  let fm = @Foundation.NSFileManager::default()
+  let path = "/tmp/objc2_w15_bookmark_test.txt"
+  let payload = b"Wave15 bookmark test"
+  assert_true(@Foundation.NSData::from_bytes(payload).write_to_file(path))
+  defer (fm.remove_item_at_path(path) catch { _ => () })
+
+  let file_url = @Foundation.NSURL::file_path(path)
+  assert_false(file_url.is_directory())
+  assert_eq(file_url.file_size(), Some(payload.length().to_int64()))
+
+  let dir_url = @Foundation.NSURL::dir_path("/private/tmp")
+  assert_true(dir_url.is_directory())
+
+  let bm = file_url.create_bookmark_data()
+  assert_true(bm.length() > 0)
+  let (resolved, stale) = need(
+    @Foundation.NSURL::resolve_bookmark_data(bm),
+    "resolve_bookmark_data",
+  )
+  assert_false(stale)
+  assert_true(
+    resolved.path_str().unwrap_or("").has_suffix("objc2_w15_bookmark_test.txt"),
+  )
+  let scoped_size = resolved.with_security_scoped_access(fn(u) { u.file_size() })
+  assert_eq(scoped_size, Some(payload.length().to_int64()))
+
+  // Empty / invalid bookmark bytes
+  assert_true(@Foundation.NSURL::resolve_bookmark_data(b"") is None)
+}

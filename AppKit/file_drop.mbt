@@ -45,46 +45,60 @@ fn extract_local_file_paths(info : NSDraggingInfo) -> Array[String] {
 }
 
 ///|
-/// Register `self` as a local file-drop destination (`NSPasteboardTypeFileURL`),
-/// invoking `handler(paths, local_point)` when local files are dropped.
-///
-/// Installs a bounds-tracking `NSView` subclass (`Obc2AppKitFileDropView_<image_id>`)
-/// implementing `NSDraggingDestination` underneath existing subviews and returns
-/// a `Subscription` whose `cancel()` unregisters dragged types and removes the
-/// drop target view.
-pub fn NSView::on_file_drop(
-  self : NSView,
-  handler : (Array[String], @CoreFoundation.CGPoint) -> Bool,
+fn install_file_drop_view(
+  host : NSView,
+  on_entered : (Array[String], @CoreFoundation.CGPoint) -> Bool,
+  on_updated : (Array[String], @CoreFoundation.CGPoint) -> Bool,
+  on_exited : () -> Unit,
+  on_perform : (Array[String], @CoreFoundation.CGPoint) -> Bool,
+  on_ended : () -> Unit,
 ) -> @Objc2Runtime.Subscription {
   let active = Ref(true)
   let copy_op = NSDragOperation::copy()
   let none_op = NSDragOperation::none()
+  let local_pt = fn(me : NSDraggingDestination, info : NSDraggingInfo) {
+    NSView::from_object(me.as_object()).convert_point_from_view(
+      info.dragging_location(),
+    )
+  }
   let decl = NSView::subclass(
       "Obc2AppKitFileDropView_\{@Objc2Runtime.image_id()}",
     )
     .conform("NSDraggingDestination")
-    |> NSDraggingDestination::on_dragging_entered(fn(_me, info) {
+    |> NSDraggingDestination::on_wants_periodic_dragging_updates(fn(_me) {
+      false
+    })
+    |> NSDraggingDestination::on_dragging_entered(fn(me, info) {
       if !active.val {
         return none_op
       }
       let mask = info.dragging_source_operation_mask()
+      let paths = extract_local_file_paths(info)
       if (mask & copy_op) != none_op &&
-        extract_local_file_paths(info).length() > 0 {
+        paths.length() > 0 &&
+        on_entered(paths, local_pt(me, info)) {
         copy_op
       } else {
         none_op
       }
     })
-    |> NSDraggingDestination::on_dragging_updated(fn(_me, info) {
+    |> NSDraggingDestination::on_dragging_updated(fn(me, info) {
       if !active.val {
         return none_op
       }
       let mask = info.dragging_source_operation_mask()
+      let paths = extract_local_file_paths(info)
       if (mask & copy_op) != none_op &&
-        extract_local_file_paths(info).length() > 0 {
+        paths.length() > 0 &&
+        on_updated(paths, local_pt(me, info)) {
         copy_op
       } else {
         none_op
+      }
+    })
+    |> NSDraggingDestination::on_dragging_exited(fn(_me, _info) {
+      if active.val {
+        on_exited()
       }
     })
     |> NSDraggingDestination::on_prepare_for_drag_operation(fn(_me, info) {
@@ -98,11 +112,14 @@ pub fn NSView::on_file_drop(
       if paths.is_empty() {
         return false
       }
-      let view = NSView::from_object(me.as_object())
-      let local_pt = view.convert_point_from_view(info.dragging_location())
-      handler(paths, local_pt)
+      on_perform(paths, local_pt(me, info))
     })
-  let bounds = self.bounds()
+    |> NSDraggingDestination::on_dragging_ended(fn(_me, _info) {
+      if active.val {
+        on_ended()
+      }
+    })
+  let bounds = host.bounds()
   let drop_obj = decl.instance_with(fn(o) {
     Some(NSView::from_object(o).init_with_frame(bounds).as_object())
   })
@@ -119,7 +136,7 @@ pub fn NSView::on_file_drop(
           @Foundation.NSString::of(file_url_pasteboard_type()),
         ]),
       )
-      self.add_subview_positioned(drop_view, NSWindowOrderingMode::below())
+      host.add_subview_positioned(drop_view, NSWindowOrderingMode::below())
       let weak_drop = @Objc2Runtime.WeakRef::new(drop_view)
       @Objc2Runtime.Subscription::with_active(
         fn() {
@@ -138,6 +155,48 @@ pub fn NSView::on_file_drop(
       )
     }
   }
+}
+
+///|
+/// Register `self` as a local file-drop destination (`NSPasteboardTypeFileURL`),
+/// invoking `handler(paths, local_point)` when local files are dropped.
+///
+/// Installs a bounds-tracking `NSView` subclass (`Obc2AppKitFileDropView_<image_id>`)
+/// implementing `NSDraggingDestination` underneath existing subviews and returns
+/// a `Subscription` whose `cancel()` unregisters dragged types and removes the
+/// drop target view.
+pub fn NSView::on_file_drop(
+  self : NSView,
+  handler : (Array[String], @CoreFoundation.CGPoint) -> Bool,
+) -> @Objc2Runtime.Subscription {
+  install_file_drop_view(
+    self,
+    fn(_paths, _pt) { true },
+    fn(_paths, _pt) { true },
+    fn() { () },
+    handler,
+    fn() { () },
+  )
+}
+
+///|
+/// Register `self` as a local file-drop destination with full drag lifecycle
+/// callbacks (`on_entered`, `on_updated`, `on_exited`, `on_perform`, `on_ended`).
+pub fn NSView::on_file_drop_events(
+  self : NSView,
+  on_entered? : (Array[String], @CoreFoundation.CGPoint) -> Bool = fn(_p, _pt) {
+    true
+  },
+  on_updated? : (Array[String], @CoreFoundation.CGPoint) -> Bool = fn(_p, _pt) {
+    true
+  },
+  on_exited? : () -> Unit = fn() { () },
+  on_perform~ : (Array[String], @CoreFoundation.CGPoint) -> Bool,
+  on_ended? : () -> Unit = fn() { () },
+) -> @Objc2Runtime.Subscription {
+  install_file_drop_view(
+    self, on_entered, on_updated, on_exited, on_perform, on_ended,
+  )
 }
 
 ///|

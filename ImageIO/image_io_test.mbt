@@ -179,3 +179,33 @@ test "in-memory PNG decode properties and CGImageDestination PNG/TIFF round-trip
   src.release()
   cf_data.release()
 }
+
+///|
+test "cg_image_source_create_thumbnail, decode_rgba, orientation, and frame_delay_ms" {
+  let (w, h, rgba) = need(
+    @ImageIO.cg_image_source_decode_rgba(png_1x1(), max_side=64),
+    "decode_rgba",
+  )
+  assert_eq(w, 1)
+  assert_eq(h, 1)
+  assert_eq(rgba.length(), 4)
+
+  let src = need(@ImageIO.cg_image_source_from_bytes(png_1x1()), "src")
+  assert_eq(@ImageIO.cg_image_source_orientation_at(src.raw(), 0UL), 1)
+  assert_eq(
+    @ImageIO.cg_image_source_oriented_dimensions_at(src.raw(), 0UL),
+    Some((1L, 1L)),
+  )
+  assert_eq(@ImageIO.cg_image_source_frame_delay_ms_at(src.raw(), 0UL), 100)
+
+  let thumb = need(
+    @ImageIO.cg_image_source_create_thumbnail(src.raw(), 0UL, 32),
+    "thumbnail",
+  )
+  assert_eq(@CoreGraphics.cg_image_get_width(Some(thumb.raw())), 1UL)
+  thumb.release()
+  src.release()
+
+  assert_true(@ImageIO.cg_image_source_decode_rgba(b"") is None)
+  assert_true(@ImageIO.cg_image_source_decode_rgba(b"not-an-image") is None)
+}

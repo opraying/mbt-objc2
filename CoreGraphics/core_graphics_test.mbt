@@ -625,3 +625,39 @@ test "CGDataProvider::with_bytes and CGImage::create_rgba8" {
   assert_true(@CoreGraphics.CGImage::create_rgba8(2, 2, b"\x00\x01") is None)
   assert_true(@CoreGraphics.CGImage::create_rgba8(2, 2, rgba, bytes_per_row=4) is None)
 }
+
+///|
+test "CGImage::to_rgba_bytes straight, premultiplied, and sized extraction" {
+  // 2x1 straight RGBA8: solid red + semi-transparent green (a=128)
+  let straight = b"\xFF\x00\x00\xFF\x00\xFE\x00\x80"
+  let img_straight = need(
+    @CoreGraphics.CGImage::create_rgba8(2, 1, straight, premultiplied=false),
+    "create straight rgba8",
+  )
+  let (w1, h1, out_straight) = need(
+    img_straight.raw().to_rgba_bytes(premultiplied=false, srgb=false),
+    "to_rgba_bytes straight",
+  )
+  assert_eq(w1, 2)
+  assert_eq(h1, 1)
+  assert_eq(out_straight, straight)
+
+  // Premultiplied output from straight input: G should be ~128 (0x80)
+  let (_, _, out_premul) = need(
+    img_straight.raw().to_rgba_bytes(premultiplied=true, srgb=false),
+    "to_rgba_bytes premultiplied",
+  )
+  assert_eq(out_premul[0].to_int(), 255)
+  assert_eq(out_premul[3].to_int(), 255)
+  assert_true(out_premul[5].to_int() >= 126 && out_premul[5].to_int() <= 130)
+  assert_eq(out_premul[7].to_int(), 128)
+
+  // Resized extraction
+  let scaled = need(
+    img_straight.raw().to_rgba_bytes_sized(4, 2, premultiplied=false, srgb=false),
+    "to_rgba_bytes_sized",
+  )
+  assert_eq(scaled.length(), 4 * 2 * 4)
+  assert_true(img_straight.raw().to_rgba_bytes_sized(0, 2) is None)
+  img_straight.release()
+}

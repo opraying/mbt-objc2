@@ -376,3 +376,58 @@ pub fn cg_event_tap_create_with_handler(
   Some((port, sub))
 }
 
+///|
+#borrow(image)
+extern "C" fn objc2_cg_image_to_rgba_bytes(
+  image : CGImage,
+  target_w : Int,
+  target_h : Int,
+  premultiplied : Bool,
+  use_srgb : Bool,
+) -> Bytes = "objc2_cg_image_to_rgba_bytes"
+
+///|
+/// Extract tight-row 8-bpc RGBA (`[R, G, B, A]`) pixel bytes from `self`,
+/// returning `(width, height, rgba_bytes)` or `None` if dimensions are empty or
+/// invalid.
+///
+/// Defaults to straight alpha (`premultiplied = false`) in sRGB (`srgb = true`).
+pub fn CGImage::to_rgba_bytes(
+  self : CGImage,
+  premultiplied? : Bool = false,
+  srgb? : Bool = true,
+) -> (Int, Int, Bytes)? {
+  let w = cg_image_get_width(Some(self)).to_int()
+  let h = cg_image_get_height(Some(self)).to_int()
+  if w <= 0 || h <= 0 {
+    return None
+  }
+  let bytes = objc2_cg_image_to_rgba_bytes(self, w, h, premultiplied, srgb)
+  if bytes.length() != w * h * 4 {
+    return None
+  }
+  Some((w, h, bytes))
+}
+
+///|
+/// Render `self` into tight-row 8-bpc RGBA (`[R, G, B, A]`) pixel bytes at
+/// explicit `(width, height)` dimensions.
+pub fn CGImage::to_rgba_bytes_sized(
+  self : CGImage,
+  width : Int,
+  height : Int,
+  premultiplied? : Bool = false,
+  srgb? : Bool = true,
+) -> Bytes? {
+  if width <= 0 || height <= 0 {
+    return None
+  }
+  let bytes = objc2_cg_image_to_rgba_bytes(
+    self, width, height, premultiplied, srgb,
+  )
+  if bytes.length() != width * height * 4 {
+    return None
+  }
+  Some(bytes)
+}
+
