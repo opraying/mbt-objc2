@@ -215,23 +215,9 @@ pub fn nw_path_monitor() -> Object? {
 pub fn nw_path_monitor_for_interface(interface_type : Int) -> Object? {
   nw_path_monitor_create_with_type(interface_type).map(fn(o) { o.as_object() })
 }
-///|
-extern "C" fn objc2_nw_cover_main_queue() -> NullableObject = "objc2_nw_cover_main_queue"
 
 ///|
 extern "C" fn objc2_nw_cover_context(which : Int) -> NullableObject = "objc2_nw_cover_context"
-
-///|
-#borrow(bytes)
-extern "C" fn objc2_nw_cover_data_create(bytes : Bytes) -> NullableObject = "objc2_nw_cover_data_create"
-
-///|
-#borrow(data)
-extern "C" fn objc2_nw_cover_data_size(data : Object) -> Int = "objc2_nw_cover_data_size"
-
-///|
-#borrow(data, out)
-extern "C" fn objc2_nw_cover_data_copy(data : Object, out : FixedArray[Byte]) -> Unit = "objc2_nw_cover_data_copy"
 
 ///|
 /// The main dispatch queue, for `set_queue`: the typed handlers
@@ -239,8 +225,8 @@ extern "C" fn objc2_nw_cover_data_copy(data : Object, out : FixedArray[Byte]) ->
 /// on the main thread while it runs its loop (`NSApplication::run`,
 /// `@Objc2Runtime.pump_main_run_loop_ms`). MoonBit closures must not run on
 /// a background queue.
-pub fn main_queue() -> Object {
-  @Objc2Runtime.adopt_object(objc2_nw_cover_main_queue()).unwrap()
+pub fn main_queue() -> @Dispatch.DispatchQueue {
+  @Dispatch.DispatchQueue::main()
 }
 
 ///|
@@ -264,19 +250,13 @@ pub fn NWContentContext::default_stream() -> NWContentContext {
 ///|
 /// A `dispatch_data_t` holding a copy of `bytes` (the `content` of
 /// `NWConnection::send`).
-pub fn nw_data_of_bytes(bytes : Bytes) -> Object {
-  @Objc2Runtime.adopt_object(objc2_nw_cover_data_create(bytes)).unwrap()
+pub fn nw_data_of_bytes(bytes : Bytes) -> @Dispatch.DispatchData {
+  @Dispatch.DispatchData::of_bytes(bytes)
 }
 
 ///|
 /// The bytes of a `dispatch_data_t` (the `content` of an
 /// `NWConnection::receive` completion).
-pub fn nw_data_to_bytes(data : Object) -> Bytes {
-  let n = objc2_nw_cover_data_size(data)
-  if n <= 0 {
-    return b""
-  }
-  let buf = FixedArray::make(n, b'\x00')
-  objc2_nw_cover_data_copy(data, buf)
-  Bytes::from_array(buf[:])
+pub fn nw_data_to_bytes(data : @Dispatch.DispatchData) -> Bytes {
+  data.to_bytes()
 }

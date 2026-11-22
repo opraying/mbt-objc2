@@ -528,7 +528,7 @@ fn make_controller(demo : Demo) -> @Foundation.NSObject {
     ) {
       names.length().to_int64()
     })
-    |> @AppKit.NSTableViewDelegate::on_view_for_table_column_row(fn(
+    |> @AppKit.NSTableViewDelegate::on_view_for_table_column(fn(
       me,
       table,
       column,

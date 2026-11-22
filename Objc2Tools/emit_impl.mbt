@@ -212,6 +212,7 @@ fn emit_impl_hook(
 fn emit_subclass_fn(owner : String) -> String {
   "///|\n/// Declare a MoonBit subclass of `\{owner}` named `name`; add overrides with\n/// `\{owner}::on_*` (and protocol `on_*`), then `instance()`.\npub fn \{owner}::subclass(name : String) -> @Objc2Runtime.ClassDecl {\n  @Objc2Runtime.ClassDecl::deriving(name, \{owner}::static_class())\n}"
 }
+
 ///|
 /// `@protocol` IR: no superclass and not a root class.
 fn is_protocol_ir(cls : ClassIr, config : TranslationConfig) -> Bool {
@@ -253,16 +254,38 @@ fn impl_hook_chunks(
   for item in pending {
     long_names.set(item.1, true)
   }
+  // Shorter still: the fewest leading selector pieces (after the sender)
+  // that no other hook of this owner shares, Swift-style
+  // (`tableView:willDisplayCell:forRowAtIndexPath:` → `will_display_cell`,
+  // `URLSession:task:didSendBodyData:…` → `task_did_send_body_data`).
+  let prefixes = pending.map(fn(item) { impl_piece_prefixes(item.0) })
+  let prefix_count : Map[String, Int] = Map([])
+  for ps in prefixes {
+    for p in ps {
+      prefix_count.set(p, prefix_count.get(p).unwrap_or(0) + 1)
+    }
+  }
   for i, item in pending {
     let (meth, long) = item
     let s = shorts[i]
-    let name = if s != long &&
+    let short = if s != long &&
       short_count.get(s) == Some(1) &&
       !long_names.contains(s) &&
       !used_meth.contains("on_\{s}") {
       s
     } else {
       long
+    }
+    let pick = prefixes[i].iter().find_first(fn(p) {
+      p.length() < short.length() &&
+      prefix_count.get(p) == Some(1) &&
+      short_count.get(p) is None &&
+      !long_names.contains(p) &&
+      !used_meth.contains("on_\{p}")
+    })
+    let name = match pick {
+      Some(p) => p
+      None => short
     }
     let hook = "on_\{name}"
     if used_meth.contains(hook) {
@@ -278,6 +301,7 @@ fn impl_hook_chunks(
   }
   out
 }
+
 ///|
 /// First segment of an IR encode (Block encodes carry their signature after
 /// a tab), type qualifiers dropped.
@@ -549,6 +573,59 @@ fn emit_inv_hook(
   lines.push("}")
   Some(lines.join("\n"))
 }
+
+///|
+/// Leading selector-piece names of a hook, shortest first, after the sender
+/// piece `impl_short_name` drops: `URLSession:task:didSendBodyData:x:` →
+/// `[task, task_did_send_body_data, task_did_send_body_data_x]`. Empty for
+/// one-piece selectors (nothing to shorten).
+fn impl_piece_prefixes(meth : MethodIr) -> Array[String] {
+  let pieces : Array[String] = []
+  for p in meth.selector.split(":") {
+    if !p.is_empty() {
+      pieces.push(camel_to_snake(p.to_owned()))
+    }
+  }
+  if impl_drops_sender(meth) && pieces.length() > 0 {
+    pieces.remove(0) |> ignore
+  }
+  let out : Array[String] = []
+  if pieces.length() < 2 {
+    return out
+  }
+  let cur = StringBuilder()
+  for i, p in pieces {
+    if i > 0 {
+      cur.write_char('_')
+    }
+    cur.write_string(p)
+    let s = cur.to_string()
+    if s.is_empty() || (s[0].to_int() >= '0'.to_int() && s[0].to_int() <= '9'.to_int()) {
+      continue
+    }
+    out.push(mbt_safe_ident(s))
+  }
+  out
+}
+
+///|
+/// The first selector piece names the first argument's class (a delegate's
+/// sender: `tableView:` with a `UITableView *`).
+fn impl_drops_sender(meth : MethodIr) -> Bool {
+  let first_seg = match meth.selector.split(":").next() {
+    Some(s) => s.to_owned()
+    None => ""
+  }
+  if meth.args.length() < 2 || first_seg.length() < 4 {
+    return false
+  }
+  let cls = match meth.args[0].ty.spelling.split(" ").next() {
+    Some(c) if inv_encode(meth.args[0].ty.encode) == "@" => c.to_owned()
+    _ => ""
+  }
+  cls != "" && cls.to_lower().has_suffix(first_seg.to_lower())
+}
+
 ///|
 /// Delegate-callback short name: drop the leading sender segment when it
 /// names the first argument's class (`tableView:numberOfRowsInSection:` with

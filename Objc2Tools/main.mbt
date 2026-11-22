@@ -345,6 +345,9 @@ fn translate_sdk_unit(
   for k, v in owners {
     cfg.add_external(k, v)
   }
+  if pkg_has_moon_pkg("Dispatch") {
+    add_dispatch_externals(cfg, pkg)
+  }
   let framework = match cfg.unit.get("framework") {
     Some(f) => f
     None => pkg

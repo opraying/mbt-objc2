@@ -217,6 +217,15 @@ pub impl Show for DispatchQueue with output(self, logger) {
 pub extend DispatchQueue with Show::{ output, to_string }
 
 ///|
+/// Adopt a `+1` (or autoreleased) `dispatch_queue_t` wrapper; `None` for NULL.
+/// Generated bindings return `dispatch_queue_t` through this.
+pub fn DispatchQueue::adopt(
+  p : @Objc2Runtime.NullableObject,
+) -> DispatchQueue? {
+  @Objc2Runtime.adopt_object(p).map(fn(obj) { { obj, } })
+}
+
+///|
 /// Return the serial main dispatch queue (`dispatch_get_main_queue()`).
 pub fn DispatchQueue::main() -> DispatchQueue {
   match @Objc2Runtime.adopt_object(objc2_dispatch_main_queue_ffi()) {
@@ -402,6 +411,14 @@ pub impl Show for DispatchGroup with output(self, logger) {
 
 ///|
 pub extend DispatchGroup with Show::{ output, to_string }
+
+///|
+/// Adopt a `dispatch_group_t` wrapper; `None` for NULL.
+pub fn DispatchGroup::adopt(
+  p : @Objc2Runtime.NullableObject,
+) -> DispatchGroup? {
+  @Objc2Runtime.adopt_object(p).map(fn(obj) { { obj, } })
+}
 
 ///|
 /// Create a new dispatch group (`dispatch_group_create`).

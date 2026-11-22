@@ -333,3 +333,68 @@ uint64_t objc2_dispatch_source_get_data(void *source) {
   }
   return (uint64_t)dispatch_source_get_data(s);
 }
+
+/* dispatch_data_t <-> MoonBit bytes (DispatchData). */
+MOONBIT_FFI_EXPORT
+void *objc2_dispatch_data_create(moonbit_bytes_t bytes) {
+  int32_t n = bytes != NULL ? (int32_t)Moonbit_array_length(bytes) : 0;
+  /* DISPATCH_DATA_DESTRUCTOR_DEFAULT copies the buffer. */
+  dispatch_data_t d = dispatch_data_create(n > 0 ? bytes : NULL, (size_t)n,
+                                           NULL,
+                                           DISPATCH_DATA_DESTRUCTOR_DEFAULT);
+  return objc2_wrap_returned((id)d, OBJC2_FAMILY_ALLOC);
+}
+
+MOONBIT_FFI_EXPORT
+void *objc2_dispatch_data_empty(void) {
+  return objc2_wrap_returned((id)dispatch_data_empty, OBJC2_FAMILY_OTHER);
+}
+
+MOONBIT_FFI_EXPORT
+int64_t objc2_dispatch_data_size(void *wrapper) {
+  dispatch_data_t d = (dispatch_data_t)objc2_unwrap(wrapper);
+  return d != NULL ? (int64_t)dispatch_data_get_size(d) : 0;
+}
+
+MOONBIT_FFI_EXPORT
+void objc2_dispatch_data_copy(void *wrapper, moonbit_bytes_t out) {
+  dispatch_data_t d = (dispatch_data_t)objc2_unwrap(wrapper);
+  size_t cap = out != NULL ? (size_t)Moonbit_array_length(out) : 0;
+  if (d == NULL || cap == 0) {
+    return;
+  }
+  dispatch_data_apply(d, ^bool(dispatch_data_t region, size_t offset,
+                               const void *buf, size_t size) {
+    (void)region;
+    if (offset >= cap) {
+      return false;
+    }
+    size_t n = offset + size > cap ? cap - offset : size;
+    memcpy(out + offset, buf, n);
+    return true;
+  });
+}
+
+MOONBIT_FFI_EXPORT
+void *objc2_dispatch_data_concat(void *a, void *b) {
+  dispatch_data_t x = (dispatch_data_t)objc2_unwrap(a);
+  dispatch_data_t y = (dispatch_data_t)objc2_unwrap(b);
+  dispatch_data_t d = dispatch_data_create_concat(x, y);
+  return objc2_wrap_returned((id)d, OBJC2_FAMILY_ALLOC);
+}
+
+MOONBIT_FFI_EXPORT
+void *objc2_dispatch_data_subrange(void *a, int64_t offset, int64_t length) {
+  dispatch_data_t x = (dispatch_data_t)objc2_unwrap(a);
+  size_t n = dispatch_data_get_size(x);
+  size_t off = offset < 0 ? 0 : (size_t)offset;
+  if (off > n) {
+    off = n;
+  }
+  size_t len = length < 0 ? 0 : (size_t)length;
+  if (len > n - off) {
+    len = n - off;
+  }
+  dispatch_data_t d = dispatch_data_create_subrange(x, off, len);
+  return objc2_wrap_returned((id)d, OBJC2_FAMILY_ALLOC);
+}

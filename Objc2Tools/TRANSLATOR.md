@@ -328,8 +328,8 @@ Emit does not parse `@?<…>` into per-signature FuncRef types.
   arguments (`dispatch_queue_t`, `nw_*_t`, `sec_*_t`, `id`, Block):
   C `objc2_unwrap`s the GC `Object`/`Block`. Direct bind would pass the
   MoonBit pointer as `id`. Public arg type is `Object` (C ABI cannot
-  take `Object?`; callers use `object_or_none`). A named DispatchQueue
-  type is still optional.
+  take `Object?`; callers use `object_or_none`). libdispatch objects are
+  typed publicly (see "Dispatch handles" below).
   C out-params (`^^`, not `const`, spelling contains `*`): `const void
   **` is an input array. `AliasHandle` (`^^` encode, no `*` in spelling)
   is a Handle typedef, not an out. `CFErrorRef *` / `JSValueRef
@@ -491,9 +491,21 @@ unspecified CF args stay non-optional. Per-field struct-return accessors
 (`cg_path_get_bounding_box_f0`) keep the raw FFI types; the tuple form takes the
 `Option`. C-function `@` args are typed like method args: the class /
 first emitted protocol (`NSString`, `@Metal.MTLDevice`), `T?` when
-`_Nullable` (`None` → NULL); `id` and dispatch / Network objects that
-only resolve to the root class (`NSObject<OS_nw_endpoint> *`) stay
-`Object` (`Object?` when nullable). Non-null `const char *` C-function args
+`_Nullable` (`None` → NULL); `id` and Network objects that only resolve
+to the root class (`NSObject<OS_nw_endpoint> *`) stay `Object` (`Object?`
+when nullable; `nw_*` get typed handles from `add_object_handles`).
+**Dispatch handles** (`dispatch_handle_class`, `EMIT_SCHEMA` 126):
+`dispatch_queue_t` (and `_main_t` / `_global_t` / `_serial_t` /
+`_concurrent_t` / `dispatch_workloop_t`), `dispatch_data_t` and
+`dispatch_group_t`, spelled bare or as `NSObject<OS_dispatch_x> *`, are
+`@Dispatch.DispatchQueue` / `DispatchData` / `DispatchGroup` in every
+framework package (`add_dispatch_externals`; not in `Dispatch` itself or
+`Objc2Runtime`): method and C-function arguments, returns and Block
+arguments (`NSOperationQueue::underlying_queue() -> @Dispatch.DispatchQueue?`,
+`nw_connection_receive` → `(@Dispatch.DispatchData?, …)`). The handles are
+hand-written in `Dispatch` (`from_object` / `as_object` / `adopt`), so the
+import follows from the references. 544 typed positions (521 queue, 23
+data) in 40 packages; no public `Object` queue / data parameter remains. Non-null `const char *` C-function args
 are `String` (converted by `@Objc2Runtime.cstring`: UTF-8 + NUL); nullable
 ones, and C strings in a function that also takes an encoding
 (`CFStringCreateWithCString`, `-initWithCString:encoding:`), stay `Bytes`.
@@ -1132,7 +1144,14 @@ emits one `Owner::on_<name>(decl : @Objc2Runtime.ClassDecl, f : (Owner, …) -> 
   sender piece dropped when it names the first argument's class; trailing
   `completion_handler` / `decision_handler` / `reply_handler` dropped for a
   Block last argument). The long name stays when the short one collides in
-  the owner or with an existing method.
+  the owner or with an existing method. Then (`impl_piece_prefixes`,
+  `EMIT_SCHEMA` 127) the fewest leading selector pieces after the sender
+  that no other hook of the owner shares, Swift-style:
+  `tableView:willDisplayCell:forRowAtIndexPath:` → `on_will_display_cell`,
+  `URLSession:task:didSendBodyData:…` → `on_task_did_send_body_data`,
+  `tableView:viewForTableColumn:row:` → `on_view_for_table_column`;
+  overloads whose every prefix is shared keep their full names. 7369 hooks:
+  mean name 28.7 → 25.8 chars, > 40 chars 1498 → 937, > 60 chars 256 → 89.
 - Coverage: 7405 hooks, 2071 of them invocation-based, 7 `subclass`
   constructors. Tests: `Objc2Runtime/class_decl_test.mbt`,
   `AppKit|Foundation|WebKit|UIKit/class_decl_test.mbt`.

@@ -179,6 +179,45 @@ fn clean_objc_spelling(s : String) -> String {
 }
 
 ///|
+/// libdispatch object typedefs (and their ObjC expansion
+/// `NSObject<OS_dispatch_x> *`) → the hand-written `Dispatch` handle type.
+fn dispatch_handle_class(spelling : String) -> String? {
+  match bare_c_spelling(spelling) {
+    "dispatch_queue_t"
+    | "dispatch_queue_main_t"
+    | "dispatch_queue_global_t"
+    | "dispatch_queue_serial_t"
+    | "dispatch_queue_concurrent_t"
+    | "dispatch_queue_serial_executor_t"
+    | "dispatch_workloop_t" => Some("DispatchQueue")
+    "dispatch_data_t" => Some("DispatchData")
+    "dispatch_group_t" => Some("DispatchGroup")
+    _ => None
+  }
+}
+
+///|
+/// Handle types of the hand-written `Dispatch` package that generated
+/// signatures use for libdispatch objects (`dispatch_handle_class`).
+let dispatch_handle_types : Array[String] = [
+  "DispatchQueue", "DispatchData", "DispatchGroup",
+]
+
+///|
+/// Make the `Dispatch` handles nameable from `pkg` (every framework
+/// package except `Dispatch` itself and the runtime it depends on).
+pub fn add_dispatch_externals(cfg : TranslationConfig, pkg : String) -> Unit {
+  if pkg == "Dispatch" || pkg == "Objc2Runtime" || pkg == "Objc2Encode" {
+    return
+  }
+  for n in dispatch_handle_types {
+    if !cfg.is_external(n) {
+      cfg.add_external(n, "Dispatch")
+    }
+  }
+}
+
+///|
 /// `instancetype` → receiver class. `NSString *` → `NSString` when that
 /// class is emitted here. Bare `id` → configured `root_class` if present.
 fn named_objc_class(
@@ -193,6 +232,12 @@ fn named_objc_class(
   let clean = clean_objc_spelling(ty.spelling)
   if !self_class.is_empty() && spelling_is_instancetype(clean) {
     return Some(self_class)
+  }
+  // `dispatch_queue_t` / `NSObject<OS_dispatch_queue> *` → the Dispatch
+  // package's handle, when this unit can name it (`dispatch_externals`).
+  match dispatch_handle_class(clean) {
+    Some(n) if names.contains(n) => return Some(n)
+    _ => ()
   }
   // `id<MTLDevice>` / `id<NSCopying, MTLTexture>`: the first adopted
   // protocol that is an emitted (or dependency) type.

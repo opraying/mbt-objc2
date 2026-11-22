@@ -1,0 +1,165 @@
+///|
+/// `dispatch_data_t` (`OS_dispatch_data`): an immutable, possibly
+/// discontiguous byte buffer (Network `send` / `receive` content,
+/// `dispatch_io`). GC-retained like any `Object`.
+
+///|
+#borrow(bytes)
+extern "C" fn objc2_dispatch_data_create_ffi(
+  bytes : Bytes,
+) -> @Objc2Runtime.NullableObject = "objc2_dispatch_data_create"
+
+///|
+extern "C" fn objc2_dispatch_data_empty_ffi() -> @Objc2Runtime.NullableObject = "objc2_dispatch_data_empty"
+
+///|
+#borrow(data)
+extern "C" fn objc2_dispatch_data_size_ffi(
+  data : @Objc2Runtime.Object,
+) -> Int64 = "objc2_dispatch_data_size"
+
+///|
+#borrow(data, out)
+extern "C" fn objc2_dispatch_data_copy_ffi(
+  data : @Objc2Runtime.Object,
+  out : FixedArray[Byte],
+) -> Unit = "objc2_dispatch_data_copy"
+
+///|
+#borrow(a, b)
+extern "C" fn objc2_dispatch_data_concat_ffi(
+  a : @Objc2Runtime.Object,
+  b : @Objc2Runtime.Object,
+) -> @Objc2Runtime.NullableObject = "objc2_dispatch_data_concat"
+
+///|
+#borrow(data)
+extern "C" fn objc2_dispatch_data_subrange_ffi(
+  data : @Objc2Runtime.Object,
+  offset : Int64,
+  length : Int64,
+) -> @Objc2Runtime.NullableObject = "objc2_dispatch_data_subrange"
+
+///|
+/// Grand Central Dispatch data (`dispatch_data_t` / `OS_dispatch_data`).
+pub struct DispatchData {
+  priv obj : @Objc2Runtime.Object
+}
+
+///|
+pub impl @Objc2Runtime.ObjCObject for DispatchData with as_object(self) {
+  self.obj
+}
+
+///|
+pub impl @Objc2Runtime.ObjCObject for DispatchData with from_object(obj) {
+  { obj, }
+}
+
+///|
+pub impl @Objc2Runtime.ObjCObject for DispatchData with static_class() {
+  @Objc2Runtime.adopt_class(@Objc2Runtime.class_get(b"OS_dispatch_data"))
+}
+
+///|
+pub extend DispatchData with @Objc2Runtime.ObjCObject::{
+  as_object,
+  from_object,
+  static_class,
+}
+
+///|
+pub impl Eq for DispatchData with equal(self, other) {
+  @Objc2Runtime.object_is_equal(self.obj, other.obj)
+}
+
+///|
+pub extend DispatchData with Eq::{ equal, not_equal }
+
+///|
+pub impl Hash for DispatchData with hash_combine(self, hasher) {
+  hasher.combine_int(@Objc2Runtime.object_hash(self.obj))
+}
+
+///|
+pub extend DispatchData with Hash::{ hash_combine, hash }
+
+///|
+pub impl Show for DispatchData with output(self, logger) {
+  logger.write_string(@Objc2Runtime.object_description_string(self.obj))
+}
+
+///|
+pub extend DispatchData with Show::{ output, to_string }
+
+///|
+/// Adopt a `dispatch_data_t` wrapper; `None` for NULL. Generated
+/// bindings return `dispatch_data_t` through this.
+pub fn DispatchData::adopt(p : @Objc2Runtime.NullableObject) -> DispatchData? {
+  @Objc2Runtime.adopt_object(p).map(fn(obj) { { obj, } })
+}
+
+///|
+/// A `dispatch_data_t` holding a copy of `bytes` (`dispatch_data_create`).
+pub fn DispatchData::of_bytes(bytes : Bytes) -> DispatchData {
+  match @Objc2Runtime.adopt_object(objc2_dispatch_data_create_ffi(bytes)) {
+    Some(obj) => { obj, }
+    None => abort("dispatch_data_create returned nil")
+  }
+}
+
+///|
+/// `dispatch_data_empty`.
+pub fn DispatchData::empty() -> DispatchData {
+  match @Objc2Runtime.adopt_object(objc2_dispatch_data_empty_ffi()) {
+    Some(obj) => { obj, }
+    None => abort("dispatch_data_empty is nil")
+  }
+}
+
+///|
+/// Total size in bytes (`dispatch_data_get_size`).
+pub fn DispatchData::size(self : DispatchData) -> Int64 {
+  objc2_dispatch_data_size_ffi(self.obj)
+}
+
+///|
+/// A copy of all regions as one `Bytes` (`dispatch_data_apply`).
+pub fn DispatchData::to_bytes(self : DispatchData) -> Bytes {
+  let n = objc2_dispatch_data_size_ffi(self.obj).to_int()
+  if n <= 0 {
+    return b""
+  }
+  let buf = FixedArray::make(n, b'\x00')
+  objc2_dispatch_data_copy_ffi(self.obj, buf)
+  Bytes::from_array(buf[:])
+}
+
+///|
+/// `self` followed by `other` without copying (`dispatch_data_create_concat`).
+pub fn DispatchData::concat(
+  self : DispatchData,
+  other : DispatchData,
+) -> DispatchData {
+  match @Objc2Runtime.adopt_object(objc2_dispatch_data_concat_ffi(self.obj, other.obj)) {
+    Some(obj) => { obj, }
+    None => abort("dispatch_data_create_concat returned nil")
+  }
+}
+
+///|
+/// Bytes `[offset, offset + length)` clamped to the data
+/// (`dispatch_data_create_subrange`).
+pub fn DispatchData::subrange(
+  self : DispatchData,
+  offset : Int64,
+  length : Int64,
+) -> DispatchData {
+  match
+    @Objc2Runtime.adopt_object(
+      objc2_dispatch_data_subrange_ffi(self.obj, offset, length),
+    ) {
+    Some(obj) => { obj, }
+    None => abort("dispatch_data_create_subrange returned nil")
+  }
+}

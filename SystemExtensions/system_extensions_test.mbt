@@ -26,13 +26,12 @@ fn macos_only() -> Bool {
 }
 
 ///|
-fn main_dispatch_queue() -> @Foundation.NSObject {
-  need(
-    need(@Foundation.NSOperationQueue::main_queue(), "mainQueue")
-    .as_nsobject()
-    .perform_selector(@Objc2Runtime.sel_register(b"underlyingQueue")),
-    "underlyingQueue",
-  )
+fn main_dispatch_queue() -> @Dispatch.DispatchQueue {
+  // `-[NSOperationQueue underlyingQueue]` is typed now.
+  match need(@Foundation.NSOperationQueue::main_queue(), "mainQueue").underlying_queue() {
+    Some(q) => q
+    None => @Dispatch.DispatchQueue::main()
+  }
 }
 
 ///|

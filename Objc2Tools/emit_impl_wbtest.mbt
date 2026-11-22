@@ -52,3 +52,55 @@ test "impl_add_fn maps fixed shapes and leaves the rest to invocations" {
   assert_eq(impl_add_fn('q', "@"), Some("add_i64_id"))
   assert_eq(impl_add_fn('v', "@@@@@"), None)
 }
+
+///|
+test "hook names: fewest selector pieces no other hook of the owner shares" {
+  let sess = impl_ty("MySession * _Nonnull", "@")
+  let task = impl_ty("MyTask * _Nonnull", "@")
+  let q = impl_ty("NSInteger", "q")
+  let m = fn(sel : String, args : Array[ArgIr]) -> MethodIr {
+    { class_method: false, selector: sel, return_ty: impl_ty("void", "v"), args }
+  }
+  let ir : HeaderIr = {
+    classes: [
+      {
+        name: "MySessionDelegate",
+        super_name: None,
+        framework: "",
+        methods: [
+          m("session:task:didSendBodyData:totalBytesSent:", [
+            { name: "session", ty: sess },
+            { name: "task", ty: task },
+            { name: "sent", ty: q },
+            { name: "total", ty: q },
+          ]),
+          m("session:task:didCompleteWithError:", [
+            { name: "session", ty: sess },
+            { name: "task", ty: task },
+            { name: "error", ty: impl_ty("NSError *", "@") },
+          ]),
+          m("drawPatches:start:", [
+            { name: "n", ty: q },
+            { name: "start", ty: q },
+          ]),
+          m("drawPatches:start:count:", [
+            { name: "n", ty: q },
+            { name: "start", ty: q },
+            { name: "count", ty: q },
+          ]),
+        ],
+      },
+    ],
+    functions: [],
+    constants: [],
+    docs: Map([]),
+  }
+  let out = emit(ir, "sess.generated.m").unwrap().mbt
+  // `task` is shared, the next piece is not.
+  inspect(out.contains("MySessionDelegate::on_task_did_send_body_data("), content="true")
+  inspect(out.contains("MySessionDelegate::on_task_did_complete_with_error("), content="true")
+  // Every prefix of the shorter selector is shared: both keep full names.
+  inspect(out.contains("MySessionDelegate::on_draw_patches_start("), content="true")
+  inspect(out.contains("MySessionDelegate::on_draw_patches_start_count("), content="true")
+  inspect(out.contains("MySessionDelegate::on_draw_patches("), content="false")
+}

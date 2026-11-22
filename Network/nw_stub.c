@@ -558,52 +558,12 @@ void objc2_nw_connection_cancel_sync(void *conn_wrapper) {
     nw_connection_cancel(conn);
   }
 }
-/* Typed-handle covers (`main_queue`, standard content contexts, dispatch
- * data <-> MoonBit bytes). */
-MOONBIT_FFI_EXPORT
-void *objc2_nw_cover_main_queue(void) {
-  return objc2_wrap_returned((void *)dispatch_get_main_queue(), 0);
-}
-
+/* Typed-handle covers: the standard content contexts. (`main_queue` and
+ * dispatch data are `@Dispatch.DispatchQueue` / `DispatchData`.) */
 MOONBIT_FFI_EXPORT
 void *objc2_nw_cover_context(int32_t which) {
   nw_content_context_t c = which == 0   ? NW_CONNECTION_DEFAULT_MESSAGE_CONTEXT
                            : which == 1 ? NW_CONNECTION_FINAL_MESSAGE_CONTEXT
                                         : NW_CONNECTION_DEFAULT_STREAM_CONTEXT;
   return objc2_wrap_returned((void *)c, 0);
-}
-
-MOONBIT_FFI_EXPORT
-void *objc2_nw_cover_data_create(moonbit_bytes_t bytes) {
-  int32_t n = bytes ? (int32_t)Moonbit_array_length(bytes) : 0;
-  /* DISPATCH_DATA_DESTRUCTOR_DEFAULT copies the buffer. */
-  dispatch_data_t d = dispatch_data_create(n > 0 ? bytes : NULL, (size_t)n,
-                                           NULL,
-                                           DISPATCH_DATA_DESTRUCTOR_DEFAULT);
-  return objc2_wrap_returned((void *)d, NW_STUB_FAMILY_NEW);
-}
-
-MOONBIT_FFI_EXPORT
-int32_t objc2_nw_cover_data_size(void *wrapper) {
-  dispatch_data_t d = (dispatch_data_t)objc2_unwrap(wrapper);
-  return d ? (int32_t)dispatch_data_get_size(d) : 0;
-}
-
-MOONBIT_FFI_EXPORT
-void objc2_nw_cover_data_copy(void *wrapper, moonbit_bytes_t out) {
-  dispatch_data_t d = (dispatch_data_t)objc2_unwrap(wrapper);
-  size_t cap = out ? (size_t)Moonbit_array_length(out) : 0;
-  if (d == NULL || cap == 0) {
-    return;
-  }
-  dispatch_data_apply(d, ^bool(dispatch_data_t region, size_t offset,
-                               const void *buf, size_t size) {
-    (void)region;
-    if (offset >= cap) {
-      return false;
-    }
-    size_t n = offset + size > cap ? cap - offset : size;
-    memcpy(out + offset, buf, n);
-    return true;
-  });
 }

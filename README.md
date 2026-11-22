@@ -51,6 +51,11 @@ moon run examples/hello --target native
   `conn.send(Some(data), NWContentContext::default_message(), true, fn(err) { … })`,
   `listener.set_new_connection_handler(fn(c : NWConnection) { … })`; the
   `Object`-typed `nw_*` functions stay.
+- libdispatch objects are typed everywhere: `dispatch_queue_t` is
+  `@Dispatch.DispatchQueue`, `dispatch_data_t` `@Dispatch.DispatchData`
+  (`DispatchData::of_bytes(b)`, `d.to_bytes()`), `dispatch_group_t`
+  `@Dispatch.DispatchGroup`: `op_queue.underlying_queue()`,
+  `SCDynamicStore::set_dispatch_queue(Some(DispatchQueue::main()))`.
 - CoreFoundation's own types are distinct (`@CoreFoundation.CFString`,
   `CFArray`, `CFDictionary`, …, with methods: `s.length()`); `CFTypeRef`
   parameters take any CF value, `CFArrayRef` ones also a `CFMutableArray`.

@@ -3981,3 +3981,68 @@ test "value structs are named by their SDK owner and local inside it" {
   )
   inspect(localize_pkg_refs("Metal", "@MetalKit.MTKView @Metal.MTLSize"), content="@MetalKit.MTKView MTLSize")
 }
+
+///|
+test "dispatch_queue_t / dispatch_data_t are the Dispatch handles when nameable" {
+  let ir : HeaderIr = {
+    classes: [
+      {
+        name: "Worker",
+        super_name: None,
+        framework: "",
+        methods: [
+          {
+            class_method: false,
+            selector: "underlyingQueue",
+            return_ty: {
+              spelling: "NSObject<OS_dispatch_queue> *",
+              encode: "@",
+              nullability: Some("nullable"),
+            },
+            args: [],
+          },
+        ],
+      },
+    ],
+    functions: [
+      {
+        name: "conn_set_queue",
+        framework: "Test",
+        return_ty: { spelling: "void", encode: "v", nullability: None },
+        args: [
+          {
+            name: "queue",
+            ty: {
+              spelling: "dispatch_queue_t _Nonnull",
+              encode: "@",
+              nullability: Some("nonnull"),
+            },
+          },
+          {
+            name: "content",
+            ty: {
+              spelling: "dispatch_data_t",
+              encode: "@",
+              nullability: Some("nullable"),
+            },
+          },
+        ],
+      },
+    ],
+    constants: [],
+    docs: Map([]),
+  }
+  let cfg = TranslationConfig::empty()
+  add_dispatch_externals(cfg, "Test")
+  let out = emit_with_config(ir, "x.c", cfg).unwrap()
+  inspect(out.mbt.contains("queue : @Dispatch.DispatchQueue,"), content="true")
+  inspect(out.mbt.contains("content : @Dispatch.DispatchData?"), content="true")
+  inspect(
+    out.mbt.contains("pub fn Worker::underlying_queue(self : Worker) -> @Dispatch.DispatchQueue? {"),
+    content="true",
+  )
+  // Dispatch itself (and the runtime below it) cannot import Dispatch.
+  let own = TranslationConfig::empty()
+  add_dispatch_externals(own, "Dispatch")
+  inspect(own.is_external("DispatchQueue"), content="false")
+}
