@@ -2282,6 +2282,52 @@ int32_t objc2_file_exists_nonempty(moonbit_string_t path) {
   return ok;
 }
 
+int64_t objc2_file_size(moonbit_string_t path) {
+  char *fname = mbt_string_to_utf8(path, NULL);
+  struct stat st;
+  int64_t sz = 0;
+  if (fname != NULL && fname[0] != '\0' && stat(fname, &st) == 0 &&
+      S_ISREG(st.st_mode)) {
+    sz = (int64_t)st.st_size;
+  }
+  free(fname);
+  return sz;
+}
+
+/// Fast streaming FNV-1a 64-bit digest + byte size ("<size>:<hex>"), or "" if missing.
+moonbit_string_t objc2_file_fnv1a(moonbit_string_t path) {
+  char *fname = mbt_string_to_utf8(path, NULL);
+  FILE *f;
+  unsigned char chunk[65536];
+  size_t got;
+  uint64_t total = 0;
+  uint64_t h = 14695981039346656037ULL;
+  char out[64];
+  int out_len;
+  if (fname == NULL || fname[0] == '\0') {
+    free(fname);
+    return utf8_to_mbt_string("", 0);
+  }
+  f = fopen(fname, "rb");
+  free(fname);
+  if (f == NULL) {
+    return utf8_to_mbt_string("", 0);
+  }
+  while ((got = fread(chunk, 1, sizeof chunk, f)) > 0) {
+    size_t i;
+    total += (uint64_t)got;
+    for (i = 0; i < got; i++) {
+      h ^= (uint64_t)chunk[i];
+      h *= 1099511628211ULL;
+    }
+  }
+  fclose(f);
+  out_len = snprintf(out, sizeof out, "%llu:%016llx",
+                     (unsigned long long)total, (unsigned long long)h);
+  if (out_len < 0) out_len = 0;
+  return utf8_to_mbt_string(out, (size_t)out_len);
+}
+
 static int mkdir_parents(const char *path) {
   char *buf;
   char *p;
@@ -2324,7 +2370,27 @@ int32_t objc2_write_utf8_file(moonbit_string_t path,
   if (!mkdir_parents(fname)) {
     goto done;
   }
-  ntmp = snprintf(tmp, sizeof tmp, "%s.tmp", fname);
+  {
+    struct stat st;
+    if (stat(fname, &st) == 0 && S_ISREG(st.st_mode) &&
+        (size_t)st.st_size == n) {
+      if (n == 0) {
+        rc = 0;
+        goto done;
+      }
+      size_t cur_n = 0;
+      char *cur = read_file(fname, &cur_n);
+      if (cur != NULL) {
+        int same = (cur_n == n && memcmp(cur, data, n) == 0);
+        free(cur);
+        if (same) {
+          rc = 0;
+          goto done;
+        }
+      }
+    }
+  }
+  ntmp = snprintf(tmp, sizeof tmp, "%s.tmp.%d", fname, (int)getpid());
   if (ntmp < 0 || (size_t)ntmp >= sizeof tmp) {
     goto done;
   }
@@ -2463,6 +2529,32 @@ static int valid_sdk_token(const char *s) {
   return 1;
 }
 
+static const char *canonicalize_sdk_path(const char *raw) {
+  static char resolved_slots[16][4096];
+  static int slot_idx = 0;
+  char *rp;
+  const char *src;
+  int i;
+  if (raw == NULL || raw[0] == '\0') {
+    return NULL;
+  }
+  rp = realpath(raw, NULL);
+  src = rp != NULL ? rp : raw;
+  for (i = 0; i < slot_idx; i++) {
+    if (strcmp(resolved_slots[i], src) == 0) {
+      free(rp);
+      return resolved_slots[i];
+    }
+  }
+  if (slot_idx < 16) {
+    snprintf(resolved_slots[slot_idx], sizeof resolved_slots[slot_idx], "%s", src);
+    free(rp);
+    return resolved_slots[slot_idx++];
+  }
+  free(rp);
+  return raw;
+}
+
 static const char *find_sdkroot_for(const char *sdk_name) {
   const char *want = (sdk_name && sdk_name[0] != '\0') ? sdk_name : "macosx";
   const char *env;
@@ -2473,12 +2565,12 @@ static const char *find_sdkroot_for(const char *sdk_name) {
 
   env = getenv("OBJC2_SDKROOT");
   if (env && env[0] != '\0') {
-    return env;
+    return canonicalize_sdk_path(env);
   }
   if (strcmp(want, "macosx") == 0) {
     env = getenv("SDKROOT");
     if (env && env[0] != '\0') {
-      return env;
+      return canonicalize_sdk_path(env);
     }
   }
   if (!valid_sdk_token(want)) {
@@ -2522,7 +2614,15 @@ static const char *find_sdkroot_for(const char *sdk_name) {
                    g_sdk_cache[i].path[n - 1] == '\r')) {
     g_sdk_cache[i].path[--n] = '\0';
   }
-  return n > 0 ? g_sdk_cache[i].path : NULL;
+  if (n > 0) {
+    char *rp = realpath(g_sdk_cache[i].path, NULL);
+    if (rp != NULL) {
+      snprintf(g_sdk_cache[i].path, sizeof g_sdk_cache[i].path, "%s", rp);
+      free(rp);
+    }
+    return g_sdk_cache[i].path;
+  }
+  return NULL;
 }
 
 static const char *host_arch_cstr(void) {
@@ -2763,11 +2863,17 @@ moonbit_string_t objc2_framework_headers(moonbit_string_t sdk_root,
   return result;
 }
 
-/* Concatenate non-generated `*.mbt` files inside `dir/` for `@Pkg` import scan. */
+static int cmp_cstr(const void *a, const void *b) {
+  return strcmp(*(char *const *)a, *(char *const *)b);
+}
+
+/* Concatenate non-generated `*.mbt` files inside `dir/` (sorted) for `@Pkg` import scan & deterministic stamps. */
 moonbit_string_t objc2_read_pkg_handwritten_mbt(moonbit_string_t dir) {
   char *d = mbt_string_to_utf8(dir, NULL);
   DIR *dp;
   struct dirent *ent;
+  char **names = NULL;
+  size_t count = 0, cap = 0, i;
   buf_t b = {0};
   moonbit_string_t result;
   if (d == NULL) {
@@ -2780,37 +2886,49 @@ moonbit_string_t objc2_read_pkg_handwritten_mbt(moonbit_string_t dir) {
   }
   while ((ent = readdir(dp)) != NULL) {
     size_t n = strlen(ent->d_name);
-    char path[1024];
-    size_t flen = 0;
-    char *fbuf;
     if (n < 5 || strcmp(ent->d_name + n - 4, ".mbt") != 0) {
       continue;
     }
     if (n >= 14 && strcmp(ent->d_name + n - 14, ".generated.mbt") == 0) {
       continue;
     }
-    if (snprintf(path, sizeof path, "%s/%s", d, ent->d_name) >=
-        (int)sizeof path) {
-      continue;
-    }
-    fbuf = read_file(path, &flen);
-    if (fbuf != NULL) {
-      if (b.len > 0) {
-        buf_putc(&b, '\n');
+    if (count == cap) {
+      size_t ncap = cap ? cap * 2 : 16;
+      char **nn = realloc(names, ncap * sizeof *nn);
+      if (nn == NULL) {
+        break;
       }
-      buf_append(&b, fbuf, flen);
-      free(fbuf);
+      names = nn;
+      cap = ncap;
     }
+    names[count++] = strdup(ent->d_name);
   }
   closedir(dp);
+  if (count > 1) {
+    qsort(names, count, sizeof *names, cmp_cstr);
+  }
+  for (i = 0; i < count; i++) {
+    char path[1024];
+    size_t flen = 0;
+    char *fbuf;
+    if (names[i] != NULL &&
+        snprintf(path, sizeof path, "%s/%s", d, names[i]) < (int)sizeof path) {
+      fbuf = read_file(path, &flen);
+      if (fbuf != NULL) {
+        if (b.len > 0) {
+          buf_putc(&b, '\n');
+        }
+        buf_append(&b, fbuf, flen);
+        free(fbuf);
+      }
+    }
+    free(names[i]);
+  }
+  free(names);
   free(d);
   result = utf8_to_mbt_string(b.data ? b.data : "", b.len);
   buf_free(&b);
   return result;
-}
-
-static int cmp_cstr(const void *a, const void *b) {
-  return strcmp(*(char *const *)a, *(char *const *)b);
 }
 
 static int skip_apple_dir(const char *name) {

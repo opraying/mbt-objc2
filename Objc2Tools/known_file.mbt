@@ -33,20 +33,7 @@ pub fn write_known_file(path : String, known : Map[String, String]) -> Unit {
   for k, _ in known {
     keys.push(k)
   }
-  // Insertion order is fine; sort for stability.
-  let mut i = 0
-  while i < keys.length() {
-    let mut j = i + 1
-    while j < keys.length() {
-      if keys[j] < keys[i] {
-        let t = keys[i]
-        keys[i] = keys[j]
-        keys[j] = t
-      }
-      j = j + 1
-    }
-    i = i + 1
-  }
+  keys.sort()
   let buf = StringBuilder()
   for k in keys {
     match known.get(k) {

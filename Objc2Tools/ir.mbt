@@ -283,6 +283,12 @@ extern "C" fn objc2_read_utf8_file(path : String) -> String = "objc2_read_utf8_f
 #borrow(path)
 extern "C" fn objc2_file_exists_nonempty(path : String) -> Int32 = "objc2_file_exists_nonempty"
 
+#borrow(path)
+extern "C" fn objc2_file_fnv1a(path : String) -> String = "objc2_file_fnv1a"
+
+#borrow(path)
+extern "C" fn objc2_file_size(path : String) -> Int64 = "objc2_file_size"
+
 ///|
 pub fn file_exists_nonempty(path : String) -> Bool {
   objc2_file_exists_nonempty(path) != 0

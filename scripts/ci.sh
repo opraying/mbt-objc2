@@ -1,9 +1,40 @@
 #!/usr/bin/env bash
-# Release gate: translator tests, every package type-checks, macOS tests for
-# the tier-1/2 set, and the same set inside an iOS Simulator.
-# Usage: ./scripts/ci.sh [--no-sim]
+# PR / release gate for opraying/objc2.
+# Default (fast host gate — no simulators or sanitizers):
+#   1. ./scripts/check-tree.sh
+#   2. ./scripts/objc2-build.sh test (host unit tests)
+#   3. ./scripts/objc2-build.sh check --target macos (ONE moon process)
+#   4. moon run examples/hello --target native
+#
+# Opt-in Apple extras:
+#   --apple     native stubs compile, tier-1/2 macOS tests, Mac Catalyst tests,
+#               tvOS/visionOS Simulator link, and iOS/tvOS/watchOS Simulator runs
+#   --no-sim    skip booted Simulator runs when --apple is enabled
+#   --sanitize  run ASan + TSan (./scripts/sanitize.sh)
+#   --all       enable both --apple and --sanitize
 set -euo pipefail
 cd "$(dirname "${BASH_SOURCE[0]}")/.."
+
+RUN_APPLE=0
+RUN_SANITIZE=0
+NO_SIM=0
+
+for arg in "$@"; do
+  case "${arg}" in
+    --apple) RUN_APPLE=1 ;;
+    --sanitize) RUN_SANITIZE=1 ;;
+    --all) RUN_APPLE=1; RUN_SANITIZE=1 ;;
+    --no-sim) NO_SIM=1 ;;
+    -h|--help)
+      sed -n '2,14p' "$0"
+      exit 0
+      ;;
+    *)
+      echo "ci.sh: unknown arg '${arg}'" >&2
+      exit 1
+      ;;
+  esac
+done
 
 MAC_PKGS=(Objc2Encode Objc2Tools Objc2Runtime Foundation CoreFoundation Dispatch AppKit UIKit WebKit
   QuartzCore Metal SceneKit SpriteKit GameKit AudioToolbox MapKit IntentsUI PassKit
@@ -13,66 +44,62 @@ SIM_PKGS=(Objc2Runtime Foundation CoreFoundation Dispatch CoreGraphics CoreText 
 TV_SIM_PKGS=(Foundation UIKit TVServices TVUIKit TVMLKit DeviceDiscoveryUI)
 WATCH_SIM_PKGS=(Foundation WatchKit)
 
-echo "==> check-tree"
-./scripts/check-tree.sh
-echo "==> check (all packages)"
-./scripts/objc2-build.sh check --target macos
-echo "==> native stubs compile (macOS, iOS/tvOS/visionOS Simulator, Mac Catalyst)"
-fail_stubs=0
-./scripts/check-stubs.sh macos ios-sim tvos-sim visionos-sim maccatalyst || fail_stubs=1
-
 fail=0
-for p in "${MAC_PKGS[@]}"; do
-  out="$(moon test -p "opraying/objc2/${p}" --target native 2>&1 || true)"
-  line="$(echo "${out}" | grep -E 'Total tests' | tail -1)"
-  echo "macos ${p}: ${line:-ERROR}"
-  if [[ -z "${line}" || "${line}" != *"failed: 0."* ]]; then
-    echo "${out}" | tail -20
-    fail=1
-  fi
-done
-moon run examples/hello --target native >/dev/null || fail=1
-echo "==> ASan + TSan (tier-1 packages)"
-./scripts/sanitize.sh || fail=1
 
-# Mac Catalyst binaries run on the host; tvOS / visionOS Simulator are link-only
-# (no simulator runtime required).
-CAT_PKGS=(Objc2Runtime Foundation CoreFoundation Dispatch)
-LINK_PKGS=(Objc2Runtime Foundation CoreFoundation Dispatch CoreGraphics QuartzCore Metal UIKit)
-echo "==> Mac Catalyst tests"
-for p in "${CAT_PKGS[@]}"; do
-  out="$(OBJC2_TARGET=maccatalyst MOON_CC="$PWD/scripts/apple-cc/cc" \
-    moon test -p "opraying/objc2/${p}" --target native --target-dir _build/maccatalyst 2>&1 || true)"
-  line="$(echo "${out}" | grep -E 'Total tests' | tail -1)"
-  echo "maccatalyst ${p}: ${line:-ERROR}"
-  [[ -z "${line}" || "${line}" != *"failed: 0."* ]] && { echo "${out}" | tail -20; fail=1; }
-done
-echo "==> tvOS / visionOS Simulator link"
-for t in tvos-sim visionos-sim; do
-  for p in "${LINK_PKGS[@]}"; do
-    out="$(OBJC2_TARGET=$t MOON_CC="$PWD/scripts/apple-cc/cc" \
-      moon test --build-only -p "opraying/objc2/${p}" --target native --target-dir "_build/$t" 2>&1 || true)"
-    if ! echo "${out}" | grep -q artifacts_path; then
-      echo "$t ${p}: LINK FAIL"; echo "${out}" | grep -E 'error|Undefined' | head -10; fail=1
+echo "==> 1. check-tree"
+./scripts/check-tree.sh || fail=1
+
+echo "==> 2. host unit tests"
+./scripts/objc2-build.sh test || fail=1
+
+echo "==> 3. whole-module moon check (one moon process)"
+./scripts/objc2-build.sh check --target macos || fail=1
+
+echo "==> 4. examples/hello"
+moon run examples/hello --target native >/dev/null || fail=1
+
+if [[ "${RUN_SANITIZE}" -eq 1 ]]; then
+  echo "==> ASan + TSan (tier-1 packages)"
+  ./scripts/sanitize.sh || fail=1
+fi
+
+if [[ "${RUN_APPLE}" -eq 1 ]]; then
+  echo "==> native stubs compile (macOS, iOS/tvOS/visionOS Simulator, Mac Catalyst)"
+  ./scripts/check-stubs.sh macos ios-sim tvos-sim visionos-sim maccatalyst || fail=1
+
+  echo "==> macOS tier-1/2 tests"
+  ./scripts/objc2-build.sh test --target macos "${MAC_PKGS[@]}" || fail=1
+
+  # Mac Catalyst binaries run on the host; tvOS / visionOS Simulator are link-only
+  # (no simulator runtime required).
+  CAT_PKGS=(Objc2Runtime Foundation CoreFoundation Dispatch)
+  LINK_PKGS=(Objc2Runtime Foundation CoreFoundation Dispatch CoreGraphics QuartzCore Metal UIKit)
+  echo "==> Mac Catalyst tests"
+  ./scripts/objc2-build.sh test --target maccatalyst "${CAT_PKGS[@]}" || fail=1
+
+  echo "==> tvOS / visionOS Simulator link"
+  for t in tvos-sim visionos-sim; do
+    if ./scripts/objc2-build.sh test --target "${t}" --build-only "${LINK_PKGS[@]}"; then
+      echo "$t: ${#LINK_PKGS[@]} packages linked"
+    else
+      echo "$t: LINK FAIL"
+      fail=1
     fi
   done
-  echo "$t: ${#LINK_PKGS[@]} packages linked"
-done
 
-if [[ "${1:-}" != "--no-sim" ]]; then
-  echo "==> iOS Simulator"
-  ./scripts/objc2-build.sh test --target ios-sim "${SIM_PKGS[@]}" | grep -E 'total|FAILED' || fail=1
-  # tvOS / watchOS Simulator runs when the runtime is installed
-  # (xcodebuild -downloadPlatform tvOS|watchOS); otherwise link-only above.
-  runtimes="$(xcrun simctl list runtimes 2>/dev/null || true)"
-  if echo "${runtimes}" | grep -q "SimRuntime.tvOS-"; then
-    echo "==> tvOS Simulator"
-    ./scripts/objc2-build.sh test --target tvos-sim "${TV_SIM_PKGS[@]}" | grep -E 'total|FAILED' || fail=1
-  fi
-  if echo "${runtimes}" | grep -q "SimRuntime.watchOS-"; then
-    echo "==> watchOS Simulator"
-    ./scripts/objc2-build.sh test --target watchos-sim "${WATCH_SIM_PKGS[@]}" | grep -E 'total|FAILED' || fail=1
+  if [[ "${NO_SIM}" -eq 0 ]]; then
+    echo "==> iOS Simulator"
+    ./scripts/objc2-build.sh test --target ios-sim "${SIM_PKGS[@]}" | grep -E 'total|FAILED' || fail=1
+    runtimes="$(xcrun simctl list runtimes 2>/dev/null || true)"
+    if echo "${runtimes}" | grep -q "SimRuntime.tvOS-"; then
+      echo "==> tvOS Simulator"
+      ./scripts/objc2-build.sh test --target tvos-sim "${TV_SIM_PKGS[@]}" | grep -E 'total|FAILED' || fail=1
+    fi
+    if echo "${runtimes}" | grep -q "SimRuntime.watchOS-"; then
+      echo "==> watchOS Simulator"
+      ./scripts/objc2-build.sh test --target watchos-sim "${WATCH_SIM_PKGS[@]}" | grep -E 'total|FAILED' || fail=1
+    fi
   fi
 fi
-[[ "${fail_stubs}" == 1 ]] && fail=1
+
 exit "${fail}"

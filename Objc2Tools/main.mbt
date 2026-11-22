@@ -841,6 +841,7 @@ fn main {
   let mut failed = 0
   let mut skipped = 0
   let mut reused = 0
+  let mut emitted_any = false
   if jobs > 1 && !partial && slices.length() != 0 {
     let unit_by_pkg : Map[String, TranslateUnit] = Map([])
     let fixture_units : Array[TranslateUnit] = []
@@ -862,7 +863,10 @@ fn main {
           Some(u) => u
           None => continue
         }
-        let cfg = load_config(u.config)
+        let cfg = match pkg_configs.get(pkg) {
+          Some(c) => c
+          None => load_config(u.config)
+        }
         if emit_stamp_try_skip(u, slices, cfg, known) {
           write_package_readme(pkg)
           if !skip_opaques {
@@ -898,9 +902,25 @@ fn main {
           failed = failed + 1
         }
       } else if todo.length() > 1 {
+        ensure_doc_links_loaded()
+        // Schedule heaviest packages first (LPT) so large frameworks (AppKit,
+        // UIKit, Foundation) do not straggle at the end of a wave, while
+        // keeping `todo` in deterministic wave order for post-wave collection.
+        let fork_order = todo.copy()
+        fork_order.sort_by(fn(a, b) {
+          let sa = objc2_file_size(a.0.mbt_out)
+          let sb = objc2_file_size(b.0.mbt_out)
+          if sb > sa {
+            1
+          } else if sb < sa {
+            -1
+          } else {
+            0
+          }
+        })
         let mut active = 0
         let mut wave_fails = 0
-        for item in todo {
+        for item in fork_order {
           while active >= jobs {
             let rc = objc2_wait_any()
             if rc != 0 {
@@ -917,7 +937,7 @@ fn main {
               pkg_configs,
               known,
               opaques,
-              true,
+              skip_moon_pkg,
               wave_of,
             )
             if unit_ok {
@@ -937,7 +957,7 @@ fn main {
               pkg_configs,
               known,
               opaques,
-              true,
+              skip_moon_pkg,
               wave_of,
             ) {
               write_package_readme(pkg_of(u))
@@ -955,7 +975,8 @@ fn main {
           active = active - 1
         }
         failed = failed + wave_fails
-        // Collect generated classes, opaques sidecars, and sync moon.pkg in parent.
+        // Collect generated classes and opaques sidecars in parent (moon.pkg
+        // was already synced per-package in each worker).
         for item in todo {
           let (u, cfg) = item
           let pkg = pkg_of(u)
@@ -967,9 +988,6 @@ fn main {
               if !skip_opaques {
                 note_unit_opaques(u, slices, cfg, opaques)
               }
-              if !skip_moon_pkg {
-                sync_pkg_moon_pkg(u, cfg, text, slices[0].target, pkg_configs)
-              }
               ok = ok + 1
             }
             Err(_) => ()
@@ -978,27 +996,11 @@ fn main {
       }
     }
   } else {
+  let mut known_loaded = known_file is Some(_)
   for u in units {
     if u.sdk && partial && !selected.contains(pkg_of(u)) {
-      // Not selected: reuse its existing output for the `known` map,
-      // unless a --known-file already supplied the map (parallel workers).
-      if known_file is Some(_) {
-        reused = reused + 1
-        continue
-      }
-      match read_utf8_file(u.mbt_out) {
-        Ok(text) => {
-          for name in generated_owned_classes(text) {
-            known_add(known, name, pkg_of(u))
-          }
-          reused = reused + 1
-          continue
-        }
-        Err(_) => {
-          println("note: \{pkg_of(u)} has no generated output; generating it")
-          selected.set(pkg_of(u), true)
-        }
-      }
+      reused = reused + 1
+      continue
     }
     if !u.sdk && partial {
       continue
@@ -1008,17 +1010,15 @@ fn main {
         println("skip SDK generate \{u.header}: no SDK for \{label}")
         skipped = skipped + 1
       } else {
-        let cfg = load_config(u.config)
+        let cfg = match pkg_configs.get(pkg_of(u)) {
+          Some(c) => c
+          None => load_config(u.config)
+        }
         if emit_stamp_try_skip(u, slices, cfg, known) {
           write_package_readme(pkg_of(u))
-          // Emit skipped, but named opaques / CF subtype relations still
-          // come from the IR (cache hit), so the finalize pass after a
-          // parallel generate writes a complete opaques.generated.mbt.
           if !skip_opaques {
             note_unit_opaques(u, slices, cfg, opaques)
           }
-          // `generate -j` workers skip moon.pkg; the finalize pass is all
-          // stamp hits, so keep imports in sync from the written output.
           if !skip_moon_pkg {
             match read_utf8_file(u.mbt_out) {
               Ok(text) =>
@@ -1027,20 +1027,31 @@ fn main {
             }
           }
           ok = ok + 1
-        } else if translate_sdk_unit(
-          u,
-          slices,
-          pkg_configs,
-          known,
-          opaques,
-          skip_moon_pkg,
-          wave_of,
-        ) {
-          write_package_readme(pkg_of(u))
-          emit_stamp_store(u, slices, cfg)
-          ok = ok + 1
         } else {
-          failed = failed + 1
+          if partial && !known_loaded {
+            known_loaded = true
+            if file_exists_nonempty("_cache/known.tsv") {
+              load_known_file("_cache/known.tsv", known)
+            } else {
+              fill_known_from_generated(known)
+            }
+          }
+          if translate_sdk_unit(
+            u,
+            slices,
+            pkg_configs,
+            known,
+            opaques,
+            skip_moon_pkg,
+            wave_of,
+          ) {
+            emitted_any = true
+            write_package_readme(pkg_of(u))
+            emit_stamp_store(u, slices, cfg)
+            ok = ok + 1
+          } else {
+            failed = failed + 1
+          }
         }
       }
     } else {
@@ -1049,7 +1060,7 @@ fn main {
     }
   }
   }
-  if slices.length() != 0 && !skip_opaques {
+  if slices.length() != 0 && !skip_opaques && !(partial && !emitted_any) {
     let written = write_opaque_files(opaques, pkg_configs)
     // Owner packages' imports now cover their opaques file too.
     if !skip_moon_pkg {
@@ -1059,7 +1070,10 @@ fn main {
             Ok(text) =>
               sync_pkg_moon_pkg(
                 u,
-                load_config(u.config),
+                match pkg_configs.get(pkg_of(u)) {
+                  Some(c) => c
+                  None => load_config(u.config)
+                },
                 text,
                 slices[0].target,
                 pkg_configs,
@@ -1079,6 +1093,7 @@ fn main {
     !skip_moon_pkg &&
     known_file is None &&
     slices.length() != 0 {
+    write_known_file("_cache/known.tsv", known)
     run_stamp_store(slices, units)
   }
   let (hits, misses) = ir_cache_stats()

@@ -343,6 +343,9 @@ pub fn scan_mbt_pkg_refs(
 ) -> Array[String] {
   let found : Map[String, Bool] = Map([])
   for raw_line in text.split("\n") {
+    if !raw_line.contains("@") {
+      continue
+    }
     let chars = raw_line.to_owned().to_array()
     let mut i = 0
     let mut in_str = false

@@ -13,18 +13,22 @@ let doc_links : Ref[Map[String, String]] = Ref(Map([]))
 let doc_links_digest : Ref[String] = Ref("none")
 
 ///|
+let doc_links_loaded : Ref[Bool] = Ref(true)
+
+///|
 pub fn set_doc_links(m : Map[String, String], digest : String) -> Unit {
   doc_links.val = m
   doc_links_digest.val = digest
+  doc_links_loaded.val = true
 }
 
 ///|
 /// `key\tpath` lines (`#` comments) → map; digest = count + FNV-1a of text.
-fn parse_doc_links(text : String) -> (Map[String, String], String) {
+pub fn parse_doc_links(text : String) -> (Map[String, String], String) {
   let m : Map[String, String] = Map([])
   let mut h = 0x811c9dc5U
-  for c in text.to_array() {
-    h = (h ^ c.to_int().reinterpret_as_uint()) * 0x01000193U
+  for i in 0..<text.length() {
+    h = (h ^ text[i].to_int().reinterpret_as_uint()) * 0x01000193U
   }
   for line in text.split("\n") {
     if line.is_empty() || line.has_prefix("#") {
@@ -39,13 +43,45 @@ fn parse_doc_links(text : String) -> (Map[String, String], String) {
 }
 
 ///|
-pub fn load_doc_links() -> Unit {
-  match read_utf8_file(DOC_LINKS_PATH) {
-    Ok(text) => {
-      let (m, d) = parse_doc_links(text)
-      set_doc_links(m, d)
+fn parse_doc_links_map_only(text : String) -> Map[String, String] {
+  let m : Map[String, String] = Map([])
+  for line in text.split("\n") {
+    if line.is_empty() || line.has_prefix("#") {
+      continue
     }
-    Err(_) => set_doc_links(Map([]), "none")
+    match line.find("\t") {
+      Some(i) => m.set(line[:i].to_owned(), line[i + 1:].to_owned())
+      None => ()
+    }
+  }
+  m
+}
+
+///|
+/// Compute digest cheaply in C; defer parsing the 13MB table until first emit.
+pub fn load_doc_links() -> Unit {
+  let d = objc2_file_fnv1a(DOC_LINKS_PATH)
+  if d.is_empty() {
+    doc_links.val = Map([])
+    doc_links_digest.val = "none"
+    doc_links_loaded.val = true
+  } else {
+    doc_links.val = Map([])
+    doc_links_digest.val = d
+    doc_links_loaded.val = false
+  }
+}
+
+///|
+/// Ensure the doc-links map is parsed (call once before fork so workers share it CoW).
+pub fn ensure_doc_links_loaded() -> Unit {
+  if doc_links_loaded.val {
+    return
+  }
+  doc_links_loaded.val = true
+  match read_utf8_file(DOC_LINKS_PATH) {
+    Ok(text) => doc_links.val = parse_doc_links_map_only(text)
+    Err(_) => doc_links.val = Map([])
   }
 }
 
@@ -75,6 +111,7 @@ fn lower_first(s : String) -> String {
 /// Page path for a doc key. Methods fall back to the property they access:
 /// `-title` / `-isHidden` / `-setTitle:` → `prop:NSWindow title`.
 fn doc_link_path(key : String) -> String? {
+  ensure_doc_links_loaded()
   match doc_links.val.get(key) {
     Some(p) => return Some(p)
     None => ()

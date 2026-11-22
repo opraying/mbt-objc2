@@ -27,16 +27,18 @@ Usage:
   ./scripts/objc2-build.sh <command> [--target <platform>] [Pkg ...]
 
 Commands:
-  generate [Pkg ...] [--with-deps] [--slices L] [-j N|--jobs N]
+  generate [Pkg ...] [--with-deps] [--slices L] [-j N|--jobs N] [--force]
                            Run Objc2Tools (union of SDK slices; default macos,ios-sim,tvos-sim,visionos-sim,watchos-sim).
                            With Pkg: regenerate only those (plus required-crates with
-                           --with-deps), reusing everything else (seconds, not minutes).
-                           With -j N: parallelize full generate by dependency waves.
+                           --with-deps), reusing everything else.
+                           With no Pkg: all configured packages (defaults to -j 8 waves).
+                           With --force: ignore _cache/run.stamp and _cache/emit-stamps/.
   env                      Print the exports for --target (eval "$(... env -t ios-sim)")
-  build|run <pkg>          moon build/run <pkg> for --target
-  check [Pkg ...]          Run per-package `moon check` with 0-warning/0-error verification
-  test [Pkg ...]           Build/run package tests on host (macos/maccatalyst) or in a Simulator
-                           (ios-sim|tvos-sim|watchos-sim|visionos-sim; device targets: build only)
+  build|run <path>         moon build/run <path> for --target
+  check [Pkg ...]          Run ONE `moon check --deny-warn` (whole module or named Pkg ...)
+  test [--build-only] [Pkg ...]
+                           Build/run package tests on host (macos/maccatalyst) or in a Simulator
+                           (ios-sim|tvos-sim|watchos-sim|visionos-sim; device targets or --build-only: build only)
   publish-check [Pkg ...]  Verify stubs exist (resolved symlinks) + 0-warning check
   pack [--generate] [--check] [-j N]
                            Stage a consumer SDK tarball under _release/ (includes generated/)
@@ -54,10 +56,19 @@ fi
 CMD="$1"
 shift
 
+case "${CMD}" in
+  -h|--help|help)
+    usage
+    exit 0
+    ;;
+esac
+
 TARGET="${OBJC2_TARGET:-macos}"
 SLICES=""
 WITH_DEPS=0
-JOBS=0
+FORCE=0
+BUILD_ONLY=0
+JOBS="${OBJC2_GEN_JOBS:-}"
 PACK_GENERATE=0
 PACK_CHECK=0
 PKGS=()
@@ -80,7 +91,19 @@ while [[ $# -gt 0 ]]; do
       WITH_DEPS=1
       shift
       ;;
+    --force)
+      FORCE=1
+      shift
+      ;;
+    --build-only)
+      BUILD_ONLY=1
+      shift
+      ;;
     --slices)
+      if [[ $# -lt 2 ]]; then
+        echo "error: $1 requires a slice list" >&2
+        exit 1
+      fi
       SLICES="$2"
       shift 2
       ;;
@@ -146,24 +169,30 @@ if [[ "${TARGET}" != "macos" ]]; then
 fi
 TARGET_DIR="_build/${TARGET}"
 
-collect_all_pkgs() {
-  python3 - <<'PY'
-import glob, os
-pkgs = ["Objc2Encode", "Objc2Runtime", "Objc2Tools"]
-if os.path.isfile("Dispatch/moon.pkg"):
-    pkgs.append("Dispatch")
-fw = sorted(
-    os.path.dirname(p)
-    for p in glob.glob("*/translation-config.toml")
-    if os.path.isfile(f"{os.path.dirname(p)}/moon.pkg")
-)
-pkgs.extend(fw)
-print("\n".join(pkgs))
-PY
-}
-
 run_generate() {
-  echo "==> Generating platform-neutral objc2 bindings (slices=${SLICES:-default} pkgs=${PKGS[*]:-all} jobs=${JOBS})"
+  local jobs="${JOBS}"
+  if [[ -z "${jobs}" ]]; then
+    if [[ ${#PKGS[@]} -eq 0 ]]; then
+      jobs=8
+    else
+      jobs=1
+    fi
+  fi
+  if ! [[ "${jobs}" =~ ^[0-9]+$ ]]; then
+    echo "error: jobs must be a non-negative integer (got: ${jobs})" >&2
+    exit 1
+  fi
+  if [[ "${FORCE}" -eq 1 ]]; then
+    rm -f _cache/run.stamp
+    if [[ ${#PKGS[@]} -eq 0 || "${WITH_DEPS}" -eq 1 ]]; then
+      rm -f _cache/emit-stamps/*.stamp
+    else
+      for p in "${PKGS[@]}"; do
+        rm -f "_cache/emit-stamps/${p}.stamp"
+      done
+    fi
+  fi
+  echo "==> Generating platform-neutral objc2 bindings (slices=${SLICES:-default} pkgs=${PKGS[*]:-all} jobs=${jobs})"
   local args=()
   if [[ -n "${SLICES}" ]]; then
     args+=(--slices "${SLICES}")
@@ -177,157 +206,79 @@ run_generate() {
     args+=(--with-deps)
   fi
   # Generation always runs on the host.
-  if [[ "${JOBS}" -gt 1 && ${#PKGS[@]} -eq 0 ]]; then
-    args+=(--jobs "${JOBS}")
+  if [[ "${jobs}" -gt 1 && ${#PKGS[@]} -eq 0 ]]; then
+    args+=(--jobs "${jobs}")
   fi
-  env -u MOON_CC OBJC2_TARGET=macos moon run Objc2Tools --target native -- ${args[@]+"${args[@]}"}
-}
-
-run_generate_parallel() {
-  local slice_args=("$@")
-  local known="_cache/known.tsv"
-  local waves_file
-  waves_file="$(mktemp -t objc2-waves.XXXXXX)"
-  mkdir -p _cache
-  echo "==> Parallel generate jobs=${JOBS}"
-  echo "==> Dependency waves"
-  env -u MOON_CC OBJC2_TARGET=macos moon run Objc2Tools --target native -- --print-waves | tee "${waves_file}"
-  local wave_i=0
-  local fails=0
-  while IFS= read -r line; do
-    [[ "${line}" == wave*:* ]] || continue
-    local pkgs_csv="${line#*:}"
-    [[ -n "${pkgs_csv}" ]] || continue
-    echo "==> Wave ${wave_i}: ${pkgs_csv}"
-    # Known classes from the current tree. Each package only uses entries of
-    # packages before it in serial order (Objc2Tools add_known_externals), so
-    # the result matches a serial run whether or not generated/ was empty.
-    env -u MOON_CC OBJC2_TARGET=macos moon run Objc2Tools --target native -- --write-known "${known}" >/dev/null
-    # Batch packages into ${JOBS} moon processes (startup dominates per-pkg).
-    local -a pkgs=()
-    IFS=',' read -r -a pkgs <<< "${pkgs_csv}"
-    local n="${#pkgs[@]}"
-    if [[ "${n}" -eq 0 ]]; then
-      wave_i=$((wave_i + 1))
-      continue
-    fi
-    local chunk=$(( (n + JOBS - 1) / JOBS ))
-    [[ "${chunk}" -lt 1 ]] && chunk=1
-    local pids=()
-    local start=0
-    while [[ "${start}" -lt "${n}" ]]; do
-      local end=$((start + chunk))
-      [[ "${end}" -gt "${n}" ]] && end="${n}"
-      local batch=""
-      local i
-      for ((i=start; i<end; i++)); do
-        if [[ -n "${batch}" ]]; then
-          batch+=",${pkgs[i]}"
-        else
-          batch="${pkgs[i]}"
-        fi
-      done
-      echo "    batch: ${batch}"
-      env -u MOON_CC OBJC2_TARGET=macos moon run Objc2Tools --target native -- \
-        --only "${batch}" --skip-opaques --skip-moon-pkg --known-file "${known}" \
-        ${slice_args[@]+"${slice_args[@]}"} &
-      pids+=("$!")
-      start="${end}"
-    done
-    local pid
-    for pid in "${pids[@]}"; do
-      if ! wait "${pid}"; then
-        fails=$((fails + 1))
-      fi
-    done
-    wave_i=$((wave_i + 1))
-  done < "${waves_file}"
-  rm -f "${waves_file}"
-  echo "==> Finalizing opaques / stamps"
-  env -u MOON_CC OBJC2_TARGET=macos moon run Objc2Tools --target native -- ${slice_args[@]+"${slice_args[@]}"}
-  if [[ "${fails}" -ne 0 ]]; then
-    echo "error: ${fails} parallel wave(s) reported failures" >&2
-    exit 1
-  fi
+  env -u MOON_CC OBJC2_TARGET=macos moon run Objc2Tools --target native --release -- ${args[@]+"${args[@]}"}
 }
 
 run_check() {
   local check_pkgs=("$@")
   if [[ ${#check_pkgs[@]} -eq 0 ]]; then
-    while IFS= read -r line; do
-      [[ -n "${line}" ]] && check_pkgs+=("${line}")
-    done < <(collect_all_pkgs)
+    echo "==> Checking whole module for target='${TARGET}' (one moon process)..."
+    moon check --deny-warn --target native ${TARGET_DIR_ARGS[@]+"${TARGET_DIR_ARGS[@]}"}
+  else
+    echo "==> Checking ${#check_pkgs[@]} package(s) for target='${TARGET}' (one moon process)..."
+    moon check --deny-warn --target native ${TARGET_DIR_ARGS[@]+"${TARGET_DIR_ARGS[@]}"} "${check_pkgs[@]}"
   fi
-
-  python3 - "${TARGET}" "${check_pkgs[@]}" <<'PY'
-import subprocess, sys
-
-target = sys.argv[1]
-pkgs = sys.argv[2:]
-print(f"==> Checking {len(pkgs)} package(s) for target='{target}'...")
-
-ok = 0
-warns = []
-errs = []
-
-for i, pkg in enumerate(pkgs, 1):
-    cmd = ["moon", "check", pkg, "--target", "native"]
-    if target != "macos":
-        cmd.extend(["--target-dir", f"_build/{target}"])
-    p = subprocess.run(cmd, capture_output=True, text=True)
-    out = (p.stdout or "") + (p.stderr or "")
-    if p.returncode != 0 or "Error:" in out:
-        errs.append((pkg, out))
-        print(f"FAIL [{i}/{len(pkgs)}] {pkg}")
-    elif "Warning:" in out:
-        warns.append((pkg, out))
-        print(f"WARN [{i}/{len(pkgs)}] {pkg}")
-        ok += 1
-    else:
-        ok += 1
-
-print(f"==> Check summary (target={target}): total={len(pkgs)} ok={ok} warnings={len(warns)} errors={len(errs)}")
-for pkg, out in warns:
-    print(f"--- WARN {pkg} ---\n{out}")
-for pkg, out in errs:
-    print(f"--- ERR {pkg} ---\n{out}")
-if warns or errs:
-    sys.exit(1)
-PY
 }
 
 run_test() {
   local test_pkgs=("$@")
   if [[ ${#test_pkgs[@]} -eq 0 ]]; then
-    test_pkgs=("Foundation")
+    if [[ "$(uname -s)" == "Darwin" ]]; then
+      test_pkgs=("Objc2Encode" "Objc2Tools" "Objc2Runtime" "Foundation")
+    else
+      test_pkgs=("Objc2Encode" "Objc2Tools")
+    fi
+  fi
+
+  local build_only_args=()
+  if [[ "${BUILD_ONLY}" -eq 1 ]]; then
+    build_only_args=(--build-only)
   fi
 
   case "${TARGET}" in
     macos)
+      local test_args=()
       for pkg in "${test_pkgs[@]}"; do
-        echo "==> Testing opraying/objc2/${pkg} on macOS"
-        moon test -p "opraying/objc2/${pkg}" --target native
+        test_args+=(-p "opraying/objc2/${pkg}")
       done
+      echo "==> Testing ${test_pkgs[*]} on macOS"
+      moon test ${build_only_args[@]+"${build_only_args[@]}"} --target native "${test_args[@]}"
       ;;
     maccatalyst)
+      local test_args=()
       for pkg in "${test_pkgs[@]}"; do
-        echo "==> Testing opraying/objc2/${pkg} on Mac Catalyst (${TARGET_DIR})"
-        moon test -p "opraying/objc2/${pkg}" --target native --target-dir "${TARGET_DIR}"
+        test_args+=(-p "opraying/objc2/${pkg}")
       done
+      echo "==> Testing ${test_pkgs[*]} on Mac Catalyst (${TARGET_DIR})"
+      moon test ${build_only_args[@]+"${build_only_args[@]}"} --target native --target-dir "${TARGET_DIR}" "${test_args[@]}"
       ;;
     ios-sim|tvos-sim|watchos-sim|visionos-sim)
-      # Built for the slice, run inside a booted Simulator of that platform.
-      local qualified=()
-      for pkg in "${test_pkgs[@]}"; do
-        qualified+=("opraying/objc2/${pkg}")
-      done
-      OBJC2_SIM_TARGET_DIR="${TARGET_DIR}" "${REPO_ROOT}/scripts/test-ios-sim.sh" "${qualified[@]}"
+      if [[ "${BUILD_ONLY}" -eq 1 ]]; then
+        local test_args=()
+        for pkg in "${test_pkgs[@]}"; do
+          test_args+=(-p "opraying/objc2/${pkg}")
+        done
+        echo "==> Cross-building tests for ${test_pkgs[*]} (target=${TARGET}, dir=${TARGET_DIR})"
+        moon test --build-only --target native --target-dir "${TARGET_DIR}" "${test_args[@]}"
+      else
+        # Built for the slice, run inside a booted Simulator of that platform.
+        local qualified=()
+        for pkg in "${test_pkgs[@]}"; do
+          qualified+=("opraying/objc2/${pkg}")
+        done
+        OBJC2_SIM_TARGET_DIR="${TARGET_DIR}" "${REPO_ROOT}/scripts/test-ios-sim.sh" "${qualified[@]}"
+      fi
       ;;
     ios|visionos|tvos|watchos)
+      local test_args=()
       for pkg in "${test_pkgs[@]}"; do
-        echo "==> Cross-building tests for opraying/objc2/${pkg} (target=${TARGET}, dir=${TARGET_DIR})"
-        moon test --build-only -p "opraying/objc2/${pkg}" --target native --target-dir "${TARGET_DIR}"
+        test_args+=(-p "opraying/objc2/${pkg}")
       done
+      echo "==> Cross-building tests for ${test_pkgs[*]} (target=${TARGET}, dir=${TARGET_DIR})"
+      moon test --build-only --target native --target-dir "${TARGET_DIR}" "${test_args[@]}"
       ;;
     *)
       echo "error: unknown target '${TARGET}'" >&2
@@ -401,11 +352,21 @@ case "${CMD}" in
     fi
     ;;
   build)
+    if [[ ${#PKGS[@]} -eq 0 ]]; then
+      echo "error: build requires at least one <path>" >&2
+      usage >&2
+      exit 1
+    fi
     for pkg in "${PKGS[@]}"; do
       moon build "${pkg}" --target native ${TARGET_DIR_ARGS[@]+"${TARGET_DIR_ARGS[@]}"}
     done
     ;;
   run)
+    if [[ ${#PKGS[@]} -eq 0 ]]; then
+      echo "error: run requires a <path>" >&2
+      usage >&2
+      exit 1
+    fi
     moon run "${PKGS[0]}" --target native ${TARGET_DIR_ARGS[@]+"${TARGET_DIR_ARGS[@]}"}
     ;;
   check)
@@ -419,7 +380,7 @@ case "${CMD}" in
     ;;
   pack)
     args=()
-    [[ "${JOBS}" -gt 0 ]] && args+=(-j "${JOBS}")
+    [[ -n "${JOBS}" && "${JOBS}" -gt 0 ]] && args+=(-j "${JOBS}")
     [[ "${PACK_GENERATE}" -eq 1 ]] && args+=(--generate)
     [[ "${PACK_CHECK}" -eq 1 ]] && args+=(--check)
     exec ./scripts/pack-sdk.sh "${args[@]+"${args[@]}"}"

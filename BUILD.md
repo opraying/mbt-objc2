@@ -47,20 +47,27 @@ tvos-sim visionos-sim maccatalyst` (`watchos-sim`: `CoreVideo` passes
 10/10 with Metal-only tests guarded; handwritten `IOSurface` C fails there
 because `IOSurface` does not exist on watchOS).
 
-| Mode | When | Typical wall (this machine) |
+| Mode | When | Measured wall (this machine) |
 | --- | --- | --- |
-| `--only` / `generate Pkg` | Editing one framework | seconds–tens of s |
-| `generate -j 8` (HIR warm, stamps cold) | Emitter change, need all packages | **~30s** |
-| `generate` / `moon run Objc2Tools` serial (HIR warm) | Same, no parallel | ~45s |
-| Unchanged tree (emit-stamp hit) | Accidental full run | **~3s** |
+| `./scripts/objc2-build.sh check` (warm, 1 moon process) | Inner-loop type-check (R3) | **~0.33s** (cold 412 tasks: ~21s) |
+| `./scripts/objc2-build.sh check Foundation AppKit` (1 moon process) | Named subset check | **~0.14s** |
+| `./scripts/objc2-build.sh generate Foundation --force` (1 pkg, HIR warm) | Single-pkg inner loop (R1/R14) | **~1.96s** (stamp hit: **~0.44s**) |
+| `./scripts/objc2-build.sh generate -j 8` (warm run-stamp fast path) | Accidental full run | **~0.44s** (22 MB RSS) |
+| `./scripts/objc2-build.sh generate -j 8 --force` (HIR warm, stamps cold, release) | Emitter change, all packages (R2) | **~23.3s** |
+| `./scripts/objc2-build.sh test` (host unit tests) | Unit test gate (R4) | **~1.84s** |
+| `./scripts/objc2-build.sh pack --check` (stage + tar + publish-check) | Consumer SDK tarball (R7) | **~15.1s** |
 | Cold `_cache/` (clang) | New machine / SDK upgrade | **~10 min** once |
+| `./scripts/ci.sh` (default host gate: tree + 567 tests + 1 check + hello) | PR gate once at end (R6) | **~9.2s** |
 
 `--with-deps` is **forward** only (Pkg → its deps). It does **not** rebuild dependents.
+Pass `--force` (R14) to ignore `_cache/run.stamp` and `_cache/emit-stamps/` without deleting `_cache/clang-ir/`.
+When no packages are named, `./scripts/objc2-build.sh generate` defaults to `-j 8` waves.
 
 ### Caches (`_cache/`, gitignored)
 
 | Cache | Role | Bust when |
 | --- | --- | --- |
+| `_cache/run.stamp` | Whole-run fast-path stamp for default `generate` (skips wave launch when inputs unchanged) | Pass `--force` (R14) or edit any config / emitter / SDK |
 | `_cache/clang-ir/vhir1/*.hir` | Compact IR (no `@json.parse` on hit) | SDK upgrade; bump `IR_CACHE_SCHEMA` |
 | `_cache/emit-stamps/*.stamp` | Skip emit/write if inputs unchanged | Emitter change; bump `EMIT_SCHEMA` |
 | `_cache/known.tsv` | Class→pkg map for parallel workers (each worker only sees packages before it in serial order, never its own) | Rewritten by `-j` before every wave; safe with a non-empty `generated/` |
@@ -72,30 +79,22 @@ OBJC2_FSYNC=1 …             # fsync each written file (default off)
 rm -rf _cache               # full cold rebuild next generate
 ```
 
-## Test / check
+## Test / check (forced recipes)
 
-```bash
-# Tree invariants (generated symlinks + moon.pkg imports)
-./scripts/check-tree.sh
+| # | Situation | Command |
+| --- | --- | --- |
+| R1 | Inner loop (one package) | `./scripts/objc2-build.sh generate <Pkg> --with-deps` then `./scripts/objc2-build.sh check` |
+| R2 | Regenerate all | `./scripts/objc2-build.sh generate -j 8` then `./scripts/objc2-build.sh check` |
+| R3 | Type-check whole module (1 moon process) | `./scripts/objc2-build.sh check` |
+| R4 | Host unit tests (`Objc2Encode`, `Objc2Tools`, `Objc2Runtime`, `Foundation` on macOS) | `./scripts/objc2-build.sh test` |
+| R5 | Tree invariants | `./scripts/check-tree.sh` |
+| R6 | PR gate (once; add `--apple` / `--sanitize` / `--all` when needed) | `./scripts/ci.sh` |
+| R7 | Consumer SDK tarball | `./scripts/objc2-build.sh pack --check` |
+| R13 | Non-macOS slice check/test | `./scripts/objc2-build.sh check --target ios-sim Foundation` / `./scripts/objc2-build.sh test --target ios-sim Foundation UIKit` |
+| R14 | Ignore generate stamps | `./scripts/objc2-build.sh generate … --force` |
+| R15 | Refresh package READMEs only | `moon run Objc2Tools --target native -- --readmes` |
 
-# Floor (no Apple frameworks)
-moon test -p opraying/objc2/Objc2Encode --target native
-moon test -p opraying/objc2/Objc2Tools --target native
-
-# One Apple package
-moon test -p opraying/objc2/Foundation --target native
-./scripts/objc2-build.sh test Foundation
-
-# Simulator (same generated/; different link + cc)
-./scripts/objc2-build.sh test --target ios-sim Foundation UIKit
-
-./scripts/objc2-build.sh check Foundation   # 0-warning moon check
-moon run examples/hello --target native     # macOS smoke (exits)
-moon run examples/showcase --target native  # macOS window + Metal shader
-./scripts/new-app.sh my-app                 # scaffold examples/my-app/
-```
-
-Do **not** whole-module `moon check` / `moon test` until every crate is ported.
+On Ubuntu Cloud hosts without an Xcode SDK, run `./scripts/objc2-build.sh test` (`Objc2Encode` + `Objc2Tools` only) instead of Apple framework tests or `examples/hello`. On a Mac with Xcode, R3 is always one whole-module `./scripts/objc2-build.sh check`.
 
 ## Shipping (user-installable SDK)
 
