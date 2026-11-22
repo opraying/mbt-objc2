@@ -46,7 +46,7 @@ test "avail_req: above the floor, inference from iOS, deprecation" {
   inspect(r.need == [150000, 180000, 180000, 110000, 20000, 180000], content="true")
   inspect(
     r.doc().unwrap(),
-    content="Since macOS 15.0, iOS 18.0, tvOS 18.0, watchOS 11.0, visionOS 2.0 (minimum macOS 14.0, iOS 17.0, tvOS 17.0, watchOS 10.0, visionOS 1.0): older systems raise `CocoaError` (`is_unavailable()`).",
+    content="Since: macOS 15.0, iOS 18.0, tvOS 18.0, watchOS 11.0, visionOS 2.0 (floor macOS 14.0, iOS 17.0, tvOS 17.0, watchOS 10.0, visionOS 1.0); older systems raise CocoaError (is_unavailable()).",
   )
   let o = avail_req(docs, "method:A -old", None).unwrap()
   inspect(o.guarded(), content="false")
@@ -106,5 +106,36 @@ test "guard_chunk turns a direct pub extern binding into a guarded wrapper" {
       #|extern "C" fn objc2_guarded_cg_x(c : CGContext, h : Double) -> Bool = "objc2_CGX"
       #|
     ),
+  )
+}
+
+///|
+test "O5: member inherits class floor, emits _available twin, and weak_fns raises CocoaError" {
+  let docs : Map[String, String] = Map([
+    ("avail:class:Box", "macos=150000,0,0;ios=180000,0,0"),
+  ])
+  let r = avail_req(docs, "method:Box -ping", Some("class:Box")).unwrap()
+  inspect(r.need == [150000, 180000, 180000, 110000, 20000, 180000], content="true")
+  let src =
+    #|///|
+    #|/// Ping.
+    #|/// Since: macOS 15.0 (floor macOS 14.0); older systems raise CocoaError (is_unavailable()).
+    #|pub fn Box::ping(self : Box) -> Unit raise @Objc2Runtime.CocoaError {
+    #|  @Objc2Runtime.require_os("Box::ping", 150000, 0, 0, 0, 0, 0)
+    #|  ()
+    #|}
+    #|
+    #|///|
+    #|/// Weak C fn.
+    #|pub fn weak_helper(x : Int) -> Int raise @Objc2Runtime.CocoaError {
+    #|  @Objc2Runtime.require_symbol("weak_helper", b"weak_helper")
+    #|  x
+    #|}
+  let out = add_available_twins(src, "")
+  inspect(out.contains("pub fn Box::ping_available() -> Bool {"), content="true")
+  inspect(out.contains("@Objc2Runtime.os_available(150000, 0, 0, 0, 0, 0)"), content="true")
+  inspect(
+    out.contains("pub fn weak_helper_available() -> Bool {\n  @Objc2Runtime.symbol_available(b\"weak_helper\")\n}"),
+    content="true",
   )
 }

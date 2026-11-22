@@ -53,7 +53,7 @@ test "rename changes MoonBit name, not C symbol" {
   let ir = parse_header("Tiny.h", TINY_H).unwrap()
   let cfg = parse_config("class.Tiny.methods.new.renamed = \"make\"\n").unwrap()
   let out = emit_with_config(ir, "tiny.generated.c", cfg).unwrap()
-  inspect(out.mbt.contains("fn Tiny::make() -> Tiny?"), content="true")
+  inspect(out.mbt.contains("fn Tiny::make() -> Tiny {"), content="true")
   inspect(out.mbt.contains("msg_send_id("), content="true")
   inspect(out.c.contains("objc2_Tiny_new"), content="false")
   inspect(out.mbt.contains("fn Tiny::new()"), content="false")
@@ -72,7 +72,7 @@ test "force return nullability nonnull emits Object" {
     content="nonnull",
   )
   let out = emit_with_config(ir, "tiny.generated.c", cfg).unwrap()
-  inspect(out.mbt.contains("abort(\"nil Tiny\")"), content="true")
+  inspect(out.mbt.contains("@Objc2Runtime.nonnull_result("), content="true")
   inspect(out.mbt.contains("fn Tiny::new() -> Tiny {"), content="true")
   inspect(out.mbt.contains("fn Tiny::new() -> Tiny?"), content="false")
 }
@@ -270,4 +270,14 @@ test "note_handwritten_mbt records generic and async methods" {
   assert_true(cfg.handwritten_methods.contains("NSURLSession\tfetch"))
   assert_true(cfg.handwritten_methods.contains("NSString\tof"))
   assert_eq(cfg.handwritten_methods.length(), 3)
+}
+
+///|
+test "O4: generated class emits T::cast" {
+  let ir = parse_header("Tiny.h", TINY_H).unwrap()
+  let out = emit(ir, "tiny.generated.c").unwrap()
+  inspect(
+    out.mbt.contains("pub fn[S : @Objc2Runtime.ObjCObject] Tiny::cast(x : S) -> Tiny? {"),
+    content="true",
+  )
 }

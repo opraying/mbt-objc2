@@ -301,22 +301,42 @@ fn public_return_type(ffi_ret : String, class_ret : String?) -> String {
 }
 
 ///|
-fn wrap_return(call : String, ffi_ret : String, class_ret : String?) -> String {
+fn wrap_return(
+  call : String,
+  ffi_ret : String,
+  class_ret : String?,
+  what? : String = "object",
+) -> String {
+  // A non-null (`Object`) result still crosses C as `NullableObject`
+  // (`ffi_extern_ret`); nil aborts with "<what> returned nil".
   match class_ret {
     Some(c) =>
       if ffi_ret == "NullableObject" {
         "\{c}::adopt(\{call})"
       } else if ffi_ret == "Object" {
-        "\{c}::from_object(\{call})"
+        "\{c}::from_object(@Objc2Runtime.nonnull_object(\{call}, \"\{what}\"))"
       } else {
         call
       }
     None =>
       if ffi_ret == "NullableObject" {
         "@Objc2Runtime.adopt_object(\{call})"
+      } else if ffi_ret == "Object" {
+        "@Objc2Runtime.nonnull_object(\{call}, \"\{what}\")"
       } else {
         call
       }
+  }
+}
+
+///|
+/// The `extern "C"` result type for a public FFI result type: non-null
+/// objects still cross as `NullableObject` so nil is checked, not trusted.
+fn ffi_extern_ret(ffi_ret : String) -> String {
+  if ffi_ret == "Object" {
+    "NullableObject"
+  } else {
+    ffi_ret
   }
 }
 
@@ -561,6 +581,14 @@ fn emit_class_type(
     "  @Objc2Runtime.adopt_class(@Objc2Runtime.class_get(b\"\{cls.name}\"))\n",
   )
   buf.write_string("}\n\n")
+  if !used_meth.contains("cast") &&
+    config.handwritten_methods.get("\{cls.name}\tcast") != Some(true) {
+    buf.write_string(
+      "pub fn[S : @Objc2Runtime.ObjCObject] \{cls.name}::cast(x : S) -> \{cls.name}? {\n",
+    )
+    buf.write_string("  @Objc2Runtime.cast(x)\n")
+    buf.write_string("}\n\n")
+  }
   buf.write_string(
     "pub impl @Objc2Runtime.ObjCObject for \{cls.name} with as_object(self) {\n",
   )
@@ -625,13 +653,13 @@ fn emit_class_type(
     if !used_meth.contains("new_on_main") &&
       config.handwritten_methods.get("\{cls.name}\tnew_on_main") != Some(true) {
       buf.write_string(
-        "\npub fn \{cls.name}::new_on_main(mtm : @Objc2Runtime.MainThreadMarker) -> \{cls.name}? {\n  mtm.new_instance()\n}\n",
+        "\npub fn \{cls.name}::new_on_main(mtm : @Objc2Runtime.MainThreadMarker) -> \{cls.name} {\n  @Objc2Runtime.nonnull_result(mtm.new_instance(), \"\{cls.name}::new\")\n}\n",
       )
     }
     if !used_meth.contains("alloc_on_main") &&
       config.handwritten_methods.get("\{cls.name}\talloc_on_main") != Some(true) {
       buf.write_string(
-        "\npub fn \{cls.name}::alloc_on_main(mtm : @Objc2Runtime.MainThreadMarker) -> \{cls.name}? {\n  mtm.alloc()\n}\n",
+        "\npub fn \{cls.name}::alloc_on_main(mtm : @Objc2Runtime.MainThreadMarker) -> \{cls.name} {\n  @Objc2Runtime.nonnull_result(mtm.alloc(), \"\{cls.name}::alloc\")\n}\n",
       )
     }
   }

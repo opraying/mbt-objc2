@@ -140,3 +140,30 @@ test "rewrite_cftype_params: CFType and CF base types take any matching CF value
   // Optional and self parameters stay.
   inspect(out.contains("pub fn f(x : CFType?, self : CFType) -> Unit {"), content="true")
 }
+
+///|
+test "rewrite_nsstring_returns: bridges NSString returns to String unless skipped" {
+  let src =
+    #|pub fn NSString::alloc() -> NSString {
+    #|  NSString::from_object(x)
+    #|}
+    #|pub fn NSString::lowercase_string(self : NSString) -> NSString {
+    #|  objc2_ffi(self)
+    #|}
+    #|pub fn NSWindow::title(self : NSWindow) -> @Foundation.NSString {
+    #|  objc2_ffi(self)
+    #|}
+    #|pub fn NSURL::path(self : NSURL) -> @Foundation.NSString? {
+    #|  objc2_ffi(self)
+    #|}
+    #|pub fn NSData::fast_str(self : NSData) -> @Foundation.NSString {
+    #|  objc2_ffi(self)
+    #|}
+  let cfg = parse_config("[strings]\nskip = [\"NSData::fast_str\"]\n").unwrap()
+  let out = rewrite_nsstring_returns(src, cfg)
+  inspect(out.contains("pub fn NSString::alloc() -> NSString {"), content="true")
+  inspect(out.contains("pub fn NSString::lowercase_string(self : NSString) -> String {"), content="true")
+  inspect(out.contains("pub fn NSWindow::title(self : NSWindow) -> String {"), content="true")
+  inspect(out.contains("pub fn NSURL::path(self : NSURL) -> String? {"), content="true")
+  inspect(out.contains("pub fn NSData::fast_str(self : NSData) -> @Foundation.NSString {"), content="true")
+}

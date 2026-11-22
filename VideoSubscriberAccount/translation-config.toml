@@ -7,3 +7,6 @@ tvos = "10.0"
 visionos = "1.0"
 
 external.UIViewController.module = "UIKit.UIViewController"
+
+# Throws NSInternalInconsistencyException outside an app bundle (OBJC2_TRY -> nil).
+class.VSUserAccount.methods."initWithAccountType:updateURL:".return.nullability = "nullable"

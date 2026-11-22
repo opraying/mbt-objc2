@@ -148,18 +148,17 @@ fn doc_link_path(key : String) -> String? {
 ///|
 /// Method docs; the link falls back to the superclasses this unit knows,
 /// then `NSObject` (inherited `+alloc` / `-description` copies).
-fn method_docs_and_link(
+fn method_doc_link_path(
   on : Bool,
-  docs : Map[String, String],
   supers : Map[String, String],
   cls : String,
   class_method : Bool,
   sel : String,
 ) -> String? {
-  let key = doc_key_method(cls, class_method, sel)
   if !on {
-    return docs.get(key)
+    return None
   }
+  let key = doc_key_method(cls, class_method, sel)
   let mut path = doc_link_path(key)
   let mut c = supers.get(cls)
   let mut hops = 0
@@ -176,15 +175,16 @@ fn method_docs_and_link(
     }
     hops = hops + 1
   }
-  with_link(docs.get(key), path)
+  path
 }
+
 
 ///|
 fn with_link(text : String?, path : String?) -> String? {
   match path {
     None => text
     Some(p) => {
-      let link = "[Apple documentation](https://developer.apple.com/documentation/\{p})"
+      let link = "Docs: https://developer.apple.com/documentation/\{p}"
       match text {
         Some(t) if !t.is_empty() => Some("\{t}\n\n\{link}")
         _ => Some(link)

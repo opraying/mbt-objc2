@@ -534,15 +534,24 @@ fn emit_mbt_async_companion(
   match cancel_op {
     None => ()
     Some(starts_suspended) => {
-      buf.write_string("  match objc2_op {\n    Some(op) => {\n")
-      buf.write_string("      \{box_var}.cancel_with(op.as_object())\n")
+      // A `nonnull` operation result is `T`, a nullable one `T?`.
+      let nonnull_op = meth.return_ty.nullability == Some("nonnull")
+      let ind = if nonnull_op { "  " } else { "      " }
+      if nonnull_op {
+        buf.write_string("  let op = objc2_op\n")
+      } else {
+        buf.write_string("  match objc2_op {\n    Some(op) => {\n")
+      }
+      buf.write_string("\{ind}\{box_var}.cancel_with(op.as_object())\n")
       if starts_suspended {
         // Session tasks start suspended.
         buf.write_string(
-          "      @Objc2Runtime.msg_send_void(op.as_object(), @Objc2Runtime.sel_register(b\"resume\"))\n",
+          "\{ind}@Objc2Runtime.msg_send_void(op.as_object(), @Objc2Runtime.sel_register(b\"resume\"))\n",
         )
       }
-      buf.write_string("    }\n    None => ()\n  }\n")
+      if !nonnull_op {
+        buf.write_string("    }\n    None => ()\n  }\n")
+      }
     }
   }
   buf.write_string(wait_stmt)

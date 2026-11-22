@@ -123,8 +123,17 @@ Key is `c|RET|ARGS` (class receiver) or `i|RET|ARGS` (instance).
 Slots: `id` `@` (nullable or not; trampoline C args are GC `Object`.
 Explicit `nullable` public params are `Object?` / `T?` via
 `object_or_none`; clang unspecified/`nonnull` stay `Object` / `T`.
-Nullability comes from attributed types (`IncludeAttributedTypes`); results
-are always `T?`, and non-`id` args drop it).
+Nullability comes from attributed types (`IncludeAttributedTypes`): `nonnull`
+(including `NS_ASSUME_NONNULL` regions and unannotated `init*`/`new`/`alloc`)
+returns `T` via `@Objc2Runtime.nonnull_result`/`nonnull_object`, while
+explicit `nullable` and unspecified results stay `T?`. Non-`id` args drop
+nullability). `NSString *` returns are bridged to `String`/`String?` by
+`rewrite_nsstring_returns` unless excluded via `[strings]` in
+`translation-config.toml`. `T::cast` is emitted on every class and protocol
+wrapper, `<name>_available() -> Bool` accompanies `require_os`/`require_symbol`
+guards (with enclosing class/protocol availability floor propagated to members
+and `weak_fns` guarded via `require_symbol`), and doc links emit
+`Docs: <url>` last.
 `cls` `#`, `sel` `:`, `i32` `iIsS`, `i64` `qQlL`, `f64` `d`, `f32` `f`
 (MoonBit `Double`, trampoline C converts), `bool` `BcC`
 (only bool-like spellings: `BOOL`, `Boolean`, `GLboolean`, `bool`; other
@@ -755,7 +764,7 @@ arr.enumerate_objects_using_block(fn(obj, idx) { … ; false })   // true = stop
 `python3 scripts/fetch-doc-links.py` writes the gitignored
 `Objc2Tools/doc-links.tsv` from developer.apple.com's public navigator
 index: symbol names and page paths only, no documentation text. With the
-file present, generation appends `/// [Apple documentation](…)` to every
+file present, generation appends `/// Docs: <url>` as the last doc line to every
 class, method, function and constant it can match. That covers about 97% of
 the generated API, apart from plumbing (`as_*`, `adopt`, …). Matching uses
 the Objective-C names from the index (`method:NSWindow

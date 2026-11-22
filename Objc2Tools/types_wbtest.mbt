@@ -101,7 +101,7 @@ test "id<P>, object typedefs, init-family id, CF refs in methods" {
   let out = ty_out()
   assert_true(
     out.mbt.contains(
-      "pub fn Thing::init_with_device_type(self : Thing, device : MTLDevice, type_ : NSString) -> Thing? {",
+      "pub fn Thing::init_with_device_type(self : Thing, device : MTLDevice, type_ : NSString) -> Thing {",
     ),
   )
   assert_true(out.mbt.contains("pub fn Thing::color_matrix(self : Thing) -> @Objc2Runtime.CFString {"))
@@ -116,7 +116,7 @@ test "NS_UNAVAILABLE init/new (incl. instance -new) are dropped, not re-inherite
   assert_false(out.mbt.contains("pub fn Odd::new("))
   assert_true(out.mbt.contains("pub fn Odd::poke("))
   // Classes without the marker still inherit +new.
-  assert_true(out.mbt.contains("pub fn NSString::new() -> NSString? {"))
+  assert_true(out.mbt.contains("pub fn NSString::new() -> NSString {"))
 }
 
 ///|

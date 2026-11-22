@@ -27,12 +27,6 @@ test "labelled form: base from the first selector piece, deprecated long name" {
       #|  W::adopt(w_initWithRect_style_defer_(self, rect, style, flag))
       #|}
       #|
-      #|///|
-      #|#deprecated("Use `W::init_with_rect` with labelled arguments.")
-      #|pub fn W::init_with_rect_style_defer(self : W, rect : Int, style : Int, flag : Bool) -> W? {
-      #|  W::init_with_rect(self, rect, style=style, defer_=flag)
-      #|}
-      #|
       #|pub fn W::make(self : W) -> W? {
       #|  W::init_with_rect(self, 1, style=2, defer_=true)
       #|}
@@ -77,10 +71,8 @@ test "labelled form: the optional-extending member owns the base, others retry" 
     content=(
       #|pub fn P::count_parent_pending(n : Int, p : Int, k : Int) -> P? {
       #|pub fn P::count(n : Int, parent~ : Int) -> P? {
-      #|pub fn P::count_parent(n : Int, p : Int) -> P? {
       #|pub fn W::init_with_rect_style(self : W, rect : Int, style : Int) -> W? {
       #|pub fn W::init_with_rect(self : W, rect : Int, style~ : Int, screen? : Int) -> W? {
-      #|pub fn W::init_with_rect_style_screen(self : W, rect : Int, style : Int, screen? : Int) -> W? {
     ),
   )
 }

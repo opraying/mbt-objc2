@@ -51,17 +51,18 @@ fn split_top_commas(s : String) -> Array[String] {
 
 ///|
 /// `alloc` + `init…` in one call, like Swift's `NSMenuItem(title:action:keyEquivalent:)`:
-/// for each published `Cls::init_with_x(self : Cls, …) -> Cls?` emit
-/// `Cls::new_with_x(…) -> Cls?`. Only when the class publishes `alloc()`
-/// and the name is free.
+/// for each published `Cls::init_with_x(self : Cls, …) -> Cls` emit
+/// `Cls::new_with_x(…) -> Cls` (`Cls?` when the init is failable). Only
+/// when the class publishes `alloc()` and the name is free.
 fn new_with_chunks(
   cls : String,
   chunks : Array[String],
   used : Map[String, Bool],
 ) -> Array[String] {
   let out : Array[String] = []
-  let alloc_sig = "pub fn \{cls}::alloc() -> \{cls}?"
-  if !chunks.iter().any(fn(ch) { ch.contains(alloc_sig) }) {
+  let alloc_sig = "pub fn \{cls}::alloc() -> \{cls}"
+  let alloc_opt = chunks.iter().any(fn(ch) { ch.contains(alloc_sig + "? {") })
+  if !alloc_opt && !chunks.iter().any(fn(ch) { ch.contains(alloc_sig + " {") }) {
     return out
   }
   let head = "pub fn \{cls}::init_"
@@ -100,7 +101,8 @@ fn new_with_chunks(
       } else {
         continue
       }
-      if !ret.has_prefix("\{cls}?") {
+      let ret_opt = ret.has_prefix("\{cls}?")
+      if !ret_opt && ret != cls && !ret.has_prefix("\{cls} ") {
         continue
       }
       let new_name = "new" + name[4:].to_owned()
@@ -121,8 +123,15 @@ fn new_with_chunks(
       }
       used.set(new_name, true)
       let sig_params = params.join(", ")
+      let body = if !alloc_opt {
+        "  \{cls}::\{name}(\{(["\{cls}::alloc()"] + args).join(", ")})\n"
+      } else if ret_opt {
+        "  match \{cls}::alloc() {\n    None => None\n    Some(objc2_allocated) => \{cls}::\{name}(\{(["objc2_allocated"] + args).join(", ")})\n  }\n"
+      } else {
+        "  \{cls}::\{name}(\{(["@Objc2Runtime.nonnull_result(\{cls}::alloc(), \"\{cls}::alloc\")"] + args).join(", ")})\n"
+      }
       out.push(
-        "///|\n/// `\{cls}::alloc()` then `\{cls}::\{name}`.\npub fn \{cls}::\{new_name}(\{sig_params}) -> \{ret} {\n  match \{cls}::alloc() {\n    None => None\n    Some(objc2_allocated) => \{cls}::\{name}(\{(["objc2_allocated"] + args).join(", ")})\n  }\n}\n",
+        "///|\n/// `\{cls}::alloc()` then `\{cls}::\{name}`.\npub fn \{cls}::\{new_name}(\{sig_params}) -> \{ret} {\n\{body}}\n",
       )
       break
     }

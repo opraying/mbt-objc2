@@ -174,6 +174,9 @@ pub struct TranslationConfig {
   /// Append developer.apple.com links (`doc_links.mbt`). SDK units only, so
   /// fixture goldens do not depend on the gitignored link table.
   mut doc_links : Bool
+  /// Bridge `NSString *` returns to `String` / `String?` (`[strings]` config).
+  mut strings_bridged : Bool
+  strings_skip : Map[String, Bool]
 }
 
 ///|
@@ -205,6 +208,8 @@ pub fn TranslationConfig::empty() -> TranslationConfig {
     weak_fns: {},
     emit_mbt: true,
     doc_links: false,
+    strings_bridged: true,
+    strings_skip: {},
   }
 }
 
@@ -216,15 +221,24 @@ pub fn parse_config(text : String) -> Result[TranslationConfig, String] {
   let mut n = 0
   let mut pending = ""
   let mut pending_line = 0
+  let mut section = ""
   for raw in text.split("\n") {
     n = n + 1
     let line = strip_comment(raw.to_owned())
     if line.is_empty() {
       continue
     }
+    if pending.is_empty() && line.has_prefix("[") && line.has_suffix("]") {
+      section = line[1:line.length() - 1].trim().to_owned()
+      continue
+    }
     let combined = if pending.is_empty() {
       pending_line = n
-      line
+      if section == "strings" && !line.has_prefix("strings.") {
+        "strings.\{line}"
+      } else {
+        line
+      }
     } else {
       "\{pending} \{line}"
     }
@@ -574,6 +588,17 @@ fn TranslationConfig::enrich_method(
     return_ty.spelling.trim() == "id" &&
     ((!meth.class_method && family is Init) || (meth.class_method && family is New)) {
     { ..return_ty, spelling: "instancetype" }
+  } else {
+    return_ty
+  }
+  // Unannotated `-init…` / `+new…` / `+alloc` (NSObject.h is not audited)
+  // are non-null like Swift's `init()`; an explicit `nullable` (failable
+  // `init?`) or a toml `return.nullability` pin wins.
+  let return_ty = if encode_key(return_ty.encode) == "@" &&
+    return_ty.nullability is None &&
+    ((!meth.class_method && family is Init) ||
+    (meth.class_method && (family is New || family is Alloc))) {
+    { ..return_ty, nullability: Some("nonnull") }
   } else {
     return_ty
   }
@@ -975,6 +1000,28 @@ fn apply_key(
     apply_struct_key(cfg, segs, value)
   } else if segs[0] == "class" {
     apply_class_key(cfg, segs, value)
+  } else if segs[0] == "strings" {
+    if segs.length() == 2 && segs[1] == "bridged" {
+      match value {
+        Bool(b) => cfg.strings_bridged = b
+        _ => ()
+      }
+    } else if segs.length() == 2 && segs[1] == "return" {
+      match value {
+        Str("nsstring") => cfg.strings_bridged = false
+        Str("string") => cfg.strings_bridged = true
+        _ => ()
+      }
+    } else if segs.length() == 2 && (segs[1] == "skip" || segs[1] == "raw") {
+      match value {
+        List(items) =>
+          for item in items {
+            cfg.strings_skip.set(item, true)
+          }
+        _ => ()
+      }
+    }
+    Ok(())
   } else {
     Ok(())
   }

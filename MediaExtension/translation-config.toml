@@ -16,3 +16,6 @@ class.MERAWProcessingFloatParameter.methods."hasNeutralValue:".arguments.0.bound
 class.MERAWProcessingFloatParameter.methods."hasCameraValue:".arguments.0.bounds = "single"
 class.MERAWProcessingListParameter.methods."hasNeutralValue:".arguments.0.bounds = "single"
 class.MERAWProcessingListParameter.methods."hasCameraValue:".arguments.0.bounds = "single"
+
+# Throws NSException when formatDescriptions is empty (OBJC2_TRY -> nil).
+class.METrackInfo.methods."initWithMediaType:trackID:formatDescriptions:".return.nullability = "nullable"

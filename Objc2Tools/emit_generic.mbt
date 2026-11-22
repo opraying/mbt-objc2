@@ -303,7 +303,11 @@ fn wrap_generic_return(ms : String, coll : GenericColl) -> String? {
     return None
   }
   let ret_old = "-> \{coll.untyped}?"
-  if !sig.contains(ret_old) {
+  // A `nonnull` result is published without `?` (`-> NSArray`).
+  let ret_nonnull = "-> \{coll.untyped}"
+  let nonnull = !sig.contains(ret_old) &&
+    (sig.has_suffix(ret_nonnull) || sig.contains(ret_nonnull + " raise "))
+  if !sig.contains(ret_old) && !nonnull {
     return None
   }
   let body_start = sig_end + 3
@@ -318,13 +322,28 @@ fn wrap_generic_return(ms : String, coll : GenericColl) -> String? {
   if body.contains("return ") {
     return None
   }
-  let new_sig = sig.replace(old=ret_old, new="-> \{coll.typed}?")
   let indented = body
     .split("\n")
     .map(fn(l) { if l.is_empty() { "" } else { "  " + l.to_owned() } })
     .collect()
     .join("\n")
-  let new_body = "  let objc2_untyped : \{coll.untyped}? = {\n\{indented}  }\n  objc2_untyped.map(fn(a) { \{coll.wrap}(a) })\n"
+  let (new_sig, new_body) = if nonnull {
+    let s = if sig.has_suffix(ret_nonnull) {
+      sig[:sig.length() - ret_nonnull.length()].to_owned() +
+      "-> \{coll.typed}"
+    } else {
+      sig.replace(old=ret_nonnull + " raise ", new="-> \{coll.typed} raise ")
+    }
+    (
+      s,
+      "  let objc2_untyped : \{coll.untyped} = {\n\{indented}  }\n  \{coll.wrap}(objc2_untyped)\n",
+    )
+  } else {
+    (
+      sig.replace(old=ret_old, new="-> \{coll.typed}?"),
+      "  let objc2_untyped : \{coll.untyped}? = {\n\{indented}  }\n  objc2_untyped.map(fn(a) { \{coll.wrap}(a) })\n",
+    )
+  }
   Some(ms[:at].to_owned() + new_sig + " {\n" + new_body + ms[body_end:].to_owned())
 }
 

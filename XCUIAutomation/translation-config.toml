@@ -22,3 +22,7 @@ class.XCUIElementQuery.main-thread-only = true
 # code, it doesn't matter _that_ much anyhow if it's unsound (though we'd
 # still like to avoid it of course).
 unsafe-default-safety.documentation-is-reviewed = true
+
+# Raises NSInternalInconsistencyException outside a UI test bundle (OBJC2_TRY -> nil).
+class.XCUIApplication.methods."initWithBundleIdentifier:".return.nullability = "nullable"
+class.XCUIApplication.methods."initWithURL:".return.nullability = "nullable"

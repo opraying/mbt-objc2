@@ -8,3 +8,9 @@ visionos = "1.0"
 
 # unknown error result type Primitive(Int)
 class.BAAssetPackManager.methods."fileDescriptorForPath:searchingInAssetPackWithIdentifier:error:".skipped = true
+
+# Throws NSInvalidArgumentException when app group is absent from main bundle (OBJC2_TRY -> nil).
+class.BAURLDownload.methods."initWithIdentifier:request:applicationGroupIdentifier:".return.nullability = "nullable"
+class.BAURLDownload.methods."initWithIdentifier:request:applicationGroupIdentifier:priority:".return.nullability = "nullable"
+class.BAURLDownload.methods."initWithIdentifier:request:fileSize:applicationGroupIdentifier:".return.nullability = "nullable"
+class.BAURLDownload.methods."initWithIdentifier:request:essential:fileSize:applicationGroupIdentifier:priority:".return.nullability = "nullable"

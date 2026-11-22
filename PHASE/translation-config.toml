@@ -10,3 +10,7 @@ visionos = "1.0"
 
 # Block uses C99 boolean
 class.PHASEAssetRegistry.methods."unregisterAssetWithIdentifier:completion:".skipped = true
+
+# +new is NS_UNAVAILABLE on PHASEDistanceModelParameters (throws NSException -> nil).
+class.PHASEDistanceModelParameters.methods.new.return.nullability = "nullable"
+class.PHASEGeometricSpreadingDistanceModelParameters.methods.new.return.nullability = "nullable"

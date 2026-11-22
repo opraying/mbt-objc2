@@ -455,10 +455,10 @@ test "nullable ObjC arguments are optional; results stay optional" {
       assert_true(
         m.args.map(fn(a) { a.ty.nullability }) == [Some("nonnull"), Some("nullable")],
       )
-      assert_true(m.return_ty.nullability is None)
+      assert_true(m.return_ty.nullability == Some("nonnull"))
       let out = ir.emit("null.generated.m").unwrap()
       inspect(
-        out.mbt.contains("exc_with_name_reason(name : Object, reason : Object?)"),
+        out.mbt.contains("exc_with_name_reason(name : Object, reason : Object?) -> Exc {"),
         content="true",
       )
     }

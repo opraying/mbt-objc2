@@ -5,3 +5,6 @@ macos = "10.10"
 
 # Both a protocol and a class, so we use Swift's naming scheme
 protocol.FIFinderSync.renamed = "FIFinderSyncProtocol"
+
+# Outside a Finder Sync extension process, +defaultController legitimately returns nil
+class.FIFinderSyncController.methods.defaultController.return.nullability = "nullable"

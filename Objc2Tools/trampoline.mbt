@@ -584,7 +584,14 @@ fn emit_mbt_send(
     None =>
       match uret {
         Some(u) => scalar_from_ffi(call, meth.return_ty, ffi_ret, u)
-        None => wrap_send(call, ffi_ret, class_ret, tramp.family)
+        None =>
+          wrap_send(
+            call,
+            ffi_ret,
+            class_ret,
+            tramp.family,
+            what="\{class_name}::\{meth.selector}",
+          )
       }
   }
   let body = if has_error {
@@ -615,6 +622,7 @@ fn wrap_send(
   ffi_ret : String,
   class_ret : String?,
   id_ret : Bool,
+  what? : String = "object",
 ) -> String {
   if !id_ret {
     return call
@@ -624,13 +632,13 @@ fn wrap_send(
       if ffi_ret == "NullableObject" {
         "match \{call} {\n    None => None\n    Some(o) => Some(\{c}::from_object(o))\n  }"
       } else {
-        "match \{call} {\n    None => abort(\"nil \{c}\")\n    Some(o) => \{c}::from_object(o)\n  }"
+        "\{c}::from_object(@Objc2Runtime.nonnull_result(\{call}, \"\{what}\"))"
       }
     None =>
       if ffi_ret == "NullableObject" {
         call
       } else {
-        "match \{call} {\n    None => abort(\"nil object\")\n    Some(o) => o\n  }"
+        "@Objc2Runtime.nonnull_result(\{call}, \"\{what}\")"
       }
   }
 }

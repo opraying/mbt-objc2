@@ -8,3 +8,6 @@ maccatalyst = "14.0"
 const.kNSPrefPaneHelpMenuInfoPListKey.skipped = true
 const.kNSPrefPaneHelpMenuTitleKey.skipped = true
 const.kNSPrefPaneHelpMenuAnchorKey.skipped = true
+
+# Returns nil before a nib is loaded.
+class.NSPreferencePane.methods.mainView.return.nullability = "nullable"

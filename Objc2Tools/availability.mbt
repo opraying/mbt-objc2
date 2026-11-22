@@ -394,7 +394,7 @@ fn AvailReq::doc(self : AvailReq) -> String? {
     since.push("\{avail_display[i]} \{version_text(v)}")
     floors.push("\{avail_display[i]} \{version_text(floor[i])}")
   }
-  let line = "Since \{since.join(", ")} (minimum \{floors.join(", ")}): older systems raise `CocoaError` (`is_unavailable()`)."
+  let line = "Since: \{since.join(", ")} (floor \{floors.join(", ")}); older systems raise CocoaError (is_unavailable())."
   match self.deprecated {
     Some(d) => Some("\{line}\nDeprecated: \{d}.")
     None => Some(line)
@@ -489,27 +489,72 @@ fn fn_avail_req(docs : Map[String, String], f : FnIr) -> AvailReq? {
 }
 
 ///|
-/// Header docs + link of a C function, plus its `Since …` line.
+/// Header docs + `Since:` line + Apple documentation link (last line) for a C function.
 fn fn_avail_doc(on : Bool, docs : Map[String, String], f : FnIr) -> String? {
-  join_doc(docs_and_link(on, docs, doc_key_fn(f.name)), match fn_avail_req(docs, f) {
+  let key = doc_key_fn(f.name)
+  let summary = join_doc(docs.get(key), match fn_avail_req(docs, f) {
     Some(r) => r.doc()
     None => None
   })
+  if on {
+    with_link(summary, doc_link_path(key))
+  } else {
+    summary
+  }
+}
+
+///|
+/// Guard a weak C function (`config.weak_fns`) with `@Objc2Runtime.require_symbol`
+/// so calling it on an unsupported slice raises `CocoaError` (`is_unavailable() == true`)
+/// instead of hitting the zero-returning C fallback.
+fn guard_weak_symbol(chunk : String, c_name : String) -> String {
+  let lines = chunk.split("\n").map(fn(l) { l.to_owned() }).to_array()
+  let out = StringBuilder()
+  let mut changed = false
+  for i, l in lines {
+    let is_hdr = (l.has_prefix("pub fn") || l.has_prefix("pub async fn")) &&
+      l.has_suffix(" {")
+    if is_hdr {
+      let name = match parse_fn_header(l) {
+        Some(h) => h.name
+        None => c_name
+      }
+      let hdr = if l.contains(" raise ") {
+        l
+      } else {
+        "\{l[:l.length() - 2]} raise @Objc2Runtime.CocoaError {"
+      }
+      out.write_string(hdr)
+      out.write_string("\n  @Objc2Runtime.require_symbol(\"\{name}\", b\"\{c_name}\")")
+      changed = true
+    } else {
+      out.write_string(l)
+    }
+    if i + 1 < lines.length() {
+      out.write_char('\n')
+    }
+  }
+  if changed {
+    out.to_string()
+  } else {
+    chunk
+  }
 }
 ///|
 /// The status error model (`apply_error_model`) wraps a guarded C function
 /// as `x_status` (raw code, `raise CocoaError` from the guard) plus `x`
 /// raising `StatusError`: `x` then raises either, so it is declared with
 /// a plain `raise` (`Error`); catch `StatusError` / `CocoaError` there.
-fn guard_status_forms(chunks : Array[String], req : AvailReq?) -> Array[String] {
-  guard req is Some(r) && r.guarded() else { return chunks }
+fn guard_status_forms(chunks : Array[String], req : AvailReq?, weak? : Bool = false) -> Array[String] {
+  let need = weak || (req is Some(r) && r.guarded())
+  guard need else { return chunks }
   chunks.map(fn(ch) {
     ch.replace_all(old=" raise @Objc2Runtime.StatusError {", new=" raise {")
   })
 }
 
 ///|
-/// `Since …` line for a class type introduced above the floor: no guard
+/// `Since:` line for a class type introduced above the floor: no guard
 /// (its members need an instance); on older systems the class is absent.
 fn class_avail_doc(docs : Map[String, String], name : String) -> String? {
   guard avail_req(docs, doc_key_class(name), None) is Some(r) && r.guarded() else {
@@ -517,13 +562,15 @@ fn class_avail_doc(docs : Map[String, String], name : String) -> String? {
   }
   let floor = min_os()
   let since : Array[String] = []
+  let floors : Array[String] = []
   for i, v in r.need {
     if v == 0 || (i == 5 && r.need[1] == v) {
       continue
     }
-    since.push("\{avail_display[i]} \{version_text(v)} (minimum \{version_text(floor[i])})")
+    since.push("\{avail_display[i]} \{version_text(v)}")
+    floors.push("\{avail_display[i]} \{version_text(floor[i])}")
   }
-  Some("Since \{since.join(", ")}: absent on older systems (`static_class()` is `None`).")
+  Some("Since: \{since.join(", ")} (floor \{floors.join(", ")}); absent on older systems (`static_class()` is `None`).")
 }
 ///|
 /// `pub extern "C" fn name(params) -> R = "sym"` (a direct binding to the
@@ -573,4 +620,122 @@ fn guard_extern(line : String, args : String) -> (String, String)? {
       "extern \"C\" fn \{inner}(\{params_text})\{if ret.is_empty() { "" } else { " " + ret }}\{sym}",
     ),
   )
+}
+
+///|
+/// Extract `@Objc2Runtime.require_os("...", a, b, c, d, e, f)` args from a line.
+fn extract_require_os_args(line : String) -> String? {
+  let marker = "@Objc2Runtime.require_os(\""
+  guard line.find(marker) is Some(i) else { return None }
+  let rest = line[i + marker.length():].to_owned()
+  guard rest.find("\", ") is Some(q) else { return None }
+  let after = rest[q + 3:].to_owned()
+  guard after.find(")") is Some(close) else { return None }
+  Some(after[:close].to_owned())
+}
+
+///|
+/// Extract `@Objc2Runtime.require_symbol("...", b"sym")` symbol literal from a line.
+fn extract_require_symbol_arg(line : String) -> String? {
+  let marker = "@Objc2Runtime.require_symbol(\""
+  guard line.find(marker) is Some(i) else { return None }
+  let rest = line[i + marker.length():].to_owned()
+  guard rest.find("\", ") is Some(q) else { return None }
+  let after = rest[q + 3:].to_owned()
+  guard after.find(")") is Some(close) else { return None }
+  Some(after[:close].to_owned())
+}
+
+///|
+/// Emit `<name>_available() -> Bool` for every `require_os` / `require_symbol` guarded
+/// public function in `text` (skipping `#deprecated` forwarding wrappers and deduplicating).
+pub fn add_available_twins(text : String, handwritten : String) -> String {
+  if !text.contains("@Objc2Runtime.require_os(") &&
+    !text.contains("@Objc2Runtime.require_symbol(") {
+    return text
+  }
+  let lines : Array[String] = text.split("\n").map(fn(s) { s.to_owned() }).to_array()
+  let taken : Map[String, Bool] = Map([])
+  note_defined_methods(text, taken)
+  note_defined_methods(handwritten, taken)
+  let os_cond_by_fn : Map[String, String] = Map([])
+  let added = StringBuilder()
+  for i in 0..<lines.length() {
+    let line = lines[i]
+    if !(line.has_prefix("pub fn") || line.has_prefix("pub async fn")) ||
+      !line.has_suffix("{") {
+      continue
+    }
+    if i > 0 && lines[i - 1].has_prefix("#deprecated(") {
+      continue
+    }
+    let h = match parse_fn_header(line) {
+      Some(h) => h
+      None => continue
+    }
+    let mut os_args : String? = None
+    let mut sym_arg : String? = None
+    let mut j = i + 1
+    while j < lines.length() && lines[j] != "}" {
+      if os_args is None {
+        os_args = extract_require_os_args(lines[j])
+      }
+      if sym_arg is None {
+        sym_arg = extract_require_symbol_arg(lines[j])
+      }
+      j = j + 1
+    }
+    let cond = match (os_args, sym_arg) {
+      (Some(a), Some(s)) =>
+        "@Objc2Runtime.os_available(\{a}) && @Objc2Runtime.symbol_available(\{s})"
+      (Some(a), None) => "@Objc2Runtime.os_available(\{a})"
+      (None, Some(s)) => "@Objc2Runtime.symbol_available(\{s})"
+      (None, None) => continue
+    }
+    os_cond_by_fn.set(h.name, cond)
+    let avail_name = "\{h.name}_available"
+    if taken.contains(avail_name) {
+      continue
+    }
+    taken.set(avail_name, true)
+    added.write_string(
+      "\n///|\n/// Whether `\{h.name}` is available on the running OS.\npub fn \{avail_name}() -> Bool {\n  \{cond}\n}\n",
+    )
+  }
+  // Also emit `<Cls>::new_with_*_available()` when its `init_*` target is guarded.
+  for i in 0..<lines.length() {
+    let line = lines[i]
+    if !line.has_prefix("pub fn ") || !line.contains("::new_with_") || !line.has_suffix("{") {
+      continue
+    }
+    let h = match parse_fn_header(line) {
+      Some(h) => h
+      None => continue
+    }
+    let avail_name = "\{h.name}_available"
+    if taken.contains(avail_name) {
+      continue
+    }
+    if i + 1 < lines.length() {
+      let body = lines[i + 1].trim().to_owned()
+      match body.split_once("(") {
+        Some((callee, _)) =>
+          match os_cond_by_fn.get(callee.to_owned()) {
+            Some(cond) => {
+              taken.set(avail_name, true)
+              added.write_string(
+                "\n///|\n/// Whether `\{h.name}` is available on the running OS.\npub fn \{avail_name}() -> Bool {\n  \{cond}\n}\n",
+              )
+            }
+            None => ()
+          }
+        None => ()
+      }
+    }
+  }
+  if added.is_empty() {
+    text
+  } else {
+    "\{text}\{added.to_string()}"
+  }
 }

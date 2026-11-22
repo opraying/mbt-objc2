@@ -757,3 +757,6 @@ class.NSNotificationCenter.methods."addObserver:selector:name:object:".unsafe = 
 class.NSNotificationCenter.methods."postNotificationName:object:".unsafe = true
 class.NSNotificationCenter.methods."postNotificationName:object:userInfo:".unsafe = true
 class.NSNotificationCenter.methods."removeObserver:name:object:".unsafe = true
+
+# O11: pin top overlong name.
+class.NSByteCountFormatter.methods."stringFromByteCount:countStyle:".renamed = "format_byte_count"

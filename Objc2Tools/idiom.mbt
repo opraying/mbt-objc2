@@ -198,6 +198,188 @@ fn nsstring_header(line : String) -> String? {
 }
 
 ///|
+/// Split a `pub fn` / `pub async fn` tail (` -> ... {`) when the return type
+/// is `NSString` / `@Foundation.NSString` (or `?`). Returns `(is_opt, new_tail)`.
+fn nsstring_return_tail(tail : String) -> (Bool, String)? {
+  let trimmed = tail.trim().to_owned()
+  if !trimmed.has_prefix("-> ") || !trimmed.has_suffix("{") {
+    return None
+  }
+  let after_arrow = trimmed[3:trimmed.length() - 1].trim().to_owned()
+  let (ret_ty, raise_part) = match after_arrow.find(" raise") {
+    Some(i) => (after_arrow[:i].trim().to_owned(), after_arrow[i:].to_owned())
+    None => (after_arrow, "")
+  }
+  if ret_ty == "NSString" || ret_ty == "@Foundation.NSString" {
+    Some((false, " -> String\{raise_part} {"))
+  } else if ret_ty == "NSString?" || ret_ty == "@Foundation.NSString?" {
+    Some((true, " -> String?\{raise_part} {"))
+  } else {
+    None
+  }
+}
+
+///|
+fn should_bridge_nsstring_return(
+  fn_name : String,
+  config : TranslationConfig,
+) -> Bool {
+  if config.strings_skip.contains(fn_name) {
+    return false
+  }
+  match active_method_selectors.val.get(fn_name) {
+    Some(sel) =>
+      match fn_name.split_once("::") {
+        Some((cls, _)) =>
+          if config.strings_skip.contains("\{cls}.\{sel}") {
+            return false
+          }
+        None => ()
+      }
+    None => ()
+  }
+  match fn_name.split_once("::") {
+    Some((cls, meth)) => {
+      if meth == "as_nsstring" ||
+        meth == "from_object" ||
+        meth == "adopt" ||
+        meth == "cast" {
+        return false
+      }
+      if cls == "NSString" {
+        if meth == "alloc" ||
+          meth == "alloc_with_zone" ||
+          meth == "new" ||
+          meth == "new_on_main" ||
+          meth == "alloc_on_main" ||
+          meth == "copy_with_zone" ||
+          meth == "mutable_copy_with_zone" ||
+          meth == "init" ||
+          meth.has_prefix("init_") ||
+          meth.has_prefix("new_with_") {
+          return false
+        }
+      }
+      true
+    }
+    None => true
+  }
+}
+
+///|
+/// Bridge `NSString` / `NSString?` return types of generated `pub fn` and
+/// `pub async fn` items to `String` / `String?` (Swift bridging), keeping
+/// `NSString` constructors/upcasts and `[strings]` escape-hatch entries intact.
+pub fn rewrite_nsstring_returns(
+  text : String,
+  config : TranslationConfig,
+) -> String {
+  if !config.strings_bridged || !text.contains("NSString") {
+    return text
+  }
+  let lines : Array[String] = text.split("\n").map(fn(s) { s.to_owned() }).to_array()
+  let converted : Map[String, Bool] = Map([])
+  for line in lines {
+    if !(line.has_prefix("pub fn") || line.has_prefix("pub async fn")) ||
+      !line.has_suffix("{") {
+      continue
+    }
+    match parse_fn_header(line) {
+      Some(h) =>
+        match nsstring_return_tail(h.tail) {
+          Some(_) if should_bridge_nsstring_return(h.name, config) =>
+            converted.set(h.name, true)
+          _ => ()
+        }
+      None => ()
+    }
+  }
+  if converted.is_empty() {
+    return text
+  }
+  let out : Array[String] = []
+  let mut i = 0
+  while i < lines.length() {
+    let line = lines[i]
+    if !(line.has_prefix("pub fn") || line.has_prefix("pub async fn")) ||
+      !line.has_suffix("{") {
+      out.push(line)
+      i = i + 1
+      continue
+    }
+    let h = match parse_fn_header(line) {
+      Some(h) if converted.contains(h.name) => h
+      _ => {
+        out.push(line)
+        i = i + 1
+        continue
+      }
+    }
+    let (is_opt, new_tail) = nsstring_return_tail(h.tail).unwrap()
+    let mut end = i + 1
+    while end < lines.length() && lines[end] != "}" {
+      end = end + 1
+    }
+    if end >= lines.length() {
+      out.push(line)
+      i = i + 1
+      continue
+    }
+    let tp = if h.tparams.is_empty() { "" } else { "[\{h.tparams}]" }
+    out.push("\{h.kw}\{tp} \{h.name}(\{h.params.join(", ")})\{new_tail}")
+    let is_dep_fwd = i > 0 && lines[i - 1].has_prefix("#deprecated(")
+    let is_cf_fwd = i >= 2 && lines[i - 2].has_prefix("/// Method form of `")
+    let raw_callee = "\{h.name}_raw("
+    let body_text = lines[i + 1:end].iter().map(fn(s) { s }).collect().join("\n")
+    let is_raw_fwd = converted.contains("\{h.name}_raw") &&
+      body_text.contains(raw_callee)
+    let is_cf_callee_fwd = if is_cf_fwd && end == i + 2 {
+      match lines[i + 1].trim().to_owned().split_once("(") {
+        Some((callee, _)) => converted.contains(callee.to_owned())
+        None => false
+      }
+    } else {
+      false
+    }
+    if is_dep_fwd || is_raw_fwd || is_cf_callee_fwd {
+      for k in (i + 1)..<end {
+        out.push(lines[k])
+      }
+    } else if end == i + 2 {
+      let expr = lines[i + 1].trim().to_owned()
+      if is_opt {
+        out.push(
+          "  (\{expr}).map(fn(objc2_s) { @Objc2Runtime.nsstring_to_string(objc2_s.as_object()) })",
+        )
+      } else {
+        out.push(
+          "  @Objc2Runtime.nsstring_to_string((\{expr}).as_object())",
+        )
+      }
+    } else {
+      if is_opt {
+        out.push("  ({")
+        for k in (i + 1)..<end {
+          out.push("  \{lines[k]}")
+        }
+        out.push(
+          "  }).map(fn(objc2_s) { @Objc2Runtime.nsstring_to_string(objc2_s.as_object()) })",
+        )
+      } else {
+        out.push("  @Objc2Runtime.nsstring_to_string({")
+        for k in (i + 1)..<end {
+          out.push("  \{lines[k]}")
+        }
+        out.push("  }.as_object())")
+      }
+    }
+    out.push("}")
+    i = end + 1
+  }
+  out.join("\n")
+}
+
+///|
 /// Every non-optional `NSString` parameter of an emitted `pub fn` becomes a
 /// type parameter bounded by `ToNSString` (`String`, `NSString`,
 /// `NSMutableString`, …), so `w.set_title("Hi")` needs no `NSString::of`.

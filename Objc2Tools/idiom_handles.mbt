@@ -341,6 +341,9 @@ pub fn add_object_handles(
         ("\{hty}?", "\{call}.map(fn(o) { \{hty}(o.as_object()) })")
       Some(hty) if ret == "Object?" => ("\{hty}?", "\{call}.map(fn(o) { \{hty}(o) })")
       Some(hty) if ret == "Object" => (hty, "\{hty}(\{call})")
+      // A `nonnull` handle result is the bare class.
+      Some(hty) if ret == "@Foundation.NSObject" || ret == "NSObject" =>
+        (hty, "\{hty}(\{call}.as_object())")
       _ => (ret, call)
     }
     let ret_s = if ret2.is_empty() { "" } else { " -> \{ret2}" }

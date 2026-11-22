@@ -3924,7 +3924,7 @@ test "MainThreadOnly trait impl and new_on_main / alloc_on_main emitted for main
   )
   inspect(
     out.mbt.contains(
-      "pub fn NSResponder::new_on_main(mtm : @Objc2Runtime.MainThreadMarker) -> NSResponder?",
+      "pub fn NSResponder::new_on_main(mtm : @Objc2Runtime.MainThreadMarker) -> NSResponder",
     ),
     content="true",
   )
@@ -3936,7 +3936,7 @@ test "MainThreadOnly trait impl and new_on_main / alloc_on_main emitted for main
   )
   inspect(
     out.mbt.contains(
-      "pub fn NSCustomControl::alloc_on_main(mtm : @Objc2Runtime.MainThreadMarker) -> NSCustomControl?",
+      "pub fn NSCustomControl::alloc_on_main(mtm : @Objc2Runtime.MainThreadMarker) -> NSCustomControl",
     ),
     content="true",
   )

@@ -504,6 +504,8 @@ fn translate_sdk_unit(
   let mbt_text = rewrite_trailing_optionals(mbt_text)
   let mbt_text = add_labelled_forms(mbt_text, handwritten)
   let mbt_text = add_cf_receiver_methods(pkg, mbt_text, handwritten)
+  let mbt_text = add_available_twins(mbt_text, handwritten)
+  let mbt_text = rewrite_nsstring_returns(mbt_text, cfg)
   let mbt_text = rewrite_nsstring_params(mbt_text)
   let mbt_text = rewrite_cftype_params(mbt_text)
   let mbt_text = localize_pkg_refs(pkg, mbt_text)

@@ -106,3 +106,9 @@ fn.MIDI2StreamMessageFromData.arguments.2.bounds.sized-by = "length"
 fn.MIDI2EndpointNameNotificationMessage.arguments.1.bounds.sized-by = "length"
 fn.MIDI2EndpointProductInstanceIDNotificationMessage.arguments.1.bounds.sized-by = "length"
 fn.MIDI2FunctionBlockNameNotificationMessage.arguments.2.bounds.sized-by = "length"
+
+# Declared nonnull, but nil on current macOS (network MIDI removed).
+class.MIDINetworkHost.methods."hostWithName:address:port:".return.nullability = "nullable"
+class.MIDINetworkHost.methods."hostWithName:netServiceName:netServiceDomain:".return.nullability = "nullable"
+# nil from this init on the iOS Simulator (checked with a plain ObjC probe).
+class.MIDIUMPMutableFunctionBlock.methods."initWithName:direction:firstGroup:totalGroupsSpanned:maxSysEx8Streams:MIDI1Info:UIHint:isEnabled:".return.nullability = "nullable"

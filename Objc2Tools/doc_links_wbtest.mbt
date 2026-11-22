@@ -9,7 +9,7 @@ test "doc links: class, method, property getter / isX / setter fallback" {
   let docs : Map[String, String] = Map([("class:NSWindow", "A window.")])
   inspect(
     docs_and_link(true, docs, "class:NSWindow").unwrap_or("-"),
-    content="A window.\n\n[Apple documentation](https://developer.apple.com/documentation/appkit/nswindow)",
+    content="A window.\n\nDocs: https://developer.apple.com/documentation/appkit/nswindow",
   )
   inspect(doc_link_path("method:NSWindow -setTitle:").unwrap_or("-"), content="appkit/nswindow/title")
   inspect(doc_link_path("method:NSWindow -title").unwrap_or("-"), content="appkit/nswindow/title")
@@ -20,8 +20,8 @@ test "doc links: class, method, property getter / isX / setter fallback" {
   let (m2, d2) = parse_doc_links("method:NSObject +load\tobjectivec/nsobject/load()\n")
   set_doc_links(m2, d2)
   inspect(
-    method_docs_and_link(true, Map([]), Map([("MKPolygon", "MKShape")]), "MKPolygon", true, "load").unwrap_or("-"),
-    content="[Apple documentation](https://developer.apple.com/documentation/objectivec/nsobject/load())",
+    with_link(None, method_doc_link_path(true, Map([("MKPolygon", "MKShape")]), "MKPolygon", true, "load")).unwrap_or("-"),
+    content="Docs: https://developer.apple.com/documentation/objectivec/nsobject/load()",
   )
   set_doc_links(saved.0, saved.1)
 }

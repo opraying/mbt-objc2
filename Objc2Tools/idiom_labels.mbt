@@ -1,7 +1,6 @@
 ///|
-/// Keep each relabelled long name one release as a `#deprecated`
-/// forwarding wrapper (costs ~6% generated size and check time).
-const DEPRECATED_LONG_NAMES : Bool = true
+/// Emit only one public name per selector (D10 / O11).
+const DEPRECATED_LONG_NAMES : Bool = false
 
 ///|
 /// Selector pieces: `initWithContentRect:styleMask:backing:defer:` →
@@ -80,17 +79,26 @@ fn label_plan(
         }
       } else if m.has_prefix("new_with_") {
         new_form = true
-        let pre = "    Some(objc2_allocated) => \{ty}::"
         let mut found = None
         let stop = if i + 6 < lines.length() { i + 6 } else { lines.length() }
         for k in (i + 1)..<stop {
-          if lines[k].has_prefix(pre) {
-            let rest = lines[k][pre.length():].to_owned()
-            match rest.split_once("(") {
-              Some((init, _)) => found = selectors.get("\{ty}::\{init}")
-              None => ()
+          let l = lines[k]
+          let rest_opt = if l.has_prefix("    Some(objc2_allocated) => \{ty}::") {
+            Some(l["    Some(objc2_allocated) => \{ty}::".length():].to_owned())
+          } else if l.has_prefix("  \{ty}::") {
+            Some(l["  \{ty}::".length():].to_owned())
+          } else {
+            None
+          }
+          match rest_opt {
+            Some(rest) => {
+              match rest.split_once("(") {
+                Some((init, _)) => found = selectors.get("\{ty}::\{init}")
+                None => ()
+              }
+              break
             }
-            break
+            None => ()
           }
         }
         match found {

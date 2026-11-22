@@ -803,9 +803,10 @@ fn type_from_json(json : Json) -> Result[TypeIr, String] {
 }
 
 ///|
-/// Results stay optional even when the header says `nonnull`: Apple does
-/// not enforce it (objc2 hit nil from "nonnull" getters), so a nil result
-/// must not reach MoonBit as a non-optional value. Argument nullability is
+/// Result nullability is kept as written: `nonnull` (incl. `NS_ASSUME_NONNULL`
+/// regions) object results publish `T` and a nil result aborts with
+/// "<Class>::<sel> returned nil" (Swift trap semantics); `nullable` and
+/// unspecified results stay `T?`. Argument nullability is
 /// kept for objects and pointers: `nullable` `id` / CF / named-opaque
 /// arguments become `T?`, and a nullable `const T *` struct pointer is an
 /// `Option` of the flattened tuple; a nullable `const char *` stays `Bytes`
@@ -821,10 +822,7 @@ fn arg_type(t : TypeIr) -> TypeIr {
 
 ///|
 fn result_type(t : TypeIr) -> TypeIr {
-  match t.nullability {
-    Some("nonnull") => { ..t, nullability: None }
-    _ => t
-  }
+  t
 }
 
 ///|

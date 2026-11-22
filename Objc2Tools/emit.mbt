@@ -365,22 +365,29 @@ pub fn HeaderIr::emit_with_config(
       let meth_req = avail_req(
         self.docs,
         doc_key_method(doc_cls, meth.class_method, meth.selector),
-        None,
+        Some(doc_key_class(doc_cls)),
       )
-      let meth_doc = join_doc(
-        method_docs_and_link(
-          config.doc_links,
-          self.docs,
-          doc_supers,
-          doc_cls,
-          meth.class_method,
-          meth.selector,
-        ),
+      let meth_summary = join_doc(
+        self.docs.get(doc_key_method(doc_cls, meth.class_method, meth.selector)),
         match meth_req {
           Some(r) => r.doc()
           None => None
         },
       )
+      let meth_doc = if config.doc_links {
+        with_link(
+          meth_summary,
+          method_doc_link_path(
+            config.doc_links,
+            doc_supers,
+            doc_cls,
+            meth.class_method,
+            meth.selector,
+          ),
+        )
+      } else {
+        meth_summary
+      }
       let cls_suffix = meth.class_method &&
         has_instance_selector(cls.methods, meth.selector)
       let stub = stub_ident(cls.name, meth.selector, cls_suffix)
@@ -559,25 +566,35 @@ pub fn HeaderIr::emit_with_config(
             let req = avail_req(
               self.docs,
               doc_key_method(doc_cls, rec.meth.class_method, rec.meth.selector),
-              None,
+              Some(doc_key_class(doc_cls)),
             )
+            let async_summary = join_doc(
+              self.docs.get(
+                doc_key_method(doc_cls, rec.meth.class_method, rec.meth.selector),
+              ),
+              match req {
+                Some(r) => r.doc()
+                None => None
+              },
+            )
+            let async_doc = if config.doc_links {
+              with_link(
+                async_summary,
+                method_doc_link_path(
+                  config.doc_links,
+                  doc_supers,
+                  doc_cls,
+                  rec.meth.class_method,
+                  rec.meth.selector,
+                ),
+              )
+            } else {
+              async_summary
+            }
             chunks.push(
               with_doc(
                 guard_chunk(async_ms, req),
-                join_doc(
-                  method_docs_and_link(
-                    config.doc_links,
-                    self.docs,
-                    doc_supers,
-                    doc_cls,
-                    rec.meth.class_method,
-                    rec.meth.selector,
-                  ),
-                  match req {
-                    Some(r) => r.doc()
-                    None => None
-                  },
-                ),
+                async_doc,
               ),
             )
           }
@@ -644,6 +661,15 @@ pub fn HeaderIr::emit_with_config(
     let mut cls_i = 0
     let conforms = conformance_map(ir)
     for cls in typed {
+      let cls_summary = join_doc(
+        self.docs.get(doc_key_class(cls.name)),
+        class_avail_doc(self.docs, cls.name),
+      )
+      let cls_doc = if config.doc_links {
+        with_link(cls_summary, doc_link_path(doc_key_class(cls.name)))
+      } else {
+        cls_summary
+      }
       mbt_fns.push(
         with_doc(
           emit_class_type(
@@ -655,10 +681,7 @@ pub fn HeaderIr::emit_with_config(
             typed_used_meth[cls_i],
             conforms,
           ),
-          join_doc(
-            docs_and_link(config.doc_links, self.docs, doc_key_class(cls.name)),
-            class_avail_doc(self.docs, cls.name),
-          ),
+          cls_doc,
         ),
       )
       cls_i = cls_i + 1
@@ -759,10 +782,35 @@ pub fn HeaderIr::emit_with_config(
                 skips.push("\{f.name}: \{e}")
                 c_fns.push(skip_comment(f.name, "", e))
               }
-              Ok(ms) =>
-                for ch in guard_status_forms(apply_error_model(fn_block_forms(rewrite_generic_fn(ms, f, config, emitted_names), fn_avail_doc(config.doc_links, self.docs, f), f, emitted_names, config, taken_fn), f, taken_fn).map(fn(c) { guard_chunk(c, fn_avail_req(self.docs, f)) }), fn_avail_req(self.docs, f)) {
+              Ok(ms) => {
+                let is_weak = config.weak_fns.contains(f.name)
+                let fn_req = fn_avail_req(self.docs, f)
+                for ch in guard_status_forms(
+                  apply_error_model(
+                    fn_block_forms(
+                      rewrite_generic_fn(ms, f, config, emitted_names),
+                      fn_avail_doc(config.doc_links, self.docs, f),
+                      f,
+                      emitted_names,
+                      config,
+                      taken_fn,
+                    ),
+                    f,
+                    taken_fn,
+                  ).map(fn(c) {
+                    let g = guard_chunk(c, fn_req)
+                    if is_weak {
+                      guard_weak_symbol(g, f.name)
+                    } else {
+                      g
+                    }
+                  }),
+                  fn_req,
+                  weak=is_weak,
+                ) {
                   mbt_fns.push(ch)
                 }
+              }
             }
           }
         } else {
@@ -791,10 +839,35 @@ pub fn HeaderIr::emit_with_config(
               if config.emit_mbt {
                 match emit_mbt_free_fn(f, config, taken_fn, emitted_names, cf_opaques) {
                   Err(e) => skips.push("\{f.name}: \{e}")
-                  Ok(ms) =>
-                    for ch in guard_status_forms(apply_error_model(fn_block_forms(rewrite_generic_fn(ms, f, config, emitted_names), fn_avail_doc(config.doc_links, self.docs, f), f, emitted_names, config, taken_fn), f, taken_fn).map(fn(c) { guard_chunk(c, fn_avail_req(self.docs, f)) }), fn_avail_req(self.docs, f)) {
+                  Ok(ms) => {
+                    let is_weak = config.weak_fns.contains(f.name)
+                    let fn_req = fn_avail_req(self.docs, f)
+                    for ch in guard_status_forms(
+                      apply_error_model(
+                        fn_block_forms(
+                          rewrite_generic_fn(ms, f, config, emitted_names),
+                          fn_avail_doc(config.doc_links, self.docs, f),
+                          f,
+                          emitted_names,
+                          config,
+                          taken_fn,
+                        ),
+                        f,
+                        taken_fn,
+                      ).map(fn(c) {
+                        let g = guard_chunk(c, fn_req)
+                        if is_weak {
+                          guard_weak_symbol(g, f.name)
+                        } else {
+                          g
+                        }
+                      }),
+                      fn_req,
+                      weak=is_weak,
+                    ) {
                       mbt_fns.push(ch)
                     }
+                  }
                 }
               }
             }
@@ -4360,6 +4433,12 @@ fn emit_mbt_free_fn(
   } else {
     None
   }
+  // A non-null bare `id` C result has no class wrapper: keep it `Object?`.
+  let mbt_ret = if class_ret is None && mbt_ret == "Object" {
+    "NullableObject"
+  } else {
+    mbt_ret
+  }
   match class_ret {
     Some(c) => {
       let ffi_fn = uniquify_ident("objc2_ffi_\{snake}", taken)
@@ -4367,14 +4446,14 @@ fn emit_mbt_free_fn(
         buf.write_string("#borrow(\{join_comma(borrows)})\n")
       }
       buf.write_string(
-        "extern \"C\" fn \{ffi_fn}(\{join_comma(params)}) -> \{mbt_ret} = \"\{cname}\"\n\n",
+        "extern \"C\" fn \{ffi_fn}(\{join_comma(params)}) -> \{ffi_extern_ret(mbt_ret)} = \"\{cname}\"\n\n",
       )
       buf.write_string(
         "pub fn \{snake}(\{join_comma(plan.pub_params)}) -> \{public_return_type(mbt_ret, Some(c))} {\n",
       )
       buf.write_string(plan.pre)
       buf.write_string(
-        "  \{wrap_return("\{ffi_fn}(\{join_comma(plan.call_args)})", mbt_ret, Some(c))}\n",
+        "  \{wrap_return("\{ffi_fn}(\{join_comma(plan.call_args)})", mbt_ret, Some(c), what=f.name)}\n",
       )
       buf.write_string("}\n")
       return Ok(buf.to_string())
@@ -4975,7 +5054,13 @@ fn emit_mbt_fn(
       None =>
         match uret {
           Some(u) => scalar_from_ffi(call, meth.return_ty, ffi_ret, u)
-          None => wrap_return(call, ffi_ret, class_ret)
+          None =>
+            wrap_return(
+              call,
+              ffi_ret,
+              class_ret,
+              what="\{class_name}::\{meth.selector}",
+            )
         }
     }
   }
@@ -5269,7 +5354,7 @@ fn emit_mbt_fn(
     buf.write_string("#borrow(\{join_comma(stub_borrows)})\n")
   }
   buf.write_string(
-    "extern \"C\" fn \{stub}(\{join_comma(stub_params)}) -> \{ffi_ret} = \"\{cname}\"\n",
+    "extern \"C\" fn \{stub}(\{join_comma(stub_params)}) -> \{ffi_extern_ret(ffi_ret)} = \"\{cname}\"\n",
   )
   buf.write_string("\n")
   buf.write_string(
