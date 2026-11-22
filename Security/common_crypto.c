@@ -1,8 +1,11 @@
 #include <CommonCrypto/CommonDigest.h>
 #include <CommonCrypto/CommonHMAC.h>
 #include <CommonCrypto/CommonKeyDerivation.h>
+#include <CoreFoundation/CoreFoundation.h>
+#include <Security/Security.h>
 #include <moonbit.h>
 #include <stdint.h>
+#include <string.h>
 
 #ifndef MOONBIT_FFI_EXPORT
 #define MOONBIT_FFI_EXPORT
@@ -106,4 +109,130 @@ int32_t objc2_sec_pbkdf2_hmac_sha256(moonbit_bytes_t password,
       kCCPBKDF2, pw_ptr, (size_t)pw_len, salt_ptr, (size_t)salt_len,
       kCCPRFHmacAlgSHA256, (unsigned int)iterations, (uint8_t *)out,
       (size_t)out_len);
+}
+
+static CFMutableDictionaryRef objc2_sec_keychain_query(
+    moonbit_bytes_t service_cstr, moonbit_bytes_t account_cstr) {
+  if (service_cstr == NULL || account_cstr == NULL) {
+    return NULL;
+  }
+  const char *svc_ptr = (const char *)service_cstr;
+  const char *acct_ptr = (const char *)account_cstr;
+  if (svc_ptr[0] == '\0' || acct_ptr[0] == '\0') {
+    return NULL;
+  }
+  CFStringRef svc = CFStringCreateWithCString(kCFAllocatorDefault, svc_ptr,
+                                              kCFStringEncodingUTF8);
+  CFStringRef acct = CFStringCreateWithCString(kCFAllocatorDefault, acct_ptr,
+                                               kCFStringEncodingUTF8);
+  if (svc == NULL || acct == NULL) {
+    if (svc != NULL) CFRelease(svc);
+    if (acct != NULL) CFRelease(acct);
+    return NULL;
+  }
+  CFMutableDictionaryRef query = CFDictionaryCreateMutable(
+      kCFAllocatorDefault, 0, &kCFTypeDictionaryKeyCallBacks,
+      &kCFTypeDictionaryValueCallBacks);
+  if (query != NULL) {
+    CFDictionarySetValue(query, kSecClass, kSecClassGenericPassword);
+    CFDictionarySetValue(query, kSecAttrService, svc);
+    CFDictionarySetValue(query, kSecAttrAccount, acct);
+    CFDictionarySetValue(query, kSecAttrSynchronizable, kCFBooleanFalse);
+  }
+  CFRelease(svc);
+  CFRelease(acct);
+  return query;
+}
+
+MOONBIT_FFI_EXPORT
+int32_t objc2_sec_keychain_set(moonbit_bytes_t service_cstr,
+                               moonbit_bytes_t account_cstr,
+                               moonbit_bytes_t data) {
+  CFMutableDictionaryRef query =
+      objc2_sec_keychain_query(service_cstr, account_cstr);
+  if (query == NULL) {
+    return errSecParam;
+  }
+  int32_t data_len = data != NULL ? (int32_t)Moonbit_array_length(data) : 0;
+  const UInt8 *data_ptr =
+      data_len > 0 ? (const UInt8 *)data : (const UInt8 *)"";
+  CFDataRef value_data =
+      CFDataCreate(kCFAllocatorDefault, data_ptr, (CFIndex)data_len);
+  if (value_data == NULL) {
+    CFRelease(query);
+    return errSecAllocate;
+  }
+  CFDictionarySetValue(query, kSecValueData, value_data);
+  OSStatus status = SecItemAdd(query, NULL);
+  if (status == errSecDuplicateItem) {
+    CFDictionaryRemoveValue(query, kSecValueData);
+    CFMutableDictionaryRef update_attrs = CFDictionaryCreateMutable(
+        kCFAllocatorDefault, 1, &kCFTypeDictionaryKeyCallBacks,
+        &kCFTypeDictionaryValueCallBacks);
+    if (update_attrs == NULL) {
+      CFRelease(value_data);
+      CFRelease(query);
+      return errSecAllocate;
+    }
+    CFDictionarySetValue(update_attrs, kSecValueData, value_data);
+    status = SecItemUpdate(query, update_attrs);
+    CFRelease(update_attrs);
+  }
+  CFRelease(value_data);
+  CFRelease(query);
+  return (int32_t)status;
+}
+
+MOONBIT_FFI_EXPORT
+moonbit_bytes_t objc2_sec_keychain_get(moonbit_bytes_t service_cstr,
+                                       moonbit_bytes_t account_cstr,
+                                       int32_t *out_status) {
+  if (out_status != NULL) {
+    *out_status = errSecParam;
+  }
+  CFMutableDictionaryRef query =
+      objc2_sec_keychain_query(service_cstr, account_cstr);
+  if (query == NULL) {
+    return moonbit_make_bytes(0, 0);
+  }
+  CFDictionarySetValue(query, kSecReturnData, kCFBooleanTrue);
+  CFDictionarySetValue(query, kSecMatchLimit, kSecMatchLimitOne);
+  CFTypeRef found = NULL;
+  OSStatus status = SecItemCopyMatching(query, &found);
+  CFRelease(query);
+  if (out_status != NULL) {
+    *out_status = (int32_t)status;
+  }
+  if (status != errSecSuccess || found == NULL) {
+    if (found != NULL) CFRelease(found);
+    return moonbit_make_bytes(0, 0);
+  }
+  if (CFGetTypeID(found) != CFDataGetTypeID()) {
+    CFRelease(found);
+    if (out_status != NULL) {
+      *out_status = errSecDecode;
+    }
+    return moonbit_make_bytes(0, 0);
+  }
+  CFDataRef d = (CFDataRef)found;
+  CFIndex len = CFDataGetLength(d);
+  moonbit_bytes_t out = moonbit_make_bytes((int32_t)len, 0);
+  if (len > 0) {
+    memcpy(out, CFDataGetBytePtr(d), (size_t)len);
+  }
+  CFRelease(found);
+  return out;
+}
+
+MOONBIT_FFI_EXPORT
+int32_t objc2_sec_keychain_delete(moonbit_bytes_t service_cstr,
+                                  moonbit_bytes_t account_cstr) {
+  CFMutableDictionaryRef query =
+      objc2_sec_keychain_query(service_cstr, account_cstr);
+  if (query == NULL) {
+    return errSecParam;
+  }
+  OSStatus status = SecItemDelete(query);
+  CFRelease(query);
+  return (int32_t)status;
 }

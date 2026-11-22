@@ -296,3 +296,127 @@ pub fn pbkdf2_hmac_sha256(
   }
   Bytes::from_array(out)
 }
+
+///|
+fn sec_cocoa_error(status : Int) -> @Objc2Runtime.CocoaError {
+  let user_info = match sec_error_message(status) {
+    Some(msg) =>
+      @Objc2Runtime.object_or_none(
+        @Objc2Runtime.msg_send_id_id_id_class(
+          @Objc2Runtime.class_get(b"NSDictionary"),
+          @Objc2Runtime.sel_register(b"dictionaryWithObject:forKey:"),
+          @Objc2Runtime.nsstring_from_string(msg),
+          @Objc2Runtime.nsstring_from_string("NSLocalizedDescription"),
+          @Objc2Runtime.Other,
+        ),
+      )
+    None => @Objc2Runtime.object_or_none(None)
+  }
+  let err_obj = @Objc2Runtime.msg_send_id_id_i64_id_class(
+    @Objc2Runtime.class_get(b"NSError"),
+    @Objc2Runtime.sel_register(b"errorWithDomain:code:userInfo:"),
+    @Objc2Runtime.nsstring_from_string("NSOSStatusErrorDomain"),
+    status.to_int64(),
+    user_info,
+    @Objc2Runtime.Other,
+  )
+  @Objc2Runtime.CocoaError::from_object(err_obj).unwrap()
+}
+
+///|
+#borrow(service, account, data)
+extern "C" fn objc2_sec_keychain_set(
+  service : Bytes,
+  account : Bytes,
+  data : Bytes,
+) -> Int = "objc2_sec_keychain_set"
+
+///|
+#borrow(service, account, status)
+extern "C" fn objc2_sec_keychain_get(
+  service : Bytes,
+  account : Bytes,
+  status : FixedArray[Int],
+) -> Bytes = "objc2_sec_keychain_get"
+
+///|
+#borrow(service, account)
+extern "C" fn objc2_sec_keychain_delete(
+  service : Bytes,
+  account : Bytes,
+) -> Int = "objc2_sec_keychain_delete"
+
+///|
+/// Store or update a generic-password item (`kSecClassGenericPassword`) in
+/// the Keychain for `(service, account)`.
+/// Raises `@Objc2Runtime.CocoaError` (`NSOSStatusErrorDomain`) on invalid
+/// parameters or Keychain refusal.
+pub fn keychain_set(
+  service : String,
+  account : String,
+  data : Bytes,
+) -> Unit raise @Objc2Runtime.CocoaError {
+  if service == "" || account == "" {
+    raise sec_cocoa_error(ERR_SEC_PARAM)
+  }
+  let status = objc2_sec_keychain_set(
+    @Objc2Runtime.cstring(service),
+    @Objc2Runtime.cstring(account),
+    data,
+  )
+  if status != ERR_SEC_SUCCESS {
+    raise sec_cocoa_error(status)
+  }
+}
+
+///|
+/// Look up a generic-password item (`kSecClassGenericPassword`) in the
+/// Keychain for `(service, account)`.
+/// Returns `None` on `errSecItemNotFound`, or raises `@Objc2Runtime.CocoaError`
+/// on other errors.
+pub fn keychain_get(
+  service : String,
+  account : String,
+) -> Bytes? raise @Objc2Runtime.CocoaError {
+  if service == "" || account == "" {
+    raise sec_cocoa_error(ERR_SEC_PARAM)
+  }
+  let status = FixedArray::make(1, 0)
+  let bytes = objc2_sec_keychain_get(
+    @Objc2Runtime.cstring(service),
+    @Objc2Runtime.cstring(account),
+    status,
+  )
+  if status[0] == ERR_SEC_SUCCESS {
+    Some(bytes)
+  } else if status[0] == ERR_SEC_ITEM_NOT_FOUND {
+    None
+  } else {
+    raise sec_cocoa_error(status[0])
+  }
+}
+
+///|
+/// Delete a generic-password item (`kSecClassGenericPassword`) from the
+/// Keychain for `(service, account)`.
+/// Returns `true` if deleted, `false` if not found (`errSecItemNotFound`),
+/// or raises `@Objc2Runtime.CocoaError` on other errors.
+pub fn keychain_delete(
+  service : String,
+  account : String,
+) -> Bool raise @Objc2Runtime.CocoaError {
+  if service == "" || account == "" {
+    raise sec_cocoa_error(ERR_SEC_PARAM)
+  }
+  let status = objc2_sec_keychain_delete(
+    @Objc2Runtime.cstring(service),
+    @Objc2Runtime.cstring(account),
+  )
+  if status == ERR_SEC_SUCCESS {
+    true
+  } else if status == ERR_SEC_ITEM_NOT_FOUND {
+    false
+  } else {
+    raise sec_cocoa_error(status)
+  }
+}

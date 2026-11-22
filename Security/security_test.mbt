@@ -204,3 +204,85 @@ test "CommonCrypto sha256, sha512, and hmac_sha256 NIST / RFC 4231 vectors" {
   }
   assert_true(bad is Err(_))
 }
+
+///|
+test "keychain_set, keychain_get, keychain_delete validation and roundtrip" {
+  let empty_svc = try {
+    @Security.keychain_set("", "acct", b"secret")
+    None
+  } catch {
+    e => Some(e)
+  }
+  match empty_svc {
+    Some(e) => {
+      assert_eq(e.domain(), "NSOSStatusErrorDomain")
+      assert_eq(e.code(), @Security.ERR_SEC_PARAM.to_int64())
+    }
+    None => fail("expected CocoaError for empty service")
+  }
+
+  let empty_acct = try {
+    ignore(@Security.keychain_get("svc", ""))
+    None
+  } catch {
+    e => Some(e)
+  }
+  match empty_acct {
+    Some(e) => assert_eq(e.code(), @Security.ERR_SEC_PARAM.to_int64())
+    None => fail("expected CocoaError for empty account")
+  }
+
+  let empty_del = try {
+    ignore(@Security.keychain_delete("", "acct"))
+    None
+  } catch {
+    e => Some(e)
+  }
+  match empty_del {
+    Some(e) => assert_eq(e.code(), @Security.ERR_SEC_PARAM.to_int64())
+    None => fail("expected CocoaError for empty delete service")
+  }
+
+  // Unique test item; if headless CI denies keychain access, verify a clean
+  // CocoaError instead of failing the suite.
+  let tag = bytes_to_hex(
+    match @Security.sec_random_bytes(8) {
+      Ok(b) => b
+      Err(_) => b"fallback"
+    },
+  )
+  let svc = "com.objc2.test.keychain.\{tag}"
+  let acct = "user-\{tag}"
+  defer {
+    try ignore(@Security.keychain_delete(svc, acct)) catch { _ => () }
+  }
+
+  let initial = try {
+    Ok(@Security.keychain_get(svc, acct))
+  } catch {
+    e => Err(e)
+  }
+  match initial {
+    Err(e) => assert_eq(e.domain(), "NSOSStatusErrorDomain")
+    Ok(found) => {
+      assert_eq(found, None)
+      let stored = try {
+        @Security.keychain_set(svc, acct, b"tok\x00v1")
+        Ok(true)
+      } catch {
+        e => Err(e)
+      }
+      match stored {
+        Err(e) => assert_eq(e.domain(), "NSOSStatusErrorDomain")
+        Ok(_) => {
+          assert_eq(@Security.keychain_get(svc, acct), Some(b"tok\x00v1"))
+          @Security.keychain_set(svc, acct, b"tok-v2")
+          assert_eq(@Security.keychain_get(svc, acct), Some(b"tok-v2"))
+          assert_true(@Security.keychain_delete(svc, acct))
+          assert_eq(@Security.keychain_get(svc, acct), None)
+          assert_false(@Security.keychain_delete(svc, acct))
+        }
+      }
+    }
+  }
+}

@@ -760,3 +760,157 @@ test "AppKit dark mode, on_appearance_change, button on_click, text field, windo
   dl_sub.cancel()
   assert_false(dl_sub.is_active())
 }
+
+///|
+test "NSCursor helpers, CursorStyle, and NSView::set_cursor / clear_cursor" {
+  ignore(@AppKit.ns_app())
+  assert_true(@AppKit.NSCursor::arrow() == @AppKit.NSCursor::arrow_cursor())
+  assert_true(
+    @AppKit.NSCursor::pointing_hand() == @AppKit.NSCursor::pointing_hand_cursor(),
+  )
+  assert_true(@AppKit.NSCursor::ibeam() == @AppKit.NSCursor::i_beam_cursor())
+  assert_true(
+    @AppKit.NSCursor::crosshair() == @AppKit.NSCursor::crosshair_cursor(),
+  )
+  assert_true(
+    @AppKit.NSCursor::resize_left_right() ==
+    @AppKit.NSCursor::resize_left_right_cursor(),
+  )
+  assert_true(
+    @AppKit.NSCursor::resize_up_down() ==
+    @AppKit.NSCursor::resize_up_down_cursor(),
+  )
+  assert_true(
+    @AppKit.NSCursor::open_hand() == @AppKit.NSCursor::open_hand_cursor(),
+  )
+  assert_true(
+    @AppKit.NSCursor::closed_hand() == @AppKit.NSCursor::closed_hand_cursor(),
+  )
+  assert_true(
+    @AppKit.NSCursor::operation_not_allowed() ==
+    @AppKit.NSCursor::operation_not_allowed_cursor(),
+  )
+
+  let style = @AppKit.CursorStyle::PointingHand
+  assert_eq(style.to_string(), "PointingHand")
+  assert_true(
+    @AppKit.NSCursor::from_style(style) == @AppKit.NSCursor::pointing_hand(),
+  )
+  assert_true(@AppKit.CursorStyle::IBeam != style)
+
+  let view = @AppKit.NSView::with_frame(
+    @CoreFoundation.CGRect::new(0.0, 0.0, 120.0, 40.0),
+  )
+  view.set_cursor(@AppKit.NSCursor::pointing_hand())
+  view.set_cursor_style(@AppKit.CursorStyle::IBeam)
+  view.clear_cursor()
+}
+
+///|
+test "NSMenu::new_popup, add_action_item, add_separator, and popup_in_view signature" {
+  ignore(@AppKit.ns_app())
+  let menu = @AppKit.NSMenu::new_popup(title="Context")
+  assert_false(menu.autoenables_items())
+
+  let hits = Ref(0)
+  let seen = Ref("")
+  let s1 = menu.add_action_item(
+    "Copy",
+    fn(it) {
+      hits.val = hits.val + 1
+      seen.val = it.title()
+    },
+    key_equivalent="c",
+    checked=true,
+  )
+  menu.add_separator()
+  let s2 = menu.add_action_item(
+    "Disabled",
+    fn(_it) { hits.val = hits.val + 100 },
+    enabled=false,
+  )
+  assert_eq(menu.number_of_items(), 3L)
+  let item0 = need(menu.item_at_index(0L), "item0")
+  assert_true(item0.is_enabled())
+  assert_eq(item0.state(), 1L)
+  assert_eq(item0.key_equivalent(), "c")
+  assert_true(need(menu.item_at_index(1L), "item1").is_separator_item())
+  assert_false(need(menu.item_at_index(2L), "item2").is_enabled())
+
+  menu.perform_action_for_item_at_index(0L)
+  assert_eq(hits.val, 1)
+  assert_eq(seen.val, "Copy")
+
+  s1.cancel()
+  assert_false(s1.is_active())
+  menu.perform_action_for_item_at_index(0L)
+  assert_eq(hits.val, 1)
+  s2.cancel()
+
+  let _popup_fn : (@AppKit.NSMenu, @AppKit.NSView, Double, Double) -> Bool = @AppKit.NSMenu::popup_in_view
+}
+
+///|
+test "NSView::on_file_drop registers NSPasteboardTypeFileURL and dispatches local files" {
+  ignore(@AppKit.ns_app())
+  let view = @AppKit.NSView::with_frame(
+    @CoreFoundation.CGRect::new(0.0, 0.0, 200.0, 100.0),
+  )
+  let dropped : Array[(Array[String], @CoreFoundation.CGPoint)] = []
+  let sub = view.on_file_drop(fn(paths, pt) {
+    dropped.push((paths, pt))
+    true
+  })
+  assert_true(sub.is_active())
+  let subs = view.subviews()
+  assert_eq(subs.len(), 1)
+  let drop_view = need(subs[0], "drop_view")
+  let ptype = @AppKit.ns_pasteboard_type_file_url().unwrap_or(
+    "public.file-url",
+  )
+  let reg_arr : Array[@Foundation.NSString] = drop_view
+    .registered_dragged_types()
+    .to_array()
+  let reg_types = reg_arr.map(fn(s) { s.to_string() })
+  assert_true(reg_types.contains(ptype))
+
+  let pb = @AppKit.NSPasteboard::pasteboard_with_unique_name()
+  defer pb.release_globally()
+  ignore(pb.clear_contents())
+  assert_true(pb.set_string("file:///tmp/objc2-w12.txt", for_type=ptype))
+
+  let drag_info_obj = need(
+    @Objc2Runtime.ClassDecl::new(
+      "Obc2TestDraggingInfo_\{@Objc2Runtime.image_id()}",
+    )
+    .conform("NSDraggingInfo")
+    |> @AppKit.NSDraggingInfo::on_dragging_pasteboard(fn(_me) { Some(pb) })
+    |> @AppKit.NSDraggingInfo::on_dragging_location(fn(_me) {
+      @CoreFoundation.CGPoint::new(24.0, 36.0)
+    })
+    |> @AppKit.NSDraggingInfo::on_dragging_source_operation_mask(fn(_me) {
+      @AppKit.NSDragOperation::copy()
+    })
+    |> @Objc2Runtime.ClassDecl::instance(),
+    "drag_info",
+  )
+  let drag_info = @AppKit.NSDraggingInfo::from_object(drag_info_obj)
+  let dest = drop_view.as_nsdraggingdestination()
+  assert_eq(dest.dragging_entered(drag_info), @AppKit.NSDragOperation::copy())
+  assert_true(dest.prepare_for_drag_operation(drag_info))
+  assert_true(dest.perform_drag_operation(drag_info))
+  assert_eq(dropped.length(), 1)
+  assert_eq(dropped[0].0, ["/tmp/objc2-w12.txt"])
+  assert_eq(dropped[0].1, @CoreFoundation.CGPoint::new(24.0, 36.0))
+
+  sub.cancel()
+  assert_false(sub.is_active())
+  assert_eq(view.subviews().len(), 0)
+  assert_false(dest.perform_drag_operation(drag_info))
+}
+
+///|
+test "perform_generic_haptic does not crash" {
+  ignore(@AppKit.ns_app())
+  @AppKit.perform_generic_haptic()
+}

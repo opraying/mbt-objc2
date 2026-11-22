@@ -327,3 +327,121 @@ test "NSTimer block creation synchronous fire and invalidate" {
   timer.invalidate()
   assert_false(timer.is_valid())
 }
+
+///|
+test "user_defaults_* KV helpers round-trip and remove" {
+  let uid = @Foundation.NSUUID::random().to_str()
+  let k_str = "com.objc2.test.w12.str.\{uid}"
+  let k_int = "com.objc2.test.w12.int.\{uid}"
+  let k_dbl = "com.objc2.test.w12.dbl.\{uid}"
+  let k_bool = "com.objc2.test.w12.bool.\{uid}"
+  let k_bytes = "com.objc2.test.w12.bytes.\{uid}"
+  defer {
+    @Foundation.user_defaults_remove(k_str)
+    @Foundation.user_defaults_remove(k_int)
+    @Foundation.user_defaults_remove(k_dbl)
+    @Foundation.user_defaults_remove(k_bool)
+    @Foundation.user_defaults_remove(k_bytes)
+  }
+
+  assert_eq(@Foundation.user_defaults_get_string(k_str), None)
+  assert_eq(@Foundation.user_defaults_get_int(k_int), None)
+  assert_eq(@Foundation.user_defaults_get_double(k_dbl), None)
+  assert_eq(@Foundation.user_defaults_get_bool(k_bool), None)
+  assert_eq(@Foundation.user_defaults_get_bytes(k_bytes), None)
+
+  @Foundation.user_defaults_set_string(k_str, "hello-w12")
+  assert_eq(@Foundation.user_defaults_get_string(k_str), Some("hello-w12"))
+
+  @Foundation.user_defaults_set_int(k_int, 0L)
+  assert_eq(@Foundation.user_defaults_get_int(k_int), Some(0L))
+  @Foundation.user_defaults_set_int(k_int, -42L)
+  assert_eq(@Foundation.user_defaults_get_int(k_int), Some(-42L))
+
+  @Foundation.user_defaults_set_double(k_dbl, 3.125)
+  assert_eq(@Foundation.user_defaults_get_double(k_dbl), Some(3.125))
+
+  @Foundation.user_defaults_set_bool(k_bool, false)
+  assert_eq(@Foundation.user_defaults_get_bool(k_bool), Some(false))
+  @Foundation.user_defaults_set_bool(k_bool, true)
+  assert_eq(@Foundation.user_defaults_get_bool(k_bool), Some(true))
+
+  let payload = b"\x00\x01\xfe\xff"
+  @Foundation.user_defaults_set_bytes(k_bytes, payload)
+  assert_eq(@Foundation.user_defaults_get_bytes(k_bytes), Some(payload))
+
+  @Foundation.user_defaults_remove(k_str)
+  @Foundation.user_defaults_remove(k_int)
+  @Foundation.user_defaults_remove(k_dbl)
+  @Foundation.user_defaults_remove(k_bool)
+  @Foundation.user_defaults_remove(k_bytes)
+  assert_eq(@Foundation.user_defaults_get_string(k_str), None)
+  assert_eq(@Foundation.user_defaults_get_int(k_int), None)
+  assert_eq(@Foundation.user_defaults_get_double(k_dbl), None)
+  assert_eq(@Foundation.user_defaults_get_bool(k_bool), None)
+  assert_eq(@Foundation.user_defaults_get_bytes(k_bytes), None)
+}
+
+///|
+test "fetch_bytes_async data URL, invalid URL, and WebSocket helpers" {
+  assert_eq(
+    @Foundation.WsMessage::Text("hi").to_string(),
+    "Text(hi)",
+  )
+  assert_true(@Foundation.WsMessage::Binary(b"ab") != @Foundation.WsMessage::Text("ab"))
+
+  @Objc2Runtime.run_async(() => {
+    let (status, _headers, body) = @Foundation.fetch_bytes_async(
+      "data:text/plain;base64,aGVsbG8=",
+    )
+    assert_eq(status, 200)
+    assert_eq(body, b"hello")
+
+    let bad_empty = try {
+      ignore(@Foundation.fetch_bytes_async(""))
+      false
+    } catch {
+      _ => true
+    }
+    assert_true(bad_empty)
+
+    let bad_ws_scheme = try {
+      ignore(@Foundation.connect_websocket("https://example.invalid/ws"))
+      false
+    } catch {
+      _ => true
+    }
+    assert_true(bad_ws_scheme)
+
+    let ws = @Foundation.connect_websocket(
+      "ws://127.0.0.1:1/ws",
+      protocols=["chat"],
+      headers=[("X-Wave", "12")],
+    )
+    @Foundation.ws_close(ws, code=1000, reason=b"bye")
+
+    let send_text_failed = try {
+      @Foundation.ws_send_text_async(ws, "hello")
+      false
+    } catch {
+      _ => true
+    }
+    assert_true(send_text_failed)
+
+    let send_bytes_failed = try {
+      @Foundation.ws_send_bytes_async(ws, b"hi")
+      false
+    } catch {
+      _ => true
+    }
+    assert_true(send_bytes_failed)
+
+    let recv_failed = try {
+      ignore(@Foundation.ws_receive_async(ws))
+      false
+    } catch {
+      _ => true
+    }
+    assert_true(recv_failed)
+  })
+}
