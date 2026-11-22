@@ -129,9 +129,55 @@ fn DispatchSource::wrap(obj : @Objc2Runtime.Object, fd : Int) -> DispatchSource 
 }
 
 ///|
-/// The underlying `OS_dispatch_source` object.
-pub fn DispatchSource::as_object(self : DispatchSource) -> @Objc2Runtime.Object {
+/// `as_object` is the underlying `OS_dispatch_source`. `from_object` (how
+/// generated bindings hand back a `dispatch_source_t` another API created,
+/// e.g. a timer source) wraps a source its creator already activated: the
+/// suspend / cancel bookkeeping starts from "active, not suspended", and no
+/// file descriptor is owned.
+pub impl @Objc2Runtime.ObjCObject for DispatchSource with as_object(self) {
   self.obj
+}
+
+///|
+pub impl @Objc2Runtime.ObjCObject for DispatchSource with from_object(obj) {
+  { ..DispatchSource::wrap(obj, -1), activated: Ref(true) }
+}
+
+///|
+pub impl @Objc2Runtime.ObjCObject for DispatchSource with static_class() {
+  @Objc2Runtime.adopt_class(@Objc2Runtime.class_get(b"OS_dispatch_source"))
+}
+
+///|
+pub extend DispatchSource with @Objc2Runtime.ObjCObject::{
+  as_object,
+  from_object,
+  static_class,
+}
+
+///|
+pub impl Eq for DispatchSource with equal(self, other) {
+  @Objc2Runtime.object_is_equal(self.obj, other.obj)
+}
+
+///|
+pub extend DispatchSource with Eq::{ equal, not_equal }
+
+///|
+pub impl Hash for DispatchSource with hash_combine(self, hasher) {
+  hasher.combine_int(@Objc2Runtime.object_hash(self.obj))
+}
+
+///|
+pub extend DispatchSource with Hash::{ hash_combine, hash }
+
+///|
+/// Adopt a `dispatch_source_t` some other API returned (see `from_object`);
+/// `None` for NULL.
+pub fn DispatchSource::adopt(
+  p : @Objc2Runtime.NullableObject,
+) -> DispatchSource? {
+  @Objc2Runtime.adopt_object(p).map(@Objc2Runtime.ObjCObject::from_object)
 }
 
 ///|

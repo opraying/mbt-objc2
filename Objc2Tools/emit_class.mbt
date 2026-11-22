@@ -192,6 +192,9 @@ fn dispatch_handle_class(spelling : String) -> String? {
     | "dispatch_workloop_t" => Some("DispatchQueue")
     "dispatch_data_t" => Some("DispatchData")
     "dispatch_group_t" => Some("DispatchGroup")
+    "dispatch_source_t" => Some("DispatchSource")
+    "dispatch_semaphore_t" => Some("DispatchSemaphore")
+    "dispatch_io_t" => Some("DispatchIO")
     _ => None
   }
 }
@@ -200,7 +203,8 @@ fn dispatch_handle_class(spelling : String) -> String? {
 /// Handle types of the hand-written `Dispatch` package that generated
 /// signatures use for libdispatch objects (`dispatch_handle_class`).
 let dispatch_handle_types : Array[String] = [
-  "DispatchQueue", "DispatchData", "DispatchGroup",
+  "DispatchQueue", "DispatchData", "DispatchGroup", "DispatchSource", "DispatchSemaphore",
+  "DispatchIO",
 ]
 
 ///|

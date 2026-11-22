@@ -398,3 +398,193 @@ void *objc2_dispatch_data_subrange(void *a, int64_t offset, int64_t length) {
   dispatch_data_t d = dispatch_data_create_subrange(x, off, len);
   return objc2_wrap_returned((id)d, OBJC2_FAMILY_ALLOC);
 }
+/* ------------------------------------------------------------- semaphores */
+
+MOONBIT_FFI_EXPORT
+void *objc2_dispatch_semaphore_create(int64_t value) {
+  if (value < 0) {
+    return NULL;
+  }
+  dispatch_semaphore_t s = dispatch_semaphore_create((intptr_t)value);
+  return objc2_wrap_returned((id)s, OBJC2_FAMILY_ALLOC);
+}
+
+MOONBIT_FFI_EXPORT
+int64_t objc2_dispatch_semaphore_signal(void *sem) {
+  dispatch_semaphore_t s = (dispatch_semaphore_t)objc2_unwrap(sem);
+  if (s == nil) {
+    return 0;
+  }
+  return (int64_t)dispatch_semaphore_signal(s);
+}
+
+/* Blocks: the MoonBit lock is released while waiting so the thread that
+ * will signal (often running a MoonBit handler) can make progress.
+ * `timeout_ns < 0`: forever. 0 = acquired, non-zero = timed out. */
+MOONBIT_FFI_EXPORT
+int64_t objc2_dispatch_semaphore_wait(void *sem, int64_t timeout_ns) {
+  dispatch_semaphore_t s = (dispatch_semaphore_t)objc2_unwrap(sem);
+  if (s == nil) {
+    return -1;
+  }
+  dispatch_time_t when = timeout_ns < 0
+                             ? DISPATCH_TIME_FOREVER
+                             : dispatch_time(DISPATCH_TIME_NOW, timeout_ns);
+  [(id)s retain];
+  long r;
+  {
+    OBJC2_GIL_RELEASE_SCOPE;
+    r = dispatch_semaphore_wait(s, when);
+  }
+  [(id)s release];
+  return (int64_t)r;
+}
+
+/* -------------------------------------------------------------------- I/O */
+/* MoonBit handlers are `block_i64_id` / `block_i64` Blocks (their invoke
+ * takes the MoonBit lock); the C blocks here only adapt the signature:
+ * (done, data, error) -> (error << 1 | done, data). */
+
+static dispatch_io_handler_t objc2_dispatch_io_adapt(void *handler) {
+  void (^user)(int64_t, id) = (void (^)(int64_t, id))objc2_unwrap(handler);
+  if (user == nil) {
+    return nil;
+  }
+  return [[^(bool done, dispatch_data_t data, int error) {
+    user(((int64_t)error << 1) | (done ? 1 : 0), (id)data);
+  } copy] autorelease];
+}
+
+static void (^objc2_dispatch_io_cleanup(void *cleanup))(int) {
+  void (^user)(int64_t) = (void (^)(int64_t))objc2_unwrap(cleanup);
+  return [[^(int error) {
+    if (user != nil) {
+      user((int64_t)error);
+    }
+  } copy] autorelease];
+}
+
+MOONBIT_FFI_EXPORT
+void *objc2_dispatch_io_create(int32_t kind, int32_t fd, void *queue,
+                               void *cleanup) {
+  dispatch_queue_t q = (dispatch_queue_t)objc2_unwrap(queue);
+  if (q == nil || fd < 0) {
+    return NULL;
+  }
+  dispatch_io_t ch = NULL;
+  @autoreleasepool {
+    ch = dispatch_io_create(kind == 1 ? DISPATCH_IO_RANDOM : DISPATCH_IO_STREAM,
+                            (dispatch_fd_t)fd, q,
+                            objc2_dispatch_io_cleanup(cleanup));
+  }
+  return ch == NULL ? NULL : objc2_wrap_returned((id)ch, OBJC2_FAMILY_ALLOC);
+}
+
+MOONBIT_FFI_EXPORT
+void *objc2_dispatch_io_create_with_path(int32_t kind, moonbit_bytes_t path,
+                                         int32_t oflag, int32_t mode,
+                                         void *queue, void *cleanup) {
+  dispatch_queue_t q = (dispatch_queue_t)objc2_unwrap(queue);
+  char *cpath = objc2_dispatch_bytes_to_cstr(path);
+  if (q == nil || cpath == NULL) {
+    free(cpath);
+    return NULL;
+  }
+  dispatch_io_t ch = NULL;
+  @autoreleasepool {
+    ch = dispatch_io_create_with_path(
+        kind == 1 ? DISPATCH_IO_RANDOM : DISPATCH_IO_STREAM, cpath, (int)oflag,
+        (mode_t)mode, q, objc2_dispatch_io_cleanup(cleanup));
+  }
+  free(cpath);
+  return ch == NULL ? NULL : objc2_wrap_returned((id)ch, OBJC2_FAMILY_ALLOC);
+}
+
+MOONBIT_FFI_EXPORT
+void objc2_dispatch_io_read(void *channel, int64_t offset, int64_t length,
+                            void *queue, void *handler) {
+  dispatch_io_t ch = (dispatch_io_t)objc2_unwrap(channel);
+  dispatch_queue_t q = (dispatch_queue_t)objc2_unwrap(queue);
+  if (ch == nil || q == nil) {
+    return;
+  }
+  @autoreleasepool {
+    dispatch_io_handler_t h = objc2_dispatch_io_adapt(handler);
+    if (h != nil) {
+      dispatch_io_read(ch, (off_t)offset,
+                       length < 0 ? SIZE_MAX : (size_t)length, q, h);
+    }
+  }
+}
+
+MOONBIT_FFI_EXPORT
+void objc2_dispatch_io_write(void *channel, int64_t offset, void *data,
+                             void *queue, void *handler) {
+  dispatch_io_t ch = (dispatch_io_t)objc2_unwrap(channel);
+  dispatch_data_t d = (dispatch_data_t)objc2_unwrap(data);
+  dispatch_queue_t q = (dispatch_queue_t)objc2_unwrap(queue);
+  if (ch == nil || d == nil || q == nil) {
+    return;
+  }
+  @autoreleasepool {
+    dispatch_io_handler_t h = objc2_dispatch_io_adapt(handler);
+    if (h != nil) {
+      dispatch_io_write(ch, (off_t)offset, d, q, h);
+    }
+  }
+}
+
+MOONBIT_FFI_EXPORT
+void objc2_dispatch_io_close(void *channel, int32_t stop) {
+  dispatch_io_t ch = (dispatch_io_t)objc2_unwrap(channel);
+  if (ch != nil) {
+    dispatch_io_close(ch, stop != 0 ? DISPATCH_IO_STOP : 0);
+  }
+}
+
+MOONBIT_FFI_EXPORT
+void objc2_dispatch_io_set_water(void *channel, int32_t high, int64_t bytes) {
+  dispatch_io_t ch = (dispatch_io_t)objc2_unwrap(channel);
+  if (ch == nil) {
+    return;
+  }
+  size_t n = bytes < 0 ? SIZE_MAX : (size_t)bytes;
+  if (high != 0) {
+    dispatch_io_set_high_water(ch, n);
+  } else {
+    dispatch_io_set_low_water(ch, n);
+  }
+}
+
+MOONBIT_FFI_EXPORT
+int32_t objc2_dispatch_io_get_descriptor(void *channel) {
+  dispatch_io_t ch = (dispatch_io_t)objc2_unwrap(channel);
+  return ch == nil ? -1 : (int32_t)dispatch_io_get_descriptor(ch);
+}
+
+MOONBIT_FFI_EXPORT
+void objc2_dispatch_read(int32_t fd, int64_t length, void *queue,
+                         void *handler) {
+  dispatch_queue_t q = (dispatch_queue_t)objc2_unwrap(queue);
+  void (^user)(int64_t, id) = (void (^)(int64_t, id))objc2_unwrap(handler);
+  if (q == nil || user == nil) {
+    return;
+  }
+  dispatch_read((dispatch_fd_t)fd, length < 0 ? SIZE_MAX : (size_t)length, q,
+                ^(dispatch_data_t data, int error) {
+                  user(((int64_t)error << 1) | 1, (id)data);
+                });
+}
+
+MOONBIT_FFI_EXPORT
+void objc2_dispatch_write(int32_t fd, void *data, void *queue, void *handler) {
+  dispatch_queue_t q = (dispatch_queue_t)objc2_unwrap(queue);
+  dispatch_data_t d = (dispatch_data_t)objc2_unwrap(data);
+  void (^user)(int64_t, id) = (void (^)(int64_t, id))objc2_unwrap(handler);
+  if (q == nil || d == nil || user == nil) {
+    return;
+  }
+  dispatch_write((dispatch_fd_t)fd, d, q, ^(dispatch_data_t rest, int error) {
+    user(((int64_t)error << 1) | 1, (id)rest);
+  });
+}
