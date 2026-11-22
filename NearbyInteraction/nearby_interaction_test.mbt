@@ -26,10 +26,10 @@ fn on_macos() -> Bool {
 
 ///|
 test "NISession new" {
-  let session = need(@NearbyInteraction.NISession::new(), "NISession")
+  let session = @NearbyInteraction.NISession::new()
   match @NearbyInteraction.NISession::description() {
     None => abort("description")
-    Some(s) => assert_true(s.length() > 0UL)
+    Some(s) => assert_true(s.length() > 0)
   }
   let _ = session
 }
@@ -48,11 +48,11 @@ test "NearbyInteraction constants" {
   assert_eq(@NearbyInteraction.NIDLTDOADiscoveryMethodBluetoothLowEnergy, 1L)
   match @NearbyInteraction.ni_error_domain() {
     None => assert_true(on_macos())
-    Some(d) => assert_eq(d.to_str(), "com.apple.NearbyInteraction")
+    Some(d) => assert_eq(d, "com.apple.NearbyInteraction")
   }
   match @NearbyInteraction.ni_algorithm_convergence_status_reason_insufficient_lighting() {
     None => assert_true(on_macos())
-    Some(r) => assert_eq(r.to_str(), "insufficientLighting")
+    Some(r) => assert_eq(r, "insufficientLighting")
   }
 }
 
@@ -60,18 +60,18 @@ test "NearbyInteraction constants" {
 test "NISession capabilities, token, delegate (iOS)" {
   guard !on_macos() else { return }
   let cap = @NearbyInteraction.NIDeviceCapability::from_object(
-    need(@NearbyInteraction.NISession::device_capabilities(), "deviceCapabilities").as_object(),
+    @NearbyInteraction.NISession::device_capabilities().as_object(),
   )
   assert_eq(
     @NearbyInteraction.NISession::is_supported(),
     cap.supports_precise_distance_measurement(),
   )
-  let session = need(@NearbyInteraction.NISession::new(), "NISession")
+  let session = @NearbyInteraction.NISession::new()
   assert_true(session.configuration() is None)
   if cap.supports_precise_distance_measurement() {
     assert_true(session.discovery_token() is Some(_))
   }
-  let delegate = need(@Foundation.NSObject::new(), "delegate")
+  let delegate = @Foundation.NSObject::new()
   session.set_delegate(Some(@NearbyInteraction.NISessionDelegate::from_object(delegate.as_object())))
   assert_true(need(session.delegate(), "delegate back").as_object() == delegate.as_object())
   session.set_delegate(None)
@@ -85,11 +85,8 @@ test "NIDLTDOAConfiguration network id and discovery method (iOS)" {
   guard @NearbyInteraction.NIDLTDOAConfiguration::static_class() is Some(_) else {
     return
   }
-  let conf = need(
-    need(@NearbyInteraction.NIDLTDOAConfiguration::alloc(), "alloc").init_with_network_identifier(
-      77L,
-    ),
-    "initWithNetworkIdentifier:",
+  let conf = @NearbyInteraction.NIDLTDOAConfiguration::alloc().init_with_network_identifier(
+    77L,
   )
   assert_eq(conf.network_identifier(), 77L)
   conf.set_network_identifier(1234L)
@@ -105,8 +102,8 @@ test "NIDLTDOAConfiguration network id and discovery method (iOS)" {
 ///|
 test "NINearbyAccessoryConfiguration rejects garbage data (iOS)" {
   guard !on_macos() else { return }
-  let alloc = need(@NearbyInteraction.NINearbyAccessoryConfiguration::alloc(), "alloc")
-  let junk = need(@Foundation.NSData::from_bytes(b"\x01\x02\x03\x04"), "NSData")
+  let alloc = @NearbyInteraction.NINearbyAccessoryConfiguration::alloc()
+  let junk = @Foundation.NSData::from_bytes(b"\x01\x02\x03\x04")
   try alloc.init_with_data(junk) catch {
     @Objc2Runtime.Failed(_) as e => {
       assert_eq(e.domain(), "com.apple.NearbyInteraction")

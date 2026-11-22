@@ -29,10 +29,7 @@ fn metalfx_present() -> Bool {
 
 ///|
 fn spatial_desc() -> @MetalFX.MTLFXSpatialScalerDescriptor {
-  let desc = need(
-    @MetalFX.MTLFXSpatialScalerDescriptor::new(),
-    "MTLFXSpatialScalerDescriptor",
-  )
+  let desc = @MetalFX.MTLFXSpatialScalerDescriptor::new()
   desc.set_input_width(64UL)
   desc.set_input_height(32UL)
   desc.set_output_width(128UL)
@@ -84,7 +81,7 @@ test "MTLFXSpatialScaler built from the descriptor mirrors it" {
 ///|
 test "MTLFXTemporalScalerDescriptor round-trip and temporal scaler" {
   guard metalfx_present() else { return }
-  let desc = need(@MetalFX.MTLFXTemporalScalerDescriptor::new(), "MTLFXTemporalScalerDescriptor")
+  let desc = @MetalFX.MTLFXTemporalScalerDescriptor::new()
   desc.set_input_width(64UL)
   desc.set_input_height(64UL)
   desc.set_output_width(128UL)

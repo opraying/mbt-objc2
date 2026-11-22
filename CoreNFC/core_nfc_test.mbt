@@ -46,7 +46,7 @@ test "NFCNDEFPayload URI payload round-trip" {
     @CoreNFC.NFCTypeNameFormatNFCWellKnown,
   )
   // NFC Forum RTD "U" record.
-  assert_eq(need(p.type_(), "type").to_bytes(), b"U")
+  assert_eq(p.type_().to_bytes(), b"U")
   let url = need(p.well_known_type_uri_payload(), "wellKnownTypeURIPayload")
   assert_eq(need(url.absolute_str(), "abs"), "https://example.com/tag")
 }
@@ -54,12 +54,9 @@ test "NFCNDEFPayload URI payload round-trip" {
 ///|
 test "NFCNDEFPayload text payload with locale out-param" {
   guard nfc_present() else { return }
-  let locale = need(
-    @Foundation.NSLocale::locale_with_locale_identifier(
+  let locale = @Foundation.NSLocale::locale_with_locale_identifier(
       @Foundation.NSString::of("en"),
-    ),
-    "NSLocale",
-  )
+    )
   let p = need(
     @CoreNFC.NFCNDEFPayload::well_known_type_text_payload_with_string(
       @Foundation.NSString::of("hello nfc"),
@@ -67,70 +64,61 @@ test "NFCNDEFPayload text payload with locale out-param" {
     ),
     "wellKnownTypeTextPayloadWithString:locale:",
   )
-  assert_eq(need(p.type_(), "type").to_bytes(), b"T")
+  assert_eq(p.type_().to_bytes(), b"T")
   let out : @Objc2Runtime.Out[@Foundation.NSLocale] = @Objc2Runtime.Out::new()
   let text = need(p.well_known_type_text_payload_with_locale(out), "text")
-  assert_eq(text.to_str(), "hello nfc")
+  assert_eq(text, "hello nfc")
   let back = need(out.val, "locale out")
-  assert_eq(need(back.locale_identifier(), "localeIdentifier").to_str(), "en")
+  assert_eq(back.locale_identifier(), "en")
 }
 
 ///|
 test "NFCNDEFMessage records, length, and data parse" {
   guard nfc_present() else { return }
   let fmt = @CoreNFC.NFCTypeNameFormatMedia
-  let raw = need(
-    need(@CoreNFC.NFCNDEFPayload::alloc(), "alloc").init_with_format(
+  let raw = @CoreNFC.NFCNDEFPayload::alloc().init_with_format(
       fmt,
-      type_=need(@Foundation.NSData::from_bytes(b"text/plain"), "type"),
-      identifier=need(@Foundation.NSData::from_bytes(b""), "id"),
-      payload=need(@Foundation.NSData::from_bytes(b"abc"), "payload"),
-    ),
-    "NFCNDEFPayload init",
-  )
+      type_=@Foundation.NSData::from_bytes(b"text/plain"),
+      identifier=@Foundation.NSData::from_bytes(b""),
+      payload=@Foundation.NSData::from_bytes(b"abc"),
+    )
   assert_eq(raw.type_name_format(), fmt)
-  assert_eq(need(raw.payload(), "payload").to_bytes(), b"abc")
-  let msg = need(
-    need(@CoreNFC.NFCNDEFMessage::alloc(), "alloc").init_with_ndef_records(
+  assert_eq(raw.payload().to_bytes(), b"abc")
+  let msg = @CoreNFC.NFCNDEFMessage::alloc().init_with_ndef_records(
       @Foundation.NSArrayOf::from_array([raw]),
-    ),
-    "NFCNDEFMessage",
-  )
-  assert_eq(need(msg.records(), "records").count(), 1UL)
+    )
+  assert_eq(msg.records().count(), 1UL)
   // Short record: header(1) + type len(1) + payload len(1) + type(10) + payload(3).
   assert_eq(msg.length(), 16UL)
   // A hand-encoded short MIME record parses back to the same payload.
   let wire = b"\xD2\x0A\x03text/plainabc"
   let parsed = need(
     @CoreNFC.NFCNDEFMessage::ndef_message_with_data(
-      need(@Foundation.NSData::from_bytes(wire), "wire"),
+      @Foundation.NSData::from_bytes(wire),
     ),
     "ndefMessageWithData:",
   )
   let rec : @CoreNFC.NFCNDEFPayload = need(
     @Objc2Runtime.cast(
-      need(need(parsed.records(), "records").object_at_index(0UL), "[0]"),
+      need(parsed.records().object_at_index(0UL), "[0]"),
     ),
     "cast payload",
   )
-  assert_eq(need(rec.payload(), "payload").to_bytes(), b"abc")
-  assert_eq(need(rec.type_(), "type").to_bytes(), b"text/plain")
+  assert_eq(rec.payload().to_bytes(), b"abc")
+  assert_eq(rec.type_().to_bytes(), b"text/plain")
 }
 
 ///|
 test "NFCISO7816APDU fields and initWithData parse" {
   guard nfc_present() else { return }
-  let apdu = need(
-    need(@CoreNFC.NFCISO7816APDU::alloc(), "alloc").init_with_instruction_class(
+  let apdu = @CoreNFC.NFCISO7816APDU::alloc().init_with_instruction_class(
       0,
       instruction_code=0xA4,
       p1_parameter=0x04,
       p2_parameter=0x00,
-      data=need(@Foundation.NSData::from_bytes(b"\xA0\x00\x00\x00\x03"), "aid"),
+      data=@Foundation.NSData::from_bytes(b"\xA0\x00\x00\x00\x03"),
       expected_response_length=256L,
-    ),
-    "APDU",
-  )
+    )
   assert_eq(apdu.instruction_class(), 0)
   assert_eq(apdu.instruction_code(), 0xA4)
   assert_eq(apdu.p1_parameter(), 0x04)
@@ -139,11 +127,8 @@ test "NFCISO7816APDU fields and initWithData parse" {
   assert_eq(need(apdu.data(), "data").length(), 5UL)
   // SELECT by AID, case 4 short: CLA INS P1 P2 Lc data Le.
   let parsed = need(
-    need(@CoreNFC.NFCISO7816APDU::alloc(), "alloc").init_with_data(
-      need(
-        @Foundation.NSData::from_bytes(b"\x00\xA4\x04\x00\x02\x3F\x00\x10"),
-        "raw",
-      ),
+    @CoreNFC.NFCISO7816APDU::alloc().init_with_data(
+      @Foundation.NSData::from_bytes(b"\x00\xA4\x04\x00\x02\x3F\x00\x10"),
     ),
     "initWithData:",
   )
@@ -156,36 +141,27 @@ test "NFCISO7816APDU fields and initWithData parse" {
 ///|
 test "ISO15693 and VAS command configurations" {
   guard nfc_present() else { return }
-  let rb = need(
-    need(@CoreNFC.NFCISO15693ReadMultipleBlocksConfiguration::alloc(), "alloc").init_with_range_chunk_size_maximum_retries(
+  let rb = @CoreNFC.NFCISO15693ReadMultipleBlocksConfiguration::alloc().init_with_range_chunk_size_maximum_retries(
       @Foundation.NSRange::new(4UL, 8UL),
       2UL,
       3UL,
       retry_interval=0.5,
-    ),
-    "ReadMultipleBlocksConfiguration",
-  )
+    )
   assert_eq(rb.range(), @Foundation.NSRange::new(4UL, 8UL))
   assert_eq(rb.chunk_size(), 2UL)
   assert_eq(rb.as_nfctagcommandconfiguration().maximum_retries(), 3UL)
   assert_eq(rb.as_nfctagcommandconfiguration().retry_interval(), 0.5)
-  let cc = need(
-    need(@CoreNFC.NFCISO15693CustomCommandConfiguration::alloc(), "alloc").init_with_manufacturer_code(
+  let cc = @CoreNFC.NFCISO15693CustomCommandConfiguration::alloc().init_with_manufacturer_code(
       0x04UL,
       custom_command_code=0xA0UL,
-    ),
-    "CustomCommandConfiguration",
-  )
+    )
   assert_eq(cc.manufacturer_code(), 0x04UL)
-  let vas = need(
-    need(@CoreNFC.NFCVASCommandConfiguration::alloc(), "alloc").init_with_vas_mode(
+  let vas = @CoreNFC.NFCVASCommandConfiguration::alloc().init_with_vas_mode(
       @CoreNFC.NFCVASModeNormal,
       pass_type_identifier=@Foundation.NSString::of("pass.com.example"),
-    ),
-    "NFCVASCommandConfiguration",
-  )
+    )
   assert_eq(vas.mode(), @CoreNFC.NFCVASModeNormal)
-  assert_eq(need(vas.pass_type_identifier(), "passTypeIdentifier").to_str(), "pass.com.example")
+  assert_eq(vas.pass_type_identifier(), "pass.com.example")
   assert_true(vas.url() is None)
 }
 
@@ -198,7 +174,7 @@ test "CoreNFC constants" {
   assert_eq(@CoreNFC.NFCTypeNameFormatUnchanged, 6)
   guard nfc_present() else { return }
   assert_eq(
-    need(@CoreNFC.nfc_error_domain(), "NFCErrorDomain").to_str(),
+    need(@CoreNFC.nfc_error_domain(), "NFCErrorDomain"),
     "NFCError",
   )
 }

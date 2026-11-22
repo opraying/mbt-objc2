@@ -24,7 +24,7 @@ fn s(x : String) -> @Foundation.NSString {
 
 ///|
 test "MEFileInfo duration, fragments, sidecar, constituents" {
-  let info = need(@MediaExtension.MEFileInfo::new(), "MEFileInfo")
+  let info = @MediaExtension.MEFileInfo::new()
   info.set_duration(@CoreMedia.CMTime::new(600L, 30)) // 20 s, kCMTimeFlags_Valid
   assert_eq(info.duration(), @CoreMedia.CMTime::new(600L, 30))
   assert_eq(info.duration().timescale, 30)
@@ -32,14 +32,14 @@ test "MEFileInfo duration, fragments, sidecar, constituents" {
   info.set_fragments_status(@MediaExtension.MEFileInfoContainsFragments)
   assert_eq(info.fragments_status(), 1L)
   info.set_sidecar_file_name(Some(s("clip.xmp")))
-  assert_eq(need(info.sidecar_file_name(), "sidecar").to_str(), "clip.xmp")
+  assert_eq(need(info.sidecar_file_name(), "sidecar"), "clip.xmp")
   info.set_sidecar_file_name(None)
   assert_true(info.sidecar_file_name() is None)
   info.set_constituent_file_names(@Foundation.NSArrayOf::from_array([s("a.mov"), s("b.wav")]))
-  let names = need(info.constituent_file_names(), "constituentFileNames")
+  let names = info.constituent_file_names()
   assert_eq(names.len(), 2)
   assert_eq(
-    @Foundation.NSString::from_object(need(names.get(1), "names[1]").as_object()).to_str(),
+    @Foundation.NSString::from_object(need(names.get(1), "names[1]").as_object()).to_string(),
     "b.wav",
   )
 }
@@ -51,7 +51,7 @@ test "METrackInfo requires format descriptions" {
   // None. Building a populated track needs a CMFormatDescription inside an
   // NSArray, which the CF-opaque -> object upcast does not offer yet.
   let vide = 0x76696465U // 'vide'
-  let track = need(@MediaExtension.METrackInfo::alloc(), "alloc").init_with_media_type(
+  let track = @MediaExtension.METrackInfo::alloc().init_with_media_type(
     vide,
     track_id=7,
     format_descriptions=@Foundation.NSArray::of(([] : Array[@Foundation.NSObject])),
@@ -61,7 +61,7 @@ test "METrackInfo requires format descriptions" {
 
 ///|
 test "MEHEVCDependencyInfo and MEDecodeFrameOptions" {
-  let dep = need(@MediaExtension.MEHEVCDependencyInfo::new(), "MEHEVCDependencyInfo")
+  let dep = @MediaExtension.MEHEVCDependencyInfo::new()
   dep.set_temporal_sub_layer_access(true)
   assert_true(dep.has_temporal_sub_layer_access())
   dep.set_temporal_level(3)
@@ -77,7 +77,7 @@ test "MEHEVCDependencyInfo and MEDecodeFrameOptions" {
   // NSData flag setters are not exercised.
   assert_true(dep.constraint_indicator_flags() is None)
 
-  let opts = need(@MediaExtension.MEDecodeFrameOptions::new(), "MEDecodeFrameOptions")
+  let opts = @MediaExtension.MEDecodeFrameOptions::new()
   opts.set_do_not_output_frame(true)
   opts.set_real_time_playback(false)
   assert_true(opts.do_not_output_frame())
@@ -86,16 +86,13 @@ test "MEHEVCDependencyInfo and MEDecodeFrameOptions" {
 
 ///|
 test "MERAWProcessing boolean, integer, and list parameters" {
-  let b = need(
-    need(@MediaExtension.MERAWProcessingBooleanParameter::alloc(), "alloc").init_with_name_key_description_initial_value_neutral_value(
+  let b = @MediaExtension.MERAWProcessingBooleanParameter::alloc().init_with_name_key_description_initial_value_neutral_value(
       s("Denoise"),
       s("denoise"),
       s("Reduce noise"),
       true,
       false,
-    ),
-    "MERAWProcessingBooleanParameter",
-  )
+    )
   assert_true(b.initial_value())
   b.set_current_value(false)
   assert_false(b.current_value())
@@ -105,34 +102,28 @@ test "MERAWProcessing boolean, integer, and list parameters" {
   let (has_cam, _cam) = b.has_camera_value()
   assert_false(has_cam)
   let base = b.as_merawprocessingparameter()
-  assert_eq(need(base.name(), "name").to_str(), "Denoise")
-  assert_eq(need(base.key(), "key").to_str(), "denoise")
+  assert_eq(base.name(), "Denoise")
+  assert_eq(base.key(), "denoise")
 
-  let i = need(
-    need(@MediaExtension.MERAWProcessingIntegerParameter::alloc(), "alloc").init_with_name(
+  let i = @MediaExtension.MERAWProcessingIntegerParameter::alloc().init_with_name(
       s("Sharpness"),
       key=s("sharp"),
       description=s("Edge sharpness"),
       initial_value=5L,
       maximum=10L,
       minimum=0L,
-    ),
-    "MERAWProcessingIntegerParameter",
-  )
+    )
   assert_eq(i.maximum_value(), 10L)
   assert_eq(i.minimum_value(), 0L)
   assert_eq(i.initial_value(), 5L)
   i.set_current_value(8L)
   assert_eq(i.current_value(), 8L)
 
-  let el = need(
-    need(@MediaExtension.MERAWProcessingListElementParameter::alloc(), "alloc").init_with_name(
+  let el = @MediaExtension.MERAWProcessingListElementParameter::alloc().init_with_name(
       s("Daylight"),
       description=s("5500K"),
       element_id=42L,
-    ),
-    "MERAWProcessingListElementParameter",
-  )
+    )
   assert_eq(el.list_element_id(), 42L)
 }
 

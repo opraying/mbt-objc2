@@ -12,11 +12,11 @@ test "Generic collections NSArrayOf, NSMutableArrayOf, NSDictionaryOf, NSMutable
   ])
   assert_eq(arr.len(), 3)
   assert_true(!arr.is_empty())
-  assert_eq(need(arr[0], "arr[0]").to_str(), "alpha")
-  assert_eq(need(arr[2], "arr[2]").to_str(), "gamma")
+  assert_eq(need(arr[0], "arr[0]").to_string(), "alpha")
+  assert_eq(need(arr[2], "arr[2]").to_string(), "gamma")
   assert_true(arr[99] is None)
-  assert_eq(need(arr.first(), "first").to_str(), "alpha")
-  assert_eq(need(arr.last(), "last").to_str(), "gamma")
+  assert_eq(need(arr.first(), "first").to_string(), "alpha")
+  assert_eq(need(arr.last(), "last").to_string(), "gamma")
   assert_true(arr.contains(s2))
 
   let mut_arr : @Foundation.NSMutableArrayOf[@Foundation.NSString] = @Foundation.NSMutableArrayOf::from_array([
@@ -24,15 +24,15 @@ test "Generic collections NSArrayOf, NSMutableArrayOf, NSDictionaryOf, NSMutable
   ])
   mut_arr.push(s3)
   mut_arr[1] = @Foundation.NSString::of("BETA")
-  assert_eq(need(mut_arr[1], "mut_arr[1]").to_str(), "BETA")
-  assert_eq(need(mut_arr.pop(), "pop").to_str(), "gamma")
+  assert_eq(need(mut_arr[1], "mut_arr[1]").to_string(), "BETA")
+  assert_eq(need(mut_arr.pop(), "pop").to_string(), "gamma")
   assert_eq(mut_arr.len(), 2)
 
   // 2. NSDictionaryOf[NSString, NSNumber] & NSMutableDictionaryOf[NSString, NSNumber]
   let k1 = @Foundation.NSString::of("one")
   let k2 = @Foundation.NSString::of("two")
-  let n1 = need(@Foundation.NSNumber::number_with_integer(10L), "n1")
-  let n2 = need(@Foundation.NSNumber::number_with_integer(20L), "n2")
+  let n1 = @Foundation.NSNumber::number_with_integer(10L)
+  let n2 = @Foundation.NSNumber::number_with_integer(20L)
   let dict : @Foundation.NSDictionaryOf[
     @Foundation.NSString,
     @Foundation.NSNumber,
@@ -83,8 +83,8 @@ test "Generic collections NSArrayOf, NSMutableArrayOf, NSDictionaryOf, NSMutable
 test "NSDictionaryOf iter2/keys_iter/values_iter, NSOrderedSet::iter, NSEnumerator::iter" {
   let k1 = @Foundation.NSString::of("alpha")
   let k2 = @Foundation.NSString::of("beta")
-  let v1 = @Foundation.NSNumber::number_with_integer(100L).unwrap()
-  let v2 = @Foundation.NSNumber::number_with_integer(200L).unwrap()
+  let v1 = @Foundation.NSNumber::number_with_integer(100L)
+  let v2 = @Foundation.NSNumber::number_with_integer(200L)
   let dict : @Foundation.NSDictionaryOf[@Foundation.NSString, @Foundation.NSNumber] =
     @Foundation.NSDictionaryOf::from_pairs([(k1, v1), (k2, v2)])
 
@@ -124,7 +124,7 @@ test "NSDictionaryOf iter2/keys_iter/values_iter, NSOrderedSet::iter, NSEnumerat
 
   // NSEnumerator::iter
   let arr = @Foundation.NSArrayOf::from_array([k1, k2]).as_nsarray()
-  let enum_ = arr.object_enumerator().unwrap()
+  let enum_ = arr.object_enumerator()
   let mut ecount = 0
   for _item in enum_.iter() {
     ecount = ecount + 1
@@ -139,32 +139,32 @@ test "typed collections: lazy iter(), op_get, mutable iter / iter2" {
   let c = @Foundation.NSString::of("c")
   // NSArrayOf::iter is lazy, ordered, and composes with Iter combinators.
   let arr = @Foundation.NSArrayOf::from_array([a, b, c])
-  assert_eq(arr.iter().map(fn(s) { s.to_str() }).collect(), ["a", "b", "c"])
-  assert_eq(arr.iter().take(1).map(fn(s) { s.to_str() }).collect(), ["a"])
+  assert_eq(arr.iter().map(fn(s) { s.to_string() }).collect(), ["a", "b", "c"])
+  assert_eq(arr.iter().take(1).map(fn(s) { s.to_string() }).collect(), ["a"])
   let empty : @Foundation.NSArrayOf[@Foundation.NSString] = @Foundation.NSArrayOf::empty()
   assert_eq(empty.iter().count(), 0)
   // NSMutableArrayOf::iter
   let m : @Foundation.NSMutableArrayOf[@Foundation.NSString] = @Foundation.NSMutableArrayOf::new()
   m.push(c)
   m.push(a)
-  assert_eq(m.iter().map(fn(s) { s.to_str() }).collect(), ["c", "a"])
+  assert_eq(m.iter().map(fn(s) { s.to_string() }).collect(), ["c", "a"])
   // NSOrderedSetOf: op_get + lazy iter
   let os = @Foundation.NSOrderedSetOf::from_array([b, a, b])
-  assert_eq(need(os[0], "os[0]").to_str(), "b")
-  assert_eq(need(os[1], "os[1]").to_str(), "a")
+  assert_eq(need(os[0], "os[0]").to_string(), "b")
+  assert_eq(need(os[1], "os[1]").to_string(), "a")
   assert_true(os[2] is None)
-  assert_eq(os.iter().map(fn(s) { s.to_str() }).collect(), ["b", "a"])
+  assert_eq(os.iter().map(fn(s) { s.to_string() }).collect(), ["b", "a"])
   // NSMutableSetOf::iter
   let ms : @Foundation.NSMutableSetOf[@Foundation.NSString] = @Foundation.NSMutableSetOf::new()
   ms.insert(a)
   ms.insert(b)
   ms.insert(a)
-  let got = ms.iter().map(fn(s) { s.to_str() }).collect()
+  let got = ms.iter().map(fn(s) { s.to_string() }).collect()
   got.sort()
   assert_eq(got, ["a", "b"])
   // NSMutableDictionaryOf: contains_key / iter2 / keys_iter / values_iter
-  let one = @Foundation.NSNumber::number_with_integer(1L).unwrap()
-  let two = @Foundation.NSNumber::number_with_integer(2L).unwrap()
+  let one = @Foundation.NSNumber::number_with_integer(1L)
+  let two = @Foundation.NSNumber::number_with_integer(2L)
   let md : @Foundation.NSMutableDictionaryOf[@Foundation.NSString, @Foundation.NSNumber] = @Foundation.NSMutableDictionaryOf::new()
   md[a] = one
   md[b] = two
@@ -172,7 +172,7 @@ test "typed collections: lazy iter(), op_get, mutable iter / iter2" {
   assert_true(!md.contains_key(c))
   let mut total = 0L
   for k, v in md.iter2() {
-    assert_true(k.to_str() == "a" || k.to_str() == "b")
+    assert_true(k.to_string() == "a" || k.to_string() == "b")
     total = total + v.integer_value()
   }
   assert_eq(total, 3L)

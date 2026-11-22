@@ -20,7 +20,7 @@ test "FIFinderSyncController outside an extension" {
   ignore(@FinderSync.FIFinderSyncController::is_extension_enabled())
   // Only a Finder Sync extension process has a default controller.
   assert_true(@FinderSync.FIFinderSyncController::default_controller() is None)
-  let c = need(@FinderSync.FIFinderSyncController::new(), "FIFinderSyncController::new")
+  let c = @FinderSync.FIFinderSyncController::new()
   assert_true(
     @Foundation.NSObject::from_object(c.as_object()).is_kind_of_class(
       @FinderSync.FIFinderSyncController::class(),
@@ -30,9 +30,9 @@ test "FIFinderSyncController outside an extension" {
 
 ///|
 test "FIFinderSyncController directoryURLs round-trip" {
-  let c = need(@FinderSync.FIFinderSyncController::new(), "FIFinderSyncController::new")
-  let tmp = need(@Foundation.NSURL::dir_path("/tmp/objc2-findersync"), "tmp url")
-  let home = need(@Foundation.NSURL::dir_path("/Users/Shared"), "shared url")
+  let c = @FinderSync.FIFinderSyncController::new()
+  let tmp = @Foundation.NSURL::dir_path("/tmp/objc2-findersync")
+  let home = @Foundation.NSURL::dir_path("/Users/Shared")
   c.set_directory_urls(
     @Foundation.NSSetOf::from_array([tmp, home]),
   )
@@ -46,7 +46,7 @@ test "FIFinderSyncController directoryURLs round-trip" {
 
 ///|
 test "FIFinderSync base class and FIMenuKind values" {
-  let sync = need(@FinderSync.FIFinderSync::new(), "FIFinderSync")
+  let sync = @FinderSync.FIFinderSync::new()
   assert_true(
     sync.as_nsobject().is_kind_of_class(@FinderSync.FIFinderSync::class()),
   )

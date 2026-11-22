@@ -13,31 +13,24 @@ fn[T] need(value : T?, what : String) -> T {
 
 ///|
 fn ns(s : Bytes) -> @Foundation.NSString {
-  need(@Foundation.NSString::from_str(s), "NSString")
+  need(@Foundation.NSString::from_utf8(s), "NSString")
 }
 
 ///|
 test "WKWebViewConfiguration new" {
-  let cfg = need(@WebKit.WKWebViewConfiguration::new(), "WKWebViewConfiguration")
-  let prefs = need(cfg.preferences(), "WKPreferences")
+  let cfg = @WebKit.WKWebViewConfiguration::new()
+  let prefs = cfg.preferences()
   prefs.set_java_script_can_open_windows_automatically(true)
   assert_true(prefs.java_script_can_open_windows_automatically())
   let name = ns(b"objc2")
   cfg.set_application_name_for_user_agent(Some(name))
-  let got = need(cfg.application_name_for_user_agent(), "applicationName")
-  assert_true(got.is_equal(name))
+  assert_eq(cfg.application_name_for_user_agent(), Some("objc2"))
 }
 
 ///|
 test "WKUserContentController and WKUserScript round-trip" {
-  let cfg = need(
-    @WebKit.WKWebViewConfiguration::new(),
-    "WKWebViewConfiguration",
-  )
-  let controller = need(
-    @WebKit.WKUserContentController::new(),
-    "WKUserContentController",
-  )
+  let cfg = @WebKit.WKWebViewConfiguration::new()
+  let controller = @WebKit.WKUserContentController::new()
   let script = need(
     @WebKit.WKUserScript::at_document_start("window.__objc2 = 1;"),
     "WKUserScript::at_document_start",
@@ -47,12 +40,12 @@ test "WKUserContentController and WKUserScript round-trip" {
   controller.add_user_script(script)
   cfg.set_user_content_controller(controller)
 
-  let attached = need(cfg.user_content_controller(), "userContentController")
-  let scripts_arr = need(attached.user_scripts(), "userScripts")
+  let attached = cfg.user_content_controller()
+  let scripts_arr = attached.user_scripts()
   assert_eq(scripts_arr.len(), 1)
   let first : @WebKit.WKUserScript = need(scripts_arr.get_as(0), "script[0]")
-  let src = need(first.source(), "script source")
-  assert_eq(src.to_str(), "window.__objc2 = 1;")
+  let src = first.source()
+  assert_eq(src, "window.__objc2 = 1;")
   assert_eq(first.source_str(), Some("window.__objc2 = 1;"))
 
   let end_script = need(
@@ -73,28 +66,19 @@ test "WKUserContentController and WKUserScript round-trip" {
 
 ///|
 test "WKWebsiteDataStore non-persistent and WKWebpagePreferences" {
-  let cfg = need(
-    @WebKit.WKWebViewConfiguration::new(),
-    "WKWebViewConfiguration",
-  )
-  let store = need(
-    @WebKit.WKWebsiteDataStore::non_persistent_data_store(),
-    "nonPersistentDataStore",
-  )
+  let cfg = @WebKit.WKWebViewConfiguration::new()
+  let store = @WebKit.WKWebsiteDataStore::non_persistent_data_store()
   assert_true(!store.is_persistent())
   cfg.set_website_data_store(store)
-  let got_store = need(cfg.website_data_store(), "websiteDataStore")
+  let got_store = cfg.website_data_store()
   assert_true(!got_store.is_persistent())
 
-  let pool = need(@WebKit.WKProcessPool::new(), "WKProcessPool")
+  let pool = @WebKit.WKProcessPool::new()
   cfg.set_process_pool(pool)
-  let got_pool = need(cfg.process_pool(), "processPool")
+  let got_pool = cfg.process_pool()
   assert_true(got_pool == pool)
 
-  let page_prefs = need(
-    @WebKit.WKWebpagePreferences::new(),
-    "WKWebpagePreferences",
-  )
+  let page_prefs = @WebKit.WKWebpagePreferences::new()
   assert_true(page_prefs.allows_content_java_script())
   page_prefs.set_allows_content_java_script(false)
   assert_true(!page_prefs.allows_content_java_script())
@@ -136,7 +120,7 @@ test "WKWebView with_frame and evaluate_javascript_async" {
       "expected Some(NSString)",
     )
     let s = @Foundation.NSString::from_object(obj)
-    assert_eq(s.to_str(), "objc2-async-webkit")
+    assert_eq(s.to_string(), "objc2-async-webkit")
 
     // 3. JS null -> Some(NSNull); JS undefined -> None
     let obj = need(
@@ -147,7 +131,7 @@ test "WKWebView with_frame and evaluate_javascript_async" {
       @Objc2Runtime.cast(@Foundation.NSObject::from_object(obj)),
       "expected NSNull for JS null",
     )
-    assert_true(null_val == need(@Foundation.NSNull::null(), "NSNull::null"))
+    assert_true(null_val == @Foundation.NSNull::null())
     assert_true(view.evaluate_javascript_async("undefined") is None)
 
     // 4. JavaScript exception handling -> Failed(NSError) in WKErrorDomain (code 4)
@@ -167,14 +151,8 @@ test "WKWebView with_frame and evaluate_javascript_async" {
 ///|
 test "WKWebView custom configuration and concurrent evaluate_javascript_async" {
   @Objc2Runtime.run_async(() => {
-    let cfg = need(
-      @WebKit.WKWebViewConfiguration::new(),
-      "WKWebViewConfiguration",
-    )
-    let store = need(
-      @WebKit.WKWebsiteDataStore::non_persistent_data_store(),
-      "nonPersistentDataStore",
-    )
+    let cfg = @WebKit.WKWebViewConfiguration::new()
+    let store = @WebKit.WKWebsiteDataStore::non_persistent_data_store()
     cfg.set_website_data_store(store)
     let view = need(
       @WebKit.WKWebView::with_frame(

@@ -22,14 +22,10 @@ fn ns(s : String) -> @Foundation.NSString {
 
 ///|
 fn make_server(name : String) -> @InputMethodKit.IMKServer {
-  let raw = need(
-    need(@InputMethodKit.IMKServer::alloc(), "alloc").init_with_name(
-      ns(name),
-      bundle_identifier=ns("com.example.objc2.imk"),
-    ),
-    "initWithName:bundleIdentifier:",
+  @InputMethodKit.IMKServer::alloc().init_with_name(
+    ns(name),
+    bundle_identifier=ns("com.example.objc2.imk"),
   )
-  need(@Objc2Runtime.cast(raw), "cast IMKServer")
 }
 
 ///|
@@ -49,16 +45,9 @@ test "IMKServer and IMKCandidates panel settings" {
   let server = make_server("objc2_imk_test_Connection")
   assert_true(!server.palette_will_terminate())
   assert_true(!server.last_key_event_was_dead_key())
-  let raw = need(
-    need(@InputMethodKit.IMKCandidates::alloc(), "alloc").init_with_server(
-      server,
-      panel_type=@InputMethodKit.kIMKSingleColumnScrollingCandidatePanel.to_uint64(),
-    ),
-    "initWithServer:panelType:",
-  )
-  let cands : @InputMethodKit.IMKCandidates = need(
-    @Objc2Runtime.cast(raw),
-    "cast IMKCandidates",
+  let cands = @InputMethodKit.IMKCandidates::alloc().init_with_server(
+    server,
+    panel_type=@InputMethodKit.kIMKSingleColumnScrollingCandidatePanel.to_uint64(),
   )
   assert_eq(
     cands.panel_type(),
@@ -72,24 +61,25 @@ test "IMKServer and IMKCandidates panel settings" {
   cands.set_dismisses_automatically(true)
   assert_true(cands.dismisses_automatically())
   let keys = @Foundation.NSArray::of([
-    need(@Foundation.NSNumber::new_i64(18L), "1"),
-    need(@Foundation.NSNumber::new_i64(19L), "2"),
-    need(@Foundation.NSNumber::new_i64(20L), "3"),
+    @Foundation.NSNumber::new_i64(18L),
+    @Foundation.NSNumber::new_i64(19L),
+    @Foundation.NSNumber::new_i64(20L),
   ])
   cands.set_selection_keys(keys)
-  assert_eq(need(cands.selection_keys(), "selectionKeys").count(), 3UL)
+  let keys_arr = need(cands.selection_keys(), "selectionKeys")
+  assert_eq(keys_arr.count(), 3UL)
   let opacity = need(
     @InputMethodKit.imk_candidates_opacity_attribute_name(),
     "IMKCandidatesOpacityAttributeName",
   )
   cands.set_attributes(
     @Foundation.NSDictionary::of_pairs([
-      (opacity, need(@Foundation.NSNumber::new_f64(0.5), "0.5")),
+      (ns(opacity), @Foundation.NSNumber::new_f64(0.5)),
     ]),
   )
   let attrs = need(cands.attributes(), "attributes")
   let o : @Foundation.NSNumber = need(
-    @Objc2Runtime.cast(need(attrs.get(opacity.as_nsobject()), "opacity")),
+    @Objc2Runtime.cast(need(attrs.get(ns(opacity).as_nsobject()), "opacity")),
     "cast opacity",
   )
   assert_eq(o.as_f64(), 0.5)
@@ -101,15 +91,15 @@ test "InputMethodKit constants" {
   assert_eq(@InputMethodKit.kIMKSubList, 2U)
   assert_eq(@InputMethodKit.kIMKLocateCandidatesRightHint, 4U)
   assert_eq(
-    need(@InputMethodKit.imk_controller_class(), "IMKControllerClass").to_str(),
+    need(@InputMethodKit.imk_controller_class(), "IMKControllerClass"),
     "InputMethodServerControllerClass",
   )
   assert_eq(
-    need(@InputMethodKit.imk_delegate_class(), "IMKDelegateClass").to_str(),
+    need(@InputMethodKit.imk_delegate_class(), "IMKDelegateClass"),
     "IMKKeyboardServiceDelegate",
   )
   assert_eq(
-    need(@InputMethodKit.imk_mode_dictionary(), "IMKModeDictionary").to_str(),
+    need(@InputMethodKit.imk_mode_dictionary(), "IMKModeDictionary"),
     "InputMethodServerModeDictionary",
   )
 }

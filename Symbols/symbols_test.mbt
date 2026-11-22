@@ -34,9 +34,9 @@ fn unarchive(
 
 ///|
 test "NSSymbolPulseEffect byLayer / wholeSymbol derive new effects" {
-  let effect = need(@Symbols.NSSymbolPulseEffect::effect(), "pulse")
-  let layered = need(effect.effect_with_by_layer(), "byLayer")
-  let whole = need(effect.effect_with_whole_symbol(), "wholeSymbol")
+  let effect = @Symbols.NSSymbolPulseEffect::effect()
+  let layered = effect.effect_with_by_layer()
+  let whole = effect.effect_with_whole_symbol()
   let pulse_cls = need(@Symbols.NSSymbolPulseEffect::static_class(), "pulse class")
   let base_cls = need(@Symbols.NSSymbolEffect::static_class(), "NSSymbolEffect class")
   assert_true(layered.as_nsobject().is_kind_of_class(pulse_cls))
@@ -54,33 +54,27 @@ test "Symbol effect factories return their own classes" {
     assert_true(o.is_kind_of_class(need(cls, what)))
   }
   check(
-    need(@Symbols.NSSymbolBounceEffect::bounce_up_effect(), "bounceUp").as_nssymboleffect().as_nsobject(),
+    @Symbols.NSSymbolBounceEffect::bounce_up_effect().as_nssymboleffect().as_nsobject(),
     @Symbols.NSSymbolBounceEffect::static_class(),
     "NSSymbolBounceEffect",
   )
   check(
-    need(@Symbols.NSSymbolScaleEffect::scale_down_effect(), "scaleDown").as_nssymboleffect().as_nsobject(),
+    @Symbols.NSSymbolScaleEffect::scale_down_effect().as_nssymboleffect().as_nsobject(),
     @Symbols.NSSymbolScaleEffect::static_class(),
     "NSSymbolScaleEffect",
   )
   check(
-    need(@Symbols.NSSymbolWiggleEffect::wiggle_custom_angle_effect(45.0), "wiggle").as_nssymboleffect().as_nsobject(),
+    @Symbols.NSSymbolWiggleEffect::wiggle_custom_angle_effect(45.0).as_nssymboleffect().as_nsobject(),
     @Symbols.NSSymbolWiggleEffect::static_class(),
     "NSSymbolWiggleEffect",
   )
   check(
-    need(@Symbols.NSSymbolVariableColorEffect::effect(), "variableColor").as_nssymboleffect().as_nsobject(),
+    @Symbols.NSSymbolVariableColorEffect::effect().as_nssymboleffect().as_nsobject(),
     @Symbols.NSSymbolVariableColorEffect::static_class(),
     "NSSymbolVariableColorEffect",
   )
-  let replace = need(
-    @Symbols.NSSymbolReplaceContentTransition::replace_down_up_transition(),
-    "replaceDownUp",
-  )
-  let magic = need(
-    @Symbols.NSSymbolReplaceContentTransition::magic_transition_with_fallback(replace),
-    "magic",
-  )
+  let replace = @Symbols.NSSymbolReplaceContentTransition::replace_down_up_transition()
+  let magic = @Symbols.NSSymbolReplaceContentTransition::magic_transition_with_fallback(replace)
   let transition_cls = need(
     @Symbols.NSSymbolContentTransition::static_class(),
     "NSSymbolContentTransition",
@@ -96,8 +90,8 @@ test "Symbol effect factories return their own classes" {
 ///|
 test "NSSymbolEffectOptions secure-coding round-trip keeps repeat count" {
   let opts_cls = need(@Symbols.NSSymbolEffectOptions::static_class(), "options class")
-  let three = need(@Symbols.NSSymbolEffectOptions::options_with_repeat_count_cls(3L), "3")
-  let four = need(@Symbols.NSSymbolEffectOptions::options_with_repeat_count_cls(4L), "4")
+  let three = @Symbols.NSSymbolEffectOptions::options_with_repeat_count_cls(3L)
+  let four = @Symbols.NSSymbolEffectOptions::options_with_repeat_count_cls(4L)
   let d3 = archive(three.as_nsobject())
   let d4 = archive(four.as_nsobject())
   assert_true(d3.to_bytes() != d4.to_bytes())
@@ -105,20 +99,14 @@ test "NSSymbolEffectOptions secure-coding round-trip keeps repeat count" {
   assert_true(back.is_kind_of_class(opts_cls))
   assert_eq(archive(back).to_bytes(), d3.to_bytes())
   // Chained builders produce a distinct, still-encodable options object.
-  let chained = need(
-    need(three.options_with_speed(2.0), "speed").options_with_repeating(),
-    "repeating",
-  )
+  let chained = three.options_with_speed(2.0).options_with_repeating()
   assert_true(archive(chained.as_nsobject()).to_bytes() != d3.to_bytes())
 }
 
 ///|
 test "NSSymbolEffect secure-coding round-trip keeps class" {
   let pulse_cls = need(@Symbols.NSSymbolPulseEffect::static_class(), "pulse class")
-  let layered = need(
-    need(@Symbols.NSSymbolPulseEffect::effect(), "pulse").effect_with_by_layer(),
-    "byLayer",
-  )
+  let layered = @Symbols.NSSymbolPulseEffect::effect().effect_with_by_layer()
   let d = archive(layered.as_nsobject())
   assert_true(d.length() > 0UL)
   let back = unarchive(pulse_cls, d)

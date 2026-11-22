@@ -23,12 +23,9 @@ let extend_rights : @Objc2Runtime.Bitflags[@Security.AuthorizationFlags] = @Secu
 
 ///|
 test "SFAuthorization new" {
-  let auth = need(
-    @SecurityFoundation.SFAuthorization::new(),
-    "SFAuthorization",
-  )
+  let auth = @SecurityFoundation.SFAuthorization::new()
   let desc = need(auth.as_nsobject().description(), "description")
-  assert_true(desc.len() > 0L)
+  assert_true(desc.length() > 0)
 }
 
 ///|
@@ -46,7 +43,7 @@ test "SFAuthorization class factory and AuthorizationRef" {
 
 ///|
 test "permit an allow-class right without UI" {
-  let auth = need(@SecurityFoundation.SFAuthorization::new(), "SFAuthorization")
+  let auth = @SecurityFoundation.SFAuthorization::new()
   // errAuthorizationSuccess
   assert_eq(auth.permit_with_right(b"system.burn\x00", flags=extend_rights), 0)
   auth.invalidate_credentials()
@@ -55,7 +52,7 @@ test "permit an allow-class right without UI" {
 test "obtainWithRight:flags:error: succeeds for an allow-class right" {
   // Returns YES and also writes an NSOSStatusErrorDomain code 0 NSError; the
   // BOOL decides success, so this is Ok.
-  let auth = need(@SecurityFoundation.SFAuthorization::new(), "SFAuthorization")
+  let auth = @SecurityFoundation.SFAuthorization::new()
   auth.obtain_with_right(b"system.burn\x00", flags=extend_rights)
   auth.invalidate_credentials()
 }

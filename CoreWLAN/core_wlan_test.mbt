@@ -19,18 +19,15 @@ fn profile(
   ssid : Bytes,
   security : Int64,
 ) -> @CoreWLAN.CWMutableNetworkProfile {
-  let p = need(
-    @CoreWLAN.CWMutableNetworkProfile::network_profile(),
-    "CWMutableNetworkProfile",
-  )
-  p.set_ssid_data(@Foundation.NSData::from_bytes(ssid))
+  let p = @CoreWLAN.CWMutableNetworkProfile::network_profile()
+  p.set_ssid_data(Some(@Foundation.NSData::from_bytes(ssid)))
   p.set_security(security)
   p
 }
 
 ///|
 test "CWWiFiClient shared interface names" {
-  let client = need(@CoreWLAN.CWWiFiClient::shared_wi_fi_client(), "CWWiFiClient")
+  let client = @CoreWLAN.CWWiFiClient::shared_wi_fi_client()
   match client.interface_names() {
     None => abort("interfaceNames")
     Some(names) => ignore(names.count())
@@ -44,13 +41,10 @@ test "CWMutableNetworkProfile ssidData, security, copy, equality" {
   let p = profile(b"MoonNet", @CoreWLAN.kCWSecurityWPA3Personal)
   assert_eq(need(p.ssid_data(), "ssidData").to_bytes(), b"MoonNet")
   assert_eq(p.security(), @CoreWLAN.kCWSecurityWPA3Personal)
-  let immutable = need(
-    @CoreWLAN.CWNetworkProfile::network_profile_with_network_profile(
+  let immutable = @CoreWLAN.CWNetworkProfile::network_profile_with_network_profile(
       p.as_cwnetworkprofile(),
-    ),
-    "networkProfileWithNetworkProfile",
-  )
-  assert_eq(need(immutable.ssid(), "ssid").to_str(), "MoonNet")
+    )
+  assert_eq(need(immutable.ssid(), "ssid"), "MoonNet")
   assert_eq(immutable.security(), 11L)
   assert_true(immutable.is_equal_to_network_profile(p.as_cwnetworkprofile()))
   let other = profile(b"OtherNet", @CoreWLAN.kCWSecurityNone)
@@ -59,10 +53,7 @@ test "CWMutableNetworkProfile ssidData, security, copy, equality" {
 
 ///|
 test "CWMutableConfiguration flags and network profiles" {
-  let cfg = need(
-    @CoreWLAN.CWMutableConfiguration::configuration(),
-    "CWMutableConfiguration",
-  )
+  let cfg = @CoreWLAN.CWMutableConfiguration::configuration()
   cfg.set_require_administrator_for_association(true)
   cfg.set_require_administrator_for_power(false)
   cfg.set_require_administrator_for_ibss_mode(true)
@@ -77,18 +68,15 @@ test "CWMutableConfiguration flags and network profiles" {
   cfg.set_network_profiles(
     @Foundation.NSOrderedSetOf::from_array([a.as_cwnetworkprofile(), b.as_cwnetworkprofile()]),
   )
-  let profiles = need(cfg.network_profiles(), "networkProfiles")
+  let profiles = cfg.network_profiles()
   assert_eq(profiles.count(), 2UL)
   let first = need(profiles.object_at_index(0UL), "profiles[0]")
-  assert_eq(need(first.ssid(), "first ssid").to_str(), "Alpha")
+  assert_eq(need(first.ssid(), "first ssid"), "Alpha")
   assert_eq(first.security(), @CoreWLAN.kCWSecurityWPA3Personal)
 
-  let copy = need(
-    @CoreWLAN.CWConfiguration::configuration_with_configuration(
+  let copy = @CoreWLAN.CWConfiguration::configuration_with_configuration(
       cfg.as_cwconfiguration(),
-    ),
-    "configurationWithConfiguration",
-  )
+    )
   assert_true(copy.is_equal_to_configuration(cfg.as_cwconfiguration()))
   assert_true(copy.require_administrator_for_association())
   cfg.set_remember_joined_networks(true)
@@ -104,5 +92,5 @@ test "CoreWLAN enum values and constants" {
   assert_eq(@CoreWLAN.kCWInterfaceModeHostAP, 3L)
   assert_eq(@CoreWLAN.kCWInvalidParameterErr, -3900L)
   assert_eq(@CoreWLAN.CWEventTypeLinkQualityDidChange, 6L)
-  assert_eq(need(@CoreWLAN.cw_error_domain(), "CWErrorDomain").to_str(), "com.apple.coreWLAN.error")
+  assert_eq(need(@CoreWLAN.cw_error_domain(), "CWErrorDomain"), "com.apple.coreWLAN.error")
 }

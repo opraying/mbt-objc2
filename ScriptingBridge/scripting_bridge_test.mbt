@@ -39,9 +39,9 @@ test "SBObject new" {
   if !has_sb() {
     return
   }
-  let obj = need(@ScriptingBridge.SBObject::new(), "SBObject")
+  let obj = @ScriptingBridge.SBObject::new()
   let desc = need(obj.as_nsobject().description(), "description")
-  assert_true(desc.len() > 0L)
+  assert_true(desc.length() > 0)
 }
 
 ///|
@@ -68,7 +68,7 @@ test "SBApplication from bundle id: settings round-trip without sending events" 
   assert_eq(app.launch_flags(), flags)
   assert_eq(flags.bits(), 0x00100200L)
   assert_true(app.delegate() is None)
-  let d = need(@Foundation.NSObject::new(), "delegate")
+  let d = @Foundation.NSObject::new()
   app.set_delegate(Some(@ScriptingBridge.SBApplicationDelegate::from_object(d.as_object())))
   assert_true(need(app.delegate(), "delegate").as_object() == d.as_object())
   app.set_delegate(None)

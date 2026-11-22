@@ -245,7 +245,7 @@ pub fn UIFont::font_name_string(self : UIFont) -> String {
       @Objc2Runtime.Other,
     ) {
     None => ""
-    Some(o) => @Foundation.NSString::from_object(o).to_str()
+    Some(o) => @Foundation.NSString::from_object(o).to_string()
   }
 }
 
@@ -267,10 +267,7 @@ pub fn UIImage::from_data(data : @Foundation.NSData) -> UIImage? {
 ///|
 /// Decode an in-memory PNG/JPEG `Bytes` buffer via `[UIImage imageWithData:]`.
 pub fn UIImage::from_png_bytes(bytes : Bytes) -> UIImage? {
-  match @Foundation.NSData::from_bytes(bytes) {
-    None => None
-    Some(data) => UIImage::from_data(data)
-  }
+  UIImage::from_data(@Foundation.NSData::from_bytes(bytes))
 }
 
 ///|
@@ -306,7 +303,7 @@ pub fn UIDevice::system_name_string(self : UIDevice) -> String {
       @Objc2Runtime.Other,
     ) {
     None => ""
-    Some(o) => @Foundation.NSString::from_object(o).to_str()
+    Some(o) => @Foundation.NSString::from_object(o).to_string()
   }
 }
 
@@ -320,22 +317,15 @@ pub fn UIDevice::model_string(self : UIDevice) -> String {
       @Objc2Runtime.Other,
     ) {
     None => ""
-    Some(o) => @Foundation.NSString::from_object(o).to_str()
+    Some(o) => @Foundation.NSString::from_object(o).to_string()
   }
 }
 
 ///|
-/// `[UIView new]`.
+/// Deprecated alias for `UIView::new()`.
+#deprecated("Use `UIView::new()` instead.")
 pub fn UIView::create() -> UIView? {
-  match
-    @Objc2Runtime.msg_send_id(
-      @Objc2Runtime.class_get(b"UIView"),
-      @Objc2Runtime.sel_register(b"new"),
-      @Objc2Runtime.New,
-    ) {
-    None => None
-    Some(o) => Some(UIView::from_object(o))
-  }
+  Some(UIView::new())
 }
 
 ///|
@@ -525,7 +515,7 @@ pub fn UILabel::text_string(self : UILabel) -> String? {
       @Objc2Runtime.Other,
     ) {
     None => None
-    Some(o) => Some(@Foundation.NSString::from_object(o).to_str())
+    Some(o) => Some(@Foundation.NSString::from_object(o).to_string())
   }
 }
 
@@ -541,6 +531,32 @@ pub fn UILabel::set_text_string(self : UILabel, text : String) -> Unit {
 }
 
 ///|
+/// Register a closure handler for `events` on this control using `UIAction`,
+/// returning a `Subscription` whose `cancel()` removes the action.
+pub fn UIControl::on_event(
+  self : UIControl,
+  events : @Objc2Runtime.Bitflags[UIControlEvents],
+  handler : (UIControl) -> Unit,
+) -> @Objc2Runtime.Subscription {
+  let weak_self = @Objc2Runtime.WeakRef::new(self)
+  let action = UIAction::action_with_handler(fn(_action) {
+    match weak_self.get() {
+      Some(ctrl) => handler(ctrl)
+      None => ()
+    }
+  })
+  self.add_action(action, for_control_events=events)
+  let weak_action = @Objc2Runtime.WeakRef::new(action)
+  @Objc2Runtime.Subscription::new(fn() {
+    match (weak_self.get(), weak_action.get()) {
+      (Some(ctrl), Some(act)) =>
+        ctrl.remove_action(act, for_control_events=events)
+      _ => ()
+    }
+  })
+}
+
+///|
 /// Convert MoonBit `args` to a NUL-terminated C `argv` array and call
 /// `UIApplicationMain(argc, argv, principalClassName, delegateClassName)`.
 /// Never returns during normal GUI runs.
@@ -548,10 +564,10 @@ pub fn run_application_main(
   args? : Array[String] = ["app"],
   principal_class? : String? = None,
   delegate_class? : String? = None,
-) -> Int {
+) -> Int raise @Objc2Runtime.CocoaError {
   let principal = principal_class.map(fn(s) { @Foundation.NSString::of(s) })
   let delegate = delegate_class.map(fn(s) { @Foundation.NSString::of(s) })
-  @Objc2Runtime.with_c_argv(args, fn(argc, argv) {
+  @Objc2Runtime.with_c_argv(args, (argc, argv) => {
     ui_application_main(argc, argv, principal, delegate)
   })
 }

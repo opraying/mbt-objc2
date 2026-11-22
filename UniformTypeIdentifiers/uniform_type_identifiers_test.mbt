@@ -13,7 +13,7 @@ fn[T] need(value : T?, what : String) -> T {
 
 ///|
 fn ns(s : Bytes) -> @Foundation.NSString {
-  need(@Foundation.NSString::from_str(s), "NSString")
+  need(@Foundation.NSString::from_utf8(s), "NSString")
 }
 
 ///|
@@ -23,8 +23,8 @@ test "UTType identifier round-trip" {
     @UniformTypeIdentifiers.UTType::type_with_identifier(id),
     "UTType",
   )
-  let got = need(t.identifier(), "identifier")
-  assert_true(got.is_equal(id))
+  let got = t.identifier()
+  assert_eq(got, "public.png")
   assert_true(t.is_declared())
   let jpeg = need(
     @UniformTypeIdentifiers.UTType::type_with_identifier(ns(b"public.jpeg")),

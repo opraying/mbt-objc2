@@ -20,14 +20,18 @@ fn[T] need(value : T?, what : String) -> T {
 ///|
 fn keys() -> @Foundation.NSArrayOf[@Foundation.NSString] {
   @Foundation.NSArrayOf::from_array([
-    need(@Contacts.cn_contact_given_name_key(), "CNContactGivenNameKey"),
-    need(@Contacts.cn_contact_family_name_key(), "CNContactFamilyNameKey"),
+    @Foundation.NSString::of(
+      need(@Contacts.cn_contact_given_name_key(), "CNContactGivenNameKey"),
+    ),
+    @Foundation.NSString::of(
+      need(@Contacts.cn_contact_family_name_key(), "CNContactFamilyNameKey"),
+    ),
   ])
 }
 
 ///|
 fn sample_contact() -> @Contacts.CNContact {
-  let c = need(@Contacts.CNMutableContact::new(), "CNMutableContact")
+  let c = @Contacts.CNMutableContact::new()
   c.set_given_name("Ada")
   c.set_family_name("Lovelace")
   c.as_cncontact()
@@ -42,20 +46,20 @@ fn on_macos() -> Bool {
 
 ///|
 fn key_at(arr : @Foundation.NSArray, i : Int64) -> String {
-  @Foundation.NSString::from_object(need(arr.get(i), "key").as_object()).to_str()
+  @Foundation.NSString::from_object(need(arr.get(i), "key").as_object()).to_string()
 }
 
 ///|
 test "CNContactPicker displayed keys and delegate (macOS)" {
   guard on_macos() else { return }
-  let picker = need(@ContactsUI.CNContactPicker::new(), "CNContactPicker")
+  let picker = @ContactsUI.CNContactPicker::new()
   picker.set_displayed_keys(keys())
-  let back = need(picker.displayed_keys(), "displayedKeys")
+  let back = picker.displayed_keys()
   assert_eq(back.len(), 2)
   assert_eq(key_at(back.as_nsarray(), 0L), "givenName")
   assert_eq(key_at(back.as_nsarray(), 1L), "familyName")
   assert_true(picker.delegate() is None)
-  let delegate = need(@Foundation.NSObject::new(), "delegate")
+  let delegate = @Foundation.NSObject::new()
   picker.set_delegate(Some(@ContactsUI.CNContactPickerDelegate::from_object(delegate.as_object())))
   assert_true(need(picker.delegate(), "delegate back").as_object() == delegate.as_object())
   picker.set_delegate(None)
@@ -65,29 +69,20 @@ test "CNContactPicker displayed keys and delegate (macOS)" {
 ///|
 test "CNContactViewController contact round-trip" {
   let mtm = need(@Objc2Runtime.MainThreadMarker::obtain(), "main thread")
-  assert_true(
-    @ContactsUI.CNContactViewController::descriptor_for_required_keys()
-    is Some(_),
-  )
-  let vc = need(
-    @ContactsUI.CNContactViewController::new_on_main(mtm),
-    "CNContactViewController",
-  )
+  ignore(@ContactsUI.CNContactViewController::descriptor_for_required_keys())
+  let vc = @ContactsUI.CNContactViewController::new_on_main(mtm)
   vc.set_contact(Some(sample_contact()))
   let got = need(vc.contact(), "contact")
-  assert_eq(need(got.given_name(), "givenName").to_str(), "Ada")
-  assert_eq(need(got.family_name(), "familyName").to_str(), "Lovelace")
+  assert_eq(got.given_name(), "Ada")
+  assert_eq(got.family_name(), "Lovelace")
 }
 
 ///|
 test "CNContactViewController iOS flags and message" {
   // `+viewControllerForNewContact:` and the flags are iOS-only.
   guard !on_macos() else { return }
-  let vc = need(
-    @ContactsUI.CNContactViewController::view_controller_for_unknown_contact(
-      sample_contact(),
-    ),
-    "viewControllerForUnknownContact:",
+  let vc = @ContactsUI.CNContactViewController::view_controller_for_unknown_contact(
+    sample_contact(),
   )
   vc.set_allows_editing(false)
   assert_false(vc.allows_editing())
@@ -97,12 +92,12 @@ test "CNContactViewController iOS flags and message" {
   assert_true(vc.allows_actions())
   vc.set_alternate_name(Some(@Foundation.NSString::of("The Enchantress")))
   assert_eq(
-    need(vc.alternate_name(), "alternateName").to_str(),
+    need(vc.alternate_name(), "alternateName"),
     "The Enchantress",
   )
   vc.set_message(Some(@Foundation.NSString::of("Met at the Analytical Society")))
   assert_eq(
-    need(vc.message(), "message").to_str(),
+    need(vc.message(), "message"),
     "Met at the Analytical Society",
   )
   vc.set_displayed_property_keys(Some(keys().as_nsarray()))
@@ -113,36 +108,24 @@ test "CNContactViewController iOS flags and message" {
 test "CNContactPickerViewController keys and predicates (iOS)" {
   guard !on_macos() else { return }
   let mtm = need(@Objc2Runtime.MainThreadMarker::obtain(), "main thread")
-  let picker = need(
-    @ContactsUI.CNContactPickerViewController::new_on_main(mtm),
-    "CNContactPickerViewController",
-  )
+  let picker = @ContactsUI.CNContactPickerViewController::new_on_main(mtm)
   assert_true(picker.predicate_for_enabling_contact() is None)
   picker.set_displayed_property_keys(Some(keys()))
   let back = need(picker.displayed_property_keys(), "displayedPropertyKeys")
   assert_eq(key_at(back.as_nsarray(), 1L), "familyName")
-  let enabling = need(
-    @Foundation.NSPredicate::predicate_with_format(
-      @Foundation.NSString::of("emailAddresses.@count > 0"),
-    ),
-    "NSPredicate",
+  let enabling = @Foundation.NSPredicate::predicate_with_format(
+    @Foundation.NSString::of("emailAddresses.@count > 0"),
   )
   picker.set_predicate_for_enabling_contact(Some(enabling))
   assert_eq(
-    need(
-      need(picker.predicate_for_enabling_contact(), "predicate").predicate_format(),
-      "predicateFormat",
-    ).to_str(),
+    need(picker.predicate_for_enabling_contact(), "predicate").predicate_format(),
     "emailAddresses.@count > 0",
   )
   picker.set_predicate_for_selection_of_contact(
-    @Foundation.NSPredicate::predicate_with_value(false),
+    Some(@Foundation.NSPredicate::predicate_with_value(false)),
   )
   assert_eq(
-    need(
-      need(picker.predicate_for_selection_of_contact(), "selection").predicate_format(),
-      "predicateFormat",
-    ).to_str(),
+    need(picker.predicate_for_selection_of_contact(), "selection").predicate_format(),
     "FALSEPREDICATE",
   )
 }

@@ -20,14 +20,12 @@ pub fn MTKView::with_frame_device(
   frame : @CoreFoundation.CGRect,
   device : Object,
 ) -> MTKView? {
-  match MTKView::alloc() {
-    None => None
-    Some(v) =>
-      v.init_with_frame_device(
-        frame,
-        device=@Metal.MTLDevice::from_object(device),
-      )
-  }
+  Some(
+    MTKView::alloc().init_with_frame_device(
+      frame,
+      device=@Metal.MTLDevice::from_object(device),
+    ),
+  )
 }
 
 ///|
@@ -35,10 +33,11 @@ pub fn MTKView::with_frame_device(
 pub fn MTKMeshBufferAllocator::with_device(
   device : Object,
 ) -> MTKMeshBufferAllocator? {
-  match MTKMeshBufferAllocator::alloc() {
-    None => None
-    Some(a) => a.init_with_device(@Metal.MTLDevice::from_object(device))
-  }
+  Some(
+    MTKMeshBufferAllocator::alloc().init_with_device(
+      @Metal.MTLDevice::from_object(device),
+    ),
+  )
 }
 
 ///|

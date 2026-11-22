@@ -22,7 +22,7 @@ fn hk_present() -> Bool {
 
 ///|
 fn num(v : Double) -> @Foundation.NSNumber {
-  need(@Foundation.NSNumber::new_f64(v), "NSNumber")
+  @Foundation.NSNumber::new_f64(v)
 }
 
 ///|
@@ -35,19 +35,13 @@ test "HMHomeManager presence matches the rest of HomeKit" {
 ///|
 test "HMNumberRange min / max" {
   guard hk_present() else { return }
-  let r = need(
-    @HomeKit.HMNumberRange::number_range_with_min_value_max_value(
+  let r = @HomeKit.HMNumberRange::number_range_with_min_value_max_value(
       num(18.0),
       num(24.5),
-    ),
-    "numberRangeWithMinValue:maxValue:",
-  )
+    )
   assert_eq(need(r.min_value(), "min").as_f64(), 18.0)
   assert_eq(need(r.max_value(), "max").as_f64(), 24.5)
-  let open = need(
-    @HomeKit.HMNumberRange::number_range_with_min_value(num(5.0)),
-    "numberRangeWithMinValue:",
-  )
+  let open = @HomeKit.HMNumberRange::number_range_with_min_value(num(5.0))
   assert_true(open.max_value() is None)
   assert_eq(need(open.min_value(), "min").as_f64(), 5.0)
 }
@@ -55,17 +49,11 @@ test "HMNumberRange min / max" {
 ///|
 test "HMDurationEvent and HMMutableDurationEvent" {
   guard hk_present() else { return }
-  let ev = need(
-    need(@HomeKit.HMDurationEvent::alloc(), "alloc").init_with_duration(90.0),
-    "initWithDuration:",
-  )
+  let ev = @HomeKit.HMDurationEvent::alloc().init_with_duration(90.0)
   assert_eq(ev.duration(), 90.0)
-  let m = need(
-    need(@HomeKit.HMMutableDurationEvent::alloc(), "alloc").as_hmdurationevent().init_with_duration(
+  let m = @HomeKit.HMMutableDurationEvent::alloc().as_hmdurationevent().init_with_duration(
       10.0,
-    ),
-    "mutable",
-  )
+    )
   let mev = @HomeKit.HMMutableDurationEvent::from_object(m.as_object())
   mev.set_duration(42.0)
   assert_eq(mev.duration(), 42.0)
@@ -74,63 +62,48 @@ test "HMDurationEvent and HMMutableDurationEvent" {
 ///|
 test "HMCalendarEvent and HMSignificantTimeEvent" {
   guard hk_present() else { return }
-  let comps = need(@Foundation.NSDateComponents::new(), "NSDateComponents")
+  let comps = @Foundation.NSDateComponents::new()
   comps.set_hour(7L)
   comps.set_minute(30L)
-  let cal = need(
-    need(@HomeKit.HMCalendarEvent::alloc(), "alloc").init_with_fire_date_components(
+  let cal = @HomeKit.HMCalendarEvent::alloc().init_with_fire_date_components(
       comps,
-    ),
-    "initWithFireDateComponents:",
-  )
-  let got = need(cal.fire_date_components(), "fireDateComponents")
+    )
+  let got = cal.fire_date_components()
   assert_eq((got.hour(), got.minute()), (7L, 30L))
 
   let sunrise = need(@HomeKit.hm_significant_event_sunrise(), "sunrise")
-  let offset = need(@Foundation.NSDateComponents::new(), "offset")
+  let offset = @Foundation.NSDateComponents::new()
   offset.set_minute(-15L)
-  let sig = need(
-    need(@HomeKit.HMSignificantTimeEvent::alloc(), "alloc").init_with_significant_event(
+  let sig = @HomeKit.HMSignificantTimeEvent::alloc().init_with_significant_event(
       sunrise,
       offset=offset,
-    ),
-    "initWithSignificantEvent:offset:",
-  )
-  assert_true(need(sig.significant_event(), "significantEvent").is_equal(sunrise))
+    )
+  assert_true(sig.significant_event() == sunrise)
   assert_eq(need(sig.offset(), "offset").minute(), -15L)
 }
 
 ///|
 test "HMEventTrigger predicates and HMPresenceEvent" {
   guard hk_present() else { return }
-  let comps = need(@Foundation.NSDateComponents::new(), "NSDateComponents")
+  let comps = @Foundation.NSDateComponents::new()
   comps.set_hour(22L)
-  let pred = need(
-    @HomeKit.HMEventTrigger::predicate_for_evaluating_trigger_occurring_after_date_with_components(
+  let pred = @HomeKit.HMEventTrigger::predicate_for_evaluating_trigger_occurring_after_date_with_components(
       comps,
-    ),
-    "predicateForEvaluatingTriggerOccurringAfterDateWithComponents:",
-  )
-  assert_true(need(pred.predicate_format(), "predicateFormat").length() > 0UL)
-  let presence = need(
-    need(@HomeKit.HMPresenceEvent::alloc(), "alloc").init_with_presence_event_type(
+    )
+  assert_true(pred.predicate_format().length() > 0)
+  let presence = @HomeKit.HMPresenceEvent::alloc().init_with_presence_event_type(
       @HomeKit.HMPresenceEventTypeFirstEntry,
       presence_user_type=@HomeKit.HMPresenceEventUserTypeHomeUsers,
-    ),
-    "HMPresenceEvent",
-  )
+    )
   assert_eq(presence.presence_event_type(), @HomeKit.HMPresenceEventTypeFirstEntry)
   assert_eq(
     presence.presence_user_type(),
     @HomeKit.HMPresenceEventUserTypeHomeUsers,
   )
-  let ppred = need(
-    @HomeKit.HMEventTrigger::predicate_for_evaluating_trigger_with_presence(
+  let ppred = @HomeKit.HMEventTrigger::predicate_for_evaluating_trigger_with_presence(
       presence,
-    ),
-    "predicateForEvaluatingTriggerWithPresence:",
-  )
-  assert_true(need(ppred.predicate_format(), "format").length() > 0UL)
+    )
+  assert_true(ppred.predicate_format().length() > 0)
 }
 
 ///|
@@ -142,9 +115,9 @@ test "HomeKit constants" {
   guard hk_present() else { return }
   let power = need(@HomeKit.hm_characteristic_type_power_state(), "power")
   let bright = need(@HomeKit.hm_characteristic_type_brightness(), "brightness")
-  assert_true(!power.is_equal(bright))
+  assert_true(power != bright)
   assert_eq(
-    need(@HomeKit.hm_error_domain(), "HMErrorDomain").to_str(),
+    need(@HomeKit.hm_error_domain(), "HMErrorDomain"),
     "HMErrorDomain",
   )
 }

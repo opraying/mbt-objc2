@@ -63,7 +63,7 @@ test "DAApprovalSession type id" {
     @DiskArbitration.da_approval_session_get_type_id(),
     @DiskArbitration.da_session_get_type_id(),
   )
-  s.release_now()
+  s.release()
 }
 
 ///|
@@ -124,10 +124,10 @@ test "DADisk for root volume: BSD name, whole disk, description" {
   )
   let bsd_val = need(@CoreFoundation.cf_dictionary_get(desc.raw(), bsd_key), "bsd name")
   assert_eq(@Objc2Runtime.cfstring_to_string(bsd_val), bsd)
-  whole.release_now()
-  again.release_now()
-  disk.release_now()
-  session.release_now()
+  whole.release()
+  again.release()
+  disk.release()
+  session.release()
 }
 
 ///|

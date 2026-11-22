@@ -16,10 +16,7 @@ fn[T] need(value : T?, what : String) -> T {
 
 ///|
 fn request(url : String) -> @Foundation.NSURLRequest {
-  need(
-    @Foundation.NSURLRequest::request_with_url(need(@Foundation.NSURL::parse(url), "NSURL")),
-    "NSURLRequest",
-  )
+  @Foundation.NSURLRequest::request_with_url(need(@Foundation.NSURL::parse(url), "NSURL"))
 }
 
 ///|
@@ -40,11 +37,11 @@ test "BackgroundAssets enum constants match BATypes.h / BAError.h" {
 ///|
 test "BackgroundAssets error domain constants" {
   assert_eq(
-    need(@BackgroundAssets.ba_error_domain(), "BAErrorDomain").to_str(),
+    need(@BackgroundAssets.ba_error_domain(), "BAErrorDomain"),
     "BAErrorDomain",
   )
   match @BackgroundAssets.ba_managed_error_domain() {
-    Some(managed) => assert_eq(managed.to_str(), "BAManagedErrorDomain")
+    Some(managed) => assert_eq(managed, "BAManagedErrorDomain")
     None => ()
   }
 }
@@ -55,7 +52,7 @@ test "BAURLDownload init outside an app bundle is caught, not unwound" {
   // throws NSInvalidArgumentException in a bare test executable. OBJC2_TRY
   // must turn that into None instead of unwinding through MoonBit.
   let req = request("https://example.com/assets/pack1.zip")
-  let dl = need(@BackgroundAssets.BAURLDownload::alloc(), "alloc").init_with_identifier_request_application_group_identifier_priority(
+  let dl = @BackgroundAssets.BAURLDownload::alloc().init_with_identifier_request_application_group_identifier_priority(
     @Foundation.NSString::of("pack-1"),
     req,
     @Foundation.NSString::of("group.dev.objc2.test"),
@@ -72,7 +69,7 @@ test "BAAssetPackManifest initFromData reports NSError without a bundle ID" {
   let json = @Foundation.NSString::of("{\"assetPacks\":[]}")
   let data = need(json.data_using_encoding(4UL), "UTF-8 data")
   try
-    need(@BackgroundAssets.BAAssetPackManifest::alloc(), "alloc").init_from_data(
+    @BackgroundAssets.BAAssetPackManifest::alloc().init_from_data(
       data,
       application_group_identifier=@Foundation.NSString::of("group.dev.objc2.test"),
     )
@@ -80,7 +77,7 @@ test "BAAssetPackManifest initFromData reports NSError without a bundle ID" {
     @Objc2Runtime.Failed(raw) => {
       let err = @Foundation.NSError::from_runtime(raw)
       assert_true(err.localized_description_str().length() > 0)
-      assert_true(err.domain() is Some(_))
+      ignore(err.domain())
     }
     e => fail("unexpected \{e}")
   } noraise {

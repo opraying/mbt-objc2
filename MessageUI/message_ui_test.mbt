@@ -17,10 +17,10 @@ fn[T] need(value : T?, what : String) -> T {
 ///|
 fn nsstr_at(arr : @Foundation.NSArray, i : UInt64) -> String {
   let s : @Foundation.NSString = need(
-    @Objc2Runtime.cast(need(arr.object_at_index(i), "object_at_index")),
+    @Objc2Runtime.cast(arr.object_at_index(i)),
     "cast NSString",
   )
-  s.to_str()
+  s.to_string()
 }
 
 ///|
@@ -49,7 +49,7 @@ test "MessageUI string constants (iOS)" {
     return
   }
   assert_eq(
-    need(@MessageUI.mf_mail_compose_error_domain(), "MFMailComposeErrorDomain").to_str(),
+    need(@MessageUI.mf_mail_compose_error_domain(), "MFMailComposeErrorDomain"),
     "MFMailComposeErrorDomain",
   )
   assert_true(
@@ -57,14 +57,14 @@ test "MessageUI string constants (iOS)" {
       @MessageUI.mf_message_compose_view_controller_attachment_url(),
       "MFMessageComposeViewControllerAttachmentURL",
     ).length() >
-    0UL,
+    0,
   )
   assert_true(
     need(
       @MessageUI.mf_message_compose_view_controller_text_message_availability_key(),
       "TextMessageAvailabilityKey",
     ).length() >
-    0UL,
+    0,
   )
 }
 
@@ -73,14 +73,10 @@ test "MFMailDraft initWithSubject:body:from:to:cc: round-trip" {
   if @MessageUI.MFMailDraft::static_class() is None {
     return
   }
-  let body = need(
-    need(@Foundation.NSAttributedString::alloc(), "alloc").init_with_string(
+  let body = @Foundation.NSAttributedString::alloc().init_with_string(
       @Foundation.NSString::of("Hello from MoonBit"),
-    ),
-    "NSAttributedString",
-  )
-  let draft = need(
-    need(@MessageUI.MFMailDraft::alloc(), "alloc").init_with_subject(
+    )
+  let draft = @MessageUI.MFMailDraft::alloc().init_with_subject(
       @Foundation.NSString::of("Status"),
       body=body,
       from=@Foundation.NSString::of("ada@example.com"),
@@ -89,20 +85,18 @@ test "MFMailDraft initWithSubject:body:from:to:cc: round-trip" {
         @Foundation.NSString::of("alan@example.com"),
       ]),
       cc=@Foundation.NSArrayOf::from_array([@Foundation.NSString::of("cc@example.com")]),
-    ),
-    "MFMailDraft init",
-  )
-  assert_eq(need(draft.subject(), "subject").to_str(), "Status")
-  assert_eq(need(draft.from(), "from").to_str(), "ada@example.com")
+    )
+  assert_eq(draft.subject(), "Status")
+  assert_eq(need(draft.from(), "from"), "ada@example.com")
   assert_eq(
-    need(need(draft.body(), "body").string(), "body.string").to_str(),
+    draft.body().string(),
     "Hello from MoonBit",
   )
-  let to = need(draft.to(), "to")
+  let to = draft.to()
   assert_eq(to.count(), 2UL)
   assert_eq(nsstr_at(to.as_nsarray(), 0UL), "grace@example.com")
   assert_eq(nsstr_at(to.as_nsarray(), 1UL), "alan@example.com")
-  let cc = need(draft.cc(), "cc")
+  let cc = draft.cc()
   assert_eq(cc.count(), 1UL)
   assert_eq(nsstr_at(cc.as_nsarray(), 0UL), "cc@example.com")
 }
@@ -127,16 +121,13 @@ test "MFMessageComposeViewController capability checks and properties (iOS)" {
     return
   }
   let mtm = need(@Objc2Runtime.MainThreadMarker::obtain(), "main thread")
-  let vc = need(
-    @MessageUI.MFMessageComposeViewController::new_on_main(mtm),
-    "MFMessageComposeViewController",
-  )
+  let vc = @MessageUI.MFMessageComposeViewController::new_on_main(mtm)
   vc.set_body(Some(@Foundation.NSString::of("ping")))
   vc.set_subject(Some(@Foundation.NSString::of("hello")))
   vc.set_recipients(
     Some(@Foundation.NSArrayOf::from_array([@Foundation.NSString::of("+15555550100")])),
   )
-  assert_eq(need(vc.body(), "body").to_str(), "ping")
+  assert_eq(need(vc.body(), "body"), "ping")
   let recipients = need(vc.recipients(), "recipients")
   assert_eq(recipients.count(), 1UL)
   assert_eq(nsstr_at(recipients.as_nsarray(), 0UL), "+15555550100")

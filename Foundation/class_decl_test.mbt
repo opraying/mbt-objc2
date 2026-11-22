@@ -28,10 +28,10 @@ test "NSURLSessionDataDelegate hook: typed completion handler, background-thread
   let delegate = @Foundation.NSURLSessionDataDelegate::from_object(
     need(decl.instance(), "instance"),
   )
-  let session = need(@Foundation.NSURLSession::shared_session(), "session")
+  let session = @Foundation.NSURLSession::shared_session()
   let url = need(@Foundation.NSURL::parse("https://example.invalid/"), "url")
-  let task = need(session.data_task_with_url(url), "task")
-  let response = need(@Foundation.NSURLResponse::new(), "response")
+  let task = session.data_task_with_url(url)
+  let response = @Foundation.NSURLResponse::new()
   let got : Array[@Foundation.NSURLSessionResponseDisposition] = []
   // 1. Main thread, through the generated caller.
   delegate.url_session_data_task_did_receive_response(
@@ -43,12 +43,12 @@ test "NSURLSessionDataDelegate hook: typed completion handler, background-thread
   delegate.url_session_data_task_did_receive_data(
     session,
     task,
-    need(@Foundation.NSData::from_bytes(b"abc"), "data"),
+    @Foundation.NSData::from_bytes(b"abc"),
   )
   assert_eq(got, [@Foundation.NSURLSessionResponseDisposition::allow()])
   assert_eq(seen_main, [true, true])
   // 2. From an NSOperationQueue worker thread (the GIL serialises it).
-  let queue = need(@Foundation.NSOperationQueue::new(), "queue")
+  let queue = @Foundation.NSOperationQueue::new()
   queue.add_operation_with_block(fn() {
     delegate.url_session_data_task_did_receive_response(
       session,

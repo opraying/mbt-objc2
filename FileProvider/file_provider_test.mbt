@@ -23,47 +23,34 @@ fn ns(s : String) -> @Foundation.NSString {
 
 ///|
 fn data(b : Bytes) -> @Foundation.NSData {
-  need(@Foundation.NSData::from_bytes(b), "NSData")
+  @Foundation.NSData::from_bytes(b)
 }
 
 ///|
 test "NSFileProviderItemVersion content and metadata versions" {
-  let ver = need(
-    need(@FileProvider.NSFileProviderItemVersion::alloc(), "alloc").init_with_content_version(
+  let ver = @FileProvider.NSFileProviderItemVersion::alloc().init_with_content_version(
       data(b"c-1"),
       metadata_version=data(b"m-7"),
-    ),
-    "initWithContentVersion:metadataVersion:",
-  )
-  assert_eq(need(ver.content_version(), "contentVersion").to_bytes(), b"c-1")
-  assert_eq(need(ver.metadata_version(), "metadataVersion").to_bytes(), b"m-7")
+    )
+  assert_eq(ver.content_version().to_bytes(), b"c-1")
+  assert_eq(ver.metadata_version().to_bytes(), b"m-7")
   // Class-level sentinel used before the first sync.
   match @FileProvider.NSFileProviderItemVersion::static_class() {
     None => abort("NSFileProviderItemVersion class")
     Some(_) => ()
   }
-  let empty = need(
-    @FileProvider.NSFileProviderItemVersion::new(),
-    "NSFileProviderItemVersion new",
-  )
+  let empty = @FileProvider.NSFileProviderItemVersion::new()
   ignore(empty.content_version())
 }
 
 ///|
 test "NSFileProviderDomain properties" {
-  let domain = need(
-    need(@FileProvider.NSFileProviderDomain::alloc(), "alloc").init_with_identifier(
+  let domain = @FileProvider.NSFileProviderDomain::alloc().init_with_identifier(
       ns("com.example.objc2.domain"),
       display_name=ns("Objc2 Test Domain"),
-    ),
-    "initWithIdentifier:displayName:",
-  )
-  let id : @Foundation.NSString = need(
-    @Objc2Runtime.cast(need(domain.identifier(), "identifier")),
-    "cast identifier",
-  )
-  assert_eq(id.to_str(), "com.example.objc2.domain")
-  assert_eq(need(domain.display_name(), "displayName").to_str(), "Objc2 Test Domain")
+    )
+  assert_eq(domain.identifier(), "com.example.objc2.domain")
+  assert_eq(domain.display_name(), "Objc2 Test Domain")
   assert_true(!domain.is_hidden())
   domain.set_hidden(true)
   assert_true(domain.is_hidden())
@@ -76,19 +63,16 @@ test "NSFileProviderDomain properties" {
     @Objc2Runtime.cast(need(back.get(ns("k").as_nsobject()), "v")),
     "cast v",
   )
-  assert_eq(v.to_str(), "v")
+  assert_eq(v.to_string(), "v")
 }
 
 ///|
 test "NSFileProviderDomain macOS-only knobs" {
   // testingModes / supportsSyncingTrash are macOS API; probe the selector.
-  let domain = need(
-    need(@FileProvider.NSFileProviderDomain::alloc(), "alloc").init_with_identifier(
+  let domain = @FileProvider.NSFileProviderDomain::alloc().init_with_identifier(
       ns("com.example.objc2.knobs"),
       display_name=ns("Knobs"),
-    ),
-    "domain",
-  )
+    )
   if domain.as_nsobject().responds_to_selector(
       @Objc2Runtime.sel_register(b"setTestingModes:"),
     ) {
@@ -118,17 +102,11 @@ test "NSFileProviderKnownFolderLocations" {
     @FileProvider.ns_file_provider_root_container_item_identifier(),
     "root id",
   )
-  let desktop = need(
-    need(@FileProvider.NSFileProviderKnownFolderLocation::alloc(), "alloc").init_with_parent_item_identifier(
+  let desktop = @FileProvider.NSFileProviderKnownFolderLocation::alloc().init_with_parent_item_identifier(
       root,
       filename=ns("Desktop"),
-    ),
-    "desktop location",
-  )
-  let locs = need(
-    @FileProvider.NSFileProviderKnownFolderLocations::new(),
-    "NSFileProviderKnownFolderLocations",
-  )
+    )
+  let locs = @FileProvider.NSFileProviderKnownFolderLocations::new()
   assert_true(locs.desktop_location() is None)
   locs.set_desktop_location(Some(desktop))
   assert_true(
@@ -146,11 +124,11 @@ test "FileProvider constants" {
     need(
       @FileProvider.ns_file_provider_root_container_item_identifier(),
       "root",
-    ).to_str(),
+    ),
     "NSFileProviderRootContainerItemIdentifier",
   )
   assert_eq(
-    need(@FileProvider.ns_file_provider_error_domain(), "domain").to_str(),
+    need(@FileProvider.ns_file_provider_error_domain(), "domain"),
     "NSFileProviderErrorDomain",
   )
   assert_eq(@FileProvider.NSFileProviderItemCapabilities::allows_all().bits(), 63L)

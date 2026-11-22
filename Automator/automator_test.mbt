@@ -16,18 +16,15 @@ fn[T] need(value : T?, what : String) -> T {
 
 ///|
 fn temp_url(name : String) -> @Foundation.NSURL {
-  let fm = need(@Foundation.NSFileManager::default(), "NSFileManager")
-  let dir = need(fm.temporary_directory(), "temporaryDirectory")
-  need(
-    dir.url_by_appending_path_component(name),
-    "URLByAppendingPathComponent",
-  )
+  let fm = @Foundation.NSFileManager::default()
+  let dir = fm.temporary_directory()
+  need(dir.url_by_appending_path_component(name), "url")
 }
 
 ///|
 test "AMWorkflow new has no actions, file URL, or input" {
-  let wf = need(@Automator.AMWorkflow::new(), "AMWorkflow")
-  assert_eq(need(wf.actions(), "actions").len(), 0)
+  let wf = @Automator.AMWorkflow::new()
+  assert_eq(wf.actions().len(), 0)
   assert_true(wf.file_url() is None)
   assert_true(wf.input() is None)
   wf.set_input(Some(@Foundation.NSString::of("hello").as_nsobject()))
@@ -35,7 +32,7 @@ test "AMWorkflow new has no actions, file URL, or input" {
     @Objc2Runtime.cast(need(wf.input(), "input")),
     "cast NSString",
   )
-  assert_eq(input.to_str(), "hello")
+  assert_eq(input.to_string(), "hello")
   // No such variable in an empty workflow.
   assert_false(
     wf.set_value(
@@ -52,26 +49,22 @@ test "AMWorkflow new has no actions, file URL, or input" {
 ///|
 test "AMWorkflow writeToURL:error: then initWithContentsOfURL:error:" {
   let url = temp_url("objc2-automator-roundtrip.workflow")
-  let fm = need(@Foundation.NSFileManager::default(), "NSFileManager")
+  let fm = @Foundation.NSFileManager::default()
   fm.remove_item_at_url(url) catch { _ => () }
-  let wf = need(@Automator.AMWorkflow::new(), "AMWorkflow")
+  let wf = @Automator.AMWorkflow::new()
   wf.write_to_url(url)
-  let back = need(@Automator.AMWorkflow::alloc(), "alloc").init_with_contents_of_url(
-      url,
-    )
+  let back = @Automator.AMWorkflow::alloc().init_with_contents_of_url(url)
   let file = need(back.file_url(), "fileURL")
   assert_true(need(file.path_str(), "path").has_suffix("objc2-automator-roundtrip.workflow"))
-  assert_eq(need(back.actions(), "actions").len(), 0)
+  assert_eq(back.actions().len(), 0)
   fm.remove_item_at_url(url) catch { _ => () }
 }
 
 ///|
 test "AMWorkflow initWithContentsOfURL:error: fails for a missing file" {
-  let url = temp_url("objc2-automator-missing-\{@Foundation.NSUUID::random().unwrap().to_str()}.workflow")
+  let url = temp_url("objc2-automator-missing-\{@Foundation.NSUUID::random().to_string()}.workflow")
   try
-    need(@Automator.AMWorkflow::alloc(), "alloc").init_with_contents_of_url(
-      url,
-    )
+    ignore(@Automator.AMWorkflow::alloc().init_with_contents_of_url(url))
   catch {
     Failed(_) as e => {
       // NSFileReadNoSuchFileError
@@ -86,7 +79,7 @@ test "AMWorkflow initWithContentsOfURL:error: fails for a missing file" {
 
 ///|
 test "AMAction progressValue and output round-trip" {
-  let action = need(@Automator.AMAction::new(), "AMAction")
+  let action = @Automator.AMAction::new()
   action.set_progress_value(0.25)
   assert_eq(action.progress_value(), 0.25)
   action.set_progress_value(1.0)
@@ -96,7 +89,7 @@ test "AMAction progressValue and output round-trip" {
     @Objc2Runtime.cast(need(action.output(), "output")),
     "cast NSString",
   )
-  assert_eq(out.to_str(), "out")
+  assert_eq(out.to_string(), "out")
 }
 
 ///|

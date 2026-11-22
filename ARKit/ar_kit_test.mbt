@@ -22,17 +22,14 @@ test "ARAnchor is NSObject subclass" {
 
 ///|
 test "ARAnchor initWithName:transform: round-trips name and simd_float4x4" {
-  let anchor = need(
-    need(@ARKit.ARAnchor::alloc(), "alloc").init_with_name(
-      @Foundation.NSString::of("table"),
-      transform=(
-        1.0, 0.0, 0.0, 0.0, 0.0, 1.0, 0.0, 0.0, 0.0, 0.0, 1.0, 0.0, 0.5, -1.25, 2.0,
-        1.0,
-      ),
+  let anchor = @ARKit.ARAnchor::alloc().init_with_name(
+    @Foundation.NSString::of("table"),
+    transform=(
+      1.0, 0.0, 0.0, 0.0, 0.0, 1.0, 0.0, 0.0, 0.0, 0.0, 1.0, 0.0, 0.5, -1.25, 2.0,
+      1.0,
     ),
-    "init_with_name_transform",
   )
-  assert_eq(need(anchor.name(), "name").to_str(), "table")
+  assert_eq(need(anchor.name(), "name"), "table")
   let t = anchor.transform()
   assert_eq(t, (
     1.0, 0.0, 0.0, 0.0, 0.0, 1.0, 0.0, 0.0, 0.0, 0.0, 1.0, 0.0, 0.5, -1.25, 2.0, 1.0,
@@ -48,7 +45,7 @@ test "ARAnchor initWithName:transform: round-trips name and simd_float4x4" {
   assert_eq(anchor.transform().12, 0.5)
   assert_eq(anchor.transform().13, -1.25)
   assert_eq(anchor.transform().4, 0.0)
-  let id = need(anchor.identifier(), "identifier")
+  let id = anchor.identifier()
   assert_eq(id.to_str().length(), 36)
 
   // NSCopying keeps identifier, name and transform. visionOS's ARAnchor
@@ -61,32 +58,26 @@ test "ARAnchor initWithName:transform: round-trips name and simd_float4x4" {
     @Objc2Runtime.cast(need(anchor.as_nsobject().copy(), "copy")),
     "cast ARAnchor",
   )
-  assert_eq(need(copied.identifier(), "copy.identifier").to_str(), id.to_str())
-  assert_eq(need(copied.name(), "copy.name").to_str(), "table")
+  assert_eq(copied.identifier().to_str(), id.to_str())
+  assert_eq(need(copied.name(), "copy.name"), "table")
   assert_eq(copied.transform().14, 2.0) // columns[3].z
 
   // Two fresh anchors get distinct identifiers.
-  let other = need(
-    need(@ARKit.ARAnchor::alloc(), "alloc").init_with_transform((
-      1.0, 0.0, 0.0, 0.0, 0.0, 1.0, 0.0, 0.0, 0.0, 0.0, 1.0, 0.0, 0.0, 0.0, 0.0, 1.0,
-    )),
-    "init_with_transform",
-  )
+  let other = @ARKit.ARAnchor::alloc().init_with_transform((
+    1.0, 0.0, 0.0, 0.0, 0.0, 1.0, 0.0, 0.0, 0.0, 0.0, 1.0, 0.0, 0.0, 0.0, 0.0, 1.0,
+  ))
   assert_true(other.name() is None)
-  assert_true(need(other.identifier(), "other.identifier").to_str() != id.to_str())
+  assert_true(other.identifier().to_str() != id.to_str())
 }
 
 ///|
 test "ARAnchor NSSecureCoding round-trip" {
-  let anchor = need(
-    need(@ARKit.ARAnchor::alloc(), "alloc").init_with_name(
-      @Foundation.NSString::of("lamp"),
-      transform=(
-        0.0, 1.0, 0.0, 0.0, -1.0, 0.0, 0.0, 0.0, 0.0, 0.0, 1.0, 0.0, 3.0, 4.0, 5.0,
-        1.0,
-      ),
+  let anchor = @ARKit.ARAnchor::alloc().init_with_name(
+    @Foundation.NSString::of("lamp"),
+    transform=(
+      0.0, 1.0, 0.0, 0.0, -1.0, 0.0, 0.0, 0.0, 0.0, 0.0, 1.0, 0.0, 3.0, 4.0, 5.0,
+      1.0,
     ),
-    "init_with_name_transform",
   )
   let data = @Foundation.NSKeyedArchiver::archived_data_with_root_object_requiring_secure_coding(
       anchor.as_nsobject(),
@@ -98,10 +89,10 @@ test "ARAnchor NSSecureCoding round-trip" {
       from_data=data,
     )
   let back : @ARKit.ARAnchor = need(@Objc2Runtime.cast(obj), "cast ARAnchor")
-  assert_eq(need(back.name(), "name").to_str(), "lamp")
+  assert_eq(need(back.name(), "name"), "lamp")
   assert_eq(
-    need(back.identifier(), "identifier").to_str(),
-    need(anchor.identifier(), "identifier").to_str(),
+    back.identifier().to_str(),
+    anchor.identifier().to_str(),
   )
   let t = back.transform()
   assert_eq(t.1, 1.0)
@@ -117,10 +108,7 @@ test "ARWorldTrackingConfiguration property round-trip" {
   if @ARKit.ARWorldTrackingConfiguration::static_class() is None {
     return
   }
-  let config = need(
-    @ARKit.ARWorldTrackingConfiguration::new(),
-    "ARWorldTrackingConfiguration::new",
-  )
+  let config = @ARKit.ARWorldTrackingConfiguration::new()
   config.set_plane_detection(
     @ARKit.ARPlaneDetection::horizontal() | @ARKit.ARPlaneDetection::vertical(),
   )
@@ -162,8 +150,8 @@ test "ARKit enum constants match ARKit headers" {
 ///|
 test "ARErrorDomain and skeleton joint name constants" {
   assert_eq(
-    need(@ARKit.ar_error_domain(), "ARErrorDomain").to_str(),
+    need(@ARKit.ar_error_domain(), "ARErrorDomain"),
     "com.apple.arkit.error",
   )
-  assert_eq(need(@ARKit.ar_skeleton_joint_name_root(), "root").to_str(), "root")
+  assert_eq(need(@ARKit.ar_skeleton_joint_name_root(), "root"), "root")
 }

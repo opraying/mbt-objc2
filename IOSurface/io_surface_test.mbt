@@ -86,7 +86,7 @@ test "IOSurfaceCreate width height" {
   )
   assert_eq(plane.0, 32L)
   assert_eq(plane.1, 16L)
-  surf_owned.release_now()
+  surf_owned.release()
 }
 ///|
 fn make_surface(w : Int64, h : Int64) -> @Objc2Runtime.CFRetained[@IOSurface.IOSurface] {

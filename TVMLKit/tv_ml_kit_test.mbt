@@ -30,7 +30,7 @@ fn on_tvos() -> Bool {
 
 ///|
 test "TVMLKit Object wrap" {
-  let obj = need(@Foundation.NSObject::new(), "NSObject")
+  let obj = @Foundation.NSObject::new()
   let o : @TVMLKit.Object = obj.as_object()
   let back = @Foundation.NSObject::from_object(o)
   assert_true(obj.is_equal(back))
@@ -49,28 +49,25 @@ test "TVMLKit enum values match the SDK headers" {
 ///|
 test "TVApplicationControllerContext round-trip" {
   guard on_tvos() else { return }
-  let ctx = need(@TVMLKit.TVApplicationControllerContext::new(), "context")
+  let ctx = @TVMLKit.TVApplicationControllerContext::new()
   let js = need(@Foundation.NSURL::url_with_string(ns("https://example.com/app.js")), "url")
   ctx.set_java_script_application_url(js)
   ctx.set_storage_identifier(Some(ns("moon.storage")))
   ctx.set_supports_picture_in_picture_playback(true)
-  let opts = need(
-    @Foundation.NSDictionary::from_objects([ns("BASEURL").as_nsobject()], [
+  let opts = @Foundation.NSDictionary::from_objects([ns("BASEURL").as_nsobject()], [
       ns("https://example.com/").as_nsobject(),
-    ]),
-    "options",
-  )
+    ])
   ctx.set_launch_options(opts)
   assert_eq(
-    need(need(ctx.java_script_application_url(), "jsURL").absolute_string(), "abs").to_str(),
+    need(ctx.java_script_application_url().absolute_string(), "abs"),
     "https://example.com/app.js",
   )
-  assert_eq(need(ctx.storage_identifier(), "storageIdentifier").to_str(), "moon.storage")
+  assert_eq(need(ctx.storage_identifier(), "storageIdentifier"), "moon.storage")
   assert_true(ctx.supports_picture_in_picture_playback())
-  let back = need(ctx.launch_options(), "launchOptions")
+  let back = ctx.launch_options()
   assert_eq(back.len(), 1)
   assert_eq(
-    @Foundation.NSString::from_object(need(back.get(ns("BASEURL")), "BASEURL").as_object()).to_str(),
+    @Foundation.NSString::from_object(need(back.get(ns("BASEURL")), "BASEURL").as_object()).to_string(),
     "https://example.com/",
   )
 }
@@ -78,26 +75,20 @@ test "TVApplicationControllerContext round-trip" {
 ///|
 test "TVPlaybackCustomEventUserInfo properties and return flag" {
   guard on_tvos() else { return }
-  let props = need(
-    @Foundation.NSDictionary::from_objects([ns("chapter").as_nsobject()], [
+  let props = @Foundation.NSDictionary::from_objects([ns("chapter").as_nsobject()], [
       ns("intro").as_nsobject(),
-    ]),
-    "properties",
-  )
-  let info = need(
-    need(@TVMLKit.TVPlaybackCustomEventUserInfo::alloc(), "alloc").init_with_properties(
+    ])
+  let info = @TVMLKit.TVPlaybackCustomEventUserInfo::alloc().init_with_properties(
       Some(props),
       expects_return_value=true,
-    ),
-    "TVPlaybackCustomEventUserInfo",
-  )
+    )
   assert_true(info.expects_return_value())
   info.set_expects_return_value(false)
   assert_false(info.expects_return_value())
   assert_true(info.return_value() is None)
   let got = need(info.as_tvplaybackeventmarshaling().properties(), "properties")
   assert_eq(
-    @Foundation.NSString::from_object(need(got.get(ns("chapter")), "chapter").as_object()).to_str(),
+    @Foundation.NSString::from_object(need(got.get(ns("chapter")), "chapter").as_object()).to_string(),
     "intro",
   )
 }
@@ -105,16 +96,16 @@ test "TVPlaybackCustomEventUserInfo properties and return flag" {
 ///|
 test "TVInterfaceFactory singleton, TVMediaItem / TVPlaylist defaults" {
   guard on_tvos() else { return }
-  let f1 = need(@TVMLKit.TVInterfaceFactory::shared_interface_factory(), "shared")
-  let f2 = need(@TVMLKit.TVInterfaceFactory::shared_interface_factory(), "shared")
+  let f1 = @TVMLKit.TVInterfaceFactory::shared_interface_factory()
+  let f2 = @TVMLKit.TVInterfaceFactory::shared_interface_factory()
   assert_true(f1 == f2)
   assert_true(f1.extended_interface_creator() is None)
-  let item = need(@TVMLKit.TVMediaItem::new(), "TVMediaItem")
+  let item = @TVMLKit.TVMediaItem::new()
   assert_true(item.title() is None)
   assert_true(item.url() is None)
   assert_false(item.contains_explicit_content())
   assert_eq(item.resume_time(), 0.0)
-  let list = need(@TVMLKit.TVPlaylist::new(), "TVPlaylist")
+  let list = @TVMLKit.TVPlaylist::new()
   assert_eq(list.repeat_mode(), @TVMLKit.TVPlaylistRepeatModeNone)
   assert_eq(list.end_action(), @TVMLKit.TVPlaylistEndActionStop)
 }

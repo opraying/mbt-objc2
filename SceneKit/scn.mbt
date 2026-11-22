@@ -9,11 +9,13 @@ pub fn SCNBox::box(
   length : Double,
   chamfer_radius? : Double = 0.0,
 ) -> SCNBox? {
-  SCNBox::box_with_width(
-    width,
-    height=height,
-    length=length,
-    chamfer_radius=chamfer_radius,
+  Some(
+    SCNBox::box_with_width(
+      width,
+      height=height,
+      length=length,
+      chamfer_radius=chamfer_radius,
+    ),
   )
 }
 
@@ -33,10 +35,7 @@ pub fn SCNNode::named(
 ///|
 /// Collect direct child `SCNNode` instances (`-[SCNNode childNodes]`).
 pub fn SCNNode::children(self : SCNNode) -> Array[SCNNode] {
-  match self.child_nodes() {
-    Some(arr) => arr.to_array()
-    None => []
-  }
+  self.child_nodes().to_array()
 }
 
 ///|

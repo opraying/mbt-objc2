@@ -7,22 +7,20 @@
 ///|
 /// `initWithBytes:length:encoding:` — copies `utf8`, including interior NUL.
 /// Prefer this over `stringWithUTF8String:` (C string, stops at NUL).
-pub fn NSString::from_str(utf8 : Bytes) -> NSString? {
-  match NSString::alloc() {
-    None => None
-    Some(s) =>
-      s.init_with_bytes(
-        utf8,
-        length=utf8.length().to_uint64(),
-        encoding=NSStringEncoding(NSUTF8StringEncoding),
-      )
-  }
+pub fn NSString::from_utf8(utf8 : Bytes) -> NSString? {
+  let s = NSString::alloc()
+  s.init_with_bytes(
+    utf8,
+    length=utf8.length().to_uint64(),
+    encoding=NSStringEncoding(NSUTF8StringEncoding),
+  )
 }
 
 ///|
-/// Same as `from_str`. Kept as the short name used by tests / hello.
-pub fn NSString::from_utf8(utf8 : Bytes) -> NSString? {
-  NSString::from_str(utf8)
+/// Deprecated alias for `NSString::from_utf8`.
+#deprecated("Use `NSString::from_utf8` instead.")
+pub fn NSString::from_str(utf8 : Bytes) -> NSString? {
+  NSString::from_utf8(utf8)
 }
 
 ///|
@@ -63,18 +61,25 @@ pub fn NSString::is_kind_of(self : NSString, cls : Class) -> Bool {
 }
 
 ///|
-/// `-[NSString lowercaseString]`. Family Other. Nil → None.
-pub fn NSString::lowercase(self : NSString) -> NSString? {
-  self.lowercase_string()
+/// `-[NSString lowercaseString]`. Family Other.
+pub fn NSString::lowercase(self : NSString) -> NSString {
+  NSString::of(self.lowercase_string())
 }
 
 ///|
 /// New mutable string decoded from UTF-8 `utf8` (interior NULs kept). `None` when `utf8` is not valid UTF-8.
-pub fn NSMutableString::from_str(utf8 : Bytes) -> NSMutableString? {
-  match NSString::from_str(utf8) {
+pub fn NSMutableString::from_utf8(utf8 : Bytes) -> NSMutableString? {
+  match NSString::from_utf8(utf8) {
     None => None
-    Some(s) => NSMutableString::string_with_string(s)
+    Some(s) => Some(NSMutableString::string_with_string(s))
   }
+}
+
+///|
+/// Deprecated alias for `NSMutableString::from_utf8`.
+#deprecated("Use `NSMutableString::from_utf8` instead.")
+pub fn NSMutableString::from_str(utf8 : Bytes) -> NSMutableString? {
+  NSMutableString::from_utf8(utf8)
 }
 
 ///|
@@ -86,20 +91,22 @@ pub fn NSString::of(s : String) -> NSString {
 
 ///|
 /// Zero-transcode UTF-16 `NSString` → MoonBit `String`. Preserves interior NUL.
+#deprecated("Use `to_string()` instead.")
 pub fn NSString::to_str(self : NSString) -> String {
   @Objc2Runtime.nsstring_to_string(self.as_object())
 }
 
 ///|
 /// New mutable string with the contents of `s` (`stringWithString:`).
-pub fn NSMutableString::of(s : String) -> NSMutableString? {
+pub fn NSMutableString::of(s : String) -> NSMutableString {
   NSMutableString::string_with_string(s)
 }
 
 ///|
 /// Contents as a MoonBit `String`.
+#deprecated("Use `to_string()` instead.")
 pub fn NSMutableString::to_str(self : NSMutableString) -> String {
-  self.as_nsstring().to_str()
+  @Objc2Runtime.nsstring_to_string(self.as_object())
 }
 
 ///|

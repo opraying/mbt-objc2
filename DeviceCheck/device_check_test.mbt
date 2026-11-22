@@ -22,7 +22,7 @@ test "DeviceCheck constants" {
   assert_eq(@DeviceCheck.DCErrorInvalidKey, 3L)
   assert_eq(@DeviceCheck.DCErrorServerUnavailable, 4L)
   assert_eq(
-    need(@DeviceCheck.dc_error_domain(), "DCErrorDomain").to_str(),
+    need(@DeviceCheck.dc_error_domain(), "DCErrorDomain"),
     "com.apple.devicecheck.error",
   )
 }
@@ -30,7 +30,7 @@ test "DeviceCheck constants" {
 ///|
 test "DCDevice generateToken agrees with isSupported" {
   @Objc2Runtime.run_async(() => {
-    let dev = need(@DeviceCheck.DCDevice::current_device(), "DCDevice")
+    let dev = @DeviceCheck.DCDevice::current_device()
     let supported = dev.is_supported()
     try dev.generate_token_async() catch {
       @Objc2Runtime.Failed(raw) => {
@@ -52,10 +52,7 @@ test "DCDevice generateToken agrees with isSupported" {
 ///|
 test "DCAppAttestService generateKey fails unsupported in a test process" {
   @Objc2Runtime.run_async(() => {
-    let service = need(
-      @DeviceCheck.DCAppAttestService::shared_service(),
-      "sharedService",
-    )
+    let service = @DeviceCheck.DCAppAttestService::shared_service()
     // App Attest needs a signed app with the entitlement.
     assert_false(service.is_supported())
     try service.generate_key_async() catch {

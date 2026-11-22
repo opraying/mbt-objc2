@@ -29,10 +29,7 @@ pub fn JSContext::set_global(
 ///|
 /// Convert `self` to a MoonBit `String` (`-[JSValue toString]`).
 pub fn JSValue::to_str(self : JSValue) -> String? {
-  match self.to_string() {
-    Some(s) => Some(s.to_str())
-    None => None
-  }
+  self.to_string()
 }
 
 ///|

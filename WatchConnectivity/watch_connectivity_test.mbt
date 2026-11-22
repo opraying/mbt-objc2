@@ -18,7 +18,7 @@ fn[T] need(value : T?, what : String) -> T {
 
 ///|
 test "WatchConnectivity Object wrap" {
-  let obj = need(@Foundation.NSObject::new(), "NSObject")
+  let obj = @Foundation.NSObject::new()
   let o : @WatchConnectivity.Object = obj.as_object()
   let back = @Foundation.NSObject::from_object(o)
   assert_true(obj.is_equal(back))
@@ -31,21 +31,21 @@ test "WCSession default session before activation" {
     return
   }
   guard @WatchConnectivity.WCSession::is_supported() else { return }
-  let session = need(@WatchConnectivity.WCSession::default_session(), "defaultSession")
+  let session = @WatchConnectivity.WCSession::default_session()
   assert_eq(
     session.activation_state(),
     @WatchConnectivity.WCSessionActivationStateNotActivated,
   )
   assert_false(session.is_reachable())
   assert_true(session.delegate() is None)
-  let again = need(@WatchConnectivity.WCSession::default_session(), "defaultSession")
+  let again = @WatchConnectivity.WCSession::default_session()
   assert_true(session.as_nsobject().is_equal(again.as_nsobject()))
   let ctx = @Foundation.NSDictionary::of_pairs([
     (@Foundation.NSString::of("k"), @Foundation.NSString::of("v")),
   ])
   try session.update_application_context(ctx) catch {
     @Objc2Runtime.Failed(_) as e => {
-      assert_eq(e.domain(), need(@WatchConnectivity.wc_error_domain(), "domain").to_str())
+      assert_eq(e.domain(), need(@WatchConnectivity.wc_error_domain(), "domain"))
       assert_eq(e.code(), @WatchConnectivity.WCErrorCodeSessionNotActivated)
     }
     e => fail("unexpected \{e}")

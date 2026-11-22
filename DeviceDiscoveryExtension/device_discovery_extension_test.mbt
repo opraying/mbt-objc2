@@ -15,11 +15,6 @@ fn[T] need(value : T?, what : String) -> T {
   }
 }
 
-///|
-/// `DD*ToString` return a bare `NullableObject` (an `NSString *`).
-fn c_str(p : @Foundation.NSString?, what : String) -> String {
-  need(p, what).to_str()
-}
 
 ///|
 fn ns(s : String) -> @Foundation.NSString {
@@ -28,29 +23,23 @@ fn ns(s : String) -> @Foundation.NSString {
 
 ///|
 fn new_device() -> @DeviceDiscoveryExtension.DDDevice {
-  let alloc = need(@DeviceDiscoveryExtension.DDDevice::alloc(), "DDDevice::alloc")
-  need(
-    alloc.init_with_display_name(
+  let alloc = @DeviceDiscoveryExtension.DDDevice::alloc()
+  alloc.init_with_display_name(
       ns("Living Room TV"),
       category=@DeviceDiscoveryExtension.DDDeviceCategoryTV,
       protocol_type=need(@UniformTypeIdentifiers.ut_type_data(), "UTTypeData"),
       identifier=ns("dev-0001"),
-    ),
-    "initWithDisplayName:category:protocolType:identifier:",
-  )
+    )
 }
 
 ///|
 test "DD*ToString C functions" {
   let m = @DeviceDiscoveryExtension.dd_device_protocol_to_string
-  assert_eq(c_str(m(@DeviceDiscoveryExtension.DDDeviceProtocolInvalid), "protocol"), "Invalid")
-  assert_eq(c_str(m(@DeviceDiscoveryExtension.DDDeviceProtocolDIAL), "protocol"), "DIAL")
+  assert_eq(m(@DeviceDiscoveryExtension.DDDeviceProtocolInvalid), "Invalid")
+  assert_eq(m(@DeviceDiscoveryExtension.DDDeviceProtocolDIAL), "DIAL")
   assert_eq(
-    c_str(
-      @DeviceDiscoveryExtension.dd_device_category_to_string(
-        @DeviceDiscoveryExtension.DDDeviceCategoryTV,
-      ),
-      "category",
+    @DeviceDiscoveryExtension.dd_device_category_to_string(
+      @DeviceDiscoveryExtension.DDDeviceCategoryTV,
     ),
     "TV",
   )
@@ -60,15 +49,15 @@ test "DD*ToString C functions" {
 ///|
 test "DD constants match the headers" {
   assert_eq(
-    need(@DeviceDiscoveryExtension.dd_device_protocol_string_dial(), "DIAL").to_str(),
+    need(@DeviceDiscoveryExtension.dd_device_protocol_string_dial(), "DIAL"),
     "DIAL",
   )
   assert_eq(
-    need(@DeviceDiscoveryExtension.dd_device_protocol_string_invalid(), "Invalid").to_str(),
+    need(@DeviceDiscoveryExtension.dd_device_protocol_string_invalid(), "Invalid"),
     "Invalid",
   )
   assert_eq(
-    need(@DeviceDiscoveryExtension.dd_error_domain(), "DDErrorDomain").to_str(),
+    need(@DeviceDiscoveryExtension.dd_error_domain(), "DDErrorDomain"),
     "DDErrorDomain",
   )
   assert_eq(@DeviceDiscoveryExtension.DDDeviceStateActivated, 20L)
@@ -83,11 +72,11 @@ test "DD constants match the headers" {
 ///|
 test "DDDevice designated init and property round-trips" {
   let d = new_device()
-  assert_eq(need(d.display_name(), "displayName").to_str(), "Living Room TV")
-  assert_eq(need(d.identifier(), "identifier").to_str(), "dev-0001")
+  assert_eq(d.display_name(), "Living Room TV")
+  assert_eq(d.identifier(), "dev-0001")
   assert_eq(d.category(), @DeviceDiscoveryExtension.DDDeviceCategoryTV)
   assert_eq(
-    need(need(d.protocol_type(), "protocolType").identifier(), "id").to_str(),
+    d.protocol_type().identifier(),
     "public.data",
   )
 
@@ -100,22 +89,22 @@ test "DDDevice designated init and property round-trips" {
   d.set_media_content_subtitle(Some(ns("Op. 9 No. 2")))
   d.set_supports_grouping(true)
   d.set_ssid(Some(ns("objc2-net")))
-  d.set_txt_record_data(@Foundation.NSData::from_bytes(b"\x04a=b1"))
-  assert_eq(need(d.display_name(), "displayName").to_str(), "Bedroom TV")
+  d.set_txt_record_data(Some(@Foundation.NSData::from_bytes(b"\x04a=b1")))
+  assert_eq(d.display_name(), "Bedroom TV")
   assert_eq(d.category(), 0L)
   assert_eq(d.state(), 20L)
   assert_eq(d.protocol(), 1L)
   assert_eq(d.media_playback_state(), 2L)
-  assert_eq(need(d.media_content_title(), "title").to_str(), "Nocturne")
-  assert_eq(need(d.media_content_subtitle(), "subtitle").to_str(), "Op. 9 No. 2")
+  assert_eq(need(d.media_content_title(), "title"), "Nocturne")
+  assert_eq(need(d.media_content_subtitle(), "subtitle"), "Op. 9 No. 2")
   assert_true(d.supports_grouping())
-  assert_eq(need(d.ssid(), "ssid").to_str(), "objc2-net")
+  assert_eq(need(d.ssid(), "ssid"), "objc2-net")
   assert_eq(need(d.txt_record_data(), "txt").to_bytes(), b"\x04a=b1")
-  let bt = need(@Foundation.NSUUID::random(), "NSUUID")
+  let bt = @Foundation.NSUUID::random()
   d.set_bluetooth_identifier(Some(bt))
   assert_eq(need(d.bluetooth_identifier(), "bt").to_str(), bt.to_str())
   d.set_url(need(@Foundation.NSURL::parse("http://192.168.1.20:8008/apps"), "NSURL"))
-  assert_eq(need(need(d.url(), "url").absolute_str(), "abs"), "http://192.168.1.20:8008/apps")
+  assert_eq(need(d.url().absolute_str(), "abs"), "http://192.168.1.20:8008/apps")
   d.set_media_content_title(None)
   assert_true(d.media_content_title() is None)
 }
@@ -123,15 +112,12 @@ test "DDDevice designated init and property round-trips" {
 ///|
 test "DDDeviceEvent wraps type and device" {
   let d = new_device()
-  let alloc = need(@DeviceDiscoveryExtension.DDDeviceEvent::alloc(), "DDDeviceEvent::alloc")
-  let ev = need(
-    alloc.init_with_event_type(
+  let alloc = @DeviceDiscoveryExtension.DDDeviceEvent::alloc()
+  let ev = alloc.init_with_event_type(
       @DeviceDiscoveryExtension.DDEventTypeDeviceChanged,
       device=d,
-    ),
-    "initWithEventType:device:",
-  )
+    )
   assert_eq(ev.event_type(), 42L)
-  let back = need(ev.device(), "device")
-  assert_eq(need(back.identifier(), "identifier").to_str(), "dev-0001")
+  let back = ev.device()
+  assert_eq(back.identifier(), "dev-0001")
 }

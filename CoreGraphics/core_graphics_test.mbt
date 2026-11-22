@@ -366,7 +366,7 @@ test "struct pointer args: CGPathAddRect transform vs NULL, CGRectDivide outs" {
     @CoreGraphics.cg_path_get_bounding_box(Some(copy.raw())),
     @CoreGraphics.CGRect::new(102.0, 206.0, 20.0, 60.0),
   )
-  copy.release_now()
+  copy.release()
   // `CGRect *slice, CGRect *remainder` outs come back as a tuple of CGRects.
   let (slice, remainder) = @CoreGraphics.cg_rect_divide(
     @CoreGraphics.CGRect::new(0.0, 0.0, 100.0, 50.0),
@@ -422,7 +422,7 @@ test "scalar array args: CGColorCreate components, gradient component lists" {
   )
   assert_eq(@CoreGraphics.cg_color_get_number_of_components(Some(c.raw())), 4UL)
   assert_eq(@CoreGraphics.cg_color_get_alpha(Some(c.raw())), 1.0)
-  c.release_now()
+  c.release()
   // Two arrays sharing `count`: components (4 per stop) and locations.
   let g = need(
     @CoreGraphics.cg_gradient_create_with_color_components(
@@ -433,7 +433,7 @@ test "scalar array args: CGColorCreate components, gradient component lists" {
     ),
     "CGGradientCreateWithColorComponents",
   )
-  g.release_now()
+  g.release()
 }
 ///|
 test "CoreGraphics defines its opaques (CGColor, CGContext) with their helpers" {

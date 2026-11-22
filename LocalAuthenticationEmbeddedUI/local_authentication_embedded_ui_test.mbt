@@ -34,17 +34,15 @@ fn same(a : @Objc2Runtime.Object, b : @Objc2Runtime.Object) -> Bool {
 test "LAAuthenticationView initWithContext" {
   guard macos_only() else { return }
   let mtm = need(@Objc2Runtime.MainThreadMarker::obtain(), "main thread")
-  let ctx = need(@LocalAuthentication.LAContext::new(), "LAContext")
+  let ctx = @LocalAuthentication.LAContext::new()
   ctx.set_localized_cancel_title(Some(@Foundation.NSString::of("Not now")))
-  let alloc = need(
-    @LocalAuthenticationEmbeddedUI.LAAuthenticationView::alloc_on_main(mtm),
-    "alloc",
-  )
-  let view = need(alloc.init_with_context(ctx), "initWithContext")
-  let back = need(view.context(), "context")
+  let view = @LocalAuthenticationEmbeddedUI.LAAuthenticationView::alloc_on_main(
+    mtm,
+  ).init_with_context(ctx)
+  let back = view.context()
   assert_true(same(back.as_object(), ctx.as_object()))
   assert_eq(
-    need(back.localized_cancel_title(), "localizedCancelTitle").to_str(),
+    need(back.localized_cancel_title(), "localizedCancelTitle"),
     "Not now",
   )
   assert_eq(view.control_size(), @AppKit.NSControlSizeRegular)
@@ -56,22 +54,14 @@ test "LAAuthenticationView initWithContext" {
 test "LAAuthenticationView initWithContext:controlSize:" {
   guard macos_only() else { return }
   let mtm = need(@Objc2Runtime.MainThreadMarker::obtain(), "main thread")
-  let ctx = need(@LocalAuthentication.LAContext::new(), "LAContext")
-  let small = need(
-    need(
-      @LocalAuthenticationEmbeddedUI.LAAuthenticationView::alloc_on_main(mtm),
-      "alloc",
-    ).init_with_context_control_size(ctx, @AppKit.NSControlSizeSmall),
-    "initWithContext:controlSize: small",
-  )
+  let ctx = @LocalAuthentication.LAContext::new()
+  let small = @LocalAuthenticationEmbeddedUI.LAAuthenticationView::alloc_on_main(
+    mtm,
+  ).init_with_context_control_size(ctx, @AppKit.NSControlSizeSmall)
   assert_eq(small.control_size(), 1UL)
-  let large = need(
-    need(
-      @LocalAuthenticationEmbeddedUI.LAAuthenticationView::alloc_on_main(mtm),
-      "alloc",
-    ).init_with_context_control_size(ctx, @AppKit.NSControlSizeLarge),
-    "initWithContext:controlSize: large",
-  )
+  let large = @LocalAuthenticationEmbeddedUI.LAAuthenticationView::alloc_on_main(
+    mtm,
+  ).init_with_context_control_size(ctx, @AppKit.NSControlSizeLarge)
   assert_eq(large.control_size(), 3UL)
-  assert_true(same(need(large.context(), "context").as_object(), ctx.as_object()))
+  assert_true(same(large.context().as_object(), ctx.as_object()))
 }

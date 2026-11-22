@@ -3,7 +3,7 @@
 
 ///|
 /// `errorWithDomain:code:userInfo:` with an empty `userInfo`.
-pub fn NSError::new(code : Int64, domain : NSString) -> NSError? {
+pub fn[S : ToNSString] NSError::new(code : Int64, domain : S) -> NSError {
   NSError::error_with_domain(domain, code=code)
 }
 
@@ -17,17 +17,11 @@ pub fn NSError::from_runtime(err : @Objc2Runtime.NSError) -> NSError {
 ///|
 /// Error domain as a MoonBit `String` (empty when nil).
 pub fn NSError::domain_str(self : NSError) -> String {
-  match self.domain() {
-    Some(d) => NSString::from_object(d.as_object()).to_str()
-    None => ""
-  }
+  self.domain()
 }
 
 ///|
 /// `localizedDescription` as a MoonBit `String` (empty when nil).
 pub fn NSError::localized_description_str(self : NSError) -> String {
-  match self.localized_description() {
-    Some(s) => s.to_str()
-    None => ""
-  }
+  self.localized_description()
 }

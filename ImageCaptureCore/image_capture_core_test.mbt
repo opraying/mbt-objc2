@@ -14,7 +14,7 @@ fn[T] need(value : T?, what : String) -> T {
 
 ///|
 test "ICDeviceBrowser browsedDeviceTypeMask round-trip without browsing" {
-  let browser = need(@ImageCaptureCore.ICDeviceBrowser::new(), "ICDeviceBrowser")
+  let browser = @ImageCaptureCore.ICDeviceBrowser::new()
   assert_false(browser.is_browsing())
   assert_false(browser.is_suspended())
   assert_true(browser.preferred_device() is None)
@@ -40,7 +40,7 @@ test "ICDeviceBrowser browsedDeviceTypeMask round-trip without browsing" {
 
 ///|
 test "ImageCaptureCore string constants" {
-  let s = fn(o : @Foundation.NSString?, what : String) { need(o, what).to_str() }
+  let s = fn(o : String?, what : String) { need(o, what) }
   assert_eq(s(@ImageCaptureCore.ic_transport_type_usb(), "USB"), "ICTransportTypeUSB")
   assert_eq(
     s(@ImageCaptureCore.ic_transport_type_mass_storage(), "MassStorage"),

@@ -22,8 +22,8 @@ test "JSString UTF-8 length" {
 
 ///|
 test "JSContext evaluate 1+2" {
-  let ctx = need(@JavaScriptCore.JSContext::new(), "JSContext")
-  let script = need(@Foundation.NSString::from_str(b"1+2"), "script")
+  let ctx = @JavaScriptCore.JSContext::new()
+  let script = need(@Foundation.NSString::from_utf8(b"1+2"), "script")
   let value = need(ctx.evaluate_script(script), "evaluate")
   assert_true(value.is_number())
   assert_eq(value.to_int32(), 3)
@@ -31,12 +31,9 @@ test "JSContext evaluate 1+2" {
 
 ///|
 test "JSContext arrow function evaluation and JSVirtualMachine" {
-  let vm = need(@JavaScriptCore.JSVirtualMachine::new(), "JSVirtualMachine")
-  let alloc_ctx = need(@JavaScriptCore.JSContext::alloc(), "JSContext::alloc")
-  let ctx = need(
-    alloc_ctx.init_with_virtual_machine(vm),
-    "init_with_virtual_machine",
-  )
+  let vm = @JavaScriptCore.JSVirtualMachine::new()
+  let alloc_ctx = @JavaScriptCore.JSContext::alloc()
+  let ctx = alloc_ctx.init_with_virtual_machine(vm)
   let ctx_vm = need(ctx.virtual_machine(), "virtual_machine")
   assert_true(ctx_vm == vm)
 
@@ -71,7 +68,7 @@ test "JSContext arrow function evaluation and JSVirtualMachine" {
 
 ///|
 test "JSValue object properties, array indexing, and primitive checks" {
-  let ctx = need(@JavaScriptCore.JSContext::new(), "JSContext")
+  let ctx = @JavaScriptCore.JSContext::new()
   let obj = need(
     ctx.eval("({ name: 'objc2', active: true, ratio: 3.5, items: [10, 20, 30] })"),
     "eval object literal",
@@ -118,7 +115,7 @@ test "JSValue object properties, array indexing, and primitive checks" {
 
 ///|
 test "JSContext syntax and runtime exception capture" {
-  let ctx = need(@JavaScriptCore.JSContext::new(), "JSContext")
+  let ctx = @JavaScriptCore.JSContext::new()
   assert_true(ctx.exception() is None)
 
   let bad_syntax = need(ctx.eval("function broken("), "eval syntax error")
@@ -127,7 +124,7 @@ test "JSContext syntax and runtime exception capture" {
   let syntax_msg = need(syntax_exc.to_str(), "syntax exception string")
   assert_true(syntax_msg.contains("SyntaxError"))
 
-  let ctx2 = need(@JavaScriptCore.JSContext::new(), "JSContext 2")
+  let ctx2 = @JavaScriptCore.JSContext::new()
   let bad_runtime = need(
     ctx2.eval("throw new RangeError('out of bounds')"),
     "eval runtime throw",

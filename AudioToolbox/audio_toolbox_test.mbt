@@ -30,8 +30,7 @@ fn rw_flags() -> @Objc2Runtime.Bitflags[@AudioToolbox.AudioUnitParameterOptions]
 
 ///|
 fn make_param(id : String, name : String, address : UInt64) -> @AudioToolbox.AUParameter {
-  need(
-    @AudioToolbox.AUParameterTree::create_parameter_with_identifier(
+  @AudioToolbox.AUParameterTree::create_parameter_with_identifier(
       @Foundation.NSString::of(id),
       name=@Foundation.NSString::of(name),
       address=address,
@@ -39,9 +38,7 @@ fn make_param(id : String, name : String, address : UInt64) -> @AudioToolbox.AUP
       max=10.0,
       unit=@AudioToolbox.kAudioUnitParameterUnit_Seconds,
       flags=rw_flags(),
-    ),
-    "createParameterWithIdentifier:",
-  )
+    )
 }
 
 ///|
@@ -55,21 +52,18 @@ test "AUAudioUnit is NSObject subclass" {
 
 ///|
 test "AUParameterTree createTreeWithChildren empty" {
-  let tree = need(
-    @AudioToolbox.AUParameterTree::create_tree_with_children(
+  let tree = @AudioToolbox.AUParameterTree::create_tree_with_children(
       @Foundation.NSArrayOf::from_array(([] : Array[@AudioToolbox.AUParameterNode])),
-    ),
-    "AUParameterTree",
-  )
-  let params = need(tree.as_auparametergroup().all_parameters(), "allParameters")
+    )
+  let params = tree.as_auparametergroup().all_parameters()
   assert_eq(params.len(), 0)
 }
 
 ///|
 test "AUParameterTree parameters, groups, lookup and value round-trip" {
   let delay = make_param("delay", "Delay Time", 7UL)
-  assert_eq(need(delay.as_auparameternode().identifier(), "identifier").to_str(), "delay")
-  assert_eq(need(delay.as_auparameternode().display_name(), "displayName").to_str(), "Delay Time")
+  assert_eq(delay.as_auparameternode().identifier(), "delay")
+  assert_eq(delay.as_auparameternode().display_name(), "Delay Time")
   assert_eq(delay.address(), 7UL)
   assert_eq(delay.min_value(), 0.0)
   assert_eq(delay.max_value(), 10.0)
@@ -77,27 +71,21 @@ test "AUParameterTree parameters, groups, lookup and value round-trip" {
   assert_eq(delay.flags(), rw_flags())
 
   let feedback = make_param("feedback", "Feedback", 8UL)
-  let group = need(
-    @AudioToolbox.AUParameterTree::create_group_with_identifier(
+  let group = @AudioToolbox.AUParameterTree::create_group_with_identifier(
       @Foundation.NSString::of("fx"),
       name=@Foundation.NSString::of("Effect"),
       children=@Foundation.NSArrayOf::from_array([feedback.as_auparameternode()]),
-    ),
-    "createGroupWithIdentifier:",
-  )
-  let tree = need(
-    @AudioToolbox.AUParameterTree::create_tree_with_children(
+    )
+  let tree = @AudioToolbox.AUParameterTree::create_tree_with_children(
       @Foundation.NSArrayOf::from_array([delay.as_auparameternode(), group.as_auparameternode()]),
-    ),
-    "createTreeWithChildren:",
-  )
-  let all = need(tree.as_auparametergroup().all_parameters(), "allParameters")
+    )
+  let all = tree.as_auparametergroup().all_parameters()
   assert_eq(all.len(), 2)
-  assert_eq(need(tree.as_auparametergroup().children(), "children").len(), 2)
+  assert_eq(tree.as_auparametergroup().children().len(), 2)
   // keyPath reflects group nesting.
-  assert_eq(need(delay.as_auparameternode().key_path(), "keyPath").to_str(), "delay")
+  assert_eq(delay.as_auparameternode().key_path(), "delay")
   assert_eq(
-    need(feedback.as_auparameternode().key_path(), "keyPath").to_str(),
+    feedback.as_auparameternode().key_path(),
     "fx.feedback",
   )
   let found = need(tree.parameter_with_address(8UL), "parameterWithAddress:")
@@ -133,7 +121,7 @@ test "AUGraphNodeInfo returns the node's AudioUnit slot and description" {
 
 ///|
 test "AUAudioUnit instantiates Apple AUDelay in-process" {
-  let au = need(@AudioToolbox.AUAudioUnit::alloc(), "alloc").init_with_component_description(
+  let au = @AudioToolbox.AUAudioUnit::alloc().init_with_component_description(
       (
         @AudioToolbox.kAudioUnitType_Effect,
         @AudioToolbox.kAudioUnitSubType_Delay,
@@ -147,15 +135,15 @@ test "AUAudioUnit instantiates Apple AUDelay in-process" {
   assert_eq(sub, @AudioToolbox.kAudioUnitSubType_Delay)
   assert_eq(manu, @AudioToolbox.kAudioUnitManufacturer_Apple)
   assert_eq(au.component_description().1, sub)
-  assert_true(need(au.component_name(), "componentName").to_str().contains("AUDelay"))
-  assert_eq(need(au.manufacturer_name(), "manufacturerName").to_str(), "Apple")
+  assert_true(need(au.component_name(), "componentName").contains("AUDelay"))
+  assert_eq(need(au.manufacturer_name(), "manufacturerName"), "Apple")
 
   // C AudioComponent API on the same component.
   let comp = au.component()
   let name_cf = need(@AudioToolbox.audio_component_copy_name(comp), "AudioComponentCopyName")
   let name : @Foundation.NSString = need(@Objc2Runtime.bridge_from_cf(name_cf.raw()), "AudioComponentCopyName")
-  assert_true(name.to_str().contains("AUDelay"))
-  name_cf.release_now()
+  assert_true(name.to_string().contains("AUDelay"))
+  name_cf.release()
   let ver = @AudioToolbox.audio_component_get_version(comp)
   assert_eq(ver, au.component_version())
 
@@ -175,7 +163,7 @@ test "AUAudioUnit instantiates Apple AUDelay in-process" {
   assert_eq(mix.value(), 50.0)
   mix.set_value(25.0)
   assert_eq(mix.value(), 25.0)
-  assert_true(need(tree.as_auparametergroup().all_parameters(), "all").len() >= 2)
+  assert_true(tree.as_auparametergroup().all_parameters().len() >= 2)
   assert_true(need(au.parameter_tree(), "parameterTree").as_object() == tree.as_object())
 }
 
@@ -230,7 +218,7 @@ test "MusicSequence tracks, tempo, and Standard MIDI File round-trip" {
     @AudioToolbox.kMusicSequenceFile_MIDIType,
     @Objc2Runtime.Bitflags::new(0L),
   )
-  data_cf.release_now()
+  data_cf.release()
   let secs2 = Bytes::make(8, b'\x00')
   @AudioToolbox.music_sequence_get_seconds_for_beats(seq2, 4.0, secs2)
   assert_eq(f64_le(secs2), 2.0)

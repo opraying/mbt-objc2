@@ -24,7 +24,7 @@ fn ns(s : String) -> @Foundation.NSString {
 
 ///|
 fn data(b : Bytes) -> @Foundation.NSData {
-  need(@Foundation.NSData::from_bytes(b), "NSData")
+  @Foundation.NSData::from_bytes(b)
 }
 
 ///|
@@ -46,15 +46,12 @@ test "MIDIGetNumberOfDevices and sources" {
 
 ///|
 test "MIDI2DeviceInfo byte-array structs round-trip ({?=[3C]} / {?=[4C]})" {
-  let info = need(
-    need(@CoreMIDI.MIDI2DeviceInfo::alloc(), "alloc").init_with_manufacturer_id(
+  let info = @CoreMIDI.MIDI2DeviceInfo::alloc().init_with_manufacturer_id(
       (0x12, 0x34, 0x56),
       family=7,
       model_number=9,
       revision_level=(1, 2, 3, 0xFF),
-    ),
-    "MIDI2DeviceInfo init",
-  )
+    )
   assert_eq(info.manufacturer_id(), (0x12, 0x34, 0x56))
   assert_eq(info.family(), 7)
   assert_eq(info.model_number(), 9)
@@ -64,61 +61,49 @@ test "MIDI2DeviceInfo byte-array structs round-trip ({?=[3C]} / {?=[4C]})" {
 ///|
 test "MIDICIProfile and MIDICIProfileState" {
   let id_bytes = b"\x7e\x00\x01\x02\x03"
-  let profile = need(
-    need(@CoreMIDI.MIDICIProfile::alloc(), "alloc").init_with_data_name(
+  let profile = @CoreMIDI.MIDICIProfile::alloc().init_with_data_name(
       data(id_bytes),
       ns("General MIDI 2"),
-    ),
-    "initWithData:name:",
-  )
-  assert_eq(need(profile.name(), "name").to_str(), "General MIDI 2")
-  assert_eq(need(profile.profile_id(), "profileID").to_bytes(), id_bytes)
+    )
+  assert_eq(profile.name(), "General MIDI 2")
+  assert_eq(profile.profile_id().to_bytes(), id_bytes)
 
-  let other = need(
-    need(@CoreMIDI.MIDICIProfile::alloc(), "alloc").init_with_data_name(
+  let other = @CoreMIDI.MIDICIProfile::alloc().init_with_data_name(
       data(b"\x7e\x00\x01\x02\x04"),
       ns("Other"),
-    ),
-    "other profile",
-  )
-  let state = need(
-    need(@CoreMIDI.MIDICIProfileState::alloc(), "alloc").init_with_channel(
+    )
+  let state = @CoreMIDI.MIDICIProfileState::alloc().init_with_channel(
       5,
       enabled_profiles=@Foundation.NSArrayOf::from_array([profile]),
       disabled_profiles=@Foundation.NSArrayOf::from_array([other, profile]),
-    ),
-    "MIDICIProfileState",
-  )
+    )
   assert_eq(state.midi_channel(), 5)
-  assert_eq(need(state.enabled_profiles(), "enabled").count(), 1UL)
-  assert_eq(need(state.disabled_profiles(), "disabled").count(), 2UL)
+  assert_eq(state.enabled_profiles().count(), 1UL)
+  assert_eq(state.disabled_profiles().count(), 2UL)
   let first : @CoreMIDI.MIDICIProfile = need(
     @Objc2Runtime.cast(
-      need(need(state.enabled_profiles(), "enabled").object_at_index(0UL), "[0]"),
+      need(state.enabled_profiles().object_at_index(0UL), "[0]"),
     ),
     "cast MIDICIProfile",
   )
-  assert_eq(need(first.name(), "name").to_str(), "General MIDI 2")
+  assert_eq(first.name(), "General MIDI 2")
 }
 
 ///|
 test "MIDICIDeviceInfo NSData fields round-trip" {
-  let info = need(
-    need(@CoreMIDI.MIDICIDeviceInfo::alloc(), "alloc").init_with_destination(
+  let info = @CoreMIDI.MIDICIDeviceInfo::alloc().init_with_destination(
       42,
       manufacturer=data(b"\x00\x21\x09"),
       family=data(b"\x01\x02"),
       model=data(b"\x03\x04"),
       revision=data(b"\x05\x06\x07\x08"),
-    ),
-    "MIDICIDeviceInfo",
-  )
+    )
   assert_eq(info.midi_destination(), 42)
-  assert_eq(need(info.manufacturer_id(), "manufacturerID").to_bytes(), b"\x00\x21\x09")
-  assert_eq(need(info.family(), "family").to_bytes(), b"\x01\x02")
-  assert_eq(need(info.model_number(), "modelNumber").to_bytes(), b"\x03\x04")
+  assert_eq(info.manufacturer_id().to_bytes(), b"\x00\x21\x09")
+  assert_eq(info.family().to_bytes(), b"\x01\x02")
+  assert_eq(info.model_number().to_bytes(), b"\x03\x04")
   assert_eq(
-    need(info.revision_level(), "revisionLevel").to_bytes(),
+    info.revision_level().to_bytes(),
     b"\x05\x06\x07\x08",
   )
 }
@@ -127,7 +112,7 @@ test "MIDICIDeviceInfo NSData fields round-trip" {
 test "MIDIUMPMutableFunctionBlock fields" {
   // The iOS Simulator returns nil from this initializer natively (checked
   // with a plain ObjC probe); macOS builds the object.
-  guard need(@CoreMIDI.MIDIUMPMutableFunctionBlock::alloc(), "alloc").init_with_name(
+  guard @CoreMIDI.MIDIUMPMutableFunctionBlock::alloc().init_with_name(
       ns("Synth"),
       direction=3, // kMIDIUMPFunctionBlockDirectionBidirectional
       first_group=2,
@@ -150,7 +135,7 @@ test "MIDIUMPMutableFunctionBlock fields" {
     return
   }
   let fb = block.as_midiumpfunctionblock()
-  assert_eq(need(fb.name(), "name").to_str(), "Synth")
+  assert_eq(fb.name(), "Synth")
   assert_eq(fb.direction(), 3)
   assert_eq(fb.first_group(), 2)
   assert_eq(fb.total_groups_spanned(), 4)
@@ -172,38 +157,29 @@ test "MIDINetworkHost and MIDINetworkConnection" {
     is Some(host) else {
     return
   }
-  assert_eq(need(host.name(), "name").to_str(), "Studio")
-  assert_eq(need(host.address(), "address").to_str(), "192.0.2.10")
+  assert_eq(host.name(), "Studio")
+  assert_eq(host.address(), "192.0.2.10")
   assert_eq(host.port(), 5004UL)
-  let same = need(
-    @CoreMIDI.MIDINetworkHost::host_with_name_address(
+  let same = @CoreMIDI.MIDINetworkHost::host_with_name_address(
       ns("Other name"),
       ns("192.0.2.10"),
       port=5004UL,
-    ),
-    "same host",
-  )
-  let different = need(
-    @CoreMIDI.MIDINetworkHost::host_with_name_address(
+    )
+  let different = @CoreMIDI.MIDINetworkHost::host_with_name_address(
       ns("Studio"),
       ns("192.0.2.11"),
       port=5004UL,
-    ),
-    "different host",
-  )
-  assert_true(host.has_same_address_as(same))
-  assert_false(host.has_same_address_as(different))
-  let conn = need(
-    @CoreMIDI.MIDINetworkConnection::connection_with_host(host),
-    "connectionWithHost:",
-  )
-  assert_eq(need(need(conn.host(), "host").name(), "name").to_str(), "Studio")
+    )
+  assert_true(host.has_same_address_as(need(same, "same")))
+  assert_false(host.has_same_address_as(need(different, "different")))
+  let conn = @CoreMIDI.MIDINetworkConnection::connection_with_host(host)
+  assert_eq(conn.host().name(), "Studio")
 }
 
 ///|
 test "CoreMIDI string constants" {
   assert_eq(
-    need(@CoreMIDI.midi_network_bonjour_service_type(), "MIDINetworkBonjourServiceType").to_str(),
+    need(@CoreMIDI.midi_network_bonjour_service_type(), "MIDINetworkBonjourServiceType"),
     "_apple-midi._udp",
   )
   match @CoreMIDI.k_midi_property_name() {

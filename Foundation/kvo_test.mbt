@@ -8,8 +8,8 @@
 test "KVO: observeValueForKeyPath receives Ptr context and change dict until removed" {
   let events : Array[(String, String, String, Int64)] = []
   let ctx_a = @Objc2Runtime.Ptr::from_addr(0xCAFEBABEL)
-  let new_key = @Foundation.ns_key_value_change_new_key().unwrap().as_nsobject()
-  let old_key = @Foundation.ns_key_value_change_old_key().unwrap().as_nsobject()
+  let new_key = @Foundation.NSString::of(@Foundation.ns_key_value_change_new_key().unwrap()).as_nsobject()
+  let old_key = @Foundation.NSString::of(@Foundation.ns_key_value_change_old_key().unwrap()).as_nsobject()
   let str_cls = @Foundation.NSString::static_class().unwrap()
 
   let observer_decl = @Objc2Runtime.ClassDecl::new("Obc2FoundationKvoObserver")
@@ -21,13 +21,13 @@ test "KVO: observeValueForKeyPath receives Ptr context and change dict until rem
       ctx,
     ) {
       let kp = match key_path {
-        Some(s) => s.to_str()
+        Some(s) => s.to_string()
         None => "<nil>"
       }
       let new_s = match change {
         Some(d) =>
           match d.object_for_key(new_key) {
-            Some(v) => @Foundation.NSString::from_object(v.as_object()).to_str()
+            Some(v) => @Foundation.NSString::from_object(v.as_object()).to_string()
             None => "<none>"
           }
         None => "<nodict>"
@@ -37,7 +37,7 @@ test "KVO: observeValueForKeyPath receives Ptr context and change dict until rem
           match d.object_for_key(old_key) {
             Some(v) =>
               if v.is_kind_of_class(str_cls) {
-                @Foundation.NSString::from_object(v.as_object()).to_str()
+                @Foundation.NSString::from_object(v.as_object()).to_string()
               } else {
                 "<null>"
               }
@@ -50,7 +50,7 @@ test "KVO: observeValueForKeyPath receives Ptr context and change dict until rem
   let observer = @Foundation.NSObject::from_object(
     observer_decl.instance().unwrap(),
   )
-  let target_dict = @Foundation.NSMutableDictionary::dictionary().unwrap()
+  let target_dict = @Foundation.NSMutableDictionary::dictionary()
   let target = @Foundation.NSObject::from_object(target_dict.as_object())
   let key = @Foundation.NSString::of("title").as_nsobject()
   let opts = @Foundation.NSKeyValueObservingOptions::new() |

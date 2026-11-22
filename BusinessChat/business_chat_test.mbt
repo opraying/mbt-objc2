@@ -16,7 +16,7 @@ fn[T] need(value : T?, what : String) -> T {
 
 ///|
 test "BCChatAction new" {
-  let action = need(@BusinessChat.BCChatAction::new(), "BCChatAction")
+  let action = @BusinessChat.BCChatAction::new()
   assert_true(
     action
     .as_nsobject()
@@ -29,15 +29,25 @@ test "BCChatAction new" {
 
 ///|
 test "BCParameterName runtime keys and BCChatButtonStyle values" {
-  assert_eq(need(@BusinessChat.bc_parameter_name_intent(), "intent").to_str(), "biz-intent-id")
-  assert_eq(need(@BusinessChat.bc_parameter_name_group(), "group").to_str(), "biz-group-id")
-  assert_eq(need(@BusinessChat.bc_parameter_name_body(), "body").to_str(), "body")
+  assert_eq(need(@BusinessChat.bc_parameter_name_intent(), "intent"), "biz-intent-id")
+  assert_eq(need(@BusinessChat.bc_parameter_name_group(), "group"), "biz-group-id")
+  assert_eq(need(@BusinessChat.bc_parameter_name_body(), "body"), "body")
   assert_eq(@BusinessChat.BCChatButtonStyleLight, 0L)
   assert_eq(@BusinessChat.BCChatButtonStyleDark, 1L)
   // The keys build the intent-parameters dictionary for openTranscript.
   let params = @Foundation.NSDictionary::of_pairs([
-    (need(@BusinessChat.bc_parameter_name_intent(), "k1"), @Foundation.NSString::of("order")),
-    (need(@BusinessChat.bc_parameter_name_group(), "k2"), @Foundation.NSString::of("support")),
+    (
+      @Foundation.NSString::of(
+        need(@BusinessChat.bc_parameter_name_intent(), "k1"),
+      ),
+      @Foundation.NSString::of("order"),
+    ),
+    (
+      @Foundation.NSString::of(
+        need(@BusinessChat.bc_parameter_name_group(), "k2"),
+      ),
+      @Foundation.NSString::of("support"),
+    ),
   ])
   assert_eq(params.count(), 2UL)
 }
@@ -45,17 +55,11 @@ test "BCParameterName runtime keys and BCChatButtonStyle values" {
 ///|
 test "BCChatButton initWithStyle: (an enabled NSControl on macOS)" {
   let mtm = need(@Objc2Runtime.MainThreadMarker::obtain(), "main thread")
-  let light = need(
-    need(@BusinessChat.BCChatButton::alloc_on_main(mtm), "alloc").init_with_style(
-      @BusinessChat.BCChatButtonStyleLight,
-    ),
-    "initWithStyle: light",
+  let light = @BusinessChat.BCChatButton::alloc_on_main(mtm).init_with_style(
+    @BusinessChat.BCChatButtonStyleLight,
   )
-  let dark = need(
-    need(@BusinessChat.BCChatButton::alloc_on_main(mtm), "alloc").init_with_style(
-      @BusinessChat.BCChatButtonStyleDark,
-    ),
-    "initWithStyle: dark",
+  let dark = @BusinessChat.BCChatButton::alloc_on_main(mtm).init_with_style(
+    @BusinessChat.BCChatButtonStyleDark,
   )
   assert_true(
     @Foundation.NSObject::from_object(dark.as_object()).is_kind_of_class(

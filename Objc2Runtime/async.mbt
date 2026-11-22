@@ -179,6 +179,143 @@ pub async fn[X] any_async(
 }
 
 ///|
+#borrow(blk)
+extern "C" fn objc2_dispatch_main_block_ffi(blk : Block) -> Unit = "objc2_dispatch_main_block"
+
+///|
+/// Schedule `f` asynchronously on `dispatch_get_main_queue()`. Safe from any thread; non-blocking.
+pub fn dispatch_main(f : () -> Unit) -> Unit {
+  match block_void(f) {
+    Some(blk) => objc2_dispatch_main_block_ffi(blk)
+    None => ()
+  }
+}
+
+///|
+/// Bounded or unbounded cooperative MPMC async queue backed by `moonbitlang/core/async`.
+pub struct AsyncQueue[X] {
+  priv inner : @async.Queue[X]
+}
+
+///|
+pub fn[X] AsyncQueue::unbounded() -> AsyncQueue[X] {
+  { inner: @async.Queue(kind=Unbounded) }
+}
+
+///|
+pub fn[X] AsyncQueue::bounded(capacity : Int) -> AsyncQueue[X] {
+  { inner: @async.Queue(kind=Blocking(capacity)) }
+}
+
+///|
+pub fn[X] AsyncQueue::discard_oldest(capacity : Int) -> AsyncQueue[X] {
+  { inner: @async.Queue(kind=DiscardOldest(capacity)) }
+}
+
+///|
+pub fn[X] AsyncQueue::discard_latest(capacity : Int) -> AsyncQueue[X] {
+  { inner: @async.Queue(kind=DiscardLatest(capacity)) }
+}
+
+///|
+pub async fn[X] AsyncQueue::put(self : AsyncQueue[X], item : X) -> Unit {
+  self.inner.put(item)
+}
+
+///|
+pub fn[X] AsyncQueue::try_put(self : AsyncQueue[X], item : X) -> Bool raise {
+  self.inner.try_put(item)
+}
+
+///|
+pub async fn[X] AsyncQueue::get(self : AsyncQueue[X]) -> X {
+  self.inner.get()
+}
+
+///|
+pub fn[X] AsyncQueue::try_get(self : AsyncQueue[X]) -> X? raise {
+  self.inner.try_get()
+}
+
+///|
+pub fn[X] AsyncQueue::close(
+  self : AsyncQueue[X],
+  clear? : Bool = false,
+) -> Unit {
+  self.inner.close(clear~)
+}
+
+///|
+/// Handle to a task spawned in an `AsyncScope`.
+pub struct AsyncTask[X] {
+  priv inner : @async.Task[X]
+}
+
+///|
+pub async fn[X] AsyncTask::wait(self : AsyncTask[X]) -> X {
+  self.inner.wait()
+}
+
+///|
+pub fn[X] AsyncTask::try_wait(self : AsyncTask[X]) -> X? raise {
+  self.inner.try_wait()
+}
+
+///|
+pub fn[X] AsyncTask::cancel(self : AsyncTask[X]) -> Unit {
+  self.inner.cancel()
+}
+
+///|
+/// Structured-concurrency task scope wrapping `@async.TaskGroup`.
+pub struct AsyncScope {
+  priv inner : @async.TaskGroup
+}
+
+///|
+#callsite(autofill(loc))
+pub fn[X] AsyncScope::spawn(
+  self : AsyncScope,
+  f : async () -> X,
+  no_wait? : Bool = false,
+  allow_failure? : Bool = false,
+  loc~ : SourceLoc,
+) -> AsyncTask[X] {
+  { inner: self.inner.spawn(f, no_wait~, allow_failure~, loc~) }
+}
+
+///|
+#callsite(autofill(loc))
+pub fn AsyncScope::spawn_bg(
+  self : AsyncScope,
+  f : async () -> Unit,
+  no_wait? : Bool = true,
+  allow_failure? : Bool = false,
+  loc~ : SourceLoc,
+) -> Unit {
+  self.inner.spawn_bg(f, no_wait~, allow_failure~, loc~)
+}
+
+///|
+pub fn AsyncScope::add_defer(
+  self : AsyncScope,
+  f : async () -> Unit nocancel,
+) -> Unit {
+  self.inner.add_defer(f)
+}
+
+///|
+pub async fn AsyncScope::return_immediately(self : AsyncScope) -> Unit noraise {
+  self.inner.return_immediately()
+}
+
+///|
+/// Execute `f` inside a structured `AsyncScope`, waiting for child tasks before returning.
+pub async fn with_async_scope(f : async (AsyncScope) -> Unit) -> Unit {
+  @async.with_task_group(async fn(tg) { f({ inner: tg }) })
+}
+
+///|
 /// Main-queue hopping `void (^)(void)`. If invoked on a background pthread, C hops onto
 /// `dispatch_get_main_queue()` before touching MoonBit closures or RC.
 #borrow(closure)

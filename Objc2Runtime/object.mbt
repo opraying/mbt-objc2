@@ -56,6 +56,41 @@ pub fn object_or_none(o : Object?) -> Object {
 extern "C" fn objc2_null_object() -> NullableObject = "objc2_null_object"
 
 ///|
+/// Non-null object result: the object, or abort with "`what` returned nil"
+/// (Swift's trap for a nil `_Nonnull` result). Generated code calls it for
+/// every `nonnull` object result (`what` = `"NSURLSession::sharedSession"`).
+pub fn nonnull_object(p : NullableObject, what : String) -> Object {
+  if objc2_is_null(p) {
+    nil_result_abort(what)
+  } else {
+    objc2_assume_object(p)
+  }
+}
+
+///|
+/// Abort for a nil non-null result, naming the Objective-C exception that
+/// the trampoline caught when there is one.
+fn[T] nil_result_abort(what : String) -> T {
+  match take_exception() {
+    Some(exc) =>
+      abort(
+        "\{what} raised \{runtime_utf8_to_string(exception_message(exc))}",
+      )
+    None => abort("\{what} returned nil")
+  }
+}
+
+///|
+/// `x` unwrapped, or abort with "`what` returned nil". The checked bridge
+/// from an optional result the platform documents as non-null to `T`.
+pub fn[T] nonnull_result(x : T?, what : String) -> T {
+  match x {
+    Some(v) => v
+    None => nil_result_abort(what)
+  }
+}
+
+///|
 /// The NULL `NullableObject` (`adopt_object(null_object())` is `None`).
 pub fn null_object() -> NullableObject {
   objc2_null_object()
@@ -756,8 +791,15 @@ pub fn[T, U : IsCFType] CFRetained::cast_unchecked(
 ///|
 /// Deterministically `CFRelease` the inner reference immediately.
 /// Safe to call multiple times; subsequent GC finalization becomes a no-op.
-pub fn[T] CFRetained::release_now(self : CFRetained[T]) -> Unit {
+pub fn[T] CFRetained::release(self : CFRetained[T]) -> Unit {
   objc2_cf_box_release_now(self.box)
+}
+
+///|
+/// Deprecated alias for `CFRetained::release`.
+#deprecated("Use `CFRetained::release` instead.")
+pub fn[T] CFRetained::release_now(self : CFRetained[T]) -> Unit {
+  self.release()
 }
 
 ///|
@@ -4066,6 +4108,29 @@ pub fn require_os(
   let need = objc2_os_below(macos, ios, tvos, watchos, visionos, maccatalyst)
   if need != 0 {
     raise Failed(adopt_nserror(objc2_os_unavailable_error(api, need)).unwrap())
+  }
+}
+
+///|
+/// Returns `true` when the running OS meets the platform version requirement
+/// (`0` = at or below floor, `< 0` = unsupported on this platform).
+pub fn os_available(
+  macos : Int,
+  ios : Int,
+  tvos : Int,
+  watchos : Int,
+  visionos : Int,
+  maccatalyst : Int,
+) -> Bool {
+  objc2_os_below(macos, ios, tvos, watchos, visionos, maccatalyst) == 0
+}
+
+///|
+/// Guard a weak C function on multi-slice targets: raises `CocoaError::Failed`
+/// (`is_unavailable() == true`) when `name` is not resolved at run time.
+pub fn require_symbol(api : String, name : Bytes) -> Unit raise CocoaError {
+  if !symbol_available(name) {
+    raise Failed(adopt_nserror(objc2_os_unavailable_error(api, -1)).unwrap())
   }
 }
 

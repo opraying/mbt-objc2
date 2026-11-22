@@ -29,7 +29,7 @@ fn on_watchos() -> Bool {
 
 ///|
 test "WatchKit Object wrap" {
-  let obj = need(@Foundation.NSObject::new(), "NSObject")
+  let obj = @Foundation.NSObject::new()
   let o : @WatchKit.Object = obj.as_object()
   let back = @Foundation.NSObject::from_object(o)
   assert_true(obj.is_equal(back))
@@ -47,10 +47,10 @@ test "WatchKit enum values match the SDK headers" {
 ///|
 test "WKInterfaceDevice current device" {
   guard on_watchos() else { return }
-  let dev = need(@WatchKit.WKInterfaceDevice::current_device(), "currentDevice")
-  assert_eq(need(dev.system_name(), "systemName").to_str(), "watchOS")
-  assert_true(need(dev.model(), "model").to_str().contains("Watch"))
-  assert_true(need(dev.system_version(), "systemVersion").to_str().length() > 0)
+  let dev = @WatchKit.WKInterfaceDevice::current_device()
+  assert_eq(dev.system_name(), "watchOS")
+  assert_true(dev.model().contains("Watch"))
+  assert_true(dev.system_version().length() > 0)
   let bounds = dev.screen_bounds()
   assert_eq(bounds.origin, @CoreFoundation.CGPoint::zero())
   assert_true(bounds.size.width > 100.0 && bounds.size.height > 100.0)
@@ -75,14 +75,14 @@ test "WKInterfaceDevice current device" {
 ///|
 test "WKPickerItem and WKImage secure-coding round-trip" {
   guard on_watchos() else { return }
-  let item = need(@WatchKit.WKPickerItem::new(), "WKPickerItem")
+  let item = @WatchKit.WKPickerItem::new()
   item.set_title(Some(ns("Espresso")))
   item.set_caption(Some(ns("Coffee")))
-  let img = need(@WatchKit.WKImage::image_with_image_name(ns("cup")), "WKImage")
-  assert_eq(need(img.image_name(), "imageName").to_str(), "cup")
+  let img = @WatchKit.WKImage::image_with_image_name(ns("cup"))
+  assert_eq(need(img.image_name(), "imageName"), "cup")
   item.set_accessory_image(Some(img))
-  assert_eq(need(item.title(), "title").to_str(), "Espresso")
-  assert_eq(need(item.caption(), "caption").to_str(), "Coffee")
+  assert_eq(need(item.title(), "title"), "Espresso")
+  assert_eq(need(item.caption(), "caption"), "Coffee")
   assert_true(item.content_image() is None)
   assert_true(@WatchKit.WKPickerItem::supports_secure_coding())
   let data = @Foundation.NSKeyedArchiver::archived_data_with_root_object_requiring_secure_coding(
@@ -95,10 +95,10 @@ test "WKPickerItem and WKImage secure-coding round-trip" {
       from_data=data,
     ).as_object(),
   )
-  assert_eq(need(back.title(), "title").to_str(), "Espresso")
-  assert_eq(need(back.caption(), "caption").to_str(), "Coffee")
+  assert_eq(need(back.title(), "title"), "Espresso")
+  assert_eq(need(back.caption(), "caption"), "Coffee")
   assert_eq(
-    need(need(back.accessory_image(), "accessoryImage").image_name(), "imageName").to_str(),
+    need(need(back.accessory_image(), "accessoryImage").image_name(), "imageName"),
     "cup",
   )
 }
@@ -106,17 +106,17 @@ test "WKPickerItem and WKImage secure-coding round-trip" {
 ///|
 test "WKAccessibilityImageRegion frame and WKAlertAction" {
   guard on_watchos() else { return }
-  let region = need(@WatchKit.WKAccessibilityImageRegion::new(), "region")
+  let region = @WatchKit.WKAccessibilityImageRegion::new()
   region.set_frame(@CoreFoundation.CGRect::new(1.0, 2.0, 30.0, 40.0))
   region.set_label(ns("dial"))
   assert_eq(region.frame(), @CoreFoundation.CGRect::new(1.0, 2.0, 30.0, 40.0))
   assert_eq(region.frame().size.height, 40.0)
-  assert_eq(need(region.label(), "label").to_str(), "dial")
+  assert_eq(region.label(), "dial")
   let handler = need(@Objc2Runtime.block_void(() => ()), "block")
   let action = @WatchKit.WKAlertAction::action_with_title_raw(
     ns("Delete"),
     style=@WatchKit.WKAlertActionStyleDestructive,
     handler=handler,
   )
-  assert_true(action is Some(_))
+  ignore(action)
 }

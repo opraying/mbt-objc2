@@ -17,13 +17,13 @@ fn[T] need(value : T?, what : String) -> T {
 ///|
 test "AAAttribution class description" {
   let desc = need(@AdServices.AAAttribution::description(), "description")
-  assert_eq(desc.to_str(), "AAAttribution")
+  assert_eq(desc, "AAAttribution")
 }
 
 ///|
 test "AAAttributionErrorDomain and error codes match AAAttribution.h" {
   assert_eq(
-    need(@AdServices.aa_attribution_error_domain(), "domain").to_str(),
+    need(@AdServices.aa_attribution_error_domain(), "domain"),
     "com.apple.ap.adservices.attributionError",
   )
   assert_eq(@AdServices.AAAttributionErrorCodeNetworkError, 1L)
@@ -38,14 +38,14 @@ test "attributionTokenWithError: returns a token or an AAAttribution error" {
       let err = @Foundation.NSError::from_runtime(e)
       assert_eq(
         err.domain_str(),
-        need(@AdServices.aa_attribution_error_domain(), "domain").to_str(),
+        need(@AdServices.aa_attribution_error_domain(), "domain"),
       )
       assert_true(err.code() >= 1L && err.code() <= 3L)
     }
     e => fail("unexpected \{e}")
   } noraise {
     token => {
-      let s = token.to_str()
+      let s = token
       assert_true(s.length() > 0)
     }
   }

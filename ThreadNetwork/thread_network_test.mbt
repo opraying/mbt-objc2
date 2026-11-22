@@ -24,9 +24,9 @@ fn[T] need(value : T?, what : String) -> T {
 ///|
 test "THClient new" {
   guard @ThreadNetwork.THClient::static_class() is Some(_) else { return }
-  let client = need(@ThreadNetwork.THClient::new(), "THClient")
+  let client = @ThreadNetwork.THClient::new()
   let desc = need(client.as_nsobject().description(), "description")
-  assert_true(desc.len() > 0L)
+  assert_true(desc.length() > 0)
 }
 
 ///|

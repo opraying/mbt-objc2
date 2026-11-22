@@ -13,21 +13,15 @@ fn[T] need(value : T?, what : String) -> T {
 
 ///|
 test "NLLanguageRecognizer English" {
-  let rec = need(
-    @NaturalLanguage.NLLanguageRecognizer::new(),
-    "NLLanguageRecognizer",
-  )
+  let rec = @NaturalLanguage.NLLanguageRecognizer::new()
   let s = need(
-    @Foundation.NSString::from_str(b"Hello, how are you today?"),
+    @Foundation.NSString::from_utf8(b"Hello, how are you today?"),
     "string",
   )
   rec.process_string(s)
   match rec.dominant_language() {
     None => abort("dominantLanguage")
-    Some(lang_obj) => {
-      let tag = @Foundation.NSString::from_object(lang_obj.as_object()).to_str()
-      assert_eq(tag, "en")
-    }
+    Some(tag) => assert_eq(tag, "en")
   }
 }
 
@@ -36,7 +30,7 @@ test "dominant_language_for_string recognizes English and Chinese offline" {
   let en_text = @Foundation.NSString::of(
     "The quick brown fox jumps over the lazy dog every morning.",
   )
-  let en_lang_obj = need(
+  let en_lang = need(
     @NaturalLanguage.NLLanguageRecognizer::dominant_language_for_string(en_text),
     "dominant_language_for_string English",
   )
@@ -44,10 +38,7 @@ test "dominant_language_for_string recognizes English and Chinese offline" {
     @NaturalLanguage.nl_language_english(),
     "nl_language_english",
   )
-  assert_eq(
-    @Foundation.NSString::from_object(en_lang_obj.as_object()).to_str(),
-    en_expected.to_str(),
-  )
+  assert_eq(en_lang, en_expected)
   assert_eq(
     @NaturalLanguage.detect_language(
       "The quick brown fox jumps over the lazy dog every morning.",
@@ -56,7 +47,7 @@ test "dominant_language_for_string recognizes English and Chinese offline" {
   )
 
   let zh_str = "自然语言处理是人工智能和计算机科学领域的重要分支。"
-  let zh_lang_obj = need(
+  let zh_lang = need(
     @NaturalLanguage.NLLanguageRecognizer::dominant_language_for_string(
       @Foundation.NSString::of(zh_str),
     ),
@@ -66,10 +57,7 @@ test "dominant_language_for_string recognizes English and Chinese offline" {
     @NaturalLanguage.nl_language_simplified_chinese(),
     "nl_language_simplified_chinese",
   )
-  assert_eq(
-    @Foundation.NSString::from_object(zh_lang_obj.as_object()).to_str(),
-    zh_expected.to_str(),
-  )
+  assert_eq(zh_lang, zh_expected)
   assert_eq(@NaturalLanguage.detect_language(zh_str), Some("zh-Hans"))
 }
 
@@ -89,10 +77,7 @@ test "NLLanguageRecognizer hypotheses and reset" {
   }
   assert_true(found_en)
 
-  let rec = need(
-    @NaturalLanguage.NLLanguageRecognizer::new(),
-    "NLLanguageRecognizer",
-  )
+  let rec = @NaturalLanguage.NLLanguageRecognizer::new()
   rec.process_string(
     @Foundation.NSString::of("Offline deterministic language test in English."),
   )
@@ -105,10 +90,8 @@ test "NLLanguageRecognizer hypotheses and reset" {
 test "NLTokenizer word tokenization token_range_at_index and tokens_for_range" {
   let sentence = "MoonBit bindings for Apple!"
   let ns = @Foundation.NSString::of(sentence)
-  let raw = need(@NaturalLanguage.NLTokenizer::alloc(), "NLTokenizer alloc")
-  let tok = need(
-    raw.init_with_unit(@NaturalLanguage.NLTokenUnitWord),
-    "NLTokenizer init_with_unit",
+  let tok = @NaturalLanguage.NLTokenizer::alloc().init_with_unit(
+    @NaturalLanguage.NLTokenUnitWord,
   )
   assert_eq(tok.unit(), @NaturalLanguage.NLTokenUnitWord)
   tok.set_string(Some(ns))
@@ -119,9 +102,8 @@ test "NLTokenizer word tokenization token_range_at_index and tokens_for_range" {
   // Index 10 falls inside "bindings" -> (8, 8)
   assert_eq(tok.token_range_at_index(10UL), @Foundation.NSRange::new(8UL, 8UL))
 
-  let ns_tokens = need(
-    tok.tokens_for_range(@Foundation.NSRange::new(0UL, ns.length())),
-    "tokens_for_range",
+  let ns_tokens = tok.tokens_for_range(
+    @Foundation.NSRange::new(0UL, ns.length()),
   )
   assert_eq(ns_tokens.len(), 4)
 
@@ -159,16 +141,15 @@ test "NLTagger request_assets_for_language_tag_scheme_async and NLGazetteer dict
   ])
   let dict = @Foundation.NSDictionary::of_pairs([(label_prog, terms)])
   let en = need(@NaturalLanguage.nl_language_english(), "nl_language_english")
-  let gaz_alloc = need(
-    @NaturalLanguage.NLGazetteer::alloc(),
-    "NLGazetteer::alloc",
+  let gaz = @NaturalLanguage.NLGazetteer::alloc().init_with_dictionary(
+    dict,
+    language=@Foundation.NSString::of(en),
   )
-  let gaz = gaz_alloc.init_with_dictionary(dict, language=en)
   let got_lbl = need(
     gaz.label_for_string("MoonBit"),
     "label_for_string(MoonBit)",
   )
-  assert_eq(got_lbl.to_str(), "PROGRAMMING_LANG")
+  assert_eq(got_lbl, "PROGRAMMING_LANG")
   assert_true(gaz.label_for_string("UnknownWord") is None)
 
   @Objc2Runtime.run_async(() => {

@@ -55,34 +55,31 @@ test "BrowserEngineKit class presence" {
 ///|
 test "BETextSuggestion input text" {
   guard bek_present() else { return }
-  let s = need(
-    need(@BrowserEngineKit.BETextSuggestion::alloc(), "alloc").init_with_input_text(
+  let s = @BrowserEngineKit.BETextSuggestion::alloc().init_with_input_text(
       @Foundation.NSString::of("hello"),
-    ),
-    "initWithInputText:",
-  )
-  assert_eq(need(s.input_text(), "inputText").to_str(), "hello")
+    )
+  assert_eq(s.input_text(), "hello")
 }
 
 ///|
 test "BEWebAppManifest JSON data and URL round-trip" {
   guard platform_has(["BEWebAppManifest"]) else { return }
   let json = b"{\"name\":\"objc2\",\"start_url\":\"/\"}"
-  let data = need(@Foundation.NSData::from_bytes(json), "NSData")
+  let data = @Foundation.NSData::from_bytes(json)
   let url = need(
     @Foundation.NSURL::parse("https://example.com/manifest.json"),
     "NSURL",
   )
   let manifest = need(
-    need(@BrowserEngineKit.BEWebAppManifest::alloc(), "alloc").init_with_json_data(
+    @BrowserEngineKit.BEWebAppManifest::alloc().init_with_json_data(
       data,
       manifest_url=url,
     ),
     "initWithJSONData:manifestURL:",
   )
-  assert_eq(need(manifest.json_data(), "jsonData").to_bytes(), json)
+  assert_eq(manifest.json_data().to_bytes(), json)
   assert_eq(
-    need(need(manifest.manifest_url(), "manifestURL").absolute_str(), "abs"),
+    need(manifest.manifest_url().absolute_str(), "abs"),
     "https://example.com/manifest.json",
   )
 }
@@ -90,24 +87,21 @@ test "BEWebAppManifest JSON data and URL round-trip" {
 ///|
 test "BETextDocumentContext autocorrected ranges" {
   guard bek_present() else { return }
-  let ctx = need(
-    need(@BrowserEngineKit.BETextDocumentContext::alloc(), "alloc").init_with_selected_text(
+  let ctx = @BrowserEngineKit.BETextDocumentContext::alloc().init_with_selected_text(
       Some(@Foundation.NSString::of("sel")),
       context_before=Some(@Foundation.NSString::of("before ")),
       context_after=Some(@Foundation.NSString::of(" after")),
       marked_text=None,
       selected_range_in_marked_text=@Foundation.NSRange::new(0UL, 0UL),
-    ),
-    "BETextDocumentContext",
-  )
+    )
   ctx.add_text_rect(
     @CoreFoundation.CGRect::new(0.0, 0.0, 10.0, 12.0),
     for_character_range=@Foundation.NSRange::new(0UL, 3UL),
   )
   ctx.set_autocorrected_ranges(
-    @Foundation.NSArrayOf::from_array([need(@Foundation.NSValue::value_with_range(@Foundation.NSRange::new(0UL, 3UL)), "range value")]),
+    @Foundation.NSArrayOf::from_array([@Foundation.NSValue::value_with_range(@Foundation.NSRange::new(0UL, 3UL))]),
   )
-  assert_eq(need(ctx.autocorrected_ranges(), "autocorrectedRanges").count(), 1UL)
+  assert_eq(ctx.autocorrected_ranges().count(), 1UL)
 }
 
 ///|
@@ -118,8 +112,8 @@ test "BEProcessCapability factories and enum constants" {
   assert_eq(@BrowserEngineKit.BESelectionFlags::phrase_boundary_changed().bits(), 4L)
   assert_eq(@BrowserEngineKit.BEAccessibilityContainerType::alert().bits(), 1024L)
   guard platform_has(["BEProcessCapability"]) else { return }
-  let bg = need(@BrowserEngineKit.BEProcessCapability::background(), "background")
-  let fg = need(@BrowserEngineKit.BEProcessCapability::foreground(), "foreground")
+  let bg = @BrowserEngineKit.BEProcessCapability::background()
+  let fg = @BrowserEngineKit.BEProcessCapability::foreground()
   assert_true(!bg.as_nsobject().is_equal(fg.as_nsobject()))
-  ignore(need(@BrowserEngineKit.BEProcessCapability::suspended(), "suspended"))
+  ignore(@BrowserEngineKit.BEProcessCapability::suspended())
 }

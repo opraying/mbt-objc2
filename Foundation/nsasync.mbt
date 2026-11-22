@@ -14,12 +14,12 @@ pub async fn NSURLSession::data_from_url_async(
   url : NSURL,
 ) -> (NSData, NSURLResponse) {
   let box = @Objc2Runtime.AsyncBox::new()
-  let task = match self.data_task_with_url_completion_handler_raw(
+  let task = {
+    let t = self.data_task_with_url_completion_handler_raw(
     url,
     box.block_id_id_error(),
-  ) {
-    Some(t) => t
-    None => abort("NSURLSession::data_task_with_url_completion_handler returned nil")
+  )
+    t
   }
   defer task.as_nsurlsessiontask().cancel()
   task.as_nsurlsessiontask().resume_()
@@ -36,15 +36,12 @@ pub async fn NSURLSession::data_with_request_async(
   request : NSURLRequest,
 ) -> (NSData, NSURLResponse) {
   let box = @Objc2Runtime.AsyncBox::new()
-  let task = match self.data_task_with_request_completion_handler_raw(
+  let task = {
+    let t = self.data_task_with_request_completion_handler_raw(
     request,
     box.block_id_id_error(),
-  ) {
-    Some(t) => t
-    None =>
-      abort(
-        "NSURLSession::data_task_with_request_completion_handler returned nil",
-      )
+  )
+    t
   }
   defer task.as_nsurlsessiontask().cancel()
   task.as_nsurlsessiontask().resume_()
@@ -91,7 +88,7 @@ pub fn NSNotificationCenter::notifications(
     queue=None,
     using_block=stream.block_id(),
   )
-  { center: self, token, stream }
+  { center: self, token: Some(token), stream }
 }
 
 ///|

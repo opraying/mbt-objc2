@@ -95,34 +95,25 @@ test "QLThumbnailImageCreate renders a PNG thumbnail" {
 
 ///|
 test "QLPreviewReply and QLPreviewReplyAttachment value objects" {
-  let url = need(
-    @Foundation.NSURL::from_file_path(@Foundation.NSString::of("/System/Library/CoreServices/SystemVersion.plist")),
-    "url",
-  )
-  let reply = need(
-    need(@QuickLook.QLPreviewReply::alloc(), "alloc").init_with_file_url(url),
-    "QLPreviewReply",
-  )
+  let url = @Foundation.NSURL::from_file_path(@Foundation.NSString::of("/System/Library/CoreServices/SystemVersion.plist"))
+  let reply = @QuickLook.QLPreviewReply::alloc().init_with_file_url(url)
   reply.set_title("System Version")
-  assert_eq(need(reply.title(), "title").to_str(), "System Version")
+  assert_eq(reply.title(), "System Version")
   reply.set_string_encoding(4UL) // NSUTF8StringEncoding
   assert_eq(reply.string_encoding(), 4UL)
 
   let png = need(@UniformTypeIdentifiers.ut_type_png(), "UTTypePNG")
-  let att = need(
-    need(@QuickLook.QLPreviewReplyAttachment::alloc(), "alloc").init_with_data(
-      need(@Foundation.NSData::from_bytes(b"\x89PNG"), "data"),
+  let att = @QuickLook.QLPreviewReplyAttachment::alloc().init_with_data(
+      @Foundation.NSData::from_bytes(b"\x89PNG"),
       content_type=png,
-    ),
-    "QLPreviewReplyAttachment",
-  )
-  assert_eq(need(att.data(), "data").to_bytes(), b"\x89PNG")
+    )
+  assert_eq(att.data().to_bytes(), b"\x89PNG")
   assert_eq(
-    need(need(att.content_type(), "contentType").identifier(), "identifier").to_str(),
+    att.content_type().identifier(),
     "public.png",
   )
   reply.set_attachments(
     @Foundation.NSDictionaryOf::from_pairs([(@Foundation.NSString::of("img"), att)]),
   )
-  assert_eq(need(reply.attachments(), "attachments").len(), 1)
+  assert_eq(reply.attachments().len(), 1)
 }

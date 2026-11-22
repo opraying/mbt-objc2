@@ -35,7 +35,7 @@ test "bench: typed collection iteration" {
   let n = if verbose { 2_000 } else { 20 }
   let items : Array[@Foundation.NSNumber] = []
   for i in 0..<1000 {
-    items.push(@Foundation.NSNumber::number_with_integer(i.to_int64()).unwrap())
+    items.push(@Foundation.NSNumber::number_with_integer(i.to_int64()))
   }
   let arr = @Foundation.NSArrayOf::from_array(items)
   let sink = Ref(0L)

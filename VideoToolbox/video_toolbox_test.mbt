@@ -47,7 +47,7 @@ test "VTCopyVideoEncoderList" {
     }
   }
   assert_true(h264)
-  list.release_now()
+  list.release()
 }
 
 ///|
@@ -68,8 +68,8 @@ test "VTCopySupportedPropertyDictionaryForEncoder returns both outs" {
     )
     is Some(_),
   )
-  props.release_now()
-  id.release_now()
+  props.release()
+  id.release()
   // Unknown codec: both outs come back empty.
   let (bad_id, bad_props) = @VideoToolbox.vt_copy_supported_property_dictionary_for_encoder(
     640,
@@ -110,7 +110,7 @@ test "VTCompressionSession configure and prepare" {
   )
   let realtime = key(@VideoToolbox.k_vt_compression_property_key_real_time(), "RealTime")
   assert_true(@CoreFoundation.cf_dictionary_get(supported.raw(), realtime) is Some(_))
-  supported.release_now()
+  supported.release()
 
   @VideoToolbox.vt_session_set_property(vt, realtime, Some(@CoreFoundation.cf_boolean(true).as_cftype()))
   let rate = need(@CoreFoundation.cf_number_i32(1_000_000), "rate")
@@ -137,7 +137,7 @@ test "VTCompressionSession configure and prepare" {
     @CoreFoundation.cf_null(),
   )
   @VideoToolbox.vt_compression_session_invalidate(session)
-  session_owned.release_now()
+  session_owned.release()
 }
 
 ///|
@@ -153,7 +153,7 @@ test "VTPixelTransferSession create" {
     @VideoToolbox.vt_pixel_transfer_session_get_type_id(),
   )
   @VideoToolbox.vt_pixel_transfer_session_invalidate(session.raw())
-  session.release_now()
+  session.release()
 }
 
 ///|
@@ -172,7 +172,7 @@ test "VTPixelRotationSession create" {
     @VideoToolbox.vt_pixel_transfer_session_get_type_id(),
   )
   @VideoToolbox.vt_pixel_rotation_session_invalidate(session.raw())
-  session.release_now()
+  session.release()
 }
 
 ///|
@@ -181,7 +181,7 @@ test "error codes and domain" {
   assert_eq(@VideoToolbox.kVTPixelRotationNotSupportedErr, @VideoToolbox.kVTImageRotationNotSupportedErr)
   assert_eq(@VideoToolbox.kVTUnlimitedFrameDelayCount, -1)
   match @VideoToolbox.vt_frame_processor_error_domain() {
-    Some(d) => assert_eq(d.to_str(), "VTFrameProcessorErrorDomain")
+    Some(d) => assert_eq(d, "VTFrameProcessorErrorDomain")
     None => ()
   }
   // A codec that does not exist has no hardware decoder.

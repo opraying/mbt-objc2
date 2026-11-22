@@ -26,8 +26,8 @@ test "array: array_with_invalid_pointers" {
   assert_eq(@CoreFoundation.cf_array_get_count(array.raw()), 1L)
   let value = @CoreFoundation.cf_array_get_value_at_index(array.raw(), 0L)
   assert_true(@Objc2Runtime.cftype_is_null(value))
-  array.release_now()
-  buf.release_now()
+  array.release()
+  buf.release()
 }
 
 ///|
@@ -53,8 +53,8 @@ test "array: correct_retain_count" {
   assert_eq(count(0L), base0 + 1L)
   assert_eq(count(1L), base1 + 1L)
   // Dropping our references leaves only the array's.
-  s0.release_now()
-  s1.release_now()
+  s0.release()
+  s1.release()
   assert_eq(count(0L), base0)
   assert_eq(count(1L), base1)
   // Retaining array doesn't affect retain count of elements.
@@ -65,11 +65,11 @@ test "array: correct_retain_count" {
   // Using retaining API changes retain count.
   let got = need(@CoreFoundation.cf_array_get_retained(arr, 0L), "get")
   assert_eq(count(0L), base0 + 1L)
-  got.release_now()
+  got.release()
   assert_eq(count(0L), base0)
   @CoreFoundation.cf_release(array2)
   assert_eq(@CoreFoundation.cf_get_retain_count(arr), arr_base)
-  array.release_now()
+  array.release()
 }
 
 ///|
@@ -84,7 +84,7 @@ test "array: iter" {
   for i in 0L..<@CoreFoundation.cf_array_count(array.raw()) {
     let v = need(@CoreFoundation.cf_array_get_retained(array.raw(), i), "v")
     got.push(port_to_string(@CoreFoundation.CFString::from_cftype(v.raw())))
-    v.release_now()
+    v.release()
   }
   assert_eq(got, ["a", "b", "a"])
   // iter_unchecked: borrowed +0 elements are the same objects.
@@ -96,7 +96,7 @@ test "array: iter" {
   assert_true(
     @Objc2Runtime.cftype_as_ptr(last) == @Objc2Runtime.cftype_as_ptr(s1.raw()),
   )
-  array.release_now()
+  array.release()
 }
 
 ///|
@@ -115,9 +115,9 @@ test "array: iter_fused" {
     assert_true(@CoreFoundation.cf_array_get_retained(array.raw(), 2L) is None)
     assert_true(@CoreFoundation.cf_array_get_value(array.raw(), 2L) is None)
   }
-  v0.release_now()
-  v1.release_now()
-  array.release_now()
+  v0.release()
+  v1.release()
+  array.release()
 }
 
 ///|
@@ -144,7 +144,7 @@ test "array: mutate" {
     )
   }
   assert_eq(got, ["a", "b", "c"])
-  array.release_now()
+  array.release()
 }
 
 // ----------------------------------------------------------- bundle.rs

@@ -268,8 +268,8 @@ test "memory: CFRetained retain / release_now / drop keep CF counts balanced" {
     for _ in 0..<1000 {
       let extra = need(@Objc2Runtime.CFRetained::retain(raw), "retain")
       assert_eq(@Objc2Runtime.cf_retain_count(raw), base + 1L)
-      extra.release_now()
-      extra.release_now()
+      extra.release()
+      extra.release()
       assert_true(extra.is_released())
       assert_eq(@Objc2Runtime.cf_retain_count(raw), base)
     }
@@ -303,7 +303,7 @@ test "memory: CFRetained::with_raw and is_released do not touch the pool" {
   }
   let after = s.with_raw(fn(r) { @Objc2Runtime.cf_retain_count(r) })
   assert_eq(after, before)
-  s.release_now()
+  s.release()
   assert_true(s.is_released())
 }
 
@@ -313,7 +313,7 @@ test "memory: toll-free bridge_to_cf / bridge_from_cf balance" {
   for _ in 0..<500 {
     let cf = @Objc2Runtime.bridge_to_cf(marker)
     assert_eq(mem_rc(marker), 2L)
-    cf.release_now()
+    cf.release()
     assert_eq(mem_rc(marker), 1L)
   }
   for _ in 0..<500 {
@@ -443,14 +443,14 @@ test "CFRetained Eq, Hash (Map key), and Show (CFCopyDescription)" {
   // A live handle always shows its CF description, never the released marker.
   let e = @Objc2Runtime.cfstring_from_string("").unwrap()
   assert_true(e.to_string().contains("CFString"))
-  e.release_now()
+  e.release()
   assert_eq(e.to_string(), "<released CFRetained>")
   // Two released handles compare equal (NULL == NULL), like CFEqual's
   // pointer fast path; a live one never equals a released one.
   assert_true(e != b)
-  a.release_now()
-  b.release_now()
-  c.release_now()
+  a.release()
+  b.release()
+  c.release()
 }
 
 ///|

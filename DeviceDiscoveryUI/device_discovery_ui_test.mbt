@@ -34,10 +34,7 @@ fn on_tvos() -> Bool {
   match @DeviceDiscoveryUI.DDDevicePickerViewController::static_class() {
     None => false
     Some(_) =>
-      match @UIKit.UIDevice::current_device() {
-        Some(d) => d.user_interface_idiom() == @UIKit.UIUserInterfaceIdiomTV
-        None => false
-      }
+      @UIKit.UIDevice::current_device().user_interface_idiom() == @UIKit.UIUserInterfaceIdiomTV
   }
 }
 
@@ -45,23 +42,20 @@ fn on_tvos() -> Bool {
 test "DDDevicePickerViewController support query and construction (tvOS)" {
   guard on_tvos() else { return }
   let mtm = @Objc2Runtime.MainThreadMarker::assert_main()
-  let desc = match @Network.nw_browse_descriptor_create_application_service("MoonService") {
-    Some(d) => d
-    None => abort("nw_browse_descriptor_create_application_service")
-  }
+  let desc = @Network.nw_browse_descriptor_create_application_service("MoonService")
   let params = @Network.nw_parameters_create_application_service()
   let supported = @DeviceDiscoveryUI.DDDevicePickerViewController::is_supported_for_browse_descriptor(
     desc,
-    parameters?=params,
+    parameters=params,
   )
   // The test binary's Info.plist declares no NSApplicationServices, so the
   // service is not supported (a real answer from DeviceDiscoveryUI).
   assert_false(supported)
   let picker = match
-    @DeviceDiscoveryUI.DDDevicePickerViewController::alloc_on_main(mtm).bind(a => a.init_with_browse_descriptor(
+    @DeviceDiscoveryUI.DDDevicePickerViewController::alloc_on_main(mtm).init_with_browse_descriptor(
       desc,
-      parameters?=params,
-    )) {
+      parameters=params,
+    ) {
     Some(p) => p
     None => abort("initWithBrowseDescriptor:parameters:")
   }

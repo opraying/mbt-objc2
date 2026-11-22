@@ -45,3 +45,20 @@ pub fn CocoaError::from_object(err : Object?) -> CocoaError? {
     Some(o) => Some(Failed(objc2_object_as_nserror(o)))
   }
 }
+
+///|
+/// `true` when `self` represents cancellation (`NSCocoaErrorDomain` /
+/// `NSUserCancelledError` 3072, `NSURLErrorDomain` / `NSURLErrorCancelled`
+/// -999, or `NSPOSIXErrorDomain` / `ECANCELED` 89).
+pub fn CocoaError::is_cancelled(self : CocoaError) -> Bool {
+  match self {
+    Failed(_) => {
+      let d = self.domain()
+      let c = self.code()
+      (d == "NSCocoaErrorDomain" && c == 3072L) ||
+      (d == "NSURLErrorDomain" && c == -999L) ||
+      (d == "NSPOSIXErrorDomain" && c == 89L)
+    }
+    Thrown(_) => false
+  }
+}

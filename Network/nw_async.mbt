@@ -271,11 +271,8 @@ pub fn NWAsyncConnection::from_endpoint(
   parameters : Object,
   is_datagram? : Bool = false,
 ) -> NWAsyncConnection? {
-  match nw_connection_create(endpoint, parameters).map(fn(o) { o.as_object() }) {
-    Some(raw) =>
-      Some({ raw, is_datagram, started: false, start_result: None })
-    None => None
-  }
+  let raw = nw_connection_create(endpoint, parameters).as_object()
+  Some({ raw, is_datagram, started: false, start_result: None })
 }
 
 ///|

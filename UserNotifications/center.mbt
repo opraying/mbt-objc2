@@ -3,10 +3,7 @@
 /// process runs from an `.app` bundle (or another bundle with an
 /// `Info.plist` that names `CFBundleIdentifier`).
 pub fn main_bundle_has_identifier() -> Bool {
-  match @Foundation.NSBundle::main_bundle() {
-    Some(b) => b.bundle_identifier() is Some(_)
-    None => false
-  }
+  @Foundation.NSBundle::main_bundle().bundle_identifier() is Some(_)
 }
 
 ///|
@@ -26,5 +23,5 @@ pub fn UNUserNotificationCenter::current_checked() -> UNUserNotificationCenter? 
   if !main_bundle_has_identifier() {
     return None
   }
-  UNUserNotificationCenter::current_notification_center()
+  Some(UNUserNotificationCenter::current_notification_center())
 }

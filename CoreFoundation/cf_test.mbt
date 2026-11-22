@@ -72,8 +72,8 @@ test "CFArray countOfValue takes CFRange" {
   )
   assert_true(@CoreFoundation.cf_array_contains_value(arr.raw(), all, s.raw()))
   // NULL callbacks: the array does not retain `s`; release the array first.
-  arr.release_now()
-  s.release_now()
+  arr.release()
+  s.release()
 }
 
 ///|
@@ -126,9 +126,9 @@ test "CFDictionary mutable set get" {
   let got = @CoreFoundation.cf_dictionary_get_value(dict.raw(), key.raw())
   assert_true(@CoreFoundation.cf_equal(got, val.raw()))
   // NULL callbacks: the dictionary does not retain its entries.
-  dict.release_now()
-  key.release_now()
-  val.release_now()
+  dict.release()
+  key.release()
+  val.release()
 }
 
 ///|
@@ -249,10 +249,10 @@ test "CFRetained CFNumber i64 i32 f64 roundtrip and equality" {
   assert_true(n_i64 == n_i32)
   assert_true(n_i64 == n_f64)
   assert_true(n_i64 != pi)
-  n_i64.release_now()
-  n_i32.release_now()
-  n_f64.release_now()
-  pi.release_now()
+  n_i64.release()
+  n_i32.release()
+  n_f64.release()
+  pi.release()
 }
 
 ///|
@@ -264,8 +264,8 @@ test "CFRetained CFData from_bytes length and to_bytes" {
   let empty = need(@CoreFoundation.cf_data_from_bytes(b""), "empty_data")
   assert_eq(@CoreFoundation.cf_data_length(empty.raw()), 0L)
   assert_eq(@CoreFoundation.cf_data_to_bytes(empty.raw()), b"")
-  data.release_now()
-  empty.release_now()
+  data.release()
+  empty.release()
 }
 
 ///|
@@ -283,10 +283,10 @@ test "CFRetained CFArray count get_value get_retained" {
   assert_eq(@Objc2Runtime.cfstring_to_string(v1.raw()), "beta")
   assert_true(@CoreFoundation.cf_array_get_value(arr.raw(), -1L) is None)
   assert_true(@CoreFoundation.cf_array_get_value(arr.raw(), 2L) is None)
-  v1.release_now()
-  arr.release_now()
-  a.release_now()
-  b.release_now()
+  v1.release()
+  arr.release()
+  a.release()
+  b.release()
 }
 
 ///|
@@ -321,14 +321,14 @@ test "CFRetained CFDictionary count get get_retained with value equality" {
   assert_true(
     @CoreFoundation.cf_dictionary_get(dict.raw(), missing.raw()) is None,
   )
-  got2.release_now()
-  missing.release_now()
-  lookup_k1.release_now()
-  dict.release_now()
-  k1.release_now()
-  v1.release_now()
-  k2.release_now()
-  v2.release_now()
+  got2.release()
+  missing.release()
+  lookup_k1.release()
+  dict.release()
+  k1.release()
+  v1.release()
+  k2.release()
+  v2.release()
 }
 
 ///|
@@ -352,9 +352,9 @@ test "CFRetained CFURL string and path roundtrip" {
     "dir_url",
   )
   assert_true(@CoreFoundation.cfurl_has_directory_path(dir.raw()))
-  web.release_now()
-  file.release_now()
-  dir.release_now()
+  web.release()
+  file.release()
+  dir.release()
 }
 
 ///|
@@ -395,6 +395,6 @@ test "CFStreamCreateBoundPair: two out-params as a tuple, bytes round-trip" {
   let buf = Bytes::make(8, b'\x00')
   assert_eq(@CoreFoundation.cf_read_stream_read(rd.raw(), buf, 8L), 5L)
   assert_eq(buf[0:5].to_owned(), b"objc2")
-  rd.release_now()
-  wr.release_now()
+  rd.release()
+  wr.release()
 }

@@ -45,11 +45,11 @@ fn platform_has(names : Array[String]) -> Bool {
 ///|
 test "PHPickerFilter images" {
   guard picker_available() else { return }
-  let filter = need(@PhotosUI.PHPickerFilter::images_filter(), "imagesFilter")
-  let cfg = need(@PhotosUI.PHPickerConfiguration::new(), "configuration")
+  let filter = @PhotosUI.PHPickerFilter::images_filter()
+  let cfg = @PhotosUI.PHPickerConfiguration::new()
   match @PhotosUI.PHPickerFilter::description() {
     None => abort("description")
-    Some(s) => assert_true(s.length() > 0UL)
+    Some(s) => assert_true(s.length() > 0)
   }
   cfg.set_filter(Some(filter))
   assert_true(need(cfg.filter(), "filter").as_nsobject().is_equal(filter.as_nsobject()))
@@ -58,34 +58,25 @@ test "PHPickerFilter images" {
 ///|
 test "PHPickerFilter composition and equality" {
   guard picker_available() else { return }
-  let images = need(@PhotosUI.PHPickerFilter::images_filter(), "images")
-  let videos = need(@PhotosUI.PHPickerFilter::videos_filter(), "videos")
-  let live = need(@PhotosUI.PHPickerFilter::live_photos_filter(), "live")
+  let images = @PhotosUI.PHPickerFilter::images_filter()
+  let videos = @PhotosUI.PHPickerFilter::videos_filter()
+  let live = @PhotosUI.PHPickerFilter::live_photos_filter()
   assert_true(
     images.as_nsobject().is_equal(
-      need(@PhotosUI.PHPickerFilter::images_filter(), "images 2").as_nsobject(),
+      @PhotosUI.PHPickerFilter::images_filter().as_nsobject(),
     ),
   )
   assert_false(images.as_nsobject().is_equal(videos.as_nsobject()))
-  let any = need(
-    @PhotosUI.PHPickerFilter::any_filter_matching_subfilters(
-      @Foundation.NSArrayOf::from_array([images, videos]),
-    ),
-    "any",
+  let any = @PhotosUI.PHPickerFilter::any_filter_matching_subfilters(
+    @Foundation.NSArrayOf::from_array([images, videos]),
   )
-  let any2 = need(
-    @PhotosUI.PHPickerFilter::any_filter_matching_subfilters(
-      @Foundation.NSArrayOf::from_array([images, videos]),
-    ),
-    "any 2",
+  let any2 = @PhotosUI.PHPickerFilter::any_filter_matching_subfilters(
+    @Foundation.NSArrayOf::from_array([images, videos]),
   )
   assert_true(any.as_nsobject().is_equal(any2.as_nsobject()))
-  let not_live = need(@PhotosUI.PHPickerFilter::not_filter_of_subfilter(live), "not")
-  let all = need(
-    @PhotosUI.PHPickerFilter::all_filter_matching_subfilters(
-      @Foundation.NSArrayOf::from_array([images, not_live]),
-    ),
-    "all",
+  let not_live = @PhotosUI.PHPickerFilter::not_filter_of_subfilter(live)
+  let all = @PhotosUI.PHPickerFilter::all_filter_matching_subfilters(
+    @Foundation.NSArrayOf::from_array([images, not_live]),
   )
   assert_false(all.as_nsobject().is_equal(any.as_nsobject()))
   assert_false(not_live.as_nsobject().is_equal(live.as_nsobject()))
@@ -94,7 +85,7 @@ test "PHPickerFilter composition and equality" {
 ///|
 test "PHPickerConfiguration property and copy round-trip" {
   guard picker_available() else { return }
-  let cfg = need(@PhotosUI.PHPickerConfiguration::new(), "configuration")
+  let cfg = @PhotosUI.PHPickerConfiguration::new()
   assert_eq(cfg.selection_limit(), 1L)
   cfg.set_selection_limit(0L)
   assert_eq(cfg.selection_limit(), 0L)
@@ -103,7 +94,7 @@ test "PHPickerConfiguration property and copy round-trip" {
   cfg.set_preferred_asset_representation_mode(
     @PhotosUI.PHPickerConfigurationAssetRepresentationModeCurrent,
   )
-  cfg.set_filter(Some(need(@PhotosUI.PHPickerFilter::videos_filter(), "videos")))
+  cfg.set_filter(Some(@PhotosUI.PHPickerFilter::videos_filter()))
   cfg.set_preselected_asset_identifiers(
     @Foundation.NSArrayOf::from_array([@Foundation.NSString::of("asset-1")]),
   )
@@ -118,10 +109,10 @@ test "PHPickerConfiguration property and copy round-trip" {
   )
   assert_eq(copied.selection_limit(), 7L)
   assert_eq(copied.selection(), @PhotosUI.PHPickerConfigurationSelectionOrdered)
-  assert_eq(need(copied.preselected_asset_identifiers(), "preselected").len(), 1)
+  assert_eq(copied.preselected_asset_identifiers().len(), 1)
   assert_true(
     need(copied.filter(), "filter").as_nsobject().is_equal(
-      need(@PhotosUI.PHPickerFilter::videos_filter(), "videos").as_nsobject(),
+      @PhotosUI.PHPickerFilter::videos_filter().as_nsobject(),
     ),
   )
 }
@@ -129,7 +120,7 @@ test "PHPickerConfiguration property and copy round-trip" {
 ///|
 test "PHPickerConfiguration mode, capabilities, and metadata options" {
   guard picker_available() else { return }
-  let cfg = need(@PhotosUI.PHPickerConfiguration::new(), "configuration")
+  let cfg = @PhotosUI.PHPickerConfiguration::new()
   let sel = @Objc2Runtime.sel_register(b"setDisabledCapabilities:")
   if !cfg.as_nsobject().responds_to_selector(sel) {
     return
@@ -151,16 +142,13 @@ test "PHPickerConfiguration mode, capabilities, and metadata options" {
 ///|
 test "PHPickerViewController keeps its configuration (not presented)" {
   guard picker_available() else { return }
-  let cfg = need(@PhotosUI.PHPickerConfiguration::new(), "configuration")
+  let cfg = @PhotosUI.PHPickerConfiguration::new()
   cfg.set_selection_limit(4L)
-  cfg.set_filter(Some(need(@PhotosUI.PHPickerFilter::images_filter(), "images")))
-  let picker = need(
-    need(@PhotosUI.PHPickerViewController::alloc(), "alloc").init_with_configuration(
-      cfg,
-    ),
-    "PHPickerViewController",
+  cfg.set_filter(Some(@PhotosUI.PHPickerFilter::images_filter()))
+  let picker = @PhotosUI.PHPickerViewController::alloc().init_with_configuration(
+    cfg,
   )
-  let back = need(picker.configuration(), "configuration")
+  let back = picker.configuration()
   assert_eq(back.selection_limit(), 4L)
   assert_true(picker.delegate() is None)
 }
@@ -169,7 +157,7 @@ test "PHPickerViewController keeps its configuration (not presented)" {
 test "PHLivePhotoView muted and content mode round-trip" {
   guard platform_has(["PHLivePhotoView"]) else { return }
   let mtm = @Objc2Runtime.MainThreadMarker::assert_main()
-  let view = need(@PhotosUI.PHLivePhotoView::new_on_main(mtm), "PHLivePhotoView")
+  let view = @PhotosUI.PHLivePhotoView::new_on_main(mtm)
   assert_true(view.live_photo() is None)
   view.set_muted(true)
   assert_true(view.is_muted())

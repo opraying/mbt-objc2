@@ -43,7 +43,7 @@ test "string: byte_conversion" {
       ),
       expected)
     assert_eq(port_to_string(s.raw()), expected)
-    s.release_now()
+    s.release()
   }
 }
 
@@ -112,7 +112,7 @@ test "string: utf8_on_boundary" {
     sb.write_char('\u{1F600}')
     let s = port_utf8_cf(Bytes::from_array(bytes))
     assert_eq(port_to_string(s.raw()), sb.to_string())
-    s.release_now()
+    s.release()
   }
 }
 

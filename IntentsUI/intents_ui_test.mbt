@@ -34,18 +34,12 @@ fn platform_has(names : Array[String]) -> Bool {
 
 ///|
 fn sample_shortcut() -> @Intents.INShortcut {
-  let activity = need(
-    need(@Foundation.NSUserActivity::alloc(), "NSUserActivity::alloc").init_with_activity_type(
-      @Foundation.NSString::of("dev.objc2.order-coffee"),
-    ),
-    "initWithActivityType:",
+  let activity = @Foundation.NSUserActivity::alloc().init_with_activity_type(
+    @Foundation.NSString::of("dev.objc2.order-coffee"),
   )
   activity.set_title(Some(@Foundation.NSString::of("Order coffee")))
-  need(
-    need(@Intents.INShortcut::alloc(), "INShortcut::alloc").init_with_user_activity(
-      activity,
-    ),
-    "initWithUserActivity:",
+  @Intents.INShortcut::alloc().init_with_user_activity(
+    activity,
   )
 }
 
@@ -60,11 +54,8 @@ test "INUIAddVoiceShortcutButton class" {
 test "INUIAddVoiceShortcutButton style, cornerRadius, shortcut round-trip" {
   guard platform_has(["INUIAddVoiceShortcutButton"]) else { return }
   let mtm = need(@Objc2Runtime.MainThreadMarker::obtain(), "main thread")
-  let button = need(
-    need(@IntentsUI.INUIAddVoiceShortcutButton::alloc_on_main(mtm), "alloc").init_with_style(
-      @IntentsUI.INUIAddVoiceShortcutButtonStyleBlack,
-    ),
-    "initWithStyle:",
+  let button = @IntentsUI.INUIAddVoiceShortcutButton::alloc_on_main(mtm).init_with_style(
+    @IntentsUI.INUIAddVoiceShortcutButtonStyleBlack,
   )
   assert_eq(button.style(), 2UL)
   button.set_style(@IntentsUI.INUIAddVoiceShortcutButtonStyleWhiteOutline)
@@ -76,7 +67,7 @@ test "INUIAddVoiceShortcutButton style, cornerRadius, shortcut round-trip" {
   let back = need(button.shortcut(), "shortcut")
   let activity = need(back.user_activity(), "userActivity")
   assert_eq(
-    need(activity.activity_type(), "activityType").to_str(),
+    activity.activity_type(),
     "dev.objc2.order-coffee",
   )
   button.set_shortcut(None)

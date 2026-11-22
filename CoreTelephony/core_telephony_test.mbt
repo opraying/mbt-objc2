@@ -50,7 +50,7 @@ test "radio access technology constants" {
   guard @CoreTelephony.CTCellularPlanProvisioningRequest::static_class() is Some(_) else {
     return
   }
-  let s = fn(o : @Foundation.NSString?, what : String) { need(o, what).to_str() }
+  let s = fn(o : String?, what : String) { need(o, what) }
   assert_eq(s(@CoreTelephony.ct_radio_access_technology_lte(), "LTE"), "CTRadioAccessTechnologyLTE")
   assert_eq(s(@CoreTelephony.ct_radio_access_technology_nr(), "NR"), "CTRadioAccessTechnologyNR")
   assert_eq(s(@CoreTelephony.ct_radio_access_technology_edge(), "Edge"), "CTRadioAccessTechnologyEdge")
@@ -64,7 +64,7 @@ test "CTCellularPlanProvisioningRequest fields and secure-coding round-trip" {
   guard @CoreTelephony.CTCellularPlanProvisioningRequest::static_class() is Some(cls) else {
     return
   }
-  let req = need(@CoreTelephony.CTCellularPlanProvisioningRequest::new(), "request")
+  let req = @CoreTelephony.CTCellularPlanProvisioningRequest::new()
   assert_true(@CoreTelephony.CTCellularPlanProvisioningRequest::supports_secure_coding())
   req.set_address("smdp.example.com")
   req.set_matching_id(Some(@Foundation.NSString::of("MATCH-1234")))
@@ -72,11 +72,11 @@ test "CTCellularPlanProvisioningRequest fields and secure-coding round-trip" {
   req.set_confirmation_code(Some(@Foundation.NSString::of("0000")))
   req.set_iccid(Some(@Foundation.NSString::of("8901000000000000001")))
   req.set_eid(Some(@Foundation.NSString::of("89049032000000000000000000000001")))
-  assert_eq(need(req.address(), "address").to_str(), "smdp.example.com")
-  assert_eq(need(req.matching_id(), "matchingID").to_str(), "MATCH-1234")
-  assert_eq(need(req.oid(), "OID").to_str(), "1.2.3.4")
-  assert_eq(need(req.confirmation_code(), "confirmationCode").to_str(), "0000")
-  assert_eq(need(req.iccid(), "ICCID").to_str(), "8901000000000000001")
+  assert_eq(req.address(), "smdp.example.com")
+  assert_eq(need(req.matching_id(), "matchingID"), "MATCH-1234")
+  assert_eq(need(req.oid(), "OID"), "1.2.3.4")
+  assert_eq(need(req.confirmation_code(), "confirmationCode"), "0000")
+  assert_eq(need(req.iccid(), "ICCID"), "8901000000000000001")
 
   // macOS registers the class (API_UNAVAILABLE there) but its -initWithCoder:
   // rejects the archive (NSCocoaErrorDomain 4865); archive on iOS only.
@@ -86,9 +86,9 @@ test "CTCellularPlanProvisioningRequest fields and secure-coding round-trip" {
   )
   // isEqual: compares by value.
   assert_true(back == req)
-  assert_eq(need(back.address(), "address").to_str(), "smdp.example.com")
-  assert_eq(need(back.matching_id(), "matchingID").to_str(), "MATCH-1234")
-  assert_eq(need(back.eid(), "EID").to_str(), "89049032000000000000000000000001")
+  assert_eq(back.address(), "smdp.example.com")
+  assert_eq(need(back.matching_id(), "matchingID"), "MATCH-1234")
+  assert_eq(need(back.eid(), "EID"), "89049032000000000000000000000001")
   req.set_matching_id(None)
   assert_true(req.matching_id() is None)
 }
@@ -98,7 +98,7 @@ test "CTCellularPlanProperties and lifecycle round-trip" {
   guard @CoreTelephony.CTCellularPlanProperties::static_class() is Some(cls) else {
     return
   }
-  let props = need(@CoreTelephony.CTCellularPlanProperties::new(), "properties")
+  let props = @CoreTelephony.CTCellularPlanProperties::new()
   props.set_associated_iccid(Some(@Foundation.NSString::of("8901000000000000002")))
   props.set_sim_capability(@CoreTelephony.CTCellularPlanCapabilityDataOnly)
   props.set_supported_region_codes(
@@ -107,28 +107,28 @@ test "CTCellularPlanProperties and lifecycle round-trip" {
       @Foundation.NSString::of("JP"),
     ]),
   )
-  let life = need(@CoreTelephony.CTCellularPlanLifecycleProperties::new(), "lifecycle")
-  let comps = need(@Foundation.NSDateComponents::new(), "NSDateComponents")
+  let life = @CoreTelephony.CTCellularPlanLifecycleProperties::new()
+  let comps = @Foundation.NSDateComponents::new()
   comps.set_year(2030L)
   comps.set_month(6L)
   comps.set_day(15L)
   life.set_expiration_date(comps)
   props.set_lifecycle_properties(Some(life))
 
-  assert_eq(need(props.associated_iccid(), "ICCID").to_str(), "8901000000000000002")
+  assert_eq(need(props.associated_iccid(), "ICCID"), "8901000000000000002")
   assert_eq(props.sim_capability(), @CoreTelephony.CTCellularPlanCapabilityDataOnly)
-  let regions = need(props.supported_region_codes(), "regions")
+  let regions = props.supported_region_codes()
   assert_eq(regions.len(), 2)
-  let exp = need(need(props.lifecycle_properties(), "lifecycle").expiration_date(), "expiration")
+  let exp = need(props.lifecycle_properties(), "lifecycle").expiration_date()
   assert_eq((exp.year(), exp.month(), exp.day()), (2030L, 6L, 15L))
 
   guard !on_macos() else { return }
   let back = @CoreTelephony.CTCellularPlanProperties::from_object(
     archive_round_trip(props.as_nsobject(), cls),
   )
-  assert_eq(need(back.associated_iccid(), "ICCID").to_str(), "8901000000000000002")
+  assert_eq(need(back.associated_iccid(), "ICCID"), "8901000000000000002")
   assert_eq(back.sim_capability(), @CoreTelephony.CTCellularPlanCapabilityDataOnly)
-  assert_eq(need(back.supported_region_codes(), "regions").len(), 2)
+  assert_eq(back.supported_region_codes().len(), 2)
 }
 
 ///|
@@ -136,16 +136,16 @@ test "telephony state on a device without cellular" {
   guard @CoreTelephony.CTCellularPlanProvisioning::static_class() is Some(_) else {
     return
   }
-  let info = need(@CoreTelephony.CTTelephonyNetworkInfo::new(), "CTTelephonyNetworkInfo")
+  let info = @CoreTelephony.CTTelephonyNetworkInfo::new()
   // No SIM: no data service, no current radio technology.
   assert_true(info.data_service_identifier() is None)
   match info.service_current_radio_access_technology() {
     None => ()
     Some(d) => assert_eq(d.len(), 0)
   }
-  let prov = need(@CoreTelephony.CTCellularPlanProvisioning::new(), "provisioning")
+  let prov = @CoreTelephony.CTCellularPlanProvisioning::new()
   assert_false(prov.supports_embedded_sim())
-  let data = need(@CoreTelephony.CTCellularData::new(), "CTCellularData")
+  let data = @CoreTelephony.CTCellularData::new()
   let st = data.restricted_state()
   assert_true(
     st == @CoreTelephony.kCTCellularDataRestrictedStateUnknown ||

@@ -14,20 +14,20 @@ fn[T] need(value : T?, what : String) -> T {
 
 ///|
 test "LAContext new biometryType" {
-  let ctx = need(@LocalAuthentication.LAContext::new(), "LAContext")
+  let ctx = @LocalAuthentication.LAContext::new()
   let t = ctx.biometry_type()
   // LABiometryTypeNone/TouchID/FaceID/OpticID
   assert_true(t.0 >= 0L && t.0 <= 4L)
   match @LocalAuthentication.LAContext::description() {
     None => abort("description")
-    Some(s) => assert_true(s.length() > 0UL)
+    Some(s) => assert_true(s.length() > 0)
   }
 }
 
 ///|
 test "LAContext localized properties, canEvaluatePolicy preflight, and invalidate" {
   let domain = need(@LocalAuthentication.la_error_domain(), "LAErrorDomain")
-  assert_eq(domain.to_str(), "com.apple.LocalAuthentication")
+  assert_eq(domain, "com.apple.LocalAuthentication")
   // Touch ID reuse is a macOS / iOS constant; tvOS and watchOS lack it.
   if @Objc2Runtime.target_os() is (TvOS | WatchOS) &&
     !@Objc2Runtime.symbol_available(
@@ -41,14 +41,14 @@ test "LAContext localized properties, canEvaluatePolicy preflight, and invalidat
     )
   }
 
-  let ctx = need(@LocalAuthentication.LAContext::new(), "LAContext")
+  let ctx = @LocalAuthentication.LAContext::new()
   ctx.set_localized_reason_str("Verify offline LocalAuthentication bindings")
   ctx.set_localized_cancel_title_str("Cancel Test")
   ctx.set_localized_fallback_title_str("Enter Passcode")
   ctx.set_interaction_not_allowed(true)
 
   assert_eq(
-    need(ctx.localized_reason_str(), "localized_reason"),
+    ctx.localized_reason_str(),
     "Verify offline LocalAuthentication bindings",
   )
   assert_eq(
@@ -101,7 +101,7 @@ test "LAContext localized properties, canEvaluatePolicy preflight, and invalidat
 ///|
 test "LAContext evaluate_policy_async on invalidated context completes via background XPC without UI prompt" {
   @Objc2Runtime.run_async(() => {
-    let ctx = need(@LocalAuthentication.LAContext::new(), "LAContext")
+    let ctx = @LocalAuthentication.LAContext::new()
     ctx.invalidate()
     try
       ctx.evaluate_policy_async(

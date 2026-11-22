@@ -29,7 +29,7 @@ fn valid(c : @CoreLocation.CLLocationCoordinate2D) -> Bool {
 
 ///|
 test "CLGeocoder new" {
-  let _ = need(@CoreLocation.CLGeocoder::new(), "CLGeocoder")
+  let _ = @CoreLocation.CLGeocoder::new()
 }
 
 ///|
@@ -89,10 +89,7 @@ test "CLLocation creation, coordinate, altitude, and distance" {
 
 ///|
 test "CLLocation detailed init and CLLocationSourceInformation round-trip" {
-  let ts = need(
-    @Foundation.NSDate::date_with_time_interval_since1970(1700000000.0),
-    "NSDate",
-  )
+  let ts = @Foundation.NSDate::date_with_time_interval_since1970(1700000000.0)
   let raw_loc = need(@CoreLocation.CLLocation::alloc(), "CLLocation alloc")
   let loc = need(
     raw_loc.init_with_coordinate_altitude_horizontal_accuracy_vertical_accuracy_timestamp(
@@ -124,17 +121,14 @@ test "CLLocation detailed init and CLLocationSourceInformation round-trip" {
 ///|
 test "CLCircularRegion center, radius, and contains_coordinate" {
   let center = coord(37.3346, -122.0090)
-  let region = need(
-    @CoreLocation.CLCircularRegion::from_center(center, 1000.0, "apple-park"),
-    "CLCircularRegion",
-  )
+  let region = @CoreLocation.CLCircularRegion::from_center(center, 1000.0, "apple-park")
   let got_center = region.center()
   assert_true(approx_eq(got_center.latitude, 37.3346, 1.0e-7))
   assert_true(approx_eq(got_center.longitude, -122.0090, 1.0e-7))
   assert_true(approx_eq(region.radius(), 1000.0, 1.0e-6))
 
-  let id = need(region.as_clregion().identifier(), "region identifier")
-  assert_eq(id.to_str(), "apple-park")
+  let id = region.as_clregion().identifier()
+  assert_eq(id, "apple-park")
 
   // Center and nearby point (~110m north) are inside; San Francisco is outside.
   assert_true(region.contains_coordinate(center))

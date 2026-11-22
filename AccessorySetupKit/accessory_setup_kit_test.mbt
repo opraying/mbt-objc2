@@ -42,11 +42,11 @@ test "AccessorySetupKit classes are present together or absent together" {
 ///|
 test "ASDiscoveryDescriptor Bluetooth and Wi-Fi properties round-trip" {
   guard has_kit() else { return }
-  let d = need(@AccessorySetupKit.ASDiscoveryDescriptor::new(), "descriptor")
+  let d = @AccessorySetupKit.ASDiscoveryDescriptor::new()
   d.set_bluetooth_company_identifier(0x004C)
   assert_eq(d.bluetooth_company_identifier(), 0x004C)
   d.set_bluetooth_name_substring(Some(@Foundation.NSString::of("Lamp")))
-  assert_eq(need(d.bluetooth_name_substring(), "name substring").to_str(), "Lamp")
+  assert_eq(need(d.bluetooth_name_substring(), "name substring"), "Lamp")
   d.set_bluetooth_name_substring_compare_options(
     @Foundation.NSStringCompareOptions::case_insensitive_search(),
   )
@@ -61,8 +61,8 @@ test "ASDiscoveryDescriptor Bluetooth and Wi-Fi properties round-trip" {
     @AccessorySetupKit.ASAccessorySupportOptions::bluetooth_hid(),
   )
   assert_eq(d.supported_options().bits(), 10L)
-  let blob = need(@Foundation.NSData::from_bytes(b"\x01\x02\x03"), "blob")
-  let mask = need(@Foundation.NSData::from_bytes(b"\xff\xff\x00"), "mask")
+  let blob = @Foundation.NSData::from_bytes(b"\x01\x02\x03")
+  let mask = @Foundation.NSData::from_bytes(b"\xff\xff\x00")
   d.set_bluetooth_manufacturer_data_blob(Some(blob))
   d.set_bluetooth_manufacturer_data_mask(Some(mask))
   assert_eq(
@@ -74,58 +74,52 @@ test "ASDiscoveryDescriptor Bluetooth and Wi-Fi properties round-trip" {
     b"\xff\xff\x00",
   )
   d.set_ssid(Some(@Foundation.NSString::of("Lamp-Setup")))
-  assert_eq(need(d.ssid(), "ssid").to_str(), "Lamp-Setup")
+  assert_eq(need(d.ssid(), "ssid"), "Lamp-Setup")
   d.set_ssid(None)
   assert_true(d.ssid() is None)
   d.set_ssid_prefix(Some(@Foundation.NSString::of("Lamp-")))
-  assert_eq(need(d.ssid_prefix(), "ssid_prefix").to_str(), "Lamp-")
+  assert_eq(need(d.ssid_prefix(), "ssid_prefix"), "Lamp-")
 }
 
 ///|
 test "ASPropertyCompareString and Wi-Fi Aware matchers" {
   guard has_kit() else { return }
-  let alloc = need(@AccessorySetupKit.ASPropertyCompareString::alloc(), "alloc")
-  let cmp = need(
-    alloc.init_with_string(
+  let alloc = @AccessorySetupKit.ASPropertyCompareString::alloc()
+  let cmp = alloc.init_with_string(
       @Foundation.NSString::of("Acme"),
       compare_options=@Foundation.NSStringCompareOptions::case_insensitive_search(),
-    ),
-    "initWithString:compareOptions:",
-  )
-  assert_eq(need(cmp.string(), "string").to_str(), "Acme")
+    )
+  assert_eq(cmp.string(), "Acme")
   assert_eq(
     cmp.compare_options(),
     @Foundation.NSStringCompareOptions::case_insensitive_search(),
   )
-  let d = need(@AccessorySetupKit.ASDiscoveryDescriptor::new(), "descriptor")
+  let d = @AccessorySetupKit.ASDiscoveryDescriptor::new()
   d.set_wifi_aware_service_name(Some(@Foundation.NSString::of("_acme._tcp")))
-  assert_eq(need(d.wifi_aware_service_name(), "service").to_str(), "_acme._tcp")
+  assert_eq(need(d.wifi_aware_service_name(), "service"), "_acme._tcp")
   d.set_wifi_aware_service_role(
     @AccessorySetupKit.ASDiscoveryDescriptorWiFiAwareServiceRolePublisher,
   )
   assert_eq(d.wifi_aware_service_role(), 20L)
   d.set_wifi_aware_vendor_name_match(Some(cmp))
   let back = need(d.wifi_aware_vendor_name_match(), "vendor match")
-  assert_eq(need(back.string(), "vendor string").to_str(), "Acme")
+  assert_eq(back.string(), "Acme")
 }
 
 ///|
 test "ASAccessorySettings, ASPickerDisplaySettings, ASMigrationDisplayItem" {
   guard has_kit() else { return }
-  let s = need(@AccessorySetupKit.ASAccessorySettings::default_settings(), "defaultSettings")
+  let s = @AccessorySetupKit.ASAccessorySettings::default_settings()
   assert_true(s.ssid() is None)
   s.set_ssid(Some(@Foundation.NSString::of("Home")))
-  assert_eq(need(s.ssid(), "ssid").to_str(), "Home")
-  let bridge = need(@Foundation.NSData::from_bytes(b"\xaa\xbb"), "bridge")
+  assert_eq(need(s.ssid(), "ssid"), "Home")
+  let bridge = @Foundation.NSData::from_bytes(b"\xaa\xbb")
   s.set_bluetooth_transport_bridging_identifier(Some(bridge))
   assert_eq(
     need(s.bluetooth_transport_bridging_identifier(), "bridging").to_bytes(),
     b"\xaa\xbb",
   )
-  let p = need(
-    @AccessorySetupKit.ASPickerDisplaySettings::default_settings(),
-    "picker defaultSettings",
-  )
+  let p = @AccessorySetupKit.ASPickerDisplaySettings::default_settings()
   p.set_discovery_timeout(@AccessorySetupKit.as_picker_display_settings_discovery_timeout_long())
   assert_eq(
     p.discovery_timeout(),
@@ -139,12 +133,12 @@ test "ASAccessorySettings, ASPickerDisplaySettings, ASMigrationDisplayItem" {
     @AccessorySetupKit.as_picker_display_settings_discovery_timeout_short() <
     @AccessorySetupKit.as_picker_display_settings_discovery_timeout_long(),
   )
-  let m = need(@AccessorySetupKit.ASMigrationDisplayItem::new(), "migration")
-  let id = need(@Foundation.NSUUID::random(), "uuid")
+  let m = @AccessorySetupKit.ASMigrationDisplayItem::new()
+  let id = @Foundation.NSUUID::random()
   m.set_peripheral_identifier(Some(id))
   assert_eq(need(m.peripheral_identifier(), "peripheral").to_str(), id.to_str())
   m.set_hotspot_ssid(Some(@Foundation.NSString::of("Cam-AP")))
-  assert_eq(need(m.hotspot_ssid(), "hotspot").to_str(), "Cam-AP")
+  assert_eq(need(m.hotspot_ssid(), "hotspot"), "Cam-AP")
   m.as_aspickerdisplayitem().set_setup_options(
     @AccessorySetupKit.ASPickerDisplayItemSetupOptions::rename(),
   )
@@ -161,7 +155,7 @@ test "ASErrorDomain and enum values match AccessorySetupKit headers" {
   assert_eq(@AccessorySetupKit.ASAccessorySupportOptions::bluetooth_transport_bridging().bits(), 4L)
   guard has_kit() else { return }
   assert_eq(
-    need(@AccessorySetupKit.as_error_domain(), "ASErrorDomain").to_str(),
+    need(@AccessorySetupKit.as_error_domain(), "ASErrorDomain"),
     "ASErrorDomain",
   )
 }

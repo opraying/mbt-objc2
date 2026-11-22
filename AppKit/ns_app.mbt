@@ -1,10 +1,7 @@
 ///|
 /// `[NSApplication sharedApplication]`. Does not call `NSApplicationMain`.
-pub fn ns_app() -> NSApplication? {
-  match NSApplication::shared_application() {
-    None => None
-    Some(obj) => Some(NSApplication::from_object(obj.as_object()))
-  }
+pub fn ns_app() -> NSApplication {
+  NSApplication::from_object(NSApplication::shared_application().as_object())
 }
 
 ///|
@@ -14,33 +11,22 @@ pub fn ns_app() -> NSApplication? {
 pub fn NSWindow::buffered_rect(
   content_rect : @CoreFoundation.CGRect,
   style_mask : @Objc2Runtime.Bitflags[NSWindowStyleMask],
-) -> NSWindow? {
-  let raw = match NSWindow::alloc() {
-    Some(w) => w
-    None => return None
-  }
-  match
-    raw.init_with_content_rect(
+) -> NSWindow {
+  let raw = NSWindow::alloc()
+  let win = raw.init_with_content_rect(
       content_rect,
       style_mask~,
       backing=NSBackingStoreBuffered,
       defer_=true,
-    ) {
-    None => None
-    Some(win) => {
-      win.set_released_when_closed(false)
-      Some(win)
-    }
-  }
+    )
+  win.set_released_when_closed(false)
+  win
 }
 
 ///|
 /// Allocate and initialize an `NSView` with `frame`.
-pub fn NSView::with_frame(frame : @CoreFoundation.CGRect) -> NSView? {
-  match NSView::alloc() {
-    None => None
-    Some(v) => v.init_with_frame(frame)
-  }
+pub fn NSView::with_frame(frame : @CoreFoundation.CGRect) -> NSView {
+  NSView::alloc().init_with_frame(frame)
 }
 
 ///|
@@ -164,13 +150,9 @@ pub fn NSApplication::stop_and_wake(self : NSApplication) -> Unit {
 ///|
 /// Pump `[NSRunLoop mainRunLoop]` for one non-blocking turn.
 pub fn pump_main_run_loop_once() -> Unit {
-  match (
-    @Foundation.NSRunLoop::main_run_loop(),
+  @Foundation.NSRunLoop::main_run_loop().run_until_date(
     @Foundation.NSDate::date_with_time_interval_since1970(0.0),
-  ) {
-    (Some(rl), Some(past)) => rl.run_until_date(past)
-    _ => ()
-  }
+  )
 }
 
 
@@ -182,7 +164,7 @@ pub fn NSImage::from_named(name : String) -> NSImage? {
 
 ///|
 /// `[NSTextField labelWithString:]` from a MoonBit `String`.
-pub fn NSTextField::label(text : String) -> NSTextField? {
+pub fn NSTextField::label(text : String) -> NSTextField {
   NSTextField::label_with_string(text)
 }
 
@@ -291,4 +273,36 @@ pub fn run_application_main(args? : Array[String] = ["app"]) -> Int {
   @Objc2Runtime.with_c_argv(args, fn(argc, argv) {
     ns_application_main(argc, argv)
   })
+}
+
+///|
+/// Configure `NSApplication.sharedApplication`, install a delegate calling
+/// `on_launch(mtm)` (and optional `on_terminate`), and enter `NSApplication.run()`.
+pub fn run_app(
+  on_launch~ : (@Objc2Runtime.MainThreadMarker) -> Unit,
+  on_terminate? : () -> Unit,
+  activation_policy? : NSApplicationActivationPolicy,
+) -> Unit {
+  let app = ns_app()
+  match activation_policy {
+    Some(policy) => ignore(app.set_activation_policy(policy))
+    None => ()
+  }
+  let delegate_obj = app_delegate(
+    on_did_finish_launching=fn(_) {
+      on_launch(@Objc2Runtime.MainThreadMarker::assert_main())
+    },
+    on_will_terminate=fn(_) {
+      match on_terminate {
+        Some(cb) => cb()
+        None => ()
+      }
+    },
+  )
+  let delegate = delegate_obj.map(fn(o) {
+    NSApplicationDelegate::from_object(o.as_object())
+  })
+  app.set_delegate(delegate)
+  app.run()
+  ignore(delegate)
 }

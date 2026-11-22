@@ -4,7 +4,7 @@
 
 ///|
 /// Return the process default notification center (`+[NSNotificationCenter defaultCenter]`).
-pub fn NSNotificationCenter::default() -> NSNotificationCenter? {
+pub fn NSNotificationCenter::default() -> NSNotificationCenter {
   NSNotificationCenter::default_center()
 }
 
@@ -25,7 +25,7 @@ pub fn NSNotificationCenter::observe_name(
   self : NSNotificationCenter,
   name : String,
   handler : (NSNotification) -> Unit,
-) -> NSObject? {
+) -> NSObject {
   self.add_observer_for_name(
     Some(NSString::of(name)),
     object=None,

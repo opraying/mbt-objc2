@@ -47,7 +47,7 @@ test "AVKit constants match AVKitDefines.h / AVPlayerView.h" {
   // `AVKitErrorDomain` is exported by the iOS slice only; the macOS SDK
   // declares it nowhere, so the lazy dlsym accessor yields None there.
   match @AVKit.av_kit_error_domain() {
-    Some(domain) => assert_eq(domain.to_str(), "AVKitErrorDomain")
+    Some(domain) => assert_eq(domain, "AVKitErrorDomain")
     None => assert_true(@AppKit.NSView::static_class() is Some(_))
   }
 }
@@ -55,19 +55,13 @@ test "AVKit constants match AVKitDefines.h / AVPlayerView.h" {
 ///|
 test "AVPlaybackSpeed init and systemDefaultSpeeds" {
   guard platform_has(["AVPlaybackSpeed"]) else { return }
-  let speed = need(
-    need(@AVKit.AVPlaybackSpeed::alloc(), "alloc").init_with_rate(
+  let speed = @AVKit.AVPlaybackSpeed::alloc().init_with_rate(
       1.5,
       localized_name=@Foundation.NSString::of("One and a half"),
-    ),
-    "initWithRate:localizedName:",
-  )
+    )
   assert_eq(speed.rate(), 1.5)
-  assert_eq(need(speed.localized_name(), "localized_name").to_str(), "One and a half")
-  let defaults = need(
-    @AVKit.AVPlaybackSpeed::system_default_speeds(),
-    "systemDefaultSpeeds",
-  )
+  assert_eq(speed.localized_name(), "One and a half")
+  let defaults = @AVKit.AVPlaybackSpeed::system_default_speeds()
   assert_true(defaults.count() > 1UL)
   let mut has_normal = false
   for i in 0UL..<defaults.count() {
@@ -86,9 +80,9 @@ test "AVPlaybackSpeed init and systemDefaultSpeeds" {
 ///|
 test "AVPlayerView properties round-trip (macOS)" {
   guard @AppKit.NSView::static_class() is Some(_) else { return }
-  let view = need(@AVKit.AVPlayerView::new(), "AVPlayerView")
+  let view = @AVKit.AVPlayerView::new()
   assert_true(view.player() is None)
-  let player = need(@AVFoundation.AVPlayer::new(), "AVPlayer")
+  let player = @AVFoundation.AVPlayer::new()
   view.set_player(Some(player))
   assert_true(need(view.player(), "player").as_object() == player.as_object())
   view.set_player(None)
@@ -111,34 +105,27 @@ test "AVPlayerView properties round-trip (macOS)" {
     "AVLayerVideoGravityResizeAspectFill",
   )
   view.set_video_gravity(fill)
-  let gravity : @Foundation.NSString = need(
-    @Objc2Runtime.cast(need(view.video_gravity(), "video_gravity")),
-    "cast NSString",
-  )
-  assert_eq(gravity.to_str(), fill.to_str())
+  assert_eq(view.video_gravity(), fill)
 
-  let speed = need(
-    need(@AVKit.AVPlaybackSpeed::alloc(), "alloc").init_with_rate(
+  let speed = @AVKit.AVPlaybackSpeed::alloc().init_with_rate(
       2.0,
       localized_name=@Foundation.NSString::of("Double"),
-    ),
-    "speed",
-  )
+    )
   view.set_speeds(@Foundation.NSArrayOf::from_array([speed]))
-  assert_eq(need(view.speeds(), "speeds").count(), 1UL)
+  assert_eq(view.speeds().count(), 1UL)
 }
 
 ///|
 test "AVRoutePickerView style round-trip (macOS)" {
   guard @AppKit.NSView::static_class() is Some(_) else { return }
-  let picker = need(@AVKit.AVRoutePickerView::new(), "AVRoutePickerView")
+  let picker = @AVKit.AVRoutePickerView::new()
   picker.set_route_picker_button_bordered(false)
   assert_false(picker.is_route_picker_button_bordered())
   picker.set_route_picker_button_bordered(true)
   assert_true(picker.is_route_picker_button_bordered())
   picker.set_prioritizes_video_devices(true)
   assert_true(picker.prioritizes_video_devices())
-  let player = need(@AVFoundation.AVPlayer::new(), "AVPlayer")
+  let player = @AVFoundation.AVPlayer::new()
   picker.set_player(Some(player))
   assert_true(need(picker.player(), "player").as_object() == player.as_object())
 }
@@ -146,12 +133,9 @@ test "AVRoutePickerView style round-trip (macOS)" {
 test "AVPlayerViewController properties round-trip (iOS)" {
   guard @UIKit.UIViewController::static_class() is Some(_) else { return }
   guard platform_has(["AVPlayerViewController"]) else { return }
-  let controller = need(
-    @AVKit.AVPlayerViewController::new(),
-    "AVPlayerViewController",
-  )
+  let controller = @AVKit.AVPlayerViewController::new()
   assert_true(controller.player() is None)
-  let player = need(@AVFoundation.AVPlayer::new(), "AVPlayer")
+  let player = @AVFoundation.AVPlayer::new()
   controller.set_player(Some(player))
   assert_true(need(controller.player(), "player").as_object() == player.as_object())
 

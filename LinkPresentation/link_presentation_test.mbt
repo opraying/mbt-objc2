@@ -15,15 +15,15 @@ fn[T] need(value : T?, what : String) -> T {
 
 ///|
 test "LPLinkMetadata title and url" {
-  let meta = need(@LinkPresentation.LPLinkMetadata::new(), "LPLinkMetadata")
-  let title = need(@Foundation.NSString::from_str(b"objc2"), "title")
+  let meta = @LinkPresentation.LPLinkMetadata::new()
+  let title = need(@Foundation.NSString::from_utf8(b"objc2"), "title")
   meta.set_title(Some(title))
   match meta.title() {
     None => abort("title")
-    Some(t) => assert_true(t.is_equal(title))
+    Some(t) => assert_eq(t, "objc2")
   }
   let url_s = need(
-    @Foundation.NSString::from_str(b"https://example.com/"),
+    @Foundation.NSString::from_utf8(b"https://example.com/"),
     "url str",
   )
   let url = need(@Foundation.NSURL::url_with_string(url_s), "url")
@@ -33,20 +33,20 @@ test "LPLinkMetadata title and url" {
     Some(u) =>
       match u.absolute_string() {
         None => abort("absoluteString")
-        Some(a) => assert_true(a.length() > 0UL)
+        Some(a) => assert_true(a.length() > 0)
       }
   }
 }
 
 ///|
 test "LPMetadataProvider timeout" {
-  let p = need(@LinkPresentation.LPMetadataProvider::new(), "provider")
+  let p = @LinkPresentation.LPMetadataProvider::new()
   p.set_timeout(5.0)
   assert_eq(p.timeout(), 5.0)
 }
 ///|
 fn sample_metadata() -> @LinkPresentation.LPLinkMetadata {
-  let meta = need(@LinkPresentation.LPLinkMetadata::new(), "LPLinkMetadata")
+  let meta = @LinkPresentation.LPLinkMetadata::new()
   meta.set_title(Some(@Foundation.NSString::of("MoonBit objc2")))
   meta.set_url(Some(need(@Foundation.NSURL::parse("https://example.com/page"), "url")))
   meta.set_original_url(
@@ -60,7 +60,7 @@ fn sample_metadata() -> @LinkPresentation.LPLinkMetadata {
 
 ///|
 fn check_sample(meta : @LinkPresentation.LPLinkMetadata) -> Unit raise {
-  assert_eq(need(meta.title(), "title").to_str(), "MoonBit objc2")
+  assert_eq(need(meta.title(), "title"), "MoonBit objc2")
   assert_eq(need(meta.url(), "url").absolute_str(), Some("https://example.com/page"))
   assert_eq(
     need(meta.original_url(), "originalURL").absolute_str(),
@@ -104,20 +104,17 @@ test "LPLinkMetadata NSSecureCoding round-trip" {
 ///|
 test "LPLinkView initWithMetadata: exposes the same metadata" {
   let meta = sample_metadata()
-  let view = need(
-    need(@LinkPresentation.LPLinkView::alloc(), "alloc").init_with_metadata(meta),
-    "LPLinkView",
-  )
-  check_sample(need(view.metadata(), "view.metadata"))
-  let other = need(@LinkPresentation.LPLinkMetadata::new(), "other")
+  let view = @LinkPresentation.LPLinkView::alloc().init_with_metadata(meta)
+  check_sample(view.metadata())
+  let other = @LinkPresentation.LPLinkMetadata::new()
   other.set_title(Some(@Foundation.NSString::of("replaced")))
   view.set_metadata(other)
-  assert_eq(need(need(view.metadata(), "metadata").title(), "title").to_str(), "replaced")
+  assert_eq(need(view.metadata().title(), "title"), "replaced")
 }
 
 ///|
 test "LPMetadataProvider shouldFetchSubresources round-trip" {
-  let p = need(@LinkPresentation.LPMetadataProvider::new(), "provider")
+  let p = @LinkPresentation.LPMetadataProvider::new()
   p.set_should_fetch_subresources(false)
   assert_false(p.should_fetch_subresources())
   p.set_should_fetch_subresources(true)
@@ -128,7 +125,7 @@ test "LPMetadataProvider shouldFetchSubresources round-trip" {
 
 ///|
 test "LinkPresentation error constants match LPError.h" {
-  assert_eq(need(@LinkPresentation.lp_error_domain(), "LPErrorDomain").to_str(), "LPErrorDomain")
+  assert_eq(@LinkPresentation.lp_error_domain(), Some("LPErrorDomain"))
   assert_eq(@LinkPresentation.LPErrorUnknown, 1L)
   assert_eq(@LinkPresentation.LPErrorMetadataFetchFailed, 2L)
   assert_eq(@LinkPresentation.LPErrorMetadataFetchCancelled, 3L)

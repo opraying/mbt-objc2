@@ -19,41 +19,31 @@ let red_png : Bytes = b"\x89\x50\x4e\x47\x0d\x0a\x1a\x0a\x00\x00\x00\x0d\x49\x48
 
 ///|
 fn write_png(path : String) -> @Foundation.NSURL {
-  let data = need(@Foundation.NSData::from_bytes(red_png), "png")
+  let data = @Foundation.NSData::from_bytes(red_png)
   if !data.write_to_file_atomically(path, true) {
     abort("write png")
   }
-  need(@Foundation.NSURL::file_path(path), "file url")
+  @Foundation.NSURL::file_path(path)
 }
 
 ///|
 test "QLThumbnailGenerator shared" {
-  let gen = need(
-    @QuickLookThumbnailing.QLThumbnailGenerator::shared_generator(),
-    "sharedGenerator",
-  )
-  let again = need(
-    @QuickLookThumbnailing.QLThumbnailGenerator::shared_generator(),
-    "sharedGenerator again",
-  )
+  let gen = @QuickLookThumbnailing.QLThumbnailGenerator::shared_generator()
+  let again = @QuickLookThumbnailing.QLThumbnailGenerator::shared_generator()
   assert_true(gen.as_object() == again.as_object())
-  match @QuickLookThumbnailing.QLThumbnailGenerator::description() {
-    None => abort("description")
-    Some(s) => assert_true(s.length() > 0UL)
-  }
+  assert_true(
+    need(@QuickLookThumbnailing.QLThumbnailGenerator::description(), "description").length() > 0,
+  )
 }
 
 ///|
 test "QLThumbnailGenerationRequest properties round-trip" {
   let url = write_png("/tmp/objc2-qlthumb-props.png")
-  let req = need(
-    need(@QuickLookThumbnailing.QLThumbnailGenerationRequest::alloc(), "alloc").init_with_file_at_url(
-      url,
-      size=@CoreFoundation.CGSize::new(64.0, 48.0),
-      scale=2.0,
-      representation_types=@QuickLookThumbnailing.QLThumbnailGenerationRequestRepresentationTypes::thumbnail(),
-    ),
-    "initWithFileAtURL:size:scale:representationTypes:",
+  let req = @QuickLookThumbnailing.QLThumbnailGenerationRequest::alloc().init_with_file_at_url(
+    url,
+    size=@CoreFoundation.CGSize::new(64.0, 48.0),
+    scale=2.0,
+    representation_types=@QuickLookThumbnailing.QLThumbnailGenerationRequestRepresentationTypes::thumbnail(),
   )
   assert_eq(req.size(), @CoreFoundation.CGSize::new(64.0, 48.0))
   assert_eq(req.scale(), 2.0)
@@ -63,33 +53,24 @@ test "QLThumbnailGenerationRequest properties round-trip" {
   assert_false(req.icon_mode())
   req.set_icon_mode(true)
   assert_true(req.icon_mode())
-  let reply = need(
-    @QuickLookThumbnailing.QLThumbnailReply::reply_with_image_file_url(url),
-    "replyWithImageFileURL:",
-  )
+  let reply = @QuickLookThumbnailing.QLThumbnailReply::reply_with_image_file_url(url)
   reply.set_extension_badge("PNG")
-  assert_eq(need(reply.extension_badge(), "extensionBadge").to_str(), "PNG")
+  assert_eq(reply.extension_badge(), "PNG")
 }
 
 ///|
 test "QLThumbnailGenerator renders and saves a thumbnail for a PNG" {
   let url = write_png("/tmp/objc2-qlthumb-src.png")
-  let uuid = need(@Foundation.NSUUID::random(), "uuid").to_str()
+  let uuid = @Foundation.NSUUID::random().to_string()
   let out_path = "/tmp/objc2-qlthumb-out-\{uuid}.png"
-  let fm = need(@Foundation.NSFileManager::default_manager(), "file manager")
+  let fm = @Foundation.NSFileManager::default_manager()
   @Objc2Runtime.run_async(() => {
-    let gen = need(
-      @QuickLookThumbnailing.QLThumbnailGenerator::shared_generator(),
-      "sharedGenerator",
-    )
-    let request = () => need(
-      need(@QuickLookThumbnailing.QLThumbnailGenerationRequest::alloc(), "alloc").init_with_file_at_url(
-        url,
-        size=@CoreFoundation.CGSize::new(32.0, 32.0),
-        scale=1.0,
-        representation_types=@QuickLookThumbnailing.QLThumbnailGenerationRequestRepresentationTypes::all(),
-      ),
-      "request",
+    let gen = @QuickLookThumbnailing.QLThumbnailGenerator::shared_generator()
+    let request = () => @QuickLookThumbnailing.QLThumbnailGenerationRequest::alloc().init_with_file_at_url(
+      url,
+      size=@CoreFoundation.CGSize::new(32.0, 32.0),
+      scale=1.0,
+      representation_types=@QuickLookThumbnailing.QLThumbnailGenerationRequestRepresentationTypes::all(),
     )
     let rep = need(
       gen.generate_best_representation_for_request_async(request()),
@@ -110,7 +91,7 @@ test "QLThumbnailGenerator renders and saves a thumbnail for a PNG" {
     // (same from plain Objective-C).
     gen.save_best_representation_for_request_to_file_at_url_as_content_type_async(
       request(),
-      need(@Foundation.NSURL::file_path(out_path), "out url"),
+      @Foundation.NSURL::file_path(out_path),
       png_type,
     )
   })
@@ -123,8 +104,8 @@ test "QLThumbnailGenerator renders and saves a thumbnail for a PNG" {
 ///|
 test "QLThumbnailErrorDomain and enum values match the headers" {
   assert_eq(
-    need(@QuickLookThumbnailing.ql_thumbnail_error_domain(), "domain").to_str(),
-    "QLThumbnailErrorDomain",
+    @QuickLookThumbnailing.ql_thumbnail_error_domain(),
+    Some("QLThumbnailErrorDomain"),
   )
   assert_eq(@QuickLookThumbnailing.QLThumbnailErrorRequestCancelled, 5L)
   assert_eq(@QuickLookThumbnailing.QLThumbnailErrorNoCachedThumbnail, 2L)

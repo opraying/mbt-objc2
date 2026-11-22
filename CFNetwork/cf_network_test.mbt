@@ -404,6 +404,6 @@ test "CFStreamCreatePairWithSocketToCFHost returns unopened streams" {
   assert_eq(@CoreFoundation.cf_get_type_id(ws.raw()), @CoreFoundation.cf_write_stream_get_type_id())
   // kCFStreamStatusNotOpen
   assert_eq(@CoreFoundation.cf_read_stream_get_status(rs.raw()), 0L)
-  ws.release_now()
-  rs.release_now()
+  ws.release()
+  rs.release()
 }

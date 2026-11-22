@@ -32,17 +32,11 @@ fn url(s : String) -> @Foundation.NSURL {
 test "LSLinkSecurityManager flag and check round-trip" {
   guard on_macos() else { return }
   @Objc2Runtime.run_async(() => {
-    let mgr = need(
-      @LinkSecurity.LSLinkSecurityManager::shared_manager(),
-      "sharedManager",
-    )
+    let mgr = @LinkSecurity.LSLinkSecurityManager::shared_manager()
     let flagged = url("https://flagged.objc2-moonbit.invalid/login")
     mgr.add_flagged_url(flagged)
     assert_true(mgr.check_is_flagged_url_async(flagged))
-    let uuid = need(
-      need(@Foundation.NSUUID::new(), "NSUUID").uuid_string(),
-      "uuidString",
-    ).to_str()
+    let uuid = @Foundation.NSUUID::new().uuid_string()
     let fresh = url("https://\{uuid}.objc2-moonbit.invalid/")
     assert_false(mgr.check_is_flagged_url_async(fresh))
     assert_true(mgr.has_flagged_urls())
@@ -53,10 +47,7 @@ test "LSLinkSecurityManager flag and check round-trip" {
 test "LSLinkSecurityManager addFlaggedURLs batch" {
   guard on_macos() else { return }
   @Objc2Runtime.run_async(() => {
-    let mgr = need(
-      @LinkSecurity.LSLinkSecurityManager::shared_manager(),
-      "sharedManager",
-    )
+    let mgr = @LinkSecurity.LSLinkSecurityManager::shared_manager()
     let a = url("https://batch-a.objc2-moonbit.invalid/")
     let b = url("https://batch-b.objc2-moonbit.invalid/")
     mgr.add_flagged_urls(@Foundation.NSArrayOf::from_array([a, b]))

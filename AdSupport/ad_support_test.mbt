@@ -20,26 +20,26 @@ let zero_uuid = "00000000-0000-0000-0000-000000000000"
 ///|
 test "ASIdentifierManager sharedManager class" {
   // Not asserted to be pointer-identical: macOS hands out a fresh instance.
-  let a = need(@AdSupport.ASIdentifierManager::shared_manager(), "sharedManager")
+  let a = @AdSupport.ASIdentifierManager::shared_manager()
   let cls = need(@AdSupport.ASIdentifierManager::static_class(), "static_class")
   assert_true(a.as_nsobject().is_kind_of_class(cls))
 }
 
 ///|
 test "advertisingIdentifier is a well-formed, stable UUID" {
-  let mgr = need(@AdSupport.ASIdentifierManager::shared_manager(), "sharedManager")
-  let ident = need(mgr.advertising_identifier(), "advertisingIdentifier")
-  let s = need(ident.uuid_string(), "uuidString").to_str()
+  let mgr = @AdSupport.ASIdentifierManager::shared_manager()
+  let ident = mgr.advertising_identifier()
+  let s = ident.uuid_string()
   assert_eq(s.length(), 36)
   for i in [8, 13, 18, 23] {
     assert_eq(s[i], '-')
   }
   // Same identifier on a second read.
-  let again = need(mgr.advertising_identifier(), "advertisingIdentifier")
-  assert_eq(need(again.uuid_string(), "uuidString").to_str(), s)
+  let again = mgr.advertising_identifier()
+  assert_eq(again.uuid_string(), s)
   // NSUUID string round-trip.
   let parsed = need(
-    need(@Foundation.NSUUID::alloc(), "NSUUID alloc").init_with_uuid_string(
+    @Foundation.NSUUID::alloc().init_with_uuid_string(
       @Foundation.NSString::of(s),
     ),
     "initWithUUIDString:",
@@ -50,11 +50,8 @@ test "advertisingIdentifier is a well-formed, stable UUID" {
 
 ///|
 test "advertisingTrackingEnabled agrees with the zero identifier" {
-  let mgr = need(@AdSupport.ASIdentifierManager::shared_manager(), "sharedManager")
-  let s = need(
-    need(mgr.advertising_identifier(), "advertisingIdentifier").uuid_string(),
-    "uuidString",
-  ).to_str()
+  let mgr = @AdSupport.ASIdentifierManager::shared_manager()
+  let s = mgr.advertising_identifier().uuid_string()
   // ASIdentifierManager.h: when tracking is not authorized the identifier
   // is all zeros. A test process is never authorized.
   if !mgr.is_advertising_tracking_enabled() {

@@ -34,13 +34,10 @@ test "MTKView configuration with default Metal device" {
     None => ()
     Some(dev_obj) => {
       let dev_ns = @Metal.MTLDevice::from_object(dev_obj)
-      let raw_view = need(@MetalKit.MTKView::alloc(), "MTKView::alloc")
-      let view = need(
-        raw_view.init_with_frame_device(
-          @CoreFoundation.CGRect::new(0.0, 0.0, 256.0, 128.0),
-          device=dev_ns,
-        ),
-        "MTKView::init_with_frame_device",
+      let raw_view = @MetalKit.MTKView::alloc()
+      let view = raw_view.init_with_frame_device(
+        @CoreFoundation.CGRect::new(0.0, 0.0, 256.0, 128.0),
+        device=dev_ns,
       )
       assert_eq(view.as_nsview().frame().size, @CoreFoundation.CGSize::new(256.0, 128.0))
       assert_eq(view.color_pixel_format(), @Metal.MTL_PIXEL_FORMAT_BGRA8_UNORM)
@@ -82,7 +79,7 @@ test "MTKMeshBufferAllocator vertex buffer allocation" {
       assert_eq(vbuf.length(), 1024UL)
       assert_eq(vbuf.type_(), @MetalKit.MDLMeshBufferTypeVertex)
       assert_eq(vbuf.offset(), 0UL)
-      let got_alloc = need(vbuf.allocator(), "vbuf.allocator")
+      let got_alloc = vbuf.allocator()
       assert_true(got_alloc == alloc)
     }
   }

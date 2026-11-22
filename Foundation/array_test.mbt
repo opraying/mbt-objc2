@@ -3,8 +3,8 @@
 
 ///|
 test "array: test_two_empty" {
-  let a = need(@Foundation.NSArray::new(), "a")
-  let b = need(@Foundation.NSArray::new(), "b")
+  let a = @Foundation.NSArray::new()
+  let b = @Foundation.NSArray::new()
   assert_eq(a.len(), 0L)
   assert_eq(b.len(), 0L)
   assert_true(a.is_equal_to_array(b))
@@ -12,32 +12,26 @@ test "array: test_two_empty" {
 
 ///|
 test "array: test_creation" {
-  let empty = need(@Foundation.NSArray::from_objects([]), "empty")
+  let empty = @Foundation.NSArray::from_objects([])
   assert_eq(empty.len(), 0L)
-  let a = need(
-    @Foundation.NSArray::from_objects(
+  let a = @Foundation.NSArray::from_objects(
       [port_i32(4).as_nsobject(), port_i32(2).as_nsobject()],
-    ),
-    "a",
-  )
+    )
   assert_eq(a.len(), 2L)
   assert_true(need(a.get(0L), "a[0]") == port_i32(4).as_nsobject())
   assert_true(need(a.get(1L), "a[1]") == port_i32(2).as_nsobject())
-  let m = need(
-    @Foundation.NSMutableArray::from_objects(
+  let m = @Foundation.NSMutableArray::from_objects(
       [port_i32(4).as_nsobject(), port_i32(2).as_nsobject()],
-    ),
-    "m",
-  )
+    )
   assert_eq(m.as_nsarray().len(), 2L)
   assert_true(m.as_nsarray().is_equal_to_array(a))
-  let m0 = need(@Foundation.NSMutableArray::from_objects([]), "m0")
+  let m0 = @Foundation.NSMutableArray::from_objects([])
   assert_true(m0.as_nsarray().is_empty())
 }
 
 ///|
 test "array: test_len" {
-  assert_eq(need(@Foundation.NSArray::new(), "empty").len(), 0L)
+  assert_eq(@Foundation.NSArray::new().len(), 0L)
   assert_eq(port_sample_array(4).len(), 4L)
 }
 
@@ -57,12 +51,12 @@ test "array: test_equality" {
 ///|
 test "array: test_get" {
   let array = port_sample_array(4)
-  let o0 = need(array.object_at_index(0UL), "[0]")
-  let o3 = need(array.object_at_index(3UL), "[3]")
+  let o0 = array.object_at_index(0UL)
+  let o3 = array.object_at_index(3UL)
   assert_true(o0 != o3)
   assert_true(port_same(need(array.first_object(), "first"), o0))
   assert_true(port_same(need(array.last_object(), "last"), o3))
-  let empty = need(@Foundation.NSArray::new(), "empty")
+  let empty = @Foundation.NSArray::new()
   assert_true(empty.first_object() is None)
   assert_true(empty.last_object() is None)
 }
@@ -92,7 +86,7 @@ test "array: test_iter" {
 ///|
 test "array: test_objects_in_range" {
   let array = port_sample_array(4)
-  let middle = need(array.subarray_with_range(@Foundation.NSRange::new(1UL, 2UL)), "1..3")
+  let middle = array.subarray_with_range(@Foundation.NSRange::new(1UL, 2UL))
   assert_eq(middle.len(), 2)
   assert_true(
     port_same(need(middle.get(0), "m0"), need(array.get(1L), "a1")),
@@ -100,20 +94,21 @@ test "array: test_objects_in_range" {
   assert_true(
     port_same(need(middle.get(1), "m1"), need(array.get(2L), "a2")),
   )
-  assert_true(need(array.subarray_with_range(@Foundation.NSRange::new(1UL, 0UL)), "1..1").is_empty())
-  assert_eq(need(array.subarray_with_range(@Foundation.NSRange::new(0UL, 4UL)), "0..4").len(), 4)
+  assert_true(array.subarray_with_range(@Foundation.NSRange::new(1UL, 0UL)).is_empty())
+  assert_eq(array.subarray_with_range(@Foundation.NSRange::new(0UL, 4UL)).len(), 4)
   // Out-of-range is an NSRangeException trapped by the trampoline.
   ignore(@Objc2Runtime.take_exception())
-  assert_true(array.subarray_with_range(@Foundation.NSRange::new(3UL, 5UL)) is None)
+  // A void send that raises is trapped too (a non-null result would abort).
+  @Foundation.NSMutableArray::array().remove_object_at_index(5UL)
   assert_true(@Objc2Runtime.take_exception() is Some(_))
 }
 
 ///|
 test "array: test_access_anyobject" {
-  let obj = need(@Foundation.NSObject::new(), "obj")
-  let array = need(@Foundation.NSArray::from_objects([obj, obj]), "array")
-  assert_true(port_same(need(array.object_at_index(0UL), "[0]"), obj))
-  assert_true(port_same(need(array.object_at_index(1UL), "[1]"), obj))
+  let obj = @Foundation.NSObject::new()
+  let array = @Foundation.NSArray::from_objects([obj, obj])
+  assert_true(port_same(array.object_at_index(0UL), obj))
+  assert_true(port_same(array.object_at_index(1UL), obj))
   let mut n = 0
   array.each(fn(o, _) {
     assert_true(port_same(o, obj)) catch {
@@ -126,14 +121,11 @@ test "array: test_access_anyobject" {
 
 ///|
 test "array: test_cast" {
-  let array = need(
-    @Foundation.NSArray::from_objects(
-      [need(@Foundation.NSNumber::new_i64(42L), "42").as_nsobject()],
-    ),
-    "array",
-  )
+  let array = @Foundation.NSArray::from_objects(
+      [@Foundation.NSNumber::new_i64(42L).as_nsobject()],
+    )
   let value : @Foundation.NSValue = need(
-    @Objc2Runtime.cast(need(array.object_at_index(0UL), "[0]")),
+    @Objc2Runtime.cast(array.object_at_index(0UL)),
     "NSNumber is an NSValue",
   )
   let buf = Bytes::make(8, b'\xff')
@@ -145,14 +137,11 @@ test "array: test_cast" {
 
 ///|
 test "mutable_array: test_containing_another_array" {
-  let inner = need(@Foundation.NSMutableArray::new(), "inner")
-  let array = need(
-    @Foundation.NSMutableArray::from_objects([inner.as_nsobject()]),
-    "array",
-  )
+  let inner = @Foundation.NSMutableArray::new()
+  let array = @Foundation.NSMutableArray::from_objects([inner.as_nsobject()])
   let a = array.as_nsarray()
   let first = need(a.first_object(), "first")
-  assert_true(port_same(need(a.object_at_index(0UL), "[0]"), inner.as_nsobject()))
+  assert_true(port_same(a.object_at_index(0UL), inner.as_nsobject()))
   assert_true(port_same(first, inner.as_nsobject()))
   assert_true(port_same(need(a.last_object(), "last"), inner.as_nsobject()))
   assert_true(first.is_kind_of_class(@Foundation.NSMutableArray::class()))
@@ -160,12 +149,9 @@ test "mutable_array: test_containing_another_array" {
 
 ///|
 test "mutable_array: test_allowed_mutation_while_iterating" {
-  let s0 = need(@Foundation.NSMutableString::new(), "s0")
-  let s1 = need(@Foundation.NSMutableString::new(), "s1")
-  let array = need(
-    @Foundation.NSMutableArray::from_objects([s0.as_nsobject(), s1.as_nsobject()]),
-    "array",
-  )
+  let s0 = @Foundation.NSMutableString::new()
+  let s1 = @Foundation.NSMutableString::new()
+  let array = @Foundation.NSMutableArray::from_objects([s0.as_nsobject(), s1.as_nsobject()])
   let to_add = port_ns("test")
   array
   .as_nsarray()
@@ -174,19 +160,16 @@ test "mutable_array: test_allowed_mutation_while_iterating" {
   })
   assert_eq(port_str_of(array.as_nsarray().get(0L)), "test")
   assert_eq(port_str_of(array.as_nsarray().get(1L)), "test")
-  assert_eq(s0.to_str(), "test")
+  assert_eq(s0.to_string(), "test")
 }
 
 ///|
 /// objc2 `#[should_panic = "mutation detected during enumeration"]`.
 test "panic mutable_array: test_iter_mutation_detection" {
-  let array = need(
-    @Foundation.NSMutableArray::from_objects([
-      need(@Foundation.NSObject::new(), "a"),
-      need(@Foundation.NSObject::new(), "b"),
-    ]),
-    "array",
-  )
+  let array = @Foundation.NSMutableArray::from_objects([
+      @Foundation.NSObject::new(),
+      @Foundation.NSObject::new(),
+    ])
   for item in array.as_nsarray().iter() {
     array.remove_object(item)
   }
@@ -197,7 +180,7 @@ test "mutable_array: fast enumeration iter and try_next mutation error" {
   let array = port_sample_number_array(20)
   let seen = array.iter().map(fn(o) { @Foundation.NSNumber::from_object(o.as_object()).as_i32() }).collect()
   assert_eq(seen, Array::makei(20, fn(i) { i }))
-  let marr = need(@Foundation.NSMutableArray::from_objects(array.to_objects()), "marr")
+  let marr = @Foundation.NSMutableArray::from_objects(array.to_objects())
   let e = @Objc2Runtime.FastEnumerator::new(marr.as_object())
   let first = need(e.try_next(), "first")
   marr.remove_object(@Foundation.NSObject::from_object(first))
@@ -209,20 +192,17 @@ test "mutable_array: fast enumeration iter and try_next mutation error" {
 test "mutable_array: test_threaded" {
   let made = Ref(-1L)
   let allocated = Ref(false)
-  let q = need(@Foundation.NSOperationQueue::new(), "queue")
+  let q = @Foundation.NSOperationQueue::new()
   q.add_operation_with_block_raw(
     need(
       @Objc2Runtime.block_void(fn() {
-        match
-          @Foundation.NSMutableArray::from_objects(
+        let a = @Foundation.NSMutableArray::from_objects(
             [
-              need(@Foundation.NSObject::new(), "a"),
-              need(@Foundation.NSObject::new(), "b"),
+              @Foundation.NSObject::new(),
+              @Foundation.NSObject::new(),
             ],
-          ) {
-          Some(a) => made.val = a.as_nsarray().len()
-          None => ()
-        }
+          )
+        made.val = a.as_nsarray().len()
       }),
       "b1",
     ),
@@ -230,7 +210,8 @@ test "mutable_array: test_threaded" {
   q.add_operation_with_block_raw(
     need(
       @Objc2Runtime.block_void(fn() {
-        allocated.val = @Foundation.NSMutableArray::alloc() is Some(_)
+        ignore(@Foundation.NSMutableArray::alloc())
+        allocated.val = true
       }),
       "b2",
     ),
@@ -242,12 +223,9 @@ test "mutable_array: test_threaded" {
 
 ///|
 test "mutable_array: test_to_vec" {
-  let array = need(
-    @Foundation.NSMutableArray::from_objects(
-      [need(@Foundation.NSString::new(), "s").as_nsobject()],
-    ),
-    "array",
-  )
+  let array = @Foundation.NSMutableArray::from_objects(
+      [@Foundation.NSString::new().as_nsobject()],
+    )
   let v = array.as_nsarray().to_objects()
   assert_eq(v.length(), 1)
   assert_eq(port_str_of(Some(v[0])), "")
@@ -255,12 +233,9 @@ test "mutable_array: test_to_vec" {
 
 ///|
 test "mutable_array: test_sort" {
-  let strings = need(
-    @Foundation.NSMutableArray::from_objects(
+  let strings = @Foundation.NSMutableArray::from_objects(
       [port_ns("hello").as_nsobject(), port_ns("hi").as_nsobject()],
-    ),
-    "strings",
-  )
+    )
   // Typed closure form: the NSComparator Block is built internally.
   strings.sort_using_comparator(fn(a, b) {
     let la = @Foundation.NSString::from_object(a).len_utf16()
@@ -283,9 +258,9 @@ test "mutable_array: test_sort" {
 test "iter: test_enumerator" {
   let objs : Array[@Foundation.NSObject] = []
   for i in 0..<4 {
-    objs.push(need(@Foundation.NSNumber::new_usize(i.to_uint64()), "usize").as_nsobject())
+    objs.push(@Foundation.NSNumber::new_usize(i.to_uint64()).as_nsobject())
   }
-  let array = need(@Foundation.NSArray::from_objects(objs), "array")
+  let array = @Foundation.NSArray::from_objects(objs)
   let mut count = 0
   array.each(fn(obj, i) {
     let n = @Foundation.NSNumber::from_object(obj.as_object())
@@ -302,7 +277,7 @@ test "iter: test_enumerator" {
 ///|
 test "array: toll_free_bridging" {
   let array = @Foundation.NSArray::of([
-    need(@Foundation.NSNumber::new_bool(true), "true"),
+    @Foundation.NSNumber::new_bool(true),
   ])
   // Counted on the NSArray itself: CFRetained::raw() may park an extra
   // autoreleased reference, so the box is not used for counting.
@@ -317,7 +292,7 @@ test "array: toll_free_bridging" {
   assert_true(back == array)
   assert_eq(back.count(), 1UL)
   let held = @Objc2Runtime.retain_count(array)
-  cf_array.release_now()
+  cf_array.release()
   // release_now drops exactly our bridged reference. (Absolute counts also
   // include `back` and references raw() parks in the autorelease pool.)
   assert_eq(@Objc2Runtime.retain_count(array), held - 1L)
@@ -325,17 +300,17 @@ test "array: toll_free_bridging" {
 
 ///|
 test "NSArray to_objects" {
-  let s = need(@Foundation.NSString::from_str(b"x"), "x")
-  let arr = need(@Foundation.NSArray::from_objects([s.as_nsobject()]), "arr")
+  let s = need(@Foundation.NSString::from_utf8(b"x"), "x")
+  let arr = @Foundation.NSArray::from_objects([s.as_nsobject()])
   let objs = arr.to_objects()
   assert_eq(objs.length(), 1)
 }
 
 ///|
 test "NSArray enumerateObjectsUsingBlock" {
-  let a = need(@Foundation.NSObject::new(), "a")
-  let b = need(@Foundation.NSObject::new(), "b")
-  let arr = need(@Foundation.NSArray::from_objects([a, b]), "arr")
+  let a = @Foundation.NSObject::new()
+  let b = @Foundation.NSObject::new()
+  let arr = @Foundation.NSArray::from_objects([a, b])
   let n = Ref(0)
   let last : Ref[UInt64?] = Ref(None)
   arr.enumerate_objects_using_block(fn(_obj, idx) {
@@ -365,13 +340,13 @@ test "NSArray::of get_as to_array and NSDictionary::of_pairs get_str" {
   )
   assert_eq(xs.len(), 2L)
   let first : @Foundation.NSString = need(xs.get_as(0), "xs[0]")
-  assert_eq(first.to_str(), "one")
+  assert_eq(first.to_string(), "one")
   let round : Array[@Foundation.NSString] = xs.to_array()
   assert_eq(round.length(), 2)
-  assert_eq(round[1].to_str(), "two")
+  assert_eq(round[1].to_string(), "two")
 
-  let n1 = need(@Foundation.NSNumber::new_i64(100L), "100")
-  let n2 = need(@Foundation.NSNumber::new_i64(200L), "200")
+  let n1 = @Foundation.NSNumber::new_i64(100L)
+  let n2 = @Foundation.NSNumber::new_i64(200L)
   let dict = @Foundation.NSDictionary::of_pairs(
     [(@Foundation.NSString::of("k1"), n1), (@Foundation.NSString::of("k2"), n2)],
   )
@@ -383,14 +358,14 @@ test "NSArray::of get_as to_array and NSDictionary::of_pairs get_str" {
 
 ///|
 test "const id * arrays: arrayWithObjects:count: and setWithObjects:count:" {
-  let a = need(@Foundation.NSString::from_str(b"a"), "a")
-  let b = need(@Foundation.NSString::from_str(b"b"), "b")
-  let c = need(@Foundation.NSString::from_str(b"c"), "c")
+  let a = need(@Foundation.NSString::from_utf8(b"a"), "a")
+  let b = need(@Foundation.NSString::from_utf8(b"b"), "b")
+  let c = need(@Foundation.NSString::from_utf8(b"c"), "c")
   let objs : Array[@Foundation.NSObject] = [a.as_nsobject(), b.as_nsobject(), c.as_nsobject()]
-  let arr = need(@Foundation.NSArray::array_with_objects_count(objs), "array")
+  let arr = @Foundation.NSArray::array_with_objects_count(objs)
   assert_eq(arr.count(), 3UL)
-  let empty = need(@Foundation.NSArray::array_with_objects_count([]), "empty")
+  let empty = @Foundation.NSArray::array_with_objects_count([])
   assert_eq(empty.count(), 0UL)
-  let set = need(@Foundation.NSSet::set_with_objects_count(objs), "set")
+  let set = @Foundation.NSSet::set_with_objects_count(objs)
   assert_eq(set.count(), 3UL)
 }

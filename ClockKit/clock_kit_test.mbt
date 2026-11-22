@@ -33,10 +33,10 @@ test "CLKWatchFaceLibrary availability and error domain" {
   match @ClockKit.CLKWatchFaceLibrary::static_class() {
     None => assert_true(@ClockKit.clk_watch_face_library_error_domain() is None)
     Some(cls) => {
-      let lib = need(@ClockKit.CLKWatchFaceLibrary::new(), "CLKWatchFaceLibrary new")
+      let lib = @ClockKit.CLKWatchFaceLibrary::new()
       assert_true(lib.as_nsobject().is_kind_of_class(cls))
       assert_eq(
-        need(@ClockKit.clk_watch_face_library_error_domain(), "domain").to_str(),
+        need(@ClockKit.clk_watch_face_library_error_domain(), "domain"),
         "CLKWatchFaceLibraryErrorDomain",
       )
       // A non-file URL is rejected through the completion handler.
@@ -72,51 +72,42 @@ test "watchOS providers present in the iOS runtime round-trip" {
   guard @ClockKit.CLKSimpleTextProvider::static_class() is Some(_) else {
     return
   }
-  let text = need(
-    @ClockKit.CLKSimpleTextProvider::text_provider_with_text_short_text(
+  let text = @ClockKit.CLKSimpleTextProvider::text_provider_with_text_short_text(
       @Foundation.NSString::of("Wednesday"),
       short_text=@Foundation.NSString::of("Wed"),
-    ),
-    "CLKSimpleTextProvider",
-  )
-  assert_eq(need(text.text(), "text").to_str(), "Wednesday")
-  assert_eq(need(text.short_text(), "shortText").to_str(), "Wed")
+    )
+  assert_eq(text.text(), "Wednesday")
+  assert_eq(need(text.short_text(), "shortText"), "Wed")
   text.set_text("Thursday")
   text.set_short_text(None)
-  assert_eq(need(text.text(), "text").to_str(), "Thursday")
+  assert_eq(text.text(), "Thursday")
   assert_true(text.short_text() is None)
   text.as_clktextprovider().set_accessibility_label(Some(@Foundation.NSString::of("Day")))
   assert_eq(
-    need(text.as_clktextprovider().accessibility_label(), "label").to_str(),
+    need(text.as_clktextprovider().accessibility_label(), "label"),
     "Day",
   )
 
-  let date = need(@Foundation.NSDate::date_with_time_interval_since1970(86400.0), "date")
-  let dtp = need(
-    @ClockKit.CLKDateTextProvider::text_provider_with_date_units(
+  let date = @Foundation.NSDate::date_with_time_interval_since1970(86400.0)
+  let dtp = @ClockKit.CLKDateTextProvider::text_provider_with_date_units(
       date,
       calendar_units=@Foundation.NSCalendarUnit::day(),
-    ),
-    "CLKDateTextProvider",
-  )
+    )
   assert_eq(dtp.calendar_units(), @Foundation.NSCalendarUnit::day())
-  assert_eq(need(dtp.date(), "date").time_interval_since1970(), 86400.0)
+  assert_eq(dtp.date().time_interval_since1970(), 86400.0)
   dtp.set_uppercase(true)
   assert_true(dtp.uppercase())
 
   let families = @Foundation.NSArrayOf::from_array([
-    need(@Foundation.NSNumber::new_i64(@ClockKit.CLKComplicationFamilyModularSmall), "n"),
-    need(@Foundation.NSNumber::new_i64(@ClockKit.CLKComplicationFamilyCircularSmall), "n"),
+    @Foundation.NSNumber::new_i64(@ClockKit.CLKComplicationFamilyModularSmall),
+    @Foundation.NSNumber::new_i64(@ClockKit.CLKComplicationFamilyCircularSmall),
   ])
-  let desc = need(
-    need(@ClockKit.CLKComplicationDescriptor::alloc(), "alloc").init_with_identifier(
+  let desc = @ClockKit.CLKComplicationDescriptor::alloc().init_with_identifier(
       @Foundation.NSString::of("steps"),
       display_name=@Foundation.NSString::of("Steps"),
       supported_families=families,
-    ),
-    "CLKComplicationDescriptor",
-  )
-  assert_eq(need(desc.identifier(), "identifier").to_str(), "steps")
-  assert_eq(need(desc.display_name(), "displayName").to_str(), "Steps")
-  assert_eq(need(desc.supported_families(), "families").len(), 2)
+    )
+  assert_eq(desc.identifier(), "steps")
+  assert_eq(desc.display_name(), "Steps")
+  assert_eq(desc.supported_families().len(), 2)
 }

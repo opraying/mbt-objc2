@@ -23,7 +23,7 @@ pub const NS_RECT_EDGE_MAX_Y : UInt64 = 3UL
 
 ///|
 /// Wrap a `CGPoint` (`NSPoint`) in an `NSValue` (`valueWithPoint:`).
-pub fn NSValue::from_point(p : CGPoint) -> NSValue? {
+pub fn NSValue::from_point(p : CGPoint) -> NSValue {
   NSValue::value_with_point(p)
 }
 
@@ -47,7 +47,7 @@ pub fn NSValue::get_point(self : NSValue) -> CGPoint? {
 
 ///|
 /// Wrap a `CGSize` (`NSSize`) in an `NSValue` (`valueWithSize:`).
-pub fn NSValue::from_size(s : CGSize) -> NSValue? {
+pub fn NSValue::from_size(s : CGSize) -> NSValue {
   NSValue::value_with_size(s)
 }
 
@@ -71,7 +71,7 @@ pub fn NSValue::get_size(self : NSValue) -> CGSize? {
 
 ///|
 /// Wrap a `CGRect` (`NSRect`) in an `NSValue` (`valueWithRect:`).
-pub fn NSValue::from_rect(r : CGRect) -> NSValue? {
+pub fn NSValue::from_rect(r : CGRect) -> NSValue {
   NSValue::value_with_rect(r)
 }
 

@@ -5274,11 +5274,15 @@ int32_t objc2_os_below(int32_t macos, int32_t ios, int32_t tvos,
   if (need == 0) {
     return 0;
   }
+  if (need < 0) {
+    return -1;
+  }
   return objc2_os_version() >= need ? 0 : need;
 }
 
 /* +1 NSError (NSCocoaErrorDomain, NSFeatureUnsupportedError): "<api>
- * requires macOS 15.0, running 14.5". `api` is a MoonBit String. */
+ * requires macOS 15.0, running 14.5" or "<api> is unavailable on macOS".
+ * `api` is a MoonBit String. */
 void *objc2_os_unavailable_error(void *api, int32_t need) {
   moonbit_string_t s = (moonbit_string_t)api;
   int32_t len = s != NULL ? (int32_t)Moonbit_array_length(s) : 0;
@@ -5300,10 +5304,12 @@ void *objc2_os_unavailable_error(void *api, int32_t need) {
     NSString *name = [[[NSString alloc] initWithCharacters:(const unichar *)s
                                                     length:(NSUInteger)len]
         autorelease];
-    NSString *msg = [NSString
-        stringWithFormat:@"%@ requires %s %d.%d, running %d.%d.%d", name, os,
-                         need / 10000, need / 100 % 100, have / 10000,
-                         have / 100 % 100, have % 100];
+    NSString *msg = need < 0
+        ? [NSString stringWithFormat:@"%@ is unavailable on %s", name, os]
+        : [NSString
+              stringWithFormat:@"%@ requires %s %d.%d, running %d.%d.%d", name,
+                               os, need / 10000, need / 100 % 100, have / 10000,
+                               have / 100 % 100, have % 100];
     NSError *err = [NSError
         errorWithDomain:NSCocoaErrorDomain
                    code:NSFeatureUnsupportedError
@@ -5511,6 +5517,24 @@ static void objc2_dispatch_hop(int32_t kind, struct objc2_mbt_block *block,
   pkt->b = b != nil ? [b retain] : nil;
   pkt->c = c != nil ? [c retain] : nil;
   dispatch_async_f(dispatch_get_main_queue(), pkt, objc2_main_hop_trampoline);
+}
+
+static void objc2_dispatch_main_cb(void *ctx) {
+  struct objc2_mbt_block *b = (struct objc2_mbt_block *)ctx;
+  objc2_block_invoke_void(b);
+  _Block_release(b);
+}
+
+void objc2_dispatch_main_block(void *blk) {
+  id b = objc2_unwrap(blk);
+  if (b == nil) {
+    return;
+  }
+  void *copy = _Block_copy((const void *)b);
+  if (copy == NULL) {
+    return;
+  }
+  dispatch_async_f(dispatch_get_main_queue(), copy, objc2_dispatch_main_cb);
 }
 
 static void objc2_block_main_invoke_void(struct objc2_mbt_block *block) {

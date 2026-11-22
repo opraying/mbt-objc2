@@ -11,7 +11,7 @@ test "NSURLSession::data_task_with_url_async: result, and timeout cancels the ta
     need(@Network.nw_tcp_plain_parameters(), "tcp params"),
   )
   params.set_local_endpoint(
-    Some(need(@Network.NWEndpoint::host("127.0.0.1", "0"), "local endpoint")),
+    Some(@Network.NWEndpoint::host("127.0.0.1", "0")),
   )
   let listener = need(@Network.NWListener::new(params), "NWListener::new")
   listener.set_queue(q)
@@ -59,7 +59,7 @@ test "NSURLSession::data_task_with_url_async: result, and timeout cancels the ta
   listener.start()
   pump_until(fn() { ready.val }, "listener ready")
   let port = listener.port()
-  let session = need(@Foundation.NSURLSession::shared_session(), "session")
+  let session = @Foundation.NSURLSession::shared_session()
   let base = "http://127.0.0.1:\{port}"
   let got_body : Ref[Bytes] = Ref(b"")
   let timed_out = Ref(false)

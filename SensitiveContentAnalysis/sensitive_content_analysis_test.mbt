@@ -24,10 +24,7 @@ fn on_macos() -> Bool {
 
 ///|
 test "SCSensitivityAnalyzer policy without entitlement" {
-  let analyzer = need(
-    @SensitiveContentAnalysis.SCSensitivityAnalyzer::new(),
-    "SCSensitivityAnalyzer",
-  )
+  let analyzer = @SensitiveContentAnalysis.SCSensitivityAnalyzer::new()
   assert_eq(
     analyzer.analysis_policy(),
     @SensitiveContentAnalysis.SCSensitivityAnalysisPolicyDisabled,
@@ -46,14 +43,14 @@ test "SensitiveContentAnalysis constants" {
     need(
       @SensitiveContentAnalysis.sc_sensitive_content_type_sexually_explicit(),
       "SCSensitiveContentTypeSexuallyExplicit",
-    ).to_str(),
+    ),
     "SexuallyExplicit",
   )
   assert_eq(
     need(
       @SensitiveContentAnalysis.sc_sensitive_content_type_gore_or_violence(),
       "SCSensitiveContentTypeGoreOrViolence",
-    ).to_str(),
+    ),
     "GoreOrViolence",
   )
 }
@@ -61,14 +58,8 @@ test "SensitiveContentAnalysis constants" {
 ///|
 test "analyzeImageFile on a missing file completes with an NSError" {
   @Objc2Runtime.run_async(() => {
-    let analyzer = need(
-      @SensitiveContentAnalysis.SCSensitivityAnalyzer::new(),
-      "SCSensitivityAnalyzer",
-    )
-    let url = need(
-      @Foundation.NSURL::file_path("/nonexistent/objc2-sca-missing.png"),
-      "NSURL",
-    )
+    let analyzer = @SensitiveContentAnalysis.SCSensitivityAnalyzer::new()
+    let url = @Foundation.NSURL::file_path("/nonexistent/objc2-sca-missing.png")
     let box = @Objc2Runtime.AsyncBox::new()
     analyzer.analyze_image_file_raw(url, box.block_id_error())
     try
@@ -92,7 +83,7 @@ test "SCVideoStreamAnalyzer init fails without entitlement (iOS)" {
   guard @SensitiveContentAnalysis.SCVideoStreamAnalyzer::static_class() is Some(_) else {
     return
   }
-  let alloc = need(@SensitiveContentAnalysis.SCVideoStreamAnalyzer::alloc(), "alloc")
+  let alloc = @SensitiveContentAnalysis.SCVideoStreamAnalyzer::alloc()
   try
     alloc.init_with_participant_uuid(
       @Foundation.NSString::of("participant-1"),

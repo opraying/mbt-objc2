@@ -4,14 +4,14 @@
 ///|
 test "data: test_bytes" {
   let bytes = b"\x03\x07\x10\x34\x70\x13"
-  let data = need(@Foundation.NSData::from_bytes(bytes), "data")
+  let data = @Foundation.NSData::from_bytes(bytes)
   assert_eq(data.len(), 6L)
   assert_eq(data.to_bytes(), bytes)
 }
 
 ///|
 test "data: test_no_bytes" {
-  let data = need(@Foundation.NSData::new(), "new")
+  let data = @Foundation.NSData::new()
   assert_eq(data.len(), 0L)
   assert_eq(data.to_bytes(), b"")
 }
@@ -53,14 +53,14 @@ test "mutable_data: test_replace" {
   assert_eq(data.as_nsdata().to_bytes(), b"\x03\x34\x0d\x10")
   data.replace_bytes_in_range_with_bytes_length(@Foundation.NSRange::new(2UL, 2UL), b"\x06", 1UL)
   assert_eq(data.as_nsdata().to_bytes(), b"\x03\x34\x06")
-  data.set_data(need(@Foundation.NSData::from_bytes(b"\x08\x11"), "set"))
+  data.set_data(@Foundation.NSData::from_bytes(b"\x08\x11"))
   assert_eq(data.as_nsdata().to_bytes(), b"\x08\x11")
 }
 
 ///|
 test "mutable_data: test_from_data" {
-  let data = need(@Foundation.NSData::from_bytes(b"\x01\x02"), "data")
-  let mut_data = need(@Foundation.NSMutableData::data_with_data(data), "mut")
+  let data = @Foundation.NSData::from_bytes(b"\x01\x02")
+  let mut_data = @Foundation.NSMutableData::data_with_data(data)
   assert_true(data.is_equal_to_data(mut_data.as_nsdata()))
   mut_data.append_bytes(b"\x03", length=1UL)
   assert_false(data.is_equal_to_data(mut_data.as_nsdata()))
@@ -81,7 +81,7 @@ test "mutable_data: test_extend" {
   let data = port_mdata(b"\x01\x02")
   data.append_bytes(b"\x03\x04\x05", length=3UL)
   assert_eq(data.as_nsdata().to_bytes(), b"\x01\x02\x03\x04\x05")
-  data.append_data(need(@Foundation.NSData::from_bytes(b"\x06\x07"), "67"))
+  data.append_data(@Foundation.NSData::from_bytes(b"\x06\x07"))
   assert_eq(data.as_nsdata().to_bytes(), b"\x01\x02\x03\x04\x05\x06\x07")
 }
 

@@ -31,28 +31,26 @@ fn platform_has(names : Array[String]) -> Bool {
 
 ///|
 test "SWHighlightCenter new" {
-  let center = need(
-    @SharedWithYou.SWHighlightCenter::new(),
-    "SWHighlightCenter",
-  )
+  let center = @SharedWithYou.SWHighlightCenter::new()
   let _ = @SharedWithYou.SWHighlightCenter::is_system_collaboration_support_available()
   let desc = need(center.as_nsobject().description(), "description")
-  assert_true(desc.len() > 0L)
+  assert_true(desc.length() > 0)
   assert_true(
-    need(@SharedWithYou.SWHighlightCenter::highlight_collection_title(), "title").len() > 0L,
+    @SharedWithYou.SWHighlightCenter::highlight_collection_title().length() > 0,
   )
   // An unentitled host sees no highlights.
-  let hs = center.highlights()
-  assert_true(hs is None || need(hs, "highlights").len() == 0)
+  assert_eq(center.highlights().len(), 0)
   assert_true(center.delegate() is None)
 }
 
 ///|
 test "SWHighlightCenter rejects unknown collaboration identifiers" {
-  let center = need(@SharedWithYou.SWHighlightCenter::new(), "SWHighlightCenter")
+  let center = @SharedWithYou.SWHighlightCenter::new()
   try
-    center.collaboration_highlight_for_identifier(
-      @Foundation.NSString::of("objc2-no-such-collaboration"),
+    ignore(
+      center.collaboration_highlight_for_identifier(
+        @Foundation.NSString::of("objc2-no-such-collaboration"),
+      ),
     )
   catch {
     @Objc2Runtime.Failed(_) as e => assert_true(e.domain().length() > 0)
@@ -67,7 +65,7 @@ test "SWHighlightCenter rejects unknown collaboration identifiers" {
 ///|
 test "SWAttributionView configuration round-trip" {
   let mtm = @Objc2Runtime.MainThreadMarker::assert_main()
-  let view = need(@SharedWithYou.SWAttributionView::new_on_main(mtm), "SWAttributionView")
+  let view = @SharedWithYou.SWAttributionView::new_on_main(mtm)
   assert_true(view.highlight() is None)
   view.set_display_context(@SharedWithYou.SWAttributionViewDisplayContextDetail)
   view.set_horizontal_alignment(@SharedWithYou.SWAttributionViewHorizontalAlignmentTrailing)
@@ -78,7 +76,7 @@ test "SWAttributionView configuration round-trip" {
   assert_eq(view.horizontal_alignment(), @SharedWithYou.SWAttributionViewHorizontalAlignmentTrailing)
   assert_eq(view.background_style(), @SharedWithYou.SWAttributionViewBackgroundStyleMaterial)
   assert_eq(view.preferred_max_layout_width(), 240.0)
-  assert_eq(need(view.menu_title_for_hide_action(), "menuTitle").to_str(), "Hide")
+  assert_eq(need(view.menu_title_for_hide_action(), "menuTitle"), "Hide")
   // enablesMarquee is API_UNAVAILABLE(ios, macos): not emitted.
 }
 
@@ -86,10 +84,9 @@ test "SWAttributionView configuration round-trip" {
 test "SWCollaborationView without a share" {
   guard platform_has(["SWCollaborationView"]) else { return }
   let mtm = @Objc2Runtime.MainThreadMarker::assert_main()
-  let provider = need(@Foundation.NSItemProvider::new(), "NSItemProvider")
-  let view = need(
-    need(@SharedWithYou.SWCollaborationView::alloc_on_main(mtm), "alloc").init_with_item_provider(provider),
-    "SWCollaborationView",
+  let provider = @Foundation.NSItemProvider::new()
+  let view = @SharedWithYou.SWCollaborationView::alloc_on_main(mtm).init_with_item_provider(
+    provider,
   )
   view.set_active_participant_count(3UL)
   view.set_pending_access_requests_count(1UL)

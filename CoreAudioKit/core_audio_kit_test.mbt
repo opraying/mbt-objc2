@@ -23,29 +23,23 @@ test "AUGenericView class description" {
   // AppKit view: macOS only.
   guard @CoreAudioKit.AUGenericView::static_class() is Some(_) else { return }
   let desc = need(@CoreAudioKit.AUGenericView::description(), "description")
-  assert_true(desc.length() > 0UL)
+  assert_true(desc.length() > 0)
 }
 
 ///|
 test "AUAudioUnitViewConfiguration width, height, controller" {
-  let cfg = need(
-    need(@CoreAudioKit.AUAudioUnitViewConfiguration::alloc(), "alloc").init_with_width(
-      640.0,
-      height=480.0,
-      host_has_controller=true,
-    ),
-    "initWithWidth:height:hostHasController:",
+  let cfg = @CoreAudioKit.AUAudioUnitViewConfiguration::alloc().init_with_width(
+    640.0,
+    height=480.0,
+    host_has_controller=true,
   )
   assert_eq(cfg.width(), 640.0)
   assert_eq(cfg.height(), 480.0)
   assert_true(cfg.host_has_controller())
-  let other = need(
-    need(@CoreAudioKit.AUAudioUnitViewConfiguration::alloc(), "alloc").init_with_width(
-      0.0,
-      height=0.0,
-      host_has_controller=false,
-    ),
-    "zero config",
+  let other = @CoreAudioKit.AUAudioUnitViewConfiguration::alloc().init_with_width(
+    0.0,
+    height=0.0,
+    host_has_controller=false,
   )
   assert_eq(other.width(), 0.0)
   assert_true(!other.host_has_controller())
@@ -53,13 +47,10 @@ test "AUAudioUnitViewConfiguration width, height, controller" {
 
 ///|
 test "AUAudioUnitViewConfiguration NSSecureCoding round-trip" {
-  let cfg = need(
-    need(@CoreAudioKit.AUAudioUnitViewConfiguration::alloc(), "alloc").init_with_width(
-      320.0,
-      height=200.0,
-      host_has_controller=true,
-    ),
-    "config",
+  let cfg = @CoreAudioKit.AUAudioUnitViewConfiguration::alloc().init_with_width(
+    320.0,
+    height=200.0,
+    host_has_controller=true,
   )
   let data = @Foundation.NSKeyedArchiver::archived_data_with_root_object_requiring_secure_coding(
       cfg.as_nsobject(),
@@ -84,17 +75,14 @@ test "AUGenericViewController and AUViewController on main thread" {
     return
   }
   guard @Objc2Runtime.MainThreadMarker::obtain() is Some(mtm) else { return }
-  let gvc = need(
-    @CoreAudioKit.AUGenericViewController::new_on_main(mtm),
-    "AUGenericViewController",
-  )
+  let gvc = @CoreAudioKit.AUGenericViewController::new_on_main(mtm)
   assert_true(gvc.au_audio_unit() is None)
   gvc.set_au_audio_unit(None)
   assert_true(gvc.au_audio_unit() is None)
   guard @CoreAudioKit.AUViewController::static_class() is Some(_) else {
     return
   }
-  let vc = need(@CoreAudioKit.AUViewController::new_on_main(mtm), "AUViewController")
+  let vc = @CoreAudioKit.AUViewController::new_on_main(mtm)
   assert_true(
     vc
     .as_nsviewcontroller()

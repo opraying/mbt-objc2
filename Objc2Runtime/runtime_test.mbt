@@ -520,10 +520,10 @@ test "UTF-16 MoonBit String <-> NSString and CFString roundtrip with CJK, Emoji,
     assert_eq(@Objc2Runtime.cfstring_to_string(cf.raw()), s)
     let cf2 = need(@Objc2Runtime.cfstring_from_string(s), "cfstring2")
     assert_true(cf == cf2)
-    cf.release_now()
+    cf.release()
     assert_true(cf.is_released())
-    // Second release_now is idempotent and will not double-free on GC
-    cf.release_now()
+    // Second release is idempotent and will not double-free on GC
+    cf.release()
     assert_true(cf.is_released())
   }
 }
@@ -545,7 +545,7 @@ test "Object Eq, Hash in Map, Show, and CFRetained::retain" {
   let cf1 = need(@Objc2Runtime.cfstring_from_string("shared"), "cf1")
   let cf2 = need(@Objc2Runtime.CFRetained::retain(cf1.raw()), "cf2")
   assert_true(cf1 == cf2)
-  cf1.release_now()
+  cf1.release()
   assert_eq(@Objc2Runtime.cfstring_to_string(cf2.raw()), "shared")
 }
 

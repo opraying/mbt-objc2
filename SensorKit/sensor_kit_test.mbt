@@ -16,19 +16,19 @@ fn[T] need(value : T?, what : String) -> T {
 
 ///|
 test "SRFetchRequest from/to and device round-trip" {
-  let req = need(@SensorKit.SRFetchRequest::new(), "SRFetchRequest")
+  let req = @SensorKit.SRFetchRequest::new()
   req.set_from(1.0)
   req.set_to(2.0)
   assert_eq(req.from(), 1.0)
   assert_eq(req.to(), 2.0)
-  let dev = need(@SensorKit.SRDevice::current_device(), "SRDevice.currentDevice")
-  assert_true(need(dev.model(), "model").length() > 0UL)
-  assert_true(need(dev.system_name(), "systemName").length() > 0UL)
-  assert_true(need(dev.product_type(), "productType").length() > 0UL)
+  let dev = @SensorKit.SRDevice::current_device()
+  assert_true(dev.model().length() > 0)
+  assert_true(dev.system_name().length() > 0)
+  assert_true(dev.product_type().length() > 0)
   req.set_device(dev)
-  let back = need(req.device(), "device")
+  let back = req.device()
   assert_true(back == dev)
-  assert_eq(need(back.model(), "model").to_str(), need(dev.model(), "model").to_str())
+  assert_eq(back.model(), dev.model())
 }
 
 ///|
@@ -50,14 +50,9 @@ test "SRAbsoluteTime current and CFAbsoluteTime conversion" {
 ///|
 test "SRSensorReader initWithSensor: and status read" {
   let acc = need(@SensorKit.sr_sensor_accelerometer(), "SRSensorAccelerometer")
-  assert_eq(acc.to_str(), "com.apple.SensorKit.motion.accelerometer")
-  let reader = need(@SensorKit.SRSensorReader::alloc(), "alloc").init_with_sensor(
-    acc,
-  )
-  let sys = need(
-    need(@SensorKit.SRDevice::current_device(), "currentDevice").system_name(),
-    "systemName",
-  ).to_str()
+  assert_eq(acc, "com.apple.SensorKit.motion.accelerometer")
+  let reader = @SensorKit.SRSensorReader::alloc().init_with_sensor(acc)
+  let sys = @SensorKit.SRDevice::current_device().system_name()
   let reader = match reader {
     Some(r) => r
     None => {
@@ -66,11 +61,7 @@ test "SRSensorReader initWithSensor: and status read" {
       return
     }
   }
-  let sensor : @Foundation.NSString = need(
-    @Objc2Runtime.cast(need(reader.sensor(), "sensor")),
-    "cast NSString",
-  )
-  assert_eq(sensor.to_str(), acc.to_str())
+  assert_eq(reader.sensor(), acc)
   assert_true(reader.delegate() is None)
   let status = reader.authorization_status()
   assert_true(
@@ -81,7 +72,7 @@ test "SRSensorReader initWithSensor: and status read" {
 
 ///|
 test "SensorKit string constants" {
-  let s = fn(o : @Foundation.NSString?, what : String) { need(o, what).to_str() }
+  let s = fn(o : String?, what : String) { need(o, what) }
   assert_eq(s(@SensorKit.sr_sensor_ambient_light_sensor(), "als"), "com.apple.SensorKit.als")
   assert_eq(s(@SensorKit.sr_error_domain(), "SRErrorDomain"), "SRErrorDomain")
   assert_eq(

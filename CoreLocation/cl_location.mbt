@@ -906,14 +906,10 @@ pub fn CLCircularRegion::from_center(
   center : CLLocationCoordinate2D,
   radius : Double,
   identifier : String,
-) -> CLCircularRegion? {
-  match CLCircularRegion::alloc() {
-    None => None
-    Some(r) =>
-      r.init_with_center(
-        center,
-        radius=radius,
-        identifier=@Foundation.NSString::of(identifier),
-      )
-  }
+) -> CLCircularRegion {
+  CLCircularRegion::alloc().init_with_center(
+    center,
+    radius=radius,
+    identifier=@Foundation.NSString::of(identifier),
+  )
 }

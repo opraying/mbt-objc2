@@ -15,7 +15,7 @@ fn[T] need(value : T?, what : String) -> T {
 
 ///|
 fn num(n : Int64) -> @Foundation.NSNumber {
-  need(@Foundation.NSNumber::number_with_integer(n), "NSNumber")
+  @Foundation.NSNumber::number_with_integer(n)
 }
 
 ///|
@@ -31,17 +31,14 @@ test "IdentityLookup constants match ILMessageFilterAction.h / ILClassificationA
   assert_eq(@IdentityLookup.ILClassificationActionReportJunkAndBlockSender, 3L)
   assert_eq(@IdentityLookup.ILMessageFilterErrorRedundantNetworkDeferral, 5L)
   assert_eq(
-    need(@IdentityLookup.il_message_filter_error_domain(), "ILMessageFilterErrorDomain").to_str(),
+    need(@IdentityLookup.il_message_filter_error_domain(), "ILMessageFilterErrorDomain"),
     "com.apple.IdentityLookup.error.messagefilter",
   )
 }
 
 ///|
 test "ILMessageFilterQueryResponse action and subAction" {
-  let r = need(
-    @IdentityLookup.ILMessageFilterQueryResponse::new(),
-    "ILMessageFilterQueryResponse",
-  )
+  let r = @IdentityLookup.ILMessageFilterQueryResponse::new()
   assert_eq(r.action(), @IdentityLookup.ILMessageFilterActionNone)
   r.set_action(@IdentityLookup.ILMessageFilterActionTransaction)
   assert_eq(r.action(), @IdentityLookup.ILMessageFilterActionTransaction)
@@ -51,23 +48,17 @@ test "ILMessageFilterQueryResponse action and subAction" {
 
 ///|
 test "ILClassificationResponse action, userString, userInfo" {
-  let resp = need(
-    need(@IdentityLookup.ILClassificationResponse::alloc(), "alloc").init_with_classification_action(
+  let resp = @IdentityLookup.ILClassificationResponse::alloc().init_with_classification_action(
       @IdentityLookup.ILClassificationActionReportJunk,
-    ),
-    "initWithClassificationAction:",
-  )
+    )
   assert_eq(resp.action(), @IdentityLookup.ILClassificationActionReportJunk)
   assert_true(resp.user_string() is None)
   resp.set_user_string(Some(@Foundation.NSString::of("spam: lottery")))
-  assert_eq(need(resp.user_string(), "userString").to_str(), "spam: lottery")
-  let info = need(
-    @Foundation.NSDictionary::dictionary_with_object(
+  assert_eq(need(resp.user_string(), "userString"), "spam: lottery")
+  let info = @Foundation.NSDictionary::dictionary_with_object(
       num(7L).as_nsobject(),
       for_key=@Foundation.NSString::of("score").as_nsobject(),
-    ),
-    "NSDictionary",
-  )
+    )
   resp.set_user_info(Some(info))
   let back = need(resp.user_info(), "userInfo")
   assert_eq(back.count(), 1UL)
@@ -79,9 +70,7 @@ test "ILClassificationResponse action, userString, userInfo" {
 
 ///|
 test "ILMessageFilterCapabilitiesQueryResponse sub-actions" {
-  guard @IdentityLookup.ILMessageFilterCapabilitiesQueryResponse::new() is Some(caps) else {
-    abort("ILMessageFilterCapabilitiesQueryResponse")
-  }
+  let caps = @IdentityLookup.ILMessageFilterCapabilitiesQueryResponse::new()
   caps.set_transactional_sub_actions(
     @Foundation.NSArrayOf::from_array([
       num(@IdentityLookup.ILMessageFilterSubActionTransactionalFinance),
@@ -93,11 +82,11 @@ test "ILMessageFilterCapabilitiesQueryResponse sub-actions" {
       num(@IdentityLookup.ILMessageFilterSubActionPromotionalCoupons),
     ]),
   )
-  let tx = need(caps.transactional_sub_actions(), "transactionalSubActions")
+  let tx = caps.transactional_sub_actions()
   assert_eq(tx.count(), 2UL)
   let second = @Foundation.NSNumber::from_object(
     need(tx.object_at_index(1UL), "[1]").as_object(),
   )
   assert_eq(second.integer_value(), 10004L)
-  assert_eq(need(caps.promotional_sub_actions(), "promotionalSubActions").count(), 1UL)
+  assert_eq(caps.promotional_sub_actions().count(), 1UL)
 }

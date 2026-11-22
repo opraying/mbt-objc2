@@ -27,7 +27,7 @@ test "FPUIErrorDomain and FPUIExtensionErrorCode" {
   assert_eq(@FileProviderUI.FPUIExtensionErrorCodeUserCancelled, 0UL)
   assert_eq(@FileProviderUI.FPUIExtensionErrorCodeFailed, 1UL)
   assert_eq(
-    need(@FileProviderUI.fpui_error_domain(), "FPUIErrorDomain").to_str(),
+    need(@FileProviderUI.fpui_error_domain(), "FPUIErrorDomain"),
     "com.apple.FileProviderUI",
   )
 }
@@ -35,10 +35,7 @@ test "FPUIErrorDomain and FPUIExtensionErrorCode" {
 ///|
 test "FPUIActionExtensionViewController outside an extension" {
   let mtm = @Objc2Runtime.MainThreadMarker::assert_main()
-  let vc = need(
-    @FileProviderUI.FPUIActionExtensionViewController::new_on_main(mtm),
-    "FPUIActionExtensionViewController",
-  )
+  let vc = @FileProviderUI.FPUIActionExtensionViewController::new_on_main(mtm)
   let cls = need(
     @FileProviderUI.FPUIActionExtensionViewController::static_class(),
     "class",
@@ -48,7 +45,7 @@ test "FPUIActionExtensionViewController outside an extension" {
   assert_true(vc.extension_context() is None)
   let nsvc = vc.as_nsviewcontroller()
   nsvc.set_title(Some(@Foundation.NSString::of("Share")))
-  assert_eq(need(nsvc.title(), "title").to_str(), "Share")
+  assert_eq(need(nsvc.title(), "title"), "Share")
   nsvc.set_title(None)
   assert_true(nsvc.title() is None)
   // Default implementations are no-ops.

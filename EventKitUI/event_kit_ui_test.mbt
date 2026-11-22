@@ -47,11 +47,11 @@ test "EventKitUI classes resolve only where the framework ships" {
 test "EKEventViewController and EKEventEditViewController properties round-trip" {
   guard event_kit_ui_present() else { return }
   let mtm = @Objc2Runtime.MainThreadMarker::assert_main()
-  let store = need(@EventKit.EKEventStore::new(), "EKEventStore")
-  let event = need(@EventKit.EKEvent::event_with_event_store(store), "EKEvent")
+  let store = @EventKit.EKEventStore::new()
+  let event = @EventKit.EKEvent::event_with_event_store(store)
   event.as_ekcalendaritem().set_title("Standup")
 
-  let viewer = need(@EventKitUI.EKEventViewController::new_on_main(mtm), "EKEventViewController")
+  let viewer = @EventKitUI.EKEventViewController::new_on_main(mtm)
   assert_true(viewer.event() is None)
   viewer.set_event(event)
   assert_true(need(viewer.event(), "event").as_object() == event.as_object())
@@ -63,15 +63,12 @@ test "EKEventViewController and EKEventEditViewController properties round-trip"
   assert_true(viewer.allows_calendar_preview())
   assert_true(viewer.delegate() is None)
 
-  let editor = need(
-    @EventKitUI.EKEventEditViewController::new_on_main(mtm),
-    "EKEventEditViewController",
-  )
+  let editor = @EventKitUI.EKEventEditViewController::new_on_main(mtm)
   editor.set_event_store(store)
   assert_true(need(editor.event_store(), "eventStore").as_object() == store.as_object())
   editor.set_event(Some(event))
   assert_eq(
-    need(need(editor.event(), "event").as_ekcalendaritem().title(), "title").to_str(),
+    need(need(editor.event(), "event").as_ekcalendaritem().title(), "title"),
     "Standup",
   )
   assert_true(editor.edit_view_delegate() is None)
@@ -81,15 +78,12 @@ test "EKEventViewController and EKEventEditViewController properties round-trip"
 test "EKCalendarChooser selection style and buttons round-trip" {
   guard event_kit_ui_present() else { return }
   let mtm = @Objc2Runtime.MainThreadMarker::assert_main()
-  let store = need(@EventKit.EKEventStore::new(), "EKEventStore")
+  let store = @EventKit.EKEventStore::new()
   let chooser = @EventKitUI.EKCalendarChooser::from_object(
-    need(
-      need(@EventKitUI.EKCalendarChooser::alloc_on_main(mtm), "alloc").init_with_selection_style(
-        @EventKitUI.EKCalendarChooserSelectionStyleMultiple,
-        display_style=@EventKitUI.EKCalendarChooserDisplayWritableCalendarsOnly,
-        event_store=store,
-      ),
-      "initWithSelectionStyle:displayStyle:eventStore:",
+    @EventKitUI.EKCalendarChooser::alloc_on_main(mtm).init_with_selection_style(
+      @EventKitUI.EKCalendarChooserSelectionStyleMultiple,
+      display_style=@EventKitUI.EKCalendarChooserDisplayWritableCalendarsOnly,
+      event_store=store,
     ).as_object(),
   )
   assert_eq(chooser.selection_style(), @EventKitUI.EKCalendarChooserSelectionStyleMultiple)

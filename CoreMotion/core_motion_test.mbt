@@ -9,16 +9,8 @@
 // port-status: accepted
 
 ///|
-fn[T] need(value : T?, what : String) -> T {
-  match value {
-    Some(x) => x
-    None => abort(what)
-  }
-}
-
-///|
 test "CMMotionManager update intervals round-trip" {
-  let mgr = need(@CoreMotion.CMMotionManager::new(), "CMMotionManager")
+  let mgr = @CoreMotion.CMMotionManager::new()
   mgr.set_accelerometer_update_interval(0.25)
   mgr.set_gyro_update_interval(0.125)
   mgr.set_device_motion_update_interval(0.0625)
@@ -29,7 +21,7 @@ test "CMMotionManager update intervals round-trip" {
   assert_true(mgr.magnetometer_update_interval() > 0.0)
   assert_eq(mgr.device_motion_update_interval(), 0.0625)
   // A second manager keeps its own defaults.
-  let other = need(@CoreMotion.CMMotionManager::new(), "CMMotionManager 2")
+  let other = @CoreMotion.CMMotionManager::new()
   assert_true(other.accelerometer_update_interval() != 0.25)
   mgr.set_shows_device_movement_display(true)
   assert_true(mgr.shows_device_movement_display())
@@ -39,7 +31,7 @@ test "CMMotionManager update intervals round-trip" {
 
 ///|
 test "CMMotionManager is idle before any start*Updates" {
-  let mgr = need(@CoreMotion.CMMotionManager::new(), "CMMotionManager")
+  let mgr = @CoreMotion.CMMotionManager::new()
   assert_false(mgr.is_accelerometer_active())
   assert_false(mgr.is_gyro_active())
   assert_false(mgr.is_magnetometer_active())

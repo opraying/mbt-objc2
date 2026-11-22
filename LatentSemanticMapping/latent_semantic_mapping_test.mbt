@@ -18,7 +18,7 @@ fn[T] need(value : T?, what : String) -> T {
 fn text_of(
   map : @LatentSemanticMapping.LSMMap,
   words : Array[String],
-) -> @Objc2Runtime.CFRetained[@LatentSemanticMapping.LSMText] {
+) -> @Objc2Runtime.CFRetained[@LatentSemanticMapping.LSMText] raise {
   let text = need(
     @LatentSemanticMapping.lsm_text_create(@CoreFoundation.cf_null(), map),
     "LSMTextCreate",
@@ -28,7 +28,7 @@ fn text_of(
     guard @LatentSemanticMapping.lsm_text_add_word_status(text.raw(), cf.raw()) == 0 else {
       abort("LSMTextAddWord")
     }
-    cf.release_now()
+    cf.release()
   }
   text
 }
@@ -45,7 +45,7 @@ let cars : Array[String] = [
 
 ///|
 /// Returns (map, fruit category, car category), compiled.
-fn trained_map() -> (@Objc2Runtime.CFRetained[@LatentSemanticMapping.LSMMap], UInt, UInt) {
+fn trained_map() -> (@Objc2Runtime.CFRetained[@LatentSemanticMapping.LSMMap], UInt, UInt) raise {
   let map = need(
     @LatentSemanticMapping.lsm_map_create(@CoreFoundation.cf_null(), 0UL),
     "LSMMapCreate",
@@ -61,19 +61,19 @@ fn trained_map() -> (@Objc2Runtime.CFRetained[@LatentSemanticMapping.LSMMap], UI
     guard @LatentSemanticMapping.lsm_map_add_text_status(m, t1.raw(), c_fruit) == 0 else {
       abort("add fruit")
     }
-    t1.release_now()
+    t1.release()
     let t2 = text_of(m, cars)
     guard @LatentSemanticMapping.lsm_map_add_text_status(m, t2.raw(), c_cars) == 0 else {
       abort("add cars")
     }
-    t2.release_now()
+    t2.release()
   }
   guard @LatentSemanticMapping.lsm_map_compile_status(m) == 0 else { abort("compile") }
   (map, c_fruit, c_cars)
 }
 
 ///|
-fn best_category(m : @LatentSemanticMapping.LSMMap, words : Array[String]) -> (UInt, Double) {
+fn best_category(m : @LatentSemanticMapping.LSMMap, words : Array[String]) -> (UInt, Double) raise {
   let t = text_of(m, words)
   let r = need(
     @LatentSemanticMapping.lsm_result_create(
@@ -90,8 +90,8 @@ fn best_category(m : @LatentSemanticMapping.LSMMap, words : Array[String]) -> (U
   }
   let cat = @LatentSemanticMapping.lsm_result_get_category(r.raw(), 0L)
   let score = @LatentSemanticMapping.lsm_result_get_score(r.raw(), 0L)
-  r.release_now()
-  t.release_now()
+  r.release()
+  t.release()
   (cat, score)
 }
 
@@ -128,7 +128,7 @@ test "train, compile, and classify" {
   assert_true(score1 > 0.5 && score1 <= 1.0)
   let (cat2, _) = best_category(m, ["brake", "tire", "road"])
   assert_eq(cat2, c_cars)
-  map.release_now()
+  map.release()
 }
 
 ///|
@@ -140,7 +140,7 @@ test "write map to file and reload" {
     "CFURL",
   )
   @LatentSemanticMapping.lsm_map_write_to_url(map.raw(), url.raw(), 0UL)
-  map.release_now()
+  map.release()
   let loaded = need(
     @LatentSemanticMapping.lsm_map_create_from_url(
       @CoreFoundation.cf_null(),
@@ -154,7 +154,7 @@ test "write map to file and reload" {
   assert_eq(cat1, c_fruit)
   let (cat2, _) = best_category(loaded.raw(), ["engine", "fuel"])
   assert_eq(cat2, c_cars)
-  loaded.release_now()
+  loaded.release()
 }
 
 ///|
@@ -172,6 +172,6 @@ test "LSM error values and flags" {
     @LatentSemanticMapping.lsm_map_add_text_status(map.raw(), t.raw(), 99),
     @LatentSemanticMapping.kLSMMapOutOfState,
   )
-  t.release_now()
-  map.release_now()
+  t.release()
+  map.release()
 }

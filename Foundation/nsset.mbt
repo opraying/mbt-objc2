@@ -14,12 +14,9 @@ pub fn NSSet::is_empty(self : NSSet) -> Bool {
 }
 
 ///|
-/// New set holding `objs` (duplicates by `isEqual:` collapse). `None` only if allocation fails.
-pub fn NSSet::from_objects(objs : Array[NSObject]) -> NSSet? {
-  match NSMutableSet::from_objects(objs) {
-    None => None
-    Some(s) => Some(s.as_nsset())
-  }
+/// New set holding `objs` (duplicates by `isEqual:` collapse).
+pub fn NSSet::from_objects(objs : Array[NSObject]) -> NSSet {
+  NSMutableSet::from_objects(objs).as_nsset()
 }
 
 ///|
@@ -30,17 +27,13 @@ pub fn NSSet::iter(self : NSSet) -> Iter[NSObject] {
 }
 
 ///|
-/// New mutable set holding `objs` (duplicates by `isEqual:` collapse). `None` only if allocation fails.
-pub fn NSMutableSet::from_objects(objs : Array[NSObject]) -> NSMutableSet? {
-  match NSMutableSet::set() {
-    None => None
-    Some(s) => {
-      for o in objs {
-        s.add_object(o)
-      }
-      Some(s)
-    }
+/// New mutable set holding `objs` (duplicates by `isEqual:` collapse).
+pub fn NSMutableSet::from_objects(objs : Array[NSObject]) -> NSMutableSet {
+  let s = NSMutableSet::set()
+  for o in objs {
+    s.add_object(o)
   }
+  s
 }
 
 ///|
@@ -111,10 +104,7 @@ pub extend NSSetOf with Show::{output, to_string}
 ///|
 /// Create an empty `NSSetOf[T]`.
 pub fn[T] NSSetOf::empty() -> NSSetOf[T] {
-  match NSSet::set() {
-    Some(s) => { raw: s }
-    None => abort("NSSet::set returned nil")
-  }
+  { raw: NSSet::set() }
 }
 
 ///|
@@ -123,10 +113,7 @@ pub fn[T : @Objc2Runtime.ObjCObject] NSSetOf::from_array(
   items : Array[T],
 ) -> NSSetOf[T] {
   let arr = NSArrayOf::from_array(items)
-  match NSSet::set_with_array(arr.as_nsarray()) {
-    Some(s) => { raw: s }
-    None => abort("NSSet::set_with_array returned nil")
-  }
+  { raw: NSSet::set_with_array(arr.as_nsarray()) }
 }
 
 ///|
@@ -155,10 +142,7 @@ pub fn[T : @Objc2Runtime.ObjCObject] NSSetOf::contains(
 pub fn[T : @Objc2Runtime.ObjCObject] NSSetOf::to_array(
   self : NSSetOf[T],
 ) -> Array[T] {
-  match self.raw.all_objects() {
-    None => []
-    Some(arr) => NSArrayOf::from_nsarray(arr.as_nsarray()).to_array()
-  }
+  NSArrayOf::from_nsarray(self.raw.all_objects().as_nsarray()).to_array()
 }
 
 ///|
@@ -311,10 +295,7 @@ pub extend NSMutableSetOf with Show::{output, to_string}
 ///|
 /// Create a new empty `NSMutableSetOf[T]`.
 pub fn[T] NSMutableSetOf::new() -> NSMutableSetOf[T] {
-  match NSMutableSet::set() {
-    Some(s) => { raw: s }
-    None => abort("NSMutableSet::set returned nil")
-  }
+  { raw: NSMutableSet::set() }
 }
 
 ///|

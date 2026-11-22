@@ -32,16 +32,10 @@ test "BEAudioSession wraps AVAudioSession (iOS; absent on macOS)" {
     }
     Some(cls) => {
       assert_true(@BrowserEngineCore.BEAudioSession::class() == cls)
-      let av = need(
-        @AVFAudio.AVAudioSession::shared_instance(),
-        "AVAudioSession.sharedInstance",
-      )
-      let session = need(
-        need(@BrowserEngineCore.BEAudioSession::alloc(), "alloc").init_with_audio_session(
+      let av = @AVFAudio.AVAudioSession::shared_instance()
+      let session = @BrowserEngineCore.BEAudioSession::alloc().init_with_audio_session(
           av,
-        ),
-        "initWithAudioSession:",
-      )
+        )
       assert_true(session.as_nsobject().is_kind_of_class(cls))
       // availableOutputs is an NSArray of AVAudioSessionPortDescription.
       let outputs = need(session.available_outputs(), "availableOutputs")

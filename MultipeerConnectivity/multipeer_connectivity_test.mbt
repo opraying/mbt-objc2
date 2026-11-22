@@ -21,11 +21,8 @@ fn ns(s : String) -> @Foundation.NSString {
 
 ///|
 fn peer(name : String) -> @MultipeerConnectivity.MCPeerID {
-  need(
-    need(@MultipeerConnectivity.MCPeerID::alloc(), "alloc").init_with_display_name(
-      ns(name),
-    ),
-    "initWithDisplayName:",
+  @MultipeerConnectivity.MCPeerID::alloc().init_with_display_name(
+    ns(name),
   )
 }
 
@@ -37,13 +34,13 @@ test "MultipeerConnectivity constants" {
   assert_eq(@MultipeerConnectivity.MCErrorNotConnected, 1L)
   assert_eq(@MultipeerConnectivity.MCSessionStateConnected, 2L)
   assert_eq(@MultipeerConnectivity.MCSessionSendDataUnreliable, 1L)
-  assert_eq(need(@MultipeerConnectivity.mc_error_domain(), "MCErrorDomain").to_str(), "MCSession")
+  assert_eq(@MultipeerConnectivity.mc_error_domain(), Some("MCSession"))
 }
 
 ///|
 test "MCPeerID display name and NSSecureCoding round-trip" {
   let alice = peer("Alice")
-  assert_eq(need(alice.display_name(), "displayName").to_str(), "Alice")
+  assert_eq(alice.display_name(), "Alice")
   // Two peers with the same name are still distinct identities.
   assert_false(alice.as_nsobject().is_equal(peer("Alice").as_nsobject()))
   let data = @Foundation.NSKeyedArchiver::archived_data_with_root_object_requiring_secure_coding(
@@ -57,26 +54,23 @@ test "MCPeerID display name and NSSecureCoding round-trip" {
       from_data=data,
     ).as_object(),
   )
-  assert_eq(need(back.display_name(), "displayName").to_str(), "Alice")
+  assert_eq(back.display_name(), "Alice")
   assert_true(back.as_nsobject().is_equal(alice.as_nsobject()))
 }
 
 ///|
 test "MCSession configuration and sendData without connection" {
   let me = peer("Me")
-  let session = need(
-    need(@MultipeerConnectivity.MCSession::alloc(), "alloc").init_with_peer_security_identity(
-      me,
-      None,
-      encryption_preference=@MultipeerConnectivity.MCEncryptionRequired,
-    ),
-    "MCSession",
+  let session = @MultipeerConnectivity.MCSession::alloc().init_with_peer_security_identity(
+    me,
+    None,
+    encryption_preference=@MultipeerConnectivity.MCEncryptionRequired,
   )
-  assert_eq(need(need(session.my_peer_id(), "myPeerID").display_name(), "name").to_str(), "Me")
+  assert_eq(session.my_peer_id().display_name(), "Me")
   assert_eq(session.encryption_preference(), @MultipeerConnectivity.MCEncryptionRequired)
-  assert_eq(need(session.connected_peers(), "connectedPeers").count(), 0UL)
+  assert_eq(session.connected_peers().count(), 0UL)
   assert_true(session.security_identity() is None)
-  let payload = need(@Foundation.NSData::from_bytes(b"hi"), "NSData")
+  let payload = @Foundation.NSData::from_bytes(b"hi")
   try
     session.send_data(
       payload,
@@ -98,24 +92,18 @@ test "MCSession configuration and sendData without connection" {
 test "MCNearbyServiceAdvertiser / Browser configuration (not started)" {
   let me = peer("Host")
   let info = @Foundation.NSDictionaryOf::from_pairs([(ns("k"), ns("v"))])
-  let adv = need(
-    need(@MultipeerConnectivity.MCNearbyServiceAdvertiser::alloc(), "alloc").init_with_peer(
-      me,
-      discovery_info=Some(info),
-      service_type=ns("objc2-test"),
-    ),
-    "advertiser",
+  let adv = @MultipeerConnectivity.MCNearbyServiceAdvertiser::alloc().init_with_peer(
+    me,
+    discovery_info=Some(info),
+    service_type=ns("objc2-test"),
   )
-  assert_eq(need(adv.service_type(), "serviceType").to_str(), "objc2-test")
+  assert_eq(adv.service_type(), "objc2-test")
   assert_eq(need(adv.discovery_info(), "discoveryInfo").count(), 1UL)
-  assert_true(need(adv.my_peer_id(), "myPeerID").as_object() == me.as_object())
-  let browser = need(
-    need(@MultipeerConnectivity.MCNearbyServiceBrowser::alloc(), "alloc").init_with_peer(
-      me,
-      service_type=ns("objc2-test"),
-    ),
-    "browser",
+  assert_true(adv.my_peer_id().as_object() == me.as_object())
+  let browser = @MultipeerConnectivity.MCNearbyServiceBrowser::alloc().init_with_peer(
+    me,
+    service_type=ns("objc2-test"),
   )
-  assert_eq(need(browser.service_type(), "serviceType").to_str(), "objc2-test")
+  assert_eq(browser.service_type(), "objc2-test")
   assert_true(browser.delegate() is None)
 }

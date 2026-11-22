@@ -16,31 +16,28 @@ fn[T] need(value : T?, what : String) -> T {
 
 ///|
 test "MXMetricManager shared" {
-  let mgr = need(@MetricKit.MXMetricManager::shared_manager(), "sharedManager")
+  let mgr = @MetricKit.MXMetricManager::shared_manager()
   match @MetricKit.MXMetricManager::description() {
     None => abort("description")
-    Some(s) => assert_true(s.length() > 0UL)
+    Some(s) => assert_true(s.length() > 0)
   }
   // A test binary has received no daily payloads.
-  assert_eq(need(mgr.past_payloads(), "pastPayloads").len(), 0)
-  assert_eq(need(mgr.past_diagnostic_payloads(), "pastDiagnosticPayloads").len(), 0)
-  let again = need(@MetricKit.MXMetricManager::shared_manager(), "sharedManager")
+  assert_eq(mgr.past_payloads().len(), 0)
+  assert_eq(mgr.past_diagnostic_payloads().len(), 0)
+  let again = @MetricKit.MXMetricManager::shared_manager()
   assert_true(again.as_nsobject().is_equal(mgr.as_nsobject()))
 }
 
 ///|
 test "MXUnitSignalBars and MXUnitAveragePixelLuminance as NSDimension" {
-  let bars = need(@MetricKit.MXUnitSignalBars::bars(), "bars")
-  assert_eq(need(bars.as_nsdimension().as_nsunit().symbol(), "symbol").to_str(), "bars")
-  let apl = need(@MetricKit.MXUnitAveragePixelLuminance::apl(), "apl")
-  assert_eq(need(apl.as_nsdimension().as_nsunit().symbol(), "symbol").to_str(), "apl")
-  let m = need(
-    need(@Foundation.NSMeasurement::alloc(), "alloc").init_with_double_value(
+  let bars = @MetricKit.MXUnitSignalBars::bars()
+  assert_eq(bars.as_nsdimension().as_nsunit().symbol(), "bars")
+  let apl = @MetricKit.MXUnitAveragePixelLuminance::apl()
+  assert_eq(apl.as_nsdimension().as_nsunit().symbol(), "apl")
+  let m = @Foundation.NSMeasurement::alloc().init_with_double_value(
       3.0,
       unit=@Foundation.NSUnit::from_object(bars.as_nsdimension().as_nsunit().as_object()),
-    ),
-    "NSMeasurement",
-  )
+    )
   assert_eq(m.double_value(), 3.0)
   assert_true(m.can_be_converted_to_unit(bars.as_nsdimension().as_nsunit()))
   assert_false(m.can_be_converted_to_unit(apl.as_nsdimension().as_nsunit()))
@@ -48,7 +45,7 @@ test "MXUnitSignalBars and MXUnitAveragePixelLuminance as NSDimension" {
 
 ///|
 test "launch-task class methods report MXErrorDomain errors" {
-  let domain = need(@MetricKit.mx_error_domain(), "MXErrorDomain").to_str()
+  let domain = need(@MetricKit.mx_error_domain(), "MXErrorDomain")
   let id = @Foundation.NSString::of("objc2.metrickit.never-started").as_nsobject()
   // Finishing a task that was never extended is an error.
   try @MetricKit.MXMetricManager::finish_extended_launch_measurement_for_task_id(@Foundation.NSString::from_object(id.as_object())) catch {
@@ -80,7 +77,7 @@ test "launch-task class methods report MXErrorDomain errors" {
 
 ///|
 test "MetricKit error codes match MXError.h" {
-  assert_eq(need(@MetricKit.mx_error_domain(), "domain").to_str(), "MXErrorDomain")
+  assert_eq(need(@MetricKit.mx_error_domain(), "domain"), "MXErrorDomain")
   assert_eq(@MetricKit.MXErrorLaunchTaskInvalidID, 0L)
   assert_eq(@MetricKit.MXErrorLaunchTaskMaxCount, 1L)
   assert_eq(@MetricKit.MXErrorLaunchTaskPastDeadline, 2L)

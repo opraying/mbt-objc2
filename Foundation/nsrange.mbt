@@ -3,7 +3,7 @@
 
 ///|
 /// Boxes `r` (`valueWithRange:`).
-pub fn NSValue::from_range(r : NSRange) -> NSValue? {
+pub fn NSValue::from_range(r : NSRange) -> NSValue {
   NSValue::value_with_range(r)
 }
 

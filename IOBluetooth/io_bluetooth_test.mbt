@@ -58,7 +58,7 @@ test "IOBluetoothSDPUUID widening to 128 bits keeps equality" {
 test "IOBluetoothSDPDataElement typed values" {
   let num = need(
     @IOBluetooth.IOBluetoothSDPDataElement::with_element_value(
-      need(@Foundation.NSNumber::new_i64(42L), "42").as_nsobject(),
+      @Foundation.NSNumber::new_i64(42L).as_nsobject(),
     ),
     "number element",
   )
@@ -73,7 +73,7 @@ test "IOBluetoothSDPDataElement typed values" {
     "string element",
   )
   assert_eq(str.get_type_descriptor().reinterpret_as_uint(), @IOBluetooth.kBluetoothSDPDataElementTypeString)
-  assert_eq(need(str.get_string_value(), "stringValue").to_str(), "Serial Port")
+  assert_eq(need(str.get_string_value(), "stringValue"), "Serial Port")
 
   let uuid = need(@IOBluetooth.IOBluetoothSDPUUID::uuid16(0x1101), "uuid")
   let uel = need(

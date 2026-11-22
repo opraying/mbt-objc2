@@ -92,7 +92,7 @@ test "AudioDeviceGetPropertyInfo on kAudioObjectUnknown fails" {
     e => Some(e)
   }
   match raised {
-    Some(StatusError(OSStatus, c)) => {
+    Some(@Objc2Runtime.StatusError(@Objc2Runtime.OSStatus, c)) => {
       assert_eq(c, status)
       inspect(raised.unwrap().to_string().has_prefix("OSStatus \{status}"), content="true")
     }

@@ -25,10 +25,7 @@ fn fourcc(s : String) -> UInt {
 
 ///|
 test "SCStreamConfiguration video settings round-trip" {
-  let cfg = need(
-    @ScreenCaptureKit.SCStreamConfiguration::new(),
-    "SCStreamConfiguration",
-  )
+  let cfg = @ScreenCaptureKit.SCStreamConfiguration::new()
   cfg.set_width(1280UL)
   cfg.set_height(720UL)
   assert_eq(cfg.width(), 1280UL)
@@ -56,15 +53,12 @@ test "SCStreamConfiguration video settings round-trip" {
   cfg.set_capture_resolution(@ScreenCaptureKit.SCCaptureResolutionBest)
   assert_eq(cfg.capture_resolution(), 1L)
   cfg.set_stream_name(Some(@Foundation.NSString::of("moonbit-capture")))
-  assert_eq(need(cfg.stream_name(), "stream_name").to_str(), "moonbit-capture")
+  assert_eq(need(cfg.stream_name(), "stream_name"), "moonbit-capture")
 }
 
 ///|
 test "SCStreamConfiguration audio settings and HDR preset" {
-  let cfg = need(
-    @ScreenCaptureKit.SCStreamConfiguration::new(),
-    "SCStreamConfiguration",
-  )
+  let cfg = @ScreenCaptureKit.SCStreamConfiguration::new()
   assert_false(cfg.captures_audio())
   cfg.set_captures_audio(true)
   cfg.set_sample_rate(48000L)
@@ -75,11 +69,8 @@ test "SCStreamConfiguration audio settings and HDR preset" {
   assert_eq(cfg.channel_count(), 2L)
   assert_true(cfg.excludes_current_process_audio())
 
-  let hdr = need(
-    @ScreenCaptureKit.SCStreamConfiguration::stream_configuration_with_preset(
-      @ScreenCaptureKit.SCStreamConfigurationPresetCaptureHDRStreamLocalDisplay,
-    ),
-    "streamConfigurationWithPreset:",
+  let hdr = @ScreenCaptureKit.SCStreamConfiguration::stream_configuration_with_preset(
+    @ScreenCaptureKit.SCStreamConfigurationPresetCaptureHDRStreamLocalDisplay,
   )
   assert_eq(
     hdr.capture_dynamic_range(),
@@ -90,10 +81,7 @@ test "SCStreamConfiguration audio settings and HDR preset" {
 
 ///|
 test "SCContentSharingPickerConfiguration and SCScreenshotConfiguration" {
-  let picker = need(
-    @ScreenCaptureKit.SCContentSharingPickerConfiguration::new(),
-    "SCContentSharingPickerConfiguration",
-  )
+  let picker = @ScreenCaptureKit.SCContentSharingPickerConfiguration::new()
   let modes = @ScreenCaptureKit.SCContentSharingPickerMode::single_window() |
     @ScreenCaptureKit.SCContentSharingPickerMode::single_display()
   picker.set_allowed_picker_modes(modes)
@@ -101,17 +89,14 @@ test "SCContentSharingPickerConfiguration and SCScreenshotConfiguration" {
   picker.set_excluded_bundle_ids(
     @Foundation.NSArrayOf::from_array([@Foundation.NSString::of("com.example.secret")]),
   )
-  assert_eq(need(picker.excluded_bundle_ids(), "excluded").count(), 1UL)
+  assert_eq(picker.excluded_bundle_ids().count(), 1UL)
   picker.set_allows_changing_selected_content(false)
   assert_false(picker.allows_changing_selected_content())
 
   match @ScreenCaptureKit.SCScreenshotConfiguration::static_class() {
     None => () // macOS < 26
     Some(_) => {
-      let shot = need(
-        @ScreenCaptureKit.SCScreenshotConfiguration::new(),
-        "SCScreenshotConfiguration",
-      )
+      let shot = @ScreenCaptureKit.SCScreenshotConfiguration::new()
       shot.set_width(320L)
       shot.set_height(200L)
       let shot_rect = @CoreFoundation.CGRect::new(0.0, 0.0, 320.0, 200.0)
@@ -121,7 +106,7 @@ test "SCContentSharingPickerConfiguration and SCScreenshotConfiguration" {
       assert_eq(shot.height(), 200L)
       assert_eq(shot.source_rect(), shot_rect)
       assert_eq(shot.dynamic_range(), 2L)
-      assert_true(need(@ScreenCaptureKit.SCScreenshotConfiguration::supported_content_types(), "types").count() > 0UL)
+      assert_true(@ScreenCaptureKit.SCScreenshotConfiguration::supported_content_types().count() > 0UL)
     }
   }
 }
@@ -129,10 +114,10 @@ test "SCContentSharingPickerConfiguration and SCScreenshotConfiguration" {
 ///|
 test "ScreenCaptureKit constants" {
   assert_eq(
-    need(@ScreenCaptureKit.sc_stream_error_domain(), "SCStreamErrorDomain").to_str(),
+    need(@ScreenCaptureKit.sc_stream_error_domain(), "SCStreamErrorDomain"),
     "com.apple.ScreenCaptureKit.SCStreamErrorDomain",
   )
-  assert_true(need(@ScreenCaptureKit.sc_stream_frame_info_status(), "status").length() > 0UL)
+  assert_true(need(@ScreenCaptureKit.sc_stream_frame_info_status(), "status").length() > 0)
   assert_eq(@ScreenCaptureKit.SCStreamErrorUserDeclined, -3801L)
   assert_eq(@ScreenCaptureKit.SCStreamErrorMissingBackgroundMode, -3824L)
   assert_eq(@ScreenCaptureKit.SCStreamOutputTypeMicrophone, 2L)

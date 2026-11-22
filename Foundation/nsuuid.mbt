@@ -3,7 +3,7 @@
 
 ///|
 /// Generate a new random v4 `NSUUID` (`+[NSUUID new]`).
-pub fn NSUUID::random() -> NSUUID? {
+pub fn NSUUID::random() -> NSUUID {
   NSUUID::new()
 }
 
@@ -11,19 +11,13 @@ pub fn NSUUID::random() -> NSUUID? {
 /// Parse an `NSUUID` from a canonical 36-character UUID string (`initWithUUIDString:`).
 /// Returns `None` if `s` is not a valid UUID string.
 pub fn NSUUID::from_string(s : String) -> NSUUID? {
-  match NSUUID::alloc() {
-    None => None
-    Some(u) => u.init_with_uuid_string(s)
-  }
+  NSUUID::alloc().init_with_uuid_string(s)
 }
 
 ///|
 /// Return the canonical 36-character uppercase UUID string (`-[NSUUID UUIDString]`).
 pub fn NSUUID::to_str(self : NSUUID) -> String {
-  match self.uuid_string() {
-    Some(s) => s.to_str()
-    None => ""
-  }
+  self.uuid_string()
 }
 
 ///|
@@ -39,10 +33,7 @@ pub fn NSUUID::from_bytes(bytes : Bytes) -> NSUUID? {
   if bytes.length() < 16 {
     None
   } else {
-    match NSUUID::alloc() {
-      None => None
-      Some(u) => u.init_with_uuid_bytes(bytes)
-    }
+    Some(NSUUID::alloc().init_with_uuid_bytes(bytes))
   }
 }
 

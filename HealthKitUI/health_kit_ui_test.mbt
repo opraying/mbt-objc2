@@ -25,10 +25,7 @@ test "HKActivityRingView activitySummary round-trip (iOS)" {
     }
   }
   let mtm = need(@Objc2Runtime.MainThreadMarker::obtain(), "main thread")
-  let ring = need(
-    @HealthKitUI.HKActivityRingView::new_on_main(mtm),
-    "HKActivityRingView",
-  )
+  let ring = @HealthKitUI.HKActivityRingView::new_on_main(mtm)
   assert_true(ring.as_uiview().as_nsobject().is_kind_of_class(cls))
   assert_true(
     ring.as_uiview().as_nsobject().is_kind_of_class(
@@ -37,7 +34,7 @@ test "HKActivityRingView activitySummary round-trip (iOS)" {
   )
   assert_true(ring.activity_summary() is None)
 
-  let summary = need(@HealthKit.HKActivitySummary::new(), "HKActivitySummary")
+  let summary = @HealthKit.HKActivitySummary::new()
   summary.set_paused(true)
   // HKActivityMoveModeAppleMoveTime == 2
   summary.set_activity_move_mode(2L)

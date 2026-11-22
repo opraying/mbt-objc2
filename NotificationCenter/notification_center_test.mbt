@@ -25,13 +25,10 @@ test "NCWidgetController" {
   guard @NotificationCenter.NCWidgetController::static_class() is Some(_) else {
     return
   }
-  let ctl = need(
-    @NotificationCenter.NCWidgetController::widget_controller(),
-    "widgetController",
-  )
+  let ctl = @NotificationCenter.NCWidgetController::widget_controller()
   match @NotificationCenter.NCWidgetController::description() {
     None => abort("description")
-    Some(s) => assert_eq(s.to_str(), "NCWidgetController")
+    Some(s) => assert_eq(s, "NCWidgetController")
   }
   assert_true(
     ctl
@@ -47,19 +44,16 @@ test "NCWidgetSearchViewController properties" {
     return
   }
   guard @Objc2Runtime.MainThreadMarker::obtain() is Some(mtm) else { return }
-  let vc = need(
-    @NotificationCenter.NCWidgetSearchViewController::new_on_main(mtm),
-    "NCWidgetSearchViewController",
-  )
+  let vc = @NotificationCenter.NCWidgetSearchViewController::new_on_main(mtm)
   vc.set_search_description(Some(ns("Find a city")))
   vc.set_search_results_placeholder_string(Some(ns("No cities")))
   vc.set_search_result_key_path(Some(ns("name")))
-  assert_eq(need(vc.search_description(), "searchDescription").to_str(), "Find a city")
+  assert_eq(need(vc.search_description(), "searchDescription"), "Find a city")
   assert_eq(
-    need(vc.search_results_placeholder_string(), "placeholder").to_str(),
+    need(vc.search_results_placeholder_string(), "placeholder"),
     "No cities",
   )
-  assert_eq(need(vc.search_result_key_path(), "keyPath").to_str(), "name")
+  assert_eq(need(vc.search_result_key_path(), "keyPath"), "name")
   // searchResults is forwarded into the (unloaded) table view, so it is
   // not read back here.
 }
@@ -71,10 +65,7 @@ test "NCWidgetListViewController properties" {
     return
   }
   guard @Objc2Runtime.MainThreadMarker::obtain() is Some(mtm) else { return }
-  let vc = need(
-    @NotificationCenter.NCWidgetListViewController::new_on_main(mtm),
-    "NCWidgetListViewController",
-  )
+  let vc = @NotificationCenter.NCWidgetListViewController::new_on_main(mtm)
   vc.set_minimum_visible_row_count(3UL)
   assert_eq(vc.minimum_visible_row_count(), 3UL)
   vc.set_has_divider_lines(false)
@@ -82,7 +73,7 @@ test "NCWidgetListViewController properties" {
   vc.set_shows_add_button_when_editing(true)
   assert_true(vc.shows_add_button_when_editing())
   vc.set_contents(@Foundation.NSArray::of([ns("a"), ns("b"), ns("c")]))
-  assert_eq(need(vc.contents(), "contents").count(), 3UL)
+  assert_eq(vc.contents().count(), 3UL)
 }
 
 ///|

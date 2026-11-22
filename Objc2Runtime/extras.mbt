@@ -222,6 +222,34 @@ pub struct WeakRef[T] {
 }
 
 ///|
+/// Handle to a registered callback or action; `cancel()` detaches it (idempotent).
+pub struct Subscription {
+  priv cancel_fn : () -> Unit
+  priv active : Ref[Bool]
+}
+
+///|
+/// Create a subscription with the given `cancel` cleanup closure.
+pub fn Subscription::new(cancel : () -> Unit) -> Subscription {
+  { cancel_fn: cancel, active: Ref(true) }
+}
+
+///|
+/// Detach the underlying callback or action. Safe to call multiple times.
+pub fn Subscription::cancel(self : Subscription) -> Unit {
+  if self.active.val {
+    self.active.val = false
+    (self.cancel_fn)()
+  }
+}
+
+///|
+/// `true` until `cancel()` has been called.
+pub fn Subscription::is_active(self : Subscription) -> Bool {
+  self.active.val
+}
+
+///|
 /// Create a zeroing weak reference to `obj`.
 pub fn[T : ObjCObject] WeakRef::new(obj : T) -> WeakRef[T] {
   { box: objc2_weak_new(obj.as_object()) }
@@ -359,7 +387,7 @@ extern "C" fn objc2_c_argv_free(argv : Ptr, count : Int32) -> Unit = "objc2_c_ar
 ///|
 /// Build a NUL-terminated `char *argv[]` table from `args`, pass `(argc, argv)`
 /// to `f`, and free the C allocation when `f` returns.
-pub fn[R] with_c_argv(args : Array[String], f : (Int, Ptr) -> R) -> R {
+pub fn[R] with_c_argv(args : Array[String], f : (Int, Ptr) -> R raise?) -> R raise? {
   let n = args.length()
   let cstrs = FixedArray::makei(n, fn(i) { cstring(args[i]) })
   let argv = objc2_c_argv_alloc(cstrs, n)

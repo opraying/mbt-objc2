@@ -47,17 +47,14 @@ test "CarPlay enum constants match the SDK headers" {
 ///|
 test "CPListItem properties round-trip" {
   guard on_carplay() else { return }
-  let item = need(
-    need(@CarPlay.CPListItem::alloc(), "alloc").init_with_text(
-      text=ns("Track 1"),
-      detail_text=ns("Artist"),
-    ),
-    "initWithText:detailText:",
+  let item = @CarPlay.CPListItem::alloc().init_with_text(
+    text=ns("Track 1"),
+    detail_text=ns("Artist"),
   )
-  assert_eq(need(item.text(), "text").to_str(), "Track 1")
-  assert_eq(need(item.detail_text(), "detailText").to_str(), "Artist")
+  assert_eq(need(item.text(), "text"), "Track 1")
+  assert_eq(need(item.detail_text(), "detailText"), "Artist")
   item.set_text(ns("Track 2"))
-  assert_eq(need(item.text(), "text").to_str(), "Track 2")
+  assert_eq(need(item.text(), "text"), "Track 2")
   item.set_detail_text(None)
   assert_true(item.detail_text() is None)
   item.set_playing(true)
@@ -80,50 +77,34 @@ test "CPListItem properties round-trip" {
     @Objc2Runtime.cast(need(item.user_info(), "userInfo")),
     "cast",
   )
-  assert_eq(info.to_str(), "payload")
+  assert_eq(info.to_string(), "payload")
 }
 
 ///|
 test "CPListSection and CPListTemplate structure" {
   guard on_carplay() else { return }
-  let a = need(
-    need(@CarPlay.CPListItem::alloc(), "alloc").init_with_text(
-      text=ns("A"),
-    ),
-    "item A",
+  let a = @CarPlay.CPListItem::alloc().init_with_text(text=ns("A"))
+  let b = @CarPlay.CPListItem::alloc().init_with_text(text=ns("B"))
+  let section = @CarPlay.CPListSection::alloc().init_with_items_header(
+    @Foundation.NSArrayOf::from_array([a.as_cpselectablelistitem().as_cplisttemplateitem(), b.as_cpselectablelistitem().as_cplisttemplateitem()]),
+    header=ns("Header"),
+    section_index_title=ns("H"),
   )
-  let b = need(
-    need(@CarPlay.CPListItem::alloc(), "alloc").init_with_text(
-      text=ns("B"),
-    ),
-    "item B",
-  )
-  let section = need(
-    need(@CarPlay.CPListSection::alloc(), "alloc").init_with_items_header(
-      @Foundation.NSArrayOf::from_array([a.as_cpselectablelistitem().as_cplisttemplateitem(), b.as_cpselectablelistitem().as_cplisttemplateitem()]),
-      header=ns("Header"),
-      section_index_title=ns("H"),
-    ),
-    "CPListSection",
-  )
-  assert_eq(need(section.header(), "header").to_str(), "Header")
-  assert_eq(need(section.section_index_title(), "indexTitle").to_str(), "H")
-  assert_eq(need(section.items(), "items").count(), 2UL)
+  assert_eq(need(section.header(), "header"), "Header")
+  assert_eq(need(section.section_index_title(), "indexTitle"), "H")
+  assert_eq(section.items().count(), 2UL)
   assert_eq(section.index_of_item(@CarPlay.CPListTemplateItem::from_object(b.as_object())), 1UL)
   let first : @CarPlay.CPListItem = need(
-    @Objc2Runtime.cast(need(section.item_at_index(0UL), "itemAtIndex")),
+    @Objc2Runtime.cast(section.item_at_index(0UL)),
     "cast CPListItem",
   )
-  assert_eq(need(first.text(), "text").to_str(), "A")
+  assert_eq(need(first.text(), "text"), "A")
 
-  let template = need(
-    need(@CarPlay.CPListTemplate::alloc(), "alloc").init_with_title(
-      Some(ns("Library")),
-      sections=@Foundation.NSArrayOf::from_array([section]),
-    ),
-    "CPListTemplate",
+  let template = @CarPlay.CPListTemplate::alloc().init_with_title(
+    Some(ns("Library")),
+    sections=@Foundation.NSArrayOf::from_array([section]),
   )
-  assert_eq(need(template.title(), "title").to_str(), "Library")
+  assert_eq(need(template.title(), "title"), "Library")
   assert_eq(template.section_count(), 1UL)
   assert_eq(template.item_count(), 2UL)
   let path = need(template.index_path_for_item(@CarPlay.CPListTemplateItem::from_object(b.as_object())), "indexPath")
@@ -137,52 +118,40 @@ test "CPListSection and CPListTemplate structure" {
 ///|
 test "CPInformationItem, CPTextButton, CPBarButton, CPAlertAction" {
   guard on_carplay() else { return }
-  let info = need(
-    need(@CarPlay.CPInformationItem::alloc(), "alloc").init_with_title(
-      title=ns("Speed"),
-      detail=ns("88 mph"),
-    ),
-    "CPInformationItem",
+  let info = @CarPlay.CPInformationItem::alloc().init_with_title(
+    title=ns("Speed"),
+    detail=ns("88 mph"),
   )
-  assert_eq(need(info.title(), "title").to_str(), "Speed")
-  assert_eq(need(info.detail(), "detail").to_str(), "88 mph")
+  assert_eq(need(info.title(), "title"), "Speed")
+  assert_eq(need(info.detail(), "detail"), "88 mph")
 
   let noop = need(@Objc2Runtime.block_id(fn(_) { () }), "block")
-  let text_button = need(
-    need(@CarPlay.CPTextButton::alloc(), "alloc").init_with_title_raw(
-      ns("Go"),
-      text_style=@CarPlay.CPTextButtonStyleConfirm,
-      handler=noop,
-    ),
-    "CPTextButton",
+  let text_button = @CarPlay.CPTextButton::alloc().init_with_title_raw(
+    ns("Go"),
+    text_style=@CarPlay.CPTextButtonStyleConfirm,
+    handler=noop,
   )
-  assert_eq(need(text_button.title(), "title").to_str(), "Go")
+  assert_eq(text_button.title(), "Go")
   assert_eq(text_button.text_style(), @CarPlay.CPTextButtonStyleConfirm)
   text_button.set_text_style(@CarPlay.CPTextButtonStyleCancel)
   assert_eq(text_button.text_style(), @CarPlay.CPTextButtonStyleCancel)
 
-  let bar = need(
-    need(@CarPlay.CPBarButton::alloc(), "alloc").init_with_title_raw(
-      ns("Back"),
-      handler=noop,
-    ),
-    "CPBarButton",
+  let bar = @CarPlay.CPBarButton::alloc().init_with_title_raw(
+    ns("Back"),
+    handler=noop,
   )
-  assert_eq(need(bar.title(), "title").to_str(), "Back")
+  assert_eq(need(bar.title(), "title"), "Back")
   bar.set_enabled(false)
   assert_false(bar.is_enabled())
   bar.set_button_style(@CarPlay.CPBarButtonStyleRounded)
   assert_eq(bar.button_style(), @CarPlay.CPBarButtonStyleRounded)
 
-  let action = need(
-    need(@CarPlay.CPAlertAction::alloc(), "alloc").init_with_title_style_raw(
-      ns("Delete"),
-      @CarPlay.CPAlertActionStyleDestructive,
-      handler=noop,
-    ),
-    "CPAlertAction",
+  let action = @CarPlay.CPAlertAction::alloc().init_with_title_style_raw(
+    ns("Delete"),
+    @CarPlay.CPAlertActionStyleDestructive,
+    handler=noop,
   )
-  assert_eq(need(action.title(), "title").to_str(), "Delete")
+  assert_eq(action.title(), "Delete")
   assert_eq(action.style(), @CarPlay.CPAlertActionStyleDestructive)
   assert_true(action.handler() is Some(_))
 }
@@ -191,8 +160,8 @@ test "NSStringFromCPManeuverType / NSStringFromCPTrafficSide" {
   let m = @CarPlay.ns_string_from_cp_maneuver_type(@CarPlay.CPManeuverTypeUTurn)
   let t = @CarPlay.ns_string_from_cp_traffic_side(@CarPlay.CPTrafficSideLeft)
   if @Objc2Runtime.symbol_available(b"NSStringFromCPManeuverType") {
-    let ms = need(m, "maneuver").to_str()
-    let ts = need(t, "traffic side").to_str()
+    let ms = need(m, "maneuver")
+    let ts = need(t, "traffic side")
     assert_true(ms.length() > 0)
     assert_true(ts.length() > 0)
   } else {

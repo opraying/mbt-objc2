@@ -11,7 +11,7 @@ test "error: null" {
     "__objc2.missingError",
   )
   assert_eq(@CoreFoundation.cf_error_get_code(err.raw()), 0L)
-  err.release_now()
+  err.release()
 }
 
 // ------------------------------------------------------------ geometry.rs

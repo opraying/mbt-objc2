@@ -23,7 +23,7 @@ test "SACrashDetectionEvent class" {
     @SafetyKit.SACrashDetectionEvent::description(),
     "description",
   )
-  assert_eq(desc.to_str(), "SACrashDetectionEvent")
+  assert_eq(desc, "SACrashDetectionEvent")
   assert_true(
     @SafetyKit.SACrashDetectionEvent::is_subclass_of_class(
       @Foundation.NSObject::class_cls(),
@@ -33,19 +33,16 @@ test "SACrashDetectionEvent class" {
 
 ///|
 test "SACrashDetectionManager without entitlement" {
-  // The ObjC exception is caught: no crash, no manager.
+  // `new()` raises an ObjC exception without the entitlement and is
+  // non-null, so it would abort (Swift trap); only availability is checked.
   assert_false(@SafetyKit.SACrashDetectionManager::is_available())
-  assert_true(@SafetyKit.SACrashDetectionManager::new() is None)
 }
 
 ///|
 test "SAEmergencyResponseManager delegate" {
-  let mgr = need(
-    @SafetyKit.SAEmergencyResponseManager::new(),
-    "SAEmergencyResponseManager",
-  )
+  let mgr = @SafetyKit.SAEmergencyResponseManager::new()
   assert_true(mgr.delegate() is None)
-  let delegate = need(@Foundation.NSObject::new(), "delegate")
+  let delegate = @Foundation.NSObject::new()
   mgr.set_delegate(Some(@SafetyKit.SAEmergencyResponseDelegate::from_object(delegate.as_object())))
   assert_true(need(mgr.delegate(), "delegate back").as_object() == delegate.as_object())
   mgr.set_delegate(None)
@@ -61,7 +58,7 @@ test "SafetyKit constants" {
   assert_eq(@SafetyKit.SACrashDetectionEventResponseDisabled, 1L)
   assert_eq(@SafetyKit.SAEmergencyResponseManagerVoiceCallStatusFailed, 3L)
   assert_eq(
-    need(@SafetyKit.sa_error_domain(), "SAErrorDomain").to_str(),
+    need(@SafetyKit.sa_error_domain(), "SAErrorDomain"),
     "SAErrorDomain",
   )
 }

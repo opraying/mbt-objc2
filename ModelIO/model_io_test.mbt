@@ -13,32 +13,26 @@ fn[T] need(value : T?, what : String) -> T {
 
 ///|
 test "MDLObject new" {
-  let obj = need(@ModelIO.MDLObject::new(), "MDLObject")
+  let obj = @ModelIO.MDLObject::new()
   match @ModelIO.MDLObject::description() {
     None => abort("description")
-    Some(s) => assert_true(s.length() > 0UL)
+    Some(s) => assert_true(s.length() > 0)
   }
   let _ = obj
 }
 
 ///|
 test "MDLMesh procedural box and sphere with SIMD args, MDLAsset, and MDLCamera" {
-  let allocator = need(
-    @ModelIO.MDLMeshBufferDataAllocator::new(),
-    "MDLMeshBufferDataAllocator",
-  )
+  let allocator = @ModelIO.MDLMeshBufferDataAllocator::new()
 
   // Generate a 2x3x4 box with 1x1x1 segments (exercises simd_float3 + simd_uint3 ABI)
-  let box_mesh = need(
-    @ModelIO.MDLMesh::new_box_with_dimensions(
+  let box_mesh = @ModelIO.MDLMesh::new_box_with_dimensions(
       (2.0, 3.0, 4.0),
       segments=(1, 1, 1),
       geometry_type=@ModelIO.MDLGeometryTypeTriangles,
       inward_normals=false,
       allocator=@ModelIO.MDLMeshBufferAllocator::from_object(allocator.as_object()),
-    ),
-    "MDLMesh box",
-  )
+    )
   // A 1x1x1 box with face normals has 6 faces * 4 vertices = 24 vertices, 12 triangles = 36 indices
   assert_eq(box_mesh.vertex_count(), 24UL)
 
@@ -65,18 +59,18 @@ test "MDLMesh procedural box and sphere with SIMD args, MDLAsset, and MDLCamera"
   assert_true(sphere_mesh.vertex_count() > 24UL)
 
   // Attach mesh to MDLAsset and verify scene graph & SIMD upAxis tuple round-trip
-  let asset = need(@ModelIO.MDLAsset::new_with_allocator(allocator), "MDLAsset")
+  let asset = @ModelIO.MDLAsset::new_with_allocator(allocator)
   assert_eq(asset.count(), 0UL)
   asset.add_object(box_mesh.as_mdlobject())
   assert_eq(asset.count(), 1UL)
-  let first_obj = need(asset.object_at_index(0UL), "asset.object_at_index(0)")
+  let first_obj = asset.object_at_index(0UL)
   assert_true(first_obj == box_mesh.as_mdlobject())
 
   asset.set_up_axis((0.0, 0.0, 1.0))
   assert_eq(asset.up_axis(), (0.0, 0.0, 1.0))
 
   // Verify MDLCamera projection & optical properties + SIMD lookAt:from:
-  let camera = need(@ModelIO.MDLCamera::new(), "MDLCamera")
+  let camera = @ModelIO.MDLCamera::new()
   assert_eq(camera.projection(), @ModelIO.MDLCameraProjectionPerspective)
 
   camera.set_near_visibility_distance(0.25)
@@ -99,28 +93,20 @@ test "MDLMesh procedural box and sphere with SIMD args, MDLAsset, and MDLCamera"
 
 ///|
 test "MDLVoxelArray voxelizing mesh and MDLVoxelIndex simd_int4 methods" {
-  let allocator = need(
-    @ModelIO.MDLMeshBufferDataAllocator::new(),
-    "MDLMeshBufferDataAllocator",
-  )
-  let box_mesh = need(
-    @ModelIO.MDLMesh::new_box_with_dimensions(
+  let allocator = @ModelIO.MDLMeshBufferDataAllocator::new()
+  let box_mesh = @ModelIO.MDLMesh::new_box_with_dimensions(
       (2.0, 2.0, 2.0),
       segments=(1, 1, 1),
       geometry_type=@ModelIO.MDLGeometryTypeTriangles,
       inward_normals=false,
       allocator=@ModelIO.MDLMeshBufferAllocator::from_object(allocator.as_object()),
-    ),
-    "MDLMesh box",
-  )
-  let asset = need(@ModelIO.MDLAsset::new_with_allocator(allocator), "MDLAsset")
+    )
+  let asset = @ModelIO.MDLAsset::new_with_allocator(allocator)
   asset.add_object(box_mesh.as_mdlobject())
-  let voxels = need(
-    match @ModelIO.MDLVoxelArray::alloc() {
-      None => None
-      Some(raw) => raw.init_with_asset(asset, divisions=4, patch_radius=0.0)
-    },
-    "MDLVoxelArray",
+  let voxels = @ModelIO.MDLVoxelArray::alloc().init_with_asset(
+    asset,
+    divisions=4,
+    patch_radius=0.0,
   )
   let initial = voxels.count()
   assert_true(initial > 0UL)
@@ -137,17 +123,14 @@ test "MDLVoxelArray voxelizing mesh and MDLVoxelIndex simd_int4 methods" {
 }
 ///|
 test "MDLMesh boundingBox: struct of simd_float3 fields returned by value" {
-  let alloc = need(@ModelIO.MDLMeshBufferDataAllocator::new(), "allocator")
-  let mesh = need(
-    @ModelIO.MDLMesh::new_box_with_dimensions(
+  let alloc = @ModelIO.MDLMeshBufferDataAllocator::new()
+  let mesh = @ModelIO.MDLMesh::new_box_with_dimensions(
       (2.0, 4.0, 6.0),
       segments=(1, 1, 1),
       geometry_type=2L,
       inward_normals=false,
       allocator=@ModelIO.MDLMeshBufferAllocator::from_object(alloc.as_object()),
-    ),
-    "box",
-  )
+    )
   let (max_x, max_y, max_z, min_x, min_y, min_z) = mesh.bounding_box()
   assert_eq((max_x, max_y, max_z), (1.0, 2.0, 3.0))
   assert_eq((min_x, min_y, min_z), (-1.0, -2.0, -3.0))

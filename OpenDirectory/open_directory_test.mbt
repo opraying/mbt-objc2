@@ -27,10 +27,10 @@ fn local_node() -> @OpenDirectory.ODNode raise @Objc2Runtime.CocoaError {
 ///|
 fn first_value(
   rec : @OpenDirectory.ODRecord,
-  attr : @Foundation.NSString?,
+  attr : String?,
 ) -> String raise @Objc2Runtime.CocoaError {
   let vals = rec.values_for_attribute(need(attr, "attr"))
-  @Foundation.NSString::from_object(need(vals.get(0L), "value[0]").as_object()).to_str()
+  @Foundation.NSString::from_object(need(vals.get(0L), "value[0]").as_object()).to_string()
 }
 
 ///|
@@ -39,7 +39,7 @@ test "ODSession default node names" {
   let names = session.node_names()
   assert_true(names.count() > 0UL)
   let all = names.to_objects().map(fn(o) {
-    @Foundation.NSString::from_object(o.as_object()).to_str()
+    @Foundation.NSString::from_object(o.as_object()).to_string()
   })
   assert_true(all.contains("/Local/Default"))
 }
@@ -47,13 +47,13 @@ test "ODSession default node names" {
 ///|
 test "ODNode by name and by local type" {
   let node = local_node()
-  assert_eq(need(node.node_name(), "nodeName").to_str(), "/Local/Default")
+  assert_eq(need(node.node_name(), "nodeName"), "/Local/Default")
   let session = need(@OpenDirectory.ODSession::default_session(), "session")
   let by_type = @OpenDirectory.ODNode::node_with_session_type(
     session,
     @OpenDirectory.kODNodeTypeLocalNodes,
   )
-  assert_true(need(by_type.node_name(), "nodeName").length() > 0UL)
+  assert_true(need(by_type.node_name(), "nodeName").length() > 0)
   let types = node.supported_record_types()
   assert_true(types.len() > 0L)
 }
@@ -64,12 +64,12 @@ test "ODRecord root user attributes" {
   let rec = node.record_with_record_type(
     need(@OpenDirectory.k_od_record_type_users(), "users"),
     name=@Foundation.NSString::of("root"),
-    attributes=need(@OpenDirectory.k_od_attribute_type_standard_only(), "std").as_nsobject(),
+    attributes=@Foundation.NSString::of(need(@OpenDirectory.k_od_attribute_type_standard_only(), "std")).as_nsobject(),
   )
-  assert_eq(need(rec.record_name(), "recordName").to_str(), "root")
+  assert_eq(need(rec.record_name(), "recordName"), "root")
   assert_eq(
-    need(rec.record_type(), "recordType").to_str(),
-    need(@OpenDirectory.k_od_record_type_users(), "users").to_str(),
+    need(rec.record_type(), "recordType"),
+    need(@OpenDirectory.k_od_record_type_users(), "users"),
   )
   assert_eq(first_value(rec, @OpenDirectory.k_od_attribute_type_unique_id()), "0")
   assert_eq(first_value(rec, @OpenDirectory.k_od_attribute_type_primary_group_id()), "0")
@@ -82,7 +82,7 @@ test "ODRecord unknown user is nil, not a record" {
     node.record_with_record_type(
       need(@OpenDirectory.k_od_record_type_users(), "users"),
       name=@Foundation.NSString::of("no-such-user-moonbit-objc2"),
-      attributes=need(@OpenDirectory.k_od_attribute_type_standard_only(), "std").as_nsobject(),
+      attributes=@Foundation.NSString::of(need(@OpenDirectory.k_od_attribute_type_standard_only(), "std")).as_nsobject(),
     )
   catch {
     _ => None
@@ -97,17 +97,17 @@ test "ODQuery exact match on wheel group" {
   let node = local_node()
   let q = @OpenDirectory.ODQuery::query_with_node(
     node,
-    for_record_types=need(@OpenDirectory.k_od_record_type_groups(), "groups").as_nsobject(),
+    for_record_types=@Foundation.NSString::of(need(@OpenDirectory.k_od_record_type_groups(), "groups")).as_nsobject(),
     attribute=need(@OpenDirectory.k_od_attribute_type_record_name(), "RecordName"),
     match_type=@OpenDirectory.kODMatchEqualTo,
     query_values=@Foundation.NSString::of("wheel").as_nsobject(),
-    return_attributes=need(@OpenDirectory.k_od_attribute_type_primary_group_id(), "gid").as_nsobject(),
+    return_attributes=@Foundation.NSString::of(need(@OpenDirectory.k_od_attribute_type_primary_group_id(), "gid")).as_nsobject(),
     maximum_results=0L,
   )
   let results = q.results_allowing_partial(false)
   assert_eq(results.len(), 1L)
   let rec = @OpenDirectory.ODRecord::from_object(need(results.get(0L), "r0").as_object())
-  assert_eq(need(rec.record_name(), "recordName").to_str(), "wheel")
+  assert_eq(need(rec.record_name(), "recordName"), "wheel")
   assert_eq(first_value(rec, @OpenDirectory.k_od_attribute_type_primary_group_id()), "0")
 }
 
@@ -118,11 +118,11 @@ test "OpenDirectory constants" {
   assert_eq(@OpenDirectory.kODMatchInsensitiveContains, 0x2104U)
   assert_eq(@OpenDirectory.kODErrorRecordAttributeNotFound, 4201U)
   assert_eq(
-    need(@OpenDirectory.k_od_record_type_users(), "users").to_str(),
+    need(@OpenDirectory.k_od_record_type_users(), "users"),
     "dsRecTypeStandard:Users",
   )
   assert_eq(
-    need(@OpenDirectory.k_od_attribute_type_unique_id(), "uid").to_str(),
+    need(@OpenDirectory.k_od_attribute_type_unique_id(), "uid"),
     "dsAttrTypeStandard:UniqueID",
   )
 }

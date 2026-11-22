@@ -25,7 +25,7 @@ fn on_macos() -> Bool {
 
 ///|
 test "TouchController Object wrap" {
-  let obj = need(@Foundation.NSObject::new(), "NSObject")
+  let obj = @Foundation.NSObject::new()
   let o : @TouchController.Object = obj.as_object()
   let back = @Foundation.NSObject::from_object(o)
   assert_true(obj.is_equal(back))
@@ -41,24 +41,21 @@ test "TouchController class presence matches the platform" {
 ///|
 test "TCControlLabel standard and custom labels (iOS)" {
   guard @TouchController.TCControlLabel::static_class() is Some(_) else { return }
-  let a = need(@TouchController.TCControlLabel::button_a(), "buttonA")
-  assert_eq(need(a.name(), "name").to_str(), "Button A")
+  let a = @TouchController.TCControlLabel::button_a()
+  assert_eq(a.name(), "Button A")
   assert_eq(a.role(), @TouchController.TCControlLabelRoleButton)
-  let dpad = need(@TouchController.TCControlLabel::direction_pad(), "directionPad")
-  assert_eq(need(dpad.name(), "name").to_str(), "Direction Pad")
+  let dpad = @TouchController.TCControlLabel::direction_pad()
+  assert_eq(dpad.name(), "Direction Pad")
   assert_eq(dpad.role(), @TouchController.TCControlLabelRoleDirectionPad)
   assert_eq(
-    need(need(@TouchController.TCControlLabel::left_thumbstick(), "ls").name(), "name").to_str(),
+    @TouchController.TCControlLabel::left_thumbstick().name(),
     "Left Thumbstick",
   )
-  let jump = need(
-    need(@TouchController.TCControlLabel::alloc(), "alloc").init_with_name(
-      @Foundation.NSString::of("Jump"),
-      role=@TouchController.TCControlLabelRoleButton,
-    ),
-    "initWithName:role:",
+  let jump = @TouchController.TCControlLabel::alloc().init_with_name(
+    @Foundation.NSString::of("Jump"),
+    role=@TouchController.TCControlLabelRoleButton,
   )
-  assert_eq(need(jump.name(), "name").to_str(), "Jump")
+  assert_eq(jump.name(), "Jump")
   assert_eq(jump.role(), 0L)
   // The touch controller itself is unsupported on the Simulator.
   ignore(@TouchController.TCTouchController::is_supported())
@@ -67,12 +64,12 @@ test "TCControlLabel standard and custom labels (iOS)" {
 ///|
 test "TCButtonDescriptor defaults and round-trip (iOS)" {
   guard @TouchController.TCButtonDescriptor::static_class() is Some(_) else { return }
-  let b = need(@TouchController.TCButtonDescriptor::new(), "TCButtonDescriptor")
+  let b = @TouchController.TCButtonDescriptor::new()
   assert_true(b.label() is None)
   assert_eq(b.anchor(), @TouchController.TCControlLayoutAnchorTopLeft)
   // `highlightDuration` is a `float`: 0.1f widened to double.
   assert_true((b.highlight_duration() - 0.1).abs() < 1.0e-6)
-  b.set_label(need(@TouchController.TCControlLabel::button_b(), "buttonB"))
+  b.set_label(@TouchController.TCControlLabel::button_b())
   b.set_anchor(@TouchController.TCControlLayoutAnchorBottomRight)
   b.set_anchor_coordinate_system(@TouchController.TCControlLayoutAnchorCoordinateSystemAbsolute)
   b.set_offset(@CoreFoundation.CGPoint::new(-80.0, -120.0))
@@ -80,7 +77,7 @@ test "TCButtonDescriptor defaults and round-trip (iOS)" {
   b.set_z_index(3L)
   b.set_collider_shape(@TouchController.TCColliderShapeRect)
   b.set_highlight_duration(0.25)
-  assert_eq(need(need(b.label(), "label").name(), "name").to_str(), "Button B")
+  assert_eq(need(b.label(), "label").name(), "Button B")
   assert_eq(b.anchor(), 8L)
   assert_eq(b.anchor_coordinate_system(), 1L)
   assert_eq(b.offset(), @CoreFoundation.CGPoint::new(-80.0, -120.0))
@@ -95,7 +92,7 @@ test "TCTouchControllerDescriptor and TCThumbstickDescriptor (iOS)" {
   guard @TouchController.TCTouchControllerDescriptor::static_class() is Some(_) else {
     return
   }
-  let d = need(@TouchController.TCTouchControllerDescriptor::new(), "descriptor")
+  let d = @TouchController.TCTouchControllerDescriptor::new()
   assert_true(d.device() is None)
   assert_eq(d.sample_count(), 0UL)
   d.set_size(@CoreFoundation.CGSize::new(390.0, 844.0))
@@ -107,13 +104,13 @@ test "TCTouchControllerDescriptor and TCThumbstickDescriptor (iOS)" {
   assert_eq(d.sample_count(), 4UL)
   assert_eq(d.color_pixel_format(), 80UL)
 
-  let t = need(@TouchController.TCThumbstickDescriptor::new(), "TCThumbstickDescriptor")
-  t.set_label(need(@TouchController.TCControlLabel::right_thumbstick(), "rs"))
+  let t = @TouchController.TCThumbstickDescriptor::new()
+  t.set_label(@TouchController.TCControlLabel::right_thumbstick())
   t.set_hides_when_not_pressed(true)
   t.set_stick_size(@CoreFoundation.CGSize::new(40.0, 40.0))
   t.set_collider_shape(@TouchController.TCColliderShapeRightSide)
   assert_true(t.hides_when_not_pressed())
   assert_eq(t.stick_size(), @CoreFoundation.CGSize::new(40.0, 40.0))
   assert_eq(t.collider_shape(), 3L)
-  assert_eq(need(need(t.label(), "label").name(), "name").to_str(), "Right Thumbstick")
+  assert_eq(t.label().name(), "Right Thumbstick")
 }

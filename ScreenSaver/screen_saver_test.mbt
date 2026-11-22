@@ -18,7 +18,7 @@ fn[T] need(value : T?, what : String) -> T {
 
 ///|
 fn ns(s : Bytes) -> @Foundation.NSString {
-  need(@Foundation.NSString::from_str(s), "NSString")
+  need(@Foundation.NSString::from_utf8(s), "NSString")
 }
 
 ///|
@@ -30,7 +30,7 @@ test "ScreenSaverDefaults for module" {
     "ScreenSaverDefaults",
   )
   let desc = need(defs.as_nsuserdefaults().as_nsobject().description(), "description")
-  assert_true(desc.len() > 0L)
+  assert_true(desc.length() > 0)
 }
 ///|
 test "ScreenSaverDefaults write, read, remove" {
@@ -46,7 +46,7 @@ test "ScreenSaverDefaults write, read, remove" {
   assert_eq(ud.integer_for_key(key), 7L)
   let skey = ns(b"objc2.test.name")
   ud.set_object(Some(ns(b"stars").as_nsobject()), for_key=skey)
-  assert_eq(need(ud.string_for_key(skey), "string").to_str(), "stars")
+  assert_eq(need(ud.string_for_key(skey), "string"), "stars")
   ud.remove_object_for_key(key)
   ud.remove_object_for_key(skey)
   assert_eq(ud.integer_for_key(key), 0L)
@@ -57,7 +57,7 @@ test "ScreenSaverDefaults write, read, remove" {
 test "ScreenSaverView preview and animation interval" {
   guard @Objc2Runtime.MainThreadMarker::obtain() is Some(mtm) else { return }
   let view = need(
-    need(@ScreenSaver.ScreenSaverView::alloc_on_main(mtm), "alloc").init_with_frame_is_preview(
+    @ScreenSaver.ScreenSaverView::alloc_on_main(mtm).init_with_frame_is_preview(
       @CoreFoundation.CGRect::new(0.0, 0.0, 320.0, 200.0),
       true,
     ),

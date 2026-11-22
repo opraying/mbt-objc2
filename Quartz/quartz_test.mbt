@@ -31,7 +31,7 @@ fn system_filters() -> @Foundation.NSArray {
   )
   need(
     @Quartz.QuartzFilterManager::filters_in_domains(
-      @Foundation.NSArray::of([domain]),
+      @Foundation.NSArray::of([ns(domain)]),
     ),
     "filtersInDomains:",
   )
@@ -56,10 +56,10 @@ test "QuartzFilterManager lists system filters" {
   let filters = system_filters()
   assert_true(filters.count() > 0UL)
   let first : @Quartz.QuartzFilter = need(
-    @Objc2Runtime.cast(need(filters.object_at_index(0UL), "filters[0]")),
+    @Objc2Runtime.cast(filters.object_at_index(0UL)),
     "cast QuartzFilter",
   )
-  assert_true(need(first.localized_name(), "localizedName").length() > 0UL)
+  assert_true(need(first.localized_name(), "localizedName").length() > 0)
   assert_true(need(first.properties(), "properties").count() > 0UL)
   let path = need(need(first.url(), "url").path_str(), "path")
   assert_true(path.has_suffix(".qfilter"))
@@ -69,15 +69,15 @@ test "QuartzFilterManager lists system filters" {
 test "QuartzFilter URL and properties round-trip" {
   let filters = system_filters()
   let first : @Quartz.QuartzFilter = need(
-    @Objc2Runtime.cast(need(filters.object_at_index(0UL), "filters[0]")),
+    @Objc2Runtime.cast(filters.object_at_index(0UL)),
     "cast QuartzFilter",
   )
-  let name = need(first.localized_name(), "localizedName").to_str()
+  let name = need(first.localized_name(), "localizedName")
   let by_url = need(
     @Quartz.QuartzFilter::quartz_filter_with_url(need(first.url(), "url")),
     "quartzFilterWithURL:",
   )
-  assert_eq(need(by_url.localized_name(), "localizedName").to_str(), name)
+  assert_eq(need(by_url.localized_name(), "localizedName"), name)
   let props = need(first.properties(), "properties")
   let by_props = need(
     @Quartz.QuartzFilter::quartz_filter_with_properties(props),
@@ -95,14 +95,11 @@ test "IKSaveOptions UT type" {
   let empty = @Foundation.NSDictionary::of_pairs(
     ([] : Array[(@Foundation.NSString, @Foundation.NSString)]),
   )
-  let opts = need(
-    need(@Quartz.IKSaveOptions::alloc(), "alloc").init_with_image_properties(
-      empty,
-      image_ut_type=ns("public.png"),
-    ),
-    "initWithImageProperties:imageUTType:",
+  let opts = @Quartz.IKSaveOptions::alloc().init_with_image_properties(
+    empty,
+    image_ut_type=ns("public.png"),
   )
-  assert_eq(need(opts.image_ut_type(), "imageUTType").to_str(), "public.png")
+  assert_eq(need(opts.image_ut_type(), "imageUTType"), "public.png")
   // rememberLastSetting / userSelection are driven by the accessory view,
   // which is never built here.
   ignore(opts.image_properties())
@@ -110,13 +107,13 @@ test "IKSaveOptions UT type" {
 
 ///|
 test "Quartz string constants" {
-  assert_eq(need(@Quartz.ik_tool_mode_crop(), "crop").to_str(), "IKToolModeCrop")
+  assert_eq(need(@Quartz.ik_tool_mode_crop(), "crop"), "IKToolModeCrop")
   assert_eq(
-    need(@Quartz.qc_port_type_number(), "QCPortTypeNumber").to_str(),
+    need(@Quartz.qc_port_type_number(), "QCPortTypeNumber"),
     "QCPortTypeNumber",
   )
   assert_eq(
-    need(@Quartz.k_quartz_filter_printing_domain(), "printing").to_str(),
+    need(@Quartz.k_quartz_filter_printing_domain(), "printing"),
     "QuartzFilterPrintingDomain",
   )
 }

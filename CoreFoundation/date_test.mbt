@@ -17,8 +17,8 @@ test "date: system_time_roundtrip" {
   let date2 = need(@CoreFoundation.cf_date_from_unix(unix), "date2")
   let diff = at1 - @CoreFoundation.cf_date_get_absolute_time(date2.raw())
   assert_true(diff.abs() <= 1.0)
-  date1.release_now()
-  date2.release_now()
+  date1.release()
+  date2.release()
 }
 
 ///|
@@ -29,7 +29,7 @@ test "date: system_time_from_odd" {
     @CoreFoundation.cf_date_get_absolute_time(d.raw()),
     -10.0 - @CoreFoundation.CF_ABSOLUTE_TIME_INTERVAL_SINCE_1970,
   )
-  d.release_now()
+  d.release()
 }
 
 // ------------------------------------------------------------ dictionary.rs
@@ -43,8 +43,8 @@ test "timezone: cmp" {
     port_to_string(@CoreFoundation.cf_time_zone_get_name(system.raw())),
     port_to_string(@CoreFoundation.cf_time_zone_get_name(default.raw())),
   )
-  system.release_now()
-  default.release_now()
+  system.release()
+  default.release()
 }
 
 // ------------------------------------------------------------ url.rs

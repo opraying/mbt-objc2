@@ -13,37 +13,30 @@ fn[T] need(value : T?, what : String) -> T {
 
 ///|
 fn ns(s : Bytes) -> @Foundation.NSString {
-  need(@Foundation.NSString::from_str(s), "NSString")
+  need(@Foundation.NSString::from_utf8(s), "NSString")
 }
 
 ///|
 test "SKLabelNode text round-trip" {
   let hello = ns(b"hello")
-  let label = need(
-    @SpriteKit.SKLabelNode::label_node_with_text(Some(hello)),
-    "SKLabelNode",
-  )
+  let label = @SpriteKit.SKLabelNode::label_node_with_text(Some(hello))
   let got = need(label.text(), "text")
-  assert_true(got.is_equal(hello))
+  assert_eq(got, "hello")
   let node = label.as_sknode()
   node.set_name(Some(ns(b"label")))
   let name = need(node.name(), "name")
-  assert_true(name.is_equal(ns(b"label")))
+  assert_eq(name, "label")
 }
 
 ///|
 test "SKScene size, SKLabelNode position, and child lookup" {
-  let scene = need(
-    @SpriteKit.SKScene::scene_with_size(@CoreFoundation.CGSize::new(640.0, 480.0)),
-    "SKScene::scene_with_size",
+  let scene = @SpriteKit.SKScene::scene_with_size(
+    @CoreFoundation.CGSize::new(640.0, 480.0),
   )
   assert_eq(scene.size(), @CoreFoundation.CGSize::new(640.0, 480.0))
 
-  let label = need(
-    @SpriteKit.SKLabelNode::label_node_with_text(
-      Some(@Foundation.NSString::of("Score: 100")),
-    ),
-    "SKLabelNode::label_node_with_text",
+  let label = @SpriteKit.SKLabelNode::label_node_with_text(
+    Some(@Foundation.NSString::of("Score: 100")),
   )
   assert_eq(label.text_str(), Some("Score: 100"))
   label.set_font_size(24.0)
@@ -57,7 +50,7 @@ test "SKScene size, SKLabelNode position, and child lookup" {
   let scene_node = scene.as_sknode()
   scene_node.add_child(label_node)
 
-  let children = need(scene_node.children(), "scene.children")
+  let children = scene_node.children()
   assert_eq(children.len(), 1)
 
   let found = need(
@@ -71,20 +64,14 @@ test "SKScene size, SKLabelNode position, and child lookup" {
 
 ///|
 test "SKSpriteNode size and SKAction sequence duration" {
-  let sprite = need(@SpriteKit.SKSpriteNode::node(), "SKSpriteNode::node")
+  let sprite = @SpriteKit.SKSpriteNode::node()
   sprite.set_size(@CoreFoundation.CGSize::new(64.0, 32.0))
   assert_eq(sprite.size(), @CoreFoundation.CGSize::new(64.0, 32.0))
   sprite.set_anchor_point(@CoreFoundation.CGPoint::new(0.5, 0.5))
   assert_eq(sprite.anchor_point(), @CoreFoundation.CGPoint::new(0.5, 0.5))
 
-  let move_act = need(
-    @SpriteKit.SKAction::move_by_x(10.0, y=20.0, duration=0.5),
-    "moveByX:y:duration:",
-  )
-  let wait_act = need(
-    @SpriteKit.SKAction::wait_for_duration(0.25),
-    "waitForDuration:",
-  )
+  let move_act = @SpriteKit.SKAction::move_by_x(10.0, y=20.0, duration=0.5)
+  let wait_act = @SpriteKit.SKAction::wait_for_duration(0.25)
   let seq = need(@SpriteKit.SKAction::seq([move_act, wait_act]), "SKAction::seq")
   assert_eq(seq.duration(), 0.75)
 }

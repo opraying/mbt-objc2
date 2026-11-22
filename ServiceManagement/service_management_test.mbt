@@ -18,21 +18,15 @@ fn[T] need(value : T?, what : String) -> T {
 
 ///|
 test "SMAppService mainAppService status" {
-  let svc = need(
-    @ServiceManagement.SMAppService::main_app_service(),
-    "mainAppService",
-  )
+  let svc = @ServiceManagement.SMAppService::main_app_service()
   let status = svc.status()
   assert_true(status.0 >= 0L && status.0 <= 3L)
 }
 ///|
 test "SMAppService agent with missing plist" {
-  let svc = need(
-    @ServiceManagement.SMAppService::agent_service_with_plist_name(
+  let svc = @ServiceManagement.SMAppService::agent_service_with_plist_name(
       @Foundation.NSString::of("objc2.port.missing.plist"),
-    ),
-    "agentServiceWithPlistName:",
-  )
+    )
   let status = svc.status()
   assert_true(
     status == @ServiceManagement.SMAppServiceStatusNotFound ||
@@ -51,18 +45,12 @@ test "SMAppService agent with missing plist" {
 
 ///|
 test "SMAppService login item and daemon factories" {
-  let login = need(
-    @ServiceManagement.SMAppService::login_item_service_with_identifier(
+  let login = @ServiceManagement.SMAppService::login_item_service_with_identifier(
       @Foundation.NSString::of("objc2.port.missing.helper"),
-    ),
-    "loginItemServiceWithIdentifier:",
-  )
-  let daemon = need(
-    @ServiceManagement.SMAppService::daemon_service_with_plist_name(
+    )
+  let daemon = @ServiceManagement.SMAppService::daemon_service_with_plist_name(
       @Foundation.NSString::of("objc2.port.missing.daemon.plist"),
-    ),
-    "daemonServiceWithPlistName:",
-  )
+    )
   assert_true(login.status() != @ServiceManagement.SMAppServiceStatusEnabled)
   assert_true(daemon.status() != @ServiceManagement.SMAppServiceStatusEnabled)
   assert_true(login != daemon)
@@ -87,7 +75,7 @@ test "SMCopyAllJobDictionaries user domain" {
 ///|
 test "ServiceManagement error domains and codes" {
   assert_eq(
-    need(@ServiceManagement.sm_app_service_error_domain(), "domain").to_str(),
+    need(@ServiceManagement.sm_app_service_error_domain(), "domain"),
     "SMAppServiceErrorDomain",
   )
   let fw = need(@ServiceManagement.k_sm_error_domain_framework(), "framework")

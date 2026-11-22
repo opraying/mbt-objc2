@@ -18,19 +18,19 @@ fn[T] need(value : T?, what : String) -> T {
 ///|
 test "SLRequest class" {
   let desc = need(@Social.SLRequest::description(), "description")
-  assert_eq(desc.to_str(), "SLRequest")
+  assert_eq(desc, "SLRequest")
 }
 
 ///|
 test "service type constants match SLServiceTypes.h" {
-  assert_eq(need(@Social.sl_service_type_twitter(), "twitter").to_str(), "com.apple.social.twitter")
-  assert_eq(need(@Social.sl_service_type_facebook(), "facebook").to_str(), "com.apple.social.facebook")
-  assert_eq(need(@Social.sl_service_type_sina_weibo(), "weibo").to_str(), "com.apple.social.sinaweibo")
+  assert_eq(need(@Social.sl_service_type_twitter(), "twitter"), "com.apple.social.twitter")
+  assert_eq(need(@Social.sl_service_type_facebook(), "facebook"), "com.apple.social.facebook")
+  assert_eq(need(@Social.sl_service_type_sina_weibo(), "weibo"), "com.apple.social.sinaweibo")
   assert_eq(
-    need(@Social.sl_service_type_tencent_weibo(), "tencent").to_str(),
+    need(@Social.sl_service_type_tencent_weibo(), "tencent"),
     "com.apple.social.tencentweibo",
   )
-  assert_eq(need(@Social.sl_service_type_linked_in(), "linkedin").to_str(), "com.apple.social.linkedin")
+  assert_eq(need(@Social.sl_service_type_linked_in(), "linkedin"), "com.apple.social.linkedin")
   assert_eq(@Social.SLRequestMethodGET, 0L)
   assert_eq(@Social.SLRequestMethodPUT, 3L)
   assert_eq(@Social.SLComposeViewControllerResultDone, 1L)
@@ -55,7 +55,7 @@ test "SLRequest factory keeps method / URL / parameters when a service exists" {
       assert_eq(need(req.url(), "url").absolute_str(), url.absolute_str())
       let p = need(req.parameters(), "parameters")
       let v : @Foundation.NSString = need(p.get_as(key), "status")
-      assert_eq(v.to_str(), "hello")
+      assert_eq(v.to_string(), "hello")
     }
   }
 }
@@ -77,11 +77,11 @@ test "SLComposeSheetConfigurationItem title / value / pending round-trip (iOS)" 
   if @Social.SLComposeSheetConfigurationItem::static_class() is None {
     return
   }
-  let item = need(@Social.SLComposeSheetConfigurationItem::new(), "item")
+  let item = @Social.SLComposeSheetConfigurationItem::new()
   item.set_title("Album")
-  assert_eq(need(item.title(), "title").to_str(), "Album")
+  assert_eq(need(item.title(), "title"), "Album")
   item.set_value("Holidays")
-  assert_eq(need(item.value(), "value").to_str(), "Holidays")
+  assert_eq(need(item.value(), "value"), "Holidays")
   item.set_value_pending(true)
   assert_true(item.value_pending())
   item.set_value_pending(false)

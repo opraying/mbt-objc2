@@ -24,10 +24,7 @@ test "DispatchSemaphore: timed wait expires, signal from another queue wakes wai
 
 ///|
 test "DispatchIO: with_path write then read round-trips bytes; cleanup handler runs" {
-  let dir = match @Foundation.ns_temporary_directory() {
-    Some(d) => d.to_str()
-    None => "/tmp/"
-  }
+  let dir = @Foundation.ns_temporary_directory()
   let path = "\{dir}/objc2-dispatch-io-\{@Objc2Runtime.os_version()}.bin"
   let q = @Dispatch.DispatchQueue::serial("com.objc2.io")
   let done = @Dispatch.DispatchSemaphore::new()

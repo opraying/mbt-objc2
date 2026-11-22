@@ -17,7 +17,7 @@ pub using @Foundation { type NSArray, type NSObject }
 /// is unavailable: below the iOS 18 / tvOS 18 / visionOS 2 it needs (use
 /// `mtl_create_system_default_device()` there).
 pub fn copy_all_devices() -> @Foundation.NSArrayOf[MTLDevice]? {
-  mtl_copy_all_devices() catch {
+  Some(mtl_copy_all_devices()) catch {
     _ => None
   }
 }
@@ -124,12 +124,9 @@ pub fn mtl_system_default_device() -> Object? {
 }
 
 ///|
-/// `-[MTLDevice name]`. Nil → None.
-pub fn mtl_device_name(device : Object) -> Object? {
-  match MTLDevice::from_object(device).name() {
-    None => None
-    Some(s) => Some(s.as_object())
-  }
+/// `-[MTLDevice name]`.
+pub fn mtl_device_name(device : Object) -> Object {
+  @Foundation.NSString::of(MTLDevice::from_object(device).name()).as_object()
 }
 
 ///|

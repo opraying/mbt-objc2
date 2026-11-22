@@ -73,8 +73,8 @@ test "SecPolicyCreateBasicX509 and SecPolicyCreateSSL lifecycle and properties" 
     "BasicX509 OID",
   )
   assert_true(@CoreFoundation.cf_equal(got_basic_oid, basic_oid))
-  x509_props.release_now()
-  x509.release_now()
+  x509_props.release()
+  x509.release()
   assert_true(x509.is_released())
 
   let ssl = need(
@@ -99,8 +99,8 @@ test "SecPolicyCreateBasicX509 and SecPolicyCreateSSL lifecycle and properties" 
   )
   assert_eq(@Objc2Runtime.cfstring_to_string(got_name), "example.com")
 
-  ssl_props.release_now()
-  ssl.release_now()
+  ssl_props.release()
+  ssl.release()
   assert_true(ssl.is_released())
 }
 

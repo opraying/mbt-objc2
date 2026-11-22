@@ -78,7 +78,7 @@ pub fn sec_error_message(status : Int) -> String? {
     sec_copy_error_message_string(status, @Objc2Runtime.Ptr::null()) {
     Some(cf_msg) => {
       let s = @CoreFoundation.cfstring_to_string(cf_msg.raw())
-      cf_msg.release_now()
+      cf_msg.release()
       Some(s)
     }
     None => None
@@ -106,7 +106,7 @@ pub fn sec_policy_ssl(
       None => None
       Some(cf_host) => {
         let pol = sec_policy_create_ssl(server, Some(cf_host.raw()))
-        cf_host.release_now()
+        cf_host.release()
         pol
       }
     }

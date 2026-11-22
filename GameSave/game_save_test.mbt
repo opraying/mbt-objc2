@@ -37,11 +37,8 @@ test "GSSyncState values and GameSaveVersionNumber" {
 
 ///|
 test "openDirectoryForContainerIdentifier without entitlement, then close" {
-  let dir = need(
-    @GameSave.GSSyncedDirectory::open_directory_for_container_identifier(None),
-    "openDirectoryForContainerIdentifier:",
-  )
-  let state = need(dir.directory_state(), "directoryState")
+  let dir = @GameSave.GSSyncedDirectory::open_directory_for_container_identifier(None)
+  let state = dir.directory_state()
   assert_eq(state.state(), @GameSave.GSSyncStateError)
   assert_true(state.url() is None)
   // No conflicts outside the conflicted state (nil, or an empty array).
@@ -54,6 +51,6 @@ test "openDirectoryForContainerIdentifier without entitlement, then close" {
   assert_true(err.localized_description_str().length() > 0)
 
   dir.close()
-  let closed = need(dir.directory_state(), "directoryState after close")
+  let closed = dir.directory_state()
   assert_eq(closed.state(), @GameSave.GSSyncStateClosed)
 }

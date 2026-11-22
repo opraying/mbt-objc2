@@ -5,12 +5,9 @@
 
 ///|
 test "generated Block: NSIndexSet enumerate_indexes (NSUInteger, BOOL *stop)" {
-  let set = need(
-    @Foundation.NSIndexSet::index_set_with_indexes_in_range(
+  let set = @Foundation.NSIndexSet::index_set_with_indexes_in_range(
       @Foundation.NSRange::new(3UL, 5UL),
-    ),
-    "set",
-  )
+    )
   let seen : Array[UInt64] = []
   set.enumerate_indexes_using_block(fn(i) {
     seen.push(i)
@@ -21,7 +18,7 @@ test "generated Block: NSIndexSet enumerate_indexes (NSUInteger, BOOL *stop)" {
 
 ///|
 test "generated Block: NSIndexSet enumerate_ranges (NSRange by value, BOOL *stop)" {
-  let set = need(@Foundation.NSMutableIndexSet::new(), "set")
+  let set = @Foundation.NSMutableIndexSet::new()
   set.add_indexes_in_range(@Foundation.NSRange::new(1UL, 2UL))
   set.add_indexes_in_range(@Foundation.NSRange::new(10UL, 3UL))
   set.add_indexes_in_range(@Foundation.NSRange::new(20UL, 1UL))
@@ -64,46 +61,34 @@ test "generated Block: NSString enumerate_lines (id, BOOL *stop)" {
 
 ///|
 test "generated Block: NSPredicate predicate_with_block (BOOL return)" {
-  let p = need(
-    @Foundation.NSPredicate::predicate_with_block(fn(obj, _bindings) {
+  let p = @Foundation.NSPredicate::predicate_with_block(fn(obj, _bindings) {
       match obj {
         Some(o) =>
           @Foundation.NSNumber::from_object(o).long_long_value() > 10L
         None => false
       }
-    }),
-    "predicate",
-  )
+    })
   assert_true(p.evaluate_with_object(Some(port_i32(42).as_nsobject())))
   assert_false(p.evaluate_with_object(Some(port_i32(7).as_nsobject())))
 }
 
 ///|
 test "generated Block: NSExpression expression_for_block (id return)" {
-  let arg = need(
-    @Foundation.NSExpression::expression_for_constant_value(
+  let arg = @Foundation.NSExpression::expression_for_constant_value(
       obj=port_i32(5).as_nsobject(),
-    ),
-    "arg",
-  )
-  let e = need(
-    @Foundation.NSExpression::expression_for_block(
+    )
+  let e = @Foundation.NSExpression::expression_for_block(
       fn(_obj, exprs, _ctx) {
         // Arguments arrive evaluated: [5] → 5 * 7.
         let n = @Foundation.NSNumber::from_object(
           need(exprs.first_object(), "first").as_object(),
         )
         Some(
-          need(
-            @Foundation.NSNumber::number_with_long_long(n.long_long_value() * 7L),
-            "result",
-          ).as_object(),
+          @Foundation.NSNumber::number_with_long_long(n.long_long_value() * 7L).as_object(),
         )
       },
       arguments=@Foundation.NSArrayOf::from_array([arg]),
-    ),
-    "expr",
-  )
+    )
   let v = need(e.expression_value_with_object(), "value")
   assert_eq(@Foundation.NSNumber::from_object(v.as_object()).long_long_value(), 35L)
 }
@@ -132,7 +117,7 @@ test "generated main-queue Block: NSItemProvider in-place load completion runs o
   assert_true(@Objc2Runtime.is_main_thread())
   let path = port_ns("/tmp/objc2-blk-main-test.txt")
   port_ns("hello").write_to_file_atomically_encoding(path, true, 4UL) // UTF-8
-  let url = need(@Foundation.NSURL::file_url_with_path(path), "url")
+  let url = @Foundation.NSURL::file_url_with_path(path)
   let provider = need(@Foundation.NSItemProvider::new_with_contents_of_url(url), "provider")
   let uti = port_ns("public.plain-text")
   // The provider calls back on a background queue: an inline runtime Block
@@ -166,7 +151,7 @@ test "generated main-queue Block: NSItemProvider in-place load completion runs o
     fn(u, _in_place, err) {
       on_main.val = @Objc2Runtime.is_main_thread()
       got_url.val = match u {
-        Some(x) => port_str_of(x.path().map(fn(p) { p.as_nsobject() }))
+        Some(x) => port_str_of(x.path().map(fn(p) { @Foundation.NSString::of(p).as_nsobject() }))
         None => "nil: " + err.map(fn(e) { e.to_string() }).unwrap_or("")
       }
       done.val = true

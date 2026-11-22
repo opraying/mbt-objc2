@@ -22,13 +22,13 @@ pub fn MDLMesh::new_box(
   inward_normals~ : Bool = false,
   allocator~ : MDLMeshBufferDataAllocator? = None,
 ) -> MDLMesh? {
-  MDLMesh::new_box_with_dimensions(
+  Some(MDLMesh::new_box_with_dimensions(
     dimensions,
     segments=segments,
     geometry_type=geometry_type,
     inward_normals=inward_normals,
     allocator=MDLMeshBufferAllocator::from_object(allocator_or_nil(allocator).as_object()),
-  )
+  ))
 }
 
 ///|
@@ -42,7 +42,7 @@ pub fn MDLMesh::new_sphere(
   hemisphere~ : Bool = false,
   allocator~ : MDLMeshBufferDataAllocator? = None,
 ) -> MDLMesh? {
-  MDLMesh::new_ellipsoid_with_radii(
+  Some(MDLMesh::new_ellipsoid_with_radii(
     radii,
     radial_segments=radial_segments,
     vertical_segments=vertical_segments,
@@ -50,16 +50,13 @@ pub fn MDLMesh::new_sphere(
     inward_normals=inward_normals,
     hemisphere=hemisphere,
     allocator=MDLMeshBufferAllocator::from_object(allocator_or_nil(allocator).as_object()),
-  )
+  ))
 }
 
 ///|
 /// Allocate and initialize an `MDLAsset` backed by `allocator`.
 pub fn MDLAsset::new_with_allocator(
   allocator : MDLMeshBufferDataAllocator,
-) -> MDLAsset? {
-  match MDLAsset::alloc() {
-    None => None
-    Some(raw) => raw.init_with_buffer_allocator(Some(MDLMeshBufferAllocator::from_object(allocator.as_object())))
-  }
+) -> MDLAsset {
+  MDLAsset::alloc().init_with_buffer_allocator(Some(MDLMeshBufferAllocator::from_object(allocator.as_object())))
 }

@@ -5,37 +5,37 @@
 
 ///|
 /// Boxed `BOOL` (`numberWithBool:`).
-pub fn NSNumber::new_bool(val : Bool) -> NSNumber? {
+pub fn NSNumber::new_bool(val : Bool) -> NSNumber {
   NSNumber::number_with_bool(val)
 }
 
 ///|
 /// Boxed `int` (`numberWithInt:`).
-pub fn NSNumber::new_i32(val : Int32) -> NSNumber? {
+pub fn NSNumber::new_i32(val : Int32) -> NSNumber {
   NSNumber::number_with_int(val)
 }
 
 ///|
 /// Boxed `long long` (`numberWithLongLong:`).
-pub fn NSNumber::new_i64(val : Int64) -> NSNumber? {
+pub fn NSNumber::new_i64(val : Int64) -> NSNumber {
   NSNumber::number_with_long_long(val)
 }
 
 ///|
 /// Boxed `NSInteger` (`numberWithInteger:`).
-pub fn NSNumber::new_isize(val : Int64) -> NSNumber? {
+pub fn NSNumber::new_isize(val : Int64) -> NSNumber {
   NSNumber::number_with_integer(val)
 }
 
 ///|
 /// Boxed `double` (`numberWithDouble:`).
-pub fn NSNumber::new_f64(val : Double) -> NSNumber? {
+pub fn NSNumber::new_f64(val : Double) -> NSNumber {
   NSNumber::number_with_double(val)
 }
 
 ///|
 /// `numberWithFloat:`. Encode `f` is long-tail C promoted to `Double`.
-pub fn NSNumber::new_f32(val : Double) -> NSNumber? {
+pub fn NSNumber::new_f32(val : Double) -> NSNumber {
   NSNumber::number_with_float(val)
 }
 
@@ -77,13 +77,13 @@ pub fn NSNumber::as_f32(self : NSNumber) -> Double {
 
 ///|
 /// `numberWithChar:` (objc2 `new_i8`). `val` is truncated to `-128..=127`.
-pub fn NSNumber::new_i8(val : Int) -> NSNumber? {
+pub fn NSNumber::new_i8(val : Int) -> NSNumber {
   NSNumber::number_with_char(val)
 }
 
 ///|
 /// `numberWithUnsignedChar:` (objc2 `new_u8`). `val` is truncated to `0..=255`.
-pub fn NSNumber::new_u8(val : Int) -> NSNumber? {
+pub fn NSNumber::new_u8(val : Int) -> NSNumber {
   NSNumber::number_with_unsigned_char(val)
 }
 
@@ -101,37 +101,37 @@ pub fn NSNumber::as_u8(self : NSNumber) -> Int {
 
 ///|
 /// Boxed `short` (`numberWithShort:`; `val` is truncated to 16 bits).
-pub fn NSNumber::new_i16(val : Int) -> NSNumber? {
+pub fn NSNumber::new_i16(val : Int) -> NSNumber {
   NSNumber::number_with_short(val)
 }
 
 ///|
 /// Boxed `unsigned short` (`numberWithUnsignedShort:`).
-pub fn NSNumber::new_u16(val : UInt16) -> NSNumber? {
+pub fn NSNumber::new_u16(val : UInt16) -> NSNumber {
   NSNumber::number_with_unsigned_short(val)
 }
 
 ///|
 /// Boxed `unsigned int` (`numberWithUnsignedInt:`).
-pub fn NSNumber::new_u32(val : UInt) -> NSNumber? {
+pub fn NSNumber::new_u32(val : UInt) -> NSNumber {
   NSNumber::number_with_unsigned_int(val)
 }
 
 ///|
 /// Boxed `unsigned long long` (`numberWithUnsignedLongLong:`).
-pub fn NSNumber::new_u64(val : UInt64) -> NSNumber? {
+pub fn NSNumber::new_u64(val : UInt64) -> NSNumber {
   NSNumber::number_with_unsigned_long_long(val)
 }
 
 ///|
 /// Boxed `NSUInteger` (`numberWithUnsignedInteger:`).
-pub fn NSNumber::new_usize(val : UInt64) -> NSNumber? {
+pub fn NSNumber::new_usize(val : UInt64) -> NSNumber {
   NSNumber::number_with_unsigned_integer(val)
 }
 
 ///|
 /// Boxed `CGFloat` (a `double` on every supported target).
-pub fn NSNumber::new_cgfloat(val : Double) -> NSNumber? {
+pub fn NSNumber::new_cgfloat(val : Double) -> NSNumber {
   NSNumber::new_f64(val)
 }
 
@@ -174,8 +174,5 @@ pub fn NSNumber::as_cgfloat(self : NSNumber) -> Double {
 ///|
 /// `stringValue` as a MoonBit `String` (empty when nil).
 pub fn NSNumber::to_str(self : NSNumber) -> String {
-  match self.string_value() {
-    Some(s) => s.to_str()
-    None => ""
-  }
+  self.string_value()
 }

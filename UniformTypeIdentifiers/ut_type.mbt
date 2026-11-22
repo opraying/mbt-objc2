@@ -22,35 +22,23 @@ pub fn UTType::from_mime_type(mime_type : String) -> UTType? {
 ///|
 /// Identifier of this `UTType` as a MoonBit `String` (`-[UTType identifier]`).
 pub fn UTType::identifier_str(self : UTType) -> String {
-  match self.identifier() {
-    Some(s) => s.to_str()
-    None => ""
-  }
+  self.identifier()
 }
 
 ///|
 /// Preferred filename extension as a MoonBit `String` (`-[UTType preferredFilenameExtension]`).
 pub fn UTType::preferred_filename_extension_str(self : UTType) -> String? {
-  match self.preferred_filename_extension() {
-    Some(s) => Some(s.to_str())
-    None => None
-  }
+  self.preferred_filename_extension()
 }
 
 ///|
 /// Preferred MIME type as a MoonBit `String` (`-[UTType preferredMIMEType]`).
 pub fn UTType::preferred_mime_type_str(self : UTType) -> String? {
-  match self.preferred_mime_type() {
-    Some(s) => Some(s.to_str())
-    None => None
-  }
+  self.preferred_mime_type()
 }
 
 ///|
 /// Localized user-facing description as a MoonBit `String` (`-[UTType localizedDescription]`).
 pub fn UTType::localized_description_str(self : UTType) -> String? {
-  match self.localized_description() {
-    Some(s) => Some(s.to_str())
-    None => None
-  }
+  self.localized_description()
 }

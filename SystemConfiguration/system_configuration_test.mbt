@@ -59,13 +59,17 @@ fn reach_name(name : String) -> @Objc2Runtime.CFRetained[@SystemConfiguration.SC
 /// The dynamic store / preferences half is macOS API; on iOS the computer
 /// name is not published, which gates it.
 fn is_macos() -> Bool {
-  match
-    @SystemConfiguration.sc_dynamic_store_copy_computer_name(
-        None,
-        None, // CFStringEncoding out
-      ) {
-    None => false
-    Some(_) => true
+  try {
+    match
+      @SystemConfiguration.sc_dynamic_store_copy_computer_name(
+          None,
+          None, // CFStringEncoding out
+        ) {
+      None => false
+      Some(_) => true
+    }
+  } catch {
+    _ => false
   }
 }
 
@@ -93,7 +97,7 @@ test "SCNetworkReachability create with name" {
     ),
     @SystemConfiguration.sc_network_reachability_get_type_id(),
   )
-  target.release_now()
+  target.release()
 }
 
 ///|
@@ -101,7 +105,7 @@ test "SCNetworkReachability create with name" {
 test "SCNetworkReachability name (upstream)" {
   assert_true(reach_name("") is None)
   for n in ["example.com", "something", "en0"] {
-    need(reach_name(n), n).release_now()
+    need(reach_name(n), n).release()
   }
 }
 
@@ -134,7 +138,7 @@ test "SCNetworkReachabilityGetFlags localhost is reachable" {
     ) !=
       0L,
   )
-  target.release_now()
+  target.release()
 }
 
 ///|
@@ -171,7 +175,7 @@ test "SCDynamicStore local host name, IPv4 key" {
     None => ()
     Some(_) => ()
   }
-  store.release_now()
+  store.release()
 }
 
 ///|
@@ -204,7 +208,7 @@ test "SCPreferences read-only key list" {
       system,
     ),
   )
-  prefs.release_now()
+  prefs.release()
 }
 
 ///|

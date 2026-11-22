@@ -5,13 +5,13 @@
 test "task: class_cluster_and_wait_method" {
   let sel = @Objc2Runtime.sel_register(b"waitUntilExit")
   assert_false(@Foundation.NSTask::instances_respond_to_selector(sel))
-  let task = need(@Foundation.NSTask::new(), "task")
+  let task = @Foundation.NSTask::new()
   assert_true(task.as_nsobject().responds_to_selector(sel))
 }
 
 ///|
 test "lock: lock_unlock" {
-  let lock = need(@Foundation.NSLock::new(), "lock")
+  let lock = @Foundation.NSLock::new()
   let locking = @Foundation.NSLocking::from_object(lock.as_object())
   locking.lock()
   assert_false(lock.try_lock())
@@ -30,21 +30,18 @@ test "proxy: dummy" {
 
 ///|
 test "measurement: create" {
-  let grams = need(@Foundation.NSUnitMass::grams(), "grams")
-  let mass = need(
-    need(@Foundation.NSMeasurement::alloc(), "alloc").init_with_double_value(
+  let grams = @Foundation.NSUnitMass::grams()
+  let mass = @Foundation.NSMeasurement::alloc().init_with_double_value(
       10.0,
       unit=grams.as_nsunit(),
-    ),
-    "initWithDoubleValue:unit:",
-  )
+    )
   assert_eq(mass.double_value(), 10.0)
-  assert_true(need(mass.unit(), "unit") == grams.as_nsunit())
+  assert_true(mass.unit() == grams.as_nsunit())
 }
 
 ///|
 test "process_info: encoding_operating_system_version" {
-  let info = need(@Foundation.NSProcessInfo::process_info(), "processInfo")
+  let info = @Foundation.NSProcessInfo::process_info()
   let version = info.operating_system_version()
   let { major_version: major, minor_version: minor, patch_version: patch } = version
   assert_true(major >= 10L)
@@ -61,21 +58,21 @@ test "process_info: encoding_operating_system_version" {
 
 ///|
 test "NSObject new is kind of NSObject" {
-  let obj = need(@Foundation.NSObject::new(), "NSObject")
+  let obj = @Foundation.NSObject::new()
   assert_true(obj.is_kind_of_class(@Foundation.NSObject::class_cls()))
 }
 
 ///|
 test "NSProcessInfo processName" {
-  let info = need(@Foundation.NSProcessInfo::process_info(), "processInfo")
-  let name = need(info.process_name(), "processName")
-  assert_true(name.len() > 0L)
+  let info = @Foundation.NSProcessInfo::process_info()
+  let name = info.process_name()
+  assert_true(name.length() > 0)
 }
 
 ///|
 test "NSOperationQueue add_operation_with_block" {
   let hits = Ref(0)
-  let q = need(@Foundation.NSOperationQueue::new(), "queue")
+  let q = @Foundation.NSOperationQueue::new()
   q.add_operation_with_block(fn() { hits.val = hits.val + 1 })
   q.wait_until_all_operations_are_finished()
   assert_eq(hits.val, 1)
@@ -88,7 +85,7 @@ test "NSOperation completion_block roundtrip" {
     @Objc2Runtime.block_void(fn() { hits.val = hits.val + 1 }),
     "done",
   )
-  let op = need(@Foundation.NSOperation::new(), "op")
+  let op = @Foundation.NSOperation::new()
   op.set_raw(done)
   match op.completion_block() {
     None => abort("nil completionBlock")
@@ -99,7 +96,7 @@ test "NSOperation completion_block roundtrip" {
 
 ///|
 test "NSKeyedArchiver archivedData requiringSecureCoding error trampoline" {
-  let s = need(@Foundation.NSString::from_str(b"x"), "s")
+  let s = need(@Foundation.NSString::from_utf8(b"x"), "s")
   let data = @Foundation.NSKeyedArchiver::archived_data_with_root_object_requiring_secure_coding(
     s.as_nsobject(),
     false,
@@ -123,8 +120,8 @@ test "ObjCObject universal Eq Hash Show and dynamic cast" {
 
   let obj : @Foundation.NSObject = a1.as_nsobject()
   let ok_str : @Foundation.NSString? = @Objc2Runtime.cast(obj)
-  assert_eq(need(ok_str, "cast NSString").to_str(), "alpha")
-  let num = need(@Foundation.NSNumber::new_i32(7), "num")
+  assert_eq(need(ok_str, "cast NSString").to_string(), "alpha")
+  let num = @Foundation.NSNumber::new_i32(7)
   let bad_str : @Foundation.NSString? = @Objc2Runtime.cast(num)
   assert_true(bad_str is None)
 }
@@ -150,7 +147,7 @@ test "single-call tuple range_of_string and generated .m exception catching" {
 
 ///|
 test "NSFileManager exists_is_directory" {
-  let fm = need(@Foundation.NSFileManager::default(), "defaultManager")
+  let fm = @Foundation.NSFileManager::default()
   let (tmp_exists, tmp_dir) = fm.exists_is_directory("/tmp")
   assert_true(tmp_exists)
   assert_true(tmp_dir)
@@ -163,18 +160,12 @@ test "NSFileManager exists_is_directory" {
 
 ///|
 test "NSDateFormatter iso8601 format and parse round-trip" {
-  let fmt = need(@Foundation.NSDateFormatter::iso8601(), "iso8601 formatter")
-  let epoch = need(
-    @Foundation.NSDate::date_with_time_interval_since1970(0.0),
-    "epoch date",
-  )
+  let fmt = @Foundation.NSDateFormatter::iso8601()
+  let epoch = @Foundation.NSDate::date_with_time_interval_since1970(0.0)
   assert_eq(fmt.format(epoch), "1970-01-01T00:00:00Z")
 
   // 1700000000s since Unix epoch == 2023-11-14T22:13:20Z
-  let d = need(
-    @Foundation.NSDate::date_with_time_interval_since1970(1700000000.0),
-    "known date",
-  )
+  let d = @Foundation.NSDate::date_with_time_interval_since1970(1700000000.0)
   let formatted = fmt.format(d)
   assert_true(formatted.contains("2023-11-14"))
   assert_true(formatted.contains("22:13:20Z"))
@@ -187,8 +178,8 @@ test "NSDateFormatter iso8601 format and parse round-trip" {
 
 ///|
 test "NSUserDefaults string bool round-trip and remove" {
-  let defaults = need(@Foundation.NSUserDefaults::standard(), "standard defaults")
-  let uid = need(@Foundation.NSUUID::random(), "uuid").to_str()
+  let defaults = @Foundation.NSUserDefaults::standard()
+  let uid = @Foundation.NSUUID::random().to_str()
   let str_key = "com.objc2.test.defaults.str.\{uid}"
   let bool_key = "com.objc2.test.defaults.bool.\{uid}"
 
@@ -219,8 +210,8 @@ test "NSJSONSerialization serialize and deserialize NSDictionary round-trip" {
   let dict = @Foundation.NSDictionary::of_pairs(
     [
       (@Foundation.NSString::of("pkg"), @Foundation.NSString::of("Foundation").as_nsobject()),
-      (@Foundation.NSString::of("version"), need(@Foundation.NSNumber::new_i64(2L), "2").as_nsobject()),
-      (@Foundation.NSString::of("stable"), need(@Foundation.NSNumber::new_bool(true), "true").as_nsobject()),
+      (@Foundation.NSString::of("version"), @Foundation.NSNumber::new_i64(2L).as_nsobject()),
+      (@Foundation.NSString::of("stable"), @Foundation.NSNumber::new_bool(true).as_nsobject()),
       (@Foundation.NSString::of("tags"), tags.as_nsobject()),
     ],
   )
@@ -241,7 +232,7 @@ test "NSJSONSerialization serialize and deserialize NSDictionary round-trip" {
     "cast NSDictionary",
   )
   let pkg : @Foundation.NSString = need(decoded.get_str("pkg"), "pkg")
-  assert_eq(pkg.to_str(), "Foundation")
+  assert_eq(pkg.to_string(), "Foundation")
   let ver : @Foundation.NSNumber = need(decoded.get_str("version"), "version")
   assert_eq(ver.as_i64(), 2L)
   let stable : @Foundation.NSNumber = need(decoded.get_str("stable"), "stable")
@@ -249,9 +240,9 @@ test "NSJSONSerialization serialize and deserialize NSDictionary round-trip" {
   let dec_tags : @Foundation.NSArray = need(decoded.get_str("tags"), "tags")
   assert_eq(dec_tags.len(), 2L)
   let tag1 : @Foundation.NSString = need(dec_tags.get_as(1), "tags[1]")
-  assert_eq(tag1.to_str(), "moonbit")
+  assert_eq(tag1.to_string(), "moonbit")
 
-  let bad_json = need(@Foundation.NSData::from_bytes(b"{invalid json"), "bad json")
+  let bad_json = @Foundation.NSData::from_bytes(b"{invalid json")
   try
     @Foundation.NSJSONSerialization::json_object_with_data(
       bad_json,
@@ -291,16 +282,13 @@ test "NSRegularExpression match count range and replacement" {
   )
   assert_eq(first, @Foundation.NSRange::new(0UL, 6UL))
 
-  let replaced = need(
-    regex.string_by_replacing_matches_in_string(
+  let replaced = regex.string_by_replacing_matches_in_string(
       input,
       options=@Objc2Runtime.Bitflags::new(0L),
       range=whole,
       with_template=@Foundation.NSString::of("$1:$2"),
-    ),
-    "replaced",
-  )
-  assert_eq(replaced.to_str(), "foo:12 bar:345 baz:6")
+    )
+  assert_eq(replaced, "foo:12 bar:345 baz:6")
 
   try
     @Foundation.NSRegularExpression::regular_expression_with_pattern(
@@ -320,17 +308,14 @@ test "NSTimer block creation synchronous fire and invalidate" {
   let fired = Ref(0)
   let seen_valid = Ref(false)
   // Typed closure: the Block's `NSTimer *` argument arrives as `NSTimer`.
-  let timer = need(
-    @Foundation.NSTimer::timer_with_time_interval_repeats(
+  let timer = @Foundation.NSTimer::timer_with_time_interval_repeats(
       60.0,
       true,
       block=fn(t) {
       fired.val = fired.val + 1
       seen_valid.val = t.is_valid()
     },
-),
-    "timer",
-  )
+)
   assert_true(timer.is_valid())
   assert_eq(timer.time_interval(), 60.0)
 

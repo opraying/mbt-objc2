@@ -25,7 +25,7 @@ test "number: new" {
   let eq = fn(ty : Int64, raw : Bytes) {
     let m = port_number(ty, raw)
     let r = @CoreFoundation.cf_equal(n.raw(), m.raw())
-    m.release_now()
+    m.release()
     r
   }
   // new_i8(442 as i8) / new_u8(442 as u8): both truncate to 0xBA.
@@ -39,7 +39,7 @@ test "number: new" {
   assert_true(eq(@CoreFoundation.kCFNumberFloat64Type, port_le(PORT_F64_442, 8)))
   assert_true(n == need(@CoreFoundation.cf_number_i64(442L), "i64"))
   assert_true(n == need(@CoreFoundation.cf_number_f64(442.0), "f64"))
-  n.release_now()
+  n.release()
 }
 
 ///|
@@ -97,7 +97,7 @@ test "number: signed_to_unsigned" {
     Some(port_le(-3L, 4)),
   )
   assert_eq(@CoreFoundation.cf_number_get_i64(n.raw()), -3L)
-  n.release_now()
+  n.release()
 }
 
 ///|
@@ -117,7 +117,7 @@ test "number: weird_floats" {
       port_number_value(n.raw(), @CoreFoundation.kCFNumberFloat32Type, 4),
       Some(port_le(bits, 4)),
     )
-    n.release_now()
+    n.release()
   }
 }
 

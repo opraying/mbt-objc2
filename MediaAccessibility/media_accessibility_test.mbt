@@ -108,12 +108,9 @@ test "MACaptionAppearance languages and profiles" {
 ///|
 test "MAImageCaptioning set / copy caption on a PNG file" {
   let path = "/tmp/objc2-media-accessibility-caption.png"
-  let png = need(
-    @Foundation.NSData::from_bytes(
+  let png = @Foundation.NSData::from_bytes(
       b"\x89\x50\x4e\x47\x0d\x0a\x1a\x0a\x00\x00\x00\x0d\x49\x48\x44\x52\x00\x00\x00\x01\x00\x00\x00\x01\x08\x02\x00\x00\x00\x90\x77\x53\xde\x00\x00\x00\x0c\x49\x44\x41\x54\x78\x9c\x63\xf8\xcf\xc0\x00\x00\x03\x01\x01\x00\xc9\xfe\x92\xef\x00\x00\x00\x00\x49\x45\x4e\x44\xae\x42\x60\x82",
-    ),
-    "png",
-  )
+    )
   assert_true(png.write_to_file_atomically(path, true))
   let url = need(
     @CoreFoundation.cf_url_from_file_path(@Foundation.NSString::of(path).to_bytes(), is_directory=false),
@@ -126,7 +123,7 @@ test "MAImageCaptioning set / copy caption on a PNG file" {
     "MAImageCaptioningCopyCaption",
   )
   assert_eq(@CoreFoundation.cfstring_to_string(got.raw()), "A single red pixel")
-  let fm = need(@Foundation.NSFileManager::default_manager(), "file manager")
+  let fm = @Foundation.NSFileManager::default_manager()
   ignore(fm.remove_item_at_path(path))
 }
 

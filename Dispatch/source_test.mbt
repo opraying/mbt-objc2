@@ -101,13 +101,10 @@ test "DispatchSource cancel of a never-resumed timer still runs the cancel handl
 
 ///|
 test "DispatchSource::watch_path reports DISPATCH_VNODE_WRITE when a file appears in a directory" {
-  let fm = @Foundation.NSFileManager::default_manager().unwrap()
-  let tmp = match @Foundation.ns_temporary_directory() {
-    Some(s) => s.to_str()
-    None => "/tmp"
-  }
+  let fm = @Foundation.NSFileManager::default_manager()
+  let tmp = @Foundation.ns_temporary_directory()
   let dir = tmp +
-    "/objc2-dispatch-vnode-\{@Foundation.NSProcessInfo::process_info().unwrap().process_identifier()}"
+    "/objc2-dispatch-vnode-\{@Foundation.NSProcessInfo::process_info().process_identifier()}"
   try
     fm.create_directory_at_path_with_intermediate_directories(
       @Foundation.NSString::of(dir),

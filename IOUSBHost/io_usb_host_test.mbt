@@ -17,14 +17,17 @@ fn[T] need(value : T?, what : String) -> T {
 
 ///|
 fn num(v : Int64) -> @Foundation.NSNumber {
-  need(@Foundation.NSNumber::new_i64(v), "NSNumber")
+  @Foundation.NSNumber::new_i64(v)
 }
 
 ///|
-fn[D : @CoreFoundation.AsCFDictionary] dict_i64(dict : D, key : @Foundation.NSString?) -> Int64 {
+fn[D : @CoreFoundation.AsCFDictionary] dict_i64(dict : D, key : String?) -> Int64 {
   let key = need(key, "matching key")
   let v = need(
-    @CoreFoundation.cf_dictionary_get(dict, @Objc2Runtime.bridge_to_cf(key).raw()),
+    @CoreFoundation.cf_dictionary_get(
+      dict,
+      @Objc2Runtime.bridge_to_cf(@Foundation.NSString::of(key)).raw(),
+    ),
     "dict[key]",
   )
   @CoreFoundation.cf_number_get_i64(@CoreFoundation.CFNumber::from_cftype(v))
@@ -64,7 +67,9 @@ test "IOUSBHostDevice createMatchingDictionary round-trips vendor / product / cl
     @CoreFoundation.cf_dictionary_get(
       d,
       @Objc2Runtime.bridge_to_cf(
-        need(@IOUSBHost.iousb_host_matching_property_key_speed(), "speed"),
+        @Foundation.NSString::of(
+          need(@IOUSBHost.iousb_host_matching_property_key_speed(), "speed"),
+        ),
       ).raw(),
     )
     is None,
@@ -99,13 +104,13 @@ test "IOUSBHostInterface createMatchingDictionary carries interface fields" {
 ///|
 test "IOUSBHostDevice initWithIOService:IO_OBJECT_NULL fails with an NSError" {
   let handler = fn(_obj, _message_type : UInt, _arg) { () }
-  let dev = need(@IOUSBHost.IOUSBHostDevice::alloc(), "alloc").as_iousbhostobject()
+  let dev = @IOUSBHost.IOUSBHostDevice::alloc().as_iousbhostobject()
   try dev.init_with_io_service_queue_error_interest_handler(0, None, handler) catch {
     @Objc2Runtime.Failed(e) => {
       let err = @Foundation.NSError::from_runtime(e)
       assert_eq(
         err.domain_str(),
-        need(@IOUSBHost.iousb_host_error_domain(), "domain").to_str(),
+        need(@IOUSBHost.iousb_host_error_domain(), "domain"),
       )
       assert_true(err.code() != 0L)
     }
@@ -118,18 +123,18 @@ test "IOUSBHostDevice initWithIOService:IO_OBJECT_NULL fails with an NSError" {
 ///|
 test "IOUSBHost constants match IOUSBHostDefinitions.h" {
   assert_eq(
-    need(@IOUSBHost.iousb_host_matching_property_key_vendor_id(), "vid").to_str(),
+    need(@IOUSBHost.iousb_host_matching_property_key_vendor_id(), "vid"),
     "idVendor",
   )
   assert_eq(
-    need(@IOUSBHost.iousb_host_matching_property_key_product_id(), "pid").to_str(),
+    need(@IOUSBHost.iousb_host_matching_property_key_product_id(), "pid"),
     "idProduct",
   )
   assert_eq(
-    need(@IOUSBHost.iousb_host_property_key_location_id(), "locationID").to_str(),
+    need(@IOUSBHost.iousb_host_property_key_location_id(), "locationID"),
     "locationID",
   )
-  assert_eq(need(@IOUSBHost.iousb_host_error_domain(), "domain").to_str(), "IOUSBHostErrorDomain")
+  assert_eq(need(@IOUSBHost.iousb_host_error_domain(), "domain"), "IOUSBHostErrorDomain")
   assert_eq(@IOUSBHost.iousb_host_default_control_completion_timeout(), 5.0)
   assert_true(@IOUSBHost.iousb_host_version_number() > 0.0)
   assert_eq(@IOUSBHost.IOUSBHostObjectInitOptions::device_seize().bits(), 2L)

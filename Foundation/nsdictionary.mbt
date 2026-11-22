@@ -33,11 +33,7 @@ pub fn NSDictionary::keys_iter(self : NSDictionary) -> Iter[NSObject] {
 ///|
 /// objc2 `NSDictionary::objects`: fast enumeration of `-objectEnumerator`.
 pub fn NSDictionary::objects_iter(self : NSDictionary) -> Iter[NSObject] {
-  match self.object_enumerator() {
-    None => Iter::empty()
-    Some(e) =>
-      @Objc2Runtime.fast_enumerate(e.as_object()).map(NSObject::from_object)
-  }
+        @Objc2Runtime.fast_enumerate(self.object_enumerator().as_object()).map(NSObject::from_object)
 }
 
 ///|
@@ -59,22 +55,18 @@ pub fn NSDictionary::iter2(self : NSDictionary) -> Iter2[NSObject, NSObject] {
 pub fn NSDictionary::from_objects(
   keys : Array[NSObject],
   objects : Array[NSObject],
-) -> NSDictionary? {
+) -> NSDictionary {
   if keys.length() != objects.length() {
     abort("NSDictionary::from_objects: key/object length mismatch")
   }
-  match NSMutableDictionary::dictionary() {
-    None => None
-    Some(d) => {
-      let n = keys.length()
-      let mut i = 0
-      while i < n {
-        d.set_object_for_key(objects[i], keys[i])
-        i = i + 1
-      }
-      Some(d.as_nsdictionary())
-    }
+  let d = NSMutableDictionary::dictionary()
+  let n = keys.length()
+  let mut i = 0
+  while i < n {
+    d.set_object_for_key(objects[i], keys[i])
+    i = i + 1
   }
+  d.as_nsdictionary()
 }
 
 ///|
@@ -82,10 +74,7 @@ pub fn NSDictionary::from_objects(
 pub fn[K : @Objc2Runtime.ObjCObject, V : @Objc2Runtime.ObjCObject] NSDictionary::of_pairs(
   pairs : Array[(K, V)],
 ) -> NSDictionary {
-  let d = match NSMutableDictionary::dictionary() {
-    Some(m) => m
-    None => abort("NSMutableDictionary::dictionary returned nil")
-  }
+  let d = NSMutableDictionary::dictionary()
   for pair in pairs {
     let (k, v) = pair
     d.set_object_for_key(
@@ -93,10 +82,7 @@ pub fn[K : @Objc2Runtime.ObjCObject, V : @Objc2Runtime.ObjCObject] NSDictionary:
       NSObject::from_object(k.as_object()),
     )
   }
-  match NSDictionary::dictionary_with_dictionary(d.as_nsdictionary()) {
-    Some(imm) => imm
-    None => d.as_nsdictionary()
-  }
+  NSDictionary::dictionary_with_dictionary(d.as_nsdictionary())
 }
 
 ///|
@@ -209,10 +195,7 @@ pub extend NSDictionaryOf with Show::{output, to_string}
 ///|
 /// Create an empty `NSDictionaryOf[K, V]`.
 pub fn[K, V] NSDictionaryOf::empty() -> NSDictionaryOf[K, V] {
-  match NSDictionary::dictionary() {
-    Some(d) => { raw: d }
-    None => abort("NSDictionary::dictionary returned nil")
-  }
+  { raw: NSDictionary::dictionary() }
 }
 
 ///|
@@ -262,10 +245,7 @@ pub fn[K : @Objc2Runtime.ObjCObject, V] NSDictionaryOf::contains_key(
 pub fn[K : @Objc2Runtime.ObjCObject, V] NSDictionaryOf::keys(
   self : NSDictionaryOf[K, V],
 ) -> Array[K] {
-  match self.raw.all_keys() {
-    None => []
-    Some(arr) => NSArrayOf::from_nsarray(arr.as_nsarray()).to_array()
-  }
+  NSArrayOf::from_nsarray(self.raw.all_keys().as_nsarray()).to_array()
 }
 
 ///|
@@ -273,10 +253,7 @@ pub fn[K : @Objc2Runtime.ObjCObject, V] NSDictionaryOf::keys(
 pub fn[K, V : @Objc2Runtime.ObjCObject] NSDictionaryOf::values(
   self : NSDictionaryOf[K, V],
 ) -> Array[V] {
-  match self.raw.all_values() {
-    None => []
-    Some(arr) => NSArrayOf::from_nsarray(arr.as_nsarray()).to_array()
-  }
+  NSArrayOf::from_nsarray(self.raw.all_values().as_nsarray()).to_array()
 }
 
 ///|
@@ -389,10 +366,7 @@ pub extend NSMutableDictionaryOf with Show::{output, to_string}
 ///|
 /// Create a new empty `NSMutableDictionaryOf[K, V]`.
 pub fn[K, V] NSMutableDictionaryOf::new() -> NSMutableDictionaryOf[K, V] {
-  match NSMutableDictionary::dictionary() {
-    Some(d) => { raw: d }
-    None => abort("NSMutableDictionary::dictionary returned nil")
-  }
+  { raw: NSMutableDictionary::dictionary() }
 }
 
 ///|
@@ -529,11 +503,7 @@ pub fn[K : @Objc2Runtime.ObjCObject, V] NSDictionaryOf::keys_iter(
 pub fn[K, V : @Objc2Runtime.ObjCObject] NSDictionaryOf::values_iter(
   self : NSDictionaryOf[K, V],
 ) -> Iter[V] {
-  match self.raw.object_enumerator() {
-    None => Iter::empty()
-    Some(e) =>
-      @Objc2Runtime.fast_enumerate(e.as_object()).map(V::from_object)
-  }
+        @Objc2Runtime.fast_enumerate(self.raw.object_enumerator().as_object()).map(V::from_object)
 }
 
 ///|

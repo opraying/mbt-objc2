@@ -26,7 +26,7 @@ test "ATTrackingManager class lookup and trackingAuthorizationStatus" {
   )
   assert_true(@AppTrackingTransparency.ATTrackingManager::class() == cls)
   let name = match @AppTrackingTransparency.ATTrackingManager::description() {
-    Some(s) => s.to_str()
+    Some(s) => s
     None => abort("description")
   }
   assert_eq(name, "ATTrackingManager")

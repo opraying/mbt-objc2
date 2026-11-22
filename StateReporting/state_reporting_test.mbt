@@ -6,14 +6,6 @@
 // port-status: accepted
 
 ///|
-fn[T] need(value : T?, what : String) -> T {
-  match value {
-    Some(x) => x
-    None => abort(what)
-  }
-}
-
-///|
 fn ns(s : String) -> @Foundation.NSString {
   @Foundation.NSString::of(s)
 }
@@ -21,39 +13,24 @@ fn ns(s : String) -> @Foundation.NSString {
 ///|
 test "SRStateReporter for domain" {
   let domain = ns("com.objc2.port")
-  let reporter = need(
-    @StateReporting.SRStateReporter::reporter_for_domain(domain),
-    "SRStateReporter",
-  )
-  let got = need(reporter.domain(), "domain")
-  assert_true(got.is_equal(domain))
+  let reporter = @StateReporting.SRStateReporter::reporter_for_domain(domain)
+  let got = reporter.domain()
+  assert_eq(got, "com.objc2.port")
 }
 
 ///|
 test "SRStateReporter is cached per domain" {
-  let a = need(
-    @StateReporting.SRStateReporter::reporter_for_domain(ns("com.objc2.a")),
-    "reporter a",
-  )
-  let again = need(
-    @StateReporting.SRStateReporter::reporter_for_domain(ns("com.objc2.a")),
-    "reporter a again",
-  )
-  let c = need(
-    @StateReporting.SRStateReporter::reporter_for_domain(ns("com.objc2.c")),
-    "reporter c",
-  )
+  let a = @StateReporting.SRStateReporter::reporter_for_domain(ns("com.objc2.a"))
+  let again = @StateReporting.SRStateReporter::reporter_for_domain(ns("com.objc2.a"))
+  let c = @StateReporting.SRStateReporter::reporter_for_domain(ns("com.objc2.c"))
   assert_true(a.as_object() == again.as_object())
   assert_true(a.as_object() != c.as_object())
-  assert_eq(need(c.domain(), "domain").to_str(), "com.objc2.c")
+  assert_eq(c.domain(), "com.objc2.c")
 }
 
 ///|
 test "SRStateReporter reports do not raise" {
-  let r = need(
-    @StateReporting.SRStateReporter::reporter_for_domain(ns("com.objc2.reports")),
-    "reporter",
-  )
+  let r = @StateReporting.SRStateReporter::reporter_for_domain(ns("com.objc2.reports"))
   let stable = @Foundation.NSDictionaryOf::from_pairs([
     (ns("version"), ns("v1").as_nsobject()),
   ])

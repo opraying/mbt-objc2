@@ -27,14 +27,11 @@ test "STScreenTimeConfiguration class (init/new are NS_UNAVAILABLE)" {
 ///|
 test "STWebpageController reports page state" {
   let mtm = @Objc2Runtime.MainThreadMarker::assert_main()
-  let page = need(
-    @ScreenTime.STWebpageController::new_on_main(mtm),
-    "STWebpageController",
-  )
+  let page = @ScreenTime.STWebpageController::new_on_main(mtm)
   assert_true(page.url() is None)
   page.set_url(@Foundation.NSURL::parse("https://example.com/watch"))
   assert_eq(
-    need(need(page.url(), "url").absolute_string(), "abs").to_str(),
+    need(need(page.url(), "url").absolute_string(), "abs"),
     "https://example.com/watch",
   )
   page.set_url_is_playing_video(true)

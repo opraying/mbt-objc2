@@ -79,10 +79,7 @@ pub extend NSOrderedSetOf with Show::{output, to_string}
 ///|
 /// Create an empty `NSOrderedSetOf[T]`.
 pub fn[T] NSOrderedSetOf::empty() -> NSOrderedSetOf[T] {
-  match NSOrderedSet::ordered_set() {
-    Some(s) => { raw: s }
-    None => abort("NSOrderedSet::ordered_set returned nil")
-  }
+  { raw: NSOrderedSet::ordered_set() }
 }
 
 ///|
@@ -92,10 +89,7 @@ pub fn[T : @Objc2Runtime.ObjCObject] NSOrderedSetOf::from_array(
   items : Array[T],
 ) -> NSOrderedSetOf[T] {
   let arr = NSArrayOf::from_array(items)
-  match NSOrderedSet::ordered_set_with_array(arr.as_nsarray()) {
-    Some(s) => { raw: s }
-    None => abort("NSOrderedSet::ordered_set_with_array returned nil")
-  }
+  { raw: NSOrderedSet::ordered_set_with_array(arr.as_nsarray()) }
 }
 
 ///|
@@ -125,7 +119,7 @@ pub fn[T : @Objc2Runtime.ObjCObject] NSOrderedSetOf::object_at_index(
   if index >= self.raw.count() {
     return None
   }
-  self.raw.object_at_index(index).map(fn(o) { T::from_object(o.as_object()) })
+  Some(T::from_object(self.raw.object_at_index(index).as_object()))
 }
 
 ///|
@@ -190,10 +184,7 @@ pub fn[T : @Objc2Runtime.ObjCObject] NSOrderedSetOf::to_array(
   let n = self.raw.count()
   let mut i = 0UL
   while i < n {
-    match self.raw.object_at_index(i) {
-      Some(o) => out.push(T::from_object(o.as_object()))
-      None => ()
-    }
+    out.push(T::from_object(self.raw.object_at_index(i).as_object()))
     i = i + 1UL
   }
   out

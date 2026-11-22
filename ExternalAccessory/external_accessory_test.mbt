@@ -24,17 +24,11 @@ fn on_macos() -> Bool {
 
 ///|
 test "EAAccessoryManager connected accessories" {
-  let mgr = need(
-    @ExternalAccessory.EAAccessoryManager::shared_accessory_manager(),
-    "EAAccessoryManager",
-  )
-  let again = need(
-    @ExternalAccessory.EAAccessoryManager::shared_accessory_manager(),
-    "EAAccessoryManager again",
-  )
+  let mgr = @ExternalAccessory.EAAccessoryManager::shared_accessory_manager()
+  let again = @ExternalAccessory.EAAccessoryManager::shared_accessory_manager()
   assert_true(mgr.as_nsobject().is_equal(again.as_nsobject()))
   mgr.register_for_local_notifications()
-  let arr = need(mgr.connected_accessories(), "connectedAccessories")
+  let arr = mgr.connected_accessories()
   // Any accessory that is listed must report itself connected.
   arr.each(fn(acc) {
     assert_true(acc.is_connected()) catch { _ => abort("is_connected") }
@@ -43,33 +37,34 @@ test "EAAccessoryManager connected accessories" {
 }
 
 ///|
-test "EAAccessory init raises and is caught" {
-  // "-init not supported. EAAccessoryManager is responsible for creating all objects."
-  assert_true(@ExternalAccessory.EAAccessory::new() is None)
+test "EAAccessory class is present" {
+  // "-init not supported. EAAccessoryManager is responsible for creating all
+  // objects": `new()` is non-null and would abort, so only the class is checked.
+  assert_true(@ExternalAccessory.EAAccessory::static_class() is Some(_))
 }
 
 ///|
 test "ExternalAccessory constants" {
   assert_eq(
-    need(@ExternalAccessory.ea_accessory_did_connect_notification(), "connect").to_str(),
+    need(@ExternalAccessory.ea_accessory_did_connect_notification(), "connect"),
     "EAAccessoryDidConnectNotification",
   )
   assert_eq(
-    need(@ExternalAccessory.ea_accessory_did_disconnect_notification(), "disconnect").to_str(),
+    need(@ExternalAccessory.ea_accessory_did_disconnect_notification(), "disconnect"),
     "EAAccessoryDidDisconnectNotification",
   )
-  assert_eq(need(@ExternalAccessory.ea_accessory_key(), "key").to_str(), "EAAccessoryKey")
+  assert_eq(need(@ExternalAccessory.ea_accessory_key(), "key"), "EAAccessoryKey")
   assert_eq(
     need(
       @ExternalAccessory.ea_bluetooth_accessory_picker_error_domain(),
       "domain",
-    ).to_str(),
+    ),
     "EABluetoothAccessoryPickerErrorDomain",
   )
   match @ExternalAccessory.ea_accessory_selected_key() {
     // `__MAC_NA`: iOS / tvOS only.
     None => assert_true(on_macos())
-    Some(k) => assert_eq(k.to_str(), "EAAccessorySelectedKey")
+    Some(k) => assert_eq(k, "EAAccessorySelectedKey")
   }
   assert_eq(@ExternalAccessory.EAConnectionIDNone, 0U)
   assert_eq(@ExternalAccessory.EABluetoothAccessoryPickerResultCancelled, 2L)
@@ -85,18 +80,12 @@ test "EAWiFiUnconfiguredAccessoryBrowser delegate without searching (iOS)" {
     println("skip: EAWiFiUnconfiguredAccessoryBrowser is iOS-only")
     return
   }
-  let alloc = need(
-    @ExternalAccessory.EAWiFiUnconfiguredAccessoryBrowser::alloc(),
-    "browser alloc",
-  )
-  let delegate = need(@Foundation.NSObject::new(), "delegate")
-  let browser = need(
-    alloc.init_with_delegate(delegate=@ExternalAccessory.EAWiFiUnconfiguredAccessoryBrowserDelegate::from_object(delegate.as_object())),
-    "initWithDelegate:queue:",
-  )
+  let alloc = @ExternalAccessory.EAWiFiUnconfiguredAccessoryBrowser::alloc()
+  let delegate = @Foundation.NSObject::new()
+  let browser = alloc.init_with_delegate(delegate=@ExternalAccessory.EAWiFiUnconfiguredAccessoryBrowserDelegate::from_object(delegate.as_object()))
   assert_true(need(browser.delegate(), "delegate").as_object() == delegate.as_object())
   browser.set_delegate(None)
   assert_true(browser.delegate() is None)
-  let found = need(browser.unconfigured_accessories(), "unconfiguredAccessories")
+  let found = browser.unconfigured_accessories()
   assert_eq(found.count(), 0UL)
 }

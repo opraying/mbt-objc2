@@ -54,12 +54,9 @@ pub fn nsobject_hash_of(obj : Object) -> Int64 {
 }
 
 ///|
-/// `+[NSData dataWithBytes:length:]`. Family Other: +0 then retain. Nil → None.
-pub fn nsdata_from_bytes(bytes : Bytes) -> Object? {
-  match NSData::data_with_bytes(bytes, length=bytes.length().to_uint64()) {
-    None => None
-    Some(d) => Some(d.as_object())
-  }
+/// `+[NSData dataWithBytes:length:]`. Family Other: +0 then retain.
+pub fn nsdata_from_bytes(bytes : Bytes) -> Object {
+  NSData::data_with_bytes(bytes, length=bytes.length().to_uint64()).as_object()
 }
 
 ///|
@@ -87,12 +84,9 @@ pub fn nsobject_responds_to(obj : Object, sel : Sel) -> Bool {
 }
 
 ///|
-/// `+[NSString stringWithString:]`. Family Other. Nil → None.
-pub fn nsstring_from_string(s : Object) -> Object? {
-  match NSString::string_with_string(NSString::from_object(s)) {
-    None => None
-    Some(t) => Some(t.as_object())
-  }
+/// `+[NSString stringWithString:]`. Family Other.
+pub fn nsstring_from_string(s : Object) -> Object {
+  NSString::of(NSString::string_with_string(NSString::from_object(s))).as_object()
 }
 
 ///|
@@ -108,50 +102,36 @@ pub fn nsstring_has_prefix(s : Object, prefix : Object) -> Bool {
 }
 
 ///|
-/// `-[NSString lowercaseString]`. Family Other. Nil → None.
-pub fn nsstring_lower(s : Object) -> Object? {
-  match NSString::from_object(s).lowercase_string() {
-    None => None
-    Some(t) => Some(t.as_object())
-  }
+/// `-[NSString lowercaseString]`. Family Other.
+pub fn nsstring_lower(s : Object) -> Object {
+  NSString::of(NSString::from_object(s).lowercase_string()).as_object()
 }
 
 ///|
-/// `-[NSString stringByAppendingString:]`. Family Other. Nil → None.
-pub fn nsstring_append(s : Object, other : Object) -> Object? {
-  match NSString::from_object(s).string_by_appending_string(
+/// `-[NSString stringByAppendingString:]`. Family Other.
+pub fn nsstring_append(s : Object, other : Object) -> Object {
+  let t = NSString::from_object(s).string_by_appending_string(
     NSString::from_object(other),
-  ) {
-    None => None
-    Some(t) => Some(t.as_object())
-  }
+  )
+  NSString::of(t).as_object()
 }
 
 ///|
-/// `+[NSArray arrayWithObject:]`. Family Other: +0 then retain. Nil → None.
-pub fn nsarray_from_object(obj : Object) -> Object? {
-  match NSArray::array_with_object(NSObject::from_object(obj)) {
-    None => None
-    Some(a) => Some(a.as_object())
-  }
+/// `+[NSArray arrayWithObject:]`. Family Other: +0 then retain.
+pub fn nsarray_from_object(obj : Object) -> Object {
+  NSArray::array_with_object(NSObject::from_object(obj)).as_object()
 }
 
 ///|
-/// `+[NSArray array]`. Empty immutable array. Nil → None.
-pub fn nsarray_empty() -> Object? {
-  match NSArray::array() {
-    None => None
-    Some(a) => Some(a.as_object())
-  }
+/// `+[NSArray array]`. Empty immutable array.
+pub fn nsarray_empty() -> Object {
+  NSArray::array().as_object()
 }
 
 ///|
-/// `+[NSMutableArray array]`. Empty mutable array. Nil → None.
-pub fn nsmutablearray_empty() -> Object? {
-  match NSMutableArray::array() {
-    None => None
-    Some(a) => Some(a.as_object())
-  }
+/// `+[NSMutableArray array]`. Empty mutable array.
+pub fn nsmutablearray_empty() -> Object {
+  NSMutableArray::array().as_object()
 }
 
 ///|
@@ -161,15 +141,13 @@ pub fn nsmutablearray_add(arr : Object, obj : Object) -> Unit {
 }
 
 ///|
-/// `+[NSDictionary dictionaryWithObject:forKey:]`. Family Other. Nil → None.
-pub fn nsdictionary_from_pair(value : Object, key : Object) -> Object? {
-  match NSDictionary::dictionary_with_object(
+/// `+[NSDictionary dictionaryWithObject:forKey:]`. Family Other.
+pub fn nsdictionary_from_pair(value : Object, key : Object) -> Object {
+  let d = NSDictionary::dictionary_with_object(
     NSObject::from_object(value),
     for_key=NSObject::from_object(key),
-  ) {
-    None => None
-    Some(d) => Some(d.as_object())
-  }
+  )
+  d.as_object()
 }
 
 ///|
@@ -182,12 +160,9 @@ pub fn nsdictionary_get(dict : Object, key : Object) -> Object? {
 }
 
 ///|
-/// `+[NSNumber numberWithInteger:]`. Family Other. Nil → None.
-pub fn nsnumber_from_int(n : Int64) -> Object? {
-  match NSNumber::number_with_integer(n) {
-    None => None
-    Some(num) => Some(num.as_object())
-  }
+/// `+[NSNumber numberWithInteger:]`. Family Other.
+pub fn nsnumber_from_int(n : Int64) -> Object {
+  NSNumber::number_with_integer(n).as_object()
 }
 
 ///|
@@ -203,10 +178,7 @@ pub fn nsarray_len(a : Object) -> Int64 {
 }
 
 ///|
-/// `-[NSArray objectAtIndex:]`. Bounds-unchecked. Nil → None.
-pub fn nsarray_at(a : Object, i : Int64) -> Object? {
-  match NSArray::from_object(a).object_at_index(i.reinterpret_as_uint64()) {
-    None => None
-    Some(v) => Some(v.as_object())
-  }
+/// `-[NSArray objectAtIndex:]`. Bounds-unchecked.
+pub fn nsarray_at(a : Object, i : Int64) -> Object {
+  NSArray::from_object(a).object_at_index(i.reinterpret_as_uint64()).as_object()
 }

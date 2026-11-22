@@ -18,23 +18,14 @@ fn[T] need(value : T?, what : String) -> T {
 
 ///|
 test "BGAppRefreshTaskRequest identifier and earliest begin date" {
-  let alloc = need(
-    @BackgroundTasks.BGAppRefreshTaskRequest::alloc(),
-    "BGAppRefreshTaskRequest::alloc",
-  )
-  let req = need(
-    alloc.init_with_identifier("com.objc2.refresh"),
-    "initWithIdentifier:",
-  )
+  let alloc = @BackgroundTasks.BGAppRefreshTaskRequest::alloc()
+  let req = alloc.init_with_identifier("com.objc2.refresh")
   let base = req.as_bgtaskrequest()
-  assert_eq(need(base.identifier(), "identifier").to_str(), "com.objc2.refresh")
+  assert_eq(base.identifier(), "com.objc2.refresh")
   assert_true(base.earliest_begin_date() is None)
-  let when = need(
-    @Foundation.NSDate::date_with_time_interval_since_reference_date(
+  let when = @Foundation.NSDate::date_with_time_interval_since_reference_date(
       800000000.0,
-    ),
-    "NSDate",
-  )
+    )
   base.set_earliest_begin_date(Some(when))
   let back = need(base.earliest_begin_date(), "earliestBeginDate")
   assert_eq(back.time_interval_since_reference_date(), 800000000.0)
@@ -44,14 +35,8 @@ test "BGAppRefreshTaskRequest identifier and earliest begin date" {
 
 ///|
 test "BGProcessingTaskRequest network and power flags" {
-  let alloc = need(
-    @BackgroundTasks.BGProcessingTaskRequest::alloc(),
-    "BGProcessingTaskRequest::alloc",
-  )
-  let req = need(
-    alloc.init_with_identifier("com.objc2.process"),
-    "initWithIdentifier:",
-  )
+  let alloc = @BackgroundTasks.BGProcessingTaskRequest::alloc()
+  let req = alloc.init_with_identifier("com.objc2.process")
   assert_false(req.requires_network_connectivity())
   assert_false(req.requires_external_power())
   req.set_requires_network_connectivity(true)
@@ -62,7 +47,7 @@ test "BGProcessingTaskRequest network and power flags" {
   assert_true(req.requires_network_connectivity())
   assert_false(req.requires_external_power())
   assert_eq(
-    need(req.as_bgtaskrequest().identifier(), "identifier").to_str(),
+    req.as_bgtaskrequest().identifier(),
     "com.objc2.process",
   )
 }
@@ -74,22 +59,16 @@ test "BGContinuedProcessingTaskRequest title, strategy, resources" {
     is Some(_) else {
     return
   }
-  let alloc = need(
-    @BackgroundTasks.BGContinuedProcessingTaskRequest::alloc(),
-    "BGContinuedProcessingTaskRequest::alloc",
-  )
-  let req = need(
-    alloc.init_with_identifier(
+  let alloc = @BackgroundTasks.BGContinuedProcessingTaskRequest::alloc()
+  let req = alloc.init_with_identifier(
       @Foundation.NSString::of("com.objc2.continued"),
       title=@Foundation.NSString::of("Exporting"),
       subtitle=@Foundation.NSString::of("0 of 10"),
-    ),
-    "initWithIdentifier:title:subtitle:",
-  )
-  assert_eq(need(req.title(), "title").to_str(), "Exporting")
-  assert_eq(need(req.subtitle(), "subtitle").to_str(), "0 of 10")
+    )
+  assert_eq(req.title(), "Exporting")
+  assert_eq(req.subtitle(), "0 of 10")
   req.set_subtitle("5 of 10")
-  assert_eq(need(req.subtitle(), "subtitle").to_str(), "5 of 10")
+  assert_eq(req.subtitle(), "5 of 10")
   req.set_strategy(
     @BackgroundTasks.BGContinuedProcessingTaskRequestSubmissionStrategyQueue,
   )
@@ -119,23 +98,14 @@ test "BGTaskScheduler constants and error domain" {
     @BackgroundTasks.bg_task_scheduler_error_domain(),
     "BGTaskSchedulerErrorDomain",
   )
-  assert_eq(domain.to_str(), "BGTaskSchedulerErrorDomain")
+  assert_eq(domain, "BGTaskSchedulerErrorDomain")
 }
 
 ///|
 test "BGTaskScheduler submit fails without permitted identifiers" {
-  let sched = need(
-    @BackgroundTasks.BGTaskScheduler::shared_scheduler(),
-    "sharedScheduler",
-  )
-  let alloc = need(
-    @BackgroundTasks.BGAppRefreshTaskRequest::alloc(),
-    "BGAppRefreshTaskRequest::alloc",
-  )
-  let req = need(
-    alloc.init_with_identifier("com.objc2.unlisted"),
-    "initWithIdentifier:",
-  )
+  let sched = @BackgroundTasks.BGTaskScheduler::shared_scheduler()
+  let alloc = @BackgroundTasks.BGAppRefreshTaskRequest::alloc()
+  let req = alloc.init_with_identifier("com.objc2.unlisted")
   try sched.submit_task_request(req.as_bgtaskrequest()) catch {
     @Objc2Runtime.Failed(raw) => {
       let err = @Foundation.NSError::from_runtime(raw)

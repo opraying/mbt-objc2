@@ -7,15 +7,13 @@ pub fn WKUserScript::at_document_start(
   source : String,
   main_frame_only? : Bool = true,
 ) -> WKUserScript? {
-  match WKUserScript::alloc() {
-    None => None
-    Some(s) =>
-      s.init_with_source(
-        @Foundation.NSString::of(source),
-        injection_time=WKUserScriptInjectionTimeAtDocumentStart,
-        for_main_frame_only=main_frame_only,
-      )
-  }
+  Some(
+    WKUserScript::alloc().init_with_source(
+      @Foundation.NSString::of(source),
+      injection_time=WKUserScriptInjectionTimeAtDocumentStart,
+      for_main_frame_only=main_frame_only,
+    ),
+  )
 }
 
 ///|
@@ -24,24 +22,19 @@ pub fn WKUserScript::at_document_end(
   source : String,
   main_frame_only? : Bool = true,
 ) -> WKUserScript? {
-  match WKUserScript::alloc() {
-    None => None
-    Some(s) =>
-      s.init_with_source(
-        @Foundation.NSString::of(source),
-        injection_time=WKUserScriptInjectionTimeAtDocumentEnd,
-        for_main_frame_only=main_frame_only,
-      )
-  }
+  Some(
+    WKUserScript::alloc().init_with_source(
+      @Foundation.NSString::of(source),
+      injection_time=WKUserScriptInjectionTimeAtDocumentEnd,
+      for_main_frame_only=main_frame_only,
+    ),
+  )
 }
 
 ///|
 /// Extract the JavaScript source string of `self` (`-[WKUserScript source]`).
 pub fn WKUserScript::source_str(self : WKUserScript) -> String? {
-  match self.source() {
-    Some(s) => Some(s.to_str())
-    None => None
-  }
+  Some(self.source())
 }
 
 ///|
@@ -49,10 +42,7 @@ pub fn WKUserScript::source_str(self : WKUserScript) -> String? {
 pub fn WKUserContentController::scripts(
   self : WKUserContentController,
 ) -> Array[WKUserScript] {
-  match self.user_scripts() {
-    Some(arr) => arr.to_array()
-    None => []
-  }
+  self.user_scripts().to_array()
 }
 
 ///|
@@ -64,16 +54,9 @@ pub fn WKWebView::with_frame(
 ) -> WKWebView? {
   let cfg = match configuration {
     Some(c) => c
-    None =>
-      match WKWebViewConfiguration::new() {
-        Some(c) => c
-        None => return None
-      }
+    None => WKWebViewConfiguration::new()
   }
-  match WKWebView::alloc() {
-    Some(view) => view.init_with_frame_configuration(frame, cfg)
-    None => None
-  }
+  Some(WKWebView::alloc().init_with_frame_configuration(frame, cfg))
 }
 
 ///|

@@ -25,7 +25,7 @@ test "QLPreviewPanel class" {
   let _exists = @QuickLookUI.QLPreviewPanel::shared_preview_panel_exists()
   match @QuickLookUI.QLPreviewPanel::description() {
     None => abort("description")
-    Some(s) => assert_true(s.length() > 0UL)
+    Some(s) => assert_true(s.length() > 0)
   }
 }
 
@@ -61,18 +61,12 @@ test "QLPreviewPanel frame / content rect math" {
 ///|
 test "QLPreviewView preview item and flags" {
   let mtm = @Objc2Runtime.MainThreadMarker::assert_main()
-  let raw = need(
-    need(@QuickLookUI.QLPreviewView::alloc_on_main(mtm), "alloc").init_with_frame_style(
-      @CoreFoundation.CGRect::new(0.0, 0.0, 320.0, 240.0),
-      @QuickLookUI.QLPreviewViewStyleCompact,
-    ),
-    "initWithFrame:style:",
+  let raw = @QuickLookUI.QLPreviewView::alloc_on_main(mtm).init_with_frame_style(
+    @CoreFoundation.CGRect::new(0.0, 0.0, 320.0, 240.0),
+    @QuickLookUI.QLPreviewViewStyleCompact,
   )
   let view = @QuickLookUI.QLPreviewView::from_object(raw.as_object())
-  let url = need(
-    @Foundation.NSURL::file_url_with_path("/etc/hosts"),
-    "NSURL",
-  )
+  let url = @Foundation.NSURL::file_url_with_path("/etc/hosts")
   view.set_autostarts(false)
   assert_false(view.autostarts())
   view.set_should_close_with_window(false)

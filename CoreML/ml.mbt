@@ -7,10 +7,7 @@ fn ml_i64_nsarray(
 ) -> @Foundation.NSArrayOf[@Foundation.NSNumber] {
   let nums : Array[@Foundation.NSNumber] = []
   for d in dims {
-    match @Foundation.NSNumber::new_i64(d) {
-      Some(n) => nums.push(n)
-      None => ()
-    }
+    nums.push(@Foundation.NSNumber::new_i64(d))
   }
   @Foundation.NSArrayOf::from_array(nums)
 }
@@ -43,32 +40,25 @@ pub fn MLMultiArray::with_shape(
   shape : Array[Int64],
   data_type : Int64,
 ) -> MLMultiArray raise @Objc2Runtime.CocoaError {
-  match MLMultiArray::alloc() {
-    None => @Objc2Runtime.nil_result(None)
-    Some(raw) =>
-      raw.init_with_shape(ml_i64_nsarray(shape), data_type=data_type)
-  }
+        MLMultiArray::alloc().init_with_shape(ml_i64_nsarray(shape), data_type=data_type)
 }
 
 ///|
 /// Return the tensor shape dimensions of `self` as `Array[Int64]`.
 pub fn MLMultiArray::shape_dims(self : MLMultiArray) -> Array[Int64] {
-  ml_nsarray_to_i64(self.shape().map(fn(a) { a.as_nsarray() }))
+  ml_nsarray_to_i64(Some(self.shape().as_nsarray()))
 }
 
 ///|
 /// Return the tensor stride dimensions of `self` as `Array[Int64]`.
 pub fn MLMultiArray::stride_dims(self : MLMultiArray) -> Array[Int64] {
-  ml_nsarray_to_i64(self.strides().map(fn(a) { a.as_nsarray() }))
+  ml_nsarray_to_i64(Some(self.strides().as_nsarray()))
 }
 
 ///|
 /// Read a linear element as `Double` (`-[MLMultiArray objectAtIndexedSubscript:]`).
-pub fn MLMultiArray::get_f64(self : MLMultiArray, index : Int64) -> Double? {
-  match self.object_at_indexed_subscript(index) {
-    Some(n) => Some(n.as_f64())
-    None => None
-  }
+pub fn MLMultiArray::get_f64(self : MLMultiArray, index : Int64) -> Double {
+  self.object_at_indexed_subscript(index).as_f64()
 }
 
 ///|
@@ -78,10 +68,7 @@ pub fn MLMultiArray::set_f64(
   index : Int64,
   value : Double,
 ) -> Unit {
-  match @Foundation.NSNumber::new_f64(value) {
-    Some(n) => self.set_object_at_indexed_subscript(n, index)
-    None => ()
-  }
+  self.set_object_at_indexed_subscript(@Foundation.NSNumber::new_f64(value), index)
 }
 
 ///|
@@ -90,11 +77,8 @@ pub fn MLMultiArray::set_f64(
 pub fn MLMultiArray::get_at(
   self : MLMultiArray,
   coords : Array[Int64],
-) -> Double? {
-  match self.object_for_keyed_subscript(ml_i64_nsarray(coords)) {
-    Some(n) => Some(n.as_f64())
-    None => None
-  }
+) -> Double {
+  self.object_for_keyed_subscript(ml_i64_nsarray(coords)).as_f64()
 }
 
 ///|
@@ -105,25 +89,19 @@ pub fn MLMultiArray::set_at(
   coords : Array[Int64],
   value : Double,
 ) -> Unit {
-  match @Foundation.NSNumber::new_f64(value) {
-    Some(n) => self.set_object_for_keyed_subscript(n, ml_i64_nsarray(coords))
-    None => ()
-  }
+  self.set_object_for_keyed_subscript(@Foundation.NSNumber::new_f64(value), ml_i64_nsarray(coords))
 }
 
 ///|
 /// Construct a string `MLFeatureValue` from a MoonBit `String`
 /// (`+[MLFeatureValue featureValueWithString:]`).
-pub fn MLFeatureValue::of_str(value : String) -> MLFeatureValue? {
+pub fn MLFeatureValue::of_str(value : String) -> MLFeatureValue {
   MLFeatureValue::feature_value_with_string(value)
 }
 
 ///|
 /// Read the string payload of an `MLFeatureValue` as a MoonBit `String`
 /// (`-[MLFeatureValue stringValue]`).
-pub fn MLFeatureValue::str_value(self : MLFeatureValue) -> String? {
-  match self.string_value() {
-    Some(s) => Some(s.to_str())
-    None => None
-  }
+pub fn MLFeatureValue::str_value(self : MLFeatureValue) -> String {
+  self.string_value()
 }

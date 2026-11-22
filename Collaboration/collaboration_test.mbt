@@ -15,17 +15,14 @@ fn[T] need(value : T?, what : String) -> T {
 
 ///|
 fn local_authority() -> @Collaboration.CBIdentityAuthority {
-  need(
-    @Collaboration.CBIdentityAuthority::local_identity_authority(),
-    "localIdentityAuthority",
-  )
+  @Collaboration.CBIdentityAuthority::local_identity_authority()
 }
 
 ///|
 test "CBIdentityPicker title and multiple selection" {
-  let picker = need(@Collaboration.CBIdentityPicker::new(), "CBIdentityPicker")
+  let picker = @Collaboration.CBIdentityPicker::new()
   picker.set_title(Some(@Foundation.NSString::of("Pick someone")))
-  assert_eq(need(picker.title(), "title").to_str(), "Pick someone")
+  assert_eq(need(picker.title(), "title"), "Pick someone")
   picker.set_allows_multiple_selection(true)
   assert_true(picker.allows_multiple_selection())
   picker.set_allows_multiple_selection(false)
@@ -35,8 +32,8 @@ test "CBIdentityPicker title and multiple selection" {
 ///|
 test "CBIdentityAuthority local has a localized name" {
   let auth = local_authority()
-  assert_true(need(auth.localized_name(), "localizedName").length() > 0UL)
-  assert_true(@Collaboration.CBIdentityAuthority::default_identity_authority() is Some(_))
+  assert_true(auth.localized_name().length() > 0)
+  ignore(@Collaboration.CBIdentityAuthority::default_identity_authority())
 }
 
 ///|
@@ -50,8 +47,8 @@ test "CBUserIdentity uid 0 is root" {
   )
   assert_eq(root.posix_uid(), 0)
   let as_id = root.as_cbidentity()
-  assert_eq(need(as_id.posix_name(), "posixName").to_str(), "root")
-  assert_true(need(as_id.uuid_string(), "UUIDString").length() == 36UL)
+  assert_eq(as_id.posix_name(), "root")
+  assert_true(as_id.uuid_string().length() == 36)
 
   // name lookup gives the same identity
   let by_name = need(
@@ -61,20 +58,17 @@ test "CBUserIdentity uid 0 is root" {
     ),
     "identityWithName root",
   )
-  assert_eq(
-    need(by_name.uuid_string(), "uuid").to_str(),
-    need(as_id.uuid_string(), "uuid").to_str(),
-  )
+  assert_eq(by_name.uuid_string(), as_id.uuid_string())
 
   // UUID string lookup round-trip
   let by_uuid = need(
     @Collaboration.CBIdentity::identity_with_uuid_string(
-      need(as_id.uuid_string(), "uuid"),
+      as_id.uuid_string(),
       authority=local_authority(),
     ),
     "identityWithUUIDString",
   )
-  assert_eq(need(by_uuid.posix_name(), "posixName").to_str(), "root")
+  assert_eq(by_uuid.posix_name(), "root")
 
   // persistent reference round-trip
   let pref = need(as_id.persistent_reference(), "persistentReference")
@@ -83,7 +77,7 @@ test "CBUserIdentity uid 0 is root" {
     @Collaboration.CBIdentity::identity_with_persistent_reference(pref),
     "identityWithPersistentReference",
   )
-  assert_eq(need(back.posix_name(), "posixName").to_str(), "root")
+  assert_eq(back.posix_name(), "root")
 }
 
 ///|
@@ -96,7 +90,7 @@ test "CBGroupIdentity gid 0 is wheel and contains root" {
     "gid 0",
   )
   assert_eq(wheel.posix_gid(), 0)
-  assert_eq(need(wheel.as_cbidentity().posix_name(), "posixName").to_str(), "wheel")
+  assert_eq(wheel.as_cbidentity().posix_name(), "wheel")
   let root = need(
     @Collaboration.CBUserIdentity::user_identity_with_posix_uid(
       0,

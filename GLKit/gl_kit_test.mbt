@@ -86,7 +86,7 @@ fn assert_mat(got : FixedArray[Double], want : FixedArray[Double]) -> Unit raise
 
 ///|
 test "GLKBaseEffect constant color and GLKVector4 roundtrip" {
-  let fx = need(@GLKit.GLKBaseEffect::new(), "GLKBaseEffect")
+  let fx = @GLKit.GLKBaseEffect::new()
   fx.set_use_constant_color(true)
   assert_true(fx.use_constant_color())
   fx.set_constant_color((0.25, 0.5, 0.75, 1.0))
@@ -98,7 +98,7 @@ test "GLKBaseEffect constant color and GLKVector4 roundtrip" {
   fx.set_use_constant_color(false)
   assert_false(fx.use_constant_color())
   fx.set_label(Some(@Foundation.NSString::of("moon effect")))
-  assert_eq(need(fx.label(), "label").to_str(), "moon effect")
+  assert_eq(need(fx.label(), "label"), "moon effect")
 }
 
 ///|
@@ -166,7 +166,7 @@ test "GLKMatrixStack load, translate, push/pop, inverse" {
   @GLKit.glk_matrix_stack_pop(s)
   assert_eq(@GLKit.glk_matrix_stack_size(s), 1)
   assert_mat(tuple16(@GLKit.glk_matrix_stack_get_matrix4(s)), m)
-  stack.release_now()
+  stack.release()
 }
 
 ///|
@@ -189,8 +189,8 @@ test "GLKQuaternion from matrix, slerp, axis" {
 
 ///|
 test "GLKEffectPropertyTransform modelview and derived normal matrix" {
-  let fx = need(@GLKit.GLKBaseEffect::new(), "GLKBaseEffect")
-  let xf = need(fx.transform(), "transform")
+  let fx = @GLKit.GLKBaseEffect::new()
+  let xf = fx.transform()
   xf.set_modelview_matrix(m_t)
   assert_eq(xf.modelview_matrix(), m_t)
   assert_mat(tuple16(xf.modelview_matrix()), m)
@@ -203,13 +203,13 @@ test "GLKEffectPropertyTransform modelview and derived normal matrix" {
 
 ///|
 test "GLKBaseEffect light, material, fog, texture properties" {
-  let fx = need(@GLKit.GLKBaseEffect::new(), "GLKBaseEffect")
+  let fx = @GLKit.GLKBaseEffect::new()
   fx.set_lighting_type(@GLKit.GLKLightingTypePerPixel)
   assert_eq(fx.lighting_type(), 1)
   fx.set_light_model_two_sided(true)
   assert_true(fx.light_model_two_sided())
 
-  let light = need(fx.light0(), "light0")
+  let light = fx.light0()
   light.set_enabled(true)
   assert_true(light.enabled())
   light.set_position((1.0, 2.0, 3.0, 0.0))
@@ -221,13 +221,13 @@ test "GLKBaseEffect light, material, fog, texture properties" {
   light.set_linear_attenuation(0.5)
   assert_eq(light.linear_attenuation(), 0.5)
 
-  let mat = need(fx.material(), "material")
+  let mat = fx.material()
   mat.set_shininess(32.0)
   assert_eq(mat.shininess(), 32.0)
   mat.set_diffuse_color((0.5, 0.25, 0.125, 1.0))
   assert_eq(mat.diffuse_color(), (0.5, 0.25, 0.125, 1.0))
 
-  let fog = need(fx.fog(), "fog")
+  let fog = fx.fog()
   fog.set_enabled(true)
   fog.set_mode(@GLKit.GLKFogModeLinear)
   assert_eq(fog.mode(), 2)
@@ -236,7 +236,7 @@ test "GLKBaseEffect light, material, fog, texture properties" {
   assert_eq(fog.start(), 1.0)
   assert_eq(fog.end(), 10.0)
 
-  let tex = need(fx.texture2d0(), "texture2d0")
+  let tex = fx.texture2d0()
   tex.set_env_mode(@GLKit.GLKTextureEnvModeDecal)
   assert_eq(tex.env_mode(), 2)
   tex.set_name(7)
@@ -251,7 +251,7 @@ test "GLKit enum values and constants" {
   assert_eq(@GLKit.GLKVertexAttribTexCoord1, 4)
   assert_eq(@GLKit.GLKTextureLoaderErrorUnsupportedTextureTarget, 19U)
   assert_eq(
-    need(@GLKit.glk_texture_loader_error_domain(), "GLKTextureLoaderErrorDomain").to_str(),
+    need(@GLKit.glk_texture_loader_error_domain(), "GLKTextureLoaderErrorDomain"),
     "GLKTextureLoaderErrorDomain",
   )
 }

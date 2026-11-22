@@ -199,21 +199,21 @@ pub fn nw_udp_plain_parameters() -> Object? {
 
 ///|
 /// Create empty `nw_parameters_t` (`nw_parameters_create`) with `+1` ownership.
-pub fn nw_default_parameters() -> Object? {
-  nw_parameters_create().map(fn(o) { o.as_object() })
+pub fn nw_default_parameters() -> Object {
+  nw_parameters_create().as_object()
 }
 
 ///|
 /// Create an offline `nw_path_monitor_t` (`nw_path_monitor_create`) with `+1` ownership.
-pub fn nw_path_monitor() -> Object? {
-  nw_path_monitor_create().map(fn(o) { o.as_object() })
+pub fn nw_path_monitor() -> Object {
+  nw_path_monitor_create().as_object()
 }
 
 ///|
 /// Create an offline `nw_path_monitor_t` restricted to `interface_type`
 /// (`nw_path_monitor_create_with_type`).
-pub fn nw_path_monitor_for_interface(interface_type : Int) -> Object? {
-  nw_path_monitor_create_with_type(interface_type).map(fn(o) { o.as_object() })
+pub fn nw_path_monitor_for_interface(interface_type : Int) -> Object {
+  nw_path_monitor_create_with_type(interface_type).as_object()
 }
 
 ///|

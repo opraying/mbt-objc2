@@ -22,43 +22,40 @@ fn ns(s : String) -> @Foundation.NSString {
 
 ///|
 fn context(type_ : Int64, id : String, title : String) -> @ClassKit.CLSContext {
-  need(
-    need(@ClassKit.CLSContext::alloc(), "alloc").init_with_type(
+  @ClassKit.CLSContext::alloc().init_with_type(
       type_,
       identifier=ns(id),
       title=ns(title),
-    ),
-    "CLSContext \{id}",
-  )
+    )
 }
 
 ///|
 test "CLSDataStore shared" {
-  let a = need(@ClassKit.CLSDataStore::shared(), "shared")
-  let b = need(@ClassKit.CLSDataStore::shared(), "shared again")
+  let a = @ClassKit.CLSDataStore::shared()
+  let b = @ClassKit.CLSDataStore::shared()
   assert_true(a.as_nsobject().is_equal(b.as_nsobject()))
 }
 
 ///|
 test "CLSContext properties round-trip" {
   let ctx = context(@ClassKit.CLSContextTypeQuiz, "quiz-1", "Fractions Quiz")
-  assert_eq(need(ctx.identifier(), "identifier").to_str(), "quiz-1")
-  assert_eq(need(ctx.title(), "title").to_str(), "Fractions Quiz")
+  assert_eq(ctx.identifier(), "quiz-1")
+  assert_eq(ctx.title(), "Fractions Quiz")
   assert_eq(ctx.type_(), @ClassKit.CLSContextTypeQuiz)
   ctx.set_title(ns("Fractions Quiz II"))
-  assert_eq(need(ctx.title(), "title").to_str(), "Fractions Quiz II")
+  assert_eq(ctx.title(), "Fractions Quiz II")
   ctx.set_display_order(4L)
   assert_eq(ctx.display_order(), 4L)
   ctx.set_assignable(true)
   assert_true(ctx.is_assignable())
   ctx.set_summary(Some(ns("Adding and subtracting fractions")))
   assert_eq(
-    need(ctx.summary(), "summary").to_str(),
+    need(ctx.summary(), "summary"),
     "Adding and subtracting fractions",
   )
   let math = need(@ClassKit.cls_context_topic_math(), "CLSContextTopicMath")
-  ctx.set_topic(Some(math))
-  assert_true(need(ctx.topic(), "topic").is_equal(math))
+  ctx.set_topic(Some(@Foundation.NSString::of(math)))
+  assert_eq(need(ctx.topic(), "topic"), math)
   ctx.set_suggested_age(@Foundation.NSRange::new(8UL, 3UL))
   assert_eq(ctx.suggested_age(), @Foundation.NSRange::new(8UL, 3UL))
   ctx.set_suggested_completion_time(@Foundation.NSRange::new(10UL, 20UL))
@@ -72,7 +69,7 @@ test "CLSContext properties round-trip" {
   ctx.set_type(@ClassKit.CLSContextTypeCustom)
   ctx.set_custom_type_name(Some(ns("Drill")))
   assert_eq(ctx.type_(), @ClassKit.CLSContextTypeCustom)
-  assert_eq(need(ctx.custom_type_name(), "customTypeName").to_str(), "Drill")
+  assert_eq(need(ctx.custom_type_name(), "customTypeName"), "Drill")
 }
 
 ///|
@@ -82,7 +79,7 @@ test "CLSContext activity and progress capabilities" {
   // checks the unmanaged activity and capability surface.
   let book = context(@ClassKit.CLSContextTypeBook, "book", "Algebra")
   assert_true(book.parent() is None)
-  let activity = need(book.create_new_activity(), "createNewActivity")
+  let activity = book.create_new_activity()
   // Progress writes are dropped without a managed store (0.0 in plain ObjC
   // too), so only the initial state is checked.
   assert_eq(activity.progress(), 0.0)
@@ -91,66 +88,54 @@ test "CLSContext activity and progress capabilities" {
   // context is saved through CLSDataStore (entitlement), so they are not
   // asserted here.
 
-  let cap = need(
-    need(@ClassKit.CLSProgressReportingCapability::alloc(), "alloc").init_with_kind(
+  let cap = @ClassKit.CLSProgressReportingCapability::alloc().init_with_kind(
       @ClassKit.CLSProgressReportingCapabilityKindScore,
       details=ns("out of 10"),
-    ),
-    "CLSProgressReportingCapability",
-  )
+    )
   assert_eq(cap.kind(), @ClassKit.CLSProgressReportingCapabilityKindScore)
-  assert_eq(need(cap.details(), "details").to_str(), "out of 10")
+  assert_eq(need(cap.details(), "details"), "out of 10")
   book.add_progress_reporting_capabilities(
     @Foundation.NSSetOf::from_array([cap]),
   )
-  let caps = need(book.progress_reporting_capabilities(), "capabilities")
+  let caps = book.progress_reporting_capabilities()
   assert_true(caps.count() >= 1UL)
 }
 
 ///|
 test "CLSScoreItem, CLSBinaryItem, CLSQuantityItem" {
-  let score = need(
-    need(@ClassKit.CLSScoreItem::alloc(), "alloc").init_with_identifier(
+  let score = @ClassKit.CLSScoreItem::alloc().init_with_identifier(
       ns("score"),
       title=ns("Total"),
       score=7.0,
       max_score=10.0,
-    ),
-    "CLSScoreItem",
-  )
+    )
   assert_eq(score.score(), 7.0)
   assert_eq(score.max_score(), 10.0)
   score.set_score(9.5)
   assert_eq(score.score(), 9.5)
   assert_eq(
-    need(score.as_clsactivityitem().identifier(), "identifier").to_str(),
+    score.as_clsactivityitem().identifier(),
     "score",
   )
-  assert_eq(need(score.as_clsactivityitem().title(), "title").to_str(), "Total")
+  assert_eq(score.as_clsactivityitem().title(), "Total")
 
-  let bin = need(
-    need(@ClassKit.CLSBinaryItem::alloc(), "alloc").init_with_identifier(
+  let bin = @ClassKit.CLSBinaryItem::alloc().init_with_identifier(
       ns("passed"),
       title=ns("Passed"),
       type_=@ClassKit.CLSBinaryValueTypePassFail,
-    ),
-    "CLSBinaryItem",
-  )
+    )
   assert_eq(bin.value_type(), @ClassKit.CLSBinaryValueTypePassFail)
   bin.set_value(true)
   assert_true(bin.value())
 
-  let qty = need(
-    need(@ClassKit.CLSQuantityItem::alloc(), "alloc").init_with_identifier(
+  let qty = @ClassKit.CLSQuantityItem::alloc().init_with_identifier(
       ns("hints"),
       title=ns("Hints used"),
-    ),
-    "CLSQuantityItem",
-  )
+    )
   qty.set_quantity(3.0)
   assert_eq(qty.quantity(), 3.0)
   qty.as_clsactivityitem().set_title(ns("Hints"))
-  assert_eq(need(qty.as_clsactivityitem().title(), "title").to_str(), "Hints")
+  assert_eq(qty.as_clsactivityitem().title(), "Hints")
 }
 
 ///|
@@ -160,14 +145,14 @@ test "ClassKit constants" {
   assert_eq(@ClassKit.CLSErrorCodeInvalidAccountCredentials, 10L)
   assert_eq(@ClassKit.CLSBinaryValueTypeCorrectIncorrect, 3L)
   assert_eq(
-    need(@ClassKit.cls_error_code_domain(), "CLSErrorCodeDomain").to_str(),
+    need(@ClassKit.cls_error_code_domain(), "CLSErrorCodeDomain"),
     "com.apple.ClassKit",
   )
   let math = need(@ClassKit.cls_context_topic_math(), "math")
   let sci = need(@ClassKit.cls_context_topic_science(), "science")
-  assert_true(!math.is_equal(sci))
+  assert_true(math != sci)
   assert_eq(
-    need(@ClassKit.cls_predicate_key_path_title(), "title").to_str(),
+    need(@ClassKit.cls_predicate_key_path_title(), "title"),
     "title",
   )
 }

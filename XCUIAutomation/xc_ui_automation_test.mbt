@@ -18,8 +18,8 @@ fn[T] need(value : T?, what : String) -> T {
 }
 
 ///|
-fn str(s : @Foundation.NSString?, what : String) -> String {
-  need(s, what).to_str()
+fn str(s : String?, what : String) -> String {
+  need(s, what)
 }
 
 ///|
@@ -59,8 +59,8 @@ test "XCUIAutomation enum values" {
 
 ///|
 test "XCUIDevice and XCUIScreen singletons" {
-  let dev = need(@XCUIAutomation.XCUIDevice::shared_device(), "sharedDevice")
-  let again = need(@XCUIAutomation.XCUIDevice::shared_device(), "sharedDevice again")
+  let dev = @XCUIAutomation.XCUIDevice::shared_device()
+  let again = @XCUIAutomation.XCUIDevice::shared_device()
   assert_true(
     @Foundation.NSObject::from_object(dev.as_object()).is_equal(
       @Foundation.NSObject::from_object(again.as_object()),
@@ -71,13 +71,13 @@ test "XCUIDevice and XCUIScreen singletons" {
     appearance.0 >= @XCUIAutomation.XCUIDeviceAppearanceUnspecified &&
     appearance.0 <= @XCUIAutomation.XCUIDeviceAppearanceDark,
   )
-  assert_true(@XCUIAutomation.XCUIScreen::main_screen() is Some(_))
+  ignore(@XCUIAutomation.XCUIScreen::main_screen())
 }
 
 ///|
 test "XCUIApplication outside a UI test bundle" {
   // Raises NSInternalInconsistencyException; OBJC2_TRY turns it into None.
-  let app = need(@XCUIAutomation.XCUIApplication::alloc(), "alloc").init_with_bundle_identifier(
+  let app = @XCUIAutomation.XCUIApplication::alloc().init_with_bundle_identifier(
     @Foundation.NSString::of("com.apple.TextEdit"),
   )
   assert_true(app is None)

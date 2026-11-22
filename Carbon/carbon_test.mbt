@@ -108,7 +108,8 @@ test "PostEventToQueue, IsEventInQueue, RemoveEventFromQueue" {
     @Carbon.remove_event_from_queue(queue, ev)
     0
   } catch {
-    StatusError(_, c) => c
+    @Objc2Runtime.StatusError(_, c) => c
+    _ => -1
   }
   assert_eq(code, @Carbon.eventNotInQueueErr)
   @Carbon.release_event(ev)
@@ -143,5 +144,5 @@ test "TISCopyCurrentKeyboardInputSource input source id" {
   let s = @Objc2Runtime.cfstring_to_string(id)
   assert_true(s.length() > 0)
   assert_true(s.contains("."))
-  src.release_now()
+  src.release()
 }

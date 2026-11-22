@@ -12,14 +12,12 @@ pub fn detect_language(text : String) -> String? {
       @Foundation.NSString::of(text),
     ) {
     None => None
-    Some(obj) => {
-      let tag = @Foundation.NSString::from_object(obj.as_object()).to_str()
+    Some(tag) =>
       if tag == "" || tag == "und" {
         None
       } else {
         Some(tag)
       }
-    }
   }
 }
 
@@ -31,22 +29,14 @@ pub fn language_hypotheses(
   max_count? : Int = 4,
 ) -> Array[(String, Double)] {
   let out : Array[(String, Double)] = []
-  match NLLanguageRecognizer::new() {
-    None => out
-    Some(rec) => {
-      rec.process_string(text)
-      match rec.language_hypotheses_with_maximum(max_count.to_uint64()) {
-        None => out
-        Some(dict) => {
-          for pair in dict.to_array() {
-            let (lang_ns, num) = pair
-            out.push((lang_ns.to_str(), num.as_f64()))
-          }
-          out
-        }
-      }
-    }
+  let rec = NLLanguageRecognizer::new()
+  rec.process_string(text)
+  let dict = rec.language_hypotheses_with_maximum(max_count.to_uint64())
+  for pair in dict.to_array() {
+    let (lang_ns, num) = pair
+    out.push((lang_ns.to_string(), num.as_f64()))
   }
+  out
 }
 
 ///|
@@ -54,32 +44,21 @@ pub fn language_hypotheses(
 /// (`NLTokenUnitWord`, `NLTokenUnitSentence`, `NLTokenUnitParagraph`, …).
 pub fn tokenize(text : String, unit : Int64) -> Array[@Foundation.NSRange] {
   let out : Array[@Foundation.NSRange] = []
-  let raw = match NLTokenizer::alloc() {
-    Some(t) => t
-    None => return out
-  }
-  let tok = match raw.init_with_unit(unit) {
-    Some(t) => t
-    None => return out
-  }
+  let tok = NLTokenizer::alloc().init_with_unit(unit)
   let ns = @Foundation.NSString::of(text)
   tok.set_string(Some(ns))
-  match tok.tokens_for_range(@Foundation.NSRange::new(0UL, ns.length())) {
-    None => out
-    Some(arr) => {
-      let n = arr.len()
-      let mut i = 0
-      while i < n {
-        let v : @Foundation.NSValue? = arr.get_as(i)
-        match v {
-          Some(nsval) => out.push(nsval.range_value())
-          None => ()
-        }
-        i = i + 1
-      }
-      out
+  let arr = tok.tokens_for_range(@Foundation.NSRange::new(0UL, ns.length()))
+  let n = arr.len()
+  let mut i = 0
+  while i < n {
+    let v : @Foundation.NSValue? = arr.get_as(i)
+    match v {
+      Some(nsval) => out.push(nsval.range_value())
+      None => ()
     }
+    i = i + 1
   }
+  out
 }
 
 ///|
@@ -102,10 +81,7 @@ pub fn word_tokens(text : String) -> Array[String] {
   let out : Array[String] = []
   let ns = @Foundation.NSString::of(text)
   for r in tokenize_words(text) {
-    match ns.substring_with_range(r) {
-      Some(sub) => out.push(sub.to_str())
-      None => ()
-    }
+    out.push(ns.substring_with_range(r))
   }
   out
 }

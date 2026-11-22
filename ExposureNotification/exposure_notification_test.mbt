@@ -32,10 +32,7 @@ test "ENExposureConfiguration weight / threshold round-trip" {
   if !present() {
     return
   }
-  let config = need(
-    @ExposureNotification.ENExposureConfiguration::new(),
-    "ENExposureConfiguration",
-  )
+  let config = @ExposureNotification.ENExposureConfiguration::new()
   config.set_immediate_duration_weight(150.0)
   assert_eq(config.immediate_duration_weight(), 150.0)
   config.set_near_duration_weight(80.0)
@@ -54,11 +51,11 @@ test "ENExposureConfiguration weight / threshold round-trip" {
   config.set_minimum_risk_score_full_range(42.5)
   assert_eq(config.minimum_risk_score_full_range(), 42.5)
   let thresholds = @Foundation.NSArrayOf::from_array([
-    need(@Foundation.NSNumber::new_i64(50L), "50"),
-    need(@Foundation.NSNumber::new_i64(70L), "70"),
+    @Foundation.NSNumber::new_i64(50L),
+    @Foundation.NSNumber::new_i64(70L),
   ])
   config.set_attenuation_duration_thresholds(thresholds)
-  let back = need(config.attenuation_duration_thresholds(), "thresholds")
+  let back = config.attenuation_duration_thresholds()
   assert_eq(back.len(), 2)
   let second : @Foundation.NSNumber = need(back.get_as(1), "thresholds[1]")
   assert_eq(second.as_i64(), 70L)
@@ -69,10 +66,10 @@ test "ENTemporaryExposureKey round-trip" {
   if !present() {
     return
   }
-  let key = need(@ExposureNotification.ENTemporaryExposureKey::new(), "key")
+  let key = @ExposureNotification.ENTemporaryExposureKey::new()
   let bytes = b"\x00\x01\x02\x03\x04\x05\x06\x07\x08\x09\x0a\x0b\x0c\x0d\x0e\x0f"
-  key.set_key_data(need(@Foundation.NSData::from_bytes(bytes), "NSData"))
-  assert_eq(need(key.key_data(), "keyData").to_bytes(), bytes)
+  key.set_key_data(@Foundation.NSData::from_bytes(bytes))
+  assert_eq(key.key_data().to_bytes(), bytes)
   key.set_rolling_period(144)
   assert_eq(key.rolling_period(), 144)
   key.set_rolling_start_number(2_650_000)

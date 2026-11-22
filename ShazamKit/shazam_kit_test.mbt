@@ -23,45 +23,51 @@ fn silence_signature(
   seconds : Int,
 ) -> @ShazamKit.SHSignature raise @Objc2Runtime.CocoaError {
   let format = need(
-    need(@AVFAudio.AVAudioFormat::alloc(), "alloc").init_standard_format_with_sample_rate_channels(
+    @AVFAudio.AVAudioFormat::alloc().init_standard_format_with_sample_rate_channels(
       48000.0, 1,
     ),
     "AVAudioFormat",
   )
   let frames = 48000U * seconds.reinterpret_as_uint()
   let buf = need(
-    need(@AVFAudio.AVAudioPCMBuffer::alloc(), "alloc").init_with_pcm_format(
+    @AVFAudio.AVAudioPCMBuffer::alloc().init_with_pcm_format(
       format,
       frame_capacity=frames,
     ),
     "AVAudioPCMBuffer",
   )
   buf.set_frame_length(frames)
-  let gen = need(@ShazamKit.SHSignatureGenerator::new(), "SHSignatureGenerator")
+  let gen = @ShazamKit.SHSignatureGenerator::new()
   gen.append_buffer(@AVFAudio.AVAudioPCMBuffer::from_object(buf.as_object()))
-  need(gen.signature(), "signature")
+  gen.signature()
 }
 
 ///|
 fn media_item(title : String, artist : String) -> @ShazamKit.SHMediaItem {
-  need(
-    @ShazamKit.SHMediaItem::media_item_with_properties(
+  @ShazamKit.SHMediaItem::media_item_with_properties(
       @Foundation.NSDictionary::of_pairs([
-        (need(@ShazamKit.sh_media_item_title(), "title key"), @Foundation.NSString::of(title)),
-        (need(@ShazamKit.sh_media_item_artist(), "artist key"), @Foundation.NSString::of(artist)),
-        (need(@ShazamKit.sh_media_item_isrc(), "isrc key"), @Foundation.NSString::of("USRC17607839")),
+        (
+          @Foundation.NSString::of(need(@ShazamKit.sh_media_item_title(), "title key")),
+          @Foundation.NSString::of(title),
+        ),
+        (
+          @Foundation.NSString::of(need(@ShazamKit.sh_media_item_artist(), "artist key")),
+          @Foundation.NSString::of(artist),
+        ),
+        (
+          @Foundation.NSString::of(need(@ShazamKit.sh_media_item_isrc(), "isrc key")),
+          @Foundation.NSString::of("USRC17607839"),
+        ),
       ]),
-    ),
-    "SHMediaItem",
-  )
+    )
 }
 
 ///|
 test "SHSignature and SHSession" {
-  let sig = need(@ShazamKit.SHSignature::new(), "SHSignature")
+  let sig = @ShazamKit.SHSignature::new()
   assert_eq(sig.duration(), 0.0)
-  let session = need(@ShazamKit.SHSession::new(), "SHSession")
-  let cat = need(session.catalog(), "catalog")
+  let session = @ShazamKit.SHSession::new()
+  let cat = session.catalog()
   assert_true(cat.minimum_query_signature_duration() > 0.0)
   assert_true(
     cat.maximum_query_signature_duration() >= cat.minimum_query_signature_duration(),
@@ -72,18 +78,18 @@ test "SHSignature and SHSession" {
 test "SHSignatureGenerator and data representation round-trip" {
   let sig = silence_signature(3)
   assert_true((sig.duration() - 3.0).abs() < 0.1)
-  let data = need(sig.data_representation(), "dataRepresentation")
+  let data = sig.data_representation()
   assert_true(data.len() > 0L)
   let back = @ShazamKit.SHSignature::signature_with_data_representation(data)
   assert_true((back.duration() - sig.duration()).abs() < 0.001)
-  assert_eq(need(back.data_representation(), "data'").to_bytes(), data.to_bytes())
+  assert_eq(back.data_representation().to_bytes(), data.to_bytes())
 }
 
 ///|
 test "SHSignature from garbage data is an error" {
   let rejected = try
     @ShazamKit.SHSignature::signature_with_data_representation(
-      need(@Foundation.NSData::from_bytes(b"not a signature"), "data"),
+      @Foundation.NSData::from_bytes(b"not a signature"),
     )
   catch {
     @Objc2Runtime.Failed(_) => true
@@ -97,50 +103,44 @@ test "SHSignature from garbage data is an error" {
 ///|
 test "SHMediaItem properties" {
   let item = media_item("Moon Song", "The Bits")
-  assert_eq(need(item.title(), "title").to_str(), "Moon Song")
-  assert_eq(need(item.artist(), "artist").to_str(), "The Bits")
-  assert_eq(need(item.isrc(), "isrc").to_str(), "USRC17607839")
+  assert_eq(need(item.title(), "title"), "Moon Song")
+  assert_eq(need(item.artist(), "artist"), "The Bits")
+  assert_eq(need(item.isrc(), "isrc"), "USRC17607839")
   assert_true(item.subtitle() is None)
-  let v = need(
-    item.value_for_property(need(@ShazamKit.sh_media_item_title(), "key")),
-    "valueForProperty",
-  )
+  let v = item.value_for_property(need(@ShazamKit.sh_media_item_title(), "key"))
   assert_true(v.is_equal(@Foundation.NSString::of("Moon Song").as_nsobject()))
 }
 
 ///|
 test "SHCustomCatalog add, data round-trip, write and reload" {
-  let catalog = need(@ShazamKit.SHCustomCatalog::new(), "SHCustomCatalog")
+  let catalog = @ShazamKit.SHCustomCatalog::new()
   let sig = silence_signature(4)
   catalog.add_reference_signature(
     sig,
     representing_media_items=@Foundation.NSArrayOf::from_array([media_item("Moon Song", "The Bits")]),
   )
-  let data = need(catalog.data_representation(), "dataRepresentation")
+  let data = catalog.data_representation()
   assert_true(data.len() > 0L)
-  let copy = need(@ShazamKit.SHCustomCatalog::alloc(), "alloc").init_with_data_representation(data)
-  assert_true(need(copy.data_representation(), "data'").len() > 0L)
+  let copy = @ShazamKit.SHCustomCatalog::alloc().init_with_data_representation(data)
+  assert_true(copy.data_representation().len() > 0L)
 
-  let url = need(
-    @Foundation.NSURL::file_url_with_path(
+  let url = @Foundation.NSURL::file_url_with_path(
       @Foundation.NSString::of("/tmp/objc2-shazamkit-test.shazamcatalog"),
-    ),
-    "url",
-  )
+    )
   catalog.write_to_url(url)
-  let reloaded = need(@ShazamKit.SHCustomCatalog::new(), "SHCustomCatalog")
+  let reloaded = @ShazamKit.SHCustomCatalog::new()
   reloaded.add_custom_catalog_from_url(url)
-  assert_true(need(reloaded.data_representation(), "reloaded data").len() > 0L)
+  assert_true(reloaded.data_representation().len() > 0L)
 }
 
 ///|
 test "SHRange and error codes" {
-  let r = need(@ShazamKit.SHRange::range_with_lower_bound(1.5, upper_bound=4.25), "SHRange")
+  let r = @ShazamKit.SHRange::range_with_lower_bound(1.5, upper_bound=4.25)
   assert_eq(r.lower_bound(), 1.5)
   assert_eq(r.upper_bound(), 4.25)
   assert_eq(@ShazamKit.SHErrorCodeInvalidAudioFormat, 100L)
   assert_eq(@ShazamKit.SHErrorCodeSignatureDurationInvalid, 201L)
   assert_eq(@ShazamKit.SHErrorCodeCustomCatalogInvalidURL, 301L)
   assert_eq(@ShazamKit.SHErrorCodeMediaItemFetchFailed, 600L)
-  assert_eq(need(@ShazamKit.sh_error_domain(), "SHErrorDomain").to_str(), "com.apple.ShazamKit")
+  assert_eq(need(@ShazamKit.sh_error_domain(), "SHErrorDomain"), "com.apple.ShazamKit")
 }

@@ -13,57 +13,45 @@ fn[T] need(value : T?, what : String) -> T {
 
 ///|
 test "NSFetchRequest new" {
-  let _ = need(@CoreData.NSFetchRequest::new(), "NSFetchRequest")
+  let _ = @CoreData.NSFetchRequest::new()
 }
 
 ///|
 test "NSEntityDescription name" {
-  let entity = need(@CoreData.NSEntityDescription::new(), "NSEntityDescription")
-  let name = need(@Foundation.NSString::from_str(b"Person"), "Person")
+  let entity = @CoreData.NSEntityDescription::new()
+  let name = need(@Foundation.NSString::from_utf8(b"Person"), "Person")
   entity.set_name(Some(name))
   let got = need(entity.name(), "name")
-  assert_true(got.is_equal(name))
+  assert_eq(got, "Person")
 }
 
 ///|
 test "in-memory CoreData stack: model, store, insert, save, and fetch round-trip" {
   // 1. Construct NSEntityDescription ("Person") with "name" (String) and "age" (Integer64)
-  let person_entity = need(
-    @CoreData.NSEntityDescription::new(),
-    "Person NSEntityDescription",
-  )
+  let person_entity = @CoreData.NSEntityDescription::new()
   person_entity.set_name(Some(@Foundation.NSString::of("Person")))
   person_entity.set_managed_object_class_name(
     @Foundation.NSString::of("NSManagedObject"),
   )
 
-  let name_attr = need(
-    @CoreData.NSAttributeDescription::new_attribute(
+  let name_attr = @CoreData.NSAttributeDescription::new_attribute(
       "name",
       @CoreData.NSStringAttributeType,
       optional=false,
-    ),
-    "name attribute",
-  )
-  let age_attr = need(
-    @CoreData.NSAttributeDescription::new_attribute(
+    )
+  let age_attr = @CoreData.NSAttributeDescription::new_attribute(
       "age",
       @CoreData.NSInteger64AttributeType,
       optional=false,
-    ),
-    "age attribute",
-  )
+    )
   assert_eq(name_attr.attribute_type(), @CoreData.NSStringAttributeType)
   assert_eq(age_attr.attribute_type(), @CoreData.NSInteger64AttributeType)
 
   person_entity.set_properties(@Foundation.NSArrayOf::from_array([name_attr.as_nspropertydescription(), age_attr.as_nspropertydescription()]))
 
-  let model = need(
-    @CoreData.NSManagedObjectModel::new(),
-    "NSManagedObjectModel",
-  )
+  let model = @CoreData.NSManagedObjectModel::new()
   model.set_entities(@Foundation.NSArrayOf::from_array([person_entity]))
-  let entities = need(model.entities(), "model.entities")
+  let entities = model.entities()
   assert_eq(entities.count(), 1UL)
 
   // 2. Create NSPersistentStoreCoordinator and attach NSInMemoryStoreType
@@ -71,45 +59,33 @@ test "in-memory CoreData stack: model, store, insert, save, and fetch round-trip
     @CoreData.ns_in_memory_store_type(),
     "NSInMemoryStoreType",
   )
-  assert_eq(store_type.to_str(), "InMemory")
+  assert_eq(store_type, "InMemory")
 
-  let psc = need(
-    @CoreData.NSPersistentStoreCoordinator::new_with_model(model),
-    "NSPersistentStoreCoordinator",
-  )
-  let store = psc.add_persistent_store(store_type)
-  let stores = need(psc.persistent_stores(), "persistent_stores")
+  let psc = @CoreData.NSPersistentStoreCoordinator::new_with_model(model)
+  let store = psc.add_persistent_store(@Foundation.NSString::of(store_type))
+  let stores = psc.persistent_stores()
   assert_eq(stores.count(), 1UL)
   let _ = store
 
   // 3. Create NSManagedObjectContext, insert two Person records, and save
-  let ctx = need(
-    @CoreData.NSManagedObjectContext::new_with_concurrency_type(
+  let ctx = @CoreData.NSManagedObjectContext::new_with_concurrency_type(
       @CoreData.NSMainQueueConcurrencyType,
-    ),
-    "NSManagedObjectContext",
-  )
+    )
   ctx.set_persistent_store_coordinator(Some(psc))
   assert_eq(ctx.concurrency_type(), @CoreData.NSMainQueueConcurrencyType)
 
-  let alice = need(
-    @CoreData.NSEntityDescription::insert_new_object_for_entity_for_name(
+  let alice = @CoreData.NSEntityDescription::insert_new_object_for_entity_for_name(
       @Foundation.NSString::of("Person"),
       in_managed_object_context=ctx,
-    ),
-    "insert Alice",
-  )
+    )
   alice.set_value(
     Some(@Foundation.NSString::of("Alice").as_nsobject()),
     for_key=@Foundation.NSString::of("name"),
   )
-  let age_30 = need(@Foundation.NSNumber::new_i64(30L), "30")
+  let age_30 = @Foundation.NSNumber::new_i64(30L)
   alice.set_value(Some(age_30.as_nsobject()), for_key="age")
 
-  let bob = need(
-    @CoreData.NSManagedObject::insert_into("Person", ctx),
-    "insert Bob",
-  )
+  let bob = @CoreData.NSManagedObject::insert_into("Person", ctx)
   bob.set_str("name", "Bob")
   bob.set_i64("age", 42L)
 
@@ -119,20 +95,14 @@ test "in-memory CoreData stack: model, store, insert, save, and fetch round-trip
 
   // 4. Reset context and also query from a fresh context sharing the coordinator
   ctx.reset()
-  let reader_ctx = need(
-    @CoreData.NSManagedObjectContext::new_with_concurrency_type(
+  let reader_ctx = @CoreData.NSManagedObjectContext::new_with_concurrency_type(
       @CoreData.NSMainQueueConcurrencyType,
-    ),
-    "reader NSManagedObjectContext",
-  )
+    )
   reader_ctx.set_persistent_store_coordinator(Some(psc))
 
-  let req = need(
-    @CoreData.NSFetchRequest::fetch_request_with_entity_name(
+  let req = @CoreData.NSFetchRequest::fetch_request_with_entity_name(
       @Foundation.NSString::of("Person"),
-    ),
-    "NSFetchRequest",
-  )
+    )
   let results = reader_ctx.execute_fetch_request(req)
   assert_eq(results.count(), 2UL)
 

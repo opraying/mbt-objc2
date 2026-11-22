@@ -64,7 +64,7 @@ test "NSExceptionHandler delegate round-trip" {
     "NSExceptionHandler",
   )
   let old = h.delegate()
-  let d = need(@Foundation.NSObject::new(), "delegate")
+  let d = @Foundation.NSObject::new()
   h.set_delegate(d)
   assert_true(need(h.delegate(), "delegate()").as_object() == d.as_object())
   match old {
@@ -76,14 +76,14 @@ test "NSExceptionHandler delegate round-trip" {
 ///|
 test "ExceptionHandling constants match NSExceptionHandler.h" {
   assert_eq(
-    need(@ExceptionHandling.ns_uncaught_system_exception_exception(), "sys").to_str(),
+    need(@ExceptionHandling.ns_uncaught_system_exception_exception(), "sys"),
     "NSUncaughtSystemExceptionException",
   )
   assert_eq(
-    need(@ExceptionHandling.ns_uncaught_runtime_error_exception(), "rt").to_str(),
+    need(@ExceptionHandling.ns_uncaught_runtime_error_exception(), "rt"),
     "NSUncaughtRuntimeErrorException",
   )
-  assert_eq(need(@ExceptionHandling.ns_stack_trace_key(), "key").to_str(), "NSStackTraceKey")
+  assert_eq(need(@ExceptionHandling.ns_stack_trace_key(), "key"), "NSStackTraceKey")
   assert_eq(@ExceptionHandling.NSHandleUncaughtExceptionMask, 2U)
   assert_eq(@ExceptionHandling.NSHandleOtherExceptionMask, 512U)
   assert_eq(@ExceptionHandling.NSHangOnTopLevelExceptionMask, 8U)

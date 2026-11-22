@@ -28,7 +28,7 @@ fn macos_only() -> Bool {
 ///|
 fn main_dispatch_queue() -> @Dispatch.DispatchQueue {
   // `-[NSOperationQueue underlyingQueue]` is typed now.
-  match need(@Foundation.NSOperationQueue::main_queue(), "mainQueue").underlying_queue() {
+  match @Foundation.NSOperationQueue::main_queue().underlying_queue() {
     Some(q) => q
     None => @Dispatch.DispatchQueue::main()
   }
@@ -37,14 +37,11 @@ fn main_dispatch_queue() -> @Dispatch.DispatchQueue {
 ///|
 test "OSSystemExtensionManager sharedManager" {
   guard macos_only() else { return }
-  let mgr = need(
-    @SystemExtensions.OSSystemExtensionManager::shared_manager(),
-    "sharedManager",
-  )
-  let again = need(@SystemExtensions.OSSystemExtensionManager::shared_manager(), "again")
+  let mgr = @SystemExtensions.OSSystemExtensionManager::shared_manager()
+  let again = @SystemExtensions.OSSystemExtensionManager::shared_manager()
   assert_true(mgr.as_nsobject().is_equal(again.as_nsobject()))
   let desc = need(mgr.as_nsobject().description(), "description")
-  assert_true(desc.len() > 0L)
+  assert_true(desc.length() > 0)
 }
 
 ///|
@@ -52,20 +49,11 @@ test "OSSystemExtensionRequest factories keep the identifier" {
   guard macos_only() else { return }
   let q = main_dispatch_queue()
   let id = @Foundation.NSString::of("com.example.objc2.extension")
-  let act = need(
-    @SystemExtensions.OSSystemExtensionRequest::activation_request_for_extension(id, queue=q),
-    "activation",
-  )
-  let deact = need(
-    @SystemExtensions.OSSystemExtensionRequest::deactivation_request_for_extension(id, queue=q),
-    "deactivation",
-  )
-  let props = need(
-    @SystemExtensions.OSSystemExtensionRequest::properties_request_for_extension(id, queue=q),
-    "properties",
-  )
+  let act = @SystemExtensions.OSSystemExtensionRequest::activation_request_for_extension(id, queue=q)
+  let deact = @SystemExtensions.OSSystemExtensionRequest::deactivation_request_for_extension(id, queue=q)
+  let props = @SystemExtensions.OSSystemExtensionRequest::properties_request_for_extension(id, queue=q)
   for r in [act, deact, props] {
-    assert_eq(need(r.identifier(), "identifier").to_str(), "com.example.objc2.extension")
+    assert_eq(r.identifier(), "com.example.objc2.extension")
     assert_true(r.delegate() is None)
   }
   assert_false(act.as_nsobject().is_equal(deact.as_nsobject()))
@@ -74,43 +62,40 @@ test "OSSystemExtensionRequest factories keep the identifier" {
 ///|
 test "OSSystemExtensionsWorkspace for an app without extensions" {
   guard macos_only() else { return }
-  match @SystemExtensions.OSSystemExtensionsWorkspace::shared_workspace() {
-    None => () // macOS < 15
-    Some(ws) =>
-      try
-        ws.system_extensions_for_application_with_bundle_id(
-          @Foundation.NSString::of("com.example.objc2.no-such-app"),
+  let ws = @SystemExtensions.OSSystemExtensionsWorkspace::shared_workspace()
+        try
+      ws.system_extensions_for_application_with_bundle_id(
+        @Foundation.NSString::of("com.example.objc2.no-such-app"),
+      )
+    catch {
+      @Objc2Runtime.Failed(_) as e => {
+        // API_UNAVAILABLE(macos): the selector answers nil without writing
+        // an error, which the NSError convention reports as missingError.
+        let d = e.domain()
+        assert_true(
+          d ==
+          need(@SystemExtensions.os_system_extension_error_domain(), "domain") ||
+          d == "__objc2.missingError",
         )
-      catch {
-        @Objc2Runtime.Failed(_) as e => {
-          // API_UNAVAILABLE(macos): the selector answers nil without writing
-          // an error, which the NSError convention reports as missingError.
-          let d = e.domain()
-          assert_true(
-            d ==
-            need(@SystemExtensions.os_system_extension_error_domain(), "domain").to_str() ||
-            d == "__objc2.missingError",
-          )
-        }
-        e => fail("unexpected \{e}")
-      } noraise {
-        set => assert_eq(set.len(), 0)
       }
-  }
+      e => fail("unexpected \{e}")
+    } noraise {
+      set => assert_eq(set.len(), 0)
+    }
 }
 
 ///|
 test "error domain and codes" {
   guard macos_only() else { return }
   assert_eq(
-    need(@SystemExtensions.os_system_extension_error_domain(), "domain").to_str(),
+    need(@SystemExtensions.os_system_extension_error_domain(), "domain"),
     "OSSystemExtensionErrorDomain",
   )
   assert_eq(@SystemExtensions.OSSystemExtensionErrorExtensionNotFound, 4L)
   assert_eq(@SystemExtensions.OSSystemExtensionErrorAuthorizationRequired, 13L)
   assert_eq(@SystemExtensions.OSSystemExtensionRequestWillCompleteAfterReboot, 1L)
   assert_eq(
-    need(@SystemExtensions.os_bundle_usage_description_key(), "key").to_str(),
+    need(@SystemExtensions.os_bundle_usage_description_key(), "key"),
     "OSBundleUsageDescription",
   )
 }

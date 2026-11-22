@@ -13,16 +13,13 @@ fn[T] need(value : T?, what : String) -> T {
 
 ///|
 test "AVAudioEngine new" {
-  let engine = need(@AVFAudio.AVAudioEngine::new(), "AVAudioEngine")
+  let engine = @AVFAudio.AVAudioEngine::new()
   assert_false(engine.is_running())
 }
 
 ///|
 test "AVAudioEnvironmentNode listener position round-trip" {
-  let node = need(
-    @AVFAudio.AVAudioEnvironmentNode::new(),
-    "AVAudioEnvironmentNode",
-  )
+  let node = @AVFAudio.AVAudioEnvironmentNode::new()
   node.set_listener_position((1.0, 2.0, 3.0))
   assert_eq(node.listener_position(), (1.0, 2.0, 3.0))
   let (x, y, z) = node.listener_position()
@@ -33,7 +30,7 @@ test "AVAudioEnvironmentNode listener position round-trip" {
 
 ///|
 test "AVAudioFormat standard 48kHz stereo float properties and equality" {
-  let raw = need(@AVFAudio.AVAudioFormat::alloc(), "AVAudioFormat alloc")
+  let raw = @AVFAudio.AVAudioFormat::alloc()
   let fmt = need(
     raw.init_standard_format_with_sample_rate_channels(48000.0, 2),
     "init_standard_format_with_sample_rate_channels",
@@ -71,10 +68,7 @@ test "AVAudioFormat standard 48kHz stereo float properties and equality" {
 test "AVAudioChannelLayout stereo layout tag and format integration" {
   // kAudioChannelLayoutTag_Stereo = (101 << 16) | 2 = 6619138
   let stereo_tag = (101U << 16) | 2U
-  let layout = need(
-    @AVFAudio.AVAudioChannelLayout::with_tag(stereo_tag),
-    "AVAudioChannelLayout::with_tag",
-  )
+  let layout = @AVFAudio.AVAudioChannelLayout::with_tag(stereo_tag)
   assert_eq(layout.layout_tag(), stereo_tag)
   assert_eq(layout.channel_count(), 2)
 
@@ -94,10 +88,7 @@ test "AVAudioPCMBuffer allocation and frame_length round-trip" {
     @AVFAudio.AVAudioFormat::standard_with_sample_rate(48000.0, 2),
     "stereo 48kHz format",
   )
-  let raw_buf = need(
-    @AVFAudio.AVAudioPCMBuffer::alloc(),
-    "AVAudioPCMBuffer alloc",
-  )
+  let raw_buf = @AVFAudio.AVAudioPCMBuffer::alloc()
   let buf = need(
     raw_buf.init_with_pcm_format(fmt, frame_capacity=1024),
     "init_with_pcm_format_frame_capacity",
@@ -118,9 +109,9 @@ test "AVAudioPCMBuffer allocation and frame_length round-trip" {
 
 ///|
 test "AVAudioEngine offline attach, connect, and detach AVAudioPlayerNode" {
-  let engine = need(@AVFAudio.AVAudioEngine::new(), "AVAudioEngine")
-  let player = need(@AVFAudio.AVAudioPlayerNode::new(), "AVAudioPlayerNode")
-  let mixer = need(@AVFAudio.AVAudioMixerNode::new(), "AVAudioMixerNode")
+  let engine = @AVFAudio.AVAudioEngine::new()
+  let player = @AVFAudio.AVAudioPlayerNode::new()
+  let mixer = @AVFAudio.AVAudioMixerNode::new()
   let fmt = need(
     @AVFAudio.AVAudioFormat::standard_with_sample_rate(48000.0, 2),
     "stereo 48kHz format",
@@ -130,7 +121,7 @@ test "AVAudioEngine offline attach, connect, and detach AVAudioPlayerNode" {
   engine.attach_node(player.as_avaudionode())
   engine.attach_node(mixer.as_avaudionode())
 
-  let attached = need(engine.attached_nodes(), "attached_nodes")
+  let attached = engine.attached_nodes()
   assert_true(attached.count() >= 2UL)
   assert_true(attached.contains_object(player.as_avaudionode()))
   assert_true(attached.contains_object(mixer.as_avaudionode()))
@@ -140,17 +131,14 @@ test "AVAudioEngine offline attach, connect, and detach AVAudioPlayerNode" {
     mixer.as_avaudionode(),
     format=fmt,
   )
-  let points = need(
-    engine.output_connection_points_for_node(
+  let points = engine.output_connection_points_for_node(
       player.as_avaudionode(),
       output_bus=0UL,
-    ),
-    "output_connection_points",
-  )
+    )
   assert_eq(points.count(), 1UL)
 
   engine.detach_node(player.as_avaudionode())
-  let attached_after = need(engine.attached_nodes(), "attached_nodes after")
+  let attached_after = engine.attached_nodes()
   assert_false(attached_after.contains_object(player.as_avaudionode()))
   assert_false(engine.is_running())
 }
@@ -158,13 +146,13 @@ test "AVAudioEngine offline attach, connect, and detach AVAudioPlayerNode" {
 ///|
 test "AVAudioPCMBuffer floatChannelData: one writable pointer per channel" {
   let fmt = need(
-    need(@AVFAudio.AVAudioFormat::alloc(), "alloc").init_standard_format_with_sample_rate_channels(
+    @AVFAudio.AVAudioFormat::alloc().init_standard_format_with_sample_rate_channels(
       44100.0, 2,
     ),
     "format",
   )
   let buf = need(
-    need(@AVFAudio.AVAudioPCMBuffer::alloc(), "alloc").init_with_pcm_format(
+    @AVFAudio.AVAudioPCMBuffer::alloc().init_with_pcm_format(
       fmt,
       frame_capacity=16,
     ),

@@ -24,9 +24,7 @@ test "NSView::subclass overrides isFlipped / drawRect: / acceptsFirstResponder" 
   let view = @AppKit.NSView::from_object(
     want(
       decl.instance_with(fn(o) {
-        @AppKit.NSView::from_object(o)
-        .init_with_frame(frame)
-        .map(fn(v) { v.as_object() })
+        Some(@AppKit.NSView::from_object(o).init_with_frame(frame).as_object())
       }),
       "instance_with",
     ),
@@ -40,7 +38,7 @@ test "NSView::subclass overrides isFlipped / drawRect: / acceptsFirstResponder" 
     view.as_nsobject().is_kind_of_class(@AppKit.NSView::class()),
   )
   // A plain NSView keeps the inherited behaviour.
-  let plain = want(@AppKit.NSView::with_frame(frame), "NSView")
+  let plain = @AppKit.NSView::with_frame(frame)
   assert_false(plain.is_flipped())
 }
 
@@ -52,7 +50,7 @@ test "NSWindowDelegate / NSTableViewDataSource protocol hooks via generated call
       false
     })
     |> @AppKit.NSWindowDelegate::on_window_will_close(fn(_me, note) {
-      closed.push(note.name().map(fn(n) { n.to_str() }).unwrap_or("?"))
+      closed.push(note.name())
     })
     |> @AppKit.NSTableViewDataSource::on_number_of_rows_in_table_view(fn(
       _me,
@@ -69,11 +67,9 @@ test "NSWindowDelegate / NSTableViewDataSource protocol hooks via generated call
     ),
   )
   let win_delegate = @AppKit.NSWindowDelegate::from_object(obj)
-  let table = want(
-    @AppKit.NSTableView::alloc(),
-    "NSTableView alloc",
-  ).init_with_frame(@CoreFoundation.CGRect::new(0.0, 0.0, 10.0, 10.0))
-  let table = want(table, "NSTableView")
+  let table = @AppKit.NSTableView::alloc().init_with_frame(
+    @CoreFoundation.CGRect::new(0.0, 0.0, 10.0, 10.0),
+  )
   assert_eq(
     @AppKit.NSTableViewDataSource::from_object(obj).number_of_rows_in_table_view(
       table,
@@ -85,6 +81,6 @@ test "NSWindowDelegate / NSTableViewDataSource protocol hooks via generated call
   table.reload_data()
   assert_eq(table.number_of_rows(), 7L)
   let note = @Foundation.NSNotification::notification_with_name("Obc2WillClose")
-  win_delegate.window_will_close(want(note, "note"))
+  win_delegate.window_will_close(note)
   assert_eq(closed, ["Obc2WillClose"])
 }

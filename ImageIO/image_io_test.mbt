@@ -169,13 +169,13 @@ test "in-memory PNG decode properties and CGImageDestination PNG/TIFF round-trip
   )
 
   // Deterministic cleanup check
-  rt_tiff_src.release_now()
-  rt_png_img.release_now()
-  rt_png_src.release_now()
-  dest.release_now()
-  out_png_data.release_now()
-  img.release_now()
-  props.release_now()
-  src.release_now()
-  cf_data.release_now()
+  rt_tiff_src.release()
+  rt_png_img.release()
+  rt_png_src.release()
+  dest.release()
+  out_png_data.release()
+  img.release()
+  props.release()
+  src.release()
+  cf_data.release()
 }

@@ -14,7 +14,7 @@ test "cf_dictionary: duplicate_keys" {
   assert_eq(@CoreFoundation.cf_dictionary_count(dict.raw()), 1L)
   let got = need(@CoreFoundation.cf_dictionary_get(dict.raw(), foo.raw()), "foo")
   assert_true(@CoreFoundation.cf_string_has_prefix(@CoreFoundation.CFString::from_cftype(got), port_str("bar").raw()))
-  dict.release_now()
+  dict.release()
 }
 
 // ------------------------------------------------------------ date.rs
@@ -38,8 +38,8 @@ test "dictionary: empty" {
   assert_false(
     @CoreFoundation.cf_dictionary_contains_value(dict1.raw(), dict1.raw()),
   )
-  dict1.release_now()
-  dict2.release_now()
+  dict1.release()
+  dict2.release()
 }
 
 ///|
@@ -83,7 +83,7 @@ test "dictionary: mutable_dictionary" {
   assert_eq(get("a"), None)
   @CoreFoundation.cf_dictionary_remove_all_values(d)
   assert_eq(@CoreFoundation.cf_dictionary_count(d), 0L)
-  dict.release_now()
+  dict.release()
 }
 
 ///|
@@ -112,7 +112,7 @@ test "dictionary: contains" {
       port_str("invalid value").raw(),
     ),
   )
-  dict.release_now()
+  dict.release()
 }
 
 ///|
@@ -137,7 +137,7 @@ test "dictionary: heterogenous" {
   let b = need(@CoreFoundation.cf_dictionary_get(d, t), "b")
   assert_true(@CoreFoundation.cf_equal(b, f))
   assert_true(@CoreFoundation.cf_dictionary_get(d, f) is None)
-  dict.release_now()
+  dict.release()
 }
 
 // ------------------------------------------------------------ error.rs

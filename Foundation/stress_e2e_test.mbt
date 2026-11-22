@@ -39,7 +39,7 @@ test "stress: Scoped GIL multi-threaded contention and 0->N->0 transitions" {
   let base_sources = @Objc2Runtime.gil_source_count()
   let nso = @Objc2Runtime.class_get(b"NSObject")
   let hash_sel = @Objc2Runtime.sel_register(b"hash")
-  let probe = @Foundation.NSObject::new().unwrap()
+  let probe = @Foundation.NSObject::new()
   let t0 = stress_now_ns()
   let mut total_callbacks = 0
   let mut total_main_ops = 0
@@ -116,7 +116,7 @@ test "stress: >=1M Object + CFRetained + Block ref churn and RSS curve" {
           let mut j = 0
           while j < chunk {
             // 1. ObjC Object churn (NSObject + NSString + NSData)
-            let obj = @Foundation.NSObject::new().unwrap()
+            let obj = @Foundation.NSObject::new()
             let s = @Foundation.NSString::of("stress-payload-0123456789")
             let d = s.data_using_encoding(@Foundation.NSStringEncoding(@Foundation.NSUTF8StringEncoding)).unwrap()
             if d.length() == 0UL {
@@ -125,7 +125,7 @@ test "stress: >=1M Object + CFRetained + Block ref churn and RSS curve" {
             ignore(obj)
             // 2. CFRetained churn (CFString adopt + drop)
             let retained = @Objc2Runtime.cfstring_from_string("cf-stress-payload").unwrap()
-            retained.release_now()
+            retained.release()
             // 3. Block create + drop churn (every 10th iter to mix in block RC)
             if j % 10 == 0 {
               let b = @Objc2Runtime.block_void(fn() { () })
@@ -173,7 +173,7 @@ test "stress: real NSURLSession data + file download + NSOperationQueue async" {
   // 1. Real NSURLSession data: URL tasks via @Objc2Runtime.run_async (CFRunLoopDriver)
   let completed = Ref(0)
   @Objc2Runtime.run_async(() => {
-    let session = @Foundation.NSURLSession::shared_session().unwrap()
+    let session = @Foundation.NSURLSession::shared_session()
     let url = @Foundation.NSURL::url_with_string(
       @Foundation.NSString::of("data:text/plain;base64,b2JqYzItd2F2ZTMtc3RyZXNz"),
     ).unwrap()
@@ -202,8 +202,8 @@ test "stress: real NSURLSession data + file download + NSOperationQueue async" {
   if ok_write {
     let file_url = @Foundation.NSURL::file_url_with_path(
       @Foundation.NSString::of(tmp_path),
-    ).unwrap()
-    let session = @Foundation.NSURLSession::shared_session().unwrap()
+    )
+    let session = @Foundation.NSURLSession::shared_session()
     let dl_ok = Ref(false)
     let task = session.download_task_with_url_completion_handler(
       file_url,
@@ -222,13 +222,13 @@ test "stress: real NSURLSession data + file download + NSOperationQueue async" {
           }
         }
       },
-    ).unwrap()
+    )
     task.as_nsurlsessiontask().resume_()
     // Pump runloop briefly until download callback finishes (up to 3s).
     let start = stress_now_ns()
     while !dl_ok.val && stress_now_ns() - start < 3_000_000_000UL {
-      let rl = @Foundation.NSRunLoop::current_run_loop().unwrap()
-      let until = @Foundation.NSDate::date_with_time_interval_since_now(0.01).unwrap()
+      let rl = @Foundation.NSRunLoop::current_run_loop()
+      let until = @Foundation.NSDate::date_with_time_interval_since_now(0.01)
       ignore(rl.run_mode(@Foundation.NSRunLoop::default_mode().unwrap(), before_date=until))
     }
     assert_true(dl_ok.val)
@@ -237,7 +237,7 @@ test "stress: real NSURLSession data + file download + NSOperationQueue async" {
   // 3. NSOperationQueue barrier via run_async (CFRunLoopDriver)
   let barrier_ok = Ref(false)
   @Objc2Runtime.run_async(() => {
-    let q = @Foundation.NSOperationQueue::new().unwrap()
+    let q = @Foundation.NSOperationQueue::new()
     q.wait_barrier_async()
     barrier_ok.val = true
   })

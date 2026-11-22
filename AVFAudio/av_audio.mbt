@@ -9,11 +9,7 @@ pub fn AVAudioFormat::standard_with_sample_rate(
   sample_rate : Double,
   channels : UInt,
 ) -> AVAudioFormat? {
-  match AVAudioFormat::alloc() {
-    Some(raw) =>
-      raw.init_standard_format_with_sample_rate_channels(sample_rate, channels)
-    None => None
-  }
+        AVAudioFormat::alloc().init_standard_format_with_sample_rate_channels(sample_rate, channels)
 }
 
 ///|
@@ -24,14 +20,11 @@ pub fn AVAudioFormat::standard_with_layout(
   sample_rate : Double,
   layout : AVAudioChannelLayout,
 ) -> AVAudioFormat? {
-  match AVAudioFormat::alloc() {
-    Some(raw) =>
-      raw.init_standard_format_with_sample_rate_channel_layout(
-        sample_rate,
-        layout,
-      )
-    None => None
-  }
+  let raw = AVAudioFormat::alloc()
+        Some(raw.init_standard_format_with_sample_rate_channel_layout(
+      sample_rate,
+      layout,
+    ))
 }
 
 ///|
@@ -44,16 +37,13 @@ pub fn AVAudioFormat::with_common_format(
   channels : UInt,
   interleaved? : Bool = false,
 ) -> AVAudioFormat? {
-  match AVAudioFormat::alloc() {
-    Some(raw) =>
-      raw.init_with_common_format_sample_rate_channels(
-        common_format,
-        sample_rate,
-        channels,
-        interleaved=interleaved,
-      )
-    None => None
-  }
+  let raw = AVAudioFormat::alloc()
+        raw.init_with_common_format_sample_rate_channels(
+      common_format,
+      sample_rate,
+      channels,
+      interleaved=interleaved,
+    )
 }
 
 ///|
@@ -63,11 +53,7 @@ pub fn AVAudioPCMBuffer::with_capacity(
   format : AVAudioFormat,
   frame_capacity : UInt,
 ) -> AVAudioPCMBuffer? {
-  match AVAudioPCMBuffer::alloc() {
-    Some(raw) =>
-      raw.init_with_pcm_format(format, frame_capacity=frame_capacity)
-    None => None
-  }
+        AVAudioPCMBuffer::alloc().init_with_pcm_format(format, frame_capacity=frame_capacity)
 }
 
 ///|
@@ -75,6 +61,6 @@ pub fn AVAudioPCMBuffer::with_capacity(
 /// (`+[AVAudioChannelLayout layoutWithLayoutTag:]`).
 pub fn AVAudioChannelLayout::with_tag(
   layout_tag : UInt,
-) -> AVAudioChannelLayout? {
+) -> AVAudioChannelLayout {
   AVAudioChannelLayout::layout_with_layout_tag(layout_tag)
 }

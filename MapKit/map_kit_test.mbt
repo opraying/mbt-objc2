@@ -28,27 +28,23 @@ let world : Double = 268435456.0 // MKMapSizeWorld width/height (2^28)
 
 ///|
 test "MKPointAnnotation title" {
-  let pin = need(@MapKit.MKPointAnnotation::new(), "MKPointAnnotation")
-  let title = need(@Foundation.NSString::from_str(b"objc2"), "title")
-  pin.as_mkshape().set_title(Some(title))
+  let pin = @MapKit.MKPointAnnotation::new()
+  pin.as_mkshape().set_title(Some(@Foundation.NSString::of("objc2")))
   match pin.as_mkshape().title() {
     None => abort("title")
-    Some(t) => assert_true(t.is_equal(title))
+    Some(t) => assert_eq(t, "objc2")
   }
 }
 
 ///|
 test "MKPointAnnotation coordinate and subtitle round-trip" {
-  let pin = need(
-    need(@MapKit.MKPointAnnotation::alloc(), "alloc").init_with_coordinate_title(
-      coord(35.6812, 139.7671),
-      title=@Foundation.NSString::of("Tokyo Station"),
-      subtitle=@Foundation.NSString::of("Marunouchi"),
-    ),
-    "initWithCoordinate:title:subtitle:",
+  let pin = @MapKit.MKPointAnnotation::alloc().init_with_coordinate_title(
+    coord(35.6812, 139.7671),
+    title=@Foundation.NSString::of("Tokyo Station"),
+    subtitle=@Foundation.NSString::of("Marunouchi"),
   )
   assert_eq(pin.coordinate(), coord(35.6812, 139.7671))
-  assert_eq(need(pin.as_mkshape().subtitle(), "subtitle").to_str(), "Marunouchi")
+  assert_eq(need(pin.as_mkshape().subtitle(), "subtitle"), "Marunouchi")
   pin.set_coordinate(coord(-33.8568, 151.2153))
   assert_eq(pin.coordinate().latitude, -33.8568)
   assert_eq(pin.coordinate().longitude, 151.2153)
@@ -125,12 +121,9 @@ test "MKCoordinateRegion from distance and from map rect" {
 
 ///|
 test "MKCircle center, radius and bounding map rect" {
-  let circle = need(
-    @MapKit.MKCircle::circle_with_center_coordinate(
-      coord(48.8584, 2.2945),
-      radius=500.0,
-    ),
-    "MKCircle",
+  let circle = @MapKit.MKCircle::circle_with_center_coordinate(
+    coord(48.8584, 2.2945),
+    radius=500.0,
   )
   assert_eq(circle.coordinate(), coord(48.8584, 2.2945))
   assert_eq(circle.radius(), 500.0)
@@ -144,87 +137,70 @@ test "MKCircle center, radius and bounding map rect" {
 
 ///|
 test "MKDistanceFormatter formats and parses metric distances" {
-  let f = need(@MapKit.MKDistanceFormatter::new(), "MKDistanceFormatter")
+  let f = @MapKit.MKDistanceFormatter::new()
   f.set_locale(
-    need(
-      @Foundation.NSLocale::locale_with_locale_identifier("en_US"),
-      "en_US",
-    ),
+    @Foundation.NSLocale::locale_with_locale_identifier("en_US"),
   )
   f.set_units(@MapKit.MKDistanceFormatterUnitsMetric)
   f.set_unit_style(@MapKit.MKDistanceFormatterUnitStyleAbbreviated)
   assert_eq(f.units(), @MapKit.MKDistanceFormatterUnitsMetric)
   assert_eq(f.unit_style(), @MapKit.MKDistanceFormatterUnitStyleAbbreviated)
-  assert_eq(need(f.string_from_distance(1500.0), "1500 m").to_str(), "1.5 km")
+  assert_eq(f.string_from_distance(1500.0), "1.5 km")
   assert_eq(f.distance_from_string("2 km"), 2000.0)
   f.set_unit_style(@MapKit.MKDistanceFormatterUnitStyleFull)
   assert_true(
-    need(f.string_from_distance(1500.0), "full").to_str().contains("kilometers"),
+    f.string_from_distance(1500.0).contains("kilometers"),
   )
 }
 
 ///|
 test "MKMapItem from MKPlacemark with editable fields" {
-  let place = need(
-    need(@MapKit.MKPlacemark::alloc(), "alloc").init_with_coordinate(coord(37.3349, -122.009)),
-    "MKPlacemark",
-  )
-  let item = need(
-    need(@MapKit.MKMapItem::alloc(), "alloc").init_with_placemark(place),
-    "MKMapItem",
-  )
+  let place = @MapKit.MKPlacemark::alloc().init_with_coordinate(coord(37.3349, -122.009))
+  let item = @MapKit.MKMapItem::alloc().init_with_placemark(place)
   assert_false(item.is_current_location())
   item.set_name(Some(@Foundation.NSString::of("Apple Park")))
   item.set_phone_number(Some(@Foundation.NSString::of("+1-408-996-1010")))
   item.set_url(@Foundation.NSURL::parse("https://www.apple.com"))
-  assert_eq(need(item.name(), "name").to_str(), "Apple Park")
+  assert_eq(need(item.name(), "name"), "Apple Park")
   // MapKit normalises the phone number's formatting.
-  assert_true(need(item.phone_number(), "phone").to_str().contains("996-1010"))
+  assert_true(need(item.phone_number(), "phone").contains("996-1010"))
   assert_eq(
-    need(need(item.url(), "url").absolute_string(), "abs").to_str(),
+    need(need(item.url(), "url").absolute_string(), "abs"),
     "https://www.apple.com",
   )
   let cafe = need(@MapKit.mk_point_of_interest_category_cafe(), "cafe")
-  item.set_point_of_interest_category(Some(cafe))
+  item.set_point_of_interest_category(Some(@Foundation.NSString::of(cafe)))
   assert_eq(
-    @Foundation.NSString::from_object(
-      need(item.point_of_interest_category(), "category").as_object(),
-    ).to_str(),
-    cafe.to_str(),
+    need(item.point_of_interest_category(), "category"),
+    cafe,
   )
-  assert_true(item.placemark() is Some(_))
+  ignore(item.placemark())
 }
 
 ///|
 test "MKPointOfInterestFilter include / exclude" {
   let cafe = need(@MapKit.mk_point_of_interest_category_cafe(), "cafe")
   let bank = need(@MapKit.mk_point_of_interest_category_bank(), "bank")
-  let only_cafe = need(
-    need(@MapKit.MKPointOfInterestFilter::alloc(), "alloc").init_including_categories(
-      @Foundation.NSArrayOf::from_array([cafe]),
-    ),
-    "including",
+  let only_cafe = @MapKit.MKPointOfInterestFilter::alloc().init_including_categories(
+    @Foundation.NSArrayOf::from_array([@Foundation.NSString::of(cafe)]),
   )
   assert_true(only_cafe.includes_category(cafe))
   assert_false(only_cafe.includes_category(bank))
   assert_true(only_cafe.excludes_category(bank))
-  let all = need(@MapKit.MKPointOfInterestFilter::filter_including_all_categories(), "all")
+  let all = @MapKit.MKPointOfInterestFilter::filter_including_all_categories()
   assert_true(all.includes_category(bank))
-  let none = need(@MapKit.MKPointOfInterestFilter::filter_excluding_all_categories(), "none")
+  let none = @MapKit.MKPointOfInterestFilter::filter_excluding_all_categories()
   assert_true(none.excludes_category(cafe))
 }
 
 ///|
 test "MKLocalSearchRequest query and region (not started)" {
-  let req = need(
-    need(@MapKit.MKLocalSearchRequest::alloc(), "alloc").init_with_natural_language_query(
-      @Foundation.NSString::of("coffee"),
-    ),
-    "MKLocalSearchRequest",
+  let req = @MapKit.MKLocalSearchRequest::alloc().init_with_natural_language_query(
+    @Foundation.NSString::of("coffee"),
   )
-  assert_eq(need(req.natural_language_query(), "query").to_str(), "coffee")
+  assert_eq(need(req.natural_language_query(), "query"), "coffee")
   req.set_natural_language_query(Some(@Foundation.NSString::of("tea")))
-  assert_eq(need(req.natural_language_query(), "query").to_str(), "tea")
-  assert_eq(need(@MapKit.mk_error_domain(), "MKErrorDomain").to_str(), "MKErrorDomain")
+  assert_eq(need(req.natural_language_query(), "query"), "tea")
+  assert_eq(need(@MapKit.mk_error_domain(), "MKErrorDomain"), "MKErrorDomain")
   assert_eq(@MapKit.MKErrorUnknown, 1UL)
 }

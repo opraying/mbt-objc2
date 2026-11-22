@@ -10,23 +10,23 @@ fn port_ns(s : String) -> @Foundation.NSString {
 /// Pointer identity through public API: `+[NSValue valueWithNonretainedObject:]`
 /// stores the object pointer, and `-isEqualToValue:` compares those bytes.
 fn port_same(a : @Foundation.NSObject, b : @Foundation.NSObject) -> Bool {
-  let va = need(@Foundation.NSValue::value_with_nonretained_object(an_object=a), "va")
-  let vb = need(@Foundation.NSValue::value_with_nonretained_object(an_object=b), "vb")
+  let va = @Foundation.NSValue::value_with_nonretained_object(an_object=a)
+  let vb = @Foundation.NSValue::value_with_nonretained_object(an_object=b)
   va.is_equal_to_value(vb)
 }
 
 ///|
 fn port_i32(n : Int) -> @Foundation.NSNumber {
-  need(@Foundation.NSNumber::new_i32(n), "new_i32")
+  @Foundation.NSNumber::new_i32(n)
 }
 
 ///|
 fn port_sample_array(len : Int) -> @Foundation.NSArray {
   let objs : Array[@Foundation.NSObject] = []
   for _ in 0..<len {
-    objs.push(need(@Foundation.NSObject::new(), "NSObject::new"))
+    objs.push(@Foundation.NSObject::new())
   }
-  need(@Foundation.NSArray::from_objects(objs), "sample_array")
+  @Foundation.NSArray::from_objects(objs)
 }
 
 ///|
@@ -35,7 +35,7 @@ fn port_sample_number_array(len : Int) -> @Foundation.NSArray {
   for i in 0..<len {
     objs.push(port_i32(i).as_nsobject())
   }
-  need(@Foundation.NSArray::from_objects(objs), "sample_number_array")
+  @Foundation.NSArray::from_objects(objs)
 }
 
 ///|
@@ -49,60 +49,51 @@ fn port_exc_text(exc : @Objc2Runtime.Exception) -> String {
 
 ///|
 fn port_str_of(o : @Foundation.NSObject?) -> String {
-  @Foundation.NSString::from_object(need(o, "string object").as_object()).to_str()
+  @Foundation.NSString::from_object(need(o, "string object").as_object()).to_string()
 }
 
 // ---------------------------------------------------------------- array.rs
 
 ///|
 fn port_sample_dict(key : String) -> @Foundation.NSDictionary {
-  need(
-    @Foundation.NSDictionary::from_objects(
+  @Foundation.NSDictionary::from_objects(
       [port_ns(key).as_nsobject()],
-      [need(@Foundation.NSObject::new(), "obj")],
-    ),
-    "sample_dict",
-  )
+      [@Foundation.NSObject::new()],
+    )
 }
 
 ///|
 fn port_sample_mut_dict() -> @Foundation.NSMutableDictionary {
-  need(
-    @Foundation.NSMutableDictionary::dictionary_with_objects_for_keys_count(
+  @Foundation.NSMutableDictionary::dictionary_with_objects_for_keys_count(
       [
-        need(@Foundation.NSObject::new(), "a"),
-        need(@Foundation.NSObject::new(), "b"),
-        need(@Foundation.NSObject::new(), "c"),
+        @Foundation.NSObject::new(),
+        @Foundation.NSObject::new(),
+        @Foundation.NSObject::new(),
       ],
       [port_i32(1).as_nsobject(), port_i32(2).as_nsobject(), port_i32(3).as_nsobject()],
-    ),
-    "sample_dict",
-  )
+    )
 }
 
 ///|
 fn port_value(bytes : Bytes, encoding : String) -> @Foundation.NSValue {
-  need(@Foundation.NSValue::value_with_bytes(bytes, obj_c_type=encoding), "value")
+  @Foundation.NSValue::value_with_bytes(bytes, obj_c_type=encoding)
 }
 
 ///|
 fn port_mdata(bytes : Bytes) -> @Foundation.NSMutableData {
-  need(@Foundation.NSMutableData::from_bytes(bytes), "mutable data")
+  @Foundation.NSMutableData::from_bytes(bytes)
 }
 
 ///|
 fn port_attr(s : String) -> @Foundation.NSAttributedString {
-  need(
-    need(@Foundation.NSAttributedString::alloc(), "alloc").init_with_string(
+  @Foundation.NSAttributedString::alloc().init_with_string(
       port_ns(s),
-    ),
-    "initWithString:",
-  )
+    )
 }
 
 ///|
 fn port_attr_str(s : @Foundation.NSAttributedString) -> String {
-  need(s.string(), "string").to_str()
+  s.string()
 }
 
 ///|
@@ -148,14 +139,16 @@ fn port_from_base_class(cls : @Objc2Runtime.Class) -> String? {
     need(@Objc2Runtime.class_create_instance(cls), "obj2"),
   )
   ignore(@Objc2Runtime.take_exception())
-  let dict = @Foundation.NSDictionary::dictionary_with_objects_for_keys_count(
-    [need(@Foundation.NSObject::new(), "v1"), need(@Foundation.NSObject::new(), "v2")],
-    [obj1, obj2],
-  )
+  let d = @Foundation.NSMutableDictionary::dictionary()
+  d.set_object_for_key(@Foundation.NSObject::new(), obj1)
+  if @Objc2Runtime.take_exception() is Some(exc) {
+    return Some(port_exc_text(exc))
+  }
+  d.set_object_for_key(@Foundation.NSObject::new(), obj2)
   match @Objc2Runtime.take_exception() {
     Some(exc) => Some(port_exc_text(exc))
     None => {
-      if need(dict, "dictionary").len() != 2L {
+      if d.as_nsdictionary().len() != 2L {
         abort("dictionary should hold both root-object keys")
       }
       None

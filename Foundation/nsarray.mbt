@@ -20,17 +20,14 @@ pub fn NSArray::get(self : NSArray, i : Int64) -> NSObject? {
   if i < 0L || i >= self.len() {
     None
   } else {
-    self.object_at_index(i.reinterpret_as_uint64())
+    Some(self.object_at_index(i.reinterpret_as_uint64()))
   }
 }
 
 ///|
 /// `from_slice` analogue. Empty slice → empty immutable array.
-pub fn NSArray::from_objects(objs : Array[NSObject]) -> NSArray? {
-  match NSMutableArray::from_objects(objs) {
-    None => None
-    Some(a) => NSArray::array_with_array(a.as_nsarray())
-  }
+pub fn NSArray::from_objects(objs : Array[NSObject]) -> NSArray {
+  NSArray::array_with_array(NSMutableArray::from_objects(objs).as_nsarray())
 }
 
 ///|
@@ -50,34 +47,24 @@ pub fn NSArray::to_objects(self : NSArray) -> Array[NSObject] {
 }
 
 ///|
-/// New mutable array holding `objs` in order. `None` only if allocation fails.
-pub fn NSMutableArray::from_objects(objs : Array[NSObject]) -> NSMutableArray? {
-  match NSMutableArray::array() {
-    None => None
-    Some(a) => {
-      for o in objs {
-        a.add_object(o)
-      }
-      Some(a)
-    }
+/// New mutable array holding `objs` in order.
+pub fn NSMutableArray::from_objects(objs : Array[NSObject]) -> NSMutableArray {
+  let a = NSMutableArray::array()
+  for o in objs {
+    a.add_object(o)
   }
+  a
 }
 
 ///|
 /// Build an immutable `NSArray` from any slice of `ObjCObject` values without
 /// manual `.as_nsobject()` upcasts.
 pub fn[T : @Objc2Runtime.ObjCObject] NSArray::of(items : Array[T]) -> NSArray {
-  let m = match NSMutableArray::array() {
-    Some(a) => a
-    None => abort("NSMutableArray::array returned nil")
-  }
+  let m = NSMutableArray::array()
   for x in items {
     m.add_object(NSObject::from_object(x.as_object()))
   }
-  match NSArray::array_with_array(m.as_nsarray()) {
-    Some(arr) => arr
-    None => m.as_nsarray()
-  }
+  NSArray::array_with_array(m.as_nsarray())
 }
 
 ///|
@@ -137,10 +124,7 @@ pub fn NSArray::iter(self : NSArray) -> Iter[NSObject] {
 pub fn[T : @Objc2Runtime.ObjCObject] NSMutableArray::of(
   items : Array[T],
 ) -> NSMutableArray {
-  let m = match NSMutableArray::array() {
-    Some(a) => a
-    None => abort("NSMutableArray::array returned nil")
-  }
+  let m = NSMutableArray::array()
   for x in items {
     m.add_object(NSObject::from_object(x.as_object()))
   }
@@ -228,10 +212,7 @@ pub extend NSArrayOf with Show::{output, to_string}
 ///|
 /// Create an empty `NSArrayOf[T]`.
 pub fn[T] NSArrayOf::empty() -> NSArrayOf[T] {
-  match NSArray::array() {
-    Some(a) => { raw: a }
-    None => abort("NSArray::array returned nil")
-  }
+  { raw: NSArray::array() }
 }
 
 ///|
@@ -428,10 +409,7 @@ pub extend NSMutableArrayOf with Show::{output, to_string}
 ///|
 /// Create a new empty `NSMutableArrayOf[T]`.
 pub fn[T] NSMutableArrayOf::new() -> NSMutableArrayOf[T] {
-  match NSMutableArray::array() {
-    Some(a) => { raw: a }
-    None => abort("NSMutableArray::array returned nil")
-  }
+  { raw: NSMutableArray::array() }
 }
 
 ///|
@@ -541,10 +519,7 @@ pub fn[T : @Objc2Runtime.ObjCObject] NSArrayOf::object_at_index(
   if index >= self.raw.count() {
     return None
   }
-  match self.raw.object_at_index(index) {
-    None => None
-    Some(obj) => Some(T::from_object(obj.as_object()))
-  }
+  Some(T::from_object(self.raw.object_at_index(index).as_object()))
 }
 
 ///|

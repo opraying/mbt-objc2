@@ -35,11 +35,11 @@ test "EAGL constants" {
   assert_eq(@OpenGLES.EAGL_MAJOR_VERSION, 1L)
   guard has_eagl() else { return }
   assert_eq(
-    need(@OpenGLES.k_eagl_color_format_rgba8(), "kEAGLColorFormatRGBA8").to_str(),
+    need(@OpenGLES.k_eagl_color_format_rgba8(), "kEAGLColorFormatRGBA8"),
     "EAGLColorFormat8888",
   )
   assert_eq(
-    need(@OpenGLES.k_eagl_drawable_property_color_format(), "kEAGLDrawablePropertyColorFormat").to_str(),
+    need(@OpenGLES.k_eagl_drawable_property_color_format(), "kEAGLDrawablePropertyColorFormat"),
     "EAGLDrawablePropertyColorFormat",
   )
 }
@@ -56,17 +56,17 @@ test "EAGLGetVersion writes major / minor" {
 test "EAGLContext ES2 / ES3 create, sharegroup, labels, current context" {
   guard has_eagl() else { return }
   let ctx = need(
-    need(@OpenGLES.EAGLContext::alloc(), "alloc").init_with_api(
+    @OpenGLES.EAGLContext::alloc().init_with_api(
       @OpenGLES.kEAGLRenderingAPIOpenGLES2,
     ),
     "EAGLContext ES2",
   )
   assert_eq(ctx.api(), @OpenGLES.kEAGLRenderingAPIOpenGLES2)
-  let group = need(ctx.sharegroup(), "sharegroup")
+  let group = ctx.sharegroup()
   group.set_debug_label(Some(@Foundation.NSString::of("moon group")))
-  assert_eq(need(group.debug_label(), "group label").to_str(), "moon group")
+  assert_eq(need(group.debug_label(), "group label"), "moon group")
   ctx.set_debug_label(Some(@Foundation.NSString::of("moon ctx")))
-  assert_eq(need(ctx.debug_label(), "ctx label").to_str(), "moon ctx")
+  assert_eq(need(ctx.debug_label(), "ctx label"), "moon ctx")
   ctx.set_multi_threaded(true)
   assert_true(ctx.is_multi_threaded())
   ctx.set_multi_threaded(false)
@@ -74,28 +74,28 @@ test "EAGLContext ES2 / ES3 create, sharegroup, labels, current context" {
 
   // A second context in the same sharegroup.
   let ctx_b = need(
-    need(@OpenGLES.EAGLContext::alloc(), "alloc").init_with_api_sharegroup(
+    @OpenGLES.EAGLContext::alloc().init_with_api_sharegroup(
       @OpenGLES.kEAGLRenderingAPIOpenGLES2,
       group,
     ),
     "EAGLContext ES2 shared",
   )
   assert_true(ctx_b != ctx)
-  assert_true(need(ctx_b.sharegroup(), "sharegroup b") == group)
-  assert_eq(need(need(ctx_b.sharegroup(), "sharegroup b").debug_label(), "label").to_str(), "moon group")
+  assert_true(ctx_b.sharegroup() == group)
+  assert_eq(need(ctx_b.sharegroup().debug_label(), "label"), "moon group")
   // ES3 on its own.
   let ctx3 = need(
-    need(@OpenGLES.EAGLContext::alloc(), "alloc").init_with_api(
+    @OpenGLES.EAGLContext::alloc().init_with_api(
       @OpenGLES.kEAGLRenderingAPIOpenGLES3,
     ),
     "EAGLContext ES3",
   )
   assert_eq(ctx3.api(), @OpenGLES.kEAGLRenderingAPIOpenGLES3)
-  assert_true(need(ctx3.sharegroup(), "sharegroup3") != group)
+  assert_true(ctx3.sharegroup() != group)
 
   // An invalid API value is refused (nil).
   assert_true(
-    need(@OpenGLES.EAGLContext::alloc(), "alloc").init_with_api(99UL) is None,
+    @OpenGLES.EAGLContext::alloc().init_with_api(99UL) is None,
   )
 
   assert_true(@OpenGLES.EAGLContext::set_current_context(Some(ctx)))

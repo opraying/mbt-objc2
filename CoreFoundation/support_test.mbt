@@ -65,7 +65,7 @@ fn port_number(ty : Int64, raw : Bytes) -> @Objc2Runtime.CFRetained[@CoreFoundat
       p,
     ),
     "CFNumber")
-  buf.release_now()
+  buf.release()
   n
 }
 

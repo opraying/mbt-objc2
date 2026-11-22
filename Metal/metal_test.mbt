@@ -23,10 +23,7 @@ fn system_device() -> @Metal.MTLDevice {
 ///|
 test "MTLCreateSystemDefaultDevice" {
   let device = system_device()
-  match device.name() {
-    None => abort("MTLDevice name")
-    Some(name) => assert_true(name.length() > 0UL)
-  }
+  assert_true(device.name().length() > 0)
   match device.new_command_queue() {
     None => abort("MTLCommandQueue")
     Some(_) => ()
@@ -64,15 +61,12 @@ test "MTLDevice buffer and texture" {
   )
   let buf = @Metal.MTLBuffer::from_object(buf_obj.as_object())
   assert_eq(buf.length(), 1024UL)
-  let desc = need(
-    @Metal.MTLTextureDescriptor::texture2_d_descriptor_with_pixel_format(
+  let desc = @Metal.MTLTextureDescriptor::texture2_d_descriptor_with_pixel_format(
       @Metal.MTL_PIXEL_FORMAT_RGBA8_UNORM,
       width=64UL,
       height=32UL,
       mipmapped=false,
-    ),
-    "MTLTextureDescriptor",
-  )
+    )
   let tex_obj = need(device.new_texture_with_descriptor(desc), "MTLTexture")
   let tex = @Metal.MTLTexture::from_object(tex_obj.as_object())
   assert_eq(tex.width(), 64UL)
@@ -90,10 +84,7 @@ test "MTLDevice buffer and texture" {
 ///|
 test "MTLBinaryArchive serializeToURL error" {
   let device = system_device()
-  let desc = need(
-    @Metal.MTLBinaryArchiveDescriptor::new(),
-    "MTLBinaryArchiveDescriptor",
-  )
+  let desc = @Metal.MTLBinaryArchiveDescriptor::new()
   let archive_obj = device.new_binary_archive_with_descriptor(desc)
   let archive = @Metal.MTLBinaryArchive::from_object(archive_obj.as_object())
   let path = need(
@@ -149,14 +140,11 @@ test "MTL resource option mode constants" {
 
 ///|
 test "mtl_copy_all_devices non-empty on macOS" {
-  let raw_arr = need(
-    @Metal.mtl_copy_all_devices(),
-    "mtl_copy_all_devices",
-  )
+  let raw_arr = @Metal.mtl_copy_all_devices()
   assert_true(raw_arr.len() > 0)
   let first : @Metal.MTLDevice = need(raw_arr.get_as(0), "first MTLDevice")
-  let name = need(first.name(), "first MTLDevice name")
-  assert_true(name.length() > 0UL)
+  let name = first.name()
+  assert_true(name.length() > 0)
   let wrapped = need(@Metal.copy_all_devices(), "copy_all_devices")
   assert_eq(wrapped.len(), raw_arr.len())
 }

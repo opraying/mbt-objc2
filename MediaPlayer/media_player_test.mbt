@@ -21,13 +21,10 @@ fn ns(s : String) -> @Foundation.NSString {
 
 ///|
 test "MPNowPlayingInfoCenter default" {
-  let center = need(
-    @MediaPlayer.MPNowPlayingInfoCenter::default_center(),
-    "defaultCenter",
-  )
+  let center = @MediaPlayer.MPNowPlayingInfoCenter::default_center()
   match @MediaPlayer.MPNowPlayingInfoCenter::description() {
     None => abort("description")
-    Some(s) => assert_true(s.length() > 0UL)
+    Some(s) => assert_true(s.length() > 0)
   }
   // playbackState is macOS / Catalyst only.
   if center.as_nsobject().responds_to_selector(@Objc2Runtime.sel_register(b"setPlaybackState:")) {
@@ -38,32 +35,33 @@ test "MPNowPlayingInfoCenter default" {
 
 ///|
 test "MPNowPlayingInfoCenter nowPlayingInfo round-trip" {
-  let center = need(
-    @MediaPlayer.MPNowPlayingInfoCenter::default_center(),
-    "defaultCenter",
+  let center = @MediaPlayer.MPNowPlayingInfoCenter::default_center()
+  let title_key = ns(need(@MediaPlayer.mp_media_item_property_title(), "title key"))
+  let artist_key = ns(need(@MediaPlayer.mp_media_item_property_artist(), "artist key"))
+  let duration_key = ns(
+    need(
+      @MediaPlayer.mp_media_item_property_playback_duration(),
+      "duration key",
+    ),
   )
-  let title_key = need(@MediaPlayer.mp_media_item_property_title(), "title key")
-  let artist_key = need(@MediaPlayer.mp_media_item_property_artist(), "artist key")
-  let duration_key = need(
-    @MediaPlayer.mp_media_item_property_playback_duration(),
-    "duration key",
-  )
-  let rate_key = need(
-    @MediaPlayer.mp_now_playing_info_property_playback_rate(),
-    "rate key",
+  let rate_key = ns(
+    need(
+      @MediaPlayer.mp_now_playing_info_property_playback_rate(),
+      "rate key",
+    ),
   )
   let info = @Foundation.NSDictionary::of_pairs([
     (title_key, ns("Moonlight Sonata").as_nsobject()),
     (artist_key, ns("Beethoven").as_nsobject()),
-    (duration_key, need(@Foundation.NSNumber::new_f64(321.5), "dur").as_nsobject()),
-    (rate_key, need(@Foundation.NSNumber::new_f64(1.0), "rate").as_nsobject()),
+    (duration_key, @Foundation.NSNumber::new_f64(321.5).as_nsobject()),
+    (rate_key, @Foundation.NSNumber::new_f64(1.0).as_nsobject()),
   ])
   center.set_now_playing_info(Some(info))
   let back = need(center.now_playing_info(), "nowPlayingInfo")
   let title : @Foundation.NSString = need(back.get_as(title_key), "title")
-  assert_eq(title.to_str(), "Moonlight Sonata")
+  assert_eq(title.to_string(), "Moonlight Sonata")
   let artist : @Foundation.NSString = need(back.get_as(artist_key), "artist")
-  assert_eq(artist.to_str(), "Beethoven")
+  assert_eq(artist.to_string(), "Beethoven")
   let dur : @Foundation.NSNumber = need(back.get_as(duration_key), "duration")
   assert_eq(dur.as_f64(), 321.5)
   center.set_now_playing_info(None)
@@ -72,46 +70,43 @@ test "MPNowPlayingInfoCenter nowPlayingInfo round-trip" {
 
 ///|
 test "MPRemoteCommandCenter command configuration round-trip" {
-  let cc = need(
-    @MediaPlayer.MPRemoteCommandCenter::shared_command_center(),
-    "sharedCommandCenter",
-  )
-  let skip = need(cc.skip_forward_command(), "skipForwardCommand")
+  let cc = @MediaPlayer.MPRemoteCommandCenter::shared_command_center()
+  let skip = cc.skip_forward_command()
   skip.set_preferred_intervals(
     @Foundation.NSArrayOf::from_array([
-      need(@Foundation.NSNumber::new_f64(15.0), "15"),
-      need(@Foundation.NSNumber::new_f64(30.0), "30"),
+      @Foundation.NSNumber::new_f64(15.0),
+      @Foundation.NSNumber::new_f64(30.0),
     ]),
   )
-  let intervals = need(skip.preferred_intervals(), "preferredIntervals")
+  let intervals = skip.preferred_intervals()
   assert_eq(intervals.len(), 2)
   let second : @Foundation.NSNumber = need(intervals.get_as(1), "interval[1]")
   assert_eq(second.as_f64(), 30.0)
 
-  let rating = need(cc.rating_command(), "ratingCommand")
+  let rating = cc.rating_command()
   rating.set_minimum_rating(1.0)
   rating.set_maximum_rating(5.0)
   assert_eq(rating.minimum_rating(), 1.0)
   assert_eq(rating.maximum_rating(), 5.0)
 
-  let rate = need(cc.change_playback_rate_command(), "changePlaybackRateCommand")
+  let rate = cc.change_playback_rate_command()
   rate.set_supported_playback_rates(
     @Foundation.NSArrayOf::from_array([
-      need(@Foundation.NSNumber::new_f64(0.5), "0.5"),
-      need(@Foundation.NSNumber::new_f64(1.0), "1"),
-      need(@Foundation.NSNumber::new_f64(2.0), "2"),
+      @Foundation.NSNumber::new_f64(0.5),
+      @Foundation.NSNumber::new_f64(1.0),
+      @Foundation.NSNumber::new_f64(2.0),
     ]),
   )
-  assert_eq(need(rate.supported_playback_rates(), "rates").len(), 3)
+  assert_eq(rate.supported_playback_rates().len(), 3)
 
-  let play = need(cc.play_command(), "playCommand")
+  let play = cc.play_command()
   play.set_enabled(false)
   assert_false(play.is_enabled())
   play.set_enabled(true)
   assert_true(play.is_enabled())
   // The upcast reaches the same command object.
   skip.as_mpremotecommand().set_enabled(false)
-  assert_false(need(cc.skip_forward_command(), "skip").as_mpremotecommand().is_enabled())
+  assert_false(cc.skip_forward_command().as_mpremotecommand().is_enabled())
   skip.as_mpremotecommand().set_enabled(true)
 }
 
@@ -121,35 +116,29 @@ test "MPNowPlayingInfoLanguageOption and group" {
     @MediaPlayer.mp_language_option_characteristic_is_main_program_content(),
     "characteristic",
   )
-  let english = need(
-    need(@MediaPlayer.MPNowPlayingInfoLanguageOption::alloc(), "alloc").init_with_type(
-      @MediaPlayer.MPNowPlayingInfoLanguageOptionTypeAudible,
-      language_tag=ns("en"),
-      characteristics=Some(@Foundation.NSArrayOf::from_array([characteristic])),
-      display_name=ns("English"),
-      identifier=ns("audio-en"),
-    ),
-    "language option",
+  let english = @MediaPlayer.MPNowPlayingInfoLanguageOption::alloc().init_with_type(
+    @MediaPlayer.MPNowPlayingInfoLanguageOptionTypeAudible,
+    language_tag=ns("en"),
+    characteristics=Some(@Foundation.NSArrayOf::from_array([ns(characteristic)])),
+    display_name=ns("English"),
+    identifier=ns("audio-en"),
   )
   assert_eq(english.language_option_type(), @MediaPlayer.MPNowPlayingInfoLanguageOptionTypeAudible)
-  assert_eq(need(english.language_tag(), "tag").to_str(), "en")
-  assert_eq(need(english.display_name(), "displayName").to_str(), "English")
-  assert_eq(need(english.identifier(), "identifier").to_str(), "audio-en")
+  assert_eq(need(english.language_tag(), "tag"), "en")
+  assert_eq(need(english.display_name(), "displayName"), "English")
+  assert_eq(need(english.identifier(), "identifier"), "audio-en")
   assert_eq(need(english.language_option_characteristics(), "chars").len(), 1)
   assert_false(english.is_automatic_legible_language_option())
 
-  let group = need(
-    need(@MediaPlayer.MPNowPlayingInfoLanguageOptionGroup::alloc(), "alloc").init_with_language_options(
-      @Foundation.NSArrayOf::from_array([english]),
-      default_language_option=Some(english),
-      allow_empty_selection=true,
-    ),
-    "group",
+  let group = @MediaPlayer.MPNowPlayingInfoLanguageOptionGroup::alloc().init_with_language_options(
+    @Foundation.NSArrayOf::from_array([english]),
+    default_language_option=Some(english),
+    allow_empty_selection=true,
   )
-  assert_eq(need(group.language_options(), "options").len(), 1)
+  assert_eq(group.language_options().len(), 1)
   assert_true(group.allow_empty_selection())
   assert_eq(
-    need(need(group.default_language_option(), "default").identifier(), "id").to_str(),
+    need(need(group.default_language_option(), "default").identifier(), "id"),
     "audio-en",
   )
 }
@@ -157,37 +146,31 @@ test "MPNowPlayingInfoLanguageOption and group" {
 ///|
 test "MPMediaPropertyPredicate keeps property, value, and comparison" {
   let title_key = need(@MediaPlayer.mp_media_item_property_title(), "title key")
-  let pred = need(
-    @MediaPlayer.MPMediaPropertyPredicate::predicate_with_value_for_property_comparison_type(
-      Some(ns("Sonata").as_nsobject()),
-      title_key,
-      @MediaPlayer.MPMediaPredicateComparisonContains,
-    ),
-    "predicate",
+  let pred = @MediaPlayer.MPMediaPropertyPredicate::predicate_with_value_for_property_comparison_type(
+    Some(ns("Sonata").as_nsobject()),
+    title_key,
+    @MediaPlayer.MPMediaPredicateComparisonContains,
   )
-  assert_eq(need(pred.property(), "property").to_str(), title_key.to_str())
+  assert_eq(pred.property(), title_key)
   let v : @Foundation.NSString = need(
     @Objc2Runtime.cast(need(pred.value(), "value")),
     "cast value",
   )
-  assert_eq(v.to_str(), "Sonata")
+  assert_eq(v.to_string(), "Sonata")
   assert_eq(pred.comparison_type(), @MediaPlayer.MPMediaPredicateComparisonContains)
-  let eq = need(
-    @MediaPlayer.MPMediaPropertyPredicate::predicate_with_value(
-      Some(need(@Foundation.NSNumber::number_with_unsigned_long_long(@MediaPlayer.MPMediaType::music().bits().reinterpret_as_uint64()), "music").as_nsobject()),
-      for_property=need(@MediaPlayer.mp_media_item_property_media_type(), "media type"),
-    ),
-    "eq predicate",
+  let eq = @MediaPlayer.MPMediaPropertyPredicate::predicate_with_value(
+    Some(@Foundation.NSNumber::number_with_unsigned_long_long(@MediaPlayer.MPMediaType::music().bits().reinterpret_as_uint64()).as_nsobject()),
+    for_property=need(@MediaPlayer.mp_media_item_property_media_type(), "media type"),
   )
   assert_eq(eq.comparison_type(), @MediaPlayer.MPMediaPredicateComparisonEqualTo)
 }
 
 ///|
 test "MediaPlayer constants match headers" {
-  assert_eq(need(@MediaPlayer.mp_media_item_property_title(), "title").to_str(), "title")
-  assert_eq(need(@MediaPlayer.mp_media_item_property_artist(), "artist").to_str(), "artist")
+  assert_eq(need(@MediaPlayer.mp_media_item_property_title(), "title"), "title")
+  assert_eq(need(@MediaPlayer.mp_media_item_property_artist(), "artist"), "artist")
   assert_eq(
-    need(@MediaPlayer.mp_now_playing_info_property_playback_rate(), "rate").to_str(),
+    need(@MediaPlayer.mp_now_playing_info_property_playback_rate(), "rate"),
     "MPNowPlayingInfoPropertyPlaybackRate",
   )
   assert_eq(@MediaPlayer.MPMediaType::any_audio().bits(), 0xFFL)

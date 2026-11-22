@@ -16,15 +16,15 @@ fn[T] need(value : T?, what : String) -> T {
 
 ///|
 test "PDFDocument empty page count" {
-  let doc = need(@PDFKit.PDFDocument::new(), "PDFDocument")
+  let doc = @PDFKit.PDFDocument::new()
   assert_eq(doc.page_count(), 0UL)
 }
 
 ///|
 test "PDFDocument page insertion, bounds, and NSData round-trip" {
-  let doc = need(@PDFKit.PDFDocument::new(), "PDFDocument")
-  let page0 = need(@PDFKit.PDFPage::new(), "PDFPage 0")
-  let page1 = need(@PDFKit.PDFPage::new(), "PDFPage 1")
+  let doc = @PDFKit.PDFDocument::new()
+  let page0 = @PDFKit.PDFPage::new()
+  let page1 = @PDFKit.PDFPage::new()
   page1.set_bounds(@CoreFoundation.CGRect::new(0.0, 0.0, 400.0, 300.0), for_box=0L)
   page1.set_rotation(90L)
 
@@ -41,9 +41,9 @@ test "PDFDocument page insertion, bounds, and NSData round-trip" {
   assert_eq(page1.bounds_for_box(0L), @CoreFoundation.CGRect::new(0.0, 0.0, 400.0, 300.0))
   assert_eq(page1.rotation(), 90L)
 
-  let sel_alloc = need(@PDFKit.PDFSelection::alloc(), "PDFSelection::alloc")
-  let sel = need(sel_alloc.init_with_document(doc), "init_with_document")
-  let sel_pages = need(sel.pages(), "selection pages")
+  let sel_alloc = @PDFKit.PDFSelection::alloc()
+  let sel = sel_alloc.init_with_document(doc)
+  let sel_pages = sel.pages()
   assert_eq(sel_pages.len(), 0)
 
   let data = need(doc.data_representation(), "data_representation")
@@ -54,7 +54,7 @@ test "PDFDocument page insertion, bounds, and NSData round-trip" {
   assert_eq(raw[2], b'D')
   assert_eq(raw[3], b'F')
 
-  let reload_alloc = need(@PDFKit.PDFDocument::alloc(), "PDFDocument::alloc")
+  let reload_alloc = @PDFKit.PDFDocument::alloc()
   let reloaded = need(reload_alloc.init_with_data(data), "init_with_data")
   assert_eq(reloaded.page_count(), 2UL)
   assert_false(reloaded.is_encrypted())
@@ -106,7 +106,7 @@ fn hello_pdf() -> @PDFKit.PDFDocument {
     #|410
     #|%%EOF
   let bytes = @Foundation.NSString::of(text).to_bytes()
-  let data = need(@Foundation.NSData::from_bytes(bytes), "NSData")
+  let data = @Foundation.NSData::from_bytes(bytes)
   need(@PDFKit.PDFDocument::from_data(data), "PDFDocument from hand-written PDF")
 }
 
@@ -139,11 +139,11 @@ test "PDFDocument text extraction, search, and selections" {
   let page = need(doc.page_at_index(0UL), "page 0")
   assert_eq(page.bounds_for_box(0L).size, @CoreFoundation.CGSize::new(612.0, 792.0))
   assert_eq(page.number_of_characters(), 18UL)
-  assert_eq(need(page.string(), "page.string").to_str(), "Hello PDFKit objc2")
+  assert_eq(need(page.string(), "page.string"), "Hello PDFKit objc2")
   assert_true(need(page.document(), "page.document").page_count() == 1UL)
 
   // NSCaseInsensitiveSearch = 1
-  let hits = need(doc.find_string(ns("pdfkit"), with_options=case_insensitive()), "findString")
+  let hits = doc.find_string(ns("pdfkit"), with_options=case_insensitive())
   assert_eq(hits.len(), 1)
   let hit = @PDFKit.PDFSelection::from_object(need(hits.get(0), "hit").as_object())
   assert_eq(need(hit.text(), "hit.string"), "PDFKit")
@@ -151,7 +151,7 @@ test "PDFDocument text extraction, search, and selections" {
   let hit_bounds = hit.bounds_for_page(page)
   assert_true(hit_bounds.size.width > 0.0 && hit_bounds.size.height > 0.0)
   assert_true(hit_bounds.origin.y > 650.0 && hit_bounds.origin.y < 760.0)
-  assert_eq(doc.find_string(ns("absent"), with_options=case_insensitive()).map(fn(a) { a.len() }).unwrap_or(0), 0)
+  assert_eq(doc.find_string(ns("absent"), with_options=case_insensitive()).len(), 0)
 
   let range = need(page.selection_for_range(@Foundation.NSRange::new(13UL, 5UL)), "selectionForRange")
   assert_eq(need(range.text(), "range.string"), "objc2")
@@ -173,29 +173,29 @@ test "PDFDocument attributes round-trip; serializer stamps Producer" {
     @PDFKit.pdf_document_producer_attribute(),
     "PDFDocumentProducerAttribute",
   )
-  assert_eq(title_key.to_str(), "Title")
-  assert_eq(author_key.to_str(), "Author")
-  assert_eq(producer_key.to_str(), "Producer")
+  assert_eq(title_key, "Title")
+  assert_eq(author_key, "Author")
+  assert_eq(producer_key, "Producer")
   assert_eq(need(doc.document_attributes(), "documentAttributes").len(), 0L)
   let attrs = @Foundation.NSDictionary::of_pairs([
-    (title_key, ns("Analytical Notes")),
-    (author_key, ns("Ada Lovelace")),
+    (ns(title_key), ns("Analytical Notes")),
+    (ns(author_key), ns("Ada Lovelace")),
   ])
   doc.set_document_attributes(Some(attrs))
   let got = need(doc.document_attributes(), "documentAttributes")
   assert_eq(got.len(), 2L)
   let title = @Foundation.NSString::from_object(
-    need(got.get(title_key.as_nsobject()), "Title").as_object(),
+    need(got.get(ns(title_key).as_nsobject()), "Title").as_object(),
   )
-  assert_eq(title.to_str(), "Analytical Notes")
+  assert_eq(title.to_string(), "Analytical Notes")
   // The Quartz serializer always writes /Producer into the info dictionary.
   // (On macOS 27 beta it drops Title / Author; a plain Objective-C probe
   // shows the same, so only Producer is asserted after reload.)
   let back = need(reload(doc).document_attributes(), "reloaded attributes")
   let producer = @Foundation.NSString::from_object(
-    need(back.get(producer_key.as_nsobject()), "Producer").as_object(),
+    need(back.get(ns(producer_key).as_nsobject()), "Producer").as_object(),
   )
-  assert_true(producer.to_str().contains("PDF"))
+  assert_true(producer.to_string().contains("PDF"))
 }
 
 ///|
@@ -204,26 +204,23 @@ test "PDFAnnotation text note survives save and reload" {
   let page = need(doc.page_at_index(0UL), "page 0")
   let subtype = need(@PDFKit.pdf_annotation_subtype_text(), "PDFAnnotationSubtypeText")
   // The subtype constant carries the PDF name slash; -type does not.
-  assert_eq(subtype.to_str(), "/Text")
-  let annot = need(
-    need(@PDFKit.PDFAnnotation::alloc(), "alloc").init_with_bounds_for_type(
-      @CoreFoundation.CGRect::new(100.0, 500.0, 24.0, 24.0),
-      subtype,
-    ),
-    "initWithBounds:forType:withProperties:",
+  assert_eq(subtype, "/Text")
+  let annot = @PDFKit.PDFAnnotation::alloc().init_with_bounds_for_type(
+    @CoreFoundation.CGRect::new(100.0, 500.0, 24.0, 24.0),
+    subtype,
   )
   annot.set_contents(Some(ns("Check the Bernoulli numbers")))
   let contents_key = need(@PDFKit.pdf_annotation_key_contents(), "PDFAnnotationKeyContents")
   assert_eq(
     @Foundation.NSString::from_object(
-      need(annot.value_for_annotation_key(contents_key), "/Contents").as_object(),
-    ).to_str(),
+      need(annot.value_for_annotation_key(ns(contents_key)), "/Contents").as_object(),
+    ).to_string(),
     "Check the Bernoulli numbers",
   )
   assert_eq(annot.bounds(), @CoreFoundation.CGRect::new(100.0, 500.0, 24.0, 24.0))
   page.add_annotation(annot)
   let has_annot = fn() {
-    need(page.annotations(), "annotations")
+    page.annotations()
     .as_nsarray().to_objects()
     .iter()
     .any(fn(o) { o.is_equal(@Foundation.NSObject::from_object(annot.as_object())) })
@@ -232,15 +229,15 @@ test "PDFAnnotation text note survives save and reload" {
   assert_true(need(annot.page(), "annot.page").as_object() == page.as_object())
 
   let back_page = need(reload(doc).page_at_index(0UL), "reloaded page")
-  let annots = need(back_page.annotations(), "reloaded annotations")
+  let annots = back_page.annotations()
   // The serializer may add a companion Popup annotation; pick the Text one.
   let texts = annots
     .as_nsarray().to_objects()
     .map(fn(o) { @PDFKit.PDFAnnotation::from_object(o.as_object()) })
-    .filter(fn(a) { a.type_().map(fn(t) { t.to_str() }) == Some("Text") })
+    .filter(fn(a) { a.type_() == Some("Text") })
   assert_eq(texts.length(), 1)
   let back = texts[0]
-  assert_eq(need(back.contents(), "contents").to_str(), "Check the Bernoulli numbers")
+  assert_eq(need(back.contents(), "contents"), "Check the Bernoulli numbers")
   assert_eq(back.bounds().origin, @CoreFoundation.CGPoint::new(100.0, 500.0))
 
   page.remove_annotation(annot)
@@ -251,23 +248,23 @@ test "PDFAnnotation text note survives save and reload" {
 test "PDFOutline tree and PDFDestination" {
   let doc = hello_pdf()
   let page = need(doc.page_at_index(0UL), "page 0")
-  let dest = need(
-    need(@PDFKit.PDFDestination::alloc(), "alloc").init_with_page(page, at_point=@CoreFoundation.CGPoint::new(72.0, 700.0)),
-    "initWithPage:atPoint:",
+  let dest = @PDFKit.PDFDestination::alloc().init_with_page(
+    page,
+    at_point=@CoreFoundation.CGPoint::new(72.0, 700.0),
   )
   assert_eq(dest.point(), @CoreFoundation.CGPoint::new(72.0, 700.0))
   dest.set_zoom(2.0)
   assert_eq(dest.zoom(), 2.0)
-  let lower = need(
-    need(@PDFKit.PDFDestination::alloc(), "alloc").init_with_page(page, at_point=@CoreFoundation.CGPoint::new(72.0, 100.0)),
-    "lower destination",
+  let lower = @PDFKit.PDFDestination::alloc().init_with_page(
+    page,
+    at_point=@CoreFoundation.CGPoint::new(72.0, 100.0),
   )
   // Higher on the page (larger y) sorts first: NSOrderedAscending = -1.
   assert_eq(dest.compare(lower), -1L)
   assert_eq(lower.compare(dest), 1L)
 
-  let root = need(@PDFKit.PDFOutline::new(), "PDFOutline root")
-  let child = need(@PDFKit.PDFOutline::new(), "PDFOutline child")
+  let root = @PDFKit.PDFOutline::new()
+  let child = @PDFKit.PDFOutline::new()
   child.set_label(Some(ns("Greeting")))
   child.set_destination(Some(dest))
   root.insert_child(child, at_index=0UL)
@@ -281,7 +278,7 @@ test "PDFOutline tree and PDFDestination" {
   let got_root = need(doc.outline_root(), "outlineRoot")
   assert_eq(got_root.number_of_children(), 1UL)
   let got_child = need(got_root.child_at_index(0UL), "child 0")
-  assert_eq(need(got_child.label(), "label").to_str(), "Greeting")
+  assert_eq(need(got_child.label(), "label"), "Greeting")
   let got_dest = need(got_child.destination(), "destination")
   assert_eq(got_dest.point(), @CoreFoundation.CGPoint::new(72.0, 700.0))
   let got_page = need(got_dest.page(), "destination page")
@@ -293,14 +290,14 @@ test "PDFOutline tree and PDFDestination" {
 
 ///|
 test "PDFBorder style, width, dash pattern" {
-  let border = need(@PDFKit.PDFBorder::new(), "PDFBorder")
+  let border = @PDFKit.PDFBorder::new()
   // kPDFBorderStyleDashed = 1
   border.set_style(1L)
   border.set_line_width(2.5)
   border.set_dash_pattern(
     Some(@Foundation.NSArray::of([
-      need(@Foundation.NSNumber::new_f64(3.0), "3"),
-      need(@Foundation.NSNumber::new_f64(1.0), "1"),
+      @Foundation.NSNumber::new_f64(3.0),
+      @Foundation.NSNumber::new_f64(1.0),
     ])),
   )
   assert_eq(border.style(), 1L)
@@ -311,6 +308,6 @@ test "PDFBorder style, width, dash pattern" {
     @Foundation.NSNumber::from_object(need(dash.get(0L), "dash[0]").as_object()).as_f64(),
     3.0,
   )
-  let kv = need(border.border_key_values(), "borderKeyValues")
+  let kv = border.border_key_values()
   assert_true(kv.len() > 0L)
 }

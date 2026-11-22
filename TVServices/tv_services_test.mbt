@@ -36,7 +36,7 @@ fn on_tvos() -> Bool {
 
 ///|
 test "TVServices Object wrap" {
-  let obj = need(@Foundation.NSObject::new(), "NSObject")
+  let obj = @Foundation.NSObject::new()
   let o : @TVServices.Object = obj.as_object()
   let back = @Foundation.NSObject::from_object(o)
   assert_true(obj.is_equal(back))
@@ -57,35 +57,29 @@ test "TVServices enum values match the SDK headers" {
 ///|
 test "TVTopShelfSectionedItem, actions, image URLs, collection, sectioned content" {
   guard on_tvos() else { return }
-  let item = need(
-    need(@TVServices.TVTopShelfSectionedItem::alloc(), "alloc").init_with_identifier(
+  let item = @TVServices.TVTopShelfSectionedItem::alloc().init_with_identifier(
       ns("episode-1"),
-    ),
-    "initWithIdentifier:",
-  )
+    )
   let base = item.as_tvtopshelfitem()
-  assert_eq(need(base.identifier(), "identifier").to_str(), "episode-1")
+  assert_eq(base.identifier(), "episode-1")
   item.as_tvtopshelfobject().set_title(Some(ns("Pilot")))
-  assert_eq(need(item.as_tvtopshelfobject().title(), "title").to_str(), "Pilot")
+  assert_eq(need(item.as_tvtopshelfobject().title(), "title"), "Pilot")
   item.set_image_shape(@TVServices.TVTopShelfSectionedItemImageShapeHDTV)
   assert_eq(item.image_shape(), @TVServices.TVTopShelfSectionedItemImageShapeHDTV)
   item.set_playback_progress(0.25)
   assert_eq(item.playback_progress(), 0.25)
 
-  let play = need(
-    need(@TVServices.TVTopShelfAction::alloc(), "alloc").init_with_url(url("moonapp://play/1")),
-    "TVTopShelfAction",
-  )
+  let play = @TVServices.TVTopShelfAction::alloc().init_with_url(url("moonapp://play/1"))
   base.set_play_action(Some(play))
   base.set_display_action(
-    need(@TVServices.TVTopShelfAction::alloc(), "alloc").init_with_url(url("moonapp://show/1")),
+    Some(@TVServices.TVTopShelfAction::alloc().init_with_url(url("moonapp://show/1"))),
   )
   assert_eq(
-    need(need(need(base.play_action(), "playAction").url(), "url").absolute_string(), "abs").to_str(),
+    need(need(base.play_action(), "playAction").url().absolute_string(), "abs"),
     "moonapp://play/1",
   )
   assert_eq(
-    need(need(need(base.display_action(), "displayAction").url(), "url").absolute_string(), "abs").to_str(),
+    need(need(base.display_action(), "displayAction").url().absolute_string(), "abs"),
     "moonapp://show/1",
   )
   base.set_image_url(
@@ -100,36 +94,30 @@ test "TVTopShelfSectionedItem, actions, image URLs, collection, sectioned conten
     need(
       need(base.image_url_for_traits(@TVServices.TVTopShelfItemImageTraits::screen_scale2x()), "2x").absolute_string(),
       "abs",
-    ).to_str(),
+    ),
     "https://example.com/2x.png",
   )
   assert_eq(
     need(
       need(base.image_url_for_traits(@TVServices.TVTopShelfItemImageTraits::screen_scale1x()), "1x").absolute_string(),
       "abs",
-    ).to_str(),
+    ),
     "https://example.com/1x.png",
   )
 
   let items = @Foundation.NSArrayOf::from_array([item.as_tvtopshelfitem()])
-  let section = need(
-    need(@TVServices.TVTopShelfItemCollection::alloc(), "alloc").init_with_items(items),
-    "TVTopShelfItemCollection",
-  )
+  let section = @TVServices.TVTopShelfItemCollection::alloc().init_with_items(items)
   section.as_tvtopshelfobject().set_title(Some(ns("Season 1")))
-  assert_eq(need(section.items(), "items").len(), 1)
-  let content = need(
-    need(@TVServices.TVTopShelfSectionedContent::alloc(), "alloc").init_with_sections(
-      need(@Foundation.NSArray::from_objects([section.as_nsobject()]), "sections"),
-    ),
-    "TVTopShelfSectionedContent",
-  )
-  let sections = need(content.sections(), "sections")
+  assert_eq(section.items().len(), 1)
+  let content = @TVServices.TVTopShelfSectionedContent::alloc().init_with_sections(
+      @Foundation.NSArray::from_objects([section.as_nsobject()]),
+    )
+  let sections = content.sections()
   assert_eq(sections.len(), 1L)
   let s0 = @TVServices.TVTopShelfItemCollection::from_object(need(sections.get(0L), "s0").as_object())
-  assert_eq(need(s0.as_tvtopshelfobject().title(), "section title").to_str(), "Season 1")
+  assert_eq(need(s0.as_tvtopshelfobject().title(), "section title"), "Season 1")
   let first = @TVServices.TVTopShelfSectionedItem::from_object(
-    need(need(s0.items(), "items").get(0), "item0").as_object(),
+    need(s0.items().get(0), "item0").as_object(),
   )
   assert_eq(first.playback_progress(), 0.25)
 }
@@ -156,12 +144,9 @@ test "TVTopShelf CGSize class getters" {
 ///|
 test "TVTopShelfCarouselItem details, named attributes, carousel content" {
   guard on_tvos() else { return }
-  let item = need(
-    need(@TVServices.TVTopShelfCarouselItem::alloc(), "alloc").init_with_identifier(
+  let item = @TVServices.TVTopShelfCarouselItem::alloc().init_with_identifier(
       ns("movie-42"),
-    ),
-    "initWithIdentifier:",
-  )
+    )
   item.set_context_title(Some(ns("Featured")))
   item.set_summary(Some(ns("A language for the cloud and edge.")))
   item.set_genre(Some(ns("Documentary")))
@@ -170,77 +155,59 @@ test "TVTopShelfCarouselItem details, named attributes, carousel content" {
     @TVServices.TVTopShelfCarouselItemMediaOptions::video_resolution4_k() |
     @TVServices.TVTopShelfCarouselItemMediaOptions::audio_dolby_atmos(),
   )
-  let attr = need(
-    need(@TVServices.TVTopShelfNamedAttribute::alloc(), "alloc").init_with_name(
+  let attr = @TVServices.TVTopShelfNamedAttribute::alloc().init_with_name(
       ns("Starring"),
       values=@Foundation.NSArrayOf::from_array([ns("Ada"), ns("Grace")]),
-    ),
-    "TVTopShelfNamedAttribute",
-  )
-  assert_eq(need(attr.name(), "name").to_str(), "Starring")
-  assert_eq(need(attr.values(), "values").len(), 2)
+    )
+  assert_eq(attr.name(), "Starring")
+  assert_eq(attr.values().len(), 2)
   item.set_named_attributes(@Foundation.NSArrayOf::from_array([attr]))
 
-  assert_eq(need(item.context_title(), "contextTitle").to_str(), "Featured")
-  assert_eq(need(item.summary(), "summary").to_str(), "A language for the cloud and edge.")
-  assert_eq(need(item.genre(), "genre").to_str(), "Documentary")
+  assert_eq(need(item.context_title(), "contextTitle"), "Featured")
+  assert_eq(need(item.summary(), "summary"), "A language for the cloud and edge.")
+  assert_eq(need(item.genre(), "genre"), "Documentary")
   assert_eq(item.duration(), 5400.0)
   assert_eq(
     item.media_options(),
     @TVServices.TVTopShelfCarouselItemMediaOptions::video_resolution4_k() |
     @TVServices.TVTopShelfCarouselItemMediaOptions::audio_dolby_atmos(),
   )
-  assert_eq(need(item.named_attributes(), "namedAttributes").len(), 1)
+  assert_eq(item.named_attributes().len(), 1)
 
-  let content = need(
-    need(@TVServices.TVTopShelfCarouselContent::alloc(), "alloc").init_with_style(
+  let content = @TVServices.TVTopShelfCarouselContent::alloc().init_with_style(
       @TVServices.TVTopShelfCarouselContentStyleDetails,
       items=@Foundation.NSArrayOf::from_array([item]),
-    ),
-    "TVTopShelfCarouselContent",
-  )
+    )
   assert_eq(content.style(), @TVServices.TVTopShelfCarouselContentStyleDetails)
-  assert_eq(need(content.items(), "items").len(), 1)
+  assert_eq(content.items().len(), 1)
 }
 
 ///|
 test "TVContentIdentifier / TVContentItem and TVAppProfileDescriptor" {
   guard on_tvos() else { return }
-  let show = need(
-    need(@TVServices.TVContentIdentifier::alloc(), "alloc").init_with_identifier(
+  let show = @TVServices.TVContentIdentifier::alloc().init_with_identifier(
       ns("show"),
-    ),
-    "show id",
-  )
-  let ep = need(
-    need(@TVServices.TVContentIdentifier::alloc(), "alloc").init_with_identifier(
+    )
+  let ep = @TVServices.TVContentIdentifier::alloc().init_with_identifier(
       ns("ep-1"),
       container=show,
-    ),
-    "episode id",
-  )
-  assert_eq(need(ep.identifier(), "identifier").to_str(), "ep-1")
-  assert_eq(need(need(ep.container(), "container").identifier(), "container id").to_str(), "show")
+    )
+  assert_eq(ep.identifier(), "ep-1")
+  assert_eq(need(ep.container(), "container").identifier(), "show")
   assert_true(show.container() is None)
 
-  let content = need(
-    need(@TVServices.TVContentItem::alloc(), "alloc").init_with_content_identifier(ep),
-    "TVContentItem",
-  )
+  let content = @TVServices.TVContentItem::alloc().init_with_content_identifier(ep)
   content.set_title(Some(ns("Episode 1")))
   content.set_image_shape(@TVServices.TVContentItemImageShapeWide)
-  content.set_duration(@Foundation.NSNumber::number_with_double(1800.0))
-  content.set_badge_count(@Foundation.NSNumber::number_with_long_long(3L))
-  assert_eq(need(content.title(), "title").to_str(), "Episode 1")
+  content.set_duration(Some(@Foundation.NSNumber::number_with_double(1800.0)))
+  content.set_badge_count(Some(@Foundation.NSNumber::number_with_long_long(3L)))
+  assert_eq(need(content.title(), "title"), "Episode 1")
   assert_eq(content.image_shape(), @TVServices.TVContentItemImageShapeWide)
   assert_eq(need(content.duration(), "duration").double_value(), 1800.0)
   assert_eq(need(content.badge_count(), "badgeCount").long_long_value(), 3L)
 
-  let profile = need(
-    need(@TVServices.TVAppProfileDescriptor::alloc(), "alloc").init_with_name(ns("Kids")),
-    "TVAppProfileDescriptor",
-  )
-  assert_eq(need(profile.name(), "name").to_str(), "Kids")
+  let profile = @TVServices.TVAppProfileDescriptor::alloc().init_with_name(ns("Kids"))
+  assert_eq(profile.name(), "Kids")
   profile.set_name(ns("Adults"))
-  assert_eq(need(profile.name(), "name").to_str(), "Adults")
+  assert_eq(profile.name(), "Adults")
 }

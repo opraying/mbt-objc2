@@ -6,14 +6,6 @@
 // port-status: accepted
 
 ///|
-fn[T] need(value : T?, what : String) -> T {
-  match value {
-    Some(x) => x
-    None => abort(what)
-  }
-}
-
-///|
 test "CoreLocationUI reexports Class" {
   let _cls : @CoreLocationUI.Class = @Objc2Runtime.class_get(b"NSObject")
 }
@@ -25,10 +17,7 @@ test "CLLocationButton icon / label / font / corner radius round-trip" {
     return
   }
   let mtm = @Objc2Runtime.MainThreadMarker::assert_main()
-  let button = need(
-    @CoreLocationUI.CLLocationButton::new_on_main(mtm),
-    "CLLocationButton",
-  )
+  let button = @CoreLocationUI.CLLocationButton::new_on_main(mtm)
   button.set_icon(@CoreLocationUI.CLLocationButtonIconArrowOutline)
   assert_eq(button.icon(), @CoreLocationUI.CLLocationButtonIconArrowOutline)
   button.set_label(@CoreLocationUI.CLLocationButtonLabelShareMyCurrentLocation)

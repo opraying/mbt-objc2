@@ -3,17 +3,14 @@
 
 ///|
 /// Return the shared defaults object (`+[NSUserDefaults standardUserDefaults]`).
-pub fn NSUserDefaults::standard() -> NSUserDefaults? {
+pub fn NSUserDefaults::standard() -> NSUserDefaults {
   NSUserDefaults::standard_user_defaults()
 }
 
 ///|
 /// Return the string associated with `key`, or `None` if absent or non-string.
 pub fn NSUserDefaults::get_string(self : NSUserDefaults, key : String) -> String? {
-  match self.string_for_key(key) {
-    Some(s) => Some(s.to_str())
-    None => None
-  }
+  self.string_for_key(key)
 }
 
 ///|

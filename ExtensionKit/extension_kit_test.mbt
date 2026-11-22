@@ -18,13 +18,13 @@ test "EXHostViewController placeholder view and delegate round-trip" {
   // The emitted superclass is AppKit's NSViewController (macOS slice); on
   // iOS the same class derives from UIViewController, so this is macOS-only.
   guard @AppKit.NSView::static_class() is Some(_) else { return }
-  let vc = need(@ExtensionKit.EXHostViewController::new(), "EXHostViewController")
+  let vc = @ExtensionKit.EXHostViewController::new()
   assert_true(vc.delegate() is None)
-  let placeholder = need(@AppKit.NSView::new(), "NSView")
+  let placeholder = @AppKit.NSView::new()
   vc.set_placeholder_view(placeholder.as_nsobject())
-  let got = need(vc.placeholder_view(), "placeholderView")
+  let got = vc.placeholder_view()
   assert_true(got.as_object() == placeholder.as_object())
-  let delegate = need(@Foundation.NSObject::new(), "NSObject")
+  let delegate = @Foundation.NSObject::new()
   vc.set_delegate(Some(@ExtensionKit.EXHostViewControllerDelegate::from_object(delegate.as_object())))
   // delegate is weak; `delegate` is still alive here.
   assert_true(need(vc.delegate(), "delegate").as_object() == delegate.as_object())
@@ -37,7 +37,7 @@ test "EXHostViewController placeholder view and delegate round-trip" {
 
 ///|
 test "EXHostViewController makeXPCConnection without an extension fails" {
-  let vc = need(@ExtensionKit.EXHostViewController::new(), "EXHostViewController")
+  let vc = @ExtensionKit.EXHostViewController::new()
   try vc.make_xpc_connection_with() catch {
     @Objc2Runtime.Failed(raw) => {
       let err = @Foundation.NSError::from_runtime(raw)
@@ -53,10 +53,7 @@ test "EXHostViewController makeXPCConnection without an extension fails" {
 ///|
 test "EXAppExtensionBrowserViewController" {
   guard @AppKit.NSView::static_class() is Some(_) else { return }
-  let browser = need(
-    @ExtensionKit.EXAppExtensionBrowserViewController::new(),
-    "EXAppExtensionBrowserViewController",
-  )
+  let browser = @ExtensionKit.EXAppExtensionBrowserViewController::new()
   let cls = need(
     @ExtensionKit.EXAppExtensionBrowserViewController::static_class(),
     "class",

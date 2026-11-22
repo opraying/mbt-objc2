@@ -18,14 +18,11 @@ test "CSLocalizedString initWithLocalizedStrings, copy, and mutableCopy (attribu
   let en = @Foundation.NSString::of("en")
   let foo = @Foundation.NSString::of("foo")
   let dict = @Foundation.NSDictionary::of_pairs([(en, foo)])
-  let raw = need(@CoreSpotlight.CSLocalizedString::alloc(), "CSLocalizedString::alloc")
-  let obj = need(
-    raw.init_with_localized_strings(dict),
-    "init_with_localized_strings",
-  )
-  assert_eq(obj.as_nsstring().to_str(), "foo")
-  let loc = need(obj.localized_string(), "localized_string")
-  assert_eq(loc.to_str(), "foo")
+  let raw = @CoreSpotlight.CSLocalizedString::alloc()
+  let obj = raw.init_with_localized_strings(dict)
+  assert_eq(obj.as_nsstring().to_string(), "foo")
+  let loc = obj.localized_string()
+  assert_eq(loc, "foo")
 
   let copied = need(obj.as_nsstring().as_nsobject().copy(), "copy")
   let cs_cls = need(
@@ -37,7 +34,7 @@ test "CSLocalizedString initWithLocalizedStrings, copy, and mutableCopy (attribu
     @Objc2Runtime.cast(copied),
     "cast copied to NSString",
   )
-  assert_eq(copied_str.to_str(), "foo")
+  assert_eq(copied_str.to_string(), "foo")
 
   let mcopy_obj = need(
     obj.as_nsstring().as_nsobject().mutable_copy(),
@@ -48,7 +45,7 @@ test "CSLocalizedString initWithLocalizedStrings, copy, and mutableCopy (attribu
     "cast mutable_copy to NSMutableString",
   )
   mstr.append_string("bar")
-  assert_eq(mstr.as_nsstring().to_str(), "foobar")
+  assert_eq(mstr.as_nsstring().to_string(), "foobar")
 }
 
 ///|
@@ -59,14 +56,8 @@ test "CSSearchableItemAttributeSet, CSCustomAttributeKey, CSPerson, and CSSearch
     ),
     "UTType plain-text",
   )
-  let attr_alloc = need(
-    @CoreSpotlight.CSSearchableItemAttributeSet::alloc(),
-    "CSSearchableItemAttributeSet::alloc",
-  )
-  let attrs = need(
-    attr_alloc.init_with_content_type(ut),
-    "init_with_content_type",
-  )
+  let attr_alloc = @CoreSpotlight.CSSearchableItemAttributeSet::alloc()
+  let attrs = attr_alloc.init_with_content_type(ut)
   attrs.set_title(Some(@Foundation.NSString::of("MoonBit CoreSpotlight Document")))
   attrs.set_content_description(
     Some(@Foundation.NSString::of("Full-text searchable description")),
@@ -76,19 +67,16 @@ test "CSSearchableItemAttributeSet, CSCustomAttributeKey, CSPerson, and CSSearch
   let kw2 = @Foundation.NSString::of("objc2")
   attrs.set_keywords(Some(@Foundation.NSArrayOf::from_array([kw1, kw2])))
 
-  assert_eq(need(attrs.title(), "title").to_str(), "MoonBit CoreSpotlight Document")
+  assert_eq(need(attrs.title(), "title"), "MoonBit CoreSpotlight Document")
   assert_eq(
-    need(attrs.content_description(), "content_description").to_str(),
+    need(attrs.content_description(), "content_description"),
     "Full-text searchable description",
   )
-  assert_eq(need(attrs.display_name(), "display_name").to_str(), "spotlight.txt")
+  assert_eq(need(attrs.display_name(), "display_name"), "spotlight.txt")
   assert_eq(need(attrs.keywords(), "keywords").count(), 2UL)
 
   // Custom attribute key round-trip
-  let key_alloc = need(
-    @CoreSpotlight.CSCustomAttributeKey::alloc(),
-    "CSCustomAttributeKey::alloc",
-  )
+  let key_alloc = @CoreSpotlight.CSCustomAttributeKey::alloc()
   let custom_key = need(
     key_alloc.init_with_key_name_searchable(
       @Foundation.NSString::of("com_objc2_custom_tag"),
@@ -99,7 +87,7 @@ test "CSSearchableItemAttributeSet, CSCustomAttributeKey, CSPerson, and CSSearch
     ),
     "init custom key",
   )
-  assert_eq(need(custom_key.key_name(), "key_name").to_str(), "com_objc2_custom_tag")
+  assert_eq(custom_key.key_name(), "com_objc2_custom_tag")
   assert_true(custom_key.is_searchable())
   assert_false(custom_key.is_searchable_by_default())
   assert_true(custom_key.is_unique())
@@ -115,47 +103,38 @@ test "CSSearchableItemAttributeSet, CSCustomAttributeKey, CSPerson, and CSSearch
     @Objc2Runtime.cast(got_custom),
     "cast custom value to NSString",
   )
-  assert_eq(got_custom_str.to_str(), "custom-value-42")
+  assert_eq(got_custom_str.to_string(), "custom-value-42")
 
   // CSPerson round-trip
-  let person_alloc = need(@CoreSpotlight.CSPerson::alloc(), "CSPerson::alloc")
+  let person_alloc = @CoreSpotlight.CSPerson::alloc()
   let handle = @Foundation.NSString::of("ada@example.com")
-  let person = need(
-    person_alloc.init_with_display_name(
+  let person = person_alloc.init_with_display_name(
       Some(@Foundation.NSString::of("Ada Lovelace")),
       handles=@Foundation.NSArrayOf::from_array([handle]),
       handle_identifier=@Foundation.NSString::of("emailAddresses"),
-    ),
-    "init CSPerson",
-  )
-  assert_eq(need(person.display_name(), "person.display_name").to_str(), "Ada Lovelace")
-  assert_eq(need(person.handles(), "person.handles").count(), 1UL)
+    )
+  assert_eq(need(person.display_name(), "person.display_name"), "Ada Lovelace")
+  assert_eq(person.handles().count(), 1UL)
   assert_eq(
-    need(person.handle_identifier(), "person.handle_identifier").to_str(),
+    person.handle_identifier(),
     "emailAddresses",
   )
 
   // CSSearchableItem with domain & attributeSet
-  let item_alloc = need(
-    @CoreSpotlight.CSSearchableItem::alloc(),
-    "CSSearchableItem::alloc",
-  )
-  let item = need(
-    item_alloc.init_with_unique_identifier(
+  let item_alloc = @CoreSpotlight.CSSearchableItem::alloc()
+  let item = item_alloc.init_with_unique_identifier(
       Some(@Foundation.NSString::of("objc2-item-1")),
       domain_identifier=Some(@Foundation.NSString::of("org.moonbit.objc2")),
       attribute_set=attrs,
-    ),
-    "init CSSearchableItem",
-  )
-  assert_eq(need(item.unique_identifier(), "unique_identifier").to_str(), "objc2-item-1")
+    )
+  assert_eq(item.unique_identifier(), "objc2-item-1")
   assert_eq(
-    need(item.domain_identifier(), "domain_identifier").to_str(),
+    need(item.domain_identifier(), "domain_identifier"),
     "org.moonbit.objc2",
   )
-  let item_attrs = need(item.attribute_set(), "item.attribute_set")
+  let item_attrs = item.attribute_set()
   assert_eq(
-    need(item_attrs.title(), "item_attrs.title").to_str(),
+    need(item_attrs.title(), "item_attrs.title"),
     "MoonBit CoreSpotlight Document",
   )
   ignore(@CoreSpotlight.CSSearchableIndex::is_indexing_available())
@@ -164,14 +143,8 @@ test "CSSearchableItemAttributeSet, CSCustomAttributeKey, CSPerson, and CSSearch
 ///|
 test "CSSearchableIndex fetch_last_client_state_async" {
   @Objc2Runtime.run_async(() => {
-    let idx_alloc = need(
-      @CoreSpotlight.CSSearchableIndex::alloc(),
-      "CSSearchableIndex::alloc",
-    )
-    let idx = need(
-      idx_alloc.init_with_name("objc2-test-index"),
-      "init_with_name",
-    )
+    let idx_alloc = @CoreSpotlight.CSSearchableIndex::alloc()
+    let idx = idx_alloc.init_with_name("objc2-test-index")
     try idx.fetch_last_client_state_async() catch {
       @Objc2Runtime.Failed(raw_err) => {
         let err = @Foundation.NSError::from_runtime(raw_err)

@@ -16,11 +16,11 @@ fn[T] need(value : T?, what : String) -> T {
 
 ///|
 test "RPScreenRecorder sharedRecorder" {
-  let rec = need(@ReplayKit.RPScreenRecorder::shared_recorder(), "sharedRecorder")
+  let rec = @ReplayKit.RPScreenRecorder::shared_recorder()
   assert_false(rec.is_recording())
-  let again = need(@ReplayKit.RPScreenRecorder::shared_recorder(), "again")
+  let again = @ReplayKit.RPScreenRecorder::shared_recorder()
   assert_true(again.as_nsobject().is_equal(rec.as_nsobject()))
-  let ctrl = need(@ReplayKit.RPBroadcastController::new(), "RPBroadcastController")
+  let ctrl = @ReplayKit.RPBroadcastController::new()
   assert_false(ctrl.is_broadcasting())
   assert_false(ctrl.is_paused())
   assert_true(ctrl.broadcast_url() is None)
@@ -28,7 +28,7 @@ test "RPScreenRecorder sharedRecorder" {
 
 ///|
 test "RPScreenRecorder settings round-trip without recording" {
-  let rec = need(@ReplayKit.RPScreenRecorder::shared_recorder(), "sharedRecorder")
+  let rec = @ReplayKit.RPScreenRecorder::shared_recorder()
   // Setting the flags does not start capture or prompt; only
   // -startRecording does.
   rec.set_microphone_enabled(false)
@@ -48,14 +48,14 @@ test "RPScreenRecorder settings round-trip without recording" {
 
 ///|
 test "RPBroadcastConfiguration clip duration and compression properties" {
-  let cfg = need(@ReplayKit.RPBroadcastConfiguration::new(), "RPBroadcastConfiguration")
+  let cfg = @ReplayKit.RPBroadcastConfiguration::new()
   cfg.set_clip_duration(2.5)
   assert_eq(cfg.clip_duration(), 2.5)
   let key = @Foundation.NSString::of("AverageBitRate")
   cfg.set_video_compression_properties(
     Some(
       @Foundation.NSDictionary::of_pairs([
-        (key, need(@Foundation.NSNumber::new_i64(4_000_000L), "bitrate")),
+        (key, @Foundation.NSNumber::new_i64(4_000_000L)),
       ]),
     ),
   )
@@ -72,13 +72,10 @@ test "RPSystemBroadcastPickerView properties (iOS)" {
     return
   }
   let mtm = @Objc2Runtime.MainThreadMarker::assert_main()
-  let picker = need(
-    @ReplayKit.RPSystemBroadcastPickerView::new_on_main(mtm),
-    "RPSystemBroadcastPickerView",
-  )
+  let picker = @ReplayKit.RPSystemBroadcastPickerView::new_on_main(mtm)
   picker.set_preferred_extension(Some(@Foundation.NSString::of("com.example.upload")))
   assert_eq(
-    need(picker.preferred_extension(), "preferredExtension").to_str(),
+    need(picker.preferred_extension(), "preferredExtension"),
     "com.example.upload",
   )
   picker.set_shows_microphone_button(false)
@@ -90,7 +87,7 @@ test "RPSystemBroadcastPickerView properties (iOS)" {
 ///|
 test "ReplayKit error domain and constants match RPError.h" {
   assert_eq(
-    need(@ReplayKit.rp_recording_error_domain(), "RPRecordingErrorDomain").to_str(),
+    need(@ReplayKit.rp_recording_error_domain(), "RPRecordingErrorDomain"),
     "com.apple.ReplayKit.RPRecordingErrorDomain",
   )
   assert_eq(@ReplayKit.RPRecordingErrorUnknown, -5800L)

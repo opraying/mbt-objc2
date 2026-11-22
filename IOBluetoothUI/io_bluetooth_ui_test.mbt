@@ -37,18 +37,18 @@ test "IOBluetoothDeviceSelectorController text and options round-trip" {
     "deviceSelector",
   )
   ctrl.set_title("Pick a headset")
-  assert_eq(need(ctrl.get_title(), "getTitle").to_str(), "Pick a headset")
+  assert_eq(need(ctrl.get_title(), "getTitle"), "Pick a headset")
   ctrl.set_header("Nearby devices")
-  assert_eq(need(ctrl.get_header(), "getHeader").to_str(), "Nearby devices")
+  assert_eq(need(ctrl.get_header(), "getHeader"), "Nearby devices")
   ctrl.set_description_text("Choose one device.")
   assert_eq(
-    need(ctrl.get_description_text(), "getDescriptionText").to_str(),
+    need(ctrl.get_description_text(), "getDescriptionText"),
     "Choose one device.",
   )
   ctrl.set_prompt("Connect")
-  assert_eq(need(ctrl.get_prompt(), "getPrompt").to_str(), "Connect")
+  assert_eq(need(ctrl.get_prompt(), "getPrompt"), "Connect")
   ctrl.set_cancel("Not now")
-  assert_eq(need(ctrl.get_cancel(), "getCancel").to_str(), "Not now")
+  assert_eq(need(ctrl.get_cancel(), "getCancel"), "Not now")
   ctrl.set_options(
     @IOBluetoothUI.kIOBluetoothServiceBrowserControllerOptionsAutoStartInquiry,
   )
@@ -71,9 +71,9 @@ test "IOBluetoothPairingController and IOBluetoothServiceBrowserController confi
     "pairingController",
   )
   pair.set_title("Pair keyboard")
-  assert_eq(need(pair.get_title(), "pair title").to_str(), "Pair keyboard")
+  assert_eq(need(pair.get_title(), "pair title"), "Pair keyboard")
   pair.set_prompt("Pair")
-  assert_eq(need(pair.get_prompt(), "pair prompt").to_str(), "Pair")
+  assert_eq(need(pair.get_prompt(), "pair prompt"), "Pair")
   pair.set_options(0)
   assert_eq(pair.get_options(), 0)
 
@@ -88,7 +88,7 @@ test "IOBluetoothPairingController and IOBluetoothServiceBrowserController confi
   assert_eq(browser.get_options(), 0)
   browser.set_description_text("Pick a service")
   assert_eq(
-    need(browser.get_description_text(), "browser description").to_str(),
+    need(browser.get_description_text(), "browser description"),
     "Pick a service",
   )
 }

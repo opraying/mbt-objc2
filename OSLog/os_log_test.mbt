@@ -37,7 +37,7 @@ test "OSLogStore is NSObject subclass" {
 test "OSLogStore current process position" {
   let store = @OSLog.OSLogStore::store_with_scope(1L)
   ignore(
-    need(store.position_with_time_interval_since_end(1.0), "OSLogPosition"),
+    store.position_with_time_interval_since_end(1.0),
   )
 }
 
@@ -50,17 +50,14 @@ fn current_store() -> @OSLog.OSLogStore raise @Objc2Runtime.CocoaError {
 
 ///|
 fn predicate(format : String) -> @Foundation.NSPredicate {
-  need(
-    @Foundation.NSPredicate::predicate_with_format(
+  @Foundation.NSPredicate::predicate_with_format(
       @Foundation.NSString::of(format),
-    ),
-    "NSPredicate " + format,
-  )
+    )
 }
 
 ///|
 test "OSLogStore storeWithURL: rejects a missing log archive" {
-  let url = need(@Foundation.NSURL::file_path("/tmp/objc2-no-such.logarchive"), "url")
+  let url = @Foundation.NSURL::file_path("/tmp/objc2-no-such.logarchive")
   try @OSLog.OSLogStore::store_with_url(url) catch {
     @Objc2Runtime.Failed(_) as e => {
       assert_eq(e.domain(), "OSLogErrorDomain")
@@ -75,10 +72,10 @@ test "OSLogStore storeWithURL: rejects a missing log archive" {
 ///|
 test "OSLogStore positions from date, end, and boot" {
   let store = current_store()
-  let now = need(@Foundation.NSDate::new(), "NSDate")
-  let p1 = need(store.position_with_date(now), "positionWithDate:")
-  let p2 = need(store.position_with_time_interval_since_end(-5.0), "sinceEnd")
-  let p3 = need(store.position_with_time_interval_since_latest_boot(0.0), "sinceBoot")
+  let now = @Foundation.NSDate::new()
+  let p1 = store.position_with_date(now)
+  let p2 = store.position_with_time_interval_since_end(-5.0)
+  let p3 = store.position_with_time_interval_since_latest_boot(0.0)
   let cls = need(@OSLog.OSLogPosition::static_class(), "OSLogPosition class")
   assert_true(p1.as_nsobject().is_kind_of_class(cls))
   assert_true(p2.as_nsobject().is_kind_of_class(cls))
@@ -111,7 +108,7 @@ test "OSLogStore enumerator options and predicate validation" {
   let filtered = try
     store.entries_enumerator_with_options(
       options=@OSLog.OSLogEnumeratorOptions::reverse(),
-      position?=pos,
+      position=pos,
       predicate=predicate("subsystem == 'dev.objc2.oslog.none'"),
     )
   catch {
@@ -123,10 +120,7 @@ test "OSLogStore enumerator options and predicate validation" {
     Some(e) => {
       assert_true(supported)
       // Nothing logs under that subsystem, so the filter leaves no entries.
-      match e.as_nsenumerator().all_objects() {
-        Some(all) => assert_eq(all.count(), 0UL)
-        None => ()
-      }
+      assert_eq(e.as_nsenumerator().all_objects().count(), 0UL)
     }
     _ => assert_false(supported)
   }

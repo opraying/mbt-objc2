@@ -16,9 +16,9 @@ fn[T] need(value : T?, what : String) -> T {
 
 ///|
 test "EPExecutionPolicy new and EPDeveloperTool status" {
-  let p = need(@ExecutionPolicy.EPExecutionPolicy::new(), "EPExecutionPolicy")
+  let p = @ExecutionPolicy.EPExecutionPolicy::new()
   assert_true(p.as_nsobject().hash() != 0UL)
-  let tool = need(@ExecutionPolicy.EPDeveloperTool::new(), "EPDeveloperTool")
+  let tool = @ExecutionPolicy.EPDeveloperTool::new()
   let status = tool.authorization_status()
   assert_true(
     status.0 >= @ExecutionPolicy.EPDeveloperToolStatusNotDetermined &&
@@ -30,12 +30,9 @@ test "EPExecutionPolicy new and EPDeveloperTool status" {
 test "addPolicyExceptionForURL returns Ok without an NSError" {
   // ExecutionPolicy reports success (YES, nil error) for any file URL from a
   // non-developer-tool process; a native probe confirms this on macOS 26.
-  let p = need(@ExecutionPolicy.EPExecutionPolicy::new(), "EPExecutionPolicy")
+  let p = @ExecutionPolicy.EPExecutionPolicy::new()
   for path in ["/nonexistent/moonbit-objc2/not-a-binary"] {
-    let url = need(
-      @Foundation.NSURL::file_url_with_path(path),
-      "NSURL",
-    )
+    let url = @Foundation.NSURL::file_url_with_path(path)
     p.add_policy_exception_for_url(url) catch {
       e => fail("addPolicyExceptionForURL \{path}: \{e}")
     }
@@ -51,7 +48,7 @@ test "ExecutionPolicy enum values and error domain" {
   assert_eq(@ExecutionPolicy.EPErrorGeneric, 1L)
   assert_eq(@ExecutionPolicy.EPErrorNotADeveloperTool, 2L)
   assert_eq(
-    need(@ExecutionPolicy.ep_error_domain(), "EPErrorDomain").to_str(),
+    need(@ExecutionPolicy.ep_error_domain(), "EPErrorDomain"),
     "EPErrorDomain",
   )
 }

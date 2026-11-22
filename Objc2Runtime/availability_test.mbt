@@ -96,3 +96,66 @@ test "AsyncStream capacity: drop oldest / drop newest, pending and dropped count
     assert_eq(open.dropped(), 0L) catch { _ => abort("unbounded drops nothing") }
   })
 }
+
+///|
+test "O6/O8/O9: CocoaError::is_cancelled, Subscription, dispatch_main, async scope, raw runtime" {
+  let ns_cancel = @Objc2Runtime.msg_send_id_id_i64_id_class(
+    @Objc2Runtime.class_get(b"NSError"),
+    @Objc2Runtime.sel_register(b"errorWithDomain:code:userInfo:"),
+    @Objc2Runtime.nsstring_from_string("NSCocoaErrorDomain"),
+    3072L,
+    @Objc2Runtime.object_or_none(None),
+    @Objc2Runtime.Other,
+  )
+  let ce = @Objc2Runtime.CocoaError::from_object(ns_cancel).unwrap()
+  assert_true(ce.is_cancelled())
+
+  let url_cancel = @Objc2Runtime.msg_send_id_id_i64_id_class(
+    @Objc2Runtime.class_get(b"NSError"),
+    @Objc2Runtime.sel_register(b"errorWithDomain:code:userInfo:"),
+    @Objc2Runtime.nsstring_from_string("NSURLErrorDomain"),
+    -999L,
+    @Objc2Runtime.object_or_none(None),
+    @Objc2Runtime.Other,
+  )
+  assert_true(@Objc2Runtime.CocoaError::from_object(url_cancel).unwrap().is_cancelled())
+
+  let cancelled = Ref(0)
+  let sub = @Objc2Runtime.Subscription::new(fn() { cancelled.val = cancelled.val + 1 })
+  assert_true(sub.is_active())
+  sub.cancel()
+  sub.cancel()
+  assert_false(sub.is_active())
+  assert_eq(cancelled.val, 1)
+
+  let flag_obj = @Objc2Runtime.ClassDecl::new("Objc2RuntimeFlagProbe")
+    .with_methods(fn(m) { m.add_bool("ok", fn(_me) { true }) })
+    .instance()
+    .unwrap()
+  assert_true(@Objc2Runtime.msg_send_bool(flag_obj, @Objc2Runtime.sel_register(b"ok")))
+
+  let hits = Ref(0)
+  let blk = @Objc2Runtime.block_void(fn() { hits.val = hits.val + 1 }).unwrap()
+  @Objc2Runtime.block_call_void(blk)
+  assert_eq(hits.val, 1)
+
+  let ran = Ref(false)
+  @Objc2Runtime.dispatch_main(fn() { ran.val = true })
+  let mut ticks = 0
+  while !ran.val && ticks < 50 {
+    @Objc2Runtime.pump_main_run_loop_ms(10)
+    ticks = ticks + 1
+  }
+  assert_true(ran.val)
+
+  @Objc2Runtime.run_async_with_runloop(async fn() {
+    let q : @Objc2Runtime.AsyncQueue[Int] = @Objc2Runtime.AsyncQueue::unbounded()
+    q.put(42)
+    let got = Ref(0)
+    @Objc2Runtime.with_async_scope(async fn(scope) {
+      let t = scope.spawn(async fn() { q.get() })
+      got.val = t.wait()
+    })
+    assert_eq(got.val, 42)
+  })
+}

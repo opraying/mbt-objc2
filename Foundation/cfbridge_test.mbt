@@ -11,14 +11,14 @@ test "toll-free bridging: NSString <-> CFString, no copy" {
   assert_true(@Foundation.NSString::from_cf(@CoreFoundation.null_cfstring()) is None)
   // A CFString passes where an NSString parameter is expected (ToNSString).
   let cfs = @CoreFoundation.cfstring_from_string("abc").unwrap()
-  let m = @Foundation.NSMutableString::of("x").unwrap()
+  let m = @Foundation.NSMutableString::of("x")
   m.append_string(cfs.raw())
-  assert_eq(m.to_str(), "xabc")
+  assert_eq(m.to_string(), "xabc")
 }
 
 ///|
 test "toll-free bridging: collections, numbers, booleans" {
-  let arr = @Foundation.NSMutableArray::new().unwrap()
+  let arr = @Foundation.NSMutableArray::new()
   arr.add_object(@Foundation.NSString::of("a").as_nsobject())
   arr.add_object(@Foundation.NSString::of("b").as_nsobject())
   let cfa = arr.to_cf()

@@ -24,14 +24,14 @@ fn[T] need(value : T?, what : String) -> T {
 ///|
 test "ITLibAlbum and ITLibArtist defaults are empty" {
   guard @iTunesLibrary.ITLibAlbum::static_class() is Some(_) else { return }
-  let album = need(@iTunesLibrary.ITLibAlbum::new(), "ITLibAlbum")
+  let album = @iTunesLibrary.ITLibAlbum::new()
   assert_true(album.title() is None)
   assert_true(album.artist() is None)
   assert_true(album.persistent_id() is None)
   assert_eq(album.disc_count(), 0UL)
   assert_eq(album.track_count(), 0UL)
   assert_false(album.is_compilation())
-  let artist = need(@iTunesLibrary.ITLibArtist::new(), "ITLibArtist")
+  let artist = @iTunesLibrary.ITLibArtist::new()
   assert_true(artist.name() is None)
   assert_true(artist.persistent_id() is None)
 }
@@ -39,7 +39,7 @@ test "ITLibAlbum and ITLibArtist defaults are empty" {
 ///|
 test "ITLibMediaItem property keys" {
   guard @iTunesLibrary.ITLibAlbum::static_class() is Some(_) else { return }
-  let s = fn(o : @Foundation.NSString?, what : String) { need(o, what).to_str() }
+  let s = fn(o : String?, what : String) { need(o, what) }
   assert_eq(
     s(@iTunesLibrary.it_lib_media_entity_property_persistent_id(), "PersistentID"),
     "PersistentID",
@@ -101,15 +101,15 @@ test "ITLibrary library round-trip (needs Media & Apple Music access)" {
     lib => lib
   }
   assert_eq(lib.api_major_version(), 1UL)
-  assert_true(need(lib.application_version(), "applicationVersion").to_str().length() > 0)
-  let items = need(lib.all_media_items(), "allMediaItems")
-  let playlists = need(lib.all_playlists(), "allPlaylists")
+  assert_true(lib.application_version().length() > 0)
+  let items = lib.all_media_items()
+  let playlists = lib.all_playlists()
   // Every library has the primary (Library) playlist.
   let mut primary = false
   for i in 0..<playlists.len() {
     let pl : @iTunesLibrary.ITLibPlaylist = need(playlists.get(i), "playlist")
-    assert_true(need(pl.name(), "playlist name").to_str().length() > 0)
-    assert_true(pl.as_itlibmediaentity().persistent_id() is Some(_))
+    assert_true(pl.name().length() > 0)
+    ignore(pl.as_itlibmediaentity().persistent_id())
     if pl.is_primary() {
       primary = true
     }
@@ -118,11 +118,13 @@ test "ITLibrary library round-trip (needs Media & Apple Music access)" {
   if items.len() > 0 {
     let item = @iTunesLibrary.ITLibMediaItem::from_object(need(items.get(0), "item").as_object())
     let entity = item.as_itlibmediaentity()
-    let pid = need(entity.persistent_id(), "persistentID")
+    let pid = entity.persistent_id()
     // valueForProperty: agrees with the typed getter.
     let via_kvc = need(
       entity.value_for_property(
-        need(@iTunesLibrary.it_lib_media_entity_property_persistent_id(), "PersistentID"),
+        @Foundation.NSString::of(
+          need(@iTunesLibrary.it_lib_media_entity_property_persistent_id(), "PersistentID"),
+        ),
       ),
       "valueForProperty",
     )

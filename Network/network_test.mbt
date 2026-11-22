@@ -87,7 +87,7 @@ test "nw_endpoint_bonjour service fields" {
 
 ///|
 test "nw_parameters_create and TCP/UDP parameter covers offline" {
-  let params = need(@Network.nw_default_parameters(), "nw_default_parameters")
+  let params = @Network.nw_default_parameters()
   assert_false(@Network.nw_parameters_get_prohibit_expensive(params))
   @Network.nw_parameters_set_prohibit_expensive(params, true)
   assert_true(@Network.nw_parameters_get_prohibit_expensive(params))
@@ -125,18 +125,15 @@ test "nw_parameters_create and TCP/UDP parameter covers offline" {
 
 ///|
 test "nw_path_monitor offline creation and interface filter" {
-  let monitor = need(@Network.nw_path_monitor(), "nw_path_monitor")
+  let monitor = @Network.nw_path_monitor()
   @Network.nw_path_monitor_prohibit_interface_type(
     monitor,
     @Network.nw_interface_type_cellular.reinterpret_as_int(),
   )
 
-  let wifi_monitor = need(
-    @Network.nw_path_monitor_for_interface(
+  let wifi_monitor = @Network.nw_path_monitor_for_interface(
       @Network.nw_interface_type_wifi.reinterpret_as_int(),
-    ),
-    "nw_path_monitor_for_interface wifi",
-  )
+    )
   ignore(wifi_monitor)
 }
 
@@ -323,24 +320,24 @@ test "NWAsyncListener::udp_loopback and NWAsyncConnection::connect_udp datagram 
 }
 ///|
 test "typed NWEndpoint / NWParameters / NWConnection handles offline" {
-  let ep = need(@Network.NWEndpoint::host("example.com", "443"), "NWEndpoint::host")
+  let ep = @Network.NWEndpoint::host("example.com", "443")
   assert_eq(ep.type_().reinterpret_as_uint(), @Network.nw_endpoint_type_host)
   assert_eq(ep.port(), 443)
   assert_eq(ep.hostname(), b"example.com")
-  let url = need(@Network.NWEndpoint::url("https://example.com:8443/p"), "NWEndpoint::url")
+  let url = @Network.NWEndpoint::url("https://example.com:8443/p")
   assert_eq(url.port(), 8443)
-  let params = need(@Network.NWParameters::new(), "NWParameters::new")
+  let params = @Network.NWParameters::new()
   params.set_prohibit_expensive(true)
   assert_true(params.prohibit_expensive())
-  let copy = need(params.copy(), "NWParameters::copy")
+  let copy = params.copy()
   assert_true(copy.prohibit_expensive())
-  let conn = need(@Network.NWConnection::new(ep, params), "NWConnection::new")
-  let back = need(conn.endpoint(), "NWConnection::endpoint")
+  let conn = @Network.NWConnection::new(ep, params)
+  let back = conn.endpoint()
   assert_eq(back.hostname(), b"example.com")
-  assert_true(need(conn.parameters(), "parameters").prohibit_expensive())
+  assert_true(conn.parameters().prohibit_expensive())
   // The handle is the same object as the Object-typed free functions take.
   assert_eq(@Network.nw_endpoint_get_port(ep.as_object()), 443)
-  let monitor = need(@Network.NWPathMonitor::new(), "NWPathMonitor::new")
+  let monitor = @Network.NWPathMonitor::new()
   monitor.cancel()
   assert_eq(@Network.nw_data_to_bytes(@Network.nw_data_of_bytes(b"abc")), b"abc")
   assert_eq(@Network.nw_data_to_bytes(@Network.nw_data_of_bytes(b"")), b"")
@@ -363,7 +360,7 @@ test "typed NWListener / NWConnection: send and receive with main-queue callback
   let params = @Network.NWParameters::from_object(
     need(@Network.nw_tcp_plain_parameters(), "tcp params"),
   )
-  let local_ep = need(@Network.NWEndpoint::host("127.0.0.1", "0"), "local endpoint")
+  let local_ep = @Network.NWEndpoint::host("127.0.0.1", "0")
   params.set_local_endpoint(Some(local_ep))
   let listener = need(@Network.NWListener::new(params), "NWListener::new")
   listener.set_queue(q)
@@ -394,8 +391,8 @@ test "typed NWListener / NWConnection: send and receive with main-queue callback
   pump_until(fn() { ready.val }, "listener ready")
   let port = listener.port()
   assert_true(port > 0)
-  let ep = need(@Network.NWEndpoint::host("127.0.0.1", port.to_string()), "endpoint")
-  let client = need(@Network.NWConnection::new(ep, params.copy().unwrap()), "client")
+  let ep = @Network.NWEndpoint::host("127.0.0.1", port.to_string())
+  let client = @Network.NWConnection::new(ep, params.copy())
   client.set_queue(q)
   let client_ready = Ref(false)
   let sent = Ref(false)
@@ -415,7 +412,7 @@ test "typed NWListener / NWConnection: send and receive with main-queue callback
   )
   pump_until(fn() { sent.val && received.val.length() > 0 }, "send + receive")
   assert_eq(received.val, b"hello typed nw")
-  assert_eq(need(client.endpoint(), "client endpoint").port(), port)
+  assert_eq(client.endpoint().port(), port)
   client.cancel()
   for c in accepted {
     c.cancel()

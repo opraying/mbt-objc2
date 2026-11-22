@@ -335,8 +335,8 @@ test "CVPixelBufferPool create and vend pixel buffers" {
   // Two live buffers from one pool are distinct.
   assert_false(a.raw().as_ptr() == b.raw().as_ptr())
   assert_true(@CoreVideo.cv_pixel_buffer_is_compatible_with_attributes(a.raw(), Some(attrs.raw())))
-  a.release_now()
-  b.release_now()
+  a.release()
+  b.release()
   @CoreVideo.cv_pixel_buffer_pool_flush(
     pool.raw(),
     @CoreVideo.CVPixelBufferPoolFlushFlags::excess_buffers(),

@@ -3,7 +3,7 @@
 
 ///|
 test "methodForSelector: / instanceMethodForSelector: return the IMP" {
-  let obj = need(@Foundation.NSObject::new(), "obj")
+  let obj = @Foundation.NSObject::new()
   let sel = @Objc2Runtime.Sel::from_string("description")
   let imp = obj.method_for_selector(sel)
   assert_false(imp.is_null())

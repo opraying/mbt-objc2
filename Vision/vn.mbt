@@ -5,26 +5,20 @@
 /// Construct a `VNImageRequestHandler` from encoded image `NSData` with empty options.
 pub fn VNImageRequestHandler::from_data(
   data : @Foundation.NSData,
-) -> VNImageRequestHandler? {
+) -> VNImageRequestHandler {
   let empty_opts : Array[(@Foundation.NSString, @Foundation.NSObject)] = []
   let opts = @Foundation.NSDictionary::of_pairs(empty_opts)
-  match VNImageRequestHandler::alloc() {
-    None => None
-    Some(h) => h.init_with_data(data, options=opts)
-  }
+  VNImageRequestHandler::alloc().init_with_data(data, options=opts)
 }
 
 ///|
 /// Construct a `VNImageRequestHandler` from a `CGImage` with empty options.
 pub fn VNImageRequestHandler::from_cg_image(
   image : @CoreGraphics.CGImage,
-) -> VNImageRequestHandler? {
+) -> VNImageRequestHandler {
   let empty_opts : Array[(@Foundation.NSString, @Foundation.NSObject)] = []
   let opts = @Foundation.NSDictionary::of_pairs(empty_opts)
-  match VNImageRequestHandler::alloc() {
-    None => None
-    Some(h) => h.init_with_cg_image(image, options=opts)
-  }
+  VNImageRequestHandler::alloc().init_with_cg_image(image, options=opts)
 }
 
 ///|

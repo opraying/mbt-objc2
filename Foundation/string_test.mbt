@@ -3,19 +3,16 @@
 
 ///|
 test "attributed_string: test_new" {
-  assert_eq(port_attr_str(need(@Foundation.NSAttributedString::new(), "new")), "")
+  assert_eq(port_attr_str(@Foundation.NSAttributedString::new()), "")
 }
 
 ///|
 test "attributed_string: test_string_bound_to_attributed" {
   let attr_s = {
-    let source = need(@Foundation.NSString::from_str(b"Hello world!"), "src")
-    need(
-      need(@Foundation.NSAttributedString::alloc(), "alloc").init_with_string(source),
-      "attr",
-    )
+    let source = need(@Foundation.NSString::from_utf8(b"Hello world!"), "src")
+    @Foundation.NSAttributedString::alloc().init_with_string(source)
   }
-  assert_eq(need(attr_s.string(), "string").len(), 12L)
+  assert_eq(attr_s.string().length(), 12)
 }
 
 ///|
@@ -39,13 +36,13 @@ test "attributed_string: test_copy" {
 
 ///|
 test "attributed_string: test_new_mutable" {
-  let s = need(@Foundation.NSMutableAttributedString::new(), "new")
+  let s = @Foundation.NSMutableAttributedString::new()
   assert_eq(port_attr_str(s.as_nsattributedstring()), "")
 }
 
 ///|
 test "attributed_string: test_copy_mutable" {
-  let s1 = need(@Foundation.NSMutableAttributedString::new(), "new")
+  let s1 = @Foundation.NSMutableAttributedString::new()
   s1.replace_characters_in_range_with_string(@Foundation.NSRange::new(0UL, 0UL), port_ns("abc"))
   let s2 = need(s1.as_nsobject().copy(), "copy")
   assert_false(port_same(s1.as_nsobject(), s2))
@@ -69,9 +66,9 @@ test "attributed_string: test_copy_mutable" {
 
 ///|
 test "string: display_debug" {
-  let s = need(@Foundation.NSString::from_str(b"xyz\"123"), "s")
+  let s = need(@Foundation.NSString::from_utf8(b"xyz\"123"), "s")
   assert_eq(s.to_string(), "xyz\"123")
-  assert_eq(s.to_str(), "xyz\"123")
+  assert_eq(s.to_string(), "xyz\"123")
 }
 
 ///|
@@ -80,20 +77,20 @@ test "string: test_utf8" {
   let s = port_ns(expected)
   // UTF-8 byte length: 9 Thai x 3 + 2 Han x 3 + "Việt Nam" (7 ASCII + 1 x 3)
   assert_eq(s.len(), 43L)
-  assert_eq(s.to_str(), expected)
+  assert_eq(s.to_string(), expected)
   assert_eq(s.to_string(), expected)
 }
 
 ///|
 test "string: test_nul" {
-  let s = need(@Foundation.NSString::from_str(b"\x00"), "nul")
+  let s = need(@Foundation.NSString::from_utf8(b"\x00"), "nul")
   assert_eq(s.len(), 1L)
-  assert_eq(s.to_str(), "\u{0000}")
+  assert_eq(s.to_string(), "\u{0000}")
 }
 
 ///|
 test "string: test_copy" {
-  let s1 = need(@Foundation.NSString::from_str(b"abc"), "s1")
+  let s1 = need(@Foundation.NSString::from_utf8(b"abc"), "s1")
   let s2 = need(s1.as_nsobject().copy(), "copy")
   // NSString copy is the same object (immutable optimisation).
   assert_true(port_same(s1.as_nsobject(), s2))
@@ -105,28 +102,28 @@ test "string: test_copy" {
 
 ///|
 test "string: test_copy_nsstring_is_same" {
-  let s1 = need(@Foundation.NSString::from_str(b"Hello, world!"), "s1")
+  let s1 = need(@Foundation.NSString::from_utf8(b"Hello, world!"), "s1")
   let s2 = need(s1.as_nsobject().copy(), "copy")
   assert_true(port_same(s1.as_nsobject(), s2))
 }
 
 ///|
 test "string: test_strips_first_leading_zero_width_no_break_space" {
-  let bom = need(@Foundation.NSString::from_str(b"\xEF\xBB\xBF"), "bom")
-  assert_eq(bom.to_str(), "")
+  let bom = need(@Foundation.NSString::from_utf8(b"\xEF\xBB\xBF"), "bom")
+  assert_eq(bom.to_string(), "")
   assert_eq(bom.len(), 0L)
   let s = need(
-    @Foundation.NSString::from_str(b"\xEF\xBB\xBF\xEF\xBB\xBFa\xEF\xBB\xBF"),
+    @Foundation.NSString::from_utf8(b"\xEF\xBB\xBF\xEF\xBB\xBFa\xEF\xBB\xBF"),
     "s",
   )
-  assert_eq(s.to_str(), "\u{feff}a\u{feff}")
+  assert_eq(s.to_string(), "\u{feff}a\u{feff}")
   assert_eq(s.len(), 7L)
 }
 
 ///|
 test "string: test_hash" {
-  let s1 = need(@Foundation.NSString::from_str(b"example string goes here"), "s1")
-  let s2 = need(@Foundation.NSString::from_str(b"example string goes here"), "s2")
+  let s1 = need(@Foundation.NSString::from_utf8(b"example string goes here"), "s1")
+  let s2 = need(@Foundation.NSString::from_utf8(b"example string goes here"), "s2")
   assert_eq(s1.hash(), s2.hash())
   let map : Map[@Foundation.NSString, Int] = Map([])
   map.set(s1, 1)
@@ -165,14 +162,11 @@ test "string: test_cmp" {
 
 ///|
 test "string: test_append" {
-  let msg = need(
-    port_ns("Error: ").string_by_appending_string(port_ns("premature end of file.")),
-    "append",
-  )
-  assert_eq(msg.to_str(), "Error: premature end of file.")
+  let msg = port_ns("Error: ").string_by_appending_string(port_ns("premature end of file."))
+  assert_eq(msg, "Error: premature end of file.")
   let ext = port_ns("scratch.tiff")
   let join = fn(base : String) {
-    need(port_ns(base).string_by_appending_path_component(ext), base).to_str()
+    port_ns(base).string_by_appending_path_component(ext)
   }
   assert_eq(join("/tmp"), "/tmp/scratch.tiff")
   assert_eq(join("/tmp/"), "/tmp/scratch.tiff")
@@ -191,7 +185,7 @@ test "string: test_macro" {
     let s2 = port_ns(c)
     assert_true(s1 == s1)
     assert_true(s1 == s2)
-    assert_eq(s1.to_str(), c)
+    assert_eq(s1.to_string(), c)
     assert_eq(s1.len_utf16(), c.length().to_int64())
   }
 }
@@ -201,7 +195,7 @@ test "string: class_cluster_and_init_method" {
   let sel = @Objc2Runtime.sel_register(b"initWithBytes:length:encoding:")
   assert_false(@Foundation.NSString::instances_respond_to_selector(sel))
   assert_false(port_ns("foo").as_nsobject().responds_to_selector(sel))
-  let allocated = need(@Foundation.NSString::alloc(), "alloc")
+  let allocated = @Foundation.NSString::alloc()
   assert_true(allocated.as_nsobject().responds_to_selector(sel))
 }
 
@@ -209,35 +203,35 @@ test "string: class_cluster_and_init_method" {
 
 ///|
 test "mutable_string: display_debug" {
-  let s = need(@Foundation.NSMutableString::from_str(b"test\"123"), "s")
+  let s = need(@Foundation.NSMutableString::from_utf8(b"test\"123"), "s")
   assert_eq(s.to_string(), "test\"123")
 }
 
 ///|
 test "mutable_string: test_from_nsstring" {
-  let s = need(@Foundation.NSMutableString::string_with_string(port_ns("abc")), "s")
-  assert_eq(s.to_str(), "abc")
+  let s = @Foundation.NSMutableString::string_with_string(port_ns("abc"))
+  assert_eq(s.to_string(), "abc")
 }
 
 ///|
 test "mutable_string: test_append" {
-  let s = need(@Foundation.NSMutableString::from_str(b"abc"), "s")
+  let s = need(@Foundation.NSMutableString::from_utf8(b"abc"), "s")
   s.append_string(port_ns("def"))
   s.append_string(port_ns("ghi"))
-  assert_eq(s.to_str(), "abcdefghi")
+  assert_eq(s.to_string(), "abcdefghi")
 }
 
 ///|
 test "mutable_string: test_with_capacity" {
-  let s = need(@Foundation.NSMutableString::string_with_capacity(3UL), "s")
+  let s = @Foundation.NSMutableString::string_with_capacity(3UL)
   s.append_string(port_ns("abc"))
   s.append_string(port_ns("def"))
-  assert_eq(s.to_str(), "abcdef")
+  assert_eq(s.to_string(), "abcdef")
 }
 
 ///|
 test "mutable_string: test_copy" {
-  let s1 = need(@Foundation.NSMutableString::from_str(b"abc"), "s1")
+  let s1 = need(@Foundation.NSMutableString::from_utf8(b"abc"), "s1")
   let s2 = need(s1.as_nsobject().copy(), "copy")
   assert_false(port_same(s1.as_nsobject(), s2))
   assert_true(s2.is_kind_of_class(@Foundation.NSString::class()))
@@ -245,18 +239,18 @@ test "mutable_string: test_copy" {
   assert_false(port_same(s1.as_nsobject(), s3))
   assert_true(s3.is_kind_of_class(@Foundation.NSMutableString::class()))
   s1.append_string(port_ns("!"))
-  assert_eq(@Foundation.NSString::from_object(s2.as_object()).to_str(), "abc")
-  assert_eq(@Foundation.NSString::from_object(s3.as_object()).to_str(), "abc")
+  assert_eq(@Foundation.NSString::from_object(s2.as_object()).to_string(), "abc")
+  assert_eq(@Foundation.NSString::from_object(s3.as_object()).to_string(), "abc")
 }
 
 ///|
 test "mutable_string: append_same_string" {
-  let s = need(@Foundation.NSMutableString::from_str(b"foo"), "s")
+  let s = need(@Foundation.NSMutableString::from_utf8(b"foo"), "s")
   let mut expected = "foo"
   for _ in 0..<3 {
     s.append_string(s.as_nsstring())
     expected = expected + expected
-    assert_eq(s.to_str(), expected)
+    assert_eq(s.to_string(), expected)
   }
 }
 
@@ -264,14 +258,14 @@ test "mutable_string: append_same_string" {
 
 ///|
 test "copying: copy and copy_mutable" {
-  let obj = need(@Foundation.NSString::new(), "new")
+  let obj = @Foundation.NSString::new()
   let c = need(obj.as_nsobject().copy(), "copy")
   assert_true(c.is_kind_of_class(@Foundation.NSString::class()))
   let m = need(obj.as_nsobject().mutable_copy(), "mutableCopy")
   assert_true(m.is_kind_of_class(@Foundation.NSMutableString::class()))
   @Foundation.NSMutableString::from_object(m.as_object()).append_string(port_ns("x"))
-  assert_eq(@Foundation.NSString::from_object(m.as_object()).to_str(), "x")
-  assert_eq(obj.to_str(), "")
+  assert_eq(@Foundation.NSString::from_object(m.as_object()).to_string(), "x")
+  assert_eq(obj.to_string(), "")
 }
 
 ///|
@@ -284,7 +278,7 @@ test "string: toll_free_bridging" {
     "CFString as NSString",
   )
   assert_true(back == string)
-  assert_eq(back.to_str(), string.to_str())
+  assert_eq(back.to_string(), string.to_string())
   // A CFString is not an NSArray.
   let wrong : @Foundation.NSArray? = @Objc2Runtime.bridge_from_cf(cf_string.raw())
   assert_true(wrong is None)
@@ -292,9 +286,9 @@ test "string: toll_free_bridging" {
 
 ///|
 test "NSString equality" {
-  let s1 = need(@Foundation.NSString::from_str(b"abc"), "s1")
-  let s2 = need(@Foundation.NSString::from_str(b"abc"), "s2")
-  let s3 = need(@Foundation.NSString::from_str(b"def"), "s3")
+  let s1 = need(@Foundation.NSString::from_utf8(b"abc"), "s1")
+  let s2 = need(@Foundation.NSString::from_utf8(b"abc"), "s2")
+  let s3 = need(@Foundation.NSString::from_utf8(b"def"), "s3")
   assert_true(s1.is_equal(s1))
   assert_true(s1.is_equal(s2))
   assert_false(s1.is_equal(s3))
@@ -302,8 +296,8 @@ test "NSString equality" {
 
 ///|
 test "NSString empty" {
-  let s1 = need(@Foundation.NSString::from_str(b""), "from_str empty")
-  let s2 = need(@Foundation.NSString::new(), "new")
+  let s1 = need(@Foundation.NSString::from_utf8(b""), "from_str empty")
+  let s2 = @Foundation.NSString::new()
   assert_eq(s1.len(), 0L)
   assert_eq(s2.len(), 0L)
   assert_true(s1.is_empty())
@@ -312,26 +306,26 @@ test "NSString empty" {
 
 ///|
 test "NSString utf8 length vs utf16 length" {
-  let s = need(@Foundation.NSString::from_str(b"hello, objc2"), "s")
+  let s = need(@Foundation.NSString::from_utf8(b"hello, objc2"), "s")
   assert_eq(s.len(), 12L)
   assert_eq(s.len_utf16(), 12L)
-  let han = need(@Foundation.NSString::from_str(b"\xE4\xB8\xAD"), "han")
+  let han = need(@Foundation.NSString::from_utf8(b"\xE4\xB8\xAD"), "han")
   assert_eq(han.len(), 3L)
   assert_eq(han.len_utf16(), 1L)
 }
 
 ///|
 test "NSString from_str keeps interior NUL" {
-  let s = need(@Foundation.NSString::from_str(b"Hello\x00World"), "nul")
+  let s = need(@Foundation.NSString::from_utf8(b"Hello\x00World"), "nul")
   assert_eq(s.len_utf16(), 11L)
   assert_eq(s.len(), 11L)
 }
 
 ///|
 test "NSString has_prefix and copy" {
-  let s = need(@Foundation.NSString::from_str(b"abc"), "s")
-  let ab = need(@Foundation.NSString::from_str(b"ab"), "ab")
-  let z = need(@Foundation.NSString::from_str(b"z"), "z")
+  let s = need(@Foundation.NSString::from_utf8(b"abc"), "s")
+  let ab = need(@Foundation.NSString::from_utf8(b"ab"), "ab")
+  let z = need(@Foundation.NSString::from_utf8(b"z"), "z")
   assert_true(s.has_prefix(ab))
   assert_false(s.has_prefix(z))
   let copied = need(s.as_nsobject().copy(), "copy")
@@ -340,8 +334,8 @@ test "NSString has_prefix and copy" {
 
 ///|
 test "NSString compare_to" {
-  let a = need(@Foundation.NSString::from_str(b"a"), "a")
-  let b = need(@Foundation.NSString::from_str(b"b"), "b")
+  let a = need(@Foundation.NSString::from_utf8(b"a"), "a")
+  let b = need(@Foundation.NSString::from_utf8(b"b"), "b")
   // Raw constants match the newtype's payload.
   match a.compare_to(a).0 {
     @Foundation.NSOrderedSame => ()
@@ -360,16 +354,16 @@ test "NSString compare_to" {
 
 ///|
 test "NSMutableString from_str append and set" {
-  let s = need(@Foundation.NSMutableString::from_str(b"abc"), "s")
-  s.append_string(need(@Foundation.NSString::from_str(b"def"), "def"))
+  let s = need(@Foundation.NSMutableString::from_utf8(b"abc"), "s")
+  s.append_string(need(@Foundation.NSString::from_utf8(b"def"), "def"))
   assert_eq(s.as_nsstring().len_utf16(), 6L)
-  s.set_string(need(@Foundation.NSString::from_str(b"x"), "x"))
+  s.set_string(need(@Foundation.NSString::from_utf8(b"x"), "x"))
   assert_eq(s.as_nsstring().len_utf16(), 1L)
 }
 
 ///|
 test "NSString get_characters_range (^S scalar pointer) and NSData::__bytes ptr_read_bytes" {
-  let s = need(@Foundation.NSString::from_str(b"Az"), "s")
+  let s = need(@Foundation.NSString::from_utf8(b"Az"), "s")
   let utf16 = Bytes::make(4, b'\x00')
   s.get_characters_range(utf16, @Foundation.NSRange::new(0UL, 2UL))
   // Little-endian UTF-16 on Apple Silicon / x86_64: 'A' (0x0041), 'z' (0x007A)
@@ -378,19 +372,19 @@ test "NSString get_characters_range (^S scalar pointer) and NSData::__bytes ptr_
   assert_eq(utf16[2], b'\x7A')
   assert_eq(utf16[3], b'\x00')
 
-  let data = need(@Foundation.NSData::from_bytes(b"hello"), "data")
+  let data = @Foundation.NSData::from_bytes(b"hello")
   let ptr = data.__bytes()
   assert_false(@Objc2Runtime.ptr_is_null(ptr))
   assert_eq(@Objc2Runtime.ptr_read_bytes(ptr, 5), b"hello")
 }
 
 ///|
-test "NSString::of and to_str UTF-16 roundtrip with CJK emoji and interior NUL" {
+test "NSString::of and to_string UTF-16 roundtrip with CJK emoji and interior NUL" {
   let cjk = @Foundation.NSString::of("你好，MoonBit 🚀")
-  assert_eq(cjk.to_str(), "你好，MoonBit 🚀")
+  assert_eq(cjk.to_string(), "你好，MoonBit 🚀")
   let nul = @Foundation.NSString::of("A\u{0000}B")
   assert_eq(nul.len_utf16(), 3L)
-  assert_eq(nul.to_str(), "A\u{0000}B")
+  assert_eq(nul.to_string(), "A\u{0000}B")
 }
 
 ///|
@@ -401,15 +395,15 @@ test "ToNSString: generated NSString parameters take String, NSString, NSMutable
   assert_false(base.has_prefix("xyz"))
   // NSString passes through unchanged.
   assert_true(base.has_prefix(@Foundation.NSString::of("ob")))
-  let joined = base.string_by_appending_string("-rt").unwrap()
-  assert_eq(joined.to_str(), "objc2-rt")
+  let joined = base.string_by_appending_string("-rt")
+  assert_eq(joined, "objc2-rt")
   // NSMutableString both as receiver and as argument.
-  let m = @Foundation.NSMutableString::of("ab").unwrap()
+  let m = @Foundation.NSMutableString::of("ab")
   m.append_string("cd")
   m.append_string(base)
-  assert_eq(m.to_str(), "abcdobjc2")
-  assert_eq(base.string_by_appending_string(m).unwrap().to_str(), "objc2abcdobjc2")
+  assert_eq(m.to_string(), "abcdobjc2")
+  assert_eq(base.string_by_appending_string(m), "objc2abcdobjc2")
   // The trait itself.
   let s : &@Foundation.ToNSString = "dyn"
-  assert_eq(s.to_nsstring().to_str(), "dyn")
+  assert_eq(s.to_nsstring().to_string(), "dyn")
 }

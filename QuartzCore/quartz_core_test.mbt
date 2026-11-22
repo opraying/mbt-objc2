@@ -19,7 +19,7 @@ fn[T] need(value : T?, what : String) -> T {
 
 ///|
 test "CAMetalLayer drawable size round-trip" {
-  let layer = need(@QuartzCore.CAMetalLayer::new(), "CAMetalLayer")
+  let layer = @QuartzCore.CAMetalLayer::new()
   layer.set_drawable_size(@CoreFoundation.CGSize::new(128.0, 64.0))
   assert_eq(layer.drawable_size(), @CoreFoundation.CGSize::new(128.0, 64.0))
   // Object-typed wrappers in ca.mbt.
@@ -35,7 +35,7 @@ test "CAMetalLayer drawable size round-trip" {
 
 ///|
 test "CALayer new and bounds" {
-  let layer = need(@QuartzCore.CALayer::new(), "CALayer")
+  let layer = @QuartzCore.CALayer::new()
   layer.set_bounds(@CoreFoundation.CGRect::new(1.0, 2.0, 120.0, 80.0))
   assert_eq(layer.bounds(), @CoreFoundation.CGRect::new(1.0, 2.0, 120.0, 80.0))
   assert_eq(layer.bounds().size.height, 80.0)
@@ -57,7 +57,7 @@ test "CAFrameRateRange make and equal" {
 
 ///|
 test "CAAnimation preferredFrameRateRange round-trip" {
-  let anim = need(@QuartzCore.CAAnimation::new(), "CAAnimation")
+  let anim = @QuartzCore.CAAnimation::new()
   anim.set_preferred_frame_rate_range((24.0, 60.0, 30.0))
   assert_eq(anim.preferred_frame_rate_range(), (24.0, 60.0, 30.0))
   assert_true(anim.preferred_frame_rate_range().0 == 24.0)
@@ -66,7 +66,7 @@ test "CAAnimation preferredFrameRateRange round-trip" {
 }
 ///|
 fn ns(s : String) -> @Foundation.NSString {
-  need(@Foundation.NSString::string_with_utf8_string(s), "NSString")
+  @Foundation.NSString::of(s)
 }
 
 ///|
@@ -84,11 +84,11 @@ fn layer_at(
 
 ///|
 test "CALayer tree add / insert / remove" {
-  let parent = need(@QuartzCore.CALayer::new(), "parent")
-  let a = need(@QuartzCore.CALayer::new(), "a")
-  let b = need(@QuartzCore.CALayer::new(), "b")
-  let c = need(@QuartzCore.CALayer::new(), "c")
-  let d = need(@QuartzCore.CALayer::new(), "d")
+  let parent = @QuartzCore.CALayer::new()
+  let a = @QuartzCore.CALayer::new()
+  let b = @QuartzCore.CALayer::new()
+  let c = @QuartzCore.CALayer::new()
+  let d = @QuartzCore.CALayer::new()
   assert_true(parent.sublayers() is None)
   assert_true(a.superlayer() is None)
   parent.add_sublayer(a)
@@ -118,12 +118,12 @@ test "CALayer tree add / insert / remove" {
   assert_true(layer_at(subs, 2UL) == b)
   assert_true(d.superlayer() is None)
   parent.set_name(Some(ns("root")))
-  assert_true(need(parent.name(), "name").is_equal_to_string(ns("root")))
+  assert_eq(need(parent.name(), "name"), "root")
 }
 
 ///|
 test "CALayer scalar properties incl. float opacity" {
-  let layer = need(@QuartzCore.CALayer::new(), "CALayer")
+  let layer = @QuartzCore.CALayer::new()
   assert_eq(layer.opacity(), 1.0)
   layer.set_opacity(0.25)
   assert_eq(layer.opacity(), 0.25)
@@ -258,7 +258,7 @@ test "CATransform3D affine round trip" {
 
 ///|
 test "CALayer transform / affineTransform / sublayerTransform round trip" {
-  let layer = need(@QuartzCore.CALayer::new(), "CALayer")
+  let layer = @QuartzCore.CALayer::new()
   assert_true(@QuartzCore.ca_transform3_d_is_identity(layer.transform()))
   let ts = @QuartzCore.ca_transform3_d_concat(
     @QuartzCore.ca_transform3_d_make_translation(5.0, 6.0, 7.0),
@@ -291,17 +291,14 @@ test "CATransaction begin / disable actions / duration / commit" {
   let key = need(@QuartzCore.k_ca_transaction_animation_duration(), "key")
   let v = need(@QuartzCore.CATransaction::value_for_key(key), "value")
   assert_eq(@Foundation.NSNumber::from_object(v.as_object()).double_value(), 0.75)
-  let f = need(
-    @QuartzCore.CAMediaTimingFunction::function_with_name(
+  let f = @QuartzCore.CAMediaTimingFunction::function_with_name(
       need(@QuartzCore.k_ca_media_timing_function_linear(), "linear"),
-    ),
-    "timing function",
-  )
+    )
   @QuartzCore.CATransaction::set_animation_timing_function(Some(f))
   assert_true(
     need(@QuartzCore.CATransaction::animation_timing_function(), "fn") == f,
   )
-  let layer = need(@QuartzCore.CALayer::new(), "CALayer")
+  let layer = @QuartzCore.CALayer::new()
   layer.set_opacity(0.5)
   @QuartzCore.CATransaction::commit()
   assert_eq(layer.opacity(), 0.5)
@@ -312,18 +309,14 @@ test "CATransaction begin / disable actions / duration / commit" {
 
 ///|
 test "CABasicAnimation key path, values, duration, add / remove" {
-  let anim = need(
-    @QuartzCore.CABasicAnimation::animation_with_key_path(Some(ns("opacity"))),
-    "CABasicAnimation",
-  )
-  assert_true(
-    need(anim.as_capropertyanimation().key_path(), "keyPath").is_equal_to_string(
-      ns("opacity"),
-    ),
+  let anim = @QuartzCore.CABasicAnimation::animation_with_key_path(Some(ns("opacity")))
+  assert_eq(
+    need(anim.as_capropertyanimation().key_path(), "keyPath"),
+    "opacity",
   )
   assert_true(anim.from_value() is None)
-  anim.set_from_value(Some(need(@Foundation.NSNumber::number_with_double(0.0), "n").as_nsobject()))
-  anim.set_to_value(Some(need(@Foundation.NSNumber::number_with_double(1.0), "n").as_nsobject()))
+  anim.set_from_value(Some(@Foundation.NSNumber::number_with_double(0.0).as_nsobject()))
+  anim.set_to_value(Some(@Foundation.NSNumber::number_with_double(1.0).as_nsobject()))
   let to = @Foundation.NSNumber::from_object(need(anim.to_value(), "toValue").as_object())
   assert_eq(to.double_value(), 1.0)
   let from = @Foundation.NSNumber::from_object(need(anim.from_value(), "fromValue").as_object())
@@ -339,7 +332,7 @@ test "CABasicAnimation key path, values, duration, add / remove" {
   let base = anim.as_caanimation()
   assert_true(base.is_removed_on_completion())
   base.set_removed_on_completion(false)
-  let layer = need(@QuartzCore.CALayer::new(), "CALayer")
+  let layer = @QuartzCore.CALayer::new()
   assert_true(layer.animation_keys() is None)
   layer.add_animation(base, for_key=ns("fade"))
   let keys = need(layer.animation_keys(), "animationKeys")
@@ -379,46 +372,34 @@ fn control_point(f : @QuartzCore.CAMediaTimingFunction, i : UInt64) -> Bytes {
 
 ///|
 test "CAMediaTimingFunction name and control points" {
-  let ease_in = need(
-    @QuartzCore.CAMediaTimingFunction::function_with_name(
+  let ease_in = @QuartzCore.CAMediaTimingFunction::function_with_name(
       need(@QuartzCore.k_ca_media_timing_function_ease_in(), "easeIn"),
-    ),
-    "easeIn",
-  )
+    )
   // easeIn is cubic-bezier(0.42, 0, 1, 1); points 0 and 3 are fixed.
   assert_eq(control_point(ease_in, 0UL), b"\x00\x00\x00\x00\x00\x00\x00\x00")
   assert_eq(control_point(ease_in, 2UL), b"\x00\x00\x80\x3F\x00\x00\x80\x3F")
   assert_eq(control_point(ease_in, 3UL), b"\x00\x00\x80\x3F\x00\x00\x80\x3F")
   // 0.42f = 0x3ED70A3D.
   assert_eq(control_point(ease_in, 1UL), b"\x3D\x0A\xD7\x3E\x00\x00\x00\x00")
-  let custom = need(
-    @QuartzCore.CAMediaTimingFunction::function_with_control_points(0.42, 0.0, 1.0, 1.0),
-    "custom",
-  )
+  let custom = @QuartzCore.CAMediaTimingFunction::function_with_control_points(0.42, 0.0, 1.0, 1.0)
   assert_eq(control_point(custom, 1UL), control_point(ease_in, 1UL))
-  let linear = need(
-    @QuartzCore.CAMediaTimingFunction::function_with_name(
+  let linear = @QuartzCore.CAMediaTimingFunction::function_with_name(
       need(@QuartzCore.k_ca_media_timing_function_linear(), "linear"),
-    ),
-    "linear",
-  )
+    )
   assert_eq(control_point(linear, 1UL), b"\x00\x00\x00\x00\x00\x00\x00\x00")
-  let inited = need(
-    need(@QuartzCore.CAMediaTimingFunction::alloc(), "alloc").init_with_control_points(
+  let inited = @QuartzCore.CAMediaTimingFunction::alloc().init_with_control_points(
       0.25, 0.5, 0.75, 1.0,
-    ),
-    "initWithControlPoints",
-  )
+    )
   // 0.25f = 0x3E800000, 0.5f = 0x3F000000.
   assert_eq(control_point(inited, 1UL), b"\x00\x00\x80\x3E\x00\x00\x00\x3F")
-  let anim = need(@QuartzCore.CAAnimation::new(), "CAAnimation")
+  let anim = @QuartzCore.CAAnimation::new()
   anim.set_timing_function(Some(ease_in))
   assert_true(need(anim.timing_function(), "timingFunction") == ease_in)
 }
 
 ///|
 test "CAShapeLayer path, line width, stroke range" {
-  let shape = need(@QuartzCore.CAShapeLayer::new(), "CAShapeLayer")
+  let shape = @QuartzCore.CAShapeLayer::new()
   assert_true(@Objc2Runtime.ptr_is_null(shape.path().as_ptr()))
   shape.set_path(None)
   assert_true(@Objc2Runtime.ptr_is_null(shape.path().as_ptr()))
@@ -440,7 +421,7 @@ test "CAShapeLayer path, line width, stroke range" {
   let layer = shape.as_calayer()
   layer.set_opacity(0.5)
   assert_eq(layer.opacity(), 0.5)
-  let parent = need(@QuartzCore.CALayer::new(), "parent")
+  let parent = @QuartzCore.CALayer::new()
   parent.add_sublayer(layer)
   assert_true(need(layer.superlayer(), "superlayer") == parent)
 }
@@ -470,7 +451,7 @@ test "CAShapeLayer path, line width, stroke range" {
 
 ///|
 test "CALayer upcasts to its adopted CAMediaTiming protocol" {
-  let layer = need(@QuartzCore.CALayer::new(), "CALayer")
+  let layer = @QuartzCore.CALayer::new()
   let timing = layer.as_camediatiming()
   timing.set_speed(2.5)
   assert_eq(timing.speed(), 2.5)
@@ -495,7 +476,7 @@ test "CALayerDelegate::on_draw_layer receives CALayer and CGContextRef" {
   let del = @QuartzCore.CALayerDelegate::from_object(
     need(del_decl.instance(), "delegate"),
   )
-  let layer = need(@QuartzCore.CALayer::new(), "CALayer")
+  let layer = @QuartzCore.CALayer::new()
   layer.set_bounds(@CoreFoundation.CGRect::new(0.0, 0.0, 8.0, 8.0))
   layer.set_delegate(Some(del))
   let bm = need(@CoreGraphics.cg_bitmap_context_rgba8(8, 8), "bitmap ctx")

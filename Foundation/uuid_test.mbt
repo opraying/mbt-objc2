@@ -18,17 +18,17 @@ test "uuid: test_bytes and display_debug" {
 
 ///|
 test "NSUUID UUID is random" {
-  let u1 = need(@Foundation.NSUUID::uuid(), "u1")
-  let u2 = need(@Foundation.NSUUID::uuid(), "u2")
+  let u1 = @Foundation.NSUUID::uuid()
+  let u2 = @Foundation.NSUUID::uuid()
   assert_false(u1.as_nsobject().is_equal(u2.as_nsobject()))
-  let s = need(u1.uuid_string(), "uuidString")
-  assert_eq(s.len_utf16(), 36L)
+  let s = u1.uuid_string()
+  assert_eq(s.length(), 36)
 }
 
 ///|
 test "NSUUID random to_str and from_string round-trip" {
-  let u1 = need(@Foundation.NSUUID::random(), "random u1")
-  let u2 = need(@Foundation.NSUUID::random(), "random u2")
+  let u1 = @Foundation.NSUUID::random()
+  let u2 = @Foundation.NSUUID::random()
   assert_true(u1 != u2)
   let s = u1.to_str()
   assert_eq(s.length(), 36)

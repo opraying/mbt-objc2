@@ -8,10 +8,7 @@ pub fn NSApplication::shared_on_main(
   mtm : @Objc2Runtime.MainThreadMarker,
 ) -> NSApplication {
   ignore(mtm)
-  match ns_app() {
-    Some(app) => app
-    None => abort("NSApplication::sharedApplication returned nil")
-  }
+  ns_app()
 }
 
 ///|
@@ -21,7 +18,7 @@ pub fn NSWindow::buffered_rect_on_main(
   mtm : @Objc2Runtime.MainThreadMarker,
   content_rect : @CoreFoundation.CGRect,
   style_mask : @Objc2Runtime.Bitflags[NSWindowStyleMask],
-) -> NSWindow? {
+) -> NSWindow {
   ignore(mtm)
   NSWindow::buffered_rect(content_rect, style_mask)
 }
@@ -31,7 +28,7 @@ pub fn NSWindow::buffered_rect_on_main(
 pub fn NSView::with_frame_on_main(
   mtm : @Objc2Runtime.MainThreadMarker,
   frame : @CoreFoundation.CGRect,
-) -> NSView? {
+) -> NSView {
   ignore(mtm)
   NSView::with_frame(frame)
 }
@@ -41,12 +38,9 @@ pub fn NSView::with_frame_on_main(
 pub fn NSControl::with_frame_on_main(
   mtm : @Objc2Runtime.MainThreadMarker,
   frame : @CoreFoundation.CGRect,
-) -> NSControl? {
+) -> NSControl {
   ignore(mtm)
-  match NSControl::alloc() {
-    None => None
-    Some(ctrl) => ctrl.init_with_frame(frame)
-  }
+  NSControl::alloc().init_with_frame(frame)
 }
 
 ///|
@@ -54,7 +48,7 @@ pub fn NSControl::with_frame_on_main(
 pub fn NSTextField::label_on_main(
   mtm : @Objc2Runtime.MainThreadMarker,
   text : String,
-) -> NSTextField? {
+) -> NSTextField {
   ignore(mtm)
   NSTextField::label(text)
 }
@@ -63,7 +57,7 @@ pub fn NSTextField::label_on_main(
 /// Construct an `NSButton` on the main thread.
 pub fn NSButton::new_on_main(
   mtm : @Objc2Runtime.MainThreadMarker,
-) -> NSButton? {
+) -> NSButton {
   ignore(mtm)
   NSButton::new()
 }
@@ -72,7 +66,7 @@ pub fn NSButton::new_on_main(
 /// Construct an `NSAlert` on the main thread.
 pub fn NSAlert::new_on_main(
   mtm : @Objc2Runtime.MainThreadMarker,
-) -> NSAlert? {
+) -> NSAlert {
   ignore(mtm)
   NSAlert::new()
 }

@@ -28,7 +28,7 @@ test "GameKit constants" {
   assert_eq(@GameKit.GKMatchTypeHosted, 1UL)
   assert_eq(@GameKit.GKMatchTypeTurnBased, 2UL)
   assert_eq(@GameKit.GKLeaderboardTimeScopeAllTime, 2L)
-  assert_eq(need(@GameKit.gk_error_domain(), "GKErrorDomain").to_str(), "GKErrorDomain")
+  assert_eq(need(@GameKit.gk_error_domain(), "GKErrorDomain"), "GKErrorDomain")
   // GKTurnTimeoutDefault is one week; GKTurnTimeoutNone is 0.
   assert_eq(@GameKit.gk_turn_timeout_default(), 604800.0)
   assert_eq(@GameKit.gk_turn_timeout_none(), 0.0)
@@ -37,7 +37,7 @@ test "GameKit constants" {
 
 ///|
 test "GKMatchRequest properties round-trip" {
-  let req = need(@GameKit.GKMatchRequest::new(), "GKMatchRequest")
+  let req = @GameKit.GKMatchRequest::new()
   req.set_min_players(2UL)
   req.set_max_players(4UL)
   assert_eq(req.min_players(), 2UL)
@@ -52,7 +52,7 @@ test "GKMatchRequest properties round-trip" {
   req.set_restrict_to_automatch(true)
   assert_true(req.restrict_to_automatch())
   req.set_queue_name(Some(ns("com.example.queue")))
-  assert_eq(need(req.queue_name(), "queueName").to_str(), "com.example.queue")
+  assert_eq(need(req.queue_name(), "queueName"), "com.example.queue")
   let max_p2p = @GameKit.GKMatchRequest::max_players_allowed_for_match_of_type(
     @GameKit.GKMatchTypePeerToPeer,
   )
@@ -65,13 +65,10 @@ test "GKMatchRequest properties round-trip" {
 
 ///|
 test "GKAchievement progress round-trip" {
-  let ach = need(
-    need(@GameKit.GKAchievement::alloc(), "alloc").init_with_identifier(
-      Some(ns("first_blood")),
-    ),
-    "initWithIdentifier:",
+  let ach = @GameKit.GKAchievement::alloc().init_with_identifier(
+    Some(ns("first_blood")),
   )
-  assert_eq(need(ach.identifier(), "identifier").to_str(), "first_blood")
+  assert_eq(need(ach.identifier(), "identifier"), "first_blood")
   assert_eq(ach.percent_complete(), 0.0)
   assert_false(ach.is_completed())
   ach.set_percent_complete(42.5)
@@ -82,45 +79,36 @@ test "GKAchievement progress round-trip" {
   ach.set_shows_completion_banner(true)
   assert_true(ach.shows_completion_banner())
   ach.set_identifier(Some(ns("second")))
-  assert_eq(need(ach.identifier(), "identifier").to_str(), "second")
+  assert_eq(need(ach.identifier(), "identifier"), "second")
 }
 
 ///|
 test "GKScore value and context round-trip" {
-  let score = need(
-    need(@GameKit.GKScore::alloc(), "alloc").init_with_leaderboard_identifier(
-      ns("high_scores"),
-    ),
-    "initWithLeaderboardIdentifier:",
+  let score = @GameKit.GKScore::alloc().init_with_leaderboard_identifier(
+    ns("high_scores"),
   )
-  assert_eq(need(score.leaderboard_identifier(), "leaderboardIdentifier").to_str(), "high_scores")
+  assert_eq(score.leaderboard_identifier(), "high_scores")
   score.set_value(123456L)
   assert_eq(score.value(), 123456L)
   score.set_context(0xDEADUL)
   assert_eq(score.context(), 0xDEADUL)
   score.set_should_set_default_leaderboard(true)
   assert_true(score.should_set_default_leaderboard())
-  assert_true(score.date() is Some(_))
+  ignore(score.date())
 }
 
 ///|
 test "GKPlayer anonymous guest player" {
-  let guest = need(
-    @GameKit.GKPlayer::anonymous_guest_player_with_identifier(ns("guest-1")),
-    "anonymousGuestPlayerWithIdentifier:",
-  )
-  assert_eq(need(guest.guest_identifier(), "guestIdentifier").to_str(), "guest-1")
-  let other = need(
-    @GameKit.GKPlayer::anonymous_guest_player_with_identifier(ns("guest-2")),
-    "guest-2",
-  )
-  assert_eq(need(other.guest_identifier(), "guestIdentifier").to_str(), "guest-2")
+  let guest = @GameKit.GKPlayer::anonymous_guest_player_with_identifier(ns("guest-1"))
+  assert_eq(guest.guest_identifier(), Some("guest-1"))
+  let other = @GameKit.GKPlayer::anonymous_guest_player_with_identifier(ns("guest-2"))
+  assert_eq(other.guest_identifier(), Some("guest-2"))
   // A guest is never a friend and has a non-empty display name.
   assert_false(guest.is_friend())
-  assert_true(need(guest.display_name(), "displayName").length() > 0UL)
+  assert_true(guest.display_name().length() > 0)
   // gamePlayerID is derived from the guest identifier.
-  let id1 = need(guest.game_player_id(), "gamePlayerID").to_str()
-  let id2 = need(other.game_player_id(), "gamePlayerID").to_str()
+  let id1 = guest.game_player_id()
+  let id2 = other.game_player_id()
   assert_true(id1.length() > 0)
   assert_true(id1 != id2)
 }

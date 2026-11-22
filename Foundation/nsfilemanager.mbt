@@ -4,7 +4,7 @@
 
 ///|
 /// The shared file manager (`defaultManager`).
-pub fn NSFileManager::default() -> NSFileManager? {
+pub fn NSFileManager::default() -> NSFileManager {
   NSFileManager::default_manager()
 }
 

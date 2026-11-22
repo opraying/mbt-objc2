@@ -39,10 +39,7 @@ test "IdentityLookupUI class presence matches the platform" {
 test "ILClassificationUIExtensionViewController outside an extension (iOS)" {
   guard !on_macos() else { return }
   let mtm = need(@Objc2Runtime.MainThreadMarker::obtain(), "main thread")
-  let vc = need(
-    @IdentityLookupUI.ILClassificationUIExtensionViewController::new_on_main(mtm),
-    "ILClassificationUIExtensionViewController",
-  )
+  let vc = @IdentityLookupUI.ILClassificationUIExtensionViewController::new_on_main(mtm)
   assert_true(vc.extension_context() is None)
   let ui : @UIKit.UIViewController = vc.as_uiviewcontroller()
   assert_true(
@@ -53,10 +50,7 @@ test "ILClassificationUIExtensionViewController outside an extension (iOS)" {
 ///|
 test "ILClassificationUIExtensionContext readyForClassificationResponse (iOS)" {
   guard !on_macos() else { return }
-  let ctx = need(
-    @IdentityLookupUI.ILClassificationUIExtensionContext::new(),
-    "ILClassificationUIExtensionContext",
-  )
+  let ctx = @IdentityLookupUI.ILClassificationUIExtensionContext::new()
   assert_false(ctx.is_ready_for_classification_response())
   ctx.set_ready_for_classification_response(true)
   assert_true(ctx.is_ready_for_classification_response())

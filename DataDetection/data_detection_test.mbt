@@ -31,10 +31,7 @@ fn detect(patterns : Array[@Foundation.NSString]) -> @Foundation.NSDictionary {
     let box = @Objc2Runtime.AsyncBox::new()
     match @AppKit.NSPasteboard::static_class() {
       Some(_) => {
-        let pb = need(
-          @AppKit.NSPasteboard::pasteboard_with_unique_name(),
-          "NSPasteboard unique",
-        )
+        let pb = @AppKit.NSPasteboard::pasteboard_with_unique_name()
         ignore(pb.clear_contents())
         assert_true(
           pb.set_string(
@@ -47,10 +44,7 @@ fn detect(patterns : Array[@Foundation.NSString]) -> @Foundation.NSDictionary {
         pb.detect_values_for_patterns_raw(set, box.block_id_error())
       }
       None => {
-        let pb = need(
-          @UIKit.UIPasteboard::pasteboard_with_unique_name(),
-          "UIPasteboard unique",
-        )
+        let pb = @UIKit.UIPasteboard::pasteboard_with_unique_name()
         pb.set_string(Some(@Foundation.NSString::of(sample)))
         pb.detect_values_for_patterns_raw(set, box.block_id_error())
       }
@@ -81,24 +75,21 @@ fn has_pasteboard() -> Bool {
     return true
   }
   guard @UIKit.UIPasteboard::static_class() is Some(_) else { return false }
-  match @UIKit.UIDevice::current_device() {
-    Some(d) => d.user_interface_idiom() != @UIKit.UIUserInterfaceIdiomTV
-    None => false
-  }
+  @UIKit.UIDevice::current_device().user_interface_idiom() != @UIKit.UIUserInterfaceIdiomTV
 }
 
 ///|
-fn pattern(mac : @Foundation.NSString?, ios : @Foundation.NSString?) -> @Foundation.NSString {
+fn pattern(mac : String?, ios : String?) -> @Foundation.NSString {
   match @AppKit.NSPasteboard::static_class() {
-    Some(_) => need(mac, "NSPasteboardDetectionPattern")
-    None => need(ios, "UIPasteboardDetectionPattern")
+    Some(_) => @Foundation.NSString::of(need(mac, "NSPasteboardDetectionPattern"))
+    None => @Foundation.NSString::of(need(ios, "UIPasteboardDetectionPattern"))
   }
 }
 
 ///|
 fn matches(dict : @Foundation.NSDictionary, key : @Foundation.NSString) -> Array[@Objc2Runtime.Object] {
   let arr = @Foundation.NSArray::from_object(
-    need(dict.get(key.as_nsobject()), "no value for \{key.to_str()}").as_object(),
+    need(dict.get(key.as_nsobject()), "no value for \{key.to_string()}").as_object(),
   )
   let out = []
   for i in 0L..<arr.len() {
@@ -133,27 +124,27 @@ test "pasteboard detection vends DDMatchLink, DDMatchPhoneNumber, DDMatchEmailAd
       need(@DataDetection.DDMatchLink::static_class(), "DDMatchLink"),
     ),
   )
-  let url = need(link.url(), "DDMatchLink.URL")
-  assert_eq(need(url.absolute_string(), "absoluteString").to_str(), "https://example.com/moonbit")
+  let url = link.url()
+  assert_eq(need(url.absolute_string(), "absoluteString"), "https://example.com/moonbit")
   assert_eq(
-    need(link.as_ddmatch().matched_string(), "matchedString").to_str(),
+    link.as_ddmatch().matched_string(),
     "https://example.com/moonbit",
   )
 
   let phones = matches(dict, phone_p)
   assert_true(phones.length() >= 1)
   let phone = @DataDetection.DDMatchPhoneNumber::from_object(phones[0])
-  let number = need(phone.phone_number(), "phoneNumber").to_str()
+  let number = phone.phone_number()
   assert_true(number.contains("408"))
   assert_true(number.contains("555"))
   assert_true(
-    need(phone.as_ddmatch().matched_string(), "matchedString").to_str().contains("555-0123"),
+    phone.as_ddmatch().matched_string().contains("555-0123"),
   )
 
   let emails = matches(dict, email_p)
   assert_true(emails.length() >= 1)
   let email = @DataDetection.DDMatchEmailAddress::from_object(emails[0])
-  assert_eq(need(email.email_address(), "emailAddress").to_str(), "ada@example.org")
+  assert_eq(email.email_address(), "ada@example.org")
 }
 
 ///|
@@ -168,7 +159,7 @@ test "pasteboard detection vends DDMatchMoneyAmount" {
   assert_true(amounts.length() >= 1)
   let money = @DataDetection.DDMatchMoneyAmount::from_object(amounts[0])
   assert_eq(money.amount(), 42.5)
-  assert_eq(need(money.currency(), "currency").to_str(), "USD")
+  assert_eq(money.currency(), "USD")
 }
 
 ///|

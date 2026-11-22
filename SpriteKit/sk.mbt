@@ -4,16 +4,13 @@
 ///|
 /// Construct an `SKLabelNode` displaying a MoonBit `String` (`+[SKLabelNode labelNodeWithText:]`).
 pub fn SKLabelNode::with_text(text : String) -> SKLabelNode? {
-  SKLabelNode::label_node_with_text(Some(@Foundation.NSString::of(text)))
+  Some(SKLabelNode::label_node_with_text(Some(@Foundation.NSString::of(text))))
 }
 
 ///|
 /// Extract the label text as a MoonBit `String` (`-[SKLabelNode text]`).
 pub fn SKLabelNode::text_str(self : SKLabelNode) -> String? {
-  match self.text() {
-    Some(s) => Some(s.to_str())
-    None => None
-  }
+  self.text()
 }
 
 ///|
@@ -25,5 +22,5 @@ pub fn SKNode::find_child(self : SKNode, name : String) -> SKNode? {
 ///|
 /// Build a sequential `SKAction` from an array of actions (`+[SKAction sequence:]`).
 pub fn SKAction::seq(actions : Array[SKAction]) -> SKAction? {
-  SKAction::sequence(@Foundation.NSArrayOf::from_array(actions))
+  Some(SKAction::sequence(@Foundation.NSArrayOf::from_array(actions)))
 }

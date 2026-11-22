@@ -15,9 +15,9 @@ test "bundle: safari_executable_url" {
     port_fs_path(abs.raw(), @CoreFoundation.kCFURLPOSIXPathStyle),
     Some("/Applications/Safari.app/Contents/MacOS/Safari"),
   )
-  abs.release_now()
-  exe.release_now()
-  bundle.release_now()
+  abs.release()
+  exe.release()
+  bundle.release()
 }
 
 ///|
@@ -34,9 +34,9 @@ test "bundle: safari_private_frameworks_url" {
     port_fs_path(abs.raw(), @CoreFoundation.kCFURLPOSIXPathStyle),
     Some("/Applications/Safari.app/Contents/Frameworks"),
   )
-  abs.release_now()
-  fw.release_now()
-  bundle.release_now()
+  abs.release()
+  fw.release()
+  bundle.release()
 }
 
 ///|
@@ -72,9 +72,9 @@ test "bundle: main" {
     port_strip_slash(need(port_file_path(dir.raw()), "dir path")),
   )
   assert_true(exe_path.length() > 1)
-  parent.release_now()
-  exe.release_now()
-  dir.release_now()
+  parent.release()
+  exe.release()
+  dir.release()
 }
 
 // ------------------------------------------------- __cf_macros/cf_dictionary.rs

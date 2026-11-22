@@ -29,25 +29,19 @@ test "SafariServices constants" {
   assert_eq(@SafariServices.SFErrorMissingEntitlement, 5L)
   assert_eq(@SafariServices.SFErrorMaximumAttemptsExceeded, 6L)
   assert_eq(@SafariServices.SFSafariViewControllerDismissButtonStyleCancel, 2L)
-  assert_eq(need(@SafariServices.sf_error_domain(), "SFErrorDomain").to_str(), "SFErrorDomain")
+  assert_eq(need(@SafariServices.sf_error_domain(), "SFErrorDomain"), "SFErrorDomain")
   assert_eq(
-    need(@SafariServices.sf_extension_message_key(), "SFExtensionMessageKey").to_str(),
+    need(@SafariServices.sf_extension_message_key(), "SFExtensionMessageKey"),
     "message",
   )
 }
 
 ///|
 test "SFContentBlockerState / SFSafariPageProperties defaults" {
-  let state = need(
-    @SafariServices.SFContentBlockerState::new(),
-    "SFContentBlockerState",
-  )
+  let state = @SafariServices.SFContentBlockerState::new()
   assert_false(state.is_enabled())
   if on_macos() {
-    let props = need(
-      @SafariServices.SFSafariPageProperties::new(),
-      "SFSafariPageProperties",
-    )
+    let props = @SafariServices.SFSafariPageProperties::new()
     assert_false(props.is_active())
     assert_true(props.url() is None)
   }
@@ -60,10 +54,7 @@ test "SSReadingList supportsURL and SFSafariViewControllerConfiguration (iOS)" {
   let ftp = need(@Foundation.NSURL::parse("ftp://example.com/file"), "url")
   assert_true(@SafariServices.SSReadingList::supports_url(https))
   assert_false(@SafariServices.SSReadingList::supports_url(ftp))
-  let config = need(
-    @SafariServices.SFSafariViewControllerConfiguration::new(),
-    "SFSafariViewControllerConfiguration",
-  )
+  let config = @SafariServices.SFSafariViewControllerConfiguration::new()
   assert_false(config.enters_reader_if_available())
   assert_true(config.bar_collapsing_enabled())
   config.set_enters_reader_if_available(true)

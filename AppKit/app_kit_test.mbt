@@ -14,8 +14,8 @@ fn[T] need(value : T?, what : String) -> T {
 
 ///|
 test "NSApplication sharedApplication" {
-  let app = need(@AppKit.ns_app(), "NSApp")
-  let same = need(@AppKit.NSApplication::shared_application(), "sharedApplication")
+  let app = @AppKit.ns_app()
+  let same = @AppKit.NSApplication::shared_application()
   assert_true(app == same)
   assert_true(
     app.as_nsobject().is_kind_of_class(@AppKit.NSApplication::class()),
@@ -24,33 +24,35 @@ test "NSApplication sharedApplication" {
 
 ///|
 test "NSColor class colors" {
-  let red = need(@AppKit.NSColor::red_color(), "redColor")
-  let black = need(@AppKit.NSColor::black_color(), "blackColor")
+  let red = @AppKit.NSColor::red_color()
+  let black = @AppKit.NSColor::black_color()
   assert_true(red.alpha_component() == 1.0)
   assert_true(red.as_nsobject().is_equal(red.as_nsobject()))
   assert_false(red.as_nsobject().is_equal(black.as_nsobject()))
-  let custom = need(
-    @AppKit.NSColor::color_with_srgb_red(1.0, green=0.0, blue=0.0, alpha=0.5),
-    "sRGB",
+  let custom = @AppKit.NSColor::color_with_srgb_red(
+    1.0,
+    green=0.0,
+    blue=0.0,
+    alpha=0.5,
   )
   assert_true(custom.alpha_component() == 0.5)
 }
 
 ///|
 test "NSFont system_font_of_size and NSView hierarchy with tuple frame" {
-  let font = need(@AppKit.NSFont::system_font_of_size(14.0), "systemFont")
+  let font = @AppKit.NSFont::system_font_of_size(14.0)
   assert_eq(font.point_size(), 14.0)
 
-  let root = need(@AppKit.NSView::with_frame(@CoreFoundation.CGRect::new(0.0, 0.0, 320.0, 200.0)),
-    "root",
+  let root = @AppKit.NSView::with_frame(
+    @CoreFoundation.CGRect::new(0.0, 0.0, 320.0, 200.0),
   )
-  let child = need(@AppKit.NSView::with_frame(@CoreFoundation.CGRect::new(10.0, 20.0, 80.0, 40.0)),
-    "child",
+  let child = @AppKit.NSView::with_frame(
+    @CoreFoundation.CGRect::new(10.0, 20.0, 80.0, 40.0),
   )
   root.add_subview(child)
   assert_eq(child.frame(), @CoreFoundation.CGRect::new(10.0, 20.0, 80.0, 40.0))
   assert_eq(child.frame().max_x(), 90.0)
-  let subs = need(root.subviews(), "subviews")
+  let subs = root.subviews()
   assert_eq(subs.len(), 1)
   let first : @AppKit.NSView = need(subs.get_as(0), "first subview")
   assert_true(first == child)
@@ -60,16 +62,13 @@ test "NSFont system_font_of_size and NSView hierarchy with tuple frame" {
 test "headless NSWindow buffered_rect, NSApplicationDelegate, and RunLoop pump" {
   let style = @AppKit.NSWindowStyleMask::titled() |
     @AppKit.NSWindowStyleMask::closable()
-  let win = need(
-    @AppKit.NSWindow::buffered_rect(
-      @CoreFoundation.CGRect::new(0.0, 0.0, 400.0, 300.0),
-      style,
-    ),
-    "window",
+  let win = @AppKit.NSWindow::buffered_rect(
+    @CoreFoundation.CGRect::new(0.0, 0.0, 400.0, 300.0),
+    style,
   )
   assert_false(win.is_released_when_closed())
   win.set_title("objc2 Headless Window")
-  assert_eq(need(win.title(), "title").to_str(), "objc2 Headless Window")
+  assert_eq(win.title(), "objc2 Headless Window")
   let content = need(win.content_view(), "contentView")
   assert_eq(content.frame().size, @CoreFoundation.CGSize::new(400.0, 300.0))
 
@@ -81,7 +80,7 @@ test "headless NSWindow buffered_rect, NSApplicationDelegate, and RunLoop pump" 
     ),
     "delegate",
   )
-  let app = need(@AppKit.ns_app(), "NSApp")
+  let app = @AppKit.ns_app()
   app.set_delegate(Some(@AppKit.NSApplicationDelegate::from_object(del.as_object())))
   @Objc2Runtime.msg_send_void_id(
     del.as_object(),
@@ -110,12 +109,11 @@ test "headless NSWindow buffered_rect, NSApplicationDelegate, and RunLoop pump" 
 ///|
 test "NSTextField::label, NSImage::from_named, and NSEvent type constants" {
   // Ensure sharedApplication is initialized for system named images
-  ignore(need(@AppKit.ns_app(), "NSApp"))
+  ignore(@AppKit.ns_app())
 
-  let label = need(@AppKit.NSTextField::label("Hello AppKit"), "NSTextField::label")
+  let label = @AppKit.NSTextField::label("Hello AppKit")
   assert_false(label.is_editable())
-  let val = need(label.as_nscontrol().string_value(), "stringValue")
-  assert_eq(val.to_str(), "Hello AppKit")
+  assert_eq(label.as_nscontrol().string_value(), "Hello AppKit")
 
   let icon = need(
     @AppKit.NSImage::from_named("NSApplicationIcon"),
@@ -139,43 +137,37 @@ test "NSTextField::label, NSImage::from_named, and NSEvent type constants" {
 
 ///|
 test "NSButton creation, title, checkbox state, and NSAlert buttons" {
-  ignore(need(@AppKit.ns_app(), "NSApp"))
+  ignore(@AppKit.ns_app())
 
-  let btn = need(@AppKit.NSButton::new(), "NSButton::new")
+  let btn = @AppKit.NSButton::new()
   btn.set_title("Submit")
-  assert_eq(need(btn.title(), "btn.title").to_str(), "Submit")
+  assert_eq(btn.title(), "Submit")
 
-  let target = need(@Foundation.NSObject::new(), "target")
+  let target = @Foundation.NSObject::new()
   let action = @Objc2Runtime.sel_register(b"performClick:")
-  let checkbox = need(
-    @AppKit.NSButton::checkbox_with_title(
-      @Foundation.NSString::of("Enable Logs"),
-      target=target,
-      action=action,
-    ),
-    "checkbox",
+  let checkbox = @AppKit.NSButton::checkbox_with_title(
+    @Foundation.NSString::of("Enable Logs"),
+    target=target,
+    action=action,
   )
-  assert_eq(need(checkbox.title(), "checkbox.title").to_str(), "Enable Logs")
+  assert_eq(checkbox.title(), "Enable Logs")
   assert_eq(checkbox.state(), 0L)
   checkbox.set_state(1L)
   assert_eq(checkbox.state(), 1L)
 
-  let alert = need(@AppKit.NSAlert::new(), "NSAlert::new")
+  let alert = @AppKit.NSAlert::new()
   alert.set_message_text("Confirm Action")
   alert.set_informative_text("Proceed with operation?")
-  assert_eq(need(alert.message_text(), "messageText").to_str(), "Confirm Action")
-  let ok_btn = need(
-    alert.add_button_with_title("OK"),
-    "OK button",
-  )
-  assert_eq(need(ok_btn.title(), "ok_btn.title").to_str(), "OK")
-  let buttons = need(alert.buttons(), "alert.buttons")
+  assert_eq(alert.message_text(), "Confirm Action")
+  let ok_btn = alert.add_button_with_title("OK")
+  assert_eq(ok_btn.title(), "OK")
+  let buttons = alert.buttons()
   assert_eq(buttons.len(), 1)
 }
 
 ///|
 test "NSScreen mainScreen positive dimensions and backing scale" {
-  ignore(need(@AppKit.ns_app(), "NSApp"))
+  ignore(@AppKit.ns_app())
   let screen = need(@AppKit.NSScreen::main_screen(), "NSScreen::main_screen")
   let { width: w, height: h } = screen.frame().size
   assert_true(w > 0.0)
@@ -188,73 +180,55 @@ test "NSScreen mainScreen positive dimensions and backing scale" {
 
 ///|
 test "NSPasteboard generalPasteboard read-only inspection" {
-  let pb = need(
-    @AppKit.NSPasteboard::general_pasteboard(),
-    "generalPasteboard",
-  )
+  let pb = @AppKit.NSPasteboard::general_pasteboard()
   assert_true(pb.as_nsobject().is_kind_of_class(@AppKit.NSPasteboard::class()))
   assert_true(pb.change_count() >= 0L)
-  let name = need(pb.name(), "pasteboard name")
-  assert_true(@Foundation.NSString::from_object(name.as_object()).to_str().length() > 0)
+  let name = pb.name()
+  assert_true(name.length() > 0)
 }
 
 ///|
 test "NSMenu and NSMenuItem hierarchy, separator, and lookup" {
-  let menu_raw = need(@AppKit.NSMenu::alloc(), "NSMenu::alloc")
-  let menu = need(
-    menu_raw.init_with_title("File"),
-    "NSMenu::init_with_title",
-  )
-  assert_eq(need(menu.title(), "menu.title").to_str(), "File")
+  let menu_raw = @AppKit.NSMenu::alloc()
+  let menu = menu_raw.init_with_title("File")
+  assert_eq(menu.title(), "File")
   assert_eq(menu.number_of_items(), 0L)
 
   let open_sel = @Objc2Runtime.sel_register(b"openDocument:")
-  let item1 = need(
-    menu.add_item_with_title(
-      @Foundation.NSString::of("Open"),
-      action=Some(open_sel),
-      key_equivalent=@Foundation.NSString::of("o"),
-    ),
-    "Open item",
+  let item1 = menu.add_item_with_title(
+    @Foundation.NSString::of("Open"),
+    action=Some(open_sel),
+    key_equivalent=@Foundation.NSString::of("o"),
   )
   item1.set_tag(101L)
 
-  let sep = need(@AppKit.NSMenuItem::separator_item(), "separatorItem")
+  let sep = @AppKit.NSMenuItem::separator_item()
   assert_true(sep.is_separator_item())
   menu.add_item(sep)
 
-  let item2_raw = need(@AppKit.NSMenuItem::alloc(), "NSMenuItem::alloc")
+  let item2_raw = @AppKit.NSMenuItem::alloc()
   let quit_sel = @Objc2Runtime.sel_register(b"terminate:")
-  let item2 = need(
-    item2_raw.init_with_title(
-      @Foundation.NSString::of("Quit"),
-      action=Some(quit_sel),
-      key_equivalent=@Foundation.NSString::of("q"),
-    ),
-    "Quit item",
+  let item2 = item2_raw.init_with_title(
+    @Foundation.NSString::of("Quit"),
+    action=Some(quit_sel),
+    key_equivalent=@Foundation.NSString::of("q"),
   )
   menu.add_item(item2)
 
   assert_eq(menu.number_of_items(), 3L)
   assert_eq(menu.index_of_item_with_title("Quit"), 2L)
   let found = need(menu.item_with_tag(101L), "item_with_tag(101)")
-  assert_eq(need(found.title(), "found.title").to_str(), "Open")
-  assert_eq(need(found.key_equivalent(), "keyEquivalent").to_str(), "o")
+  assert_eq(found.title(), "Open")
+  assert_eq(found.key_equivalent(), "o")
 }
 
 ///|
 test "NSWorkspace sharedWorkspace inspection" {
-  let ws = need(
-    @AppKit.NSWorkspace::shared_workspace(),
-    "NSWorkspace::shared_workspace",
-  )
-  let same = need(
-    @AppKit.NSWorkspace::shared_workspace(),
-    "NSWorkspace::shared_workspace second call",
-  )
+  let ws = @AppKit.NSWorkspace::shared_workspace()
+  let same = @AppKit.NSWorkspace::shared_workspace()
   assert_true(ws == same)
   assert_true(ws.as_nsobject().is_kind_of_class(@AppKit.NSWorkspace::class()))
-  let apps = need(ws.running_applications(), "runningApplications")
+  let apps = ws.running_applications()
   assert_true(apps.len() > 0)
 }
 
@@ -262,41 +236,32 @@ test "NSWorkspace sharedWorkspace inspection" {
 test "MainThreadMarker synchronous UI covers and background thread obtain None" {
   @AppKit.with_main_thread_ui((mtm) => {
     let app = @AppKit.NSApplication::shared_on_main(mtm)
-    let expected = need(@AppKit.ns_app(), "ns_app")
+    let expected = @AppKit.ns_app()
     assert_true(app == expected)
 
-    let ctrl = need(
-      @AppKit.NSControl::with_frame_on_main(
-        mtm,
-        @CoreFoundation.CGRect::new(5.0, 10.0, 120.0, 28.0),
-      ),
-      "NSControl::with_frame_on_main",
+    let ctrl = @AppKit.NSControl::with_frame_on_main(
+      mtm,
+      @CoreFoundation.CGRect::new(5.0, 10.0, 120.0, 28.0),
     )
     assert_eq(
       ctrl.as_nsview().frame(),
       @CoreFoundation.CGRect::new(5.0, 10.0, 120.0, 28.0),
     )
 
-    let lbl = need(
-      @AppKit.NSTextField::label_on_main(mtm, "Main Thread Label"),
-      "NSTextField::label_on_main",
-    )
-    assert_eq(
-      need(lbl.as_nscontrol().string_value(), "label stringValue").to_str(),
-      "Main Thread Label",
-    )
+    let lbl = @AppKit.NSTextField::label_on_main(mtm, "Main Thread Label")
+    assert_eq(lbl.as_nscontrol().string_value(), "Main Thread Label")
 
-    let btn = need(@AppKit.NSButton::new_on_main(mtm), "NSButton::new_on_main")
+    let btn = @AppKit.NSButton::new_on_main(mtm)
     btn.set_title("Apply")
-    assert_eq(need(btn.title(), "btn title").to_str(), "Apply")
+    assert_eq(btn.title(), "Apply")
 
-    let alert = need(@AppKit.NSAlert::new_on_main(mtm), "NSAlert::new_on_main")
+    let alert = @AppKit.NSAlert::new_on_main(mtm)
     alert.set_message_text("MTM Verified")
-    assert_eq(need(alert.message_text(), "alert message").to_str(), "MTM Verified")
+    assert_eq(alert.message_text(), "MTM Verified")
   })
 
   // Verify MainThreadMarker::obtain() returns None on a background NSOperationQueue
-  let bg_queue = need(@Foundation.NSOperationQueue::new(), "NSOperationQueue")
+  let bg_queue = @Foundation.NSOperationQueue::new()
   let saw_none_off_main = Ref(false)
   let check_blk = need(
     @Objc2Runtime.block_void(() => {
@@ -321,61 +286,43 @@ test "run_async_with_runloop + with_main_thread_ui_async offscreen NSWindow hier
       let style_mask = @AppKit.NSWindowStyleMask::titled() |
         @AppKit.NSWindowStyleMask::closable() |
         @AppKit.NSWindowStyleMask::resizable()
-      let win = need(
-        @AppKit.NSWindow::buffered_rect_on_main(
-          mtm,
-          @CoreFoundation.CGRect::new(0.0, 0.0, 640.0, 480.0),
-          style_mask,
-        ),
-        "buffered_rect_on_main",
+      let win = @AppKit.NSWindow::buffered_rect_on_main(
+        mtm,
+        @CoreFoundation.CGRect::new(0.0, 0.0, 640.0, 480.0),
+        style_mask,
       )
       assert_false(win.is_released_when_closed())
       win.set_title("Loading Workspace...")
 
       let content = need(win.content_view(), "contentView")
-      let toolbar = need(
-        @AppKit.NSView::with_frame_on_main(
-          mtm,
-          @CoreFoundation.CGRect::new(0.0, 432.0, 640.0, 48.0),
-        ),
-        "toolbar",
+      let toolbar = @AppKit.NSView::with_frame_on_main(
+        mtm,
+        @CoreFoundation.CGRect::new(0.0, 432.0, 640.0, 48.0),
       )
-      let sidebar = need(
-        @AppKit.NSView::with_frame_on_main(
-          mtm,
-          @CoreFoundation.CGRect::new(0.0, 28.0, 180.0, 404.0),
-        ),
-        "sidebar",
+      let sidebar = @AppKit.NSView::with_frame_on_main(
+        mtm,
+        @CoreFoundation.CGRect::new(0.0, 28.0, 180.0, 404.0),
       )
-      let detail = need(
-        @AppKit.NSView::with_frame_on_main(
-          mtm,
-          @CoreFoundation.CGRect::new(180.0, 28.0, 460.0, 404.0),
-        ),
-        "detail",
+      let detail = @AppKit.NSView::with_frame_on_main(
+        mtm,
+        @CoreFoundation.CGRect::new(180.0, 28.0, 460.0, 404.0),
       )
-      let status_bar = need(
-        @AppKit.NSView::with_frame_on_main(
-          mtm,
-          @CoreFoundation.CGRect::new(0.0, 0.0, 640.0, 28.0),
-        ),
-        "status_bar",
+      let status_bar = @AppKit.NSView::with_frame_on_main(
+        mtm,
+        @CoreFoundation.CGRect::new(0.0, 0.0, 640.0, 28.0),
       )
-      let status_label = need(
-        @AppKit.NSTextField::label_on_main(mtm, "Pending..."),
-        "status_label",
-      )
+      let status_label = @AppKit.NSTextField::label_on_main(mtm, "Pending...")
       status_bar.add_subview(status_label.as_nscontrol().as_nsview())
 
       content.add_subview(toolbar)
       content.add_subview(sidebar)
       content.add_subview(detail)
       content.add_subview(status_bar)
-      assert_eq(need(content.subviews(), "initial subviews").len(), 4)
+      assert_eq(content.subviews().len(), 4)
 
       // Dispatch background computation on NSOperationQueue and hop result back
       // onto the main RunLoop via block_main_id + AsyncBox
-      let bg_queue = need(@Foundation.NSOperationQueue::new(), "bg_queue")
+      let bg_queue = @Foundation.NSOperationQueue::new()
       let bg_done_box = @Objc2Runtime.AsyncBox::new()
       let ui_applied_box = @Objc2Runtime.AsyncBox::new()
       let callback_ran_on_main = Ref(false)
@@ -390,12 +337,9 @@ test "run_async_with_runloop + with_main_thread_ui_async offscreen NSWindow hier
           )
           win.set_title(title_ns)
           status_label.as_nscontrol().set_string_value(title_ns)
-          let badge = need(
-            @AppKit.NSView::with_frame_on_main(
-              hop_mtm,
-              @CoreFoundation.CGRect::new(16.0, 16.0, 140.0, 32.0),
-            ),
-            "badge",
+          let badge = @AppKit.NSView::with_frame_on_main(
+            hop_mtm,
+            @CoreFoundation.CGRect::new(16.0, 16.0, 140.0, 32.0),
           )
           detail.add_subview(badge)
           @Objc2Runtime.block_call_void(ui_applied_box.block_void())
@@ -424,7 +368,7 @@ test "run_async_with_runloop + with_main_thread_ui_async offscreen NSWindow hier
 
       let bg_result_obj = need(bg_done_box.wait_id(), "bg_done_box.wait_id")
       assert_eq(
-        @Foundation.NSString::from_object(bg_result_obj).to_str(),
+        @Foundation.NSString::from_object(bg_result_obj).to_string(),
         "objc2 Async AppKit Ready (4 panes)",
       )
       let waited = @Objc2Runtime.with_timeout_ms(5000, () => {
@@ -435,21 +379,18 @@ test "run_async_with_runloop + with_main_thread_ui_async offscreen NSWindow hier
 
       assert_true(worker_ran_off_main.val)
       assert_true(callback_ran_on_main.val)
+      assert_eq(win.title(), "objc2 Async AppKit Ready (4 panes)")
       assert_eq(
-        need(win.title(), "updated title").to_str(),
-        "objc2 Async AppKit Ready (4 panes)",
-      )
-      assert_eq(
-        need(status_label.as_nscontrol().string_value(), "updated status").to_str(),
+        status_label.as_nscontrol().string_value(),
         "objc2 Async AppKit Ready (4 panes)",
       )
 
       assert_eq(content.frame().size, @CoreFoundation.CGSize::new(640.0, 480.0))
       assert_eq(detail.frame(), @CoreFoundation.CGRect::new(180.0, 28.0, 460.0, 404.0))
 
-      assert_eq(need(content.subviews(), "content subviews").len(), 4)
-      assert_eq(need(detail.subviews(), "detail subviews").len(), 1)
-      assert_eq(need(status_bar.subviews(), "status_bar subviews").len(), 1)
+      assert_eq(content.subviews().len(), 4)
+      assert_eq(detail.subviews().len(), 1)
+      assert_eq(status_bar.subviews().len(), 1)
     })
   })
 }
@@ -459,33 +400,27 @@ test "run_async_with_runloop concurrent NSOperationQueue barrier and dynamic NSV
   @Objc2Runtime.run_async_with_runloop(() => {
     @AppKit.with_main_thread_ui_async((mtm) => {
       let style_mask = @AppKit.NSWindowStyleMask::borderless()
-      let win = need(
-        @AppKit.NSWindow::buffered_rect_on_main(
-          mtm,
-          @CoreFoundation.CGRect::new(0.0, 0.0, 500.0, 300.0),
-          style_mask,
-        ),
-        "borderless window",
+      let win = @AppKit.NSWindow::buffered_rect_on_main(
+        mtm,
+        @CoreFoundation.CGRect::new(0.0, 0.0, 500.0, 300.0),
+        style_mask,
       )
       let content = need(win.content_view(), "contentView")
       let cards : Array[@AppKit.NSView] = []
       let mut idx = 0
       while idx < 3 {
         let x = (idx * 160).to_double()
-        let card = need(
-          @AppKit.NSView::with_frame_on_main(
-            mtm,
-            @CoreFoundation.CGRect::new(x, 10.0, 150.0, 280.0),
-          ),
-          "card",
+        let card = @AppKit.NSView::with_frame_on_main(
+          mtm,
+          @CoreFoundation.CGRect::new(x, 10.0, 150.0, 280.0),
         )
         content.add_subview(card)
         cards.push(card)
         idx = idx + 1
       }
-      assert_eq(need(content.subviews(), "3 cards").len(), 3)
+      assert_eq(content.subviews().len(), 3)
 
-      let bg_queue = need(@Foundation.NSOperationQueue::new(), "bg_queue")
+      let bg_queue = @Foundation.NSOperationQueue::new()
       let tasks : Array[async () -> Double] = []
       let mut t = 0
       while t < 3 {
@@ -521,7 +456,7 @@ test "run_async_with_runloop concurrent NSOperationQueue barrier and dynamic NSV
       win.set_frame(@CoreFoundation.CGRect::new(0.0, 0.0, 520.0, 320.0), display=false)
       win.set_title("Layout Synchronized")
 
-      assert_eq(need(win.title(), "win title").to_str(), "Layout Synchronized")
+      assert_eq(win.title(), "Layout Synchronized")
       assert_eq(
         need(win.content_view(), "resized contentView").frame().size,
         @CoreFoundation.CGSize::new(520.0, 320.0),
@@ -544,11 +479,8 @@ fn[T : @Objc2Runtime.MainThreadOnly] verify_main_thread_only_witness(
 ///|
 test "Auto-emitted MainThreadOnly trait (new_on_main, alloc_on_main, mtm) and Bitflags style mask" {
   let mtm = @Objc2Runtime.MainThreadMarker::assert_main()
-  let view = need(@AppKit.NSView::new_on_main(mtm), "NSView::new_on_main")
-  let tf = need(
-    @AppKit.NSTextField::new_on_main(mtm),
-    "NSTextField::new_on_main",
-  )
+  let view = @AppKit.NSView::new_on_main(mtm)
+  let tf = @AppKit.NSTextField::new_on_main(mtm)
   let _ = verify_main_thread_only_witness(view)
   let _ = verify_main_thread_only_witness(tf)
 
@@ -557,18 +489,12 @@ test "Auto-emitted MainThreadOnly trait (new_on_main, alloc_on_main, mtm) and Bi
     @AppKit.NSWindowStyleMask::resizable()
   assert_true(style.contains(@AppKit.NSWindowStyleMask::titled()))
   assert_true(style.contains(@AppKit.NSWindowStyleMask::closable()))
-  let raw_win : @AppKit.NSWindow = need(
-    @AppKit.NSWindow::alloc_on_main(mtm),
-    "NSWindow::alloc_on_main",
-  )
-  let win = need(
-    raw_win.init_with_content_rect(
-      @CoreFoundation.CGRect::new(0.0, 0.0, 200.0, 100.0),
-      style_mask=style,
-      backing=@AppKit.NSBackingStoreBuffered,
-      defer_=true,
-    ),
-    "initWithContentRect",
+  let raw_win : @AppKit.NSWindow = @AppKit.NSWindow::alloc_on_main(mtm)
+  let win = raw_win.init_with_content_rect(
+    @CoreFoundation.CGRect::new(0.0, 0.0, 200.0, 100.0),
+    style_mask=style,
+    backing=@AppKit.NSBackingStoreBuffered,
+    defer_=true,
   )
   assert_eq(
     win.style_mask() & @AppKit.NSWindowStyleMask::titled(),
@@ -578,18 +504,12 @@ test "Auto-emitted MainThreadOnly trait (new_on_main, alloc_on_main, mtm) and Bi
 
 ///|
 test "NSLayoutManager glyphRange with actualCharacterRange out (struct return + struct out)" {
-  let storage = need(
-    need(@AppKit.NSTextStorage::alloc(), "alloc").init_with_string(
-      @Foundation.NSString::of("hello world"),
-    ),
-    "NSTextStorage",
+  let storage = @AppKit.NSTextStorage::alloc().init_with_string(
+    @Foundation.NSString::of("hello world"),
   )
-  let lm = need(@AppKit.NSLayoutManager::new(), "NSLayoutManager")
-  let tc = need(
-    need(@AppKit.NSTextContainer::alloc(), "alloc").init_with_size(
-      @CoreFoundation.CGSize::new(200.0, 100.0),
-    ),
-    "NSTextContainer",
+  let lm = @AppKit.NSLayoutManager::new()
+  let tc = @AppKit.NSTextContainer::alloc().init_with_size(
+    @CoreFoundation.CGSize::new(200.0, 100.0),
   )
   lm.add_text_container(tc)
   storage.add_layout_manager(lm)
@@ -600,14 +520,12 @@ test "NSLayoutManager glyphRange with actualCharacterRange out (struct return + 
   assert_eq(glyphs, @Foundation.NSRange::new(0UL, 5UL))
   assert_eq(actual, @Foundation.NSRange::new(0UL, 5UL))
   // The layout manager holds its text storage unretained: keep it alive.
-  assert_true(storage.layout_managers() is Some(_))
+  assert_true(storage.layout_managers().len() > 0)
 }
 
 ///|
 test "NSSpellChecker grammar check: NSRange return plus details Out[NSArray]" {
-  guard @AppKit.NSSpellChecker::shared_spell_checker() is Some(checker) else {
-    return
-  }
+  let checker = @AppKit.NSSpellChecker::shared_spell_checker()
   let tag = @AppKit.NSSpellChecker::unique_spell_document_tag()
   let details : @Objc2Runtime.Out[@Foundation.NSArray] = @Objc2Runtime.Out::new()
   let range = checker.check_grammar_of_string(
@@ -628,7 +546,7 @@ test "NSSpellChecker grammar check: NSRange return plus details Out[NSArray]" {
 }
 ///|
 test "NSApplication::stop_and_wake returns from run() promptly" {
-  let app = @AppKit.ns_app().unwrap()
+  let app = @AppKit.ns_app()
   let fired = Ref(false)
   let block = @Objc2Runtime.block_id(fn(_timer) {
     fired.val = true
@@ -673,4 +591,39 @@ test "NSBitmapImageRep pointer-to-pointer arguments" {
   @AppKit.NSBitmapImageRep::get_tiff_compression_types(list, count=count)
   assert_true(count.val > 0L)
   assert_false(list.val.is_null())
+}
+
+///|
+test "NSControl::on_action and NSMenuItem::on_action fire and cancel cleanly" {
+  ignore(@AppKit.ns_app())
+  let btn = @AppKit.NSButton::new()
+  let btn_clicks = Ref(0)
+  let btn_sub = btn.as_nscontrol().on_action(fn(_ctrl) {
+    btn_clicks.val = btn_clicks.val + 1
+  })
+  assert_true(btn_sub.is_active())
+  btn.as_nscontrol().perform_click()
+  assert_eq(btn_clicks.val, 1)
+  btn_sub.cancel()
+  assert_false(btn_sub.is_active())
+  btn_sub.cancel()
+  btn.as_nscontrol().perform_click()
+  assert_eq(btn_clicks.val, 1)
+
+  let menu = @AppKit.NSMenu::alloc().init_with_title("Actions")
+  let item = @AppKit.NSMenuItem::alloc().init_with_title(
+    "Ping",
+    action=None,
+    key_equivalent="",
+  )
+  let item_hits = Ref(0)
+  let item_sub = item.on_action(fn(_it) { item_hits.val = item_hits.val + 1 })
+  menu.add_item(item)
+  assert_true(item_sub.is_active())
+  menu.perform_action_for_item_at_index(0L)
+  assert_eq(item_hits.val, 1)
+  item_sub.cancel()
+  assert_false(item_sub.is_active())
+  menu.perform_action_for_item_at_index(0L)
+  assert_eq(item_hits.val, 1)
 }

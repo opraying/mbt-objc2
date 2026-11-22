@@ -11,11 +11,8 @@ pub fn LAContext::set_localized_reason_str(
 }
 
 ///|
-pub fn LAContext::localized_reason_str(self : LAContext) -> String? {
-  match self.localized_reason() {
-    Some(s) => Some(s.to_str())
-    None => None
-  }
+pub fn LAContext::localized_reason_str(self : LAContext) -> String {
+  self.localized_reason()
 }
 
 ///|
@@ -28,10 +25,7 @@ pub fn LAContext::set_localized_cancel_title_str(
 
 ///|
 pub fn LAContext::localized_cancel_title_str(self : LAContext) -> String? {
-  match self.localized_cancel_title() {
-    Some(s) => Some(s.to_str())
-    None => None
-  }
+  self.localized_cancel_title()
 }
 
 ///|
@@ -44,10 +38,7 @@ pub fn LAContext::set_localized_fallback_title_str(
 
 ///|
 pub fn LAContext::localized_fallback_title_str(self : LAContext) -> String? {
-  match self.localized_fallback_title() {
-    Some(s) => Some(s.to_str())
-    None => None
-  }
+  self.localized_fallback_title()
 }
 
 ///|

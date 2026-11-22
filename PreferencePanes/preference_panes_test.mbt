@@ -21,12 +21,7 @@ fn pane() -> @PreferencePanes.NSPreferencePane {
     ),
     "Foundation bundle",
   )
-  need(
-    need(@PreferencePanes.NSPreferencePane::alloc(), "alloc").init_with_bundle(
-      bundle,
-    ),
-    "initWithBundle:",
-  )
+  @PreferencePanes.NSPreferencePane::alloc().init_with_bundle(bundle)
 }
 
 ///|
@@ -35,18 +30,18 @@ test "PreferencePanes constants" {
   assert_eq(@PreferencePanes.NSUnselectNow, 1UL)
   assert_eq(@PreferencePanes.NSUnselectLater, 2UL)
   assert_eq(
-    need(@PreferencePanes.ns_pref_pane_help_menu_title_key(), "title key").to_str(),
+    need(@PreferencePanes.ns_pref_pane_help_menu_title_key(), "title key"),
     "title",
   )
   assert_eq(
-    need(@PreferencePanes.ns_pref_pane_help_menu_info_p_list_key(), "plist key").to_str(),
+    need(@PreferencePanes.ns_pref_pane_help_menu_info_p_list_key(), "plist key"),
     "NSPrefPaneHelpAnchors",
   )
   assert_eq(
     need(
       @PreferencePanes.ns_preference_pane_do_unselect_notification(),
       "do unselect",
-    ).to_str(),
+    ),
     "NSPreferencePaneDoUnselectNotification",
   )
 }
@@ -55,11 +50,11 @@ test "PreferencePanes constants" {
 test "NSPreferencePane initWithBundle defaults" {
   let p = pane()
   assert_eq(
-    need(need(p.bundle(), "bundle").bundle_identifier(), "bundleIdentifier").to_str(),
+    need(p.bundle().bundle_identifier(), "bundleIdentifier"),
     "com.apple.Foundation",
   )
   // Default -mainNibName is "Main" when Info.plist has no NSMainNibFile.
-  assert_eq(need(p.main_nib_name(), "mainNibName").to_str(), "Main")
+  assert_eq(p.main_nib_name(), "Main")
   assert_false(p.is_selected())
   assert_eq(p.should_unselect(), @PreferencePanes.NSUnselectNow)
   assert_true(p.auto_save_text_fields())
@@ -69,9 +64,9 @@ test "NSPreferencePane initWithBundle defaults" {
 ///|
 test "NSPreferencePane main view and key views round-trip" {
   let p = pane()
-  let main = need(@AppKit.NSView::new(), "main view")
-  let first = need(@AppKit.NSView::new(), "first view")
-  let last = need(@AppKit.NSView::new(), "last view")
+  let main = @AppKit.NSView::new()
+  let first = @AppKit.NSView::new()
+  let last = @AppKit.NSView::new()
   p.set_main_view(main)
   p.set_initial_key_view(Some(first))
   p.set_first_key_view(Some(first))

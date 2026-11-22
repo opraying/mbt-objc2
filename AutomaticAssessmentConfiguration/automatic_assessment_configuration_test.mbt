@@ -16,10 +16,7 @@ fn[T] need(value : T?, what : String) -> T {
 
 ///|
 test "AEAssessmentConfiguration spell check" {
-  let cfg = need(
-    @AutomaticAssessmentConfiguration.AEAssessmentConfiguration::new(),
-    "AEAssessmentConfiguration",
-  )
+  let cfg = @AutomaticAssessmentConfiguration.AEAssessmentConfiguration::new()
   cfg.set_allows_spell_check(true)
   assert_true(cfg.allows_spell_check())
   cfg.set_allows_spell_check(false)
@@ -28,10 +25,7 @@ test "AEAssessmentConfiguration spell check" {
 
 ///|
 test "AEAssessmentConfiguration autocorrect mode, flags, user account type" {
-  let cfg = need(
-    @AutomaticAssessmentConfiguration.AEAssessmentConfiguration::new(),
-    "AEAssessmentConfiguration",
-  )
+  let cfg = @AutomaticAssessmentConfiguration.AEAssessmentConfiguration::new()
   cfg.set_autocorrect_mode(
     @AutomaticAssessmentConfiguration.AEAutocorrectModeSpelling |
     @AutomaticAssessmentConfiguration.AEAutocorrectModePunctuation,
@@ -58,71 +52,47 @@ test "AEAssessmentConfiguration autocorrect mode, flags, user account type" {
 
 ///|
 test "AEAssessmentApplication and per-application participant configuration" {
-  let app = need(
-    need(
-      @AutomaticAssessmentConfiguration.AEAssessmentApplication::alloc(),
-      "alloc",
-    ).init_with_bundle_identifier_team_identifier(
+  let app = @AutomaticAssessmentConfiguration.AEAssessmentApplication::alloc().init_with_bundle_identifier_team_identifier(
       @Foundation.NSString::of("com.example.exam"),
       team_identifier=@Foundation.NSString::of("ABCDE12345"),
-    ),
-    "AEAssessmentApplication",
-  )
-  assert_eq(need(app.bundle_identifier(), "bundleIdentifier").to_str(), "com.example.exam")
-  assert_eq(need(app.team_identifier(), "teamIdentifier").to_str(), "ABCDE12345")
+    )
+  assert_eq(app.bundle_identifier(), "com.example.exam")
+  assert_eq(need(app.team_identifier(), "teamIdentifier"), "ABCDE12345")
   app.set_requires_signature_validation(false)
   assert_false(app.requires_signature_validation())
   app.set_requires_signature_validation(true)
   assert_true(app.requires_signature_validation())
 
-  let pc = need(
-    @AutomaticAssessmentConfiguration.AEAssessmentParticipantConfiguration::new(),
-    "AEAssessmentParticipantConfiguration",
-  )
+  let pc = @AutomaticAssessmentConfiguration.AEAssessmentParticipantConfiguration::new()
   pc.set_allows_network_access(true)
   assert_true(pc.allows_network_access())
   pc.set_required(false)
   assert_false(pc.is_required())
 
-  let cfg = need(
-    @AutomaticAssessmentConfiguration.AEAssessmentConfiguration::new(),
-    "AEAssessmentConfiguration",
-  )
-  assert_true(cfg.main_participant_configuration() is Some(_))
+  let cfg = @AutomaticAssessmentConfiguration.AEAssessmentConfiguration::new()
+  ignore(cfg.main_participant_configuration())
   cfg.set_configuration_for_application(pc, app)
-  let by_app = need(cfg.configurations_by_application(), "configurationsByApplication")
+  let by_app = cfg.configurations_by_application()
   assert_eq(by_app.len(), 1)
   let got = need(by_app.get(app), "configuration for app")
   assert_true(got.as_nsobject().is_equal(pc.as_nsobject()))
   cfg.remove_application(app)
-  assert_eq(need(cfg.configurations_by_application(), "after remove").len(), 0)
+  assert_eq(cfg.configurations_by_application().len(), 0)
 }
 
 ///|
 test "AEAssessmentBinaryExecutable URL and team identifier" {
-  let url = need(
-    @Foundation.NSURL::file_url_with_path("/usr/bin/true"),
-    "NSURL",
-  )
-  let exe = need(
-    need(
-      @AutomaticAssessmentConfiguration.AEAssessmentBinaryExecutable::alloc(),
-      "alloc",
-    ).init_with_binary_executable_url_team_identifier(
+  let url = @Foundation.NSURL::file_url_with_path("/usr/bin/true")
+  let exe = @AutomaticAssessmentConfiguration.AEAssessmentBinaryExecutable::alloc().init_with_binary_executable_url_team_identifier(
       url,
       team_identifier=@Foundation.NSString::of("TEAM000001"),
-    ),
-    "AEAssessmentBinaryExecutable",
-  )
+    )
   assert_eq(
-    need(need(exe.binary_executable_url(), "url").path(), "path").to_str(),
+    need(exe.binary_executable_url().path(), "path"),
     "/usr/bin/true",
   )
-  assert_eq(need(exe.team_identifier(), "teamIdentifier").to_str(), "TEAM000001")
-  let bc = need(
-    @AutomaticAssessmentConfiguration.AEAssessmentBinaryExecutableConfiguration::new(),
-    "AEAssessmentBinaryExecutableConfiguration",
-  )
+  assert_eq(need(exe.team_identifier(), "teamIdentifier"), "TEAM000001")
+  let bc = @AutomaticAssessmentConfiguration.AEAssessmentBinaryExecutableConfiguration::new()
   bc.set_allows_network_access(true)
   assert_true(bc.allows_network_access())
 }
@@ -139,7 +109,7 @@ test "AE enum values and error domain" {
     need(
       @AutomaticAssessmentConfiguration.ae_assessment_error_domain(),
       "AEAssessmentErrorDomain",
-    ).to_str(),
+    ),
     "AEAssessmentErrorDomain",
   )
   assert_true(

@@ -59,30 +59,21 @@ fn make_test_rectangle_bmp() -> @Foundation.NSData {
     }
     y = y + 1
   }
-  need(
-    @Foundation.NSData::from_bytes(Bytes::from_array(buf[:])),
-    "BMP NSData",
-  )
+  @Foundation.NSData::from_bytes(Bytes::from_array(buf[:]))
 }
 
 ///|
 test "VNDetectFaceRectanglesRequest new" {
-  let req = need(
-    @Vision.VNDetectFaceRectanglesRequest::new(),
-    "VNDetectFaceRectanglesRequest",
-  )
+  let req = @Vision.VNDetectFaceRectanglesRequest::new()
   assert_true(req.as_vnrequest().revision() >= 0UL)
-  let point = need(@Vision.VNPoint::new(), "VNPoint")
+  let point = @Vision.VNPoint::new()
   let desc = need(point.as_nsobject().description(), "description")
-  assert_true(desc.len() > 0L)
+  assert_true(desc.length() > 0)
 }
 
 ///|
 test "VNDetectRectanglesRequest configuration and offline VNImageRequestHandler perform" {
-  let req = need(
-    @Vision.VNDetectRectanglesRequest::new(),
-    "VNDetectRectanglesRequest",
-  )
+  let req = @Vision.VNDetectRectanglesRequest::new()
   req.set_minimum_aspect_ratio(0.25)
   req.set_maximum_aspect_ratio(1.0)
   req.set_minimum_size(0.1)
@@ -99,10 +90,7 @@ test "VNDetectRectanglesRequest configuration and offline VNImageRequestHandler 
   assert_eq(req.maximum_observations(), 4UL)
   assert_true(req.as_vnrequest().uses_cpu_only())
 
-  let revisions = need(
-    @Vision.VNDetectRectanglesRequest::supported_revisions(),
-    "supported_revisions",
-  )
+  let revisions = @Vision.VNDetectRectanglesRequest::supported_revisions()
   assert_true(revisions.count() > 0UL)
 
   if @Objc2Runtime.target_os() is WatchOS {
@@ -111,10 +99,7 @@ test "VNDetectRectanglesRequest configuration and offline VNImageRequestHandler 
     return
   }
   let bmp_data = make_test_rectangle_bmp()
-  let handler = need(
-    @Vision.VNImageRequestHandler::from_data(bmp_data),
-    "VNImageRequestHandler",
-  )
+  let handler = @Vision.VNImageRequestHandler::from_data(bmp_data)
   handler.perform([req.as_vnrequest()])
   let results = need(req.results(), "VNDetectRectanglesRequest results")
   assert_true(results.len() >= 1)
@@ -129,37 +114,28 @@ test "VNDetectRectanglesRequest configuration and offline VNImageRequestHandler 
 
 ///|
 test "VNDetectBarcodesRequest symbologies and VNGenerateImageFeaturePrintRequest revisions" {
-  let barcode_req = need(
-    @Vision.VNDetectBarcodesRequest::new(),
-    "VNDetectBarcodesRequest",
-  )
+  let barcode_req = @Vision.VNDetectBarcodesRequest::new()
   let supported = barcode_req.supported_symbologies_and_return_error()
   assert_true(supported.len() > 0)
 
   let qr = need(@Vision.vn_barcode_symbology_qr(), "VNBarcodeSymbologyQR")
-  barcode_req.set_symbologies(@Foundation.NSArrayOf::from_array([qr]))
-  let active = need(barcode_req.symbologies(), "symbologies")
+  barcode_req.set_symbologies(@Foundation.NSArrayOf::from_array([@Foundation.NSString::of(qr)]))
+  let active = barcode_req.symbologies()
   assert_eq(active.len(), 1)
   let first_sym : @Foundation.NSString = need(active.get_as(0), "QR symbology")
-  assert_eq(first_sym.to_str(), qr.to_str())
+  assert_eq(first_sym.to_string(), qr)
 
   if @Objc2Runtime.target_os() is WatchOS {
     println("skip: VNGenerateImageFeaturePrintRequest has no revisions on watchOS")
     return
   }
-  let fp_req = need(
-    @Vision.VNGenerateImageFeaturePrintRequest::new(),
-    "VNGenerateImageFeaturePrintRequest",
-  )
+  let fp_req = @Vision.VNGenerateImageFeaturePrintRequest::new()
   fp_req.set_image_crop_and_scale_option(@Vision.VNImageCropAndScaleOptionScaleFit)
   assert_eq(
     fp_req.image_crop_and_scale_option(),
     @Vision.VNImageCropAndScaleOptionScaleFit,
   )
-  let fp_revisions = need(
-    @Vision.VNGenerateImageFeaturePrintRequest::supported_revisions(),
-    "feature print revisions",
-  )
+  let fp_revisions = @Vision.VNGenerateImageFeaturePrintRequest::supported_revisions()
   assert_true(fp_revisions.count() > 0UL)
 }
 
@@ -175,14 +151,8 @@ test "VNImageRequestHandler perform_async runs 4 concurrent vision pipelines and
     while i < 4 {
       tasks.push(() => {
         let bmp_data = make_test_rectangle_bmp()
-        let handler = need(
-          @Vision.VNImageRequestHandler::from_data(bmp_data),
-          "VNImageRequestHandler",
-        )
-        let req = need(
-          @Vision.VNDetectRectanglesRequest::new(),
-          "VNDetectRectanglesRequest",
-        )
+        let handler = @Vision.VNImageRequestHandler::from_data(bmp_data)
+        let req = @Vision.VNDetectRectanglesRequest::new()
         req.set_minimum_aspect_ratio(0.25)
         req.set_maximum_aspect_ratio(1.0)
         req.set_minimum_size(0.1)
@@ -211,15 +181,9 @@ test "VNImageRequestHandler perform_async runs 4 concurrent vision pipelines and
     }
 
     // Verify empty/corrupt NSData raises Failed(NSError) cleanly from background GCD worker thread
-    let empty = need(@Foundation.NSData::from_bytes(b"corrupt-not-an-image"), "corrupt NSData")
-    let bad_handler = need(
-      @Vision.VNImageRequestHandler::from_data(empty),
-      "VNImageRequestHandler from corrupt NSData",
-    )
-    let bad_req = need(
-      @Vision.VNDetectRectanglesRequest::new(),
-      "VNDetectRectanglesRequest for corrupt NSData",
-    )
+    let empty = @Foundation.NSData::from_bytes(b"corrupt-not-an-image")
+    let bad_handler = @Vision.VNImageRequestHandler::from_data(empty)
+    let bad_req = @Vision.VNDetectRectanglesRequest::new()
     bad_req.as_vnrequest().set_uses_cpu_only(true)
     try bad_handler.perform_async([bad_req.as_vnrequest()]) catch {
       @Objc2Runtime.Failed(_) as e => {

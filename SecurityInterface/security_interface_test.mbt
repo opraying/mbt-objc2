@@ -50,7 +50,7 @@ test "SFCertificatePanel help settings round-trip" {
   // so keep the string alive across the read.
   let anchor = ns("objc2-cert-help")
   panel.set_help_anchor(anchor)
-  assert_eq(need(panel.help_anchor(), "helpAnchor").to_str(), anchor.to_str())
+  assert_eq(need(panel.help_anchor(), "helpAnchor"), anchor.to_string())
   panel.set_shows_help(false)
   assert_false(panel.shows_help())
 }
@@ -58,10 +58,7 @@ test "SFCertificatePanel help settings round-trip" {
 ///|
 test "SFCertificateTrustPanel upcast to SFCertificatePanel" {
   let mtm = @Objc2Runtime.MainThreadMarker::assert_main()
-  let panel = need(
-    @SecurityInterface.SFCertificateTrustPanel::new_on_main(mtm),
-    "SFCertificateTrustPanel",
-  )
+  let panel = @SecurityInterface.SFCertificateTrustPanel::new_on_main(mtm)
   // informativeText lives in the (unloaded) nib, so it reads back nil
   // until the panel is shown; only check it does not crash.
   panel.set_informative_text(ns("Do you trust this server?"))
@@ -79,10 +76,10 @@ test "SFChooseIdentityPanel domain and help round-trip" {
     "sharedChooseIdentityPanel",
   )
   panel.set_domain(ns("example.com"))
-  assert_eq(need(panel.domain(), "domain").to_str(), "example.com")
+  assert_eq(need(panel.domain(), "domain"), "example.com")
   let anchor = ns("identity-help")
   panel.set_help_anchor(anchor)
-  assert_eq(need(panel.help_anchor(), "helpAnchor").to_str(), anchor.to_str())
+  assert_eq(need(panel.help_anchor(), "helpAnchor"), anchor.to_string())
   panel.set_shows_help(true)
   assert_true(panel.shows_help())
   panel.set_shows_help(false)
@@ -92,10 +89,7 @@ test "SFChooseIdentityPanel domain and help round-trip" {
 ///|
 test "SFCertificateView display flags round-trip" {
   let mtm = @Objc2Runtime.MainThreadMarker::assert_main()
-  let view = need(
-    @SecurityInterface.SFCertificateView::new_on_main(mtm),
-    "SFCertificateView",
-  )
+  let view = @SecurityInterface.SFCertificateView::new_on_main(mtm)
   view.set_display_trust(true)
   assert_true(view.is_trust_displayed())
   view.set_display_trust(false)
@@ -123,11 +117,11 @@ test "SecurityInterface constants match headers" {
     need(
       @SecurityInterface.sf_certificate_view_disclosure_state_did_change(),
       "notification",
-    ).to_str(),
+    ),
     "SFCertificateViewDisclosureStateDidChange",
   )
   assert_eq(
-    need(@SecurityInterface.sf_authorization_plugin_view_user_name_key(), "key").to_str(),
+    need(@SecurityInterface.sf_authorization_plugin_view_user_name_key(), "key"),
     "UserName",
   )
 }

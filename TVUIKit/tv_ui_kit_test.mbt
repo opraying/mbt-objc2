@@ -41,15 +41,15 @@ test "using types" {
 ///|
 test "TVDigitEntryViewController configuration" {
   guard tv_mtm() is Some(mtm) else { return }
-  let vc = need(@TVUIKit.TVDigitEntryViewController::new_on_main(mtm), "TVDigitEntryViewController")
+  let vc = @TVUIKit.TVDigitEntryViewController::new_on_main(mtm)
   vc.set_number_of_digits(6UL)
   assert_eq(vc.number_of_digits(), 6UL)
   vc.set_secure_digit_entry(true)
   assert_true(vc.is_secure_digit_entry())
   vc.set_title_text(Some(ns("Enter PIN")))
   vc.set_prompt_text(Some(ns("Six digits")))
-  assert_eq(need(vc.title_text(), "titleText").to_str(), "Enter PIN")
-  assert_eq(need(vc.prompt_text(), "promptText").to_str(), "Six digits")
+  assert_eq(need(vc.title_text(), "titleText"), "Enter PIN")
+  assert_eq(need(vc.prompt_text(), "promptText"), "Six digits")
   vc.set_title_text(None)
   assert_true(vc.title_text() is None)
 }
@@ -57,24 +57,21 @@ test "TVDigitEntryViewController configuration" {
 ///|
 test "TVCaptionButtonView, TVPosterView, TVCardView properties" {
   guard tv_mtm() is Some(mtm) else { return }
-  let cap = need(@TVUIKit.TVCaptionButtonView::new_on_main(mtm), "TVCaptionButtonView")
+  let cap = @TVUIKit.TVCaptionButtonView::new_on_main(mtm)
   cap.set_content_text(Some(ns("Play")))
   cap.set_motion_direction(@TVUIKit.TVCaptionButtonViewMotionDirectionHorizontal)
-  assert_eq(need(cap.content_text(), "contentText").to_str(), "Play")
+  assert_eq(need(cap.content_text(), "contentText"), "Play")
   assert_eq(cap.motion_direction(), @TVUIKit.TVCaptionButtonViewMotionDirectionHorizontal)
 
-  let poster = need(
-    need(@TVUIKit.TVPosterView::alloc_on_main(mtm), "alloc").init_with_image(None),
-    "TVPosterView",
-  )
+  let poster = @TVUIKit.TVPosterView::alloc_on_main(mtm).init_with_image(None)
   poster.set_title(Some(ns("Moon")))
   poster.set_subtitle(Some(ns("2026")))
-  assert_eq(need(poster.title(), "title").to_str(), "Moon")
-  assert_eq(need(poster.subtitle(), "subtitle").to_str(), "2026")
+  assert_eq(need(poster.title(), "title"), "Moon")
+  assert_eq(need(poster.subtitle(), "subtitle"), "2026")
   assert_true(poster.image() is None)
 
-  let card = need(@TVUIKit.TVCardView::new_on_main(mtm), "TVCardView")
-  let red = need(@UIKit.UIColor::red_color(), "red")
+  let card = @TVUIKit.TVCardView::new_on_main(mtm)
+  let red = @UIKit.UIColor::red_color()
   card.set_card_background_color(Some(red))
   assert_true(need(card.card_background_color(), "cardBackgroundColor") == red)
 }
@@ -82,7 +79,7 @@ test "TVCaptionButtonView, TVPosterView, TVCardView properties" {
 ///|
 test "TVLockupView struct properties and header / footer" {
   guard tv_mtm() is Some(mtm) else { return }
-  let lockup = need(@TVUIKit.TVLockupView::new_on_main(mtm), "TVLockupView")
+  let lockup = @TVUIKit.TVLockupView::new_on_main(mtm)
   lockup.set_content_size(@CoreFoundation.CGSize::new(300.0, 200.0))
   assert_eq(lockup.content_size(), @CoreFoundation.CGSize::new(300.0, 200.0))
   assert_eq(lockup.content_size().width, 300.0)
@@ -94,8 +91,8 @@ test "TVLockupView struct properties and header / footer" {
   }
   lockup.set_focus_size_increase(increase)
   assert_eq(lockup.focus_size_increase(), increase)
-  assert_true(lockup.content_view() is Some(_))
-  let header = need(@TVUIKit.TVLockupHeaderFooterView::new_on_main(mtm), "header")
+  ignore(lockup.content_view())
+  let header = @TVUIKit.TVLockupHeaderFooterView::new_on_main(mtm)
   header.set_shows_only_when_ancestor_focused(true)
   assert_true(header.shows_only_when_ancestor_focused())
   assert_true(header.title_label() is Some(_))
@@ -108,7 +105,7 @@ test "TVLockupView struct properties and header / footer" {
 ///|
 test "TVCollectionViewFullScreenLayout and layout attributes" {
   guard tv_mtm() is Some(_) else { return }
-  let layout = need(@TVUIKit.TVCollectionViewFullScreenLayout::new(), "layout")
+  let layout = @TVUIKit.TVCollectionViewFullScreenLayout::new()
   layout.set_interitem_spacing(24.0)
   layout.set_mask_amount(0.5)
   layout.set_corner_radius(12.0)
@@ -123,11 +120,8 @@ test "TVCollectionViewFullScreenLayout and layout attributes" {
     @UIKit.UIEdgeInsets::new(10.0, 20.0, 30.0, 40.0),
   )
 
-  let path = need(@UIKit.ns_index_path_index_path_for_item_in_section(3L, 1L), "NSIndexPath")
-  let attrs = need(
-    @TVUIKit.TVCollectionViewFullScreenLayoutAttributes::layout_attributes_for_cell_with_index_path(path),
-    "layoutAttributesForCellWithIndexPath:",
-  )
+  let path = @UIKit.ns_index_path_index_path_for_item_in_section(3L, 1L)
+  let attrs = @TVUIKit.TVCollectionViewFullScreenLayoutAttributes::layout_attributes_for_cell_with_index_path(path)
   attrs.set_normalized_position(-0.5)
   attrs.set_mask_amount(0.25)
   attrs.set_corner_radius(8.0)

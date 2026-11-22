@@ -30,7 +30,7 @@ test "PKPushRegistry class" {
   )
   match @PushKit.PKPushRegistry::description() {
     None => abort("description")
-    Some(s) => assert_true(s.length() > 0UL)
+    Some(s) => assert_true(s.length() > 0)
   }
 }
 
@@ -40,15 +40,15 @@ test "PKPushType constants" {
     // File Provider pushes are not offered on watchOS.
     None if @Objc2Runtime.target_os() is WatchOS =>
       println("skip: PKPushTypeFileProvider unavailable on watchOS")
-    t => assert_eq(need(t, "PKPushTypeFileProvider").to_str(), "PKPushTypeFileProvider")
+    t => assert_eq(need(t, "PKPushTypeFileProvider"), "PKPushTypeFileProvider")
   }
   match @PushKit.pk_push_type_vo_ip() {
     None => assert_true(on_macos())
-    Some(t) => assert_eq(t.to_str(), "PKPushTypeVoIP")
+    Some(t) => assert_eq(t, "PKPushTypeVoIP")
   }
   match @PushKit.pk_push_type_complication() {
     None => assert_true(on_macos())
-    Some(t) => assert_eq(t.to_str(), "PKPushTypeComplication")
+    Some(t) => assert_eq(t, "PKPushTypeComplication")
   }
 }
 
@@ -59,17 +59,16 @@ test "PKPushRegistry delegate and desired push types" {
     println("skip: PKPushTypeFileProvider unavailable on watchOS")
     return
   }
-  let registry = need(
-    need(@PushKit.PKPushRegistry::alloc(), "alloc").init_with_queue(None),
-    "initWithQueue:",
-  )
+  let registry = @PushKit.PKPushRegistry::alloc().init_with_queue(None)
   assert_true(registry.desired_push_types() is None)
   assert_true(registry.delegate() is None)
-  let delegate = need(@Foundation.NSObject::new(), "delegate")
+  let delegate = @Foundation.NSObject::new()
   registry.set_delegate(Some(@PushKit.PKPushRegistryDelegate::from_object(delegate.as_object())))
   assert_true(need(registry.delegate(), "delegate back").as_object() == delegate.as_object())
 
-  let file_provider = need(@PushKit.pk_push_type_file_provider(), "FileProvider")
+  let file_provider = @Foundation.NSString::of(
+    need(@PushKit.pk_push_type_file_provider(), "FileProvider"),
+  )
   registry.set_desired_push_types(
     Some(@Foundation.NSSetOf::from_array([file_provider])),
   )

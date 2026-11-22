@@ -10,28 +10,21 @@ pub fn NSAttributeDescription::new_attribute(
   name : String,
   attribute_type : UInt64,
   optional~ : Bool = true,
-) -> NSAttributeDescription? {
-  match NSAttributeDescription::new() {
-    None => None
-    Some(attr) => {
-      let prop = attr.as_nspropertydescription()
-      prop.set_name(name)
-      prop.set_optional(optional)
-      attr.set_attribute_type(attribute_type)
-      Some(attr)
-    }
-  }
+) -> NSAttributeDescription {
+  let attr = NSAttributeDescription::new()
+  let prop = attr.as_nspropertydescription()
+  prop.set_name(name)
+  prop.set_optional(optional)
+  attr.set_attribute_type(attribute_type)
+  attr
 }
 
 ///|
 /// Allocate and initialize an `NSPersistentStoreCoordinator` with `model`.
 pub fn NSPersistentStoreCoordinator::new_with_model(
   model : NSManagedObjectModel,
-) -> NSPersistentStoreCoordinator? {
-  match NSPersistentStoreCoordinator::alloc() {
-    None => None
-    Some(raw) => raw.init_with_managed_object_model(model)
-  }
+) -> NSPersistentStoreCoordinator {
+  NSPersistentStoreCoordinator::alloc().init_with_managed_object_model(model)
 }
 
 ///|
@@ -58,7 +51,7 @@ pub fn NSPersistentStoreCoordinator::add_in_memory_store(
   self : NSPersistentStoreCoordinator,
 ) -> NSPersistentStore raise @Objc2Runtime.CocoaError {
   let store_type = match ns_in_memory_store_type() {
-    Some(t) => t
+    Some(t) => @Foundation.NSString::of(t)
     None => @Foundation.NSString::of("InMemory")
   }
   self.add_persistent_store(store_type)
@@ -70,7 +63,7 @@ pub fn NSPersistentStoreCoordinator::add_in_memory_store(
 pub fn NSManagedObject::insert_into(
   entity_name : String,
   context : NSManagedObjectContext,
-) -> NSManagedObject? {
+) -> NSManagedObject {
   NSEntityDescription::insert_new_object_for_entity_for_name(
     @Foundation.NSString::of(entity_name),
     in_managed_object_context=context,
@@ -100,7 +93,7 @@ pub fn NSManagedObject::get_str(
     None => None
     Some(obj) =>
       match (@Objc2Runtime.cast(obj) : @Foundation.NSString?) {
-        Some(s) => Some(s.to_str())
+        Some(s) => Some(s.to_string())
         None => None
       }
   }
@@ -113,11 +106,7 @@ pub fn NSManagedObject::set_i64(
   key : String,
   val : Int64,
 ) -> Unit {
-  match @Foundation.NSNumber::new_i64(val) {
-    Some(num) =>
-      self.set_value(Some(num.as_nsobject()), for_key=key)
-    None => abort("NSNumber::new_i64 returned nil")
-  }
+        self.set_value(Some(@Foundation.NSNumber::new_i64(val).as_nsobject()), for_key=key)
 }
 
 ///|
@@ -135,7 +124,7 @@ pub fn NSManagedObject::get_i64(self : NSManagedObject, key : String) -> Int64? 
 
 ///|
 /// Create an `NSFetchRequest` targeting `entity_name`.
-pub fn NSFetchRequest::for_entity(entity_name : String) -> NSFetchRequest? {
+pub fn NSFetchRequest::for_entity(entity_name : String) -> NSFetchRequest {
   NSFetchRequest::fetch_request_with_entity_name(
     @Foundation.NSString::of(entity_name),
   )

@@ -18,33 +18,27 @@ fn[T] need(value : T?, what : String) -> T {
 
 ///|
 test "PHFetchOptions predicate, sort, limits, flags" {
-  let opts = need(@Photos.PHFetchOptions::new(), "PHFetchOptions")
+  let opts = @Photos.PHFetchOptions::new()
   assert_true(
     @Photos.PHAsset::is_subclass_of_class(@Foundation.NSObject::class_cls()),
   )
-  let pred = need(
-    @Foundation.NSPredicate::predicate_with_format(
+  let pred = @Foundation.NSPredicate::predicate_with_format(
       @Foundation.NSString::of("mediaType == 1"),
-    ),
-    "NSPredicate",
-  )
+    )
   opts.set_predicate(Some(pred))
   assert_eq(
-    need(need(opts.predicate(), "predicate").predicate_format(), "format").to_str(),
+    need(opts.predicate(), "predicate").predicate_format(),
     "mediaType == 1",
   )
-  let sort = need(
-    @Foundation.NSSortDescriptor::sort_descriptor_with_key(
+  let sort = @Foundation.NSSortDescriptor::sort_descriptor_with_key(
       Some(@Foundation.NSString::of("creationDate")),
       ascending=false,
-    ),
-    "NSSortDescriptor",
-  )
+    )
   opts.set_sort_descriptors(Some(@Foundation.NSArrayOf::from_array([sort])))
   let sorts = need(opts.sort_descriptors(), "sortDescriptors")
   assert_eq(sorts.len(), 1)
   let back = @Foundation.NSSortDescriptor::from_object(need(sorts.get(0), "s0").as_object())
-  assert_eq(need(back.key(), "key").to_str(), "creationDate")
+  assert_eq(need(back.key(), "key"), "creationDate")
   assert_false(back.ascending())
 
   opts.set_fetch_limit(25UL)
@@ -61,7 +55,7 @@ test "PHFetchOptions predicate, sort, limits, flags" {
 
 ///|
 test "PHImageRequestOptions modes and normalized crop rect" {
-  let o = need(@Photos.PHImageRequestOptions::new(), "PHImageRequestOptions")
+  let o = @Photos.PHImageRequestOptions::new()
   o.set_delivery_mode(@Photos.PHImageRequestOptionsDeliveryModeHighQualityFormat)
   assert_eq(o.delivery_mode(), 1L)
   o.set_resize_mode(2L) // PHImageRequestOptionsResizeModeExact
@@ -78,58 +72,49 @@ test "PHImageRequestOptions modes and normalized crop rect" {
 
 ///|
 test "video, live photo, resource request options" {
-  let v = need(@Photos.PHVideoRequestOptions::new(), "PHVideoRequestOptions")
+  let v = @Photos.PHVideoRequestOptions::new()
   v.set_delivery_mode(2L)
   assert_eq(v.delivery_mode(), 2L)
   v.set_network_access_allowed(true)
   assert_true(v.is_network_access_allowed())
-  let l = need(@Photos.PHLivePhotoRequestOptions::new(), "PHLivePhotoRequestOptions")
+  let l = @Photos.PHLivePhotoRequestOptions::new()
   l.set_delivery_mode(@Photos.PHImageRequestOptionsDeliveryModeFastFormat)
   assert_eq(l.delivery_mode(), 2L)
-  let r = need(@Photos.PHAssetResourceRequestOptions::new(), "PHAssetResourceRequestOptions")
+  let r = @Photos.PHAssetResourceRequestOptions::new()
   r.set_network_access_allowed(true)
   assert_true(r.is_network_access_allowed())
-  let e = need(
-    @Photos.PHContentEditingInputRequestOptions::new(),
-    "PHContentEditingInputRequestOptions",
-  )
+  let e = @Photos.PHContentEditingInputRequestOptions::new()
   e.set_skips_display_size_image(true)
   assert_true(e.skips_display_size_image())
 }
 
 ///|
 test "PHAssetResourceCreationOptions filename and UTType" {
-  let c = need(
-    @Photos.PHAssetResourceCreationOptions::new(),
-    "PHAssetResourceCreationOptions",
-  )
+  let c = @Photos.PHAssetResourceCreationOptions::new()
   c.set_original_filename(Some(@Foundation.NSString::of("IMG_0001.HEIC")))
-  assert_eq(need(c.original_filename(), "originalFilename").to_str(), "IMG_0001.HEIC")
+  assert_eq(need(c.original_filename(), "originalFilename"), "IMG_0001.HEIC")
   c.set_uniform_type_identifier(Some(@Foundation.NSString::of("public.jpeg")))
-  assert_eq(need(c.uniform_type_identifier(), "uti").to_str(), "public.jpeg")
+  assert_eq(need(c.uniform_type_identifier(), "uti"), "public.jpeg")
   let heic = need(
     @UniformTypeIdentifiers.UTType::type_with_identifier("public.heic"),
     "UTType heic",
   )
   c.set_content_type(Some(heic))
-  assert_eq(need(need(c.content_type(), "contentType").identifier(), "id").to_str(), "public.heic")
+  assert_eq(need(c.content_type(), "contentType").identifier(), "public.heic")
   c.set_should_move_file(true)
   assert_true(c.should_move_file())
 }
 
 ///|
 test "PHAdjustmentData round-trip" {
-  let adj = need(
-    need(@Photos.PHAdjustmentData::alloc(), "alloc").init_with_format_identifier(
+  let adj = @Photos.PHAdjustmentData::alloc().init_with_format_identifier(
       @Foundation.NSString::of("com.example.filter"),
       format_version=@Foundation.NSString::of("1.2"),
-      data=need(@Foundation.NSData::from_bytes(b"{\"exposure\":0.5}"), "data"),
-    ),
-    "PHAdjustmentData",
-  )
-  assert_eq(need(adj.format_identifier(), "formatIdentifier").to_str(), "com.example.filter")
-  assert_eq(need(adj.format_version(), "formatVersion").to_str(), "1.2")
-  assert_eq(need(adj.data(), "data").to_bytes(), b"{\"exposure\":0.5}")
+      data=@Foundation.NSData::from_bytes(b"{\"exposure\":0.5}"),
+    )
+  assert_eq(adj.format_identifier(), "com.example.filter")
+  assert_eq(adj.format_version(), "1.2")
+  assert_eq(adj.data().to_bytes(), b"{\"exposure\":0.5}")
 }
 
 ///|

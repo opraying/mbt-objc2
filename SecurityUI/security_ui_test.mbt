@@ -58,7 +58,7 @@ test "SFCertificatePresentation title round-trip" {
   let title = ns("objc2 cert")
   sheet.set_title(Some(title))
   let got = need(sheet.title(), "title")
-  assert_true(got.as_object() == title.as_object())
+  assert_eq(got, "objc2 cert")
   sheet.set_title(None)
   assert_true(sheet.title() is None)
 }
@@ -74,13 +74,13 @@ test "SFCertificatePresentation message and helpURL round-trip" {
   assert_true(sheet.help_url() is None)
   sheet.set_message(Some(ns("The certificate for example.com is not trusted.")))
   assert_eq(
-    need(sheet.message(), "message").to_str(),
+    need(sheet.message(), "message"),
     "The certificate for example.com is not trusted.",
   )
   let help = need(@Foundation.NSURL::parse("https://support.example.com/certs"), "url")
   sheet.set_help_url(Some(help))
   assert_eq(
-    need(need(sheet.help_url(), "helpURL").absolute_string(), "absoluteString").to_str(),
+    need(need(sheet.help_url(), "helpURL").absolute_string(), "absoluteString"),
     "https://support.example.com/certs",
   )
   sheet.set_help_url(None)
