@@ -139,3 +139,141 @@ pub fn NSView::on_file_drop(
     }
   }
 }
+
+///|
+fn normalize_drag_file_url(raw : String) -> @Foundation.NSURL? {
+  if raw == "" {
+    return None
+  }
+  if raw.has_prefix("file:") {
+    match @Foundation.NSURL::parse(raw) {
+      None => None
+      Some(url) =>
+        if !url.is_file_url() {
+          None
+        } else {
+          match url.path() {
+            Some(p) => if p.has_prefix("/") { Some(url) } else { None }
+            None => None
+          }
+        }
+    }
+  } else if raw.has_prefix("/") {
+    Some(@Foundation.NSURL::file_url_with_path(raw))
+  } else {
+    None
+  }
+}
+
+///|
+let active_drag_sources : Map[@Objc2Runtime.Object, Unit] = Map([])
+
+///|
+/// Start an outbound `NSDraggingSession` from `self` for local file paths or
+/// `file://` URLs (`NSPasteboardTypeFileURL` + `NSDraggingItem` with workspace
+/// file icon, and an `NSDraggingSource` subclass scoped with `image_id()`).
+///
+/// Returns `false` if `self` has no window, no valid absolute file paths/URLs
+/// were provided, or AppKit declines to start the drag session.
+pub fn NSView::begin_file_drag(
+  self : NSView,
+  paths : Array[String],
+  event : NSEvent,
+) -> Bool {
+  if self.window() is None || paths.is_empty() {
+    return false
+  }
+  let ptype = file_url_pasteboard_type()
+  let at = self.convert_point_from_view(event.location_in_window())
+  let side = 32.0
+  let items : Array[NSDraggingItem] = []
+  for raw in paths {
+    match normalize_drag_file_url(raw) {
+      None => ()
+      Some(url) => {
+        let file_path = match url.path() {
+          Some(p) => p
+          None => continue
+        }
+        let url_str = match url.absolute_string() {
+          Some(s) => s
+          None => continue
+        }
+        let pb_item = NSPasteboardItem::new()
+        if !pb_item.set_string(url_str, for_type=ptype) {
+          continue
+        }
+        ignore(
+          pb_item.set_property_list(
+            @Foundation.NSArrayOf::from_array([
+              @Foundation.NSString::of(file_path),
+            ])
+            .as_nsarray()
+            .as_nsobject(),
+            for_type="NSFilenamesPboardType",
+          ),
+        )
+        let drag_item = NSDraggingItem::alloc().init_with_pasteboard_writer(
+          pb_item.as_nspasteboardwriting(),
+        )
+        let icon = NSWorkspace::shared_workspace().icon_for_file(file_path)
+        icon.set_size(@CoreFoundation.CGSize::new(side, side))
+        let i = items.length().to_double()
+        let frame = @CoreFoundation.CGRect::new(
+          at.x - side / 2.0 + i * 8.0,
+          at.y - side / 2.0 - i * 8.0,
+          side,
+          side,
+        )
+        drag_item.set_dragging_frame_contents(
+          frame,
+          contents=icon.as_nsobject(),
+        )
+        items.push(drag_item)
+      }
+    }
+  }
+  if items.is_empty() {
+    return false
+  }
+  let decl = @Objc2Runtime.ClassDecl::new(
+      "Obc2AppKitFileDragSource_\{@Objc2Runtime.image_id()}",
+    )
+    .conform("NSDraggingSource")
+    |> NSDraggingSource::on_source_operation_mask_for_dragging_context(fn(
+      _me,
+      _session,
+      _ctx
+    ) {
+      NSDragOperation::copy()
+    })
+    |> NSDraggingSource::on_ended_at_point(fn(me, _session, _pt, _op) {
+      active_drag_sources.remove(me.as_object())
+    })
+  let source_obj = match decl.instance() {
+    Some(o) => o
+    None => return false
+  }
+  active_drag_sources[source_obj] = ()
+  let ns_items = @Foundation.NSArrayOf::from_array(items)
+  let session_opt = @Objc2Runtime.msg_send_id_id_id_id(
+    self.as_object(),
+    @Objc2Runtime.sel_register(b"beginDraggingSessionWithItems:event:source:"),
+    ns_items.as_nsarray().as_object(),
+    event.as_object(),
+    source_obj,
+    @Objc2Runtime.Other,
+  )
+  match session_opt {
+    None => {
+      active_drag_sources.remove(source_obj)
+      false
+    }
+    Some(session_obj) => {
+      NSDraggingSession::from_object(session_obj).set_animates_to_starting_positions_on_cancel_or_fail(
+        true,
+      )
+      true
+    }
+  }
+}

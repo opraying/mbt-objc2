@@ -443,5 +443,130 @@ test "fetch_bytes_async data URL, invalid URL, and WebSocket helpers" {
       _ => true
     }
     assert_true(recv_failed)
+
+    // RFC 1005 -> 1000 mapping and >123-byte UTF-8 close reason truncation
+    let ws2 = @Foundation.connect_websocket("ws://127.0.0.1:1/ws")
+    let long_reason = Bytes::make(122, b'\x61') + b"\xc3\xa9tail"
+    @Foundation.ws_close(ws2, code=1005, reason=long_reason)
+    let recv_failed2 = try {
+      ignore(@Foundation.ws_receive_async(ws2))
+      false
+    } catch {
+      _ => true
+    }
+    assert_true(recv_failed2)
   })
+}
+
+///|
+test "is_sse_mime_type and open_http_stream ephemeral streaming + backpressure" {
+  assert_true(@Foundation.is_sse_mime_type(Some("text/event-stream")))
+  assert_true(
+    @Foundation.is_sse_mime_type(Some("TEXT/EVENT-STREAM; charset=utf-8")),
+  )
+  assert_false(@Foundation.is_sse_mime_type(Some("application/json")))
+  assert_false(@Foundation.is_sse_mime_type(None))
+
+  @Objc2Runtime.run_async(() => {
+    // "data: hello\n\n" in base64 -> ZGF0YTogaGVsbG8KCg==
+    let stream = @Foundation.open_http_stream(
+      "data:text/event-stream;base64,ZGF0YTogaGVsbG8KCg==",
+      resource_timeout_sec=60.0,
+    )
+    defer stream.close()
+    assert_eq(stream.status_code(), 200)
+    assert_true(stream.is_sse_response())
+    stream.suspend()
+    assert_true(stream.is_suspended())
+    stream.resume_()
+
+    let buf : Array[Byte] = []
+    while true {
+      match stream.next_chunk() {
+        Some(chunk) =>
+          for i in 0..<chunk.length() {
+            buf.push(chunk[i])
+          }
+        None => break
+      }
+    }
+    assert_eq(Bytes::from_array(buf[:]), b"data: hello\n\n")
+    assert_true(stream.is_closed())
+  })
+}
+
+///|
+test "darwin_sys sysctl, host_uuid, executable_path, rss, monotonic_nanos, atomic_swap_files" {
+  assert_eq(@Foundation.sysctl_string("kern.ostype"), Some("Darwin"))
+  assert_eq(@Foundation.sysctl_string("no.such.sysctl.key.objc2"), None)
+  assert_eq(@Foundation.sysctl_string(""), None)
+
+  let mem = need(@Foundation.sysctl_int64("hw.memsize"), "hw.memsize")
+  assert_true(mem > 0L)
+  let ncpu = need(@Foundation.sysctl_int64("hw.ncpu"), "hw.ncpu")
+  assert_true(ncpu > 0L)
+  assert_eq(@Foundation.sysctl_int64("no.such.sysctl.key.objc2"), None)
+
+  match @Foundation.host_uuid() {
+    Some(uid_bytes) => {
+      assert_eq(uid_bytes.length(), 16)
+      assert_true(@Foundation.NSUUID::from_bytes(uid_bytes) is Some(_))
+    }
+    None => () // Expected on non-macOS Apple slices
+  }
+
+  let exe = need(@Foundation.executable_path(), "executable_path")
+  assert_true(exe.length() > 0)
+
+  let rss = need(@Foundation.process_memory_rss_bytes(), "process_memory_rss_bytes")
+  assert_true(rss > 0UL)
+
+  let t1 = @Foundation.monotonic_nanos()
+  let t2 = @Foundation.monotonic_nanos()
+  assert_true(t1 > 0UL)
+  assert_true(t2 >= t1)
+
+  // atomic_swap_files roundtrip + error handling
+  let fm = @Foundation.NSFileManager::default()
+  let tag = @Foundation.NSUUID::random().to_str()
+  let path_a = "/tmp/objc2-swap-a-\{tag}.txt"
+  let path_b = "/tmp/objc2-swap-b-\{tag}.txt"
+  defer {
+    try fm.remove_item_at_path(path_a) catch {
+      _ => ()
+    } noraise {
+      _ => ()
+    }
+    try fm.remove_item_at_path(path_b) catch {
+      _ => ()
+    } noraise {
+      _ => ()
+    }
+  }
+  assert_true(@Foundation.NSData::from_bytes(b"alpha").write_to_file(path_a))
+  assert_true(@Foundation.NSData::from_bytes(b"beta").write_to_file(path_b))
+
+  @Foundation.atomic_swap_files(path_a, path_b)
+  let read_a = need(
+    @Foundation.NSData::data_with_contents_of_file(path_a),
+    "read_a",
+  )
+  let read_b = need(
+    @Foundation.NSData::data_with_contents_of_file(path_b),
+    "read_b",
+  )
+  assert_eq(read_a.to_bytes(), b"beta")
+  assert_eq(read_b.to_bytes(), b"alpha")
+
+  let missing_swap = try {
+    @Foundation.atomic_swap_files(
+      "/tmp/objc2-missing-swap-\{tag}",
+      path_b,
+    )
+    false
+  } catch {
+    @Objc2Runtime.Failed(_) => true
+    _ => false
+  }
+  assert_true(missing_swap)
 }

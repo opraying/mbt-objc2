@@ -910,7 +910,47 @@ test "NSView::on_file_drop registers NSPasteboardTypeFileURL and dispatches loca
 }
 
 ///|
-test "perform_generic_haptic does not crash" {
+test "perform_generic_haptic and perform_haptic patterns do not crash" {
   ignore(@AppKit.ns_app())
   @AppKit.perform_generic_haptic()
+  assert_true(@AppKit.perform_haptic("generic"))
+  assert_true(@AppKit.perform_haptic("alignment"))
+  assert_true(@AppKit.perform_haptic("level"))
+  assert_false(@AppKit.perform_haptic("unknown"))
+  assert_false(@AppKit.perform_haptic(""))
+}
+
+///|
+test "NSView::begin_file_drag validation and windowless rejection" {
+  ignore(@AppKit.ns_app())
+  let view = @AppKit.NSView::alloc().init_with_frame(
+    @CoreFoundation.CGRect::new(0.0, 0.0, 100.0, 100.0),
+  )
+  let ev = need(
+    @AppKit.NSEvent::mouse_event_with_type(
+      @AppKit.NSEventType::left_mouse_dragged(),
+      location=@CoreFoundation.CGPoint::new(50.0, 50.0),
+      modifier_flags=@Objc2Runtime.Bitflags::new(0L),
+      timestamp=0.0,
+      window_number=0L,
+      context=None,
+      event_number=0L,
+      click_count=1L,
+      pressure=1.0,
+    ),
+    "synthetic drag event",
+  )
+  // Unparented view (no window) and empty/invalid paths must return false cleanly
+  assert_false(view.begin_file_drag([], ev))
+  assert_false(view.begin_file_drag(["/tmp"], ev))
+
+  let win = @AppKit.NSWindow::alloc().init_with_content_rect(
+    @CoreFoundation.CGRect::new(0.0, 0.0, 200.0, 200.0),
+    style_mask=@AppKit.NSWindowStyleMask::titled(),
+    backing=@AppKit.NSBackingStoreType::buffered(),
+    defer_=true,
+  )
+  win.set_content_view(Some(view))
+  assert_false(view.begin_file_drag([], ev))
+  assert_false(view.begin_file_drag(["relative/path.txt", "https://example.com/a"], ev))
 }

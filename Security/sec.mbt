@@ -257,6 +257,19 @@ pub fn hmac_sha512(key : Bytes, data : Bytes) -> Bytes {
 }
 
 ///|
+fn common_crypto_error(code : Int) -> @Objc2Runtime.CocoaError {
+  let err_obj = @Objc2Runtime.msg_send_id_id_i64_id_class(
+    @Objc2Runtime.class_get(b"NSError"),
+    @Objc2Runtime.sel_register(b"errorWithDomain:code:userInfo:"),
+    @Objc2Runtime.nsstring_from_string("CommonCryptoError"),
+    code.to_int64(),
+    @Objc2Runtime.object_or_none(None),
+    @Objc2Runtime.Other,
+  )
+  @Objc2Runtime.CocoaError::from_object(err_obj).unwrap()
+}
+
+///|
 /// Derive a `key_len`-byte key using PBKDF2-HMAC-SHA-256
 /// (`CCKeyDerivationPBKDF` + `kCCPRFHmacAlgSHA256`).
 /// Raises `@Objc2Runtime.CocoaError` if `iterations <= 0`, `key_len < 0`,
@@ -268,15 +281,7 @@ pub fn pbkdf2_hmac_sha256(
   key_len : Int,
 ) -> Bytes raise @Objc2Runtime.CocoaError {
   if iterations <= 0 || key_len < 0 {
-    let err_obj = @Objc2Runtime.msg_send_id_id_i64_id_class(
-      @Objc2Runtime.class_get(b"NSError"),
-      @Objc2Runtime.sel_register(b"errorWithDomain:code:userInfo:"),
-      @Objc2Runtime.nsstring_from_string("CommonCryptoError"),
-      -4300L,
-      @Objc2Runtime.object_or_none(None),
-      @Objc2Runtime.Other,
-    )
-    raise @Objc2Runtime.CocoaError::from_object(err_obj).unwrap()
+    raise common_crypto_error(-4300)
   }
   if key_len == 0 {
     return b""
@@ -284,15 +289,7 @@ pub fn pbkdf2_hmac_sha256(
   let out = FixedArray::make(key_len, b'\x00')
   let status = objc2_sec_pbkdf2_hmac_sha256(password, salt, iterations, out)
   if status != 0 {
-    let err_obj = @Objc2Runtime.msg_send_id_id_i64_id_class(
-      @Objc2Runtime.class_get(b"NSError"),
-      @Objc2Runtime.sel_register(b"errorWithDomain:code:userInfo:"),
-      @Objc2Runtime.nsstring_from_string("CommonCryptoError"),
-      status.to_int64(),
-      @Objc2Runtime.object_or_none(None),
-      @Objc2Runtime.Other,
-    )
-    raise @Objc2Runtime.CocoaError::from_object(err_obj).unwrap()
+    raise common_crypto_error(status)
   }
   Bytes::from_array(out)
 }

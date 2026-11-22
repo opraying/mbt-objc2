@@ -286,3 +286,192 @@ test "keychain_set, keychain_get, keychain_delete validation and roundtrip" {
     }
   }
 }
+
+///|
+fn hex_nibble(c : Int) -> Int {
+  if c >= '0'.to_int() && c <= '9'.to_int() {
+    c - '0'.to_int()
+  } else if c >= 'a'.to_int() && c <= 'f'.to_int() {
+    c - 'a'.to_int() + 10
+  } else if c >= 'A'.to_int() && c <= 'F'.to_int() {
+    c - 'A'.to_int() + 10
+  } else {
+    abort("invalid hex char")
+  }
+}
+
+///|
+fn hex_to_bytes(s : String) -> Bytes {
+  let n = s.length() / 2
+  let out = FixedArray::make(n, b'\x00')
+  for i in 0..<n {
+    let hi = hex_nibble(s[i * 2].to_int())
+    let lo = hex_nibble(s[i * 2 + 1].to_int())
+    out[i] = ((hi << 4) | lo).to_byte()
+  }
+  Bytes::from_array(out)
+}
+
+///|
+fn flip_byte(b : Bytes, idx : Int, mask : Int) -> Bytes {
+  let arr = FixedArray::make(b.length(), b'\x00')
+  for i in 0..<b.length() {
+    arr[i] = b[i]
+  }
+  arr[idx] = (arr[idx].to_int() ^ mask).to_byte()
+  Bytes::from_array(arr)
+}
+
+///|
+test "ed25519_verify RFC 8032 vectors, tamper rejection, and canonical bounds" {
+  // RFC 8032 §7.1 TEST 1 (empty message)
+  let pk1 = hex_to_bytes(
+    "d75a980182b10ab7d54bfed3c964073a0ee172f3daa62325af021a68f707511a",
+  )
+  let sig1 = hex_to_bytes(
+    "e5564300c360ac729086e2cc806e828a84877f1eb8e5d974d873e065224901555fb8821590a33bacc61e39701cf9b46bd25bf5f0595bbe24655141438e7a100b",
+  )
+  assert_true(@Security.ed25519_verify(pk1, b"", sig1))
+  assert_false(@Security.ed25519_verify(pk1, b"\x00", sig1))
+  assert_false(@Security.ed25519_verify(flip_byte(pk1, 0, 1), b"", sig1))
+  assert_false(@Security.ed25519_verify(pk1, b"", flip_byte(sig1, 0, 1)))
+  assert_false(@Security.ed25519_verify(pk1, b"", flip_byte(sig1, 63, 1)))
+
+  // RFC 8032 §7.1 TEST 2 (1-byte message 0x72)
+  let pk2 = hex_to_bytes(
+    "3d4017c3e843895a92b70aa74d1b7ebc9c982ccf2ec4968cc0cd55f12af4660c",
+  )
+  let msg2 = b"\x72"
+  let sig2 = hex_to_bytes(
+    "92a009a9f0d4cab8720e820b5f642540a2b27b5416503f8fb3762223ebdb69da085ac1e43e15996e458f3613d0f11d8c387b2eaeb4302aeeb00d291612bb0c00",
+  )
+  assert_true(@Security.ed25519_verify(pk2, msg2, sig2))
+  assert_false(@Security.ed25519_verify(pk2, b"\x73", sig2))
+  assert_false(@Security.ed25519_verify(pk2, b"", sig2))
+
+  // RFC 8032 §7.1 TEST 3 (2-byte message 0xaf82)
+  let pk3 = hex_to_bytes(
+    "fc51cd8e6218a1a38da47ed00230f0580816ed13ba3303ac5deb911548908025",
+  )
+  let msg3 = b"\xaf\x82"
+  let sig3 = hex_to_bytes(
+    "6291d657deec24024827e69c3abe01a30ce548a284743a445e3680d7db5ac3ac18ff9b538d16f290ae67f760984dc6594a7c15e9716ed28dc027beceea1ec40a",
+  )
+  assert_true(@Security.ed25519_verify(pk3, msg3, sig3))
+  assert_false(@Security.ed25519_verify(pk3, msg3, flip_byte(sig3, 31, 0x80)))
+
+  // Invalid lengths
+  assert_false(@Security.ed25519_verify(b"", b"", sig1))
+  assert_false(@Security.ed25519_verify(pk1, b"", b""))
+  assert_false(@Security.ed25519_verify(pk1, b"", sig1[:63].to_owned()))
+
+  // Non-canonical S == L rejected
+  let l_bytes = hex_to_bytes(
+    "edd3f55c1a631258d69cf7a2def9de1400000000000000000000000000000010",
+  )
+  let sig_non_canon_s = FixedArray::make(64, b'\x00')
+  for i in 0..<32 {
+    sig_non_canon_s[i] = sig1[i]
+    sig_non_canon_s[32 + i] = l_bytes[i]
+  }
+  assert_false(
+    @Security.ed25519_verify(pk1, b"", Bytes::from_array(sig_non_canon_s)),
+  )
+
+  // Non-canonical y == p (0xedffff...7f) rejected
+  let non_canon_y = hex_to_bytes(
+    "edffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff7f",
+  )
+  assert_false(@Security.ed25519_verify(non_canon_y, b"", sig1))
+}
+
+///|
+test "aes_gcm_encrypt and aes_gcm_decrypt NIST SP 800-38D vectors and tamper rejection" {
+  // NIST SP 800-38D Test Case 1: AES-128, zero key, zero 12B IV, empty PT & AAD
+  let k128 = Bytes::make(16, b'\x00')
+  let iv12 = Bytes::make(12, b'\x00')
+  let tc1 = @Security.aes_gcm_encrypt(k128, iv12, b"")
+  assert_eq(bytes_to_hex(tc1), "58e2fccefa7e3061367f1d57a4e7455a")
+  assert_eq(@Security.aes_gcm_decrypt(k128, iv12, tc1), b"")
+
+  // NIST SP 800-38D Test Case 2: AES-128, zero key, zero 12B IV, 16B zero PT
+  let pt2 = Bytes::make(16, b'\x00')
+  let tc2 = @Security.aes_gcm_encrypt(k128, iv12, pt2)
+  assert_eq(
+    bytes_to_hex(tc2),
+    "0388dace60b6a392f328c2b971b2fe78ab6e47d42cec13bdf53a67b21257bddf",
+  )
+  assert_eq(@Security.aes_gcm_decrypt(k128, iv12, tc2), pt2)
+
+  // NIST SP 800-38D Test Case 4: AES-128, 60B PT, 20B AAD
+  let k4 = hex_to_bytes("feffe9928665731c6d6a8f9467308308")
+  let iv4 = hex_to_bytes("cafebabefacedbaddecaf888")
+  let pt4 = hex_to_bytes(
+    "d9313225f88406e5a55909c5aff5269a86a7a9531534f7da2e4c303d8a318a721c3c0c95956809532fcf0e2449a6b525b16aedf5aa0de657ba637b39",
+  )
+  let aad4 = hex_to_bytes("feedfacedeadbeeffeedfacedeadbeefabaddad2")
+  let tc4 = @Security.aes_gcm_encrypt(k4, iv4, pt4, aad=aad4)
+  assert_eq(
+    bytes_to_hex(tc4),
+    "42831ec2217774244b7221b784d0d49ce3aa212f2c02a4e035c17e2329aca12e21d514b25466931c7d8f6a5aac84aa051ba30b396a0aac973d58e0915bc94fbc3221a5db94fae95ae7121a47",
+  )
+  assert_eq(@Security.aes_gcm_decrypt(k4, iv4, tc4, aad=aad4), pt4)
+
+  // AES-256-GCM: zero key, zero 12B IV, "abc"
+  let k256 = Bytes::make(32, b'\x00')
+  let tc256 = @Security.aes_gcm_encrypt(k256, iv12, b"abc")
+  assert_eq(bytes_to_hex(tc256), "afc52354109ef65a2f5ccbb3f052097814df3c")
+  assert_eq(@Security.aes_gcm_decrypt(k256, iv12, tc256), b"abc")
+
+  // AES-192 + non-12B IV roundtrip
+  let k192 = Bytes::make(24, b'\x42')
+  let iv16 = Bytes::make(16, b'\x11')
+  let msg = b"hello aes-192-gcm with 16-byte iv!"
+  let enc192 = @Security.aes_gcm_encrypt(k192, iv16, msg, aad=b"hdr")
+  assert_eq(@Security.aes_gcm_decrypt(k192, iv16, enc192, aad=b"hdr"), msg)
+
+  // Tamper checks (ciphertext bit flip, tag bit flip, wrong AAD, short input)
+  let bad_ct = try {
+    Ok(@Security.aes_gcm_decrypt(k4, iv4, flip_byte(tc4, 0, 1), aad=aad4))
+  } catch {
+    e => Err(e)
+  }
+  assert_true(bad_ct is Err(_))
+  let bad_tag = try {
+    Ok(
+      @Security.aes_gcm_decrypt(
+        k4,
+        iv4,
+        flip_byte(tc4, tc4.length() - 1, 1),
+        aad=aad4,
+      ),
+    )
+  } catch {
+    e => Err(e)
+  }
+  assert_true(bad_tag is Err(_))
+  let bad_aad = try {
+    Ok(@Security.aes_gcm_decrypt(k4, iv4, tc4, aad=b"wrong"))
+  } catch {
+    e => Err(e)
+  }
+  assert_true(bad_aad is Err(_))
+  let short_ct = try {
+    Ok(@Security.aes_gcm_decrypt(k4, iv4, b"short"))
+  } catch {
+    e => Err(e)
+  }
+  assert_true(short_ct is Err(_))
+  let bad_key = try {
+    Ok(@Security.aes_gcm_encrypt(b"short", iv12, b"hi"))
+  } catch {
+    e => Err(e)
+  }
+  assert_true(bad_key is Err(_))
+  let empty_iv = try {
+    Ok(@Security.aes_gcm_encrypt(k128, b"", b"hi"))
+  } catch {
+    e => Err(e)
+  }
+  assert_true(empty_iv is Err(_))
+}
