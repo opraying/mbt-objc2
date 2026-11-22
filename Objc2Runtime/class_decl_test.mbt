@@ -78,3 +78,35 @@ test "ClassDecl: invocation Block argument called later (completion handler)" {
   @Objc2Runtime.block_call_i64(stored[0], 42L)
   assert_eq(got.val, 42L)
 }
+
+///|
+test "AsyncBox::cancel_with: a cancelled wait sends -cancel, a completed one does not" {
+  let cancels : Array[String] = []
+  let op = @Objc2Runtime.ClassDecl::new("Obc2TestCancellableOp")
+    .with_methods(fn(m) { m.add_void("cancel", fn(_me) { cancels.push("cancel") }) })
+    .instance()
+    .unwrap()
+  @Objc2Runtime.run_async(() => {
+    // 1. Timeout before the completion: the operation is cancelled.
+    let slow = @Objc2Runtime.AsyncBox::new()
+    slow.cancel_with(op)
+    let r = @Objc2Runtime.with_timeout_ms(10, () => {
+      slow.wait_void()
+      1
+    })
+    assert_eq(r, None) catch { _ => abort("timeout result") }
+    assert_eq(cancels, ["cancel"]) catch { _ => abort("cancel sent") }
+    // Late completion after cancellation is harmless.
+    @Objc2Runtime.block_call_void(slow.block_void())
+    // 2. Completed in time: no -cancel.
+    let fast = @Objc2Runtime.AsyncBox::new()
+    fast.cancel_with(op)
+    @Objc2Runtime.block_call_void(fast.block_void())
+    let r2 = @Objc2Runtime.with_timeout_ms(1000, () => {
+      fast.wait_void()
+      2
+    })
+    assert_eq(r2, Some(2)) catch { _ => abort("fast result") }
+    assert_eq(cancels.length(), 1) catch { _ => abort("no extra cancel") }
+  })
+}

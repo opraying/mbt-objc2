@@ -4512,6 +4512,8 @@ struct objc2_async_box_raw {
   id obj1;
   id err;
   const void *cf0;
+  /* -cancel receiver when the awaiting coroutine is cancelled (retained). */
+  id cancel_target;
 };
 
 typedef struct {
@@ -4540,6 +4542,9 @@ static void objc2_async_box_release_raw(struct objc2_async_box_raw *raw) {
     }
     if (raw->cf0 != NULL) {
       objc2_do_cf_release(raw->cf0);
+    }
+    if (raw->cancel_target != nil) {
+      [raw->cancel_target release];
     }
     pthread_mutex_destroy(&raw->mu);
     free(raw);
@@ -4595,6 +4600,10 @@ static void objc2_async_box_complete_raw(struct objc2_async_box_raw *raw,
     return;
   }
   raw->completed = 1;
+  /* Done: nothing left to -cancel. Dropping it here also breaks the
+   * box -> operation -> completion Block -> box cycle. */
+  id cancel_target = raw->cancel_target;
+  raw->cancel_target = nil;
   raw->i0 = i0;
   raw->i1 = i1;
   raw->obj0 = obj0 != nil ? [obj0 retain] : nil;
@@ -4610,6 +4619,9 @@ static void objc2_async_box_complete_raw(struct objc2_async_box_raw *raw,
     raw->wakeup_fd = -1;
   }
   pthread_mutex_unlock(&raw->mu);
+  if (cancel_target != nil) {
+    [cancel_target release];
+  }
 }
 
 int32_t objc2_async_box_is_ready(void *box) {
@@ -6083,4 +6095,51 @@ int32_t objc2_class_attach_host(void *w, void *host) {
     cur = class_getSuperclass(cur);
   }
   return 0;
+}
+
+/* AsyncBox::cancel_with: remember the operation to -cancel if the awaiting
+ * coroutine is cancelled before the completion fires. */
+void objc2_async_box_set_cancel(void *box, void *w) {
+  struct objc2_async_box_raw *raw = objc2_async_box_unwrap(box);
+  if (raw == NULL) {
+    return;
+  }
+  id obj = w == NULL ? nil : (id)objc2_unwrap(w);
+  if (obj != nil) {
+    [obj retain];
+  }
+  pthread_mutex_lock(&raw->mu);
+  id old = raw->cancel_target;
+  /* Already completed (the API called back synchronously): keep nothing. */
+  id drop = raw->completed ? obj : nil;
+  raw->cancel_target = raw->completed ? nil : obj;
+  pthread_mutex_unlock(&raw->mu);
+  if (old != nil) {
+    [old release];
+  }
+  if (drop != nil) {
+    [drop release];
+  }
+}
+
+/* The cancel target (+1 wrapper) when the box has not completed, else NULL;
+ * clears the slot either way. */
+void *objc2_async_box_take_cancel(void *box) {
+  struct objc2_async_box_raw *raw = objc2_async_box_unwrap(box);
+  if (raw == NULL) {
+    return NULL;
+  }
+  pthread_mutex_lock(&raw->mu);
+  id t = raw->cancel_target;
+  raw->cancel_target = nil;
+  int32_t done = raw->completed;
+  pthread_mutex_unlock(&raw->mu);
+  if (t == nil) {
+    return NULL;
+  }
+  if (done) {
+    [t release];
+    return NULL;
+  }
+  return objc2_wrap(t);
 }

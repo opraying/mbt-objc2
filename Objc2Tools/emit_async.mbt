@@ -88,10 +88,9 @@ fn last_selector_piece(selector : String) -> String {
 }
 
 ///|
-fn is_completion_method(meth : MethodIr) -> Bool {
-  if encode_key(meth.return_ty.encode) != "v" {
-    return false
-  }
+/// A method whose last argument is its completion Block (by selector piece
+/// or argument name); the return type is checked by the caller.
+fn is_completion_shape(meth : MethodIr) -> Bool {
   if !(error_out_index(meth) is None) || count_id_out_args(meth) != 0 {
     return false
   }
@@ -453,7 +452,17 @@ fn emit_mbt_async_companion(
   used_meth : Map[String, Bool],
 ) -> String? {
   let meth = rec.meth
-  if !is_completion_method(meth) || rec.meth_params.length() == 0 {
+  // `void` completion methods, and ones returning the cancellable operation
+  // (`dataTaskWithURL:completionHandler:` → `NSURLSessionDataTask`).
+  let cancel_op = if encode_key(meth.return_ty.encode) == "v" {
+    None
+  } else {
+    match cancellable_return(meth, ir, names, config) {
+      Some(x) => Some(x)
+      None => return None
+    }
+  }
+  if !is_completion_shape(meth) || rec.meth_params.length() == 0 {
     return None
   }
   // The sync form returns struct out-params; the companion would drop them.
@@ -510,12 +519,93 @@ fn emit_mbt_async_companion(
     "pub async fn \{cls.name}::\{async_name}(\{join_comma(async_params)}) -> \{async_ret_ty} raise @Objc2Runtime.CocoaError {\n",
   )
   buf.write_string("  let \{box_var} = @Objc2Runtime.AsyncBox::new()\n")
-  buf.write_string(
-    "  \{cls.name}::\{rec.call_name}(\{join_comma(forward_args)})\n",
-  )
+  match cancel_op {
+    None =>
+      buf.write_string(
+        "  \{cls.name}::\{rec.call_name}(\{join_comma(forward_args)})\n",
+      )
+    Some(_) =>
+      buf.write_string(
+        "  let objc2_op = \{cls.name}::\{rec.call_name}(\{join_comma(forward_args)})\n",
+      )
+  }
   // A send that raised never schedules the Block: raise instead of waiting.
   buf.write_string("  \{box_var}.raise_if_thrown()\n")
+  match cancel_op {
+    None => ()
+    Some(starts_suspended) => {
+      buf.write_string("  match objc2_op {\n    Some(op) => {\n")
+      buf.write_string("      \{box_var}.cancel_with(op.as_object())\n")
+      if starts_suspended {
+        // Session tasks start suspended.
+        buf.write_string(
+          "      @Objc2Runtime.msg_send_void(op.as_object(), @Objc2Runtime.sel_register(b\"resume\"))\n",
+        )
+      }
+      buf.write_string("    }\n    None => ()\n  }\n")
+    }
+  }
   buf.write_string(wait_stmt)
   buf.write_string("}\n")
   Some(buf.to_string())
+}
+
+///|
+/// For a completion method returning an operation object with `-cancel`
+/// (`NSURLSessionTask`, `NSProgress`, `NSOperation`, or any class of this
+/// unit declaring `cancel`): `Some(resume)`, `resume` when it is a session
+/// task (created suspended). `None` otherwise.
+fn cancellable_return(
+  meth : MethodIr,
+  ir : HeaderIr,
+  names : Map[String, Bool],
+  config : TranslationConfig,
+) -> Bool? {
+  if encode_key(meth.return_ty.encode) != "@" {
+    return None
+  }
+  let start = match named_objc_class(meth.return_ty, "", names, config.root_class_name()) {
+    Some(c) => c
+    None => return None
+  }
+  let mut cur : String? = Some(start)
+  let mut cancel = false
+  let mut starts_suspended = false
+  let mut hops = 0
+  while hops < 32 {
+    hops = hops + 1
+    match cur {
+      None => break
+      Some(name) => {
+        match name {
+          "NSURLSessionTask" => {
+            cancel = true
+            starts_suspended = true
+            break
+          }
+          "NSProgress" | "NSOperation" => {
+            cancel = true
+            break
+          }
+          _ => ()
+        }
+        match ir.class(name) {
+          None => break
+          Some(c) => {
+            for m in c.methods {
+              if !m.class_method && m.selector == "cancel" && m.args.is_empty() {
+                cancel = true
+              }
+            }
+            cur = c.super_name
+          }
+        }
+      }
+    }
+  }
+  if cancel {
+    Some(starts_suspended)
+  } else {
+    None
+  }
 }

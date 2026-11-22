@@ -74,6 +74,12 @@ moon run examples/hello --target native
   `__objc2.missingError`). Closure forms drop `_completion_handler`:
   `ws.open_url_configuration(url, cfg, fn(app, err) { … })`, matching
   `open_url_configuration_async`.
+- Completion-handler methods have `async fn` companions (`*_async`, run them
+  under `@Objc2Runtime.run_async`). Cancelling the awaiting coroutine
+  (`with_timeout_ms`, `any_async`) stops the wait; when the method returns
+  its operation (`NSURLSession` tasks, `NSProgress`, `NSOperation`) the
+  operation is also sent `-cancel`:
+  `with_timeout_ms(5000, () => session.data_task_with_url_async(url))`.
 - Status-returning C functions (`OSStatus`, `CVReturn`, `IOReturn`,
   `kern_return_t`, `CGError`, `CGLError`) raise
   `@Objc2Runtime.StatusError` (code + platform message, e.g.

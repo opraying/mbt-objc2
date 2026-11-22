@@ -531,6 +531,47 @@ async fn AsyncBox::wait_ready(self : AsyncBox) -> Unit noraise {
   if self.is_ready() {
     return
   }
+  self.cancellable(() => self.wait_ready_pipe())
+}
+
+///|
+/// Run the wait `f`; when the awaiting coroutine is cancelled first (timeout,
+/// `any_async`, task-group failure), `-cancel` the `cancel_with` target.
+async fn AsyncBox::cancellable(
+  self : AsyncBox,
+  f : async () -> Unit noraise,
+) -> Unit noraise {
+  let finished = @async.handle_cancellation(() => f()) catch { _ => Some(()) }
+  if finished is None {
+    match adopt_object(objc2_async_box_take_cancel_ffi(self)) {
+      Some(target) => msg_send_void(target, sel_register(b"cancel"))
+      None => ()
+    }
+    // Still cancelled: this suspension point unwinds the coroutine, so the
+    // caller never sees an incomplete box as a result.
+    yield_now()
+  }
+}
+
+///|
+#borrow(box, target)
+extern "C" fn objc2_async_box_set_cancel_ffi(box : AsyncBox, target : Object) -> Unit = "objc2_async_box_set_cancel"
+
+///|
+#borrow(box)
+extern "C" fn objc2_async_box_take_cancel_ffi(box : AsyncBox) -> NullableObject = "objc2_async_box_take_cancel"
+
+///|
+/// Send `-cancel` to `target` (an `NSURLSessionTask`, `NSProgress`,
+/// `NSOperation`) if the coroutine waiting on this box is cancelled before
+/// the completion fires. Generated `*_async` companions of methods that
+/// return such an object call this.
+pub fn AsyncBox::cancel_with(self : AsyncBox, target : Object) -> Unit {
+  objc2_async_box_set_cancel_ffi(self, target)
+}
+
+///|
+async fn AsyncBox::wait_ready_pipe(self : AsyncBox) -> Unit noraise {
   let armed = try {
     let (r, w) = @pipe.pipe()
     defer {
@@ -561,12 +602,14 @@ async fn poll_until_ready(ready : () -> Bool) -> Unit noraise {
 
 ///|
 async fn AsyncBox::wait_runloop_ready(self : AsyncBox) -> Unit noraise {
-  while !self.is_ready() {
-    pump_main_run_loop_ms(2)
-    if !self.is_ready() {
-      @async.sleep(1)
+  self.cancellable(() => {
+    while !self.is_ready() {
+      pump_main_run_loop_ms(2)
+      if !self.is_ready() {
+        @async.sleep(1)
+      }
     }
-  }
+  })
 }
 
 ///|

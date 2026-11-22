@@ -300,6 +300,21 @@ Emit does not parse `@?<…>` into per-signature FuncRef types.
   `raise @Objc2Runtime.CocoaError`) raises
   `@Objc2Runtime.CocoaError::Thrown(exc)` instead of hanging. `AsyncBox::new` clears
   any stale exception from earlier.
+  Cancellation (`EMIT_SCHEMA` 124–125): `moonbitlang/core/async` cancels the
+  awaiting coroutine (`with_timeout_ms`, `any_async`, a failing task
+  group); the `wait_*` calls run under `@async.handle_cancellation`, so the
+  wait ends, the box's wake-up pipe is disarmed and a late completion is
+  ignored. Methods that *return* the operation they start (return class with
+  `-cancel` in this unit's IR, or derived from `NSURLSessionTask` /
+  `NSProgress` / `NSOperation`) also get a companion
+  (`cancellable_return`): it registers the object with
+  `AsyncBox::cancel_with` (`-cancel` on cancellation; the box drops it
+  when the completion fires, so box → task → Block → box is no cycle) and
+  resumes session tasks, which start suspended:
+  `session.data_task_with_url_async(url) -> (NSData?, NSURLResponse?)`.
+  40 such companions (3253 `pub async fn` in total). Test:
+  `Network/async_cancel_test.mbt` (local NWListener HTTP server; a timeout
+  closes the hanging request's connection).
 - Free C functions: pass-through scalar / `CFType` / `Bytes` ABIs bind
   the Apple symbol from MoonBit (`cf_retain` → `CFRetain`). Wrappers
   remain for struct flatten (with ARM64 struct packing for `> 4` doubles

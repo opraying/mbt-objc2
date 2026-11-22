@@ -53,6 +53,70 @@ test "async companion raises when the completion send throws" {
 }
 
 ///|
+test "async companion: returned operation is resumed and cancelled with the wait" {
+  let ir : HeaderIr = {
+    classes: [
+      {
+        name: "Job",
+        super_name: Some("NSObject"),
+        framework: "",
+        methods: [
+          {
+            selector: "cancel",
+            class_method: false,
+            return_ty: sem_ty("void", "v"),
+            args: [],
+          },
+        ],
+      },
+      {
+        name: "Runner",
+        super_name: Some("NSObject"),
+        framework: "",
+        methods: [
+          {
+            selector: "startWithCompletionHandler:",
+            class_method: false,
+            return_ty: sem_ty("Job *", "@"),
+            args: [
+              {
+                name: "completionHandler",
+                ty: sem_ty("void (^)(NSError *)", "@?\tv\t@\tNSError *"),
+              },
+            ],
+          },
+          {
+            // Returns a non-operation object: no companion.
+            selector: "peekWithCompletionHandler:",
+            class_method: false,
+            return_ty: sem_ty("Runner *", "@"),
+            args: [
+              {
+                name: "completionHandler",
+                ty: sem_ty("void (^)(NSError *)", "@?\tv\t@\tNSError *"),
+              },
+            ],
+          },
+        ],
+      },
+    ],
+    functions: [],
+    constants: [],
+    docs: Map([]),
+  }
+  let out = emit(ir, "runner.generated.m").unwrap()
+  inspect(
+    out.mbt.contains(
+      "  let objc2_op = Runner::start_with_completion_handler_raw(self, objc2_box.block_error())\n  objc2_box.raise_if_thrown()\n  match objc2_op {\n    Some(op) => {\n      objc2_box.cancel_with(op.as_object())\n    }\n    None => ()\n  }\n  objc2_box.wait_error()",
+    ),
+    content="true",
+  )
+  // Only session tasks start suspended.
+  inspect(out.mbt.contains("sel_register(b\"resume\")"), content="false")
+  inspect(out.mbt.contains("fn Runner::peek_async"), content="false")
+}
+
+///|
 test "BOOL + NSError ** long-tail: return value decides, slot only on failure" {
   let err_ty = sem_ty("NSError **", "^@")
   let ir : HeaderIr = {
