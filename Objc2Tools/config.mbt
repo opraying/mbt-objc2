@@ -99,17 +99,20 @@ pub fn PlatformTarget::clang_target(
   arch : String,
 ) -> String {
   let a = if arch.is_empty() { "arm64" } else { arch }
+  // Deployment floor (`scripts/min-os.env`): clang's availability answers
+  // and the PCH match what `scripts/apple-cc/cc` compiles for.
+  let f = min_os().map(version_text)
   match self {
-    MacOS => "\{a}-apple-macos11.0"
-    IOS => "arm64-apple-ios17.0"
-    IOSSim => "\{a}-apple-ios17.0-simulator"
-    VisionOS => "arm64-apple-xros2.0"
-    VisionOSSim => "\{a}-apple-xros2.0-simulator"
-    TvOS => "arm64-apple-tvos17.0"
-    TvOSSim => "\{a}-apple-tvos17.0-simulator"
-    WatchOS => "arm64_32-apple-watchos10.0"
-    WatchOSSim => "\{a}-apple-watchos10.0-simulator"
-    MacCatalyst => "\{a}-apple-ios17.0-macabi"
+    MacOS => "\{a}-apple-macos\{f[0]}"
+    IOS => "arm64-apple-ios\{f[1]}"
+    IOSSim => "\{a}-apple-ios\{f[1]}-simulator"
+    VisionOS => "arm64-apple-xros\{f[4]}"
+    VisionOSSim => "\{a}-apple-xros\{f[4]}-simulator"
+    TvOS => "arm64-apple-tvos\{f[2]}"
+    TvOSSim => "\{a}-apple-tvos\{f[2]}-simulator"
+    WatchOS => "arm64_32-apple-watchos\{f[3]}"
+    WatchOSSim => "\{a}-apple-watchos\{f[3]}-simulator"
+    MacCatalyst => "\{a}-apple-ios\{f[5]}-macabi"
   }
 }
 

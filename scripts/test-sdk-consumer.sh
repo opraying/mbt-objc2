@@ -93,12 +93,19 @@ du -sh "${WORK}/${SDK}" "${WORK}/${SDK}/generated"
 echo "==> moon run via workspace"
 (
   cd "${DEMO}"
-  moon run . --target native
+  # The SDK's deployment floor (scripts/min-os.env), as an app would set it.
+  # shellcheck source=min-os.env
+  source "${WORK}/${SDK}/scripts/min-os.env"
+  MACOSX_DEPLOYMENT_TARGET="${OBJC2_MIN_MACOS}" moon run . --target native
 )
 
 BIN="$(find "${WORK}/_build" -type f -name 'hello-app.exe' ! -path '*.dSYM/*' | head -1 || true)"
 if [[ -n "${BIN}" ]]; then
   echo "==> linked frameworks"
   otool -L "${BIN}" | rg -i 'Foundation|CoreFoundation|objc|AppKit|UIKit' || true
+  minos="$(otool -l "${BIN}" | awk '/LC_BUILD_VERSION/{f=1} f&&/minos/{print $2; exit}')"
+  floor="$(source "${WORK}/${SDK}/scripts/min-os.env"; echo "${OBJC2_MIN_MACOS}")"
+  echo "==> minos ${minos} (SDK floor ${floor})"
+  [[ "${minos}" == "${floor}" ]] || { echo "error: app minos ${minos} != SDK floor ${floor}" >&2; exit 1; }
 fi
 echo "==> test-sdk-consumer: ok"

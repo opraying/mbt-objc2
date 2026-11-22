@@ -4078,6 +4078,113 @@ int32_t objc2_target_os(void) {
 #endif
 }
 
+/* --- Deployment-floor guards (`require_os`, scripts/min-os.env) --- */
+
+/* Running OS version packed major*10000 + minor*100 + patch, read once.
+ * Mac Catalyst reports the iOS-equivalent version (macOS 14 = iOS 17; the
+ * numbering is shared from 26 on), matching `maccatalyst(...)` /
+ * `ios(...)` availability. */
+static int32_t objc2_os_version_cache = 0;
+
+int32_t objc2_os_version(void) {
+  int32_t v = __atomic_load_n(&objc2_os_version_cache, __ATOMIC_RELAXED);
+  if (v != 0) {
+    return v;
+  }
+  @autoreleasepool {
+    NSOperatingSystemVersion ov =
+        [[NSProcessInfo processInfo] operatingSystemVersion];
+    long major = (long)ov.majorVersion;
+#if TARGET_OS_MACCATALYST
+    if (major >= 11 && major < 26) {
+      major += 3;
+    }
+#endif
+    v = (int32_t)(major * 10000 + (long)ov.minorVersion * 100 +
+                  (long)ov.patchVersion);
+  }
+  __atomic_store_n(&objc2_os_version_cache, v, __ATOMIC_RELAXED);
+  return v;
+}
+
+/* 0 when the running OS meets this platform's requirement (one of the six
+ * packed versions, 0 = none), otherwise the required version. The platform
+ * is a compile-time constant, so this is a select plus one cached compare. */
+int32_t objc2_os_below(int32_t macos, int32_t ios, int32_t tvos,
+                       int32_t watchos, int32_t visionos, int32_t catalyst) {
+  int32_t need;
+#if TARGET_OS_MACCATALYST
+  need = catalyst;
+  (void)macos, (void)ios, (void)tvos, (void)watchos, (void)visionos;
+#elif TARGET_OS_OSX
+  need = macos;
+  (void)ios, (void)tvos, (void)watchos, (void)visionos, (void)catalyst;
+#elif TARGET_OS_VISION
+  need = visionos;
+  (void)macos, (void)ios, (void)tvos, (void)watchos, (void)catalyst;
+#elif TARGET_OS_WATCH
+  need = watchos;
+  (void)macos, (void)ios, (void)tvos, (void)visionos, (void)catalyst;
+#elif TARGET_OS_TV
+  need = tvos;
+  (void)macos, (void)ios, (void)watchos, (void)visionos, (void)catalyst;
+#else
+  need = ios;
+  (void)macos, (void)tvos, (void)watchos, (void)visionos, (void)catalyst;
+#endif
+  if (need == 0) {
+    return 0;
+  }
+  return objc2_os_version() >= need ? 0 : need;
+}
+
+/* +1 NSError (NSCocoaErrorDomain, NSFeatureUnsupportedError): "<api>
+ * requires macOS 15.0, running 14.5". `api` is a MoonBit String. */
+void *objc2_os_unavailable_error(void *api, int32_t need) {
+  moonbit_string_t s = (moonbit_string_t)api;
+  int32_t len = s != NULL ? (int32_t)Moonbit_array_length(s) : 0;
+  int32_t have = objc2_os_version();
+#if TARGET_OS_MACCATALYST
+  const char *os = "Mac Catalyst";
+#elif TARGET_OS_OSX
+  const char *os = "macOS";
+#elif TARGET_OS_VISION
+  const char *os = "visionOS";
+#elif TARGET_OS_WATCH
+  const char *os = "watchOS";
+#elif TARGET_OS_TV
+  const char *os = "tvOS";
+#else
+  const char *os = "iOS";
+#endif
+  @autoreleasepool {
+    NSString *name = [[[NSString alloc] initWithCharacters:(const unichar *)s
+                                                    length:(NSUInteger)len]
+        autorelease];
+    NSString *msg = [NSString
+        stringWithFormat:@"%@ requires %s %d.%d, running %d.%d.%d", name, os,
+                         need / 10000, need / 100 % 100, have / 10000,
+                         have / 100 % 100, have % 100];
+    NSError *err = [NSError
+        errorWithDomain:NSCocoaErrorDomain
+                   code:NSFeatureUnsupportedError
+               userInfo:@{NSLocalizedDescriptionKey : msg}];
+    return objc2_wrap([err retain]);
+  }
+}
+
+/* +1 NSError (NSPOSIXErrorDomain, ETIMEDOUT) for `with_timeout`. */
+void *objc2_timeout_nserror(int32_t ms) {
+  @autoreleasepool {
+    NSString *msg = [NSString stringWithFormat:@"Timed out after %d ms", ms];
+    NSError *err =
+        [NSError errorWithDomain:NSPOSIXErrorDomain
+                            code:ETIMEDOUT
+                        userInfo:@{NSLocalizedDescriptionKey : msg}];
+    return objc2_wrap([err retain]);
+  }
+}
+
 int32_t objc2_target_simulator(void) {
 #if TARGET_OS_SIMULATOR
   return 1;
@@ -5231,6 +5338,12 @@ struct objc2_async_stream_raw {
   int32_t wakeup_fd;
   struct objc2_stream_node *head;
   struct objc2_stream_node *tail;
+  /* Bound: 0 = unbounded. When full, drop the oldest buffered event (or,
+   * with drop_newest, the incoming one); `dropped` counts both. */
+  int32_t capacity;
+  int32_t drop_newest;
+  int32_t count;
+  int64_t dropped;
 };
 
 typedef struct {
@@ -5291,7 +5404,13 @@ static struct objc2_async_stream_raw *objc2_async_stream_unwrap(void *stream) {
   return ((objc2_async_stream_ext_t *)stream)->raw;
 }
 
+void *objc2_async_stream_new_bounded(int32_t capacity, int32_t drop_newest);
+
 void *objc2_async_stream_new(void) {
+  return objc2_async_stream_new_bounded(0, 0);
+}
+
+void *objc2_async_stream_new_bounded(int32_t capacity, int32_t drop_newest) {
   OBJC2_GIL_HOLD_SCOPE;
   objc2_maybe_drain_deferred();
   struct objc2_async_stream_raw *raw =
@@ -5302,6 +5421,8 @@ void *objc2_async_stream_new(void) {
   pthread_mutex_init(&raw->mu, NULL);
   atomic_init(&raw->refs, 1);
   raw->wakeup_fd = -1;
+  raw->capacity = capacity > 0 ? capacity : 0;
+  raw->drop_newest = drop_newest != 0;
   objc2_async_stream_ext_t *ext =
       (objc2_async_stream_ext_t *)moonbit_make_external_object(
           objc2_async_stream_finalize, sizeof(void *));
@@ -5332,10 +5453,26 @@ static void objc2_async_stream_push_raw(struct objc2_async_stream_raw *raw,
     pthread_mutex_unlock(&raw->mu);
     return;
   }
+  struct objc2_stream_node *evicted = NULL;
+  if (raw->capacity > 0 && raw->count >= raw->capacity) {
+    raw->dropped++;
+    if (raw->drop_newest || raw->head == NULL) {
+      pthread_mutex_unlock(&raw->mu);
+      return;
+    }
+    evicted = raw->head;
+    raw->head = evicted->next;
+    if (raw->head == NULL) {
+      raw->tail = NULL;
+    }
+    raw->count--;
+  }
   struct objc2_stream_node *node =
       (struct objc2_stream_node *)calloc(1, sizeof(*node));
   if (node == NULL) {
+    raw->dropped++;
     pthread_mutex_unlock(&raw->mu);
+    objc2_stream_free_node(evicted);
     return;
   }
   node->i0 = i0;
@@ -5350,8 +5487,35 @@ static void objc2_async_stream_push_raw(struct objc2_async_stream_raw *raw,
     raw->head = node;
     raw->tail = node;
   }
+  raw->count++;
   objc2_async_stream_notify_locked(raw);
   pthread_mutex_unlock(&raw->mu);
+  /* Release outside the lock: -dealloc of an evicted object may run code. */
+  objc2_stream_free_node(evicted);
+}
+
+/* Buffered (not yet popped) events. */
+int32_t objc2_async_stream_pending(void *stream) {
+  struct objc2_async_stream_raw *raw = objc2_async_stream_unwrap(stream);
+  if (raw == NULL) {
+    return 0;
+  }
+  pthread_mutex_lock(&raw->mu);
+  int32_t n = raw->count;
+  pthread_mutex_unlock(&raw->mu);
+  return n;
+}
+
+/* Events lost to the capacity bound (or allocation failure). */
+int64_t objc2_async_stream_dropped(void *stream) {
+  struct objc2_async_stream_raw *raw = objc2_async_stream_unwrap(stream);
+  if (raw == NULL) {
+    return 0;
+  }
+  pthread_mutex_lock(&raw->mu);
+  int64_t n = raw->dropped;
+  pthread_mutex_unlock(&raw->mu);
+  return n;
 }
 
 static void objc2_async_stream_close_raw(struct objc2_async_stream_raw *raw) {
@@ -5442,6 +5606,7 @@ int32_t objc2_async_stream_try_pop(void *stream) {
     if (raw->head == NULL) {
       raw->tail = NULL;
     }
+    raw->count--;
     pthread_mutex_unlock(&raw->mu);
     objc2_tls_stream_i0 = node->i0;
     objc2_tls_stream_i1 = node->i1;

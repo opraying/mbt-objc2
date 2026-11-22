@@ -16,56 +16,60 @@ SHIMS_DIR="${REPO_ROOT}/scripts/ios-shims"
 TARGET="${OBJC2_TARGET:-${OBJC2_CC_TARGET:-macos}}"
 HOST_ARCH="${OBJC2_CC_ARCH:-$(uname -m)}"
 
+# Deployment floor per platform: scripts/min-os.env (env vars override).
+# shellcheck source=../min-os.env
+source "${REPO_ROOT}/scripts/min-os.env"
+
 EXTRA_FLAGS=()
 IS_CATALYST=0
 case "${TARGET}" in
   macos|macosx)
     SDK_NAME="macosx"
-    TRIPLE="${HOST_ARCH}-apple-macos11.0"
+    TRIPLE="${HOST_ARCH}-apple-macos${OBJC2_MIN_MACOS}"
     ;;
   ios|iphoneos)
     SDK_NAME="iphoneos"
-    TRIPLE="arm64-apple-ios17.0"
+    TRIPLE="arm64-apple-ios${OBJC2_MIN_IOS}"
     EXTRA_FLAGS+=("-isystem" "${SHIMS_DIR}")
     ;;
   ios-sim|iphonesimulator|ios-simulator)
     SDK_NAME="iphonesimulator"
-    TRIPLE="${HOST_ARCH}-apple-ios17.0-simulator"
+    TRIPLE="${HOST_ARCH}-apple-ios${OBJC2_MIN_IOS}-simulator"
     EXTRA_FLAGS+=("-isystem" "${SHIMS_DIR}")
     ;;
   visionos|xros)
     SDK_NAME="xros"
-    TRIPLE="arm64-apple-xros2.0"
+    TRIPLE="arm64-apple-xros${OBJC2_MIN_VISIONOS}"
     EXTRA_FLAGS+=("-isystem" "${SHIMS_DIR}")
     ;;
   visionos-sim|xrsimulator|visionos-simulator)
     SDK_NAME="xrsimulator"
-    TRIPLE="${HOST_ARCH}-apple-xros2.0-simulator"
+    TRIPLE="${HOST_ARCH}-apple-xros${OBJC2_MIN_VISIONOS}-simulator"
     EXTRA_FLAGS+=("-isystem" "${SHIMS_DIR}")
     ;;
   tvos|appletvos)
     SDK_NAME="appletvos"
-    TRIPLE="arm64-apple-tvos17.0"
+    TRIPLE="arm64-apple-tvos${OBJC2_MIN_TVOS}"
     EXTRA_FLAGS+=("-isystem" "${SHIMS_DIR}")
     ;;
   tvos-sim|appletvsimulator|tvos-simulator)
     SDK_NAME="appletvsimulator"
-    TRIPLE="${HOST_ARCH}-apple-tvos17.0-simulator"
+    TRIPLE="${HOST_ARCH}-apple-tvos${OBJC2_MIN_TVOS}-simulator"
     EXTRA_FLAGS+=("-isystem" "${SHIMS_DIR}")
     ;;
   watchos)
     SDK_NAME="watchos"
-    TRIPLE="arm64_32-apple-watchos10.0"
+    TRIPLE="arm64_32-apple-watchos${OBJC2_MIN_WATCHOS}"
     EXTRA_FLAGS+=("-isystem" "${SHIMS_DIR}")
     ;;
   watchos-sim|watchsimulator|watchos-simulator)
     SDK_NAME="watchsimulator"
-    TRIPLE="${HOST_ARCH}-apple-watchos10.0-simulator"
+    TRIPLE="${HOST_ARCH}-apple-watchos${OBJC2_MIN_WATCHOS}-simulator"
     EXTRA_FLAGS+=("-isystem" "${SHIMS_DIR}")
     ;;
   maccatalyst|catalyst|macabi)
     SDK_NAME="macosx"
-    TRIPLE="${HOST_ARCH}-apple-ios17.0-macabi"
+    TRIPLE="${HOST_ARCH}-apple-ios${OBJC2_MIN_MACCATALYST}-macabi"
     IS_CATALYST=1
     # macOS SDK headers (sys/vnode.h, sys/random.h) exist; only spawn.h needs a shim.
     EXTRA_FLAGS+=("-isystem" "${REPO_ROOT}/scripts/catalyst-shims")

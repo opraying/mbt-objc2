@@ -362,13 +362,24 @@ pub fn HeaderIr::emit_with_config(
     let doc_cls = doc_names[cls_index]
     let impl_pending : Array[(MethodIr, String)] = []
     for meth in cls.methods {
-      let meth_doc = method_docs_and_link(
-        config.doc_links,
+      let meth_req = avail_req(
         self.docs,
-        doc_supers,
-        doc_cls,
-        meth.class_method,
-        meth.selector,
+        doc_key_method(doc_cls, meth.class_method, meth.selector),
+        None,
+      )
+      let meth_doc = join_doc(
+        method_docs_and_link(
+          config.doc_links,
+          self.docs,
+          doc_supers,
+          doc_cls,
+          meth.class_method,
+          meth.selector,
+        ),
+        match meth_req {
+          Some(r) => r.doc()
+          None => None
+        },
       )
       let cls_suffix = meth.class_method &&
         has_instance_selector(cls.methods, meth.selector)
@@ -392,7 +403,7 @@ pub fn HeaderIr::emit_with_config(
           match emit_mbt_struct_tramp(cls.name, meth, meth_name, sp, used_meth) {
             Some(ms) => {
               nmethods = nmethods + 1
-              chunks.push(with_doc(ms, meth_doc))
+              chunks.push(with_doc(guard_chunk(ms, meth_req), meth_doc))
               continue
             }
             None => ()
@@ -421,7 +432,10 @@ pub fn HeaderIr::emit_with_config(
                   if is_scalar_ptr_encode(meth.return_ty.encode) {
                     need_ptr = true
                   }
-                  let ms = rewrite_generic_args(ms, meth.args, send_params, config, names)
+                  let ms = guard_chunk(
+                    rewrite_generic_args(ms, meth.args, send_params, config, names),
+                    meth_req,
+                  )
                   let call_name = push_method_block_forms(
                     chunks, ms, meth_doc, meth, meth_name, names, config, used_meth,
                   )
@@ -515,7 +529,10 @@ pub fn HeaderIr::emit_with_config(
                 if is_scalar_ptr_encode(meth.return_ty.encode) {
                   need_ptr = true
                 }
-                let ms = rewrite_generic_args(ms, meth.args, fn_params, config, names)
+                let ms = guard_chunk(
+                  rewrite_generic_args(ms, meth.args, fn_params, config, names),
+                  meth_req,
+                )
                 let call_name = push_method_block_forms(
                   chunks, ms, meth_doc, meth, meth_name, names, config, used_meth,
                 )
@@ -538,20 +555,32 @@ pub fn HeaderIr::emit_with_config(
       for rec in sync_recs {
         match emit_mbt_async_companion(cls, rec, self, names, config, used_meth) {
           None => ()
-          Some(async_ms) =>
+          Some(async_ms) => {
+            let req = avail_req(
+              self.docs,
+              doc_key_method(doc_cls, rec.meth.class_method, rec.meth.selector),
+              None,
+            )
             chunks.push(
               with_doc(
-                async_ms,
-                method_docs_and_link(
-                  config.doc_links,
-                  self.docs,
-                  doc_supers,
-                  doc_cls,
-                  rec.meth.class_method,
-                  rec.meth.selector,
+                guard_chunk(async_ms, req),
+                join_doc(
+                  method_docs_and_link(
+                    config.doc_links,
+                    self.docs,
+                    doc_supers,
+                    doc_cls,
+                    rec.meth.class_method,
+                    rec.meth.selector,
+                  ),
+                  match req {
+                    Some(r) => r.doc()
+                    None => None
+                  },
                 ),
               ),
             )
+          }
         }
       }
       if cls_index >= first_cat {
@@ -626,7 +655,10 @@ pub fn HeaderIr::emit_with_config(
             typed_used_meth[cls_i],
             conforms,
           ),
-          docs_and_link(config.doc_links, self.docs, doc_key_class(cls.name)),
+          join_doc(
+            docs_and_link(config.doc_links, self.docs, doc_key_class(cls.name)),
+            class_avail_doc(self.docs, cls.name),
+          ),
         ),
       )
       cls_i = cls_i + 1
@@ -728,7 +760,7 @@ pub fn HeaderIr::emit_with_config(
                 c_fns.push(skip_comment(f.name, "", e))
               }
               Ok(ms) =>
-                for ch in apply_error_model(fn_block_forms(rewrite_generic_fn(ms, f, config, emitted_names), docs_and_link(config.doc_links, self.docs, doc_key_fn(f.name)), f, emitted_names, config, taken_fn), f, taken_fn) {
+                for ch in guard_status_forms(apply_error_model(fn_block_forms(rewrite_generic_fn(ms, f, config, emitted_names), fn_avail_doc(config.doc_links, self.docs, f), f, emitted_names, config, taken_fn), f, taken_fn).map(fn(c) { guard_chunk(c, fn_avail_req(self.docs, f)) }), fn_avail_req(self.docs, f)) {
                   mbt_fns.push(ch)
                 }
             }
@@ -760,7 +792,7 @@ pub fn HeaderIr::emit_with_config(
                 match emit_mbt_free_fn(f, config, taken_fn, emitted_names, cf_opaques) {
                   Err(e) => skips.push("\{f.name}: \{e}")
                   Ok(ms) =>
-                    for ch in apply_error_model(fn_block_forms(rewrite_generic_fn(ms, f, config, emitted_names), docs_and_link(config.doc_links, self.docs, doc_key_fn(f.name)), f, emitted_names, config, taken_fn), f, taken_fn) {
+                    for ch in guard_status_forms(apply_error_model(fn_block_forms(rewrite_generic_fn(ms, f, config, emitted_names), fn_avail_doc(config.doc_links, self.docs, f), f, emitted_names, config, taken_fn), f, taken_fn).map(fn(c) { guard_chunk(c, fn_avail_req(self.docs, f)) }), fn_avail_req(self.docs, f)) {
                       mbt_fns.push(ch)
                     }
                 }

@@ -391,6 +391,12 @@ fn with_doc(chunk : String, text : String?) -> String {
 fn docs_from_object(obj : Map[String, Json]) -> Map[String, String] {
   let docs : Map[String, String] = Map([])
   fn note(key : String, o : Map[String, Json]) -> Unit {
+    if o.get("avail") is Some(String(av)) && !av.is_empty() {
+      let k = avail_doc_key(key)
+      if !docs.contains(k) {
+        docs.set(k, av)
+      }
+    }
     match o.get("doc") {
       Some(String(raw)) => {
         let t = clean_doc_text(raw)
@@ -446,8 +452,12 @@ fn merge_docs(a : Map[String, String], b : Map[String, String]) -> Map[String, S
     out.set(k, v)
   }
   for k, v in b {
-    if !out.contains(k) {
-      out.set(k, v)
+    match out.get(k) {
+      None => out.set(k, v)
+      Some(old) =>
+        if k.has_prefix("avail:") {
+          out.set(k, merge_avail(old, v))
+        }
     }
   }
   out

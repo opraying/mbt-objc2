@@ -3333,6 +3333,65 @@ pub fn target_simulator() -> Bool {
 }
 
 ///|
+extern "C" fn objc2_os_version() -> Int = "objc2_os_version"
+
+///|
+extern "C" fn objc2_os_below(
+  macos : Int,
+  ios : Int,
+  tvos : Int,
+  watchos : Int,
+  visionos : Int,
+  maccatalyst : Int,
+) -> Int = "objc2_os_below"
+
+///|
+#borrow(api)
+extern "C" fn objc2_os_unavailable_error(api : String, need : Int) -> NullableObject = "objc2_os_unavailable_error"
+
+///|
+/// The running OS version packed as `major * 10000 + minor * 100 + patch`
+/// (`150401` is 15.4.1), read once. Mac Catalyst reports the
+/// iOS-equivalent version (macOS 14 runs Mac Catalyst 17).
+pub fn os_version() -> Int {
+  objc2_os_version()
+}
+
+///|
+/// Deployment-floor guard emitted as the first statement of every binding
+/// introduced above the minimum OS (`scripts/min-os.env`). Each argument
+/// is that platform's required version packed like `os_version` (0: the
+/// floor already has it); only the compiled platform's is read. Below it,
+/// raises `CocoaError::Failed` with `NSCocoaErrorDomain` /
+/// `NSFeatureUnsupportedError` (3328) and the message
+/// `"<api> requires macOS 15.0, running 14.5.0"` instead of the
+/// unrecognized-selector exception or missing-symbol crash the call would
+/// hit. Cost: one C call (a select and a cached compare).
+pub fn require_os(
+  api : String,
+  macos : Int,
+  ios : Int,
+  tvos : Int,
+  watchos : Int,
+  visionos : Int,
+  maccatalyst : Int,
+) -> Unit raise CocoaError {
+  let need = objc2_os_below(macos, ios, tvos, watchos, visionos, maccatalyst)
+  if need != 0 {
+    raise Failed(adopt_nserror(objc2_os_unavailable_error(api, need)).unwrap())
+  }
+}
+
+///|
+/// `true` for the error `require_os` raises (an API newer than the
+/// running OS): `NSCocoaErrorDomain` / `NSFeatureUnsupportedError`.
+pub fn CocoaError::is_unavailable(self : CocoaError) -> Bool {
+  self is Failed(_) &&
+  self.code() == 3328L &&
+  self.domain() == "NSCocoaErrorDomain"
+}
+
+///|
 #borrow(cf, type_id_fn)
 extern "C" fn objc2_ffi_cf_is_type(cf : CFType, type_id_fn : Bytes) -> Bool = "objc2_cf_is_type"
 

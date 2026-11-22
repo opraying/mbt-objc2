@@ -25,15 +25,18 @@ for pkg in sorted(glob.glob('*/moon.pkg')):
 PY
 )
 
+# shellcheck source=min-os.env
+source scripts/min-os.env
+
 fail=0
 for t in "${targets[@]}"; do
   case "$t" in
-    macos) sdk=macosx; triple=arm64-apple-macos13.0 ;;
-    ios-sim) sdk=iphonesimulator; triple=arm64-apple-ios16.0-simulator ;;
-    tvos-sim) sdk=appletvsimulator; triple=arm64-apple-tvos17.0-simulator ;;
-    visionos-sim) sdk=xrsimulator; triple=arm64-apple-xros2.0-simulator ;;
-    watchos-sim) sdk=watchsimulator; triple=arm64-apple-watchos10.0-simulator ;;
-    maccatalyst) sdk=macosx; triple=arm64-apple-ios17.0-macabi ;;
+    macos) sdk=macosx; triple=arm64-apple-macos${OBJC2_MIN_MACOS} ;;
+    ios-sim) sdk=iphonesimulator; triple=arm64-apple-ios${OBJC2_MIN_IOS}-simulator ;;
+    tvos-sim) sdk=appletvsimulator; triple=arm64-apple-tvos${OBJC2_MIN_TVOS}-simulator ;;
+    visionos-sim) sdk=xrsimulator; triple=arm64-apple-xros${OBJC2_MIN_VISIONOS}-simulator ;;
+    watchos-sim) sdk=watchsimulator; triple=arm64-apple-watchos${OBJC2_MIN_WATCHOS}-simulator ;;
+    maccatalyst) sdk=macosx; triple=arm64-apple-ios${OBJC2_MIN_MACCATALYST}-macabi ;;
     *) echo "unknown target $t" >&2; exit 2 ;;
   esac
   sysroot="$(xcrun --sdk "$sdk" --show-sdk-path)"

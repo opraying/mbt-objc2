@@ -1207,6 +1207,50 @@ return type:
   separate `_status` raw form), 144 `CFErrorRef` raisers.
 - Test: `error_model_wbtest.mbt`. `EMIT_SCHEMA` `92`.
 
+### Availability and the deployment floor (`availability.mbt`, `EMIT_SCHEMA` 129–131, IR `hir26`)
+
+One floor per platform lives in `scripts/min-os.env` (macOS 14, iOS 17,
+tvOS 17, watchOS 10, visionOS 1.0, Mac Catalyst 17; `OBJC2_MIN_*` env vars
+override). It drives the libclang parse triple (`Target::clang_target`), the
+`apple-cc` wrapper and `check-stubs.sh` triples, `MACOSX_DEPLOYMENT_TARGET`
+for host builds (`objc2-build.sh`), and the emit stamps (`minos=…`).
+
+- `clang_ir.c` records `clang_getCursorPlatformAvailability` per
+  function / method / property / constant (`"avail":"macos=150000,0,0;…"`,
+  intro, deprecated, unavailable packed as `major*10000+minor*100+patch`).
+  A category's attribute is merged into its members; an interface or
+  protocol's is **not** (members need an instance; class sends to a missing
+  class go to nil). `docs_from_object` stores it as `avail:<doc key>`,
+  `merge_docs` merges it across slices.
+- tvOS / watchOS / visionOS / Catalyst are inferred from `ios(…)` when the
+  header names only iOS (nix libclang 21 does not infer them): tvOS = iOS,
+  watchOS = iOS − 7, visionOS 1.x for iOS ≤ 17, 2.x for 18.x, same number
+  from 26.
+- A member introduced above the floor on any platform gets a
+  `/// Since macOS 15.0, iOS 18.0 (minimum …)` doc line, `raise
+  @Objc2Runtime.CocoaError`, and a first statement
+  `@Objc2Runtime.require_os("Type::name", mac, ios, tv, watch, vision,
+  catalyst)`: `objc2_os_below` picks the running platform at compile
+  time and compares with a cached `NSProcessInfo` version (~3 ns). On an
+  older OS it raises `CocoaError::Failed` (`NSFeatureUnsupportedError`,
+  `is_unavailable()`, "X requires macOS 15.0, running 14.6.1").
+  Direct `pub extern` stub bindings become a guarded `pub fn` over a
+  private extern (`guard_extern`). Guarded C functions are forced into
+  `weak_fns` (dlsym through `objc2_weak_symbol`, never a hard reference).
+  The `null_result` / `_error` rename passes skip functions that raise only
+  because of the guard (`guard_only_raise`). Guarded status functions
+  raise both (`guard_status_forms`: plain `raise`).
+- A class introduced above the floor gets a doc line only (its
+  `static_class()` is `None` on older systems).
+- Deprecated on every platform at or below the floor: a `/// Deprecated: …`
+  doc line only (no `#deprecated`: generated internal callers would trip
+  `--deny-warn`).
+- Lowering a floor needs `generate -j 8` (the stamps include it); raising it
+  is safe. `scripts/check-min-os.sh` (in `ci.sh --apple`) checks
+  hand-written stubs with `-Werror=unguarded-availability(-new)` at each
+  floor triple, that every `Since …` member reaches a `require_os`, and
+  that `examples/hello` carries `minos` = the macOS floor.
+
 ## Remaining skips
 
 After generate (macOS + simulator union) twelve `/* skip */` comments are

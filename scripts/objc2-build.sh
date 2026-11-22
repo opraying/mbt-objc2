@@ -162,12 +162,38 @@ esac
 
 # One environment for every moon invocation below.
 export OBJC2_TARGET="${TARGET}"
+# Deployment floor (scripts/min-os.env). Host macOS builds use the default
+# cc, so the floor goes in through MACOSX_DEPLOYMENT_TARGET (compile + link);
+# other slices get it from scripts/apple-cc/cc's -target triple.
+# shellcheck source=min-os.env
+source "${REPO_ROOT}/scripts/min-os.env"
+export OBJC2_MIN_MACOS OBJC2_MIN_IOS OBJC2_MIN_TVOS OBJC2_MIN_WATCHOS OBJC2_MIN_VISIONOS OBJC2_MIN_MACCATALYST
+if [[ "${TARGET}" == "macos" ]]; then
+  export MACOSX_DEPLOYMENT_TARGET="${OBJC2_MIN_MACOS}"
+fi
 TARGET_DIR_ARGS=()
 if [[ "${TARGET}" != "macos" ]]; then
   export MOON_CC="${REPO_ROOT}/scripts/apple-cc/cc"
   TARGET_DIR_ARGS=(--target-dir "_build/${TARGET}")
 fi
 TARGET_DIR="_build/${TARGET}"
+
+# moon does not fingerprint MACOSX_DEPLOYMENT_TARGET or MOON_CC's -target
+# triple: after a floor change (scripts/min-os.env) drop this slice's C
+# objects / archives once so they are rebuilt at the new floor (MoonBit
+# outputs are kept). The stamp is the floor line set.
+refresh_min_os_objects() {
+  local dir="_build"
+  [[ "${TARGET}" != "macos" ]] && dir="${TARGET_DIR}"
+  local stamp="${dir}/.objc2-min-os"
+  local want="${OBJC2_MIN_MACOS} ${OBJC2_MIN_IOS} ${OBJC2_MIN_TVOS} ${OBJC2_MIN_WATCHOS} ${OBJC2_MIN_VISIONOS} ${OBJC2_MIN_MACCATALYST}"
+  if [[ -d "${dir}/native" && "$(cat "${stamp}" 2>/dev/null || true)" != "${want}" ]]; then
+    echo "==> deployment floor changed (${want}): rebuilding C objects in ${dir}/native"
+    find "${dir}/native" \( -name '*.o' -o -name '*.a' \) -delete 2>/dev/null || true
+  fi
+  mkdir -p "${dir}"
+  printf '%s\n' "${want}" >"${stamp}"
+}
 
 run_generate() {
   local jobs="${JOBS}"
@@ -345,6 +371,9 @@ case "${CMD}" in
     ;;
   env)
     echo "export OBJC2_TARGET=${TARGET}"
+    if [[ "${TARGET}" == "macos" ]]; then
+      echo "export MACOSX_DEPLOYMENT_TARGET=${MACOSX_DEPLOYMENT_TARGET}"
+    fi
     if [[ -n "${MOON_CC:-}" && "${TARGET}" != "macos" ]]; then
       echo "export MOON_CC=${MOON_CC}"
     else
@@ -357,6 +386,7 @@ case "${CMD}" in
       usage >&2
       exit 1
     fi
+    refresh_min_os_objects
     for pkg in "${PKGS[@]}"; do
       moon build "${pkg}" --target native ${TARGET_DIR_ARGS[@]+"${TARGET_DIR_ARGS[@]}"}
     done
@@ -367,12 +397,14 @@ case "${CMD}" in
       usage >&2
       exit 1
     fi
+    refresh_min_os_objects
     moon run "${PKGS[0]}" --target native ${TARGET_DIR_ARGS[@]+"${TARGET_DIR_ARGS[@]}"}
     ;;
   check)
     run_check "${PKGS[@]}"
     ;;
   test)
+    refresh_min_os_objects
     run_test "${PKGS[@]}"
     ;;
   publish-check)

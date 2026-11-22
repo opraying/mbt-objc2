@@ -4,11 +4,12 @@
 #   1. ./scripts/check-tree.sh
 #   2. ./scripts/objc2-build.sh test (host unit tests)
 #   3. ./scripts/objc2-build.sh check --target macos (ONE moon process)
-#   4. moon run examples/hello --target native
+#   4. examples/hello (objc2-build.sh run: built at the deployment floor)
 #
 # Opt-in Apple extras:
-#   --apple     native stubs compile, tier-1/2 macOS tests, Mac Catalyst tests,
-#               tvOS/visionOS Simulator link, and iOS/tvOS/watchOS Simulator runs
+#   --apple     native stubs compile, min-OS check, tier-1/2 macOS tests, Mac
+#               Catalyst tests, tvOS/visionOS Simulator link, and iOS/tvOS/
+#               watchOS/visionOS Simulator runs
 #   --no-sim    skip booted Simulator runs when --apple is enabled
 #   --sanitize  run ASan + TSan (./scripts/sanitize.sh)
 #   --all       enable both --apple and --sanitize
@@ -26,7 +27,7 @@ for arg in "$@"; do
     --all) RUN_APPLE=1; RUN_SANITIZE=1 ;;
     --no-sim) NO_SIM=1 ;;
     -h|--help)
-      sed -n '2,14p' "$0"
+      sed -n '2,15p' "$0"
       exit 0
       ;;
     *)
@@ -43,6 +44,7 @@ SIM_PKGS=(Objc2Runtime Foundation CoreFoundation Dispatch CoreGraphics CoreText 
   GameKit AudioToolbox MapKit GameplayKit ModelIO CoreMIDI)
 TV_SIM_PKGS=(Foundation UIKit TVServices TVUIKit TVMLKit DeviceDiscoveryUI)
 WATCH_SIM_PKGS=(Foundation WatchKit)
+VISION_SIM_PKGS=(Objc2Runtime Foundation CoreFoundation Dispatch UIKit)
 
 fail=0
 
@@ -56,7 +58,7 @@ echo "==> 3. whole-module moon check (one moon process)"
 ./scripts/objc2-build.sh check --target macos || fail=1
 
 echo "==> 4. examples/hello"
-moon run examples/hello --target native >/dev/null || fail=1
+./scripts/objc2-build.sh run examples/hello >/dev/null || fail=1
 
 if [[ "${RUN_SANITIZE}" -eq 1 ]]; then
   echo "==> ASan + TSan (tier-1 packages)"
@@ -66,6 +68,9 @@ fi
 if [[ "${RUN_APPLE}" -eq 1 ]]; then
   echo "==> native stubs compile (macOS, iOS/tvOS/visionOS Simulator, Mac Catalyst)"
   ./scripts/check-stubs.sh macos ios-sim tvos-sim visionos-sim maccatalyst || fail=1
+
+  echo "==> deployment floor (scripts/min-os.env): unguarded APIs, guards, binary minos"
+  ./scripts/check-min-os.sh || fail=1
 
   echo "==> macOS tier-1/2 tests"
   ./scripts/objc2-build.sh test --target macos "${MAC_PKGS[@]}" || fail=1
@@ -98,6 +103,10 @@ if [[ "${RUN_APPLE}" -eq 1 ]]; then
     if echo "${runtimes}" | grep -q "SimRuntime.watchOS-"; then
       echo "==> watchOS Simulator"
       ./scripts/objc2-build.sh test --target watchos-sim "${WATCH_SIM_PKGS[@]}" | grep -E 'total|FAILED' || fail=1
+    fi
+    if echo "${runtimes}" | grep -q "SimRuntime.xrOS-"; then
+      echo "==> visionOS Simulator"
+      ./scripts/objc2-build.sh test --target visionos-sim "${VISION_SIM_PKGS[@]}" | grep -E 'total|FAILED' || fail=1
     fi
   fi
 fi

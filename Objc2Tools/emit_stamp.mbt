@@ -8,7 +8,7 @@
 
 ///|
 /// Bump when emitter output shape changes without an IR schema bump.
-pub const EMIT_SCHEMA : String = "127"
+pub const EMIT_SCHEMA : String = "132"
 
 ///|
 let emit_stamp_skips : Array[Int] = [0]
@@ -112,6 +112,9 @@ pub fn run_stamp_digest(
   buf.write_char('\n')
   buf.write_string("ir=")
   buf.write_string(IR_CACHE_SCHEMA)
+  buf.write_char('\n')
+  buf.write_string("minos=")
+  buf.write_string(min_os_text())
   buf.write_char('\n')
   buf.write_string("doclinks=")
   buf.write_string(current_doc_links_digest())
@@ -260,6 +263,9 @@ pub fn emit_stamp_material(
   buf.write_char('\n')
   buf.write_string("ir=")
   buf.write_string(IR_CACHE_SCHEMA)
+  buf.write_char('\n')
+  buf.write_string("minos=")
+  buf.write_string(min_os_text())
   buf.write_char('\n')
   buf.write_string("doclinks=")
   buf.write_string(current_doc_links_digest())

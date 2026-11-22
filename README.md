@@ -81,10 +81,24 @@ moon run examples/hello --target native
   `open_url_configuration_async`.
 - Completion-handler methods have `async fn` companions (`*_async`, run them
   under `@Objc2Runtime.run_async`). Cancelling the awaiting coroutine
-  (`with_timeout_ms`, `any_async`) stops the wait; when the method returns
-  its operation (`NSURLSession` tasks, `NSProgress`, `NSOperation`) the
-  operation is also sent `-cancel`:
-  `with_timeout_ms(5000, () => session.data_task_with_url_async(url))`.
+  (`with_timeout`, `with_timeout_ms`, `any_async`) stops the wait; when the
+  method returns its operation (`NSURLSession` tasks, `NSProgress`,
+  `NSOperation`) the operation is also sent `-cancel`. Bound a wait whose
+  completion may never fire with `@Objc2Runtime.with_timeout(5000, () =>
+  session.data_task_with_url_async(url))`: it raises a `CocoaError` with
+  `is_timeout()` (`ETIMEDOUT`) instead of returning `None`.
+  `AsyncStream::new(capacity=64)` bounds a delegate-event stream (drops the
+  oldest, or the newest with `drop_newest=true`; `pending()`/`dropped()`).
+- Deployment floor: macOS 14 / iOS 17 / tvOS 17 / watchOS 10 / visionOS 1 /
+  Mac Catalyst 17 (`scripts/min-os.env`). APIs introduced later carry a
+  `/// Since …` line and raise `CocoaError` (`is_unavailable()`) on older
+  systems instead of crashing; `@Objc2Runtime.os_version()` is the running
+  version.
+- GCD handles are typed: `@Dispatch.DispatchQueue`, `DispatchSource`,
+  `DispatchSemaphore` (`wait_ms`, `signal`), `DispatchIO` (`with_path`,
+  `read`, `write`), `DispatchData`, `DispatchGroup`; generated signatures
+  taking `dispatch_source_t` / `dispatch_semaphore_t` / `dispatch_io_t` use
+  them.
 - Status-returning C functions (`OSStatus`, `CVReturn`, `IOReturn`,
   `kern_return_t`, `CGError`, `CGLError`) raise
   `@Objc2Runtime.StatusError` (code + platform message, e.g.

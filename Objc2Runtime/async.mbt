@@ -113,8 +113,50 @@ pub async fn yield_now() -> Unit noraise {
 
 ///|
 /// Run `f` with a timeout of `ms` milliseconds, returning `None` if cancelled by timeout.
+/// Prefer `with_timeout` around generated `*_async` companions.
 pub async fn[X] with_timeout_ms(ms : Int32, f : async () -> X) -> X? {
   @async.with_timeout_opt(ms, f)
+}
+
+///|
+extern "C" fn objc2_timeout_nserror(ms : Int) -> NullableObject = "objc2_timeout_nserror"
+
+///|
+/// Bound a wait whose completion may never fire (a `*_async` companion,
+/// `AsyncBox::wait_*`, `AsyncStream::next_*`): after `ms` milliseconds the
+/// awaiting coroutine is cancelled, which also `-cancel`s the operation a
+/// companion started (`AsyncBox::cancel_with`: `NSURLSessionTask`,
+/// `NSProgress`, `NSOperation`), and `CocoaError::Failed` is raised with
+/// `NSPOSIXErrorDomain` / `ETIMEDOUT` (`CocoaError::is_timeout`). Errors
+/// `f` raises pass through unchanged, so a companion composes directly:
+///
+/// ```moonbit
+/// let (data, response) = @Objc2Runtime.with_timeout(5000, () => {
+///   session.data_task_with_url_async(url)
+/// })
+/// ```
+pub async fn[X] with_timeout(
+  ms : Int,
+  f : async () -> X raise CocoaError,
+) -> X raise CocoaError {
+  let r = @async.with_timeout_opt(ms, () => f()) catch {
+    e =>
+      match CocoaError::from_error(e) {
+        Some(c) => raise c
+        None => abort("with_timeout: unexpected error \{e}")
+      }
+  }
+  match r {
+    Some(x) => x
+    None => raise Failed(adopt_nserror(objc2_timeout_nserror(ms)).unwrap())
+  }
+}
+
+///|
+/// `true` for the error `with_timeout` raises (`NSPOSIXErrorDomain` /
+/// `ETIMEDOUT`).
+pub fn CocoaError::is_timeout(self : CocoaError) -> Bool {
+  self is Failed(_) && self.code() == 60L && self.domain() == "NSPOSIXErrorDomain"
 }
 
 ///|
@@ -987,7 +1029,37 @@ pub fn[T : MainThreadOnly] MainThreadMarker::new_instance(
 /// Thread-safe multi-event MPSC stream (`objc2_async_stream_raw`) for bridging continuous Apple
 /// callbacks (`NSNotificationCenter`, `Network.framework` connections/receives, progress/location
 /// updates) into MoonBit `async` coroutines with zero worker-thread MoonBit RC.
+///
+/// - Producers are the `block_*` Blocks (any thread, multi-shot); one
+///   coroutine consumes with `next_*`. Use the `next_*` matching the Block
+///   shape (`block_id` → `next_id`).
+/// - Events pushed after `close()` are dropped; buffered ones still drain
+///   in FIFO order, then `next_*` returns `None`.
+/// - Unbounded by default: a producer that outruns the consumer grows the
+///   buffer. `AsyncStream::new(capacity=n)` keeps at most `n` events,
+///   evicting the oldest (or, with `drop_newest=true`, refusing the new
+///   one); `dropped()` counts the losses.
+/// - Each idle `next_*` waits on a wake-up pipe; cancelling it
+///   (`with_timeout`, `with_timeout_ms`, `any_async`) leaves buffered
+///   events in place for the next call.
+/// - A producer Block keeps the buffer alive after the stream value is
+///   dropped; `close()` when done so late events are discarded instead of
+///   retained.
 pub type AsyncStream
+
+///|
+extern "C" fn objc2_async_stream_new_bounded_ffi(
+  capacity : Int,
+  drop_newest : Int,
+) -> AsyncStream = "objc2_async_stream_new_bounded"
+
+///|
+#borrow(stream)
+extern "C" fn objc2_async_stream_pending_ffi(stream : AsyncStream) -> Int = "objc2_async_stream_pending"
+
+///|
+#borrow(stream)
+extern "C" fn objc2_async_stream_dropped_ffi(stream : AsyncStream) -> Int64 = "objc2_async_stream_dropped"
 
 ///|
 extern "C" fn objc2_async_stream_new_ffi() -> AsyncStream = "objc2_async_stream_new"
@@ -1056,9 +1128,29 @@ extern "C" fn objc2_async_stream_block_id_id_ffi(
 
 ///|
 /// Fresh, open multi-event stream. Handler Blocks come from the `block_*`
-/// methods; `close()` ends it.
-pub fn AsyncStream::new() -> AsyncStream {
-  objc2_async_stream_new_ffi()
+/// methods; `close()` ends it. `capacity > 0` bounds the buffer (see the
+/// type docs); `0` is unbounded.
+pub fn AsyncStream::new(
+  capacity? : Int = 0,
+  drop_newest? : Bool = false,
+) -> AsyncStream {
+  if capacity <= 0 && !drop_newest {
+    objc2_async_stream_new_ffi()
+  } else {
+    objc2_async_stream_new_bounded_ffi(capacity, if drop_newest { 1 } else { 0 })
+  }
+}
+
+///|
+/// Events buffered and not yet returned by `next_*`.
+pub fn AsyncStream::pending(self : AsyncStream) -> Int {
+  objc2_async_stream_pending_ffi(self)
+}
+
+///|
+/// Events lost to the `capacity` bound so far.
+pub fn AsyncStream::dropped(self : AsyncStream) -> Int64 {
+  objc2_async_stream_dropped_ffi(self)
 }
 
 ///|

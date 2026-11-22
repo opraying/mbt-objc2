@@ -76,6 +76,21 @@ test "bench: runtime hot paths" {
   bench_case(verbose, "class_get(\"NSMutableAttributedString\")", n, fn() {
     ignore(@Objc2Runtime.class_get(b"NSMutableAttributedString"))
   })
+  // Deployment-floor guard of a member introduced above the floor
+  // (availability.mbt): one cached OS-version compare per call (the first
+  // call reads NSProcessInfo; keep it out of the timing).
+  ignore(@Objc2Runtime.os_version())
+  bench_case(verbose, "require_os (passing guard)", n, fn() {
+    @Objc2Runtime.require_os("Bench::guarded", 140000, 170000, 170000, 100000, 10000, 170000) catch {
+      _ => abort("guard")
+    }
+  })
+  bench_case(verbose, "require_os + msg_send_i64 -hash (guarded member)", n, fn() {
+    @Objc2Runtime.require_os("Bench::guarded", 140000, 170000, 170000, 100000, 10000, 170000) catch {
+      _ => abort("guard")
+    }
+    sink.val = sink.val + @Objc2Runtime.msg_send_i64(o, hash)
+  })
   bench_case(verbose, "msg_send_i64 -hash (cached Sel)", n, fn() {
     sink.val = sink.val + @Objc2Runtime.msg_send_i64(o, hash)
   })

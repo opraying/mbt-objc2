@@ -51,7 +51,7 @@ test "PlatformTarget parse, triples, SDK names, and config keys" {
   inspect(TvOSSim.config_key(), content="tvos")
   inspect(MacCatalyst.is_catalyst(), content="true")
   inspect(IOSSim.is_catalyst(), content="false")
-  inspect(MacOS.clang_target("arm64"), content="arm64-apple-macos11.0")
+  inspect(MacOS.clang_target("arm64"), content="arm64-apple-macos14.0")
   inspect(IOS.clang_target("x86_64"), content="arm64-apple-ios17.0")
   inspect(IOSSim.clang_target("arm64"), content="arm64-apple-ios17.0-simulator")
   inspect(
@@ -60,7 +60,7 @@ test "PlatformTarget parse, triples, SDK names, and config keys" {
   )
   inspect(
     VisionOSSim.clang_target("arm64"),
-    content="arm64-apple-xros2.0-simulator",
+    content="arm64-apple-xros1.0-simulator",
   )
   inspect(
     TvOSSim.clang_target("arm64"),
@@ -290,7 +290,7 @@ test "parse_header_with_target filters target-unavailable C functions and symbol
     "AvailProbe.m",
     hdr,
     "",
-    "arm64-apple-macos11.0",
+    "arm64-apple-macos14.0",
     false,
     [],
   ).unwrap()

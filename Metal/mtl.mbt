@@ -13,9 +13,13 @@ pub using @CoreFoundation { type CFType }
 pub using @Foundation { type NSArray, type NSObject }
 
 ///|
-/// `MTLCopyAllDevices`, typed (objc2 `device.rs`).
+/// `MTLCopyAllDevices`, typed (objc2 `device.rs`). `None` where the call
+/// is unavailable: below the iOS 18 / tvOS 18 / visionOS 2 it needs (use
+/// `mtl_create_system_default_device()` there).
 pub fn copy_all_devices() -> @Foundation.NSArrayOf[MTLDevice]? {
-  mtl_copy_all_devices()
+  mtl_copy_all_devices() catch {
+    _ => None
+  }
 }
 
 ///|

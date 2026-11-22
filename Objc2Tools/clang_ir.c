@@ -151,6 +151,7 @@ typedef struct class_entry {
   int nmethods;
   buf_t protos; /* adopted protocol names, '\n'-terminated */
   buf_t doc;    /* raw doc comment of the @interface / @protocol */
+  buf_t avail;  /* `,"avail":…` of the @interface / @protocol */
   sel_node *sels;
   struct class_entry *next;
 } class_entry;
@@ -214,6 +215,23 @@ static CXType (*p_getTypedefUnderlying)(CXCursor);
 static int (*p_getStorageClass)(CXCursor);
 static unsigned (*p_isVariadic)(CXCursor);
 static int (*p_getCursorAvailability)(CXCursor);
+typedef struct {
+  int Major;
+  int Minor;
+  int Subminor;
+} CXVersion;
+typedef struct {
+  CXString Platform;
+  CXVersion Introduced;
+  CXVersion Deprecated;
+  CXVersion Obsoleted;
+  int Unavailable;
+  CXString Message;
+} CXPlatformAvailability;
+/* Optional: per-platform API_AVAILABLE / API_DEPRECATED / API_UNAVAILABLE. */
+static int (*p_platformAvailability)(CXCursor, int *, CXString *, int *,
+                                     CXString *, CXPlatformAvailability *, int);
+static void (*p_disposePlatformAvailability)(CXPlatformAvailability *);
 typedef int (*CXFieldVisitor)(CXCursor, CXClientData);
 static unsigned (*p_typeVisitFields)(CXType, CXFieldVisitor, CXClientData);
 
@@ -575,6 +593,12 @@ static int load_syms(char *err, size_t errlen) {
       (unsigned (*)(CXCursor))dlsym(g_lib, "clang_Cursor_isVariadic");
   p_getCursorAvailability =
       (int (*)(CXCursor))dlsym(g_lib, "clang_getCursorAvailability");
+  p_platformAvailability =
+      (int (*)(CXCursor, int *, CXString *, int *, CXString *,
+               CXPlatformAvailability *, int))dlsym(
+          g_lib, "clang_getCursorPlatformAvailability");
+  p_disposePlatformAvailability = (void (*)(CXPlatformAvailability *))dlsym(
+      g_lib, "clang_disposeCXPlatformAvailability");
   p_typeVisitFields = (unsigned (*)(CXType, CXFieldVisitor, CXClientData))dlsym(
       g_lib, "clang_Type_visitFields");
   return 1;
@@ -1018,6 +1042,140 @@ static int emit_doc(buf_t *b, CXCursor cursor) {
   return ok;
 }
 
+/* Availability (`API_AVAILABLE` …) of one declaration, per Apple platform:
+ * introduced / deprecated version (major*10000 + minor*100 + patch, 0 when
+ * absent) and an unavailable flag. Index: AV_PLATFORMS. */
+#define AV_N 6
+static const char *const AV_PLATFORMS[AV_N] = {"macos",   "ios",
+                                                "tvos",    "watchos",
+                                                "visionos", "maccatalyst"};
+typedef struct {
+  int set;
+  int intro;
+  int dep;
+  int unavail;
+} av_entry;
+
+static int av_index(const char *p) {
+  if (p == NULL) {
+    return -1;
+  }
+  if (strcmp(p, "macos") == 0 || strcmp(p, "macosx") == 0) {
+    return 0;
+  }
+  if (strcmp(p, "ios") == 0) {
+    return 1;
+  }
+  if (strcmp(p, "tvos") == 0) {
+    return 2;
+  }
+  if (strcmp(p, "watchos") == 0) {
+    return 3;
+  }
+  if (strcmp(p, "xros") == 0 || strcmp(p, "visionos") == 0) {
+    return 4;
+  }
+  if (strcmp(p, "maccatalyst") == 0) {
+    return 5;
+  }
+  return -1;
+}
+
+static int av_version(CXVersion v) {
+  if (v.Major < 0) {
+    return 0;
+  }
+  return v.Major * 10000 + (v.Minor > 0 ? v.Minor : 0) * 100 +
+         (v.Subminor > 0 ? v.Subminor : 0);
+}
+
+/* Fills `out` from the declaration's own attributes; returns how many
+ * platforms it names. */
+static int av_collect(CXCursor cursor, av_entry out[AV_N]) {
+  CXPlatformAvailability avs[16];
+  int n, i, found = 0;
+  memset(out, 0, sizeof(av_entry) * AV_N);
+  if (p_platformAvailability == NULL) {
+    return 0;
+  }
+  n = p_platformAvailability(cursor, NULL, NULL, NULL, NULL, avs, 16);
+  if (n > 16) {
+    n = 16;
+  }
+  for (i = 0; i < n; i++) {
+    int k = av_index(p_getCString(avs[i].Platform));
+    if (k >= 0) {
+      if (!out[k].set) {
+        found++;
+      }
+      out[k].set = 1;
+      if (av_version(avs[i].Introduced) > out[k].intro) {
+        out[k].intro = av_version(avs[i].Introduced);
+      }
+      if (avs[i].Deprecated.Major >= 0) {
+        out[k].dep = av_version(avs[i].Deprecated);
+      }
+      if (avs[i].Unavailable) {
+        out[k].unavail = 1;
+      }
+    }
+    if (p_disposePlatformAvailability != NULL) {
+      p_disposePlatformAvailability(&avs[i]);
+    }
+  }
+  return found;
+}
+
+/* `,"avail":"macos=150000,0,0;ios=…"` — the declaration's availability,
+ * with an enclosing category filling platforms the member does not name
+ * (and raising `introduced` to the category's): a category adds methods to
+ * a class that already exists on older systems. Members of a newer
+ * @interface / @protocol keep their own attributes only — without an
+ * instance of the newer class they cannot be reached. */
+static int emit_avail(buf_t *b, CXCursor cursor) {
+  av_entry own[AV_N];
+  av_entry parent[AV_N];
+  char tmp[64];
+  int i, any = 0, ok = 1;
+  av_collect(cursor, own);
+  if (p_getCursorSemanticParent != NULL) {
+    CXCursor par = p_getCursorSemanticParent(cursor);
+    int pk = p_getCursorKind(par);
+    if (pk == CXCursor_ObjCCategoryDecl) {
+      av_collect(par, parent);
+      for (i = 0; i < AV_N; i++) {
+        if (!parent[i].set) {
+          continue;
+        }
+        if (!own[i].set) {
+          own[i] = parent[i];
+        } else {
+          if (parent[i].intro > own[i].intro) {
+            own[i].intro = parent[i].intro;
+          }
+          if (own[i].dep == 0) {
+            own[i].dep = parent[i].dep;
+          }
+          own[i].unavail |= parent[i].unavail;
+        }
+      }
+    }
+  }
+  for (i = 0; ok && i < AV_N; i++) {
+    if (!own[i].set) {
+      continue;
+    }
+    snprintf(tmp, sizeof tmp, "%s%s=%d,%d,%d", any ? ";" : "",
+             AV_PLATFORMS[i], own[i].intro, own[i].dep, own[i].unavail);
+    ok = (any ? 1 : buf_puts(b, ",\"avail\":\"")) && buf_puts(b, tmp);
+    any = 1;
+  }
+  if (ok && any) {
+    ok = buf_putc(b, '"');
+  }
+  return ok;
+}
+
 static int emit_function(buf_t *b, CXCursor cursor) {
   char *name = cx_dup(p_getCursorSpelling(cursor));
   char framework[128];
@@ -1045,7 +1203,7 @@ static int emit_function(buf_t *b, CXCursor cursor) {
          buf_putc(b, '}');
     free(arg_name);
   }
-  ok = ok && buf_putc(b, ']') && emit_doc(b, cursor) && buf_putc(b, '}');
+  ok = ok && buf_putc(b, ']') && emit_doc(b, cursor) && emit_avail(b, cursor) && buf_putc(b, '}');
   free(name);
   return ok;
 }
@@ -1073,7 +1231,7 @@ static int emit_method(buf_t *b, CXCursor cursor, int class_method,
          buf_putc(b, '}');
     free(name);
   }
-  ok = ok && buf_putc(b, ']') && emit_doc(b, cursor) && buf_putc(b, '}');
+  ok = ok && buf_putc(b, ']') && emit_doc(b, cursor) && emit_avail(b, cursor) && buf_putc(b, '}');
   free(sel);
   return ok;
 }
@@ -1144,6 +1302,7 @@ static void class_free_all(class_entry *head) {
     buf_free(&head->methods);
     buf_free(&head->protos);
     buf_free(&head->doc);
+    buf_free(&head->avail);
     free(head);
     head = n;
   }
@@ -1243,7 +1402,7 @@ static int class_add_property(class_entry *e, CXCursor cursor) {
          buf_json_str(&e->methods, getter) &&
          buf_puts(&e->methods, ",\"return\":") && emit_type(&e->methods, ty) &&
          buf_puts(&e->methods, ",\"args\":[]") &&
-         emit_doc(&e->methods, cursor) && buf_putc(&e->methods, '}');
+         emit_doc(&e->methods, cursor) && emit_avail(&e->methods, cursor) && buf_putc(&e->methods, '}');
     ok = ok && class_note_sel(e, getter, class_prop);
     e->nmethods++;
   }
@@ -1277,7 +1436,7 @@ static int class_add_property(class_entry *e, CXCursor cursor) {
                     "\"nullability\":null},\"args\":[{\"name\":\"value\","
                     "\"type\":") &&
            emit_type(&e->methods, ty) && buf_puts(&e->methods, "}]") &&
-           emit_doc(&e->methods, cursor) && buf_putc(&e->methods, '}');
+           emit_doc(&e->methods, cursor) && emit_avail(&e->methods, cursor) && buf_putc(&e->methods, '}');
       ok = ok && class_note_sel(e, setter, class_prop);
       e->nmethods++;
     }
@@ -1704,7 +1863,7 @@ static int emit_constant(buf_t *b, CXCursor cursor, const char *name,
          (group == NULL || group[0] == '\0' ||
           (buf_puts(b, ",\"group\":") && buf_json_str(b, group) &&
            buf_puts(b, options ? ",\"options\":true" : ",\"options\":false"))) &&
-         emit_doc(b, cursor) && buf_putc(b, '}');
+         emit_doc(b, cursor) && emit_avail(b, cursor) && buf_putc(b, '}');
 }
 
 /* String (`encode` "*") or floating (`"d"`) constant: `text` is the
@@ -1717,7 +1876,7 @@ static int emit_text_constant(buf_t *b, CXCursor cursor, const char *name,
          buf_puts(b, ",\"value\":\"0\",\"framework\":") &&
          buf_json_str(b, framework) && buf_puts(b, ",\"encode\":") &&
          buf_json_str(b, encode) && buf_puts(b, ",\"text\":") &&
-         buf_json_str(b, text) && emit_doc(b, cursor) && buf_putc(b, '}');
+         buf_json_str(b, text) && emit_doc(b, cursor) && emit_avail(b, cursor) && buf_putc(b, '}');
 }
 
 static int is_symbol_var_encode(const char *enc) {
@@ -1820,7 +1979,7 @@ static int emit_var_symbol(tu_ctx_t *ctx, CXCursor cursor, const char *name) {
                        "\"nullability\":null}")
             : emit_type(&ctx->functions, emit_ty)) &&
        buf_puts(&ctx->functions, ",\"args\":[]") &&
-       emit_doc(&ctx->functions, cursor) && buf_putc(&ctx->functions, '}') &&
+       emit_doc(&ctx->functions, cursor) && emit_avail(&ctx->functions, cursor) && buf_putc(&ctx->functions, '}') &&
        const_note(ctx, name);
   if (ok) {
     ctx->nfunctions++;
@@ -2190,6 +2349,9 @@ static int visit_tu(CXCursor cursor, CXCursor parent, CXClientData client_data) 
     if (kind == CXCursor_ObjCInterfaceDecl ||
         kind == CXCursor_ObjCProtocolDecl) {
       cursor_framework(cursor, cls->framework, sizeof cls->framework);
+      if (cls->avail.len == 0) {
+        ctx->ok = ctx->ok && emit_avail(&cls->avail, cursor);
+      }
       if (cls->doc.len == 0) {
         char *doc = cursor_doc(cursor);
         if (doc != NULL) {
@@ -3212,7 +3374,7 @@ static moonbit_string_t clang_ir_json_impl(moonbit_string_t filename,
     args[nargs++] = target_triple;
     effective_triple = target_triple;
   } else if (sdk && sdk[0] != '\0') {
-    snprintf(default_triple, sizeof default_triple, "%s-apple-macos11.0",
+    snprintf(default_triple, sizeof default_triple, "%s-apple-macos14.0",
              host_arch_cstr());
     args[nargs++] = "-target";
     args[nargs++] = default_triple;
@@ -3315,6 +3477,9 @@ static moonbit_string_t clang_ir_json_impl(moonbit_string_t filename,
       ctx.ok = ctx.ok && buf_append(&out, cls->methods.data, cls->methods.len);
     }
     ctx.ok = ctx.ok && buf_putc(&out, ']');
+    if (cls->avail.len) {
+      ctx.ok = ctx.ok && buf_append(&out, cls->avail.data, cls->avail.len);
+    }
     if (cls->doc.len) {
       ctx.ok = ctx.ok && buf_putc(&cls->doc, '\0') &&
                buf_puts(&out, ",\"doc\":") &&

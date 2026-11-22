@@ -62,7 +62,7 @@ Platform extras: `./scripts/objc2-build.sh env --target ios-sim`, `./scripts/obj
 
 `.m` stubs compile with Xcode clang. Nix clang stays off `PATH` (see `flake.nix`).
 
-**Multi-platform:** `generated/` and every `moon.pkg` are platform-neutral (union of SDK slices; `Objc2Tools/union.mbt`). `moon.pkg` carries **no link flags**: `scripts/prebuild.py` (module prebuild, needs `python3`) emits per-package `-framework` flags for `OBJC2_TARGET` (default `macos`) and moon propagates them to executables and tests. Other platforms: `OBJC2_TARGET=<t>` + `MOON_CC=scripts/apple-cc/cc` + `--target-dir _build/<t>` (`scripts/objc2-build.sh` sets all three). Never regenerate to switch platforms. Details: `BUILD.md`, `Objc2Tools/TRANSLATOR.md` § Multi-platform.
+**Multi-platform:** `generated/` and every `moon.pkg` are platform-neutral (union of SDK slices; `Objc2Tools/union.mbt`). `moon.pkg` carries **no link flags**: `scripts/prebuild.py` (module prebuild, needs `python3`) emits per-package `-framework` flags for `OBJC2_TARGET` (default `macos`) and moon propagates them to executables and tests. Other platforms: `OBJC2_TARGET=<t>` + `MOON_CC=scripts/apple-cc/cc` + `--target-dir _build/<t>` (`scripts/objc2-build.sh` sets all three). Never regenerate to switch platforms. Deployment floors: `scripts/min-os.env` only (never hard-code a `-target …NN` / `-m*-version-min`); lowering one needs R2. Details: `BUILD.md`, `Objc2Tools/TRANSLATOR.md` § Multi-platform.
 
 ## Cursor Cloud specific instructions (Ubuntu / no-SDK hosts ONLY)
 

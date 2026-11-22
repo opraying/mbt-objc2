@@ -94,6 +94,24 @@ fn fn_body_end(lines : Array[String], start : Int) -> Int? {
 }
 
 ///|
+/// The function at `start` raises only because of its deployment-floor
+/// guard (`require_os`, availability.mbt), not an `NSError **`: neither the
+/// `null_result` convention nor the `_error` rename applies.
+fn guard_only_raise(lines : Array[String], start : Int, end : Int) -> Bool {
+  let mut guarded = false
+  for k in start..<end {
+    let l = lines[k]
+    if l.contains("@Objc2Runtime.check_nserror()") {
+      return false
+    }
+    if l.contains("@Objc2Runtime.require_os(") {
+      guarded = true
+    }
+  }
+  guarded
+}
+
+///|
 const COCOA_RAISE_OPT : String = "? raise @Objc2Runtime.CocoaError {"
 
 ///|
@@ -127,7 +145,7 @@ pub fn rewrite_error_methods(text : String, handwritten : String) -> String {
       Some(e) => e
       None => continue
     }
-    if end < i + 2 {
+    if end < i + 2 || guard_only_raise(lines, i, end) {
       continue
     }
     let last = lines[end - 1]
@@ -191,10 +209,14 @@ pub fn rewrite_error_methods(text : String, handwritten : String) -> String {
   note_defined_methods(text, taken)
   note_defined_methods(handwritten, taken)
   let renames : Map[String, String] = Map([])
-  for line in lines {
+  for li, line in lines {
     if !line.has_prefix("pub fn") ||
       !line.has_suffix(" raise @Objc2Runtime.CocoaError {") {
       continue
+    }
+    match fn_body_end(lines, li) {
+      Some(end) if guard_only_raise(lines, li, end) => continue
+      _ => ()
     }
     let h = match parse_fn_header(line) {
       Some(h) => h

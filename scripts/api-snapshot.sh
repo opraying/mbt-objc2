@@ -33,7 +33,7 @@ case "$cmd" in
       add_n="$(comm -13 <(sort -u "$old") <(sort -u "$new") | grep -vc '^\s*$' || true)"
       rm_n="$(printf '%s' "$rm_lines" | grep -c . || true)"
       if [[ "$rm_n" != 0 ]]; then
-        echo "BREAKING $p: -$rm_n +$add_n"; printf '%s\n' "$rm_lines" | head -20 | sed 's/^/  - /'
+        echo "BREAKING $p: -$rm_n +$add_n"; printf '%s\n' "$rm_lines" | sed -n '1,20s/^/  - /p'  # sed reads all: no SIGPIPE under pipefail
         echo 1 > "$dir/.broke"
       elif [[ "$add_n" != 0 ]]; then
         echo "additive $p: +$add_n"

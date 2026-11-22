@@ -447,6 +447,14 @@ fn translate_sdk_unit(
   cfg.doc_links = true
   let t_emit = @env.now()
   let un = merge_union(parsed, framework)
+  // Introduced above the deployment floor: no strong link reference (dyld
+  // would refuse to load the binary on the floor OS); resolved at run time
+  // behind the `require_os` guard.
+  for f in un.ir.functions {
+    if fn_avail_req(un.ir.docs, f) is Some(r) && r.guarded() {
+      cfg.weak_fns.set(f.name, true)
+    }
+  }
   for n in un.notes {
     println("warn: \{u.c_out}: \{n}")
   }

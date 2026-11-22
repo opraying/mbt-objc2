@@ -9,7 +9,7 @@
 
 ///|
 /// Bump when `HeaderIr` / `.hir` layout or `clang_ir.c` extract shape changes.
-pub const IR_CACHE_SCHEMA : String = "hir24"
+pub const IR_CACHE_SCHEMA : String = "hir26"
 
 let ir_cache_hits : Array[Int] = [0]
 let ir_cache_misses : Array[Int] = [0]

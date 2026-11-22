@@ -96,6 +96,20 @@ rm -rf _cache               # full cold rebuild next generate
 
 On Ubuntu Cloud hosts without an Xcode SDK, run `./scripts/objc2-build.sh test` (`Objc2Encode` + `Objc2Tools` only) instead of Apple framework tests or `examples/hello`. On a Mac with Xcode, R3 is always one whole-module `./scripts/objc2-build.sh check`.
 
+## Minimum OS (deployment floor)
+
+`scripts/min-os.env` is the single setting (one line per platform; defaults
+macOS 14.0, iOS 17.0, tvOS 17.0, watchOS 10.0, visionOS 1.0, Mac Catalyst
+17.0; an `OBJC2_MIN_MACOS=15.0`-style env var overrides). `objc2-build.sh`
+exports it (`MACOSX_DEPLOYMENT_TARGET` on macOS, the `-target` triple of
+`scripts/apple-cc/cc` elsewhere), `Objc2Tools` parses at it and guards
+newer APIs (`Objc2Tools/TRANSLATOR.md` § Availability). After changing it:
+`generate -j 8` (R2) when lowering; build/test drop stale C objects once
+(`_build/.objc2-min-os` stamp) because moon does not fingerprint the
+floor. Plain `moon test` without `objc2-build.sh env` builds at the host
+OS version (ld then warns "built for newer macOS"). `./scripts/check-min-os.sh`
+is the floor check (part of `ci.sh --apple`).
+
 ## Shipping (user-installable SDK)
 
 ### How an app uses it
