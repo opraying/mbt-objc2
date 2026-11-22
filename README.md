@@ -141,9 +141,27 @@ Each framework package links to its reference in the [Apple Developer Documentat
 - [UIKit](UIKit/README.md) — [Apple Documentation](https://developer.apple.com/documentation/uikit)
 - [Metal](Metal/README.md) — [Apple Documentation](https://developer.apple.com/documentation/metal)
 
+## Habits
+
+See [API_CONSISTENCY.md](https://github.com/opraying/mbt-platforms/blob/main/API_CONSISTENCY.md) (§3) and [examples/habits](examples/habits) for the cross-platform habits:
+
+- **App & window entry**: `@AppKit.run_app(on_launch=fn(mtm) { ... }, on_terminate?, activation_policy?)`, `@AppKit.NSWindow::buffered_rect_on_main(...)`, `@AppKit.NSTextField::label("...")`
+- **Closure actions**: `button.as_nscontrol().on_action(fn(_sender) { ... })` / `menu_item.on_action(...)` / `control.on_event(...)` returning `@Objc2Runtime.Subscription` (`cancel()`)
+- **Casting**: `T::cast(x) -> T?` on every class and protocol wrapper (alongside `as_<ancestor>()`)
+- **Availability**: `<name>_available() -> Bool` paired with every `require_os` / `require_symbol` guard; `/// Since:` doc lines above the deployment floor
+- **Errors & Async**: `CocoaError` (`is_unavailable()`, `is_timeout()`, `is_cancelled()`), `StatusError`, `with_async_scope`, `AsyncScope`, `AsyncTask`, `AsyncQueue`, `with_timeout_ms`, `with_timeout`, `dispatch_main`
+
+### 0.1.0 Migration Notes
+
+- **Result nullability**: Objective-C `nonnull` results (including `NS_ASSUME_NONNULL` regions and unannotated `init*`/`new`/`alloc`) now return `T` instead of `T?` (`nil` from a nonnull contract traps via `nonnull_result`/`nonnull_object`). Explicit `nullable` and unspecified results stay `T?`.
+- **`String` returns**: Generated `NSString *` returns are bridged to `String` / `String?` (opt out per package or method via `[strings]` in `translation-config.toml`). `NSString::to_str()` and `from_str(Bytes)` are deprecated in favour of `to_string()` and `from_utf8(Bytes)`.
+- **Naming & lifecycle**: `CFRetained::release_now()` is renamed to `release()`, `UIView::create()` to `UIView::new()` (deprecated aliases kept), and generated selectors expose a single canonical MoonBit name.
+
 ## Examples
 
 - [hello](examples/hello) — headless macOS smoke test (Foundation, CoreFoundation, CoreGraphics, QuartzCore, Metal, CoreVideo, IOSurface).
+- [counter](examples/counter) — AppKit counter window (`@AppKit.run_app` + `NSControl::on_action`; supports `--smoke` / `OBJC2_SMOKE=1`).
+- [habits](examples/habits) — compile-checked reference snippets for §3 platform habits.
 - [showcase](examples/showcase) — macOS window with AppKit controls and a Metal shader view.
 - [menubar](examples/menubar) — macOS menu-bar utility using AppKit, IOKit, Dispatch, and UserNotifications.
 - [sdk-consumer](examples/sdk-consumer) — minimal workspace consumer app importing `opraying/objc2`.

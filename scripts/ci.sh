@@ -57,6 +57,12 @@ echo "==> 2. host unit tests"
 echo "==> 3. whole-module moon check (one moon process)"
 ./scripts/objc2-build.sh check --target macos || fail=1
 
+API_BASELINE_DIR="${OBJC2_API_BASELINE:-/Users/kee/Workspace/mbt-platforms/api-baselines/objc2/0.1.0}"
+if [[ -d "${API_BASELINE_DIR}" ]]; then
+  echo "==> 3b. api-snapshot diff (${API_BASELINE_DIR})"
+  ./scripts/api-snapshot.sh diff "${API_BASELINE_DIR}" || fail=1
+fi
+
 echo "==> 4. examples/hello"
 ./scripts/objc2-build.sh run examples/hello >/dev/null || fail=1
 

@@ -72,6 +72,7 @@ JOBS="${OBJC2_GEN_JOBS:-}"
 PACK_GENERATE=0
 PACK_CHECK=0
 PKGS=()
+RUN_ARGS=()
 
 while [[ $# -gt 0 ]]; do
   case "$1" in
@@ -138,6 +139,11 @@ while [[ $# -gt 0 ]]; do
     --help|-h)
       usage
       exit 0
+      ;;
+    --)
+      shift
+      RUN_ARGS=("$@")
+      break
       ;;
     *)
       pkg_arg="${1#opraying/objc2/}"
@@ -398,7 +404,7 @@ case "${CMD}" in
       exit 1
     fi
     refresh_min_os_objects
-    moon run "${PKGS[0]}" --target native ${TARGET_DIR_ARGS[@]+"${TARGET_DIR_ARGS[@]}"}
+    moon run "${PKGS[0]}" --target native ${TARGET_DIR_ARGS[@]+"${TARGET_DIR_ARGS[@]}"} ${RUN_ARGS[@]+-- "${RUN_ARGS[@]}"}
     ;;
   check)
     run_check "${PKGS[@]}"

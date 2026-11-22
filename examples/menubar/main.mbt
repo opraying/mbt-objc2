@@ -29,16 +29,16 @@ fn ns(text : String) -> @Foundation.NSString {
 }
 
 ///|
-fn ns_opt(s : @Foundation.NSString?, fallback : String) -> String {
+fn ns_opt(s : String?, fallback : String) -> String {
   match s {
-    Some(x) => x.to_str()
+    Some(x) => x
     None => fallback
   }
 }
 
 ///|
 fn process_info() -> @Foundation.NSProcessInfo {
-  expect(@Foundation.NSProcessInfo::process_info(), "NSProcessInfo")
+  @Foundation.NSProcessInfo::process_info()
 }
 
 // ---------------------------------------------------------------- config
@@ -46,17 +46,11 @@ fn process_info() -> @Foundation.NSProcessInfo {
 ///|
 fn smoke_requested() -> Bool {
   let info = process_info()
-  let by_arg = match info.arguments() {
-    None => false
-    Some(args) => {
-      let mut found = false
-      for obj in args.iter() {
-        let s = @Foundation.NSString::from_object(obj.as_object()).to_str()
-        if s == "--smoke" {
-          found = true
-        }
-      }
-      found
+  let mut by_arg = false
+  for obj in info.arguments().iter() {
+    let s = @Foundation.NSString::from_object(obj.as_object()).to_string()
+    if s == "--smoke" {
+      by_arg = true
     }
   }
   by_arg || env_flag("OBJC2_SMOKE")
@@ -64,15 +58,11 @@ fn smoke_requested() -> Bool {
 
 ///|
 fn env_flag(name : String) -> Bool {
-  match process_info().environment() {
+  let env = process_info().environment()
+  let v : @Foundation.NSString? = env.get_str(name)
+  match v {
+    Some(s) => s.to_string() == "1"
     None => false
-    Some(env) => {
-      let v : @Foundation.NSString? = env.get_str(name)
-      match v {
-        Some(s) => s.to_str() == "1"
-        None => false
-      }
-    }
   }
 }
 
@@ -80,30 +70,23 @@ fn env_flag(name : String) -> Bool {
 
 ///|
 fn format_uptime(seconds : Double) -> String {
-  match @Foundation.NSDateComponentsFormatter::new() {
-    None => "\{seconds.to_int()}s"
-    Some(f) => {
-      f.set_units_style(
-        @Foundation.NSDateComponentsFormatterUnitsStyle::abbreviated(),
-      )
-      f.set_allowed_units(
-        @Foundation.NSCalendarUnit::day() |
-        @Foundation.NSCalendarUnit::hour() |
-        @Foundation.NSCalendarUnit::minute(),
-      )
-      ns_opt(f.string_from_time_interval(seconds), "\{seconds.to_int()}s")
-    }
-  }
+  let f = @Foundation.NSDateComponentsFormatter::new()
+  f.set_units_style(
+    @Foundation.NSDateComponentsFormatterUnitsStyle::abbreviated(),
+  )
+  f.set_allowed_units(
+    @Foundation.NSCalendarUnit::day() |
+    @Foundation.NSCalendarUnit::hour() |
+    @Foundation.NSCalendarUnit::minute(),
+  )
+  ns_opt(f.string_from_time_interval(seconds), "\{seconds.to_int()}s")
 }
 
 ///|
 fn format_bytes(n : UInt64) -> String {
-  ns_opt(
-    @Foundation.NSByteCountFormatter::string_from_byte_count_count_style(
-      n.reinterpret_as_int64(),
-      @Foundation.NSByteCountFormatterCountStyle::memory(),
-    ),
-    "\{n} bytes",
+  @Foundation.NSByteCountFormatter::format_byte_count(
+    n.reinterpret_as_int64(),
+    @Foundation.NSByteCountFormatterCountStyle::memory(),
   )
 }
 
@@ -128,7 +111,7 @@ fn[C : @Objc2Runtime.IsCFType] cf_is_null(cf : C) -> Bool {
 /// macros, which the bindings do not emit (FINDINGS).
 fn power_info() -> String {
   // Copy rule: `CFRetained[CFType]?`, released when dropped.
-  let blob = match @IOKit.iops_copy_power_sources_info() {
+  let blob = match (try @IOKit.iops_copy_power_sources_info() catch { _ => None }) {
     Some(b) => b.raw()
     None => return "unavailable"
   }
@@ -139,7 +122,7 @@ fn power_info() -> String {
     @CoreFoundation.cfstring_to_string(providing)
   }
   let parts = []
-  if @IOKit.iops_copy_power_sources_list(blob) is Some(owned_list) {
+  if (try @IOKit.iops_copy_power_sources_list(blob) catch { _ => None }) is Some(owned_list) {
     let list = owned_list.raw()
     let n = @CoreFoundation.cf_array_get_count(list)
     for i = 0L; i < n; i = i + 1L {
@@ -165,7 +148,11 @@ fn power_info() -> String {
             Some(b) if b.bool_value() => ", charging"
             _ => ""
           }
-          parts.push("\{ns_opt(name, "battery")} \{pct}\{chg}")
+          let name_str = match name {
+            Some(s) => s.to_string()
+            None => "battery"
+          }
+          parts.push("\{name_str} \{pct}\{chg}")
         }
       }
     }
@@ -194,10 +181,10 @@ fn collect_info() -> Array[InfoRow] {
   let info = process_info()
   let version = info.operating_system_version()
   [
-    { label: "Host", value: ns_opt(info.host_name(), "?") },
+    { label: "Host", value: info.host_name() },
     {
       label: "macOS",
-      value: "\{version} (\{ns_opt(info.operating_system_version_string(), "?")})",
+      value: "\{version} (\{info.operating_system_version_string()})",
     },
     { label: "Uptime", value: format_uptime(info.system_uptime()) },
     { label: "Memory", value: format_bytes(info.physical_memory()) },
@@ -267,8 +254,8 @@ fn status_title(app : App) -> String {
     None => "(no status item)"
     Some(item) =>
       match item.button() {
-        Some(button) => ns_opt(button.as_nsbutton().title(), "")
-        None => ns_opt(item.title(), "")
+        Some(button) => button.as_nsbutton().title()
+        None => item.title().unwrap_or("")
       }
   }
 }
@@ -303,9 +290,9 @@ fn copy_info(app : App) -> Unit {
     Some(pb) => pb
     None => {
       let pb = if app.smoke {
-        expect(@AppKit.NSPasteboard::pasteboard_with_unique_name(), "pasteboard")
+        @AppKit.NSPasteboard::pasteboard_with_unique_name()
       } else {
-        expect(@AppKit.NSPasteboard::general_pasteboard(), "general pasteboard")
+        @AppKit.NSPasteboard::general_pasteboard()
       }
       app.pasteboard.val = Some(pb)
       pb
@@ -318,7 +305,7 @@ fn copy_info(app : App) -> Unit {
   app.last_copy.val = back
   log(
     app,
-    "copy: wrote \{text.length()} chars to \{ns_opt(pb.name(), "?")} ok=\{ok} roundtrip=\{back == text}",
+    "copy: wrote \{text.length()} chars to \{pb.name()} ok=\{ok} roundtrip=\{back == text}",
   )
 }
 
@@ -330,7 +317,9 @@ fn notification_center() -> @UserNotifications.UNUserNotificationCenter? {
   // `moon run` builds; the raw +currentNotificationCenter would terminate the
   // process there (FINDINGS 1). OBJC2_MENUBAR_FORCE_UN=1 reproduces that.
   if env_flag("OBJC2_MENUBAR_FORCE_UN") {
-    return @UserNotifications.UNUserNotificationCenter::current_notification_center()
+    return Some(
+      @UserNotifications.UNUserNotificationCenter::current_notification_center(),
+    )
   }
   @UserNotifications.UNUserNotificationCenter::current_checked()
 }
@@ -340,16 +329,15 @@ fn make_request(
   title : String,
   body : String,
 ) -> @UserNotifications.UNNotificationRequest? {
-  let content = match @UserNotifications.UNMutableNotificationContent::new() {
-    Some(c) => c
-    None => return None
-  }
+  let content = @UserNotifications.UNMutableNotificationContent::new()
   content.set_title(title)
   content.set_body(body)
-  content.set_sound(@UserNotifications.UNNotificationSound::default_sound())
-  @UserNotifications.UNNotificationRequest::request_with_identifier(
-    ns("objc2.menubar.\{process_info().system_uptime()}"),
-    content=content.as_unnotificationcontent(),
+  content.set_sound(Some(@UserNotifications.UNNotificationSound::default_sound()))
+  Some(
+    @UserNotifications.UNNotificationRequest::request_with_identifier(
+      ns("objc2.menubar.\{process_info().system_uptime()}"),
+      content=content.as_unnotificationcontent(),
+    ),
   )
 }
 
@@ -450,22 +438,22 @@ async fn smoke_notification(app : App) -> Unit {
 
 ///|
 fn list_dir(path : String) -> Result[Array[String], String] {
-  let fm = expect(@Foundation.NSFileManager::default_manager(), "NSFileManager")
+  let fm = @Foundation.NSFileManager::default_manager()
   let arr = try fm.contents_of_directory_at_path(path) catch {
     e => return Err(e.message())
   }
   Ok(
     arr
     .iter()
-    .map(fn(o) { @Foundation.NSString::from_object(o.as_object()).to_str() })
+    .map(fn(o) { @Foundation.NSString::from_object(o.as_object()).to_string() })
     .collect(),
   )
 }
 
 ///|
 fn downloads_dir() -> String {
-  let home = ns_opt(@Foundation.ns_home_directory(), "/tmp")
-  ns_opt(ns(home).string_by_appending_path_component("Downloads"), home + "/Downloads")
+  let home = @Foundation.ns_home_directory()
+  ns(home).string_by_appending_path_component("Downloads")
 }
 
 ///|
@@ -550,35 +538,27 @@ fn toggle_watch(app : App) -> Unit {
 
 ///|
 fn activity_monitor_url() -> @Foundation.NSURL? {
-  let ws = match @AppKit.NSWorkspace::shared_workspace() {
-    Some(ws) => ws
-    None => return None
-  }
+  let ws = @AppKit.NSWorkspace::shared_workspace()
   ws.url_for_application_with_bundle_identifier("com.apple.ActivityMonitor")
 }
 
 ///|
 fn open_activity_monitor(app : App) -> Unit {
-  match (@AppKit.NSWorkspace::shared_workspace(), activity_monitor_url()) {
-    (Some(ws), Some(url)) => {
+  let ws = @AppKit.NSWorkspace::shared_workspace()
+  match activity_monitor_url() {
+    Some(url) => {
       let path = url.path_str().unwrap_or("?")
       if app.smoke && !env_flag("OBJC2_MENUBAR_OPEN") {
         log(app, "activity monitor: resolved \{path} (not launched in smoke)")
         return
       }
-      let config = expect(
-        @AppKit.NSWorkspaceOpenConfiguration::configuration(),
-        "NSWorkspaceOpenConfiguration",
-      )
+      let config = @AppKit.NSWorkspaceOpenConfiguration::configuration()
       config.set_activates(!app.smoke)
       // Only close it again in smoke if it was not already running.
-      let was_running = match
-        @AppKit.NSRunningApplication::running_applications_with_bundle_identifier(
-          ns("com.apple.ActivityMonitor"),
-        ) {
-        Some(list) => list.count() > 0UL
-        None => false
-      }
+      let list = @AppKit.NSRunningApplication::running_applications_with_bundle_identifier(
+        ns("com.apple.ActivityMonitor"),
+      )
+      let was_running = list.count() > 0UL
       // Typed completion: (NSRunningApplication?, CocoaError?), on main.
       ws.open_application_at_url(
         url,
@@ -624,10 +604,7 @@ fn quit(app : App) -> Unit {
     log(app, "quit: requested (smoke: returning instead of terminate:)")
     return
   }
-  match @AppKit.ns_app() {
-    Some(nsapp) => nsapp.terminate()
-    None => ()
-  }
+  @AppKit.ns_app().terminate()
 }
 
 // ---------------------------------------------------------------- controller
@@ -660,13 +637,10 @@ fn menu_item(
   key : String,
   target : @Foundation.NSObject?,
 ) -> @AppKit.NSMenuItem {
-  let item = expect(
-    expect(@AppKit.NSMenuItem::alloc(), title).init_with_title(
-      ns(title),
-      action=Some(@Objc2Runtime.Sel::from_string(action)),
-      key_equivalent=ns(key),
-    ),
-    title,
+  let item = @AppKit.NSMenuItem::alloc().init_with_title(
+    ns(title),
+    action=Some(@Objc2Runtime.Sel::from_string(action)),
+    key_equivalent=ns(key),
   )
   item.set_target(target)
   item
@@ -674,14 +648,11 @@ fn menu_item(
 
 ///|
 fn info_item(text : String) -> @AppKit.NSMenuItem {
-  let item = expect(
-    expect(@AppKit.NSMenuItem::alloc(), text).init_with_title(
-      ns(text),
-      // No action: the nil SEL.
-      action=None,
-      key_equivalent=ns(""),
-    ),
-    text,
+  let item = @AppKit.NSMenuItem::alloc().init_with_title(
+    ns(text),
+    // No action: the nil SEL.
+    action=None,
+    key_equivalent=ns(""),
   )
   item.set_enabled(false)
   item
@@ -689,21 +660,16 @@ fn info_item(text : String) -> @AppKit.NSMenuItem {
 
 ///|
 fn build(smoke : Bool) -> (App, @Foundation.NSObject) {
-  let nsapp = expect(@AppKit.ns_app(), "NSApp")
+  let nsapp = @AppKit.ns_app()
   ignore(
     nsapp.set_activation_policy(
       @AppKit.NSApplicationActivationPolicy::accessory(),
     ),
   )
-  let status_item = match @AppKit.NSStatusBar::system_status_bar() {
-    // FINDINGS: NSVariableStatusItemLength (-1.0) is not emitted.
-    Some(bar) => bar.status_item_with_length(-1.0)
-    None => None
-  }
-  let menu = expect(
-    expect(@AppKit.NSMenu::alloc(), "NSMenu").init_with_title("objc2"),
-    "NSMenu init",
-  )
+  let bar = @AppKit.NSStatusBar::system_status_bar()
+  // FINDINGS: NSVariableStatusItemLength (-1.0) is not emitted.
+  let status_item = Some(bar.status_item_with_length(-1.0))
+  let menu = @AppKit.NSMenu::alloc().init_with_title("objc2")
   menu.set_autoenables_items(false)
   let rows = collect_info()
   let info_items = rows.map(fn(r) { info_item("\{r.label}: \{r.value}") })
@@ -734,13 +700,13 @@ fn build(smoke : Bool) -> (App, @Foundation.NSObject) {
   for item in info_items {
     menu.add_item(item)
   }
-  menu.add_item(expect(@AppKit.NSMenuItem::separator_item(), "separator"))
+  menu.add_item(@AppKit.NSMenuItem::separator_item())
   menu.add_item(menu_item("Refresh", "refresh:", "r", target))
   menu.add_item(menu_item("Copy info", "copyInfo:", "c", target))
   watch_item.set_target(target)
   menu.add_item(watch_item)
   menu.add_item(menu_item("Open Activity Monitor", "openActivityMonitor:", "a", target))
-  menu.add_item(expect(@AppKit.NSMenuItem::separator_item(), "separator"))
+  menu.add_item(@AppKit.NSMenuItem::separator_item())
   menu.add_item(menu_item("Quit", "quit:", "q", target))
   menu.set_delegate(Some(@AppKit.NSMenuDelegate::from_object(controller.as_object())))
   match status_item {
@@ -755,10 +721,12 @@ fn build(smoke : Bool) -> (App, @Foundation.NSObject) {
     None => println("warning: no status item (no WindowServer?)")
   }
   set_status_title(app, "objc2")
-  app.tick_timer.val = @Foundation.NSTimer::scheduled_timer_with_time_interval_repeats(
-    1.0,
-    true,
-    block=fn(_timer) { on_tick(app) },
+  app.tick_timer.val = Some(
+    @Foundation.NSTimer::scheduled_timer_with_time_interval_repeats(
+      1.0,
+      true,
+      block=fn(_timer) { on_tick(app) },
+    ),
   )
   (app, controller)
 }
@@ -769,7 +737,7 @@ fn find_item(app : App, title : String) -> Int64 {
   for i = 0L; i < n; i = i + 1L {
     match app.menu.item_at_index(i) {
       Some(item) =>
-        if ns_opt(item.title(), "") == title {
+        if item.title() == title {
           return i
         }
       None => ()
@@ -815,7 +783,7 @@ async fn smoke_run(app : App, controller : @Foundation.NSObject) -> Int {
     match app.menu.item_at_index(i) {
       None => ()
       Some(item) => {
-        let t = ns_opt(item.title(), "")
+        let t = item.title()
         if t == "" {
           println("  ---")
         } else {
@@ -855,14 +823,11 @@ async fn smoke_run(app : App, controller : @Foundation.NSObject) -> Int {
     Ok(names) => println("~/Downloads: \{names.length()} entries")
     Err(why) => println("~/Downloads: not readable (\{why})")
   }
-  let tmp = ns_opt(@Foundation.ns_temporary_directory(), "/tmp")
-  let dir = ns_opt(
-    ns(tmp).string_by_appending_path_component(
-      ns("objc2-menubar-smoke-\{process_info().process_identifier()}"),
-    ),
-    tmp + "/objc2-menubar-smoke",
+  let tmp = @Foundation.ns_temporary_directory()
+  let dir = ns(tmp).string_by_appending_path_component(
+    ns("objc2-menubar-smoke-\{process_info().process_identifier()}"),
   )
-  let fm = expect(@Foundation.NSFileManager::default_manager(), "NSFileManager")
+  let fm = @Foundation.NSFileManager::default_manager()
   let made = try
     fm.create_directory_at_path_with_intermediate_directories(
       ns(dir),
@@ -879,10 +844,7 @@ async fn smoke_run(app : App, controller : @Foundation.NSObject) -> Int {
   app.watch_dir.val = dir
   check(failures, "perform Watch", perform(app, "Watch ~/Downloads"))
   check(failures, "watch source armed", app.watch_source.val is Some(_))
-  let file = ns_opt(
-    ns(dir).string_by_appending_path_component("report.pdf"),
-    dir + "/report.pdf",
-  )
+  let file = ns(dir).string_by_appending_path_component("report.pdf")
   let wrote = try
     ns("objc2 menubar smoke").write_to_file_atomically_encoding(
       ns(file),
@@ -928,7 +890,7 @@ async fn smoke_run(app : App, controller : @Foundation.NSObject) -> Int {
 /// runs), driven from the main dispatch queue.
 fn smoke_app_run(app : App, failures : Ref[Int]) -> Unit {
   println("== NSApplication.run")
-  let nsapp = expect(@AppKit.ns_app(), "NSApp")
+  let nsapp = @AppKit.ns_app()
   let before = app.ticks.val
   let refreshed = Ref(false)
   @Dispatch.DispatchQueue::async_main(fn() {
@@ -956,7 +918,7 @@ fn main {
   let (app, controller) = build(smoke)
   if !smoke {
     println("objc2 menubar: look for 'objc2' in the menu bar (Quit from its menu)")
-    expect(@AppKit.ns_app(), "NSApp").run()
+    @AppKit.ns_app().run()
     return
   }
   println("objc2 menubar --smoke")

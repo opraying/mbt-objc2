@@ -1,0 +1,13 @@
+// macOS counter app using @AppKit.run_app and NSControl::on_action.
+// `--smoke` (or OBJC2_SMOKE=1) clicks twice, verifies "Count: 2", stops, and exits 0.
+
+import {
+  "opraying/objc2/Objc2Runtime",
+  "opraying/objc2/Foundation",
+  "opraying/objc2/CoreGraphics",
+  "opraying/objc2/AppKit",
+}
+
+pkgtype(kind: "executable")
+
+supported_targets = "native"

@@ -1,4 +1,4 @@
-// Headless smoke test. CI runs this and expects it to exit.
+// Headless smoke test. CI runs this and expects it to exit 0 and print `hello: ok`.
 // The windowed AppKit + Metal demo is `examples/showcase`.
 
 ///|
@@ -15,46 +15,42 @@ fn[T] expect(value : T?, what : String) -> T {
 ///|
 fn smoke_foundation() -> Unit {
   let hello = @Foundation.NSString::of("hello, objc2")
-  println("NSString length=\{hello.length()} text=\{hello.to_str()}")
+  println("NSString length=\{hello.length()} text=\{hello.to_string()}")
   let same = @Foundation.NSString::of("hello, objc2")
   println("NSString equal=\{hello == same}")
   println("NSString hash=\{hello.hash()}")
   let bytes = b"objc2"
-  let data = expect(@Foundation.NSData::from_bytes(bytes), "NSData")
+  let data = @Foundation.NSData::from_bytes(bytes)
   println("NSData length=\{data.length()}")
   let arr = @Foundation.NSArray::of([hello])
   println("NSArray count=\{arr.count()}")
   let first : @Foundation.NSString? = arr.get_as(0)
   match first {
     None => println("NSArray[0] none")
-    Some(item) => println("NSArray[0] equal=\{item == hello}")
+    Some(item) => {
+      println("NSArray[0] equal=\{item == hello}")
+      let cast_ok = @Foundation.NSString::cast(item) is Some(_)
+      println("NSString cast=\{cast_ok}")
+    }
   }
-  let nsstr = @Objc2Runtime.class_get(b"NSString")
-  println("NSString kind=\{hello.is_kind_of(nsstr)}")
-  let lower = expect(hello.lowercase(), "lowercase")
+  let lower = hello.lowercase_string()
   println("NSString lower length=\{lower.length()}")
   let mut_arr = @Foundation.NSMutableArray::of([hello])
   println("NSMutableArray count=\{mut_arr.as_nsarray().count()}")
-  let num = expect(@Foundation.NSNumber::number_with_integer(12), "NSNumber")
+  let num = @Foundation.NSNumber::number_with_integer(12)
   let dict = @Foundation.NSDictionary::of_pairs([(hello, num)])
   let got_num : @Foundation.NSNumber? = dict.get_str("hello, objc2")
   match got_num {
     None => println("NSDictionary miss")
     Some(v) => println("NSDictionary value=\{v.integer_value()}")
   }
-  let mut_dict = expect(
-    @Foundation.NSMutableDictionary::dictionary(),
-    "NSMutableDictionary",
-  )
+  let mut_dict = @Foundation.NSMutableDictionary::dictionary()
   mut_dict.put_obj(hello, num)
   println("NSMutableDictionary count=\{mut_dict.as_nsdictionary().count()}")
-  let err = expect(
-    @Foundation.NSError::error_with_domain(
-      hello,
-      code=42,
-      user_info=dict,
-    ),
-    "NSError",
+  let err = @Foundation.NSError::error_with_domain(
+    hello,
+    code=42,
+    user_info=dict,
   )
   println("NSError code=\{err.code()} domain=\{err.domain_str()}")
   let url = expect(@Foundation.NSURL::parse("https://example.com/a"), "NSURL")
@@ -62,9 +58,9 @@ fn smoke_foundation() -> Unit {
     Some(p) => println("NSURL path=\{p}")
     None => println("NSURL path=none")
   }
-  let now = expect(@Foundation.NSDate::date(), "NSDate")
+  let now = @Foundation.NSDate::date()
   println("NSDate epoch=\{now.time_interval_since1970() > 0.0}")
-  let mut_s = expect(@Foundation.NSMutableString::of(""), "NSMutableString")
+  let mut_s = @Foundation.NSMutableString::of("")
   mut_s.append_string(hello)
   println("NSMutableString length=\{mut_s.as_nsstring().length()}")
 }
@@ -76,34 +72,8 @@ fn smoke_cf() -> Unit {
 }
 
 ///|
-fn smoke_block() -> Unit {
-  let hits = Ref(0)
-  match @Objc2Runtime.block_void(fn() { hits.val = hits.val + 1 }) {
-    None => println("block none")
-    Some(block) => {
-      @Objc2Runtime.block_call_void(block)
-      println("block hits=\{hits.val}")
-    }
-  }
-}
-
-///|
-fn smoke_define_class() -> Unit {
-  let obj = @Objc2Runtime.ClassDecl::new("Obc2HelloFlag")
-    .with_methods(fn(m) { m.add_bool("ok", fn(_me) { true }) })
-    .instance()
-  match obj {
-    None => println("class_new none")
-    Some(obj) => {
-      let ok = @Objc2Runtime.sel_register(b"ok")
-      println("define_class ok=\{@Objc2Runtime.msg_send_bool(obj, ok)}")
-    }
-  }
-}
-
-///|
 fn smoke_layer() -> Unit {
-  let layer = expect(@QuartzCore.CAMetalLayer::new(), "CAMetalLayer")
+  let layer = @QuartzCore.CAMetalLayer::new()
   layer.set_drawable_size(@CoreGraphics.CGSize::new(128.0, 64.0))
   let color = expect(@CoreGraphics.cg_color_srgb(1.0, 0.0, 0.0, 1.0), "CGColor")
   layer.as_calayer().set_background_color(Some(color.raw()))
@@ -117,13 +87,8 @@ fn smoke_metal_cv() -> Unit {
     None => println("Metal device none")
     Some(device) => {
       let device = @Metal.MTLDevice::from_object(device)
-      match device.name() {
-        None => println("MTLDevice name none")
-        Some(name) =>
-          println(
-            "MTLDevice name length=\{name.length()}",
-          )
-      }
+      let name = device.name()
+      println("MTLDevice name length=\{name.length()}")
       match device.new_command_queue() {
         None => println("MTLCommandQueue none")
         Some(_) => println("MTLCommandQueue ok")
@@ -152,7 +117,7 @@ fn smoke_metal_cv() -> Unit {
                   println("MTLTexture \{tex.width()}x\{tex.height()}")
                 }
               }
-              cvtex.release_now()
+              cvtex.release()
             }
           }
           match @CoreVideo.cv_pixel_buffer_iosurface(pb.raw()) {
@@ -162,8 +127,8 @@ fn smoke_metal_cv() -> Unit {
               println("IOSurface plane0=\{w}x\{h}")
             }
           }
-          pb.release_now()
-          cache.release_now()
+          pb.release()
+          cache.release()
         }
       }
     }
@@ -176,12 +141,9 @@ fn main {
   smoke_foundation()
   println("== cf")
   smoke_cf()
-  println("== block")
-  smoke_block()
-  println("== define_class")
-  smoke_define_class()
   println("== layer")
   smoke_layer()
   println("== metal/cv")
   smoke_metal_cv()
+  println("hello: ok")
 }

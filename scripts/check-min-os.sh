@@ -95,7 +95,7 @@ for path in glob.glob('generated/*/*.generated.mbt'):
         guarded |= new
         grew = bool(new)
     for i, l in enumerate(lines):
-        if l.startswith('/// Since ') and 'older systems raise' in l:
+        if (l.startswith('/// Since:') or l.startswith('/// Since ')) and 'older systems raise' in l:
             since += 1
             j = i + 1
             while j < len(lines) and not lines[j].startswith('pub '):

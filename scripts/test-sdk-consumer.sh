@@ -60,7 +60,7 @@ EOF
 cat > "${DEMO}/main.mbt" <<'EOF'
 fn main {
   let s = @Foundation.NSString::of("packed-sdk demo")
-  println("NSString=\{s.to_str()} len=\{s.length()}")
+  println("NSString=\{s.to_string()} len=\{s.length()}")
   match @CoreFoundation.cf_string_from_utf8(b"cf") {
     None => println("CF none")
     Some(cf) => println("CF len=\{@CoreFoundation.cfstring_length(cf.raw())}")
@@ -74,15 +74,15 @@ fn main {
   }
   // Typed collections: lazy iter() and arr[i].
   let arr = @Foundation.NSArrayOf::from_array([s, @Foundation.NSString::of("two")])
-  let joined = arr.iter().map(fn(x) { x.to_str() }).collect().join(",")
-  println("NSArrayOf iter=\{joined} first=\{arr[0].unwrap().to_str()}")
+  let joined = arr.iter().map(fn(x) { x.to_string() }).collect().join(",")
+  println("NSArrayOf iter=\{joined} first=\{arr[0].unwrap().to_string()}")
   // ToNSString: generated NSString parameters take string literals.
-  let m = @Foundation.NSMutableString::of("to").unwrap()
+  let m = @Foundation.NSMutableString::of("to")
   m.append_string("-nsstring")
-  if !s.has_prefix("packed") || m.to_str() != "to-nsstring" {
+  if !s.has_prefix("packed") || m.to_string() != "to-nsstring" {
     abort("ToNSString literal arguments")
   }
-  println("ToNSString=\{m.to_str()}")
+  println("ToNSString=\{m.to_string()}")
   println("demo: ok")
 }
 EOF

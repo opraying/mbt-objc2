@@ -8,7 +8,7 @@
 ///|
 fn main {
   let hello = @Foundation.NSString::of("hello from sdk-consumer")
-  println("Foundation NSString=\{hello.to_str()} len=\{hello.length()}")
+  println("Foundation NSString=\{hello.to_string()} len=\{hello.length()}")
 
   let arr = @Foundation.NSArray::of([hello])
   println("Foundation NSArray count=\{arr.count()}")

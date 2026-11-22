@@ -27,10 +27,7 @@ fn ns(text : String) -> @Foundation.NSString {
 
 ///|
 fn uptime() -> Double {
-  match @Foundation.NSProcessInfo::process_info() {
-    Some(info) => info.system_uptime()
-    None => 0.0
-  }
+  @Foundation.NSProcessInfo::process_info().system_uptime()
 }
 
 ///|
@@ -52,22 +49,14 @@ fn parse_int(text : String) -> Int? {
 ///|
 /// `OBJC2_SHOWCASE_FRAMES`, or 0 to run until the window closes.
 fn frame_budget() -> Int {
-  match @Foundation.NSProcessInfo::process_info() {
+  let env = @Foundation.NSProcessInfo::process_info().environment()
+  let raw : @Foundation.NSString? = env.get_str("OBJC2_SHOWCASE_FRAMES")
+  match raw {
     None => 0
-    Some(info) =>
-      match info.environment() {
+    Some(s) =>
+      match parse_int(s.to_string()) {
+        Some(n) => n
         None => 0
-        Some(env) => {
-          let raw : @Foundation.NSString? = env.get_str("OBJC2_SHOWCASE_FRAMES")
-          match raw {
-            None => 0
-            Some(s) =>
-              match parse_int(s.to_str()) {
-                Some(n) => n
-                None => 0
-              }
-          }
-        }
       }
   }
 }
@@ -197,14 +186,11 @@ fn make_pipeline(
 ) -> @Metal.MTLRenderPipelineState raise @Objc2Runtime.CocoaError {
   let vs = expect(lib.new_function_with_name("fullscreen_vs"), "fullscreen_vs")
   let fs = expect(lib.new_function_with_name(fragment), fragment)
-  let desc = expect(@Metal.MTLRenderPipelineDescriptor::new(), "pipeline descriptor")
+  let desc = @Metal.MTLRenderPipelineDescriptor::new()
   desc.set_vertex_function(Some(vs))
   desc.set_fragment_function(Some(fs))
-  let attachments = expect(desc.color_attachments(), "color attachments")
-  let attachment = expect(
-    attachments.object_at_indexed_subscript(0UL),
-    "color attachment 0",
-  )
+  let attachments = desc.color_attachments()
+  let attachment = attachments.object_at_indexed_subscript(0UL)
   attachment.set_pixel_format(@Metal.MTL_PIXEL_FORMAT_BGRA8_UNORM)
   device.new_render_pipeline_state_with_descriptor(desc)
 }
@@ -215,10 +201,7 @@ fn make_gpu() -> Gpu {
     Some(obj) => @Metal.MTLDevice::from_object(obj)
     None => abort("this Mac has no Metal device")
   }
-  let device_name = match device.name() {
-    Some(name) => name.to_str()
-    None => "Metal"
-  }
+  let device_name = device.name()
   let queue = expect(device.new_command_queue(), "MTLCommandQueue")
   let lib = try compile_library(device, shader_source()) catch {
     err => {
@@ -237,18 +220,15 @@ fn make_gpu() -> Gpu {
     }
     pipelines.push(pipe)
   }
-  let layer = expect(@QuartzCore.CAMetalLayer::new(), "CAMetalLayer")
+  let layer = @QuartzCore.CAMetalLayer::new()
   layer.set_device(Some(device))
   layer.set_pixel_format(@Metal.MTL_PIXEL_FORMAT_BGRA8_UNORM)
   layer.set_framebuffer_only(true)
   layer.set_display_sync_enabled(true)
   layer.set_allows_next_drawable_timeout(true)
   layer.set_maximum_drawable_count(3UL)
-  match @AppKit.NSColor::black_color() {
-    Some(color) =>
-      layer.as_calayer().set_background_color(Some(color.cg_color()))
-    None => ()
-  }
+  let color = @AppKit.NSColor::black_color()
+  layer.as_calayer().set_background_color(Some(color.cg_color()))
   { device_name, queue, pipelines, layer }
 }
 
@@ -293,26 +273,22 @@ fn refresh_status(demo : Demo) -> Unit {
 
 ///|
 fn stop_app() -> Unit {
-  match @AppKit.ns_app() {
+  let app = @AppKit.ns_app()
+  app.stop()
+  // `stop:` returns from `run` only after another event is dequeued.
+  match @AppKit.NSEvent::other_event_with_type(
+    @AppKit.NSEventTypeApplicationDefined,
+    location=@CoreGraphics.CGPoint::new(0.0, 0.0),
+    modifier_flags=@Objc2Runtime.Bitflags::new(0L),
+    timestamp=0.0,
+    window_number=0L,
+    context=None,
+    subtype=0,
+    data1=0L,
+    data2=0L,
+  ) {
+    Some(event) => app.post_event(event, at_start=true)
     None => ()
-    Some(app) => {
-      app.stop()
-      // `stop:` returns from `run` only after another event is dequeued.
-      match @AppKit.NSEvent::other_event_with_type(
-        @AppKit.NSEventTypeApplicationDefined,
-        location=@CoreGraphics.CGPoint::new(0.0, 0.0),
-        modifier_flags=@Objc2Runtime.Bitflags::new(0L),
-        timestamp=0.0,
-        window_number=0L,
-        context=None,
-        subtype=0,
-        data1=0L,
-        data2=0L,
-      ) {
-        Some(event) => app.post_event(event, at_start=true)
-        None => ()
-      }
-    }
   }
 }
 
@@ -358,22 +334,10 @@ fn draw(demo : Demo) -> Unit {
     Some(d) => d
     None => return
   }
-  let texture = match drawable.texture() {
-    Some(t) => t
-    None => return
-  }
-  let pass = match @Metal.MTLRenderPassDescriptor::render_pass_descriptor() {
-    Some(p) => p
-    None => return
-  }
-  let colors = match pass.color_attachments() {
-    Some(c) => c
-    None => return
-  }
-  let color = match colors.object_at_indexed_subscript(0UL) {
-    Some(c) => c
-    None => return
-  }
+  let texture = drawable.texture()
+  let pass = @Metal.MTLRenderPassDescriptor::render_pass_descriptor()
+  let colors = pass.color_attachments()
+  let color = colors.object_at_indexed_subscript(0UL)
   let attachment = color.as_mtlrenderpassattachmentdescriptor()
   attachment.set_texture(Some(texture))
   attachment.set_load_action(@Metal.MTLLoadActionClear)
@@ -431,14 +395,8 @@ fn configure_cell(field : @AppKit.NSTextField, text : String) -> Unit {
   field.set_draws_background(false)
   field.as_nscontrol().set_string_value(text)
   field.as_nscontrol().set_alignment(@AppKit.NS_TEXT_ALIGNMENT_LEFT)
-  match @AppKit.NSFont::system_font_of_size(13.0) {
-    Some(font) => field.as_nscontrol().set_font(Some(font))
-    None => ()
-  }
-  match @AppKit.NSColor::label_color() {
-    Some(color) => field.set_text_color(Some(color))
-    None => ()
-  }
+  field.as_nscontrol().set_font(Some(@AppKit.NSFont::system_font_of_size(13.0)))
+  field.set_text_color(Some(@AppKit.NSColor::label_color()))
 }
 
 ///|
@@ -452,9 +410,9 @@ fn cell_view(
   if row < 0L || row >= names.length().to_int64() {
     return None
   }
-  let ident = match column.bind(fn(c) { c.identifier() }) {
-    Some(s) => s
-    None => ns("shader")
+  let ident = match column {
+    Some(c) => c.identifier()
+    None => "shader"
   }
   let text = names[row.to_int()]
   let field = match table.make_view_with_identifier(
@@ -463,9 +421,9 @@ fn cell_view(
   ) {
     Some(view) => @AppKit.NSTextField::from_object(view.as_object())
     None => {
-      let created = expect(@AppKit.NSTextField::label(text), "cell")
+      let created = @AppKit.NSTextField::label(text)
       created.as_nsview().as_nsuserinterfaceitemidentification().set_identifier(
-        Some(ident),
+        Some(ns(ident)),
       )
       created
     }
@@ -549,27 +507,21 @@ fn make_controller(demo : Demo) -> @Foundation.NSObject {
       _me,
       _note
     ) {
-      match @AppKit.ns_app() {
-        Some(running) => running.activate_ignoring_other_apps(true)
-        None => ()
-      }
+      @AppKit.ns_app().activate_ignoring_other_apps(true)
     })
   @Foundation.NSObject::from_object(expect(decl.instance(), "controller"))
 }
 
 ///|
 fn install_menu(app : @AppKit.NSApplication) -> @AppKit.NSMenu {
-  let bar = expect(@AppKit.NSMenu::new(), "menu bar")
-  let app_item = expect(@AppKit.NSMenuItem::new(), "app menu item")
+  let bar = @AppKit.NSMenu::new()
+  let app_item = @AppKit.NSMenuItem::new()
   bar.add_item(app_item)
-  let menu = expect(@AppKit.NSMenu::new(), "app menu")
-  let quit = expect(
-    expect(@AppKit.NSMenuItem::alloc(), "quit item").init_with_title(
-      ns("Quit objc2"),
-      action=Some(@Objc2Runtime.sel_register(b"terminate:")),
-      key_equivalent=ns("q"),
-    ),
-    "quit item init",
+  let menu = @AppKit.NSMenu::new()
+  let quit = @AppKit.NSMenuItem::alloc().init_with_title(
+    ns("Quit objc2"),
+    action=Some(@Objc2Runtime.sel_register(b"terminate:")),
+    key_equivalent=ns("q"),
   )
   menu.add_item(quit)
   app_item.set_submenu(Some(menu))
@@ -604,7 +556,7 @@ fn place_label(
   frame : @CoreGraphics.CGRect,
   mask : UInt64,
 ) -> @AppKit.NSTextField {
-  let field = expect(@AppKit.NSTextField::label(text), text)
+  let field = @AppKit.NSTextField::label(text)
   place(field.as_nsview(), frame, mask)
   field
 }
@@ -627,12 +579,9 @@ fn open_window(gpu : Gpu, budget : Int) -> Chrome {
     @AppKit.NSWindowStyleMask::closable() |
     @AppKit.NSWindowStyleMask::miniaturizable() |
     @AppKit.NSWindowStyleMask::resizable()
-  let win = expect(
-    @AppKit.NSWindow::buffered_rect(
-      @CoreGraphics.CGRect::new(0.0, 0.0, root_w, root_h),
-      style,
-    ),
-    "NSWindow",
+  let win = @AppKit.NSWindow::buffered_rect(
+    @CoreGraphics.CGRect::new(0.0, 0.0, root_w, root_h),
+    style,
   )
   win.set_title("objc2 — AppKit + Metal")
   win.set_content_min_size(@CoreGraphics.CGSize::new(760.0, 480.0))
@@ -658,43 +607,25 @@ fn open_window(gpu : Gpu, budget : Int) -> Chrome {
   let table_top = section_y - 8.0
   let table_h = table_top - table_bottom
   let rect = fn(x, y, w, h) { @CoreGraphics.CGRect::new(x, y, w, h) }
-  let sidebar = expect(
-    @AppKit.NSView::with_frame(rect(0.0, 0.0, side_w, height)),
-    "sidebar",
-  )
+  let sidebar = @AppKit.NSView::with_frame(rect(0.0, 0.0, side_w, height))
   place(sidebar, rect(0.0, 0.0, side_w, height), STRETCH_HEIGHT)
   let title = place_label("objc2", rect(inner_x, title_y, inner_w, title_h), PIN_TOP)
-  match @AppKit.NSFont::system_font_of_size_weight(18.0, 0.4) {
-    Some(font) => title.as_nscontrol().set_font(Some(font))
-    None => ()
-  }
+  title.as_nscontrol().set_font(Some(@AppKit.NSFont::system_font_of_size_weight(18.0, 0.4)))
   let device_label = place_label(
     gpu.device_name,
     rect(inner_x, device_y, inner_w, device_h),
     PIN_TOP,
   )
-  match @AppKit.NSFont::system_font_of_size(12.0) {
-    Some(font) => device_label.as_nscontrol().set_font(Some(font))
-    None => ()
-  }
-  match @AppKit.NSColor::secondary_label_color() {
-    Some(color) => device_label.set_text_color(Some(color))
-    None => ()
-  }
+  device_label.as_nscontrol().set_font(Some(@AppKit.NSFont::system_font_of_size(12.0)))
+  device_label.set_text_color(Some(@AppKit.NSColor::secondary_label_color()))
   let section = place_label(
     "Shaders",
     rect(inner_x, section_y, inner_w, section_h),
     PIN_TOP,
   )
-  match @AppKit.NSFont::system_font_of_size_weight(12.0, 0.3) {
-    Some(font) => section.as_nscontrol().set_font(Some(font))
-    None => ()
-  }
-  let scroll = expect(
-    expect(@AppKit.NSScrollView::alloc(), "scroll").init_with_frame(
-      rect(inner_x, table_bottom, inner_w, table_h),
-    ),
-    "scroll init",
+  section.as_nscontrol().set_font(Some(@AppKit.NSFont::system_font_of_size_weight(12.0, 0.3)))
+  let scroll = @AppKit.NSScrollView::alloc().init_with_frame(
+    rect(inner_x, table_bottom, inner_w, table_h),
   )
   scroll.set_has_vertical_scroller(true)
   scroll.set_has_horizontal_scroller(false)
@@ -702,18 +633,10 @@ fn open_window(gpu : Gpu, budget : Int) -> Chrome {
   scroll.set_border_type(0UL)
   scroll.set_draws_background(false)
   place(scroll.as_nsview(), rect(inner_x, table_bottom, inner_w, table_h), STRETCH)
-  let table = expect(
-    expect(@AppKit.NSTableView::alloc(), "table").init_with_frame(
-      rect(0.0, 0.0, inner_w, table_h),
-    ),
-    "table init",
+  let table = @AppKit.NSTableView::alloc().init_with_frame(
+    rect(0.0, 0.0, inner_w, table_h),
   )
-  let column = expect(
-    expect(@AppKit.NSTableColumn::alloc(), "column").init_with_identifier(
-      ns("shader"),
-    ),
-    "column init",
-  )
+  let column = @AppKit.NSTableColumn::alloc().init_with_identifier(ns("shader"))
   column.set_title("Shader")
   column.set_width(inner_w)
   column.set_resizing_mask(@AppKit.NSTableColumnResizingOptions::autoresizing_mask())
@@ -735,36 +658,24 @@ fn open_window(gpu : Gpu, budget : Int) -> Chrome {
     rect(inner_x, speed_y, inner_w, speed_h),
     PIN_BOTTOM,
   )
-  match @AppKit.NSFont::system_font_of_size(12.0) {
-    Some(font) => speed_label.as_nscontrol().set_font(Some(font))
-    None => ()
-  }
-  let slider = expect(
-    @AppKit.NSSlider::slider_with_value(
-      1.0,
-      min_value=0.2,
-      max_value=3.0,
-      action=@Objc2Runtime.sel_register(b"speedChanged:"),
-    ),
-    "slider",
+  speed_label.as_nscontrol().set_font(Some(@AppKit.NSFont::system_font_of_size(12.0)))
+  let slider = @AppKit.NSSlider::slider_with_value(
+    1.0,
+    min_value=0.2,
+    max_value=3.0,
+    action=@Objc2Runtime.sel_register(b"speedChanged:"),
   )
   slider.as_nscontrol().set_continuous(true)
   place(slider.as_nsview(), rect(inner_x, slider_y, inner_w, 24.0), PIN_BOTTOM)
-  let animate = expect(
-    @AppKit.NSButton::checkbox_with_title(
-      ns("Animate"),
-      action=@Objc2Runtime.sel_register(b"animateChanged:"),
-    ),
-    "animate",
+  let animate = @AppKit.NSButton::checkbox_with_title(
+    ns("Animate"),
+    action=@Objc2Runtime.sel_register(b"animateChanged:"),
   )
   animate.set_state(1L)
   place(animate.as_nsview(), rect(inner_x, check_y, inner_w, 22.0), PIN_BOTTOM)
-  let reset = expect(
-    @AppKit.NSButton::button_with_title(
-      ns("Reset time"),
-      action=@Objc2Runtime.sel_register(b"resetTime:"),
-    ),
-    "reset",
+  let reset = @AppKit.NSButton::button_with_title(
+    ns("Reset time"),
+    action=@Objc2Runtime.sel_register(b"resetTime:"),
   )
   reset.set_bezel_style(@AppKit.NSBezelStyleRounded)
   place(reset.as_nsview(), rect(inner_x, reset_y, inner_w, 30.0), PIN_BOTTOM)
@@ -773,14 +684,8 @@ fn open_window(gpu : Gpu, budget : Int) -> Chrome {
     rect(inner_x, status_y, inner_w, 22.0),
     PIN_BOTTOM,
   )
-  match @AppKit.NSFont::system_font_of_size(12.0) {
-    Some(font) => status.as_nscontrol().set_font(Some(font))
-    None => ()
-  }
-  match @AppKit.NSColor::secondary_label_color() {
-    Some(color) => status.set_text_color(Some(color))
-    None => ()
-  }
+  status.as_nscontrol().set_font(Some(@AppKit.NSFont::system_font_of_size(12.0)))
+  status.set_text_color(Some(@AppKit.NSColor::secondary_label_color()))
   sidebar.add_subview(title.as_nsview())
   sidebar.add_subview(device_label.as_nsview())
   sidebar.add_subview(section.as_nsview())
@@ -790,24 +695,22 @@ fn open_window(gpu : Gpu, budget : Int) -> Chrome {
   sidebar.add_subview(animate.as_nsview())
   sidebar.add_subview(reset.as_nsview())
   sidebar.add_subview(status.as_nsview())
-  let metal = expect(
-    @AppKit.NSView::with_frame(rect(side_w, 0.0, width - side_w, height)),
-    "metal view",
+  let metal = @AppKit.NSView::with_frame(
+    rect(side_w, 0.0, width - side_w, height),
   )
   place(metal, rect(side_w, 0.0, width - side_w, height), STRETCH)
   metal.set_layer(Some(gpu.layer.as_calayer()))
   metal.set_wants_layer(true)
   metal.set_layer_contents_redraw_policy(@AppKit.NSViewLayerContentsRedrawNever)
-  let rule = expect(
-    @AppKit.NSView::with_frame(rect(side_w - 1.0, 0.0, 1.0, height)),
-    "separator",
-  )
+  let rule = @AppKit.NSView::with_frame(rect(side_w - 1.0, 0.0, 1.0, height))
   place(rule, rect(side_w - 1.0, 0.0, 1.0, height), STRETCH_HEIGHT)
   rule.set_wants_layer(true)
-  match (rule.layer(), @AppKit.NSColor::separator_color()) {
-    (Some(layer), Some(color)) =>
-      layer.set_background_color(Some(color.cg_color()))
-    _ => ()
+  match rule.layer() {
+    Some(layer) =>
+      layer.set_background_color(
+        Some(@AppKit.NSColor::separator_color().cg_color()),
+      )
+    None => ()
   }
   content.add_subview(sidebar)
   content.add_subview(rule)
@@ -849,11 +752,9 @@ fn wire(chrome : Chrome, controller : @Foundation.NSObject) -> Unit {
   chrome.demo.window.set_delegate(
     Some(@AppKit.NSWindowDelegate::from_object(obj)),
   )
-  match @AppKit.ns_app() {
-    Some(app) =>
-      app.set_delegate(Some(@AppKit.NSApplicationDelegate::from_object(obj)))
-    None => ()
-  }
+  @AppKit.ns_app().set_delegate(
+    Some(@AppKit.NSApplicationDelegate::from_object(obj)),
+  )
   let target = Some(controller)
   chrome.slider.as_nscontrol().set_target(target)
   chrome.animate.as_nscontrol().set_target(target)
@@ -868,44 +769,36 @@ fn wire(chrome : Chrome, controller : @Foundation.NSObject) -> Unit {
 
 ///|
 fn wake_app() -> Unit {
-  match @AppKit.ns_app() {
+  let app = @AppKit.ns_app()
+  match @AppKit.NSEvent::other_event_with_type(
+    @AppKit.NSEventTypeApplicationDefined,
+    location=@CoreGraphics.CGPoint::new(0.0, 0.0),
+    modifier_flags=@Objc2Runtime.Bitflags::new(0L),
+    timestamp=0.0,
+    window_number=0L,
+    context=None,
+    subtype=0,
+    data1=0L,
+    data2=0L,
+  ) {
+    Some(event) => app.post_event(event, at_start=true)
     None => ()
-    Some(app) =>
-      match @AppKit.NSEvent::other_event_with_type(
-        @AppKit.NSEventTypeApplicationDefined,
-        location=@CoreGraphics.CGPoint::new(0.0, 0.0),
-        modifier_flags=@Objc2Runtime.Bitflags::new(0L),
-        timestamp=0.0,
-        window_number=0L,
-        context=None,
-        subtype=0,
-        data1=0L,
-        data2=0L,
-      ) {
-        Some(event) => app.post_event(event, at_start=true)
-        None => ()
-      }
   }
 }
 
 ///|
 fn schedule_tick(controller : @Objc2Runtime.Object) -> @Foundation.NSTimer {
-  let timer = expect(
-    @Foundation.NSTimer::scheduled_timer_with_time_interval_target(
-      1.0 / 60.0,
-      @Foundation.NSObject::from_object(controller),
-      selector=@Objc2Runtime.sel_register(b"tick:"),
-      user_info=None,
-      repeats=true,
-    ),
-    "NSTimer",
+  let timer = @Foundation.NSTimer::scheduled_timer_with_time_interval_target(
+    1.0 / 60.0,
+    @Foundation.NSObject::from_object(controller),
+    selector=@Objc2Runtime.sel_register(b"tick:"),
+    user_info=None,
+    repeats=true,
   )
-  match (
-    @Foundation.NSRunLoop::main_run_loop(),
-    @Foundation.NSRunLoop::common_modes(),
-  ) {
-    (Some(rl), Some(mode)) => rl.add_timer(timer, for_mode=mode)
-    _ => abort("NSRunLoop common modes")
+  let rl = @Foundation.NSRunLoop::main_run_loop()
+  match @Foundation.NSRunLoop::common_modes() {
+    Some(mode) => rl.add_timer(timer, for_mode=mode)
+    None => abort("NSRunLoop common modes")
   }
   // The in-flight `nextEvent` wait started before this timer existed.
   wake_app()
@@ -915,7 +808,7 @@ fn schedule_tick(controller : @Objc2Runtime.Object) -> @Foundation.NSTimer {
 ///|
 fn main {
   let budget = frame_budget()
-  let app = expect(@AppKit.ns_app(), "NSApp")
+  let app = @AppKit.ns_app()
   ignore(
     app.set_activation_policy(@AppKit.NSApplicationActivationPolicy::regular()),
   )
