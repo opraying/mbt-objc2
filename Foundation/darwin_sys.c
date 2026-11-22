@@ -192,3 +192,67 @@ int32_t objc2_foundation_atomic_swap_files(moonbit_bytes_t path_a_cstr,
   }
   return 0;
 }
+
+MOONBIT_FFI_EXPORT
+int32_t objc2_foundation_host_cpu_ticks(uint64_t *out_user,
+                                        uint64_t *out_system,
+                                        uint64_t *out_idle,
+                                        uint64_t *out_nice) {
+  if (out_user != NULL) *out_user = 0;
+  if (out_system != NULL) *out_system = 0;
+  if (out_idle != NULL) *out_idle = 0;
+  if (out_nice != NULL) *out_nice = 0;
+  if (out_user == NULL || out_system == NULL || out_idle == NULL ||
+      out_nice == NULL) {
+    return 0;
+  }
+  mach_port_t host = mach_host_self();
+  if (host == MACH_PORT_NULL) {
+    return 0;
+  }
+  host_cpu_load_info_data_t cpu;
+  mach_msg_type_number_t count = HOST_CPU_LOAD_INFO_COUNT;
+  kern_return_t kr = host_statistics(host, HOST_CPU_LOAD_INFO,
+                                     (host_info_t)&cpu, &count);
+  mach_port_deallocate(mach_task_self(), host);
+  if (kr != KERN_SUCCESS) {
+    return 0;
+  }
+  *out_user = (uint64_t)cpu.cpu_ticks[CPU_STATE_USER];
+  *out_system = (uint64_t)cpu.cpu_ticks[CPU_STATE_SYSTEM];
+  *out_idle = (uint64_t)cpu.cpu_ticks[CPU_STATE_IDLE];
+  *out_nice = (uint64_t)cpu.cpu_ticks[CPU_STATE_NICE];
+  return 1;
+}
+
+static uint64_t objc2_time_value_nanos(time_value_t tv) {
+  uint64_t sec = tv.seconds > 0 ? (uint64_t)tv.seconds : 0ULL;
+  uint64_t usec = tv.microseconds > 0 ? (uint64_t)tv.microseconds : 0ULL;
+  return sec * 1000000000ULL + usec * 1000ULL;
+}
+
+MOONBIT_FFI_EXPORT
+int32_t objc2_foundation_process_cpu_time_nanos(uint64_t *out_nanos) {
+  if (out_nanos != NULL) {
+    *out_nanos = 0;
+  }
+  if (out_nanos == NULL) {
+    return 0;
+  }
+  struct mach_task_basic_info tb;
+  mach_msg_type_number_t tb_count = MACH_TASK_BASIC_INFO_COUNT;
+  kern_return_t kr1 = task_info(mach_task_self(), MACH_TASK_BASIC_INFO,
+                                (task_info_t)&tb, &tb_count);
+  struct task_thread_times_info tt;
+  mach_msg_type_number_t tt_count = TASK_THREAD_TIMES_INFO_COUNT;
+  kern_return_t kr2 = task_info(mach_task_self(), TASK_THREAD_TIMES_INFO,
+                                (task_info_t)&tt, &tt_count);
+  if (kr1 != KERN_SUCCESS || kr2 != KERN_SUCCESS) {
+    return 0;
+  }
+  *out_nanos = objc2_time_value_nanos(tb.user_time) +
+               objc2_time_value_nanos(tb.system_time) +
+               objc2_time_value_nanos(tt.user_time) +
+               objc2_time_value_nanos(tt.system_time);
+  return 1;
+}

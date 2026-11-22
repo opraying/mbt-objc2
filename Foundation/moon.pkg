@@ -11,4 +11,9 @@ supported_targets = "native"
 
 options(
   "native-stub": [ "foundation.generated.m", "darwin_sys.c" ],
+  link: {
+    "native": {
+      "stub-cc-flags": "-O2 -DNDEBUG",
+    },
+  },
 )

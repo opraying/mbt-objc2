@@ -431,7 +431,11 @@ fn write_opaque_files(
       _ => ()
     }
   }
-  write_out(opaques_path("Objc2Runtime"), emit_opaques_mbt(opaques))
+  let runtime_path = opaques_path("Objc2Runtime")
+  let runtime_body = emit_opaques_mbt(opaques)
+  if read_utf8_file(runtime_path).unwrap_or("") != runtime_body {
+    write_out(runtime_path, runtime_body)
+  }
   let written : Map[String, Bool] = Map([])
   for p in opaque_file_pkgs(pkg_configs) {
     if p == "Objc2Runtime" || !pkg_has_moon_pkg(p) {

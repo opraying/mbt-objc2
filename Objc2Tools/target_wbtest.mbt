@@ -402,3 +402,21 @@ test "render_target_moon_pkg keeps test-only imports" {
   assert_true(moved.contains("  \"opraying/objc2/Metal\",\n}"))
   assert_false(moved.contains("for \"test\""))
 }
+
+///|
+test "render_target_moon_pkg emits and preserves stub-cc-flags for Foundation" {
+  let rendered_fnd = render_target_moon_pkg(
+    "Foundation",
+    "",
+    "foundation.generated.m",
+    ["Objc2Runtime", "Dispatch", "CoreFoundation"],
+  )
+  assert_true(rendered_fnd.contains("\"stub-cc-flags\": \"-O2 -DNDEBUG\","))
+  let preserved = render_target_moon_pkg(
+    "Foundation",
+    rendered_fnd,
+    "foundation.generated.m",
+    ["Objc2Runtime", "Dispatch", "CoreFoundation"],
+  )
+  assert_eq(preserved, rendered_fnd)
+}

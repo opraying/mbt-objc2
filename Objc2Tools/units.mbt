@@ -469,6 +469,7 @@ pub fn render_target_moon_pkg(
 ) -> String {
   let header_lines : Array[String] = []
   let mut native_stub_line = ""
+  let mut stub_cc_flags_line = ""
   let mut in_header = true
   // Handwritten `import { … } for "test"` blocks survive regeneration, and
   // their packages stay out of the main import list.
@@ -515,6 +516,8 @@ pub fn render_target_moon_pkg(
     }
     if trimmed.has_prefix("\"native-stub\":") {
       native_stub_line = trimmed
+    } else if trimmed.has_prefix("\"stub-cc-flags\":") {
+      stub_cc_flags_line = trimmed
     }
   }
   if debug && !extra_imports.contains("moonbitlang/core/debug") {
@@ -528,6 +531,12 @@ pub fn render_target_moon_pkg(
   }
   if !native_stub_line.has_suffix(",") {
     native_stub_line = "\{native_stub_line},"
+  }
+  if stub_cc_flags_line.is_empty() && pkg == "Foundation" {
+    stub_cc_flags_line = "\"stub-cc-flags\": \"-O2 -DNDEBUG\","
+  }
+  if !stub_cc_flags_line.is_empty() && !stub_cc_flags_line.has_suffix(",") {
+    stub_cc_flags_line = "\{stub_cc_flags_line},"
   }
 
   let buf = StringBuilder()
@@ -559,6 +568,13 @@ pub fn render_target_moon_pkg(
   }
   buf.write_string("\nsupported_targets = \"native\"\n\noptions(\n")
   buf.write_string("  \{native_stub_line}\n")
+  if !stub_cc_flags_line.is_empty() {
+    buf.write_string("  link: {\n")
+    buf.write_string("    \"native\": {\n")
+    buf.write_string("      \{stub_cc_flags_line}\n")
+    buf.write_string("    },\n")
+    buf.write_string("  },\n")
+  }
   buf.write_string(")\n")
   buf.to_string()
 }

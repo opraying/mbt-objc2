@@ -27,6 +27,37 @@ pub fn NSUserDefaults::set_string(
 }
 
 ///|
+/// Store string `value` under `key` with unambiguous labeled arguments.
+pub fn NSUserDefaults::set_string_for_key(
+  self : NSUserDefaults,
+  key~ : String,
+  value~ : String,
+) -> Unit {
+  self.set_object(
+    Some(NSString::of(value).as_nsobject()),
+    for_key=NSString::of(key),
+  )
+}
+
+///|
+/// Return the string associated with `key`, or `None` if absent or non-string.
+pub fn NSUserDefaults::string_value_for_key(
+  self : NSUserDefaults,
+  key~ : String,
+) -> String? {
+  self.string_for_key(key)
+}
+
+///|
+/// Remove any value stored for `key` (`-[NSUserDefaults removeObjectForKey:]`).
+pub fn NSUserDefaults::remove_key(
+  self : NSUserDefaults,
+  key~ : String,
+) -> Unit {
+  self.remove_object_for_key(key)
+}
+
+///|
 /// Return the boolean value associated with `key` (`false` if absent).
 pub fn NSUserDefaults::get_bool(self : NSUserDefaults, key : String) -> Bool {
   self.bool_for_key(key)

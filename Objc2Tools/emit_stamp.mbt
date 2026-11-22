@@ -34,6 +34,45 @@ fn emit_opaques_sidecar_path(pkg : String) -> String {
 }
 
 ///|
+fn emit_classes_sidecar_path(pkg : String) -> String {
+  "_cache/emit-stamps/\{pkg}.classes"
+}
+
+///|
+pub fn emit_classes_sidecar_store(
+  pkg : String,
+  classes : Array[String],
+) -> Unit {
+  if pkg.is_empty() {
+    return
+  }
+  let body = if classes.length() == 0 { "-" } else { classes.join("\n") }
+  ignore(write_utf8_file(emit_classes_sidecar_path(pkg), body))
+}
+
+///|
+pub fn emit_classes_sidecar_load(
+  pkg : String,
+  known : Map[String, String],
+) -> Bool {
+  if pkg.is_empty() {
+    return false
+  }
+  match read_utf8_file(emit_classes_sidecar_path(pkg)) {
+    Err(_) => false
+    Ok(text) => {
+      for raw in text.split("\n") {
+        let name = raw.trim().to_owned()
+        if !name.is_empty() && name != "-" {
+          known_add(known, name, pkg)
+        }
+      }
+      true
+    }
+  }
+}
+
+///|
 pub fn emit_opaques_sidecar_store(
   pkg : String,
   unit_opaques : Map[String, Bool],
@@ -363,13 +402,8 @@ pub fn emit_stamp_try_skip(
   if pkg.is_empty() {
     return false
   }
-  match read_utf8_file(u.mbt_out) {
-    Err(_) => return false
-    Ok(_) => ()
-  }
-  match read_utf8_file(u.c_out) {
-    Err(_) => return false
-    Ok(_) => ()
+  if !file_exists_nonempty(u.mbt_out) || !file_exists_nonempty(u.c_out) {
+    return false
   }
   let ir_paths = slice_ir_paths(u, slices, cfg)
   // Empty ir_paths: package unsupported on these slices (e.g. WatchKit on
@@ -390,13 +424,19 @@ pub fn emit_stamp_try_skip(
     Ok(prev) => {
       if prev != digest {
         false
+      } else if emit_classes_sidecar_load(pkg, known) {
+        emit_stamp_skips[0] = emit_stamp_skips[0] + 1
+        ir_cache_log("emit-stamp skip \{pkg}")
+        true
       } else {
         match read_utf8_file(u.mbt_out) {
           Err(_) => false
           Ok(text) => {
-            for name in generated_owned_classes(text) {
+            let classes = generated_owned_classes(text)
+            for name in classes {
               known_add(known, name, pkg)
             }
+            emit_classes_sidecar_store(pkg, classes)
             emit_stamp_skips[0] = emit_stamp_skips[0] + 1
             ir_cache_log("emit-stamp skip \{pkg}")
             true
@@ -425,6 +465,10 @@ pub fn emit_stamp_store(
   let digest = emit_stamp_digest(
     emit_stamp_material(u, slices, cfg, handwritten, config_text),
   )
+  match read_utf8_file(u.mbt_out) {
+    Ok(text) => emit_classes_sidecar_store(pkg, generated_owned_classes(text))
+    Err(_) => ()
+  }
   match write_utf8_file(emit_stamp_path(pkg), digest) {
     Err(e) => ir_cache_log("emit-stamp store fail \{pkg}: \{e}")
     Ok(_) => ir_cache_log("emit-stamp store \{pkg}")

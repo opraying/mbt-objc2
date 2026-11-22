@@ -37,6 +37,14 @@ fn write_out(path : String, contents : String) -> Unit {
 }
 
 ///|
+fn write_out_if_changed(path : String, contents : String) -> Unit {
+  match read_utf8_file(path) {
+    Ok(prev) if prev == contents => ()
+    _ => write_out(path, contents)
+  }
+}
+
+///|
 /// Resolve `--target <platform>` / `--target=<platform>` / `-t <platform>`
 /// from CLI args, falling back to `OBJC2_TARGET` and defaulting to `MacOS`.
 pub fn parse_cli_target(
@@ -192,10 +200,10 @@ fn translate_fixture_unit(
       "warn: \{u.c_out}: skipped \{out.skips.length()} (translator cannot emit)",
     )
   }
-  write_out(u.c_out, out.c)
-  write_out(u.mbt_out, out.mbt)
+  write_out_if_changed(u.c_out, out.c)
+  write_out_if_changed(u.mbt_out, out.mbt)
   if !u.snippet_out.is_empty() {
-    write_out(u.snippet_out, out.native_stub)
+    write_out_if_changed(u.snippet_out, out.native_stub)
   }
   true
 }
@@ -789,41 +797,10 @@ fn main {
     Err(e) => die(e)
     Ok(t) => t
   }
-  let pkg_configs : Map[String, TranslationConfig] = Map([])
-  for path in list_translation_configs() {
-    pkg_configs.set(package_dir(path), load_config(path))
-  }
   let (only, with_deps) = parse_cli_only(args)
-  for p in only {
-    if !pkg_configs.contains(p) {
-      die("--only: no package \{p} (no \{p}/translation-config.toml)")
-    }
-  }
-  let selected = only_closure(only, with_deps, pkg_configs)
-  let wave_of : Map[String, Int] = Map([])
-  for wi, wave in topo_pkg_waves() {
-    for p in wave {
-      wave_of.set(p, wi)
-    }
-  }
   let partial = only.length() != 0
-  let known : Map[String, String] = Map([])
-  match known_file {
-    Some(path) => load_known_file(path, known)
-    None => ()
-  }
   load_opaque_table()
   load_doc_links()
-  let opaques : Map[String, Bool] = Map([])
-  // Always seed so emit-stamp skips do not drop named opaques from prior runs.
-  if !skip_opaques {
-    for p in opaque_file_pkgs(pkg_configs) {
-      match read_utf8_file(opaques_path(p)) {
-        Err(_) => ()
-        Ok(existing_opaques) => seed_existing_opaques(existing_opaques, opaques)
-      }
-    }
-  }
   let slices : Array[Slice] = []
   let names : Array[String] = []
   for t in targets {
@@ -849,6 +826,37 @@ fn main {
       "generate slices=\{label} ok=\{units.length()} fail=0 skip=0 reused=0 ir-cache hit=0 miss=0 emit-stamp skip=\{units.length()} (run-stamp fast path)",
     )
     return
+  }
+  let pkg_configs : Map[String, TranslationConfig] = Map([])
+  for path in list_translation_configs() {
+    pkg_configs.set(package_dir(path), load_config(path))
+  }
+  for p in only {
+    if !pkg_configs.contains(p) {
+      die("--only: no package \{p} (no \{p}/translation-config.toml)")
+    }
+  }
+  let selected = only_closure(only, with_deps, pkg_configs)
+  let wave_of : Map[String, Int] = Map([])
+  for wi, wave in topo_pkg_waves() {
+    for p in wave {
+      wave_of.set(p, wi)
+    }
+  }
+  let known : Map[String, String] = Map([])
+  match known_file {
+    Some(path) => load_known_file(path, known)
+    None => ()
+  }
+  let opaques : Map[String, Bool] = Map([])
+  // Always seed so emit-stamp skips do not drop named opaques from prior runs.
+  if !skip_opaques {
+    for p in opaque_file_pkgs(pkg_configs) {
+      match read_utf8_file(opaques_path(p)) {
+        Err(_) => ()
+        Ok(existing_opaques) => seed_existing_opaques(existing_opaques, opaques)
+      }
+    }
   }
   let mut ok = 0
   let mut failed = 0
@@ -881,11 +889,14 @@ fn main {
           None => load_config(u.config)
         }
         if emit_stamp_try_skip(u, slices, cfg, known) {
-          write_package_readme(pkg)
+          if !file_exists_nonempty("\{pkg}/README.md") {
+            write_package_readme(pkg)
+          }
           if !skip_opaques {
             note_unit_opaques(u, slices, cfg, opaques)
           }
-          if !skip_moon_pkg {
+          if !skip_moon_pkg &&
+            (emitted_any || !file_exists_nonempty("\{pkg}/moon.pkg")) {
             match read_utf8_file(u.mbt_out) {
               Ok(text) =>
                 sync_pkg_moon_pkg(u, cfg, text, slices[0].target, pkg_configs)
@@ -896,6 +907,9 @@ fn main {
         } else {
           todo.push((u, cfg))
         }
+      }
+      if todo.length() > 0 {
+        emitted_any = true
       }
       if todo.length() == 1 {
         let (u, cfg) = todo[0]
@@ -1028,11 +1042,15 @@ fn main {
           None => load_config(u.config)
         }
         if emit_stamp_try_skip(u, slices, cfg, known) {
-          write_package_readme(pkg_of(u))
+          let pkg = pkg_of(u)
+          if !file_exists_nonempty("\{pkg}/README.md") {
+            write_package_readme(pkg)
+          }
           if !skip_opaques {
             note_unit_opaques(u, slices, cfg, opaques)
           }
-          if !skip_moon_pkg {
+          if !skip_moon_pkg &&
+            (emitted_any || !file_exists_nonempty("\{pkg}/moon.pkg")) {
             match read_utf8_file(u.mbt_out) {
               Ok(text) =>
                 sync_pkg_moon_pkg(u, cfg, text, slices[0].target, pkg_configs)
@@ -1096,7 +1114,7 @@ fn main {
         }
       }
     }
-    if !partial {
+    if !partial && (emitted_any || !file_exists_nonempty(OPAQUE_OWNERS_PATH)) {
       update_opaque_table(opaques, pkg_configs, wave_of)
     }
   }

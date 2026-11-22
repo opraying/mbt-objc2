@@ -42,6 +42,21 @@ extern "C" fn objc2_foundation_atomic_swap_files(
 ) -> Int = "objc2_foundation_atomic_swap_files"
 
 ///|
+#borrow(out_user, out_system, out_idle, out_nice)
+extern "C" fn objc2_foundation_host_cpu_ticks(
+  out_user : FixedArray[UInt64],
+  out_system : FixedArray[UInt64],
+  out_idle : FixedArray[UInt64],
+  out_nice : FixedArray[UInt64],
+) -> Int = "objc2_foundation_host_cpu_ticks"
+
+///|
+#borrow(out_nanos)
+extern "C" fn objc2_foundation_process_cpu_time_nanos(
+  out_nanos : FixedArray[UInt64],
+) -> Int = "objc2_foundation_process_cpu_time_nanos"
+
+///|
 fn utf8_bytes_to_string(bytes : Bytes) -> String? {
   match NSString::from_utf8(bytes) {
     Some(s) => Some(s.to_string())
@@ -142,5 +157,34 @@ pub fn atomic_swap_files(
   if rc != 0 {
     let err = NSError::new(rc.to_int64(), "NSPOSIXErrorDomain")
     raise @Objc2Runtime.CocoaError::from_object(Some(err.as_object())).unwrap()
+  }
+}
+
+///|
+/// Return cumulative host CPU ticks `(user, system, idle, nice)` via
+/// `host_statistics(mach_host_self(), HOST_CPU_LOAD_INFO, ...)`, or `None` on
+/// failure.
+pub fn host_cpu_ticks() -> (UInt64, UInt64, UInt64, UInt64)? {
+  let u = FixedArray::make(1, 0UL)
+  let s = FixedArray::make(1, 0UL)
+  let i = FixedArray::make(1, 0UL)
+  let n = FixedArray::make(1, 0UL)
+  if objc2_foundation_host_cpu_ticks(u, s, i, n) == 0 {
+    None
+  } else {
+    Some((u[0], s[0], i[0], n[0]))
+  }
+}
+
+///|
+/// Return total user + system CPU time consumed by the current process in
+/// nanoseconds via Mach `task_info` (`MACH_TASK_BASIC_INFO` +
+/// `TASK_THREAD_TIMES_INFO`), or `None` on failure.
+pub fn process_cpu_time_nanos() -> UInt64? {
+  let out = FixedArray::make(1, 0UL)
+  if objc2_foundation_process_cpu_time_nanos(out) == 0 {
+    None
+  } else {
+    Some(out[0])
   }
 }

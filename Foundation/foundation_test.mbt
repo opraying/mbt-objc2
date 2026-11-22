@@ -200,6 +200,23 @@ test "NSUserDefaults string bool round-trip and remove" {
   defaults.remove(bool_key)
   assert_true(defaults.get_string(str_key) is None)
   assert_false(defaults.get_bool(bool_key))
+
+  // Unambiguous labeled helpers (order-independent key~/value~)
+  let lbl_key1 = "com.objc2.test.defaults.lbl1.\{uid}"
+  let lbl_key2 = "com.objc2.test.defaults.lbl2.\{uid}"
+  defer {
+    defaults.remove_key(key=lbl_key1)
+    defaults.remove_key(key=lbl_key2)
+  }
+  assert_eq(defaults.string_value_for_key(key=lbl_key1), None)
+  defaults.set_string_for_key(key=lbl_key1, value="alpha")
+  defaults.set_string_for_key(value="beta", key=lbl_key2)
+  assert_eq(defaults.string_value_for_key(key=lbl_key1), Some("alpha"))
+  assert_eq(defaults.string_value_for_key(key=lbl_key2), Some("beta"))
+  defaults.remove_key(key=lbl_key1)
+  defaults.remove_key(key=lbl_key2)
+  assert_eq(defaults.string_value_for_key(key=lbl_key1), None)
+  assert_eq(defaults.string_value_for_key(key=lbl_key2), None)
 }
 
 ///|
@@ -569,4 +586,28 @@ test "darwin_sys sysctl, host_uuid, executable_path, rss, monotonic_nanos, atomi
     _ => false
   }
   assert_true(missing_swap)
+
+  let (u1, s1, i1, n1) = need(@Foundation.host_cpu_ticks(), "host_cpu_ticks#1")
+  let total1 = u1 + s1 + i1 + n1
+  assert_true(total1 > 0UL)
+  let cpu1 = need(
+    @Foundation.process_cpu_time_nanos(),
+    "process_cpu_time_nanos#1",
+  )
+  assert_true(cpu1 > 0UL)
+
+  let mut spin = 0UL
+  for k in 0..<50000 {
+    spin = spin + k.to_uint64()
+  }
+  assert_true(spin > 0UL)
+
+  let (u2, s2, i2, n2) = need(@Foundation.host_cpu_ticks(), "host_cpu_ticks#2")
+  let total2 = u2 + s2 + i2 + n2
+  assert_true(total2 >= total1)
+  let cpu2 = need(
+    @Foundation.process_cpu_time_nanos(),
+    "process_cpu_time_nanos#2",
+  )
+  assert_true(cpu2 >= cpu1)
 }
