@@ -1141,3 +1141,77 @@ test "Wave 15: panels config, passthrough vibrancy/glass, and NSWindow titlebar/
   win.set_titlebar_style(transparent=false)
   assert_false(win.titlebar_appears_transparent())
 }
+
+///|
+test "Wave 18: NSTextField::on_submit, NSTextView::on_text_changed, and NSImage::from_bytes" {
+  ignore(@AppKit.ns_app())
+
+  // NSTextField::on_submit
+  let tf = @AppKit.NSTextField::label("initial")
+  tf.set_text("hello submit")
+  let submitted : Array[String] = []
+  let sub = tf.on_submit(fn(s) { submitted.push(s) })
+  assert_true(sub.is_active())
+  assert_true(
+    tf
+    .as_nscontrol()
+    .send_action(
+      action=tf.as_nscontrol().action(),
+      to?=tf.as_nscontrol().target(),
+    ),
+  )
+  assert_eq(submitted, ["hello submit"])
+  tf.set_text("second submit")
+  assert_true(
+    tf
+    .as_nscontrol()
+    .send_action(
+      action=tf.as_nscontrol().action(),
+      to?=tf.as_nscontrol().target(),
+    ),
+  )
+  assert_eq(submitted, ["hello submit", "second submit"])
+  sub.cancel()
+  assert_false(sub.is_active())
+  sub.cancel()
+  assert_false(
+    tf
+    .as_nscontrol()
+    .send_action(
+      action=tf.as_nscontrol().action(),
+      to?=tf.as_nscontrol().target(),
+    ),
+  )
+  assert_eq(submitted, ["hello submit", "second submit"])
+
+  // NSTextView::on_text_changed
+  let tv = @AppKit.NSTextView::new()
+  let other_tv = @AppKit.NSTextView::new()
+  let tv_changes : Array[String] = []
+  let tv_sub = tv.on_text_changed(fn(s) { tv_changes.push(s) })
+  assert_true(tv_sub.is_active())
+  tv.as_nstext().set_string("draft 1")
+  other_tv.as_nstext().set_string("other")
+  let tv_note_name = @AppKit.ns_text_did_change_notification().unwrap_or(
+    "NSTextDidChangeNotification",
+  )
+  let center = @Foundation.NSNotificationCenter::default_center()
+  center.post_name(tv_note_name, Some(other_tv.as_nsobject()))
+  assert_eq(tv_changes, [])
+  center.post_name(tv_note_name, Some(tv.as_nsobject()))
+  assert_eq(tv_changes, ["draft 1"])
+  tv_sub.cancel()
+  assert_false(tv_sub.is_active())
+  tv_sub.cancel()
+  tv.as_nstext().set_string("draft 2")
+  center.post_name(tv_note_name, Some(tv.as_nsobject()))
+  assert_eq(tv_changes, ["draft 1"])
+
+  // NSImage::from_bytes
+  let png_1x1 = b"\x89PNG\r\n\x1a\n\x00\x00\x00\rIHDR\x00\x00\x00\x01\x00\x00\x00\x01\x08\x06\x00\x00\x00\x1f\x15\xc4\x89\x00\x00\x00\nIDATx\x9cc\x00\x01\x00\x00\x05\x00\x01\r\n-\xb4\x00\x00\x00\x00IEND\xaeB`\x82"
+  let img = need(@AppKit.NSImage::from_bytes(png_1x1), "NSImage::from_bytes")
+  assert_true(img.size().width > 0.0)
+  assert_true(img.size().height > 0.0)
+  assert_true(@AppKit.NSImage::from_bytes(b"not an image") is None)
+  assert_true(@AppKit.NSImage::from_bytes(b"") is None)
+}

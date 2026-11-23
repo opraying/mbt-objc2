@@ -165,6 +165,12 @@ pub fn NSImage::from_named(name : String) -> NSImage? {
 }
 
 ///|
+/// Decode an in-memory image `Bytes` buffer via `-[NSImage initWithData:]`.
+pub fn NSImage::from_bytes(data : Bytes) -> NSImage? {
+  NSImage::alloc().init_with_data(@Foundation.NSData::from_bytes(data))
+}
+
+///|
 /// `[NSTextField labelWithString:]` from a MoonBit `String`.
 pub fn NSTextField::label(text : String) -> NSTextField {
   NSTextField::label_with_string(text)

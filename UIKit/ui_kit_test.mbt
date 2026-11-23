@@ -246,3 +246,86 @@ test "UIPasteboard, clipboard helpers, UIButton::on_click, UITextField::on_text_
     dl_sub.cancel()
   }
 }
+
+///|
+test "Wave 18: UIImage::from_bytes, UITextField::on_submit, UITextView::on_text_changed, selection_range" {
+  if @UIKit.is_uikit_available() {
+    let img = @UIKit.UIImage::from_bytes(png_1x1).unwrap()
+    let (w, h) = img.pixel_size()
+    inspect(w, content="1")
+    inspect(h, content="1")
+    assert_true(@UIKit.UIImage::from_bytes(b"not an image") is None)
+
+    let tf = @UIKit.UITextField::new()
+    tf.set_text(Some(@Foundation.NSString::of("hello submit")))
+    let submitted : Array[String] = []
+    let sub = tf.on_submit(fn(s) { submitted.push(s) })
+    assert_true(sub.is_active())
+    tf
+    .as_uicontrol()
+    .send_actions_for_control_events(
+      @UIKit.UIControlEvents::editing_did_end_on_exit(),
+    )
+    assert_eq(submitted, ["hello submit"])
+    sub.cancel()
+    assert_false(sub.is_active())
+    sub.cancel()
+    tf
+    .as_uicontrol()
+    .send_actions_for_control_events(
+      @UIKit.UIControlEvents::editing_did_end_on_exit(),
+    )
+    assert_eq(submitted, ["hello submit"])
+
+    // selection_range / set_selection_range inside a window when editing
+    let win = @UIKit.UIWindow::new_with_frame(
+      @CoreFoundation.CGRect::new(0.0, 0.0, 320.0, 200.0),
+    )
+    win.as_uiview().add_subview(tf.as_uiview())
+    tf.as_uiview().set_frame_rect(10.0, 10.0, 200.0, 36.0)
+    win.make_key_and_visible()
+    ignore(tf.as_uiresponder().become_first_responder())
+    tf.set_selection_range(2, 4)
+    assert_eq(tf.selection_range(), Some((2, 4)))
+    ignore(tf.as_uiresponder().resign_first_responder())
+
+    let tv = @UIKit.UITextView::new()
+    let other_tv = @UIKit.UITextView::new()
+    tv.set_text("hello tv")
+    other_tv.set_text("other tv")
+    let tv_changes : Array[String] = []
+    let tv_sub = tv.on_text_changed(fn(s) { tv_changes.push(s) })
+    assert_true(tv_sub.is_active())
+    let note_name = @UIKit.ui_text_view_text_did_change_notification().unwrap_or(
+      "UITextViewTextDidChangeNotification",
+    )
+    let center = @Foundation.NSNotificationCenter::default_center()
+    center.post_name(note_name, Some(other_tv.as_nsobject()))
+    assert_eq(tv_changes, [])
+    center.post_name(note_name, Some(tv.as_nsobject()))
+    assert_eq(tv_changes, ["hello tv"])
+    tv_sub.cancel()
+    assert_false(tv_sub.is_active())
+    tv.set_text("after cancel")
+    center.post_name(note_name, Some(tv.as_nsobject()))
+    assert_eq(tv_changes, ["hello tv"])
+  } else {
+    assert_true(@UIKit.UIImage::from_bytes(png_1x1) is None)
+
+    let tf_stub = @UIKit.UITextField::from_object(
+      @Foundation.NSObject::new().as_object(),
+    )
+    let sub = tf_stub.on_submit(fn(_s) { () })
+    assert_false(sub.is_active())
+    sub.cancel()
+    assert_eq(tf_stub.selection_range(), None)
+    tf_stub.set_selection_range(1, 2)
+
+    let tv_stub = @UIKit.UITextView::from_object(
+      @Foundation.NSObject::new().as_object(),
+    )
+    let tv_sub = tv_stub.on_text_changed(fn(_s) { () })
+    assert_false(tv_sub.is_active())
+    tv_sub.cancel()
+  }
+}

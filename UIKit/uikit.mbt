@@ -271,6 +271,12 @@ pub fn UIImage::from_png_bytes(bytes : Bytes) -> UIImage? {
 }
 
 ///|
+/// Decode an in-memory image `Bytes` buffer via `[UIImage imageWithData:]`.
+pub fn UIImage::from_bytes(data : Bytes) -> UIImage? {
+  UIImage::from_data(@Foundation.NSData::from_bytes(data))
+}
+
+///|
 /// `-[UIImage size]` (`(width, height)` in points).
 pub fn UIImage::pixel_size(self : UIImage) -> (Double, Double) {
   @Objc2Runtime.msg_send_d2_tuple(
@@ -723,6 +729,123 @@ pub fn UITextField::on_text_changed(
     let tf = UITextField::from_object(ctrl.as_object())
     handler(tf, tf.text().unwrap_or(""))
   })
+}
+
+///|
+/// Register a submit handler (`UIControlEventEditingDidEndOnExit`) on `self`,
+/// passing the field's current text. On macOS without UIKit, returns an
+/// inactive `Subscription::empty()`.
+pub fn UITextField::on_submit(
+  self : UITextField,
+  handler : (String) -> Unit,
+) -> @Objc2Runtime.Subscription {
+  guard is_uikit_available() else { return @Objc2Runtime.Subscription::empty() }
+  self
+  .as_uicontrol()
+  .on_event(UIControlEvents::editing_did_end_on_exit(), fn(ctrl) {
+    let tf = UITextField::from_object(ctrl.as_object())
+    handler(tf.text().unwrap_or(""))
+  })
+}
+
+///|
+/// Subscribe to `UITextViewTextDidChangeNotification` for `self`, delivering the
+/// current text string until `Subscription::cancel()` is called.
+/// On macOS without UIKit, returns an inactive `Subscription::empty()`.
+pub fn UITextView::on_text_changed(
+  self : UITextView,
+  handler : (String) -> Unit,
+) -> @Objc2Runtime.Subscription {
+  guard is_uikit_available() else { return @Objc2Runtime.Subscription::empty() }
+  let weak_self = @Objc2Runtime.WeakRef::new(self)
+  let name = ui_text_view_text_did_change_notification().unwrap_or(
+    "UITextViewTextDidChangeNotification",
+  )
+  @Foundation.NSNotificationCenter::default_center().on_notification(
+    name,
+    object=self.as_nsobject(),
+    fn(note) {
+      match note.object() {
+        Some(obj) => {
+          let tv = UITextView::from_object(obj.as_object())
+          handler(tv.text().unwrap_or(""))
+        }
+        None =>
+          match weak_self.get() {
+            Some(tv) => handler(tv.text().unwrap_or(""))
+            None => ()
+          }
+      }
+    },
+  )
+}
+
+///|
+/// Read the current selection range `(start, length)` in UTF-16 code units via
+/// `UITextInput` (`selectedTextRange` / `beginningOfDocument` / `offsetFromPosition:toPosition:`).
+/// Returns `None` when UIKit is unavailable, there is no active selection, or
+/// the document positions cannot be resolved.
+pub fn UITextField::selection_range(self : UITextField) -> (Int, Int)? {
+  guard is_uikit_available() else { return None }
+  let ti = self.as_uitextinput()
+  let range = match ti.selected_text_range() {
+    Some(r) => r
+    None => return None
+  }
+  let doc_start = match
+    @Objc2Runtime.msg_send_id_object(
+      ti.as_object(),
+      @Objc2Runtime.sel_register(b"beginningOfDocument"),
+      @Objc2Runtime.Other,
+    ) {
+    Some(o) => UITextPosition::from_object(o)
+    None => return None
+  }
+  let start = ti
+    .offset_from_position(doc_start, to_position=range.start())
+    .to_int()
+  let len = ti
+    .offset_from_position(range.start(), to_position=range.end())
+    .to_int()
+  Some((start, len))
+}
+
+///|
+/// Set the selection range `(start, len)` in UTF-16 code units via `UITextInput`
+/// (`beginningOfDocument` / `positionFromPosition:offset:` / `textRangeFromPosition:toPosition:`).
+/// No-op when UIKit is unavailable or the positions are out of bounds.
+pub fn UITextField::set_selection_range(
+  self : UITextField,
+  start : Int,
+  len : Int,
+) -> Unit {
+  guard is_uikit_available() else { return () }
+  let ti = self.as_uitextinput()
+  let doc_start = match
+    @Objc2Runtime.msg_send_id_object(
+      ti.as_object(),
+      @Objc2Runtime.sel_register(b"beginningOfDocument"),
+      @Objc2Runtime.Other,
+    ) {
+    Some(o) => UITextPosition::from_object(o)
+    None => return ()
+  }
+  let clamped_start = if start < 0 { 0 } else { start }
+  let clamped_len = if len < 0 { 0 } else { len }
+  let start_pos = match
+    ti.position_from_position(doc_start, offset=clamped_start.to_int64()) {
+    Some(p) => p
+    None => return ()
+  }
+  let end_pos = match
+    ti.position_from_position(start_pos, offset=clamped_len.to_int64()) {
+    Some(p) => p
+    None => return ()
+  }
+  match ti.text_range_from_position(start_pos, to_position=end_pos) {
+    Some(range) => ti.set_selected_text_range(Some(range))
+    None => ()
+  }
 }
 
 ///|

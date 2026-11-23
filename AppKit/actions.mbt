@@ -164,3 +164,49 @@ pub fn NSTextField::on_change(
     },
   )
 }
+
+///|
+/// Register a submit handler on `self` (fires when Enter/Return triggers the
+/// control's action via `NSControl::on_action`), delivering `self.text()` until
+/// `Subscription::cancel()` is called.
+pub fn NSTextField::on_submit(
+  self : NSTextField,
+  handler : (String) -> Unit,
+) -> @Objc2Runtime.Subscription {
+  self
+  .as_nscontrol()
+  .on_action(fn(ctrl) {
+    let tf = NSTextField::from_object(ctrl.as_object())
+    handler(tf.text())
+  })
+}
+
+///|
+/// Subscribe to `NSTextDidChangeNotification` for `self`, delivering the
+/// current string (`NSText::string`) until `Subscription::cancel()` is called.
+pub fn NSTextView::on_text_changed(
+  self : NSTextView,
+  handler : (String) -> Unit,
+) -> @Objc2Runtime.Subscription {
+  let weak_self = @Objc2Runtime.WeakRef::new(self)
+  let name = ns_text_did_change_notification().unwrap_or(
+    "NSTextDidChangeNotification",
+  )
+  @Foundation.NSNotificationCenter::default_center().on_notification(
+    name,
+    object=self.as_nsobject(),
+    fn(note) {
+      match note.object() {
+        Some(obj) => {
+          let tv = NSTextView::from_object(obj.as_object())
+          handler(tv.as_nstext().string())
+        }
+        None =>
+          match weak_self.get() {
+            Some(tv) => handler(tv.as_nstext().string())
+            None => ()
+          }
+      }
+    },
+  )
+}
