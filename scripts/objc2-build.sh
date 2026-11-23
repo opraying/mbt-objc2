@@ -328,7 +328,7 @@ run_publish_check() {
   # Default to the CI / shippable tier when no packages named.
   if [[ ${#pub_pkgs[@]} -eq 0 ]]; then
     # Objc2Tools is absent from a packed SDK (.moonignore / pack-sdk.sh).
-    for p in Objc2Encode Objc2Tools Objc2Runtime Foundation CoreFoundation Dispatch \
+    for p in Objc2Encode Objc2Tools Objc2Runtime Foundation CoreFoundation Dispatch Sqlite3 \
       CoreGraphics CoreText CoreVideo IOSurface QuartzCore Metal \
       AppKit UIKit WebKit; do
       if [[ -f "${p}/moon.pkg" ]]; then pub_pkgs+=("${p}"); fi
@@ -346,7 +346,7 @@ for pkg in pkgs:
         missing.append(mp)
         continue
     gens = glob.glob(f"{pkg}/*.generated.*")
-    core = {"Objc2Encode", "Objc2Tools", "Objc2Runtime", "Dispatch"}
+    core = {"Objc2Encode", "Objc2Tools", "Objc2Runtime", "Dispatch", "Sqlite3"}
     if not gens and pkg not in core:
         missing.append(f"{pkg}/*.generated.*")
     for g in gens:

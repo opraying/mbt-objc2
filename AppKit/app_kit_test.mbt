@@ -1275,3 +1275,87 @@ test "Wave 19: NSTextField/NSTextView selection_range and NSPasteboard::set_rgba
   assert_true(pb.get_rgba() is None)
   pb.release_globally()
 }
+
+///|
+test "Wave 20: NSWindow::configure_chromeless_titlebar, perform_drag_with_current_event, and install_vibrancy_view" {
+  ignore(@AppKit.ns_app())
+
+  let style = @AppKit.NSWindowStyleMask::titled() |
+    @AppKit.NSWindowStyleMask::closable() |
+    @AppKit.NSWindowStyleMask::resizable()
+  let win = @AppKit.NSWindow::buffered_rect(
+    @CoreFoundation.CGRect::new(0.0, 0.0, 360.0, 240.0),
+    style,
+  )
+
+  win.configure_chromeless_titlebar(
+    hidden_titlebar=true,
+    transparent=true,
+    full_size_content=true,
+  )
+  assert_true(win.titlebar_appears_transparent())
+  assert_eq(win.title_visibility(), @AppKit.NSWindowTitleVisibility::hidden())
+  assert_true(
+    win.style_mask().contains(@AppKit.NSWindowStyleMask::full_size_content_view()),
+  )
+
+  win.configure_chromeless_titlebar(
+    hidden_titlebar=false,
+    transparent=false,
+    full_size_content=false,
+  )
+  assert_false(win.titlebar_appears_transparent())
+  assert_eq(win.title_visibility(), @AppKit.NSWindowTitleVisibility::visible())
+  assert_false(
+    win.style_mask().contains(@AppKit.NSWindowStyleMask::full_size_content_view()),
+  )
+
+  // Headless test has no mouse-down currentEvent -> safely returns false
+  assert_false(win.perform_drag_with_current_event())
+
+  let content = need(win.content_view(), "contentView")
+  let child = @AppKit.NSView::with_frame(
+    @CoreFoundation.CGRect::new(10.0, 10.0, 100.0, 40.0),
+  )
+  content.add_subview(child)
+
+  let vev = need(
+    @AppKit.install_vibrancy_view(
+      win,
+      material=@AppKit.NSVisualEffectMaterialSidebar.to_int(),
+      blending_mode=@AppKit.NSVisualEffectBlendingModeBehindWindow.to_int(),
+    ),
+    "install_vibrancy_view",
+  )
+  assert_eq(vev.material(), @AppKit.NSVisualEffectMaterial::sidebar())
+  assert_eq(
+    vev.blending_mode(),
+    @AppKit.NSVisualEffectBlendingMode::behind_window(),
+  )
+  assert_false(win.is_opaque())
+  assert_eq(content.subviews().len(), 2)
+  let first_subview : @AppKit.NSView = need(
+    content.subviews().get_as(0),
+    "first_subview",
+  )
+  assert_true(first_subview == vev.as_nsview())
+  assert_eq(vev.as_nsview().frame(), content.bounds())
+
+  // Default arguments form
+  let win2 = @AppKit.NSWindow::buffered_rect(
+    @CoreFoundation.CGRect::new(0.0, 0.0, 200.0, 150.0),
+    style,
+  )
+  let vev2 = need(@AppKit.install_vibrancy_view(win2), "install_vibrancy_view default")
+  assert_eq(
+    vev2.material(),
+    @AppKit.NSVisualEffectMaterial::under_window_background(),
+  )
+  assert_eq(
+    vev2.blending_mode(),
+    @AppKit.NSVisualEffectBlendingMode::behind_window(),
+  )
+
+  win.close()
+  win2.close()
+}

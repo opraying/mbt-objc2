@@ -110,6 +110,7 @@ STATIC = {
     # resolves them; calling one on the wrong platform is still a link error.
     "Objc2Runtime": ["-Wl,-dead_strip", "-framework", "Foundation", "-lobjc"],
     "Dispatch": [],
+    "Sqlite3": ["-lsqlite3"],
 }
 PROVIDED_BY_RUNTIME = {"Foundation"}
 # Extra frameworks a package's own stubs touch (beyond its own framework).

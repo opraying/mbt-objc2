@@ -37,14 +37,14 @@ for arg in "$@"; do
   esac
 done
 
-MAC_PKGS=(Objc2Encode Objc2Tools Objc2Runtime Foundation CoreFoundation Dispatch AppKit UIKit WebKit
+MAC_PKGS=(Objc2Encode Objc2Tools Objc2Runtime Foundation CoreFoundation Dispatch Sqlite3 AppKit UIKit WebKit
   QuartzCore Metal SceneKit SpriteKit GameKit AudioToolbox MapKit IntentsUI PassKit
   GameplayKit ModelIO CoreMIDI CoreGraphics CoreText CoreVideo IOSurface)
-SIM_PKGS=(Objc2Runtime Foundation CoreFoundation Dispatch CoreGraphics CoreText CoreVideo IOSurface UIKit WebKit QuartzCore Metal SceneKit SpriteKit
+SIM_PKGS=(Objc2Runtime Foundation CoreFoundation Dispatch Sqlite3 CoreGraphics CoreText CoreVideo IOSurface UIKit WebKit QuartzCore Metal SceneKit SpriteKit
   GameKit AudioToolbox MapKit GameplayKit ModelIO CoreMIDI)
-TV_SIM_PKGS=(Foundation UIKit TVServices TVUIKit TVMLKit DeviceDiscoveryUI)
-WATCH_SIM_PKGS=(Foundation WatchKit)
-VISION_SIM_PKGS=(Objc2Runtime Foundation CoreFoundation Dispatch UIKit)
+TV_SIM_PKGS=(Foundation Sqlite3 UIKit TVServices TVUIKit TVMLKit DeviceDiscoveryUI)
+WATCH_SIM_PKGS=(Foundation Sqlite3 WatchKit)
+VISION_SIM_PKGS=(Objc2Runtime Foundation CoreFoundation Dispatch Sqlite3 UIKit)
 
 fail=0
 
@@ -83,8 +83,8 @@ if [[ "${RUN_APPLE}" -eq 1 ]]; then
 
   # Mac Catalyst binaries run on the host; tvOS / visionOS Simulator are link-only
   # (no simulator runtime required).
-  CAT_PKGS=(Objc2Runtime Foundation CoreFoundation Dispatch)
-  LINK_PKGS=(Objc2Runtime Foundation CoreFoundation Dispatch CoreGraphics QuartzCore Metal UIKit)
+  CAT_PKGS=(Objc2Runtime Foundation CoreFoundation Dispatch Sqlite3)
+  LINK_PKGS=(Objc2Runtime Foundation CoreFoundation Dispatch Sqlite3 CoreGraphics QuartzCore Metal UIKit)
   echo "==> Mac Catalyst tests"
   ./scripts/objc2-build.sh test --target maccatalyst "${CAT_PKGS[@]}" || fail=1
 
