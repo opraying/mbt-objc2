@@ -329,3 +329,34 @@ test "Wave 18: UIImage::from_bytes, UITextField::on_submit, UITextView::on_text_
     tv_sub.cancel()
   }
 }
+
+///|
+test "Wave 19: UITextView::selection_range and set_selection_range" {
+  if @UIKit.is_uikit_available() {
+    let tv = @UIKit.UITextView::new()
+    tv.set_text("hello world")
+    tv.set_selection_range(2, 5)
+    assert_eq(tv.selection_range(), Some((2, 5)))
+    tv.set_selection_range(-3, 99)
+    assert_eq(tv.selection_range(), Some((0, 11)))
+    tv.set_selection_range(50, 4)
+    assert_eq(tv.selection_range(), Some((11, 0)))
+
+    let win = @UIKit.UIWindow::new_with_frame(
+      @CoreFoundation.CGRect::new(0.0, 0.0, 320.0, 200.0),
+    )
+    win.as_uiview().add_subview(tv.as_uiview())
+    tv.as_uiview().set_frame_rect(10.0, 10.0, 280.0, 100.0)
+    win.make_key_and_visible()
+    ignore(tv.as_uiresponder().become_first_responder())
+    tv.set_selection_range(6, 5)
+    assert_eq(tv.selection_range(), Some((6, 5)))
+    ignore(tv.as_uiresponder().resign_first_responder())
+  } else {
+    let tv_stub = @UIKit.UITextView::from_object(
+      @Foundation.NSObject::new().as_object(),
+    )
+    assert_eq(tv_stub.selection_range(), None)
+    tv_stub.set_selection_range(1, 2)
+  }
+}

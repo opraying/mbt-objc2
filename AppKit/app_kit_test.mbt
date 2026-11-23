@@ -1215,3 +1215,63 @@ test "Wave 18: NSTextField::on_submit, NSTextView::on_text_changed, and NSImage:
   assert_true(@AppKit.NSImage::from_bytes(b"not an image") is None)
   assert_true(@AppKit.NSImage::from_bytes(b"") is None)
 }
+
+///|
+test "Wave 19: NSTextField/NSTextView selection_range and NSPasteboard::set_rgba/get_rgba" {
+  ignore(@AppKit.ns_app())
+
+  // NSTextField::selection_range when not editing -> None, set_selection_range is a no-op
+  let tf = @AppKit.NSTextField::new_with_frame(
+    @CoreFoundation.CGRect::new(0.0, 0.0, 200.0, 24.0),
+  )
+  tf.set_editable(true)
+  tf.set_selectable(true)
+  tf.set_text("hello world")
+  assert_eq(tf.selection_range(), None)
+  tf.set_selection_range(2, 5)
+  assert_eq(tf.selection_range(), None)
+
+  // Activate field editor inside an NSWindow
+  let style = @AppKit.NSWindowStyleMask::titled() |
+    @AppKit.NSWindowStyleMask::closable()
+  let win = @AppKit.NSWindow::buffered_rect(
+    @CoreFoundation.CGRect::new(0.0, 0.0, 300.0, 120.0),
+    style,
+  )
+  match win.content_view() {
+    Some(cv) => cv.add_subview(tf.as_nsview())
+    None => ()
+  }
+  if win.make_first_responder(Some(tf.as_nsview().as_nsresponder())) {
+    tf.set_selection_range(2, 5)
+    assert_eq(tf.selection_range(), Some((2, 5)))
+    tf.set_selection_range(-3, 99)
+    assert_eq(tf.selection_range(), Some((0, 11)))
+  }
+  win.close()
+
+  // NSTextView::selection_range / set_selection_range
+  let tv = @AppKit.NSTextView::new()
+  tv.as_nstext().set_string("abcdef")
+  tv.set_selection_range(1, 4)
+  assert_eq(tv.selection_range(), (1, 4))
+  tv.set_selection_range(-2, 50)
+  assert_eq(tv.selection_range(), (0, 6))
+  tv.set_selection_range(99, 5)
+  assert_eq(tv.selection_range(), (6, 0))
+
+  // NSPasteboard::set_rgba / get_rgba
+  let pb = @AppKit.NSPasteboard::pasteboard_with_unique_name()
+  assert_true(pb.get_rgba() is None)
+  let rgba = b"\xFF\x00\x00\xFF\x00\xFF\x00\xFF\x00\x00\xFF\xFF\x12\x34\x56\x80"
+  assert_false(pb.set_rgba(0, 2, rgba))
+  assert_false(pb.set_rgba(2, 2, b"\x00\x01"))
+  assert_true(pb.set_rgba(2, 2, rgba))
+  let (w, h, got) = need(pb.get_rgba(), "pb.get_rgba")
+  assert_eq(w, 2)
+  assert_eq(h, 2)
+  assert_eq(got, rgba)
+  ignore(pb.clear_contents())
+  assert_true(pb.get_rgba() is None)
+  pb.release_globally()
+}

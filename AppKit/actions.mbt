@@ -210,3 +210,91 @@ pub fn NSTextView::on_text_changed(
     },
   )
 }
+
+///|
+fn ns_range_to_pair(r : @Foundation.NSRange) -> (Int, Int)? {
+  // NSNotFound on 64-bit Darwin is NSIntegerMax (0x7fffffffffffffff).
+  if r.location >= 0x7fffffffffffffffUL {
+    None
+  } else {
+    Some((r.location.to_int(), r.length.to_int()))
+  }
+}
+
+///|
+fn clamp_selection_nsrange(
+  start : Int,
+  len : Int,
+  text_len : Int,
+) -> @Foundation.NSRange {
+  let max_len = if text_len < 0 { 0 } else { text_len }
+  let clamped_start = if start < 0 {
+    0
+  } else if start > max_len {
+    max_len
+  } else {
+    start
+  }
+  let remain = max_len - clamped_start
+  let clamped_len = if len < 0 {
+    0
+  } else if len > remain {
+    remain
+  } else {
+    len
+  }
+  @Foundation.NSRange::new(clamped_start.to_uint64(), clamped_len.to_uint64())
+}
+
+///|
+/// Read the active selection range `(start, length)` in UTF-16 code units from
+/// `self`'s field editor (`-[NSControl currentEditor]`). Returns `None` when
+/// the text field is not actively being edited (no active field editor) or if
+/// no valid selection is reported.
+pub fn NSTextField::selection_range(self : NSTextField) -> (Int, Int)? {
+  match self.as_nscontrol().current_editor() {
+    Some(editor) => ns_range_to_pair(editor.selected_range())
+    None => None
+  }
+}
+
+///|
+/// Set the selection range `(start, len)` in UTF-16 code units on `self`'s
+/// active field editor (`-[NSControl currentEditor]`), clamping out-of-bounds
+/// indices to `[0, text.length()]`. No-op when `self` has no active field editor.
+pub fn NSTextField::set_selection_range(
+  self : NSTextField,
+  start : Int,
+  len : Int,
+) -> Unit {
+  match self.as_nscontrol().current_editor() {
+    Some(editor) => {
+      let text_len = editor.string().length()
+      editor.set_selected_range(clamp_selection_nsrange(start, len, text_len))
+    }
+    None => ()
+  }
+}
+
+///|
+/// Read the primary selection range `(start, length)` in UTF-16 code units from
+/// `self` (`-[NSText selectedRange]`).
+pub fn NSTextView::selection_range(self : NSTextView) -> (Int, Int) {
+  match ns_range_to_pair(self.as_nstext().selected_range()) {
+    Some(pair) => pair
+    None => (0, 0)
+  }
+}
+
+///|
+/// Set the primary selection range `(start, len)` in UTF-16 code units on `self`
+/// (`-[NSTextView setSelectedRange:]`), clamping out-of-bounds indices to
+/// `[0, text.length()]`.
+pub fn NSTextView::set_selection_range(
+  self : NSTextView,
+  start : Int,
+  len : Int,
+) -> Unit {
+  let text_len = self.as_nstext().string().length()
+  self.set_selected_range(clamp_selection_nsrange(start, len, text_len))
+}

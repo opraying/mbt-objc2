@@ -849,6 +849,52 @@ pub fn UITextField::set_selection_range(
 }
 
 ///|
+/// Read the current selection range `(start, length)` in UTF-16 code units from
+/// `self` (`-[UITextView selectedRange]`). Returns `None` when UIKit is
+/// unavailable or no valid selection is present (`NSNotFound`).
+pub fn UITextView::selection_range(self : UITextView) -> (Int, Int)? {
+  guard is_uikit_available() else { return None }
+  let r = self.selected_range()
+  // NSNotFound on 64-bit Darwin is NSIntegerMax (0x7fffffffffffffff).
+  if r.location >= 0x7fffffffffffffffUL {
+    None
+  } else {
+    Some((r.location.to_int(), r.length.to_int()))
+  }
+}
+
+///|
+/// Set the selection range `(start, len)` in UTF-16 code units on `self`
+/// (`-[UITextView setSelectedRange:]`), clamping out-of-bounds indices to
+/// `[0, text.length()]`. No-op when UIKit is unavailable.
+pub fn UITextView::set_selection_range(
+  self : UITextView,
+  start : Int,
+  len : Int,
+) -> Unit {
+  guard is_uikit_available() else { return () }
+  let text_len = self.text().unwrap_or("").length()
+  let clamped_start = if start < 0 {
+    0
+  } else if start > text_len {
+    text_len
+  } else {
+    start
+  }
+  let remain = text_len - clamped_start
+  let clamped_len = if len < 0 {
+    0
+  } else if len > remain {
+    remain
+  } else {
+    len
+  }
+  self.set_selected_range(
+    @Foundation.NSRange::new(clamped_start.to_uint64(), clamped_len.to_uint64()),
+  )
+}
+
+///|
 /// `true` when the system "Reduce Motion" accessibility setting is enabled
 /// (`UIAccessibilityIsReduceMotionEnabled()`). Returns `false` on macOS without UIKit.
 pub fn is_reduce_motion_enabled() -> Bool {
