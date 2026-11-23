@@ -117,6 +117,18 @@ void objc2_dispatch_barrier_async_block(void *queue, void *block) {
 }
 
 MOONBIT_FFI_EXPORT
+void objc2_dispatch_barrier_sync_block(void *queue, void *block) {
+  dispatch_queue_t q = (dispatch_queue_t)objc2_unwrap(queue);
+  dispatch_block_t b = (dispatch_block_t)objc2_unwrap(block);
+  if (q == nil || b == nil) {
+    return;
+  }
+  OBJC2_TRY
+  dispatch_barrier_sync(q, b);
+  OBJC2_END_CATCH_VOID
+}
+
+MOONBIT_FFI_EXPORT
 void objc2_dispatch_after_ns_block(void *queue, int64_t delay_ns, void *block) {
   dispatch_queue_t q = (dispatch_queue_t)objc2_unwrap(queue);
   dispatch_block_t b = (dispatch_block_t)objc2_unwrap(block);

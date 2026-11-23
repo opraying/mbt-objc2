@@ -1,0 +1,757 @@
+///|
+/// Zero-copy RGBA8 image/bitmap upload helpers and batched 2D draw command-list
+/// replay (`CGDrawBatch`) over a flat little-endian `Bytes` buffer.
+
+///|
+pub const CG_BATCH_OP_SAVE : Byte = b'\x01'
+
+///|
+pub const CG_BATCH_OP_RESTORE : Byte = b'\x02'
+
+///|
+pub const CG_BATCH_OP_CLIP_RECT : Byte = b'\x03'
+
+///|
+pub const CG_BATCH_OP_CLIP_ROUNDED_RECT : Byte = b'\x04'
+
+///|
+pub const CG_BATCH_OP_SET_ALPHA : Byte = b'\x05'
+
+///|
+pub const CG_BATCH_OP_TRANSLATE : Byte = b'\x06'
+
+///|
+pub const CG_BATCH_OP_SCALE : Byte = b'\x07'
+
+///|
+pub const CG_BATCH_OP_ROTATE : Byte = b'\x08'
+
+///|
+pub const CG_BATCH_OP_FILL_RECT : Byte = b'\x09'
+
+///|
+pub const CG_BATCH_OP_STROKE_RECT : Byte = b'\x0A'
+
+///|
+pub const CG_BATCH_OP_FILL_ROUNDED_RECT : Byte = b'\x0B'
+
+///|
+pub const CG_BATCH_OP_STROKE_ROUNDED_RECT : Byte = b'\x0C'
+
+///|
+pub const CG_BATCH_OP_DRAW_LINE : Byte = b'\x0D'
+
+///|
+pub const CG_BATCH_OP_FILL_ELLIPSE : Byte = b'\x0E'
+
+///|
+pub const CG_BATCH_OP_STROKE_ELLIPSE : Byte = b'\x0F'
+
+///|
+pub const CG_BATCH_OP_LINEAR_GRADIENT : Byte = b'\x10'
+
+///|
+pub const CG_BATCH_OP_BLIT_RGBA8 : Byte = b'\x11'
+
+///|
+pub const CG_BATCH_OP_DRAW_IMAGE : Byte = b'\x12'
+
+///|
+pub const CG_BATCH_OP_CLEAR_RECT : Byte = b'\x13'
+
+///|
+#borrow(bytes)
+extern "C" fn objc2_cg_image_create_rgba8_zero_copy(
+  width : Int,
+  height : Int,
+  bytes : Bytes,
+  offset : Int,
+  bytes_per_row : Int,
+  premultiplied : Bool,
+  use_srgb : Bool,
+) -> CGImage = "objc2_cg_image_create_rgba8_zero_copy"
+
+///|
+extern "C" fn objc2_cg_bitmap_context_rgba8_srgb(
+  width : Int,
+  height : Int,
+  premultiplied : Bool,
+) -> CGContext = "objc2_cg_bitmap_context_rgba8_srgb"
+
+///|
+#borrow(bytes)
+extern "C" fn objc2_cg_bitmap_context_upload_rgba8(
+  ctx : CGContext,
+  width : Int,
+  height : Int,
+  bytes : Bytes,
+  offset : Int,
+  bytes_per_row : Int,
+  dst_x : Int,
+  dst_y : Int,
+) -> Bool = "objc2_cg_bitmap_context_upload_rgba8"
+
+///|
+extern "C" fn objc2_cg_bitmap_context_read_rgba8(ctx : CGContext) -> Bytes = "objc2_cg_bitmap_context_read_rgba8"
+
+///|
+#borrow(commands, images)
+extern "C" fn objc2_cg_replay_batch(
+  ctx : CGContext,
+  commands : Bytes,
+  images : FixedArray[CGImage],
+  image_count : Int,
+) -> Int = "objc2_cg_replay_batch"
+
+///|
+/// Create a GC-managed 8-bpc RGBA `CGImage` directly backed by MoonBit `bytes`
+/// without copying pixel memory (`CGDataProviderCreateWithData`).
+///
+/// The C `CGDataProvider` release callback holds a reference to `bytes` until
+/// CoreGraphics frees the provider.
+pub fn CGImage::create_rgba8_zero_copy(
+  width : Int,
+  height : Int,
+  bytes : Bytes,
+  offset? : Int = 0,
+  bytes_per_row? : Int,
+  premultiplied? : Bool = true,
+  srgb? : Bool = true,
+) -> @Objc2Runtime.CFRetained[CGImage]? {
+  if width <= 0 || height <= 0 || offset < 0 {
+    return None
+  }
+  let bpr = match bytes_per_row {
+    Some(v) => v
+    None => width * 4
+  }
+  let raw = objc2_cg_image_create_rgba8_zero_copy(
+    width, height, bytes, offset, bpr, premultiplied, srgb,
+  )
+  @Objc2Runtime.CFRetained::adopt(raw)
+}
+
+///|
+/// Create an offscreen sRGB 8-bpc RGBA `CGBitmapContext` (`[R, G, B, A]` byte
+/// order via `kCGBitmapByteOrder32Big`).
+///
+/// When `premultiplied` is `true` (default), uses `kCGImageAlphaPremultipliedLast`;
+/// when `false`, uses `kCGImageAlphaNoneSkipLast` (opaque RGBX, as CoreGraphics
+/// bitmap contexts do not support non-premultiplied `kCGImageAlphaLast`).
+pub fn cg_bitmap_context_rgba8_srgb(
+  width : Int,
+  height : Int,
+  premultiplied? : Bool = true,
+) -> @Objc2Runtime.CFRetained[CGContext]? {
+  if width <= 0 || height <= 0 {
+    return None
+  }
+  @Objc2Runtime.CFRetained::adopt(
+    objc2_cg_bitmap_context_rgba8_srgb(width, height, premultiplied),
+  )
+}
+
+///|
+/// Upload tight or strided 8-bpc RGBA pixel bytes directly into a 32-bpp
+/// `CGBitmapContext`'s backing store (`CGBitmapContextGetData`) via `memcpy`.
+pub fn CGContext::upload_rgba8(
+  self : CGContext,
+  width : Int,
+  height : Int,
+  bytes : Bytes,
+  offset? : Int = 0,
+  bytes_per_row? : Int,
+  dst_x? : Int = 0,
+  dst_y? : Int = 0,
+) -> Bool {
+  let bpr = match bytes_per_row {
+    Some(v) => v
+    None => width * 4
+  }
+  objc2_cg_bitmap_context_upload_rgba8(
+    self, width, height, bytes, offset, bpr, dst_x, dst_y,
+  )
+}
+
+///|
+/// Read tight-row 8-bpc RGBA pixel bytes from a 32-bpp `CGBitmapContext`,
+/// returning `(width, height, rgba_bytes)` or `None` if unavailable.
+pub fn CGContext::read_rgba8(self : CGContext) -> (Int, Int, Bytes)? {
+  let w = cg_bitmap_context_get_width(Some(self)).to_int()
+  let h = cg_bitmap_context_get_height(Some(self)).to_int()
+  if w <= 0 || h <= 0 {
+    return None
+  }
+  let bytes = objc2_cg_bitmap_context_read_rgba8(self)
+  if bytes.length() != w * h * 4 {
+    return None
+  }
+  Some((w, h, bytes))
+}
+
+///|
+/// Replay a flat binary 2D draw command buffer onto `ctx` in a single C FFI call.
+///
+/// Returns the number of executed commands (`>= 0`), or a negative error code
+/// (`-1` truncated/invalid payload, `-2` unknown opcode).
+pub fn cg_context_replay_batch(ctx : CGContext, commands : Bytes) -> Int {
+  let empty : FixedArray[CGImage] = []
+  objc2_cg_replay_batch(ctx, commands, empty, 0)
+}
+
+///|
+/// Replay a flat binary 2D draw command buffer onto `self` in a single C FFI call.
+pub fn CGContext::replay_batch(self : CGContext, commands : Bytes) -> Int {
+  cg_context_replay_batch(self, commands)
+}
+
+///|
+/// Replay a flat binary 2D draw command buffer referencing pre-uploaded `images`
+/// onto `ctx` in a single C FFI call.
+pub fn cg_context_replay_batch_with_images(
+  ctx : CGContext,
+  commands : Bytes,
+  images : Array[CGImage],
+) -> Int {
+  let arr = FixedArray::from_array(images)
+  objc2_cg_replay_batch(ctx, commands, arr, arr.length())
+}
+
+///|
+/// Replay a flat binary 2D draw command buffer referencing pre-uploaded `images`
+/// onto `self` in a single C FFI call.
+pub fn CGContext::replay_batch_with_images(
+  self : CGContext,
+  commands : Bytes,
+  images : Array[CGImage],
+) -> Int {
+  cg_context_replay_batch_with_images(self, commands, images)
+}
+
+///|
+/// Zero-boxing builder for batched CoreGraphics 2D draw commands.
+///
+/// Commands are encoded into a flat little-endian `Bytes` stream and replayed
+/// in C with a single FFI crossing via `CGDrawBatch::replay(ctx)`.
+pub struct CGDrawBatch {
+  priv buf : Array[Byte]
+  priv images : Array[CGImage]
+  priv mut count : Int
+}
+
+///|
+/// Create a new `CGDrawBatch` with optional initial byte capacity.
+pub fn CGDrawBatch::new(capacity? : Int = 256) -> CGDrawBatch {
+  let cap = if capacity < 0 { 0 } else { capacity }
+  { buf: Array(capacity=cap), images: [], count: 0 }
+}
+
+///|
+/// Reset all recorded commands and referenced images.
+pub fn CGDrawBatch::clear(self : CGDrawBatch) -> Unit {
+  self.buf.clear()
+  self.images.clear()
+  self.count = 0
+}
+
+///|
+/// Number of draw commands currently recorded.
+pub fn CGDrawBatch::len(self : CGDrawBatch) -> Int {
+  self.count
+}
+
+///|
+/// Encoded command buffer size in bytes.
+pub fn CGDrawBatch::byte_len(self : CGDrawBatch) -> Int {
+  self.buf.length()
+}
+
+///|
+/// Materialize the flat binary command stream.
+pub fn CGDrawBatch::to_bytes(self : CGDrawBatch) -> Bytes {
+  Bytes::from_array(self.buf[:])
+}
+
+///|
+/// Replay all recorded commands onto `ctx` in a single C FFI call.
+pub fn CGDrawBatch::replay(self : CGDrawBatch, ctx : CGContext) -> Int {
+  let cmds = self.to_bytes()
+  if self.images.is_empty() {
+    cg_context_replay_batch(ctx, cmds)
+  } else {
+    cg_context_replay_batch_with_images(ctx, cmds, self.images)
+  }
+}
+
+///|
+fn CGDrawBatch::push_u32(self : CGDrawBatch, v : UInt) -> Unit {
+  self.buf.push((v & 0xFFU).to_byte())
+  self.buf.push(((v >> 8) & 0xFFU).to_byte())
+  self.buf.push(((v >> 16) & 0xFFU).to_byte())
+  self.buf.push(((v >> 24) & 0xFFU).to_byte())
+}
+
+///|
+fn CGDrawBatch::push_f32(self : CGDrawBatch, v : Double) -> Unit {
+  let bits = Float::from_double(v).reinterpret_as_uint()
+  self.push_u32(bits)
+}
+
+///|
+/// Save the current graphics state (`CGContextSaveGState`).
+pub fn CGDrawBatch::save(self : CGDrawBatch) -> Unit {
+  self.buf.push(CG_BATCH_OP_SAVE)
+  self.count = self.count + 1
+}
+
+///|
+/// Restore the most recently saved graphics state (`CGContextRestoreGState`).
+pub fn CGDrawBatch::restore(self : CGDrawBatch) -> Unit {
+  self.buf.push(CG_BATCH_OP_RESTORE)
+  self.count = self.count + 1
+}
+
+///|
+/// Intersect the current clipping region with `(x, y, w, h)`.
+pub fn CGDrawBatch::clip_rect(
+  self : CGDrawBatch,
+  x : Double,
+  y : Double,
+  w : Double,
+  h : Double,
+) -> Unit {
+  self.buf.push(CG_BATCH_OP_CLIP_RECT)
+  self.push_f32(x)
+  self.push_f32(y)
+  self.push_f32(w)
+  self.push_f32(h)
+  self.count = self.count + 1
+}
+
+///|
+/// Intersect the current clipping region with a rounded rectangle.
+pub fn CGDrawBatch::clip_rounded_rect(
+  self : CGDrawBatch,
+  x : Double,
+  y : Double,
+  w : Double,
+  h : Double,
+  rx : Double,
+  ry : Double,
+) -> Unit {
+  self.buf.push(CG_BATCH_OP_CLIP_ROUNDED_RECT)
+  self.push_f32(x)
+  self.push_f32(y)
+  self.push_f32(w)
+  self.push_f32(h)
+  self.push_f32(rx)
+  self.push_f32(ry)
+  self.count = self.count + 1
+}
+
+///|
+/// Set context global alpha (`CGContextSetAlpha`).
+pub fn CGDrawBatch::set_alpha(self : CGDrawBatch, alpha : Double) -> Unit {
+  self.buf.push(CG_BATCH_OP_SET_ALPHA)
+  self.push_f32(alpha)
+  self.count = self.count + 1
+}
+
+///|
+/// Translate the context CTM (`CGContextTranslateCTM`).
+pub fn CGDrawBatch::translate(
+  self : CGDrawBatch,
+  tx : Double,
+  ty : Double,
+) -> Unit {
+  self.buf.push(CG_BATCH_OP_TRANSLATE)
+  self.push_f32(tx)
+  self.push_f32(ty)
+  self.count = self.count + 1
+}
+
+///|
+/// Scale the context CTM (`CGContextScaleCTM`).
+pub fn CGDrawBatch::scale(
+  self : CGDrawBatch,
+  sx : Double,
+  sy : Double,
+) -> Unit {
+  self.buf.push(CG_BATCH_OP_SCALE)
+  self.push_f32(sx)
+  self.push_f32(sy)
+  self.count = self.count + 1
+}
+
+///|
+/// Rotate the context CTM by `radians` (`CGContextRotateCTM`).
+pub fn CGDrawBatch::rotate(self : CGDrawBatch, radians : Double) -> Unit {
+  self.buf.push(CG_BATCH_OP_ROTATE)
+  self.push_f32(radians)
+  self.count = self.count + 1
+}
+
+///|
+/// Clear `(x, y, w, h)` to transparent black (`CGContextClearRect`).
+pub fn CGDrawBatch::clear_rect(
+  self : CGDrawBatch,
+  x : Double,
+  y : Double,
+  w : Double,
+  h : Double,
+) -> Unit {
+  self.buf.push(CG_BATCH_OP_CLEAR_RECT)
+  self.push_f32(x)
+  self.push_f32(y)
+  self.push_f32(w)
+  self.push_f32(h)
+  self.count = self.count + 1
+}
+
+///|
+/// Fill rectangle `(x, y, w, h)` with RGBA color `(r, g, b, a)` in `[0, 1]`.
+pub fn CGDrawBatch::fill_rect(
+  self : CGDrawBatch,
+  x : Double,
+  y : Double,
+  w : Double,
+  h : Double,
+  r : Double,
+  g : Double,
+  b : Double,
+  a : Double,
+) -> Unit {
+  self.buf.push(CG_BATCH_OP_FILL_RECT)
+  self.push_f32(x)
+  self.push_f32(y)
+  self.push_f32(w)
+  self.push_f32(h)
+  self.push_f32(r)
+  self.push_f32(g)
+  self.push_f32(b)
+  self.push_f32(a)
+  self.count = self.count + 1
+}
+
+///|
+/// Stroke rectangle `(x, y, w, h)` with line width `line_width` and RGBA color.
+pub fn CGDrawBatch::stroke_rect(
+  self : CGDrawBatch,
+  x : Double,
+  y : Double,
+  w : Double,
+  h : Double,
+  line_width : Double,
+  r : Double,
+  g : Double,
+  b : Double,
+  a : Double,
+) -> Unit {
+  self.buf.push(CG_BATCH_OP_STROKE_RECT)
+  self.push_f32(x)
+  self.push_f32(y)
+  self.push_f32(w)
+  self.push_f32(h)
+  self.push_f32(line_width)
+  self.push_f32(r)
+  self.push_f32(g)
+  self.push_f32(b)
+  self.push_f32(a)
+  self.count = self.count + 1
+}
+
+///|
+/// Fill rounded rectangle `(x, y, w, h)` with corner radii `(rx, ry)` and RGBA.
+pub fn CGDrawBatch::fill_rounded_rect(
+  self : CGDrawBatch,
+  x : Double,
+  y : Double,
+  w : Double,
+  h : Double,
+  rx : Double,
+  ry : Double,
+  r : Double,
+  g : Double,
+  b : Double,
+  a : Double,
+) -> Unit {
+  self.buf.push(CG_BATCH_OP_FILL_ROUNDED_RECT)
+  self.push_f32(x)
+  self.push_f32(y)
+  self.push_f32(w)
+  self.push_f32(h)
+  self.push_f32(rx)
+  self.push_f32(ry)
+  self.push_f32(r)
+  self.push_f32(g)
+  self.push_f32(b)
+  self.push_f32(a)
+  self.count = self.count + 1
+}
+
+///|
+/// Stroke rounded rectangle `(x, y, w, h)` with radii `(rx, ry)`, `line_width`,
+/// and RGBA color.
+pub fn CGDrawBatch::stroke_rounded_rect(
+  self : CGDrawBatch,
+  x : Double,
+  y : Double,
+  w : Double,
+  h : Double,
+  rx : Double,
+  ry : Double,
+  line_width : Double,
+  r : Double,
+  g : Double,
+  b : Double,
+  a : Double,
+) -> Unit {
+  self.buf.push(CG_BATCH_OP_STROKE_ROUNDED_RECT)
+  self.push_f32(x)
+  self.push_f32(y)
+  self.push_f32(w)
+  self.push_f32(h)
+  self.push_f32(rx)
+  self.push_f32(ry)
+  self.push_f32(line_width)
+  self.push_f32(r)
+  self.push_f32(g)
+  self.push_f32(b)
+  self.push_f32(a)
+  self.count = self.count + 1
+}
+
+///|
+/// Stroke a line segment `(x1, y1) -> (x2, y2)` with `line_width` and RGBA color.
+pub fn CGDrawBatch::draw_line(
+  self : CGDrawBatch,
+  x1 : Double,
+  y1 : Double,
+  x2 : Double,
+  y2 : Double,
+  line_width : Double,
+  r : Double,
+  g : Double,
+  b : Double,
+  a : Double,
+) -> Unit {
+  self.buf.push(CG_BATCH_OP_DRAW_LINE)
+  self.push_f32(x1)
+  self.push_f32(y1)
+  self.push_f32(x2)
+  self.push_f32(y2)
+  self.push_f32(line_width)
+  self.push_f32(r)
+  self.push_f32(g)
+  self.push_f32(b)
+  self.push_f32(a)
+  self.count = self.count + 1
+}
+
+///|
+/// Fill an axis-aligned ellipse inside `(x, y, w, h)`.
+pub fn CGDrawBatch::fill_ellipse(
+  self : CGDrawBatch,
+  x : Double,
+  y : Double,
+  w : Double,
+  h : Double,
+  r : Double,
+  g : Double,
+  b : Double,
+  a : Double,
+) -> Unit {
+  self.buf.push(CG_BATCH_OP_FILL_ELLIPSE)
+  self.push_f32(x)
+  self.push_f32(y)
+  self.push_f32(w)
+  self.push_f32(h)
+  self.push_f32(r)
+  self.push_f32(g)
+  self.push_f32(b)
+  self.push_f32(a)
+  self.count = self.count + 1
+}
+
+///|
+/// Stroke an axis-aligned ellipse inside `(x, y, w, h)`.
+pub fn CGDrawBatch::stroke_ellipse(
+  self : CGDrawBatch,
+  x : Double,
+  y : Double,
+  w : Double,
+  h : Double,
+  line_width : Double,
+  r : Double,
+  g : Double,
+  b : Double,
+  a : Double,
+) -> Unit {
+  self.buf.push(CG_BATCH_OP_STROKE_ELLIPSE)
+  self.push_f32(x)
+  self.push_f32(y)
+  self.push_f32(w)
+  self.push_f32(h)
+  self.push_f32(line_width)
+  self.push_f32(r)
+  self.push_f32(g)
+  self.push_f32(b)
+  self.push_f32(a)
+  self.count = self.count + 1
+}
+
+///|
+/// Fill a circle centered at `(cx, cy)` with `radius`.
+pub fn CGDrawBatch::fill_circle(
+  self : CGDrawBatch,
+  cx : Double,
+  cy : Double,
+  radius : Double,
+  r : Double,
+  g : Double,
+  b : Double,
+  a : Double,
+) -> Unit {
+  self.fill_ellipse(cx - radius, cy - radius, radius * 2.0, radius * 2.0, r, g, b, a)
+}
+
+///|
+/// Stroke a circle centered at `(cx, cy)` with `radius` and `line_width`.
+pub fn CGDrawBatch::stroke_circle(
+  self : CGDrawBatch,
+  cx : Double,
+  cy : Double,
+  radius : Double,
+  line_width : Double,
+  r : Double,
+  g : Double,
+  b : Double,
+  a : Double,
+) -> Unit {
+  self.stroke_ellipse(
+    cx - radius,
+    cy - radius,
+    radius * 2.0,
+    radius * 2.0,
+    line_width,
+    r,
+    g,
+    b,
+    a,
+  )
+}
+
+///|
+/// Fill `(x, y, w, h)` with a linear gradient from `(x0, y0)` to `(x1, y1)`.
+///
+/// Each stop is `(location, r, g, b, a)` with at least 2 and at most 256 stops.
+pub fn CGDrawBatch::fill_linear_gradient(
+  self : CGDrawBatch,
+  x : Double,
+  y : Double,
+  w : Double,
+  h : Double,
+  x0 : Double,
+  y0 : Double,
+  x1 : Double,
+  y1 : Double,
+  stops : Array[(Double, Double, Double, Double, Double)],
+  extends_before? : Bool = true,
+  extends_after? : Bool = true,
+) -> Unit {
+  let n = stops.length()
+  if n < 2 || n > 256 {
+    return
+  }
+  self.buf.push(CG_BATCH_OP_LINEAR_GRADIENT)
+  self.push_f32(x)
+  self.push_f32(y)
+  self.push_f32(w)
+  self.push_f32(h)
+  self.push_f32(x0)
+  self.push_f32(y0)
+  self.push_f32(x1)
+  self.push_f32(y1)
+  self.push_u32(n.reinterpret_as_uint())
+  let flags = (if extends_before { 1U } else { 0U }) |
+    (if extends_after { 2U } else { 0U })
+  self.push_u32(flags)
+  for stop in stops {
+    let (loc, r, g, b, a) = stop
+    self.push_f32(loc)
+    self.push_f32(r)
+    self.push_f32(g)
+    self.push_f32(b)
+    self.push_f32(a)
+  }
+  self.count = self.count + 1
+}
+
+///|
+/// Inline-blit an 8-bpc RGBA image from `pixels` into `(x, y, w, h)`.
+pub fn CGDrawBatch::blit_rgba8(
+  self : CGDrawBatch,
+  x : Double,
+  y : Double,
+  w : Double,
+  h : Double,
+  img_w : Int,
+  img_h : Int,
+  pixels : Bytes,
+  bytes_per_row? : Int,
+  premultiplied? : Bool = true,
+  srgb? : Bool = true,
+) -> Unit {
+  if img_w <= 0 || img_h <= 0 {
+    return
+  }
+  let bpr = match bytes_per_row {
+    Some(v) => v
+    None => img_w * 4
+  }
+  if bpr < img_w * 4 {
+    return
+  }
+  let needed = bpr.to_int64() * (img_h - 1).to_int64() + (img_w * 4).to_int64()
+  if needed <= 0L || pixels.length().to_int64() < needed {
+    return
+  }
+  let byte_len = needed.to_int()
+  self.buf.push(CG_BATCH_OP_BLIT_RGBA8)
+  self.push_f32(x)
+  self.push_f32(y)
+  self.push_f32(w)
+  self.push_f32(h)
+  self.push_u32(img_w.reinterpret_as_uint())
+  self.push_u32(img_h.reinterpret_as_uint())
+  self.push_u32(bpr.reinterpret_as_uint())
+  let flags = (if premultiplied { 1U } else { 0U }) |
+    (if srgb { 2U } else { 0U })
+  self.push_u32(flags)
+  self.push_u32(byte_len.reinterpret_as_uint())
+  for i in 0..<byte_len {
+    self.buf.push(pixels[i])
+  }
+  self.count = self.count + 1
+}
+
+///|
+/// Draw a pre-uploaded `CGImage` into `(x, y, w, h)` during batch replay.
+pub fn CGDrawBatch::draw_image(
+  self : CGDrawBatch,
+  img : CGImage,
+  x : Double,
+  y : Double,
+  w : Double,
+  h : Double,
+) -> Unit {
+  let idx = self.images.length()
+  self.images.push(img)
+  self.buf.push(CG_BATCH_OP_DRAW_IMAGE)
+  self.push_f32(x)
+  self.push_f32(y)
+  self.push_f32(w)
+  self.push_f32(h)
+  self.push_u32(idx.reinterpret_as_uint())
+  self.count = self.count + 1
+}

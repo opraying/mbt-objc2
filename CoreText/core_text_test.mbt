@@ -416,3 +416,87 @@ test "CoreText: ct_attributed_string_create and CTFramesetter safe constructors"
   attr.release()
   font.release()
 }
+
+///|
+test "CoreText: ct_measure_line and ct_measure_lines_batch match CTLine bounds" {
+  let font = need(@CoreText.ct_font_with_name("Helvetica", 16.0), "Helvetica 16")
+  let sample = "Hello CoreText! "
+  let attr = need(
+    @CoreText.ct_attributed_string_create(sample, font.raw()),
+    "attr",
+  )
+  let line = need(
+    @CoreText.ct_line_create_with_attributed_string(attr.raw()),
+    "line",
+  )
+  let (expected_w, expected_a, expected_d, expected_l) = @CoreText.ct_line_get_typographic_bounds(
+    line.raw(),
+  )
+  let expected_tw = @CoreText.ct_line_get_trailing_whitespace_width(line.raw())
+
+  let single = @CoreText.ct_measure_line(font.raw(), sample)
+  assert_true((single.width - expected_w).abs() < 1.0e-6)
+  assert_true((single.ascent - expected_a).abs() < 1.0e-6)
+  assert_true((single.descent - expected_d).abs() < 1.0e-6)
+  assert_true((single.leading - expected_l).abs() < 1.0e-6)
+  assert_true((single.trailing_whitespace - expected_tw).abs() < 1.0e-6)
+  assert_true(single.line_height() > 14.0)
+  assert_true(single.trailing_whitespace > 0.0)
+
+  let texts = ["", "A", "Hello", "Hello CoreText!", "中文排版测试"]
+  let batch = @CoreText.ct_measure_lines_batch(font.raw(), texts)
+  assert_eq(batch.length(), 5)
+  assert_eq(batch[0].width, 0.0)
+  assert_true(batch[1].width > 0.0)
+  assert_true(batch[2].width > batch[1].width)
+  assert_true(batch[3].width > batch[2].width)
+  assert_true(batch[4].width > 0.0)
+
+  // Zero-alloc batch_into
+  let fixed_texts = FixedArray::from_array(texts)
+  let raw_out = FixedArray::make(5 * 5, 0.0)
+  let count = @CoreText.ct_measure_lines_batch_into(
+    font.raw(),
+    fixed_texts,
+    raw_out,
+  )
+  assert_eq(count, 5)
+  assert_eq(raw_out[2 * 5], batch[2].width)
+  assert_eq(raw_out[4 * 5], batch[4].width)
+
+  line.release()
+  attr.release()
+  font.release()
+}
+
+///|
+test "CoreText: ct_measure_frame and ct_measure_frames_batch wrap and clamp lines" {
+  let font = need(@CoreText.ct_font_with_name("Helvetica", 14.0), "Helvetica 14")
+  let para = "The quick brown fox jumps over the lazy dog repeatedly across lines."
+  let single = @CoreText.ct_measure_line(font.raw(), para)
+  let wrapped = @CoreText.ct_measure_frame(font.raw(), para, 100.0)
+  assert_true(wrapped.line_count >= 2)
+  assert_true(wrapped.width <= 102.0)
+  assert_true(wrapped.height > single.line_height() * 1.5)
+  assert_eq(wrapped.fit_utf16_len, para.length())
+
+  let one_line = @CoreText.ct_measure_frame(
+    font.raw(),
+    para,
+    100.0,
+    max_lines=1,
+  )
+  assert_eq(one_line.line_count, 1)
+  assert_true(one_line.fit_utf16_len > 0 && one_line.fit_utf16_len < para.length())
+
+  let batch = @CoreText.ct_measure_frames_batch(
+    font.raw(),
+    ["Short", para],
+    [200.0, 90.0],
+  )
+  assert_eq(batch.length(), 2)
+  assert_eq(batch[0].line_count, 1)
+  assert_true(batch[1].line_count >= 3)
+
+  font.release()
+}

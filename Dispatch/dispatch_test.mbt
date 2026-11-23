@@ -178,3 +178,77 @@ test "run_async_with_runloop drives DispatchQueue::async_main and after_ms_main 
   assert_true(after_on_main.val)
   assert_eq(events, ["async_main", "after_ms_main"])
 }
+
+///|
+priv suberror DispatchTestBoom {
+  DispatchTestBoom(String)
+}
+
+///|
+test "OC-12 DispatchQueue exec_sync, exec_sync_try, exec_barrier_sync, exec_async, submit_async, and DispatchGroup::notify" {
+  let sq = @Dispatch.DispatchQueue::serial("com.objc2.oc12.serial", qos=UserInitiated)
+  let cq = @Dispatch.DispatchQueue::concurrent("com.objc2.oc12.concurrent", qos=UserInitiated)
+
+  // Typed sync return
+  let sum = sq.exec_sync(fn() { 19 + 23 })
+  assert_eq(sum, 42)
+
+  // Typed sync with error propagation
+  let ok_fn : () -> Int raise DispatchTestBoom = fn() raise DispatchTestBoom {
+    if false {
+      raise DispatchTestBoom("unreachable")
+    }
+    99
+  }
+  let ok_res : Result[Int, DispatchTestBoom] = try Ok(sq.exec_sync_try(ok_fn)) catch {
+    e => Err(e)
+  }
+  match ok_res {
+    Ok(v) => assert_eq(v, 99)
+    Err(_) => abort("expected Ok(99)")
+  }
+  let err_res : Result[Int, DispatchTestBoom] = try
+    Ok(
+      sq.exec_sync_try(fn() -> Int raise DispatchTestBoom {
+        raise DispatchTestBoom("boom")
+      }),
+    )
+  catch {
+    e => Err(e)
+  }
+  match err_res {
+    Err(DispatchTestBoom(msg)) => assert_eq(msg, "boom")
+    Ok(_) => abort("expected DispatchTestBoom")
+  }
+
+  // Barrier sync on concurrent queue
+  let shared : Array[Int] = []
+  let barrier_len = cq.exec_barrier_sync(fn() {
+    shared.push(7)
+    shared.length()
+  })
+  assert_eq(barrier_len, 1)
+  assert_eq(shared, [7])
+
+  // Coroutine submit_async + DispatchQueue::async_background + DispatchGroup::exec_async/notify
+  @Objc2Runtime.run_async(() => {
+    let computed = cq.submit_async(fn() { "from-gcd-worker" })
+    assert_eq(computed, "from-gcd-worker")
+
+    let bg_box = @Objc2Runtime.AsyncBox::new()
+    @Dispatch.DispatchQueue::async_background(fn() {
+      @Objc2Runtime.block_call_void(bg_box.block_void())
+    })
+    bg_box.wait_void()
+    assert_true(bg_box.is_ready())
+
+    let grp = @Dispatch.DispatchGroup::new()
+    let hits = Ref(0)
+    grp.exec_async(cq, fn() { hits.val = hits.val + 1 })
+    grp.exec_async(cq, fn() { hits.val = hits.val + 1 })
+    let done_box = @Objc2Runtime.AsyncBox::new()
+    grp.notify(sq, fn() { @Objc2Runtime.block_call_void(done_box.block_void()) })
+    done_box.wait_void()
+    assert_eq(hits.val, 2)
+  })
+}

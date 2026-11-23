@@ -1359,3 +1359,161 @@ test "Wave 20: NSWindow::configure_chromeless_titlebar, perform_drag_with_curren
   win.close()
   win2.close()
 }
+
+///|
+test "Wave 21: NSScreen enumeration and secondary NSWindow lifecycle helpers" {
+  let app = @AppKit.ns_app()
+  let screens = @AppKit.NSScreen::enumerate_screens()
+  if screens.length() > 0 {
+    let primary = need(@AppKit.NSScreen::primary_screen(), "primary_screen")
+    assert_true(screens[0].is_primary)
+    assert_true(screens[0].screen == primary)
+    assert_true(screens[0].frame.size.width > 0.0)
+    assert_true(screens[0].frame.size.height > 0.0)
+    assert_true(screens[0].backing_scale_factor > 0.0)
+  }
+
+  let parent = @AppKit.NSWindow::create_secondary(
+    320.0,
+    240.0,
+    title="Primary Host",
+    floating=false,
+  )
+  assert_eq(parent.title(), "Primary Host")
+  assert_eq(parent.level(), @AppKit.NS_WINDOW_LEVEL_NORMAL)
+  assert_true(app.all_windows().length() >= 1)
+
+  let child = @AppKit.NSWindow::create_secondary(
+    180.0,
+    120.0,
+    title="Inspector",
+    floating=true,
+    resizable=false,
+  )
+  assert_eq(child.title(), "Inspector")
+  assert_eq(child.level(), @AppKit.NS_WINDOW_LEVEL_FLOATING)
+
+  let moved_hits = Ref(0)
+  let move_sub = child.on_did_move(fn(_w) { moved_hits.val = moved_hits.val + 1 })
+  let key_sub = parent.on_did_become_key(fn(_w) { () })
+  let resign_sub = parent.on_did_resign_key(fn(_w) { () })
+  let screen_sub = parent.on_did_change_screen(fn(_w) { () })
+
+  parent.attach_child(child)
+  assert_eq(parent.child_window_list().length(), 1)
+  match @AppKit.NSScreen::primary_screen() {
+    Some(scr) => child.move_to_screen(scr)
+    None => ()
+  }
+  parent.detach_child(child)
+  assert_eq(parent.child_window_list().length(), 0)
+
+  child.hide_window()
+  assert_false(child.is_visible())
+  move_sub.cancel()
+  key_sub.cancel()
+  resign_sub.cancel()
+  screen_sub.cancel()
+  child.close_window()
+  parent.close_window()
+}
+
+///|
+test "Wave 21: SystemTrayItem status bar item, SF symbol, RGBA8 icon, NSMenu actions, and lifecycle" {
+  ignore(@AppKit.ns_app())
+  let tray = @AppKit.SystemTrayItem::new(
+    title="Holt",
+    tooltip="Holt Tray",
+  )
+  assert_eq(tray.title(), "Holt")
+  assert_false(tray.is_removed())
+
+  // SF Symbol template icon
+  assert_true(tray.set_sf_symbol("star.fill", template=true))
+  match tray.button() {
+    Some(btn) => {
+      let img = need(btn.as_nsbutton().image(), "sf symbol image")
+      assert_true(img.is_template())
+    }
+    None => ()
+  }
+
+  // RGBA8 2x2 icon upload
+  let rgba = b"\xFF\x00\x00\xFF\x00\xFF\x00\xFF\x00\x00\xFF\xFF\xFF\xFF\xFF\xFF"
+  assert_true(tray.set_icon_rgba8(2, 2, rgba, point_size=16.0, template=false))
+  assert_false(tray.set_icon_rgba8(0, 2, rgba))
+
+  // Menu items wired to MoonBit closures
+  let hits = Ref(0)
+  let _open_item = tray.add_menu_item("Open Holt", fn(_it) {
+    hits.val = hits.val + 1
+  })
+  tray.add_separator()
+  let _checked_item = tray.add_menu_item(
+    "Enabled",
+    fn(_it) { hits.val = hits.val + 10 },
+    checked=true,
+  )
+  let menu = need(tray.menu(), "tray.menu")
+  assert_eq(menu.number_of_items(), 3L)
+  menu.perform_action_for_item_at_index(0L)
+  menu.perform_action_for_item_at_index(2L)
+  assert_eq(hits.val, 11)
+
+  tray.hide()
+  assert_false(tray.is_visible())
+  tray.show()
+  assert_true(tray.is_visible())
+
+  tray.clear_menu()
+  assert_eq(menu.number_of_items(), 0L)
+  menu.perform_action_for_item_at_index(0L)
+  assert_eq(hits.val, 11)
+
+  tray.remove()
+  assert_true(tray.is_removed())
+  assert_false(tray.is_visible())
+  tray.remove() // idempotent
+}
+
+///|
+test "Wave 21: GlobalHotKey registration, modifiers, and idempotent unregister" {
+  ignore(@AppKit.ns_app())
+  let mods = @AppKit.hotkey_modifiers(
+    cmd=true,
+    shift=true,
+    option=true,
+    control=true,
+  )
+  assert_eq(
+    mods,
+    @AppKit.HOTKEY_MOD_CMD |
+    @AppKit.HOTKEY_MOD_SHIFT |
+    @AppKit.HOTKEY_MOD_OPTION |
+    @AppKit.HOTKEY_MOD_CONTROL,
+  )
+
+  // Keycode 0x50 (F19) + all 4 modifiers to avoid conflicting with system shortcuts
+  let hk = need(
+    @AppKit.GlobalHotKey::register(0x50U, mods, fn() { () }),
+    "GlobalHotKey::register",
+  )
+  assert_true(hk.id() > 0U)
+  assert_eq(hk.keycode(), 0x50U)
+  assert_eq(hk.modifiers(), mods)
+  assert_true(hk.is_active())
+  hk.unregister()
+  assert_false(hk.is_active())
+  assert_eq(hk.id(), 0U)
+  hk.unregister() // idempotent
+
+  // Subscription wrapper
+  let sub = need(
+    @AppKit.register_global_hotkey(0x4FU, mods, fn() { () }),
+    "register_global_hotkey",
+  )
+  assert_true(sub.is_active())
+  sub.cancel()
+  assert_false(sub.is_active())
+  sub.cancel()
+}

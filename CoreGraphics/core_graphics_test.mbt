@@ -661,3 +661,165 @@ test "CGImage::to_rgba_bytes straight, premultiplied, and sized extraction" {
   assert_true(img_straight.raw().to_rgba_bytes_sized(0, 2) is None)
   img_straight.release()
 }
+
+///|
+test "CGImage::create_rgba8_zero_copy and CGBitmapContext upload_rgba8/read_rgba8" {
+  // 2x2 premultiplied RGBA8 with an offset prefix
+  let padded = b"\xAA\xBB\xFF\x00\x00\xFF\x00\xFF\x00\xFF\x00\x00\xFF\xFF\xFF\xFF\xFF\x80"
+  let img = need(
+    @CoreGraphics.CGImage::create_rgba8_zero_copy(
+      2,
+      2,
+      padded,
+      offset=2,
+      premultiplied=true,
+      srgb=false,
+    ),
+    "create_rgba8_zero_copy",
+  )
+  assert_eq(@CoreGraphics.cg_image_get_width(Some(img.raw())), 2UL)
+  assert_eq(@CoreGraphics.cg_image_get_height(Some(img.raw())), 2UL)
+  let (_, _, extracted) = need(
+    img.raw().to_rgba_bytes(premultiplied=true, srgb=false),
+    "zero copy to_rgba_bytes",
+  )
+  assert_eq(extracted, padded[2:18].to_owned())
+  img.release()
+
+  // Invalid dimensions / offset / truncated buffer return None
+  assert_true(@CoreGraphics.CGImage::create_rgba8_zero_copy(0, 2, padded) is None)
+  assert_true(@CoreGraphics.CGImage::create_rgba8_zero_copy(2, 2, padded, offset=-1) is None)
+  assert_true(@CoreGraphics.CGImage::create_rgba8_zero_copy(2, 2, padded, offset=4) is None)
+  assert_true(
+    @CoreGraphics.CGImage::create_rgba8_zero_copy(2, 2, padded, bytes_per_row=4) is None,
+  )
+
+  // sRGB bitmap context upload_rgba8 (full + sub-rect) & read_rgba8
+  let ctx = need(
+    @CoreGraphics.cg_bitmap_context_rgba8_srgb(4, 4, premultiplied=true),
+    "srgb bitmap ctx",
+  )
+  let full_px = Bytes::makei(4 * 4 * 4, fn(i) {
+    match i % 4 {
+      0 => b'\x10'
+      1 => b'\x20'
+      2 => b'\x30'
+      _ => b'\xFF'
+    }
+  })
+  assert_true(ctx.raw().upload_rgba8(4, 4, full_px))
+  let patch = b"\xFF\x00\x00\xFF\x00\xFF\x00\xFF"
+  assert_true(ctx.raw().upload_rgba8(2, 1, patch, dst_x=1, dst_y=2))
+  assert_false(ctx.raw().upload_rgba8(2, 1, patch, dst_x=3, dst_y=0))
+  let (rw, rh, read_back) = need(ctx.raw().read_rgba8(), "read_rgba8")
+  assert_eq(rw, 4)
+  assert_eq(rh, 4)
+  assert_eq(read_back.length(), 64)
+  // Row 0 col 0 untouched
+  assert_eq(read_back[0].to_int(), 0x10)
+  assert_eq(read_back[1].to_int(), 0x20)
+  assert_eq(read_back[2].to_int(), 0x30)
+  assert_eq(read_back[3].to_int(), 0xFF)
+  // Row 2 col 1..2 patched
+  let p1 = (2 * 4 + 1) * 4
+  assert_eq(read_back[p1].to_int(), 0xFF)
+  assert_eq(read_back[p1 + 1].to_int(), 0x00)
+  assert_eq(read_back[p1 + 4].to_int(), 0x00)
+  assert_eq(read_back[p1 + 5].to_int(), 0xFF)
+  ctx.release()
+}
+
+///|
+test "CGDrawBatch replays 2D draw commands and rasterizes pixels accurately" {
+  let w = 32
+  let h = 32
+  let ctx = need(
+    @CoreGraphics.cg_bitmap_context_rgba8_srgb(w, h, premultiplied=true),
+    "batch ctx",
+  )
+  let batch = @CoreGraphics.CGDrawBatch::new()
+
+  // Clear and fill background red (0..32, 0..32)
+  batch.clear_rect(0.0, 0.0, 32.0, 32.0)
+  batch.fill_rect(0.0, 0.0, 32.0, 32.0, 1.0, 0.0, 0.0, 1.0)
+
+  // Clipped blue rect inside [8..16, 8..16] while fill requests [0..32, 0..32]
+  batch.save()
+  batch.clip_rect(8.0, 8.0, 8.0, 8.0)
+  batch.fill_rect(0.0, 0.0, 32.0, 32.0, 0.0, 0.0, 1.0, 1.0)
+  batch.restore()
+
+  // Rounded rect, stroke rect, line, circle, ellipse, alpha
+  batch.save()
+  batch.set_alpha(0.5)
+  batch.fill_rounded_rect(0.0, 20.0, 10.0, 10.0, 2.0, 2.0, 0.0, 1.0, 0.0, 1.0)
+  batch.restore()
+
+  batch.stroke_rect(2.0, 2.0, 4.0, 4.0, 1.0, 1.0, 1.0, 1.0, 1.0)
+  batch.stroke_rounded_rect(18.0, 2.0, 10.0, 10.0, 3.0, 3.0, 1.0, 1.0, 1.0, 0.0, 1.0)
+  batch.draw_line(0.0, 18.0, 32.0, 18.0, 1.0, 1.0, 1.0, 1.0, 1.0)
+  batch.fill_circle(24.0, 24.0, 4.0, 0.0, 1.0, 0.0, 1.0)
+  batch.stroke_circle(24.0, 24.0, 5.0, 1.0, 1.0, 1.0, 1.0, 1.0)
+
+  // Horizontal linear gradient in [0..16, 0..4]: black -> white
+  batch.fill_linear_gradient(
+    0.0,
+    0.0,
+    16.0,
+    4.0,
+    0.0,
+    0.0,
+    16.0,
+    0.0,
+    [(0.0, 0.0, 0.0, 0.0, 1.0), (1.0, 1.0, 1.0, 1.0, 1.0)],
+  )
+
+  // Inline blit 2x2 pure green RGBA8 at (18, 18, 2, 2)
+  let green_2x2 = b"\x00\xFF\x00\xFF\x00\xFF\x00\xFF\x00\xFF\x00\xFF\x00\xFF\x00\xFF"
+  batch.blit_rgba8(18.0, 18.0, 2.0, 2.0, 2, 2, green_2x2)
+
+  assert_true(batch.len() > 10)
+  assert_true(batch.byte_len() > 100)
+  let executed = batch.replay(ctx.raw())
+  assert_eq(executed, batch.len())
+
+  // Note: CGBitmapContext origin (0,0) is bottom-left, so pixel row `y_img` = h - 1 - y_cg.
+  let (_, _, px) = need(ctx.raw().read_rgba8(), "batch read_rgba8")
+  let px_at = fn(x : Int, y_cg : Int) -> (Int, Int, Int, Int) {
+    let row = h - 1 - y_cg
+    let i = (row * w + x) * 4
+    (px[i].to_int(), px[i + 1].to_int(), px[i + 2].to_int(), px[i + 3].to_int())
+  }
+
+  // Background at (28, 14) is pure red
+  assert_eq(px_at(28, 14), (255, 0, 0, 255))
+  // Clipped blue box at (12, 12) is pure blue
+  assert_eq(px_at(12, 12), (0, 0, 255, 255))
+  // Circle center at (24, 24) is green
+  assert_eq(px_at(24, 24), (0, 255, 0, 255))
+  // Linear gradient left vs right
+  let (gl_r, _, _, _) = px_at(0, 1)
+  let (gr_r, _, _, _) = px_at(15, 1)
+  assert_true(gl_r < 30 && gr_r > 220)
+  // Blitted green pixel at (18, 18)
+  assert_eq(px_at(18, 18), (0, 255, 0, 255))
+
+  // Pre-uploaded CGImage draw_image test
+  let img_batch = @CoreGraphics.CGDrawBatch::new()
+  let uploaded = need(
+    @CoreGraphics.CGImage::create_rgba8_zero_copy(2, 2, green_2x2),
+    "uploaded img",
+  )
+  img_batch.draw_image(uploaded.raw(), 2.0, 26.0, 2.0, 2.0)
+  assert_eq(img_batch.replay(ctx.raw()), 1)
+  let (_, _, px2) = need(ctx.raw().read_rgba8(), "batch read_rgba8 2")
+  let row2 = h - 1 - 26
+  let idx2 = (row2 * w + 2) * 4
+  assert_eq(px2[idx2 + 1].to_int(), 255)
+  uploaded.release()
+
+  // Truncated / unknown opcode returns negative status cleanly
+  assert_eq(ctx.raw().replay_batch(b"\x01\x09\x00"), -1)
+  assert_eq(ctx.raw().replay_batch(b"\xFF"), -2)
+  ctx.release()
+}

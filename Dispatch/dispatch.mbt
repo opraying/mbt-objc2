@@ -50,6 +50,13 @@ extern "C" fn objc2_dispatch_barrier_async_block_ffi(
 
 ///|
 #borrow(queue, block)
+extern "C" fn objc2_dispatch_barrier_sync_block_ffi(
+  queue : @Objc2Runtime.Object,
+  block : @Objc2Runtime.Block,
+) -> Unit = "objc2_dispatch_barrier_sync_block"
+
+///|
+#borrow(queue, block)
 extern "C" fn objc2_dispatch_after_ns_block_ffi(
   queue : @Objc2Runtime.Object,
   delay_ns : Int64,
@@ -361,6 +368,150 @@ pub async fn DispatchQueue::barrier_async(self : DispatchQueue) -> Unit {
 }
 
 ///|
+/// Execute a barrier `block` synchronously on `self` (`dispatch_barrier_sync`).
+pub fn DispatchQueue::barrier_sync_block(
+  self : DispatchQueue,
+  block : @Objc2Runtime.Block,
+) -> Unit {
+  objc2_dispatch_barrier_sync_block_ffi(self.obj, block)
+}
+
+///|
+/// Enqueue MoonBit closure `f` asynchronously on `self` (`dispatch_async`).
+pub fn DispatchQueue::exec_async(self : DispatchQueue, f : () -> Unit) -> Unit {
+  match @Objc2Runtime.block_void(f) {
+    Some(b) => self.async_block(b)
+    None => ()
+  }
+}
+
+///|
+/// Schedule MoonBit closure `f` on `self` after `ms` milliseconds (`dispatch_after`).
+pub fn DispatchQueue::exec_after_ms(
+  self : DispatchQueue,
+  ms : Int64,
+  f : () -> Unit,
+) -> Unit {
+  let ns = if ms <= 0L { 0L } else { ms * 1_000_000L }
+  match @Objc2Runtime.block_void(f) {
+    Some(b) => self.after_ns_block(ns, b)
+    None => ()
+  }
+}
+
+///|
+/// Enqueue a barrier closure `f` asynchronously on `self` (`dispatch_barrier_async`).
+pub fn DispatchQueue::exec_barrier_async(
+  self : DispatchQueue,
+  f : () -> Unit,
+) -> Unit {
+  match @Objc2Runtime.block_void(f) {
+    Some(b) => self.barrier_async_block(b)
+    None => ()
+  }
+}
+
+///|
+/// Enqueue MoonBit closure `f` asynchronously on `DispatchQueue::global(qos~)`.
+pub fn DispatchQueue::async_global(
+  qos? : DispatchQoS = Default,
+  f : () -> Unit,
+) -> Unit {
+  DispatchQueue::global(qos~).exec_async(f)
+}
+
+///|
+/// Enqueue MoonBit closure `f` asynchronously on the `Background` global queue.
+pub fn DispatchQueue::async_background(f : () -> Unit) -> Unit {
+  DispatchQueue::global(qos=Background).exec_async(f)
+}
+
+///|
+/// Execute `f` synchronously on `self` (`dispatch_sync`) and return its result.
+pub fn[T] DispatchQueue::exec_sync(self : DispatchQueue, f : () -> T) -> T {
+  let out : Ref[T?] = { val: None }
+  match @Objc2Runtime.block_void(fn() { out.val = Some(f()) }) {
+    Some(b) => self.sync_block(b)
+    None => abort("DispatchQueue::exec_sync: failed to allocate Block")
+  }
+  match out.val {
+    Some(v) => v
+    None => abort("DispatchQueue::exec_sync: block did not execute")
+  }
+}
+
+///|
+/// Execute raising closure `f` synchronously on `self` (`dispatch_sync`) and
+/// propagate any raised error to the caller.
+pub fn[T, E : Error] DispatchQueue::exec_sync_try(
+  self : DispatchQueue,
+  f : () -> T raise E,
+) -> T raise E {
+  let out : Ref[Result[T, E]?] = { val: None }
+  match
+    @Objc2Runtime.block_void(fn() {
+      out.val = Some(
+        try f() catch {
+          e => Err(e)
+        } noraise {
+          v => Ok(v)
+        },
+      )
+    }) {
+    Some(b) => self.sync_block(b)
+    None => abort("DispatchQueue::exec_sync_try: failed to allocate Block")
+  }
+  match out.val {
+    Some(Ok(v)) => v
+    Some(Err(e)) => raise e
+    None => abort("DispatchQueue::exec_sync_try: block did not execute")
+  }
+}
+
+///|
+/// Execute `f` synchronously as a barrier on `self` (`dispatch_barrier_sync`)
+/// and return its result.
+pub fn[T] DispatchQueue::exec_barrier_sync(
+  self : DispatchQueue,
+  f : () -> T,
+) -> T {
+  let out : Ref[T?] = { val: None }
+  match @Objc2Runtime.block_void(fn() { out.val = Some(f()) }) {
+    Some(b) => self.barrier_sync_block(b)
+    None => abort("DispatchQueue::exec_barrier_sync: failed to allocate Block")
+  }
+  match out.val {
+    Some(v) => v
+    None => abort("DispatchQueue::exec_barrier_sync: block did not execute")
+  }
+}
+
+///|
+/// Submit `f` onto `self` asynchronously and suspend the current coroutine until
+/// `f()` completes, returning its typed value.
+pub async fn[T] DispatchQueue::submit_async(
+  self : DispatchQueue,
+  f : () -> T,
+) -> T {
+  let box = @Objc2Runtime.AsyncBox::new()
+  let done = box.block_void()
+  let out : Ref[T?] = { val: None }
+  match
+    @Objc2Runtime.block_void(fn() {
+      out.val = Some(f())
+      @Objc2Runtime.block_call_void(done)
+    }) {
+    Some(b) => self.async_block(b)
+    None => abort("DispatchQueue::submit_async: failed to allocate Block")
+  }
+  box.wait_void()
+  match out.val {
+    Some(v) => v
+    None => abort("DispatchQueue::submit_async: block did not execute")
+  }
+}
+
+///|
 /// Grand Central Dispatch group (`dispatch_group_t` / `OS_dispatch_group`).
 pub struct DispatchGroup {
   priv obj : @Objc2Runtime.Object
@@ -470,4 +621,31 @@ pub async fn DispatchGroup::wait_async(
   let box = @Objc2Runtime.AsyncBox::new()
   self.notify_block(queue, box.block_void())
   box.wait_void()
+}
+
+///|
+/// Submit MoonBit closure `f` to `queue` associated with `self` (`dispatch_group_async`).
+pub fn DispatchGroup::exec_async(
+  self : DispatchGroup,
+  queue : DispatchQueue,
+  f : () -> Unit,
+) -> Unit {
+  match @Objc2Runtime.block_void(f) {
+    Some(b) => self.async_block(queue, b)
+    None => ()
+  }
+}
+
+///|
+/// Schedule MoonBit closure `f` on `queue` when all work in `self` finishes
+/// (`dispatch_group_notify`).
+pub fn DispatchGroup::notify(
+  self : DispatchGroup,
+  queue : DispatchQueue,
+  f : () -> Unit,
+) -> Unit {
+  match @Objc2Runtime.block_void(f) {
+    Some(b) => self.notify_block(queue, b)
+    None => ()
+  }
 }

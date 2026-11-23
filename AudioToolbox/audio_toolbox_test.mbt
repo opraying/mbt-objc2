@@ -225,3 +225,144 @@ test "MusicSequence tracks, tempo, and Standard MIDI File round-trip" {
   @AudioToolbox.dispose_music_sequence(seq2)
   @AudioToolbox.dispose_music_sequence(seq)
 }
+
+///|
+fn push_f32_le(buf : Array[Byte], v : Double) -> Unit {
+  let bits = Float::from_double(v).reinterpret_as_uint()
+  buf.push((bits & 0xFFU).to_byte())
+  buf.push(((bits >> 8) & 0xFFU).to_byte())
+  buf.push(((bits >> 16) & 0xFFU).to_byte())
+  buf.push(((bits >> 24) & 0xFFU).to_byte())
+}
+
+///|
+test "Wave 21: PcmOutputStream offline SPSC ring buffer, wrap-around, underrun, and sample clock" {
+  let stream = @AudioToolbox.PcmOutputStream::new_offline(
+    sample_rate=48000.0,
+    channels=2,
+    frames_per_buffer=128,
+    ring_capacity_frames=300,
+  )
+  // Rounded up to power of 2 >= 300 -> 512
+  assert_eq(stream.sample_rate(), 48000.0)
+  assert_eq(stream.channels(), 2)
+  assert_eq(stream.frames_per_buffer(), 128)
+  assert_eq(stream.ring_capacity_frames(), 512)
+  assert_eq(stream.buffered_frames(), 0)
+  assert_eq(stream.available_write_frames(), 512)
+  assert_eq(stream.frames_rendered(), 0UL)
+  assert_eq(stream.current_time_seconds(), 0.0)
+  assert_eq(stream.state(), @AudioToolbox.PcmOutputState::Idle)
+  assert_false(stream.is_running())
+
+  stream.start()
+  assert_eq(stream.state(), @AudioToolbox.PcmOutputState::Running)
+  assert_true(stream.is_running())
+
+  // Push 400 stereo frames via FixedArray[Float]
+  let src : FixedArray[Float] = FixedArray::makei(400 * 2, fn(i) {
+    let frame = i / 2
+    let ch = i % 2
+    Float::from_double((frame + 1).to_double() * (if ch == 0 { 0.001 } else { -0.001 }))
+  })
+  assert_eq(stream.push_f32_samples(src), 400)
+  assert_eq(stream.buffered_frames(), 400)
+  assert_eq(stream.available_write_frames(), 112)
+
+  // Attempting to push 200 more frames clamps to remaining 112 frames
+  assert_eq(stream.push_f32_samples(src, frame_count=200), 112)
+  assert_eq(stream.buffered_frames(), 512)
+  assert_eq(stream.available_write_frames(), 0)
+
+  // Drain 300 frames, leaving 212 in ring, then push 300 frames across ring wrap-around
+  let out1 : FixedArray[Float] = FixedArray::make(300 * 2, Float::from_double(0.0))
+  assert_eq(stream.render_offline_f32(out1), 300)
+  assert_eq(stream.frames_rendered(), 300UL)
+  assert_eq(stream.underrun_frames(), 0UL)
+  assert_true((out1[0].to_double() - 0.001).abs() < 1.0e-5)
+  assert_true((out1[1].to_double() + 0.001).abs() < 1.0e-5)
+  assert_true((out1[299 * 2].to_double() - 0.3).abs() < 1.0e-4)
+
+  // Push 200 frames wrapping past index 512 -> 0
+  let src2 : FixedArray[Float] = FixedArray::makei(200 * 2, fn(i) {
+    Float::from_double((i + 1).to_double() * 0.25)
+  })
+  assert_eq(stream.push_f32_samples(src2), 200)
+  assert_eq(stream.buffered_frames(), 412)
+
+  // Drain remaining 212 + 200 = 412, plus 88 underrun frames in one 500-frame pull
+  let out2 : FixedArray[Float] = FixedArray::make(500 * 2, Float::from_double(99.0))
+  let pulled = stream.render_offline_f32(out2)
+  assert_eq(pulled, 412)
+  assert_eq(stream.buffered_frames(), 0)
+  assert_eq(stream.frames_rendered(), 800UL)
+  assert_eq(stream.underrun_frames(), 88UL)
+  assert_true((stream.current_time_seconds() - 800.0 / 48000.0).abs() < 1.0e-9)
+  // Verify wrapped samples at offset 212 and zero-filled underrun tail at offset 412..499
+  assert_true((out2[212 * 2].to_double() - 0.25).abs() < 1.0e-5)
+  assert_eq(out2[412 * 2].to_double(), 0.0)
+  assert_eq(out2[499 * 2 + 1].to_double(), 0.0)
+
+  // push_f32_bytes with unaligned byte offset = 1
+  let raw_bytes_arr : Array[Byte] = [b'\xAA']
+  push_f32_le(raw_bytes_arr, 0.5)
+  push_f32_le(raw_bytes_arr, -0.5)
+  push_f32_le(raw_bytes_arr, 0.75)
+  push_f32_le(raw_bytes_arr, -0.75)
+  let raw_bytes = Bytes::from_array(raw_bytes_arr[:])
+  assert_eq(stream.push_f32_bytes(raw_bytes, offset=1), 2)
+  let out3 : FixedArray[Float] = FixedArray::make(4, Float::from_double(0.0))
+  assert_eq(stream.render_offline_f32(out3), 2)
+  assert_true((out3[0].to_double() - 0.5).abs() < 1.0e-6)
+  assert_true((out3[1].to_double() + 0.5).abs() < 1.0e-6)
+  assert_true((out3[2].to_double() - 0.75).abs() < 1.0e-6)
+  assert_true((out3[3].to_double() + 0.75).abs() < 1.0e-6)
+
+  // Suspend / resume / clear_buffer / close lifecycle
+  stream.suspend()
+  assert_eq(stream.state(), @AudioToolbox.PcmOutputState::Suspended)
+  assert_eq(stream.push_f32_samples(src, frame_count=10), 10)
+  stream.clear_buffer()
+  assert_eq(stream.buffered_frames(), 0)
+  stream.resume_()
+  assert_eq(stream.state(), @AudioToolbox.PcmOutputState::Running)
+  stream.close()
+  assert_eq(stream.state(), @AudioToolbox.PcmOutputState::Closed)
+  assert_eq(stream.push_f32_samples(src, frame_count=10), 0)
+  stream.close() // idempotent
+}
+
+///|
+test "Wave 21: PcmOutputStream live AudioUnit lifecycle (macOS/iOS)" {
+  let live_res : Result[@AudioToolbox.PcmOutputStream, @Objc2Runtime.StatusError] = try
+    Ok(
+      @AudioToolbox.PcmOutputStream::new(
+        sample_rate=48000.0,
+        channels=2,
+        frames_per_buffer=256,
+      ),
+    )
+  catch {
+    e => Err(e)
+  }
+  match live_res {
+    Ok(stream) => {
+      assert_eq(stream.state(), @AudioToolbox.PcmOutputState::Idle)
+      let silence : FixedArray[Float] = FixedArray::make(
+        256 * 2,
+        Float::from_double(0.0),
+      )
+      assert_eq(stream.push_f32_samples(silence), 256)
+      stream.start()
+      assert_true(stream.is_running())
+      assert_true(stream.output_latency_seconds() >= 0.0)
+      stream.suspend()
+      assert_eq(stream.state(), @AudioToolbox.PcmOutputState::Suspended)
+      stream.resume_()
+      assert_true(stream.is_running())
+      stream.close()
+      assert_eq(stream.state(), @AudioToolbox.PcmOutputState::Closed)
+    }
+    Err(_) => ()
+  }
+}
