@@ -4028,7 +4028,13 @@ pub fn[T] Out::with_value(v : T) -> Out[T] {
 /// Dynamic lookup of exported framework global constants (`NSString * const`,
 /// `CFStringRef const`, `const CGFloat` / `double`).
 #borrow(name)
-pub extern "C" fn symbol_id_raw(name : Bytes) -> NullableObject = "objc2_symbol_id"
+extern "C" fn objc2_symbol_id_raw(name : Bytes) -> NullableObject = "objc2_symbol_id"
+
+///|
+/// Framework global `NullableObject` constant by symbol name (internal FFI bridge).
+pub fn symbol_id_raw(name : Bytes) -> NullableObject {
+  objc2_symbol_id_raw(name)
+}
 
 ///|
 /// Framework global `id` constant by symbol name (`b"NSFontAttributeName"`),
@@ -4200,8 +4206,13 @@ pub fn[C : IsCFType] cf_is_type(cf : C, type_id_fn : Bytes) -> Bool {
 }
 
 ///|
+extern "C" fn objc2_take_out_id_raw(idx : Int32) -> NullableObject = "objc2_take_out_id"
+
+///|
 /// Drain TLS slot `idx` (0..3) filled by an ObjC `id *` out/inout stub.
-pub extern "C" fn take_out_id(idx : Int32) -> NullableObject = "objc2_take_out_id"
+pub fn take_out_id(idx : Int32) -> NullableObject {
+  objc2_take_out_id_raw(idx)
+}
 
 ///|
 /// Read TLS scalar lane `idx` (0..15) filled by a single-call struct-return stub.

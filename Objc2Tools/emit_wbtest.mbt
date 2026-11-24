@@ -1600,6 +1600,49 @@ test "colliding camelCase C names get uniquified MoonBit idents" {
   let out = emit(ir, "x.c").unwrap()
   inspect(out.mbt.contains("fn sec_identity_create("), content="true")
   inspect(out.mbt.contains("fn sec_identity_create_2("), content="true")
+  inspect(out.mbt.contains("pub extern \"C\" fn sec_identity_create_2"), content="false")
+  inspect(out.mbt.contains("@Objc2Runtime.adopt_object(objc2_ffi_sec_identity_create_2"), content="true")
+}
+
+///|
+test "NSZone* *_with_zone methods are skipped" {
+  let zone_ty : TypeIr = { spelling: "NSZone *", encode: "^{_NSZone=}", nullability: None }
+  let id_ty : TypeIr = { spelling: "instancetype", encode: "@", nullability: None }
+  let ir : HeaderIr = {
+    classes: [
+      {
+        name: "DummyZoneHost",
+        super_name: None,
+        framework: "Foundation",
+        methods: [
+          {
+            class_method: true,
+            selector: "allocWithZone:",
+            return_ty: id_ty,
+            args: [{ name: "zone", ty: zone_ty }],
+          },
+          {
+            class_method: false,
+            selector: "copyWithZone:",
+            return_ty: { spelling: "id", encode: "@", nullability: Some("nullable") },
+            args: [{ name: "zone", ty: zone_ty }],
+          },
+          {
+            class_method: true,
+            selector: "new",
+            return_ty: id_ty,
+            args: [],
+          },
+        ],
+      },
+    ],
+    functions: [],
+    constants: [],
+    docs: Map([]),
+  }
+  let out = emit(ir, "z.c").unwrap()
+  inspect(out.mbt.contains("with_zone"), content="false")
+  inspect(out.mbt.contains("DummyZoneHost::new"), content="true")
 }
 
 ///|

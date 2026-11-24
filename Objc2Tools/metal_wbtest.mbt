@@ -67,8 +67,12 @@ test "Metal skiplist default emits stub symbols" {
   inspect(out.mbt.contains("fn MTLDevice::name"), content="true")
   inspect(out.mbt.contains("pub struct MTLDevice"), content="true")
   inspect(
-    out.mbt.contains("pub extern \"C\" fn mtl_create_system_default_device"),
+    out.mbt.contains("pub fn mtl_create_system_default_device() -> Object?"),
     content="true",
+  )
+  inspect(
+    out.mbt.contains("pub extern \"C\" fn mtl_create_system_default_device"),
+    content="false",
   )
   inspect(out.c.contains("objc_msgSend"), content="true")
 }

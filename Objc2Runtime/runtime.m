@@ -5001,6 +5001,105 @@ void *objc2_exception_reason_str(void *exc) {
   return objc2_copy_nsstring_utf16([e reason]);
 }
 
+void *objc2_nserror_failure_reason(void *err) {
+  NSError *e = objc2_unwrap(err);
+  if (e == nil) {
+    return NULL;
+  }
+  @try {
+    return objc2_wrap_returned([e localizedFailureReason], OBJC2_FAMILY_OTHER);
+  }
+  OBJC2_CATCH_RET(NULL)
+}
+
+void *objc2_nserror_recovery_suggestion(void *err) {
+  NSError *e = objc2_unwrap(err);
+  if (e == nil) {
+    return NULL;
+  }
+  @try {
+    return objc2_wrap_returned([e localizedRecoverySuggestion], OBJC2_FAMILY_OTHER);
+  }
+  OBJC2_CATCH_RET(NULL)
+}
+
+void *objc2_nserror_help_anchor(void *err) {
+  NSError *e = objc2_unwrap(err);
+  if (e == nil) {
+    return NULL;
+  }
+  @try {
+    return objc2_wrap_returned([e helpAnchor], OBJC2_FAMILY_OTHER);
+  }
+  OBJC2_CATCH_RET(NULL)
+}
+
+void *objc2_nserror_user_info(void *err) {
+  NSError *e = objc2_unwrap(err);
+  if (e == nil) {
+    return NULL;
+  }
+  @try {
+    NSDictionary *d = [e userInfo];
+    return d == nil ? NULL : objc2_wrap_returned(d, OBJC2_FAMILY_OTHER);
+  }
+  OBJC2_CATCH_RET(NULL)
+}
+
+void *objc2_exception_reason_obj(void *exc) {
+  NSException *e = objc2_unwrap(exc);
+  if (e == nil) {
+    return NULL;
+  }
+  @try {
+    return objc2_wrap_returned([e reason], OBJC2_FAMILY_OTHER);
+  }
+  OBJC2_CATCH_RET(NULL)
+}
+
+void *objc2_exception_user_info(void *exc) {
+  NSException *e = objc2_unwrap(exc);
+  if (e == nil) {
+    return NULL;
+  }
+  @try {
+    NSDictionary *d = [e userInfo];
+    return d == nil ? NULL : objc2_wrap_returned(d, OBJC2_FAMILY_OTHER);
+  }
+  OBJC2_CATCH_RET(NULL)
+}
+
+void *objc2_dict_string_for_key(void *dict_obj, void *key_obj) {
+  NSDictionary *d = objc2_unwrap(dict_obj);
+  id k = objc2_unwrap(key_obj);
+  if (d == nil || k == nil || ![d isKindOfClass:[NSDictionary class]]) {
+    return NULL;
+  }
+  @try {
+    id v = [d objectForKey:k];
+    if (v != nil && [v isKindOfClass:[NSString class]]) {
+      return objc2_wrap_returned(v, OBJC2_FAMILY_OTHER);
+    }
+    return NULL;
+  }
+  OBJC2_CATCH_RET(NULL)
+}
+
+void *objc2_dict_underlying_nserror(void *dict_obj) {
+  NSDictionary *d = objc2_unwrap(dict_obj);
+  if (d == nil || ![d isKindOfClass:[NSDictionary class]]) {
+    return NULL;
+  }
+  @try {
+    id u = [d objectForKey:NSUnderlyingErrorKey];
+    if (u != nil && [u isKindOfClass:[NSError class]]) {
+      return objc2_wrap_returned(u, OBJC2_FAMILY_OTHER);
+    }
+    return NULL;
+  }
+  OBJC2_CATCH_RET(NULL)
+}
+
 void *objc2_object_description_str(void *a) {
   OBJC2_GIL_HOLD_SCOPE;
   id ia = (id)objc2_unwrap(a);

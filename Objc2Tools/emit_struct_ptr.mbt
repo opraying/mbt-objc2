@@ -855,11 +855,13 @@ fn sa_mbt_in(
   ffi_params.push("\{base}_i : FixedArray[Int64]")
   ffi_params.push("\{base}_n : Int64")
   let arr = if sa.optional {
-    pub_params.push("\{base} : Array[\{sa_elem_ty(sa)}]?")
-    pre.write_string("  let objc2_\{base}_arr = \{base}.unwrap_or([])\n")
+    pub_params.push("\{base} : ArrayView[\{sa_elem_ty(sa)}]?")
+    pre.write_string(
+      "  let objc2_\{base}_arr = match \{base} {\n    Some(v) => v\n    None => ([][:] : ArrayView[\{sa_elem_ty(sa)}])\n  }\n",
+    )
     "objc2_\{base}_arr"
   } else {
-    pub_params.push("\{base} : Array[\{sa_elem_ty(sa)}]")
+    pub_params.push("\{base} : ArrayView[\{sa_elem_ty(sa)}]")
     base
   }
   let d = "objc2_\{base}_d"

@@ -1778,3 +1778,124 @@ test "all_async and any_async respect max_concurrent" {
     assert_true(max_seen.val >= 1 && max_seen.val <= 2)
   })
 }
+
+///|
+test "CocoaError: failure_reason, recovery_suggestion, help_anchor, user_info, user_info_string, underlying_error" {
+  let dict_cls = @Objc2Runtime.class_get(b"NSMutableDictionary")
+  let dict = need(
+    @Objc2Runtime.msg_send_id(
+      dict_cls,
+      @Objc2Runtime.sel_register(b"new"),
+      @Objc2Runtime.New,
+    ),
+    "NSMutableDictionary",
+  )
+  let set_sel = @Objc2Runtime.sel_register(b"setObject:forKey:")
+  let err_cls = @Objc2Runtime.class_get(b"NSError")
+  let err_sel = @Objc2Runtime.sel_register(b"errorWithDomain:code:userInfo:")
+  let underlying = need(
+    @Objc2Runtime.msg_send_id_id_i64_id_class(
+      err_cls,
+      err_sel,
+      @Objc2Runtime.nsstring_from_utf8(b"objc2.inner"),
+      7L,
+      @Objc2Runtime.object_or_none(None),
+      @Objc2Runtime.Other,
+    ),
+    "underlying",
+  )
+  @Objc2Runtime.msg_send_void_id_id(
+    dict,
+    set_sel,
+    @Objc2Runtime.nsstring_from_utf8(b"bad input"),
+    @Objc2Runtime.nsstring_from_utf8(b"NSLocalizedFailureReason"),
+  )
+  @Objc2Runtime.msg_send_void_id_id(
+    dict,
+    set_sel,
+    @Objc2Runtime.nsstring_from_utf8(b"try again"),
+    @Objc2Runtime.nsstring_from_utf8(b"NSLocalizedRecoverySuggestion"),
+  )
+  @Objc2Runtime.msg_send_void_id_id(
+    dict,
+    set_sel,
+    @Objc2Runtime.nsstring_from_utf8(b"anchor-1"),
+    @Objc2Runtime.nsstring_from_utf8(b"NSHelpAnchor"),
+  )
+  @Objc2Runtime.msg_send_void_id_id(
+    dict,
+    set_sel,
+    @Objc2Runtime.nsstring_from_utf8(b"extra-val"),
+    @Objc2Runtime.nsstring_from_utf8(b"CustomKey"),
+  )
+  @Objc2Runtime.msg_send_void_id_id(
+    dict,
+    set_sel,
+    underlying,
+    @Objc2Runtime.nsstring_from_utf8(b"NSUnderlyingError"),
+  )
+  let nserr = need(
+    @Objc2Runtime.msg_send_id_id_i64_id_class(
+      err_cls,
+      err_sel,
+      @Objc2Runtime.nsstring_from_utf8(b"objc2.outer"),
+      42L,
+      dict,
+      @Objc2Runtime.Other,
+    ),
+    "outer",
+  )
+  let failed = match @Objc2Runtime.CocoaError::from_object(Some(nserr)) {
+    Some(e) => e
+    None => fail("expected CocoaError::Failed")
+  }
+  assert_eq(failed.failure_reason(), Some("bad input"))
+  assert_eq(failed.recovery_suggestion(), Some("try again"))
+  assert_eq(failed.help_anchor(), Some("anchor-1"))
+  assert_true(failed.user_info() is Some(_))
+  assert_eq(failed.user_info_string("CustomKey"), Some("extra-val"))
+  assert_eq(failed.user_info_string("MissingKey"), None)
+  match failed.underlying_error() {
+    Some(@Objc2Runtime.Failed(_) as inner) => {
+      assert_eq(inner.domain(), "objc2.inner")
+      assert_eq(inner.code(), 7L)
+    }
+    _ => fail("expected Some(Failed(underlying))")
+  }
+  let exc_dict = need(
+    @Objc2Runtime.msg_send_id(
+      dict_cls,
+      @Objc2Runtime.sel_register(b"new"),
+      @Objc2Runtime.New,
+    ),
+    "exc NSMutableDictionary",
+  )
+  @Objc2Runtime.msg_send_void_id_id(
+    exc_dict,
+    set_sel,
+    @Objc2Runtime.nsstring_from_utf8(b"exc-val"),
+    @Objc2Runtime.nsstring_from_utf8(b"ExcKey"),
+  )
+  let exc_obj = need(
+    @Objc2Runtime.msg_send_id_id_id_id_class(
+      @Objc2Runtime.class_get(b"NSException"),
+      @Objc2Runtime.sel_register(b"exceptionWithName:reason:userInfo:"),
+      @Objc2Runtime.nsstring_from_utf8(b"Objc2TestException"),
+      @Objc2Runtime.nsstring_from_utf8(b"boom reason"),
+      exc_dict,
+      @Objc2Runtime.Other,
+    ),
+    "NSException",
+  )
+  let thrown = match
+    @Objc2Runtime.try_msg_send_void(exc_obj, @Objc2Runtime.sel_register(b"raise")) {
+    Some(e) => @Objc2Runtime.Thrown(e)
+    None => fail("expected raised NSException")
+  }
+  assert_eq(thrown.failure_reason(), Some("boom reason"))
+  assert_eq(thrown.recovery_suggestion(), None)
+  assert_eq(thrown.help_anchor(), None)
+  assert_true(thrown.user_info() is Some(_))
+  assert_eq(thrown.user_info_string("ExcKey"), Some("exc-val"))
+  assert_true(thrown.underlying_error() is None)
+}

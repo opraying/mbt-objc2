@@ -316,7 +316,7 @@ pub fn TranslationConfig::apply(
       None => cls.name
     }
     for meth in cls.methods {
-      if is_ir_marker(meth.selector) {
+      if is_ir_marker(meth.selector) || is_nszone_method(meth) {
         continue
       }
       if self.should_emit(key_name, meth.selector) {
@@ -380,13 +380,32 @@ fn inherit_allowlisted(
               match find_method_in_supers(ir, cls.super_name, selector) {
                 None => ()
                 Some(meth) =>
-                  cls.methods.push(cfg.enrich_method(cls_name, meth))
+                  if !is_nszone_method(meth) {
+                    cls.methods.push(cfg.enrich_method(cls_name, meth))
+                  }
               }
             }
         }
       }
     }
   }
+}
+
+///|
+fn is_nszone_type(ty : TypeIr) -> Bool {
+  ty.encode.contains("_NSZone") || ty.spelling.contains("NSZone")
+}
+
+///|
+/// Skip ARC-obsolete `NSZone *` methods (`allocWithZone:`, `copyWithZone:`,
+/// `mutableCopyWithZone:`, etc.) that otherwise bloat every class with raw
+/// `@Objc2Runtime.Ptr` parameters.
+fn is_nszone_method(meth : MethodIr) -> Bool {
+  meth.selector == "allocWithZone:" ||
+  meth.selector == "copyWithZone:" ||
+  meth.selector == "mutableCopyWithZone:" ||
+  is_nszone_type(meth.return_ty) ||
+  meth.args.iter().any(fn(a) { is_nszone_type(a.ty) })
 }
 
 ///|
@@ -1404,6 +1423,7 @@ fn inherit_protocol_class_methods(
                   None => false
                 }) &&
                 encode_key(meth.return_ty.encode) != "^?" &&
+                !is_nszone_method(meth) &&
                 !class_has_selector(cls, meth.selector) &&
                 cfg.should_emit(cls.name, meth.selector) {
                 cls.methods.push(cfg.enrich_method(cls.name, meth))
@@ -1460,6 +1480,7 @@ fn inherit_root_class_methods(
                   !is_ir_marker(meth.selector) &&
                   !(raw is Some(rc) && class_has_selector(rc, "!\{meth.selector}")) &&
                   encode_key(meth.return_ty.encode) != "^?" &&
+                  !is_nszone_method(meth) &&
                   !class_has_selector(cls, meth.selector) &&
                   cfg.should_emit(cls.name, meth.selector) {
                   cls.methods.push(cfg.enrich_method(cls.name, meth))

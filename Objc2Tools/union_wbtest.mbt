@@ -506,7 +506,7 @@ test "C scalar pointer args are Bytes (const + count: Array); bare void * is Ptr
     Ok(ir) => {
       let out = ir.emit("sp.generated.m").unwrap()
       inspect(out.mbt.contains("old_state : Bytes"), content="true")
-      inspect(out.mbt.contains("values : Array[Double]"), content="true")
+      inspect(out.mbt.contains("values : ArrayView[Double]"), content="true")
       inspect(out.mbt.contains("surface : @Objc2Runtime.Ptr"), content="true")
       inspect(out.mbt.contains("obj : CFType"), content="true")
       inspect(out.c.contains("objc2_bytes_or_null(old_state)"), content="true")

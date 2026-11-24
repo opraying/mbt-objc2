@@ -2,6 +2,7 @@
 # PR / release gate for opraying/objc2.
 # Default (fast host gate — no simulators or sanitizers):
 #   1. ./scripts/check-tree.sh
+#   1b. node ./scripts/check-c-extern-abi.mjs
 #   2. ./scripts/objc2-build.sh test (host unit tests)
 #   3. ./scripts/objc2-build.sh check --target macos (ONE moon process)
 #   4. examples/hello (objc2-build.sh run: built at the deployment floor)
@@ -50,6 +51,9 @@ fail=0
 
 echo "==> 1. check-tree"
 ./scripts/check-tree.sh || fail=1
+
+echo "==> 1b. check-c-extern-abi"
+node ./scripts/check-c-extern-abi.mjs || fail=1
 
 echo "==> 2. host unit tests"
 ./scripts/objc2-build.sh test || fail=1

@@ -4555,7 +4555,7 @@ fn emit_mbt_free_fn(
     buf.write_string("}\n")
     return Ok(buf.to_string())
   }
-  if !plan.wrap && uret is None {
+  if !plan.wrap && uret is None && mbt_ret != "NullableObject" {
     if borrows.length() != 0 {
       buf.write_string("#borrow(\{join_comma(borrows)})\n")
     }
@@ -4578,7 +4578,12 @@ fn emit_mbt_free_fn(
   let raw_call = "\{ffi_fn}(\{join_comma(plan.call_args)})"
   let (call, mbt_ret) = match uret {
     Some(u) => (scalar_from_ffi(raw_call, f.return_ty, mbt_ret, u), u)
-    None => (raw_call, mbt_ret)
+    None =>
+      if mbt_ret == "NullableObject" {
+        (wrap_return(raw_call, mbt_ret, None), "Object?")
+      } else {
+        (raw_call, mbt_ret)
+      }
   }
   if plan.out_tys.length() == 0 {
     buf.write_string(
@@ -5206,13 +5211,13 @@ fn emit_mbt_fn(
           config.root_class_name(),
         ) {
         Some(c) => {
-          meth_params.push("\{name} : Array[\{config.qualify(c)}]")
+          meth_params.push("\{name} : ArrayView[\{config.qualify(c)}]")
           pre_stmts.write_string(
-            "  let \{fa} = FixedArray::from_array(\{name}.map(fn(x) { x.as_object() }))\n",
+            "  let \{fa} = FixedArray::makei(\{name}.length(), fn(objc2_k) { \{name}[objc2_k].as_object() })\n",
           )
         }
         None => {
-          meth_params.push("\{name} : Array[Object]")
+          meth_params.push("\{name} : ArrayView[Object]")
           pre_stmts.write_string("  let \{fa} = FixedArray::from_array(\{name})\n")
         }
       }
