@@ -176,7 +176,7 @@ def main():
         return
     sdk_name, catalyst = PLATFORMS[target]
     sdk = sdk_path(sdk_name) if sys.platform == "darwin" else ""
-    root = os.path.dirname(os.path.abspath(os.environ.get("MOON_MOD", "moon.mod")))
+    root = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
     mod = module_name(os.path.join(root, "moon.mod"))
     if not sdk:
         # Cloud / Linux: Objc2Encode and Objc2Tools need no Apple frameworks.

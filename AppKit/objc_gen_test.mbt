@@ -113,4 +113,37 @@ test "gen-objc: @objc_class subclasses NSView with ancestor hooks and per-instan
   v1.draw_rect(@CoreFoundation.CGRect::new(0.0, 0.0, 10.0, 20.0))
   assert_eq(s1.draw_count, 1)
   assert_eq(s2.draw_count, 0)
+
+  // v2 helpers: objc_class(), set_state(), with_state()
+  assert_true(GenCustomView::objc_class() is Some(_))
+  let missing_obj = @Objc2Runtime.msg_send_id(
+    @Objc2Runtime.class_get(b"NSObject"),
+    @Objc2Runtime.sel_register(b"new"),
+    @Objc2Runtime.New,
+  ).unwrap()
+  assert_true(
+    GenCustomView::with_state(missing_obj, fn(s) { s.draw_count }) is None,
+  )
+  assert_eq(
+    GenCustomView::with_state(v1.as_object(), fn(s) { s.draw_count }),
+    Some(1),
+  )
+  let replacement : GenCustomView = { flipped: false, accepts: true, draw_count: 50 }
+  GenCustomView::set_state(v1.as_object(), replacement)
+  assert_false(v1.is_flipped())
+  v1.draw_rect(@CoreFoundation.CGRect::make(width=5.0, height=5.0))
+  assert_eq(
+    GenCustomView::with_state(v1.as_object(), fn(s) { s.draw_count }),
+    Some(51),
+  )
+  GenTestDelegate::set_state(d1_state_check_unused(), { rows: 0L, should_close: false, closed_count: 0 })
+}
+
+///|
+fn d1_state_check_unused() -> @Objc2Runtime.Object {
+  @Objc2Runtime.msg_send_id(
+    @Objc2Runtime.class_get(b"NSObject"),
+    @Objc2Runtime.sel_register(b"new"),
+    @Objc2Runtime.New,
+  ).unwrap()
 }

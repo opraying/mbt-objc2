@@ -142,7 +142,7 @@ You do **not** need libclang / Objc2Tools to use it.
 
 - macOS with Xcode (to link \`-framework Foundation\` etc.)
 - MoonBit toolchain (\`moon\`)
-- Python 3 (for \`scripts/prebuild.py\` link flags)
+- Node.js (for \`scripts/prebuild.mjs\` link flags)
 - Deployment floor: macOS 14 / iOS 17 / tvOS 17 / watchOS 10 / visionOS 1.0 /
   Mac Catalyst 17 (\`scripts/min-os.env\`). APIs introduced later raise
   \`CocoaError\` (\`is_unavailable()\`) on older systems. Build host apps with

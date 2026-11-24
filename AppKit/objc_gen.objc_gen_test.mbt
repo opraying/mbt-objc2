@@ -4,6 +4,9 @@
 let objc2_gen_gen_test_delegate_decl_cache : Ref[@Objc2Runtime.ClassDecl?] = { val: None }
 
 ///|
+let objc2_gen_gen_test_delegate_class_cache : Ref[@Objc2Runtime.Class?] = { val: None }
+
+///|
 let objc2_gen_gen_test_delegate_instances : Map[Int64, GenTestDelegate] = Map([])
 
 ///|
@@ -13,6 +16,7 @@ fn objc2_gen_gen_test_delegate_key(obj : @Objc2Runtime.Object) -> Int64 {
 
 ///|
 /// Register (once) and return the ObjC `ClassDecl` backing `GenTestDelegate`.
+#warnings("-unused_value")
 fn GenTestDelegate::objc_decl() -> @Objc2Runtime.ClassDecl {
   match objc2_gen_gen_test_delegate_decl_cache.val {
     Some(d) => d
@@ -41,7 +45,7 @@ fn GenTestDelegate::objc_decl() -> @Objc2Runtime.ClassDecl {
           None => 0L
         }
       })
-      ignore(decl.register())
+      objc2_gen_gen_test_delegate_class_cache.val = decl.register()
       objc2_gen_gen_test_delegate_decl_cache.val = Some(decl)
       decl
     }
@@ -49,27 +53,53 @@ fn GenTestDelegate::objc_decl() -> @Objc2Runtime.ClassDecl {
 }
 
 ///|
+/// Attach or replace the MoonBit `GenTestDelegate` state for an ObjC object
+/// (installing an `on_dealloc` cleanup hook on first attachment).
+#warnings("-unused_value")
+fn GenTestDelegate::set_state(obj : @Objc2Runtime.Object, state : GenTestDelegate) -> Unit {
+  let key = objc2_gen_gen_test_delegate_key(obj)
+  let first = !objc2_gen_gen_test_delegate_instances.contains(key)
+  objc2_gen_gen_test_delegate_instances.set(key, state)
+  if first {
+    ignore(@Objc2Runtime.on_dealloc(obj, fn() { ignore(objc2_gen_gen_test_delegate_instances.remove(key)) }))
+  }
+}
+
+///|
+/// Run `f(state)` when `obj` has attached `GenTestDelegate` state (`None` otherwise).
+#warnings("-unused_value")
+fn[R] GenTestDelegate::with_state(obj : @Objc2Runtime.Object, f : (GenTestDelegate) -> R raise?) -> R? raise? {
+  match objc2_gen_gen_test_delegate_instances.get(objc2_gen_gen_test_delegate_key(obj)) {
+    Some(state) => Some(f(state))
+    None => None
+  }
+}
+
+///|
 /// Instantiate an Objective-C object backed by `self` (cleaned up on `dealloc`).
+#warnings("-unused_value")
 fn GenTestDelegate::into_objc(self : GenTestDelegate) -> @Objc2Runtime.Object {
   let decl = GenTestDelegate::objc_decl()
   let obj = match decl.instance() {
     Some(o) => o
     None => abort("failed to instantiate MbtGen_GenTestDelegate")
   }
-  let key = objc2_gen_gen_test_delegate_key(obj)
-  objc2_gen_gen_test_delegate_instances.set(key, self)
-  ignore(@Objc2Runtime.on_dealloc(obj, fn() { ignore(objc2_gen_gen_test_delegate_instances.remove(key)) }))
+  GenTestDelegate::set_state(obj, self)
   obj
 }
 
 ///|
 /// Recover the MoonBit `GenTestDelegate` state attached to an ObjC delegate object, if alive.
+#warnings("-unused_value")
 fn GenTestDelegate::from_objc(obj : @Objc2Runtime.Object) -> GenTestDelegate? {
   objc2_gen_gen_test_delegate_instances.get(objc2_gen_gen_test_delegate_key(obj))
 }
 
 ///|
 let objc2_gen_gen_custom_view_decl_cache : Ref[@Objc2Runtime.ClassDecl?] = { val: None }
+
+///|
+let objc2_gen_gen_custom_view_class_cache : Ref[@Objc2Runtime.Class?] = { val: None }
 
 ///|
 let objc2_gen_gen_custom_view_instances : Map[Int64, GenCustomView] = Map([])
@@ -81,6 +111,7 @@ fn objc2_gen_gen_custom_view_key(obj : @Objc2Runtime.Object) -> Int64 {
 
 ///|
 /// Register (once) and return the ObjC `ClassDecl` backing `GenCustomView`.
+#warnings("-unused_value")
 fn GenCustomView::objc_decl() -> @Objc2Runtime.ClassDecl {
   match objc2_gen_gen_custom_view_decl_cache.val {
     Some(d) => d
@@ -107,7 +138,7 @@ fn GenCustomView::objc_decl() -> @Objc2Runtime.ClassDecl {
           None => ()
         }
       })
-      ignore(decl.register())
+      objc2_gen_gen_custom_view_class_cache.val = decl.register()
       objc2_gen_gen_custom_view_decl_cache.val = Some(decl)
       decl
     }
@@ -115,27 +146,59 @@ fn GenCustomView::objc_decl() -> @Objc2Runtime.ClassDecl {
 }
 
 ///|
+/// Attach or replace the MoonBit `GenCustomView` state for an ObjC object
+/// (installing an `on_dealloc` cleanup hook on first attachment).
+#warnings("-unused_value")
+fn GenCustomView::set_state(obj : @Objc2Runtime.Object, state : GenCustomView) -> Unit {
+  let key = objc2_gen_gen_custom_view_key(obj)
+  let first = !objc2_gen_gen_custom_view_instances.contains(key)
+  objc2_gen_gen_custom_view_instances.set(key, state)
+  if first {
+    ignore(@Objc2Runtime.on_dealloc(obj, fn() { ignore(objc2_gen_gen_custom_view_instances.remove(key)) }))
+  }
+}
+
+///|
+/// Run `f(state)` when `obj` has attached `GenCustomView` state (`None` otherwise).
+#warnings("-unused_value")
+fn[R] GenCustomView::with_state(obj : @Objc2Runtime.Object, f : (GenCustomView) -> R raise?) -> R? raise? {
+  match objc2_gen_gen_custom_view_instances.get(objc2_gen_gen_custom_view_key(obj)) {
+    Some(state) => Some(f(state))
+    None => None
+  }
+}
+
+///|
 /// Instantiate an Objective-C object backed by `self` (cleaned up on `dealloc`).
+#warnings("-unused_value")
 fn GenCustomView::into_objc(self : GenCustomView) -> @Objc2Runtime.Object {
   let decl = GenCustomView::objc_decl()
   let obj = match decl.instance() {
     Some(o) => o
     None => abort("failed to instantiate GenCustomView")
   }
-  let key = objc2_gen_gen_custom_view_key(obj)
-  objc2_gen_gen_custom_view_instances.set(key, self)
-  ignore(@Objc2Runtime.on_dealloc(obj, fn() { ignore(objc2_gen_gen_custom_view_instances.remove(key)) }))
+  GenCustomView::set_state(obj, self)
   obj
 }
 
 ///|
+/// Registered Objective-C runtime `Class` backing `GenCustomView` (`None` if unavailable).
+#warnings("-unused_value")
+fn GenCustomView::objc_class() -> @Objc2Runtime.Class? {
+  ignore(GenCustomView::objc_decl())
+  objc2_gen_gen_custom_view_class_cache.val
+}
+
+///|
 /// Instantiate `self` as a typed `@AppKit.NSView` handle.
+#warnings("-unused_value")
 fn GenCustomView::instantiate(self : GenCustomView) -> @AppKit.NSView {
   @AppKit.NSView::from_object(self.into_objc())
 }
 
 ///|
 /// Recover the MoonBit `GenCustomView` state attached to an ObjC instance, if alive.
+#warnings("-unused_value")
 fn GenCustomView::from_objc(obj : @Objc2Runtime.Object) -> GenCustomView? {
   objc2_gen_gen_custom_view_instances.get(objc2_gen_gen_custom_view_key(obj))
 }

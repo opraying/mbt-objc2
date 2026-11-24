@@ -38,6 +38,9 @@
 #include <stdlib.h>
 #include <string.h>
 #include <unistd.h>
+#ifndef _WIN32
+#include <sys/ioctl.h>
+#endif
 
 #import <Block.h>
 #import <Foundation/Foundation.h>
@@ -5297,6 +5300,185 @@ void *objc2_cf_box_raw(void *box) {
 }
 
 void objc2_keep_alive(void *p) { (void)p; }
+
+void mbt_objc2_exit_process(int32_t code) { exit((int)code); }
+
+#ifdef _WIN32
+static int32_t objc2_pty_errno_tls = 0;
+int32_t objc2_pty_last_errno(void) { return objc2_pty_errno_tls; }
+moonbit_bytes_t objc2_pty_strerror(int32_t err) {
+  const char *msg = strerror((int)err);
+  return objc2_cstr_to_bytes(msg != NULL ? msg : "unknown error");
+}
+int32_t objc2_pty_open(void) {
+  objc2_pty_errno_tls = ENOSYS;
+  return -1;
+}
+moonbit_bytes_t objc2_pty_pts_name(int32_t fd) {
+  (void)fd;
+  return objc2_cstr_to_bytes("");
+}
+int32_t objc2_pty_read(int32_t fd, moonbit_bytes_t buf, int32_t cap) {
+  (void)fd;
+  (void)buf;
+  (void)cap;
+  objc2_pty_errno_tls = ENOSYS;
+  return -1;
+}
+int32_t objc2_pty_write_slice(int32_t fd, moonbit_bytes_t bytes, int32_t offset,
+                              int32_t len) {
+  (void)fd;
+  (void)bytes;
+  (void)offset;
+  (void)len;
+  objc2_pty_errno_tls = ENOSYS;
+  return -1;
+}
+int32_t objc2_pty_set_winsize(int32_t fd, int32_t cols, int32_t rows) {
+  (void)fd;
+  (void)cols;
+  (void)rows;
+  objc2_pty_errno_tls = ENOSYS;
+  return -1;
+}
+void objc2_pty_close(int32_t fd) { (void)fd; }
+int32_t objc2_pty_open_rw(moonbit_bytes_t path) {
+  (void)path;
+  return -1;
+}
+int64_t objc2_pty_get_winsize(int32_t fd) {
+  (void)fd;
+  return -1;
+}
+#else
+static _Thread_local int32_t objc2_pty_errno_tls = 0;
+
+int32_t objc2_pty_last_errno(void) { return objc2_pty_errno_tls; }
+
+moonbit_bytes_t objc2_pty_strerror(int32_t err) {
+  const char *msg = strerror((int)err);
+  return objc2_cstr_to_bytes(msg != NULL ? msg : "unknown error");
+}
+
+int32_t objc2_pty_open(void) {
+  int fd = posix_openpt(O_RDWR | O_NOCTTY);
+  if (fd < 0) {
+    objc2_pty_errno_tls = errno;
+    return -1;
+  }
+  (void)fcntl(fd, F_SETFD, FD_CLOEXEC);
+  if (grantpt(fd) != 0 || unlockpt(fd) != 0) {
+    objc2_pty_errno_tls = errno;
+    (void)close(fd);
+    return -1;
+  }
+  objc2_pty_errno_tls = 0;
+  return (int32_t)fd;
+}
+
+moonbit_bytes_t objc2_pty_pts_name(int32_t fd) {
+  char buf[256];
+  buf[0] = '\0';
+  if (fd >= 0) {
+    if (ptsname_r(fd, buf, sizeof(buf)) != 0) {
+      const char *p = ptsname(fd);
+      if (p != NULL) {
+        snprintf(buf, sizeof(buf), "%s", p);
+      }
+    }
+  }
+  return objc2_cstr_to_bytes(buf);
+}
+
+int32_t objc2_pty_read(int32_t fd, moonbit_bytes_t buf, int32_t cap) {
+  if (fd < 0 || buf == NULL || cap <= 0) {
+    if (cap == 0 && fd >= 0) {
+      return 0;
+    }
+    objc2_pty_errno_tls = EBADF;
+    return -1;
+  }
+  int32_t avail = (int32_t)Moonbit_array_length(buf);
+  int32_t max_len = cap < avail ? cap : avail;
+  ssize_t n;
+  do {
+    n = read((int)fd, buf, (size_t)max_len);
+  } while (n < 0 && errno == EINTR);
+  if (n < 0) {
+    objc2_pty_errno_tls = errno;
+    return -1;
+  }
+  objc2_pty_errno_tls = 0;
+  return (int32_t)n;
+}
+
+int32_t objc2_pty_write_slice(int32_t fd, moonbit_bytes_t bytes, int32_t offset,
+                              int32_t len) {
+  if (fd < 0) {
+    objc2_pty_errno_tls = EBADF;
+    return -1;
+  }
+  if (len <= 0) {
+    objc2_pty_errno_tls = 0;
+    return 0;
+  }
+  int32_t total = bytes != NULL ? (int32_t)Moonbit_array_length(bytes) : 0;
+  if (bytes == NULL || offset < 0 || offset > total || len > total - offset) {
+    objc2_pty_errno_tls = EINVAL;
+    return -1;
+  }
+  ssize_t n;
+  do {
+    n = write((int)fd, (const uint8_t *)bytes + offset, (size_t)len);
+  } while (n < 0 && errno == EINTR);
+  if (n < 0) {
+    objc2_pty_errno_tls = errno;
+    return -1;
+  }
+  objc2_pty_errno_tls = 0;
+  return (int32_t)n;
+}
+
+int32_t objc2_pty_set_winsize(int32_t fd, int32_t cols, int32_t rows) {
+  if (fd < 0 || cols <= 0 || rows <= 0) {
+    objc2_pty_errno_tls = fd < 0 ? EBADF : EINVAL;
+    return -1;
+  }
+  struct winsize ws;
+  memset(&ws, 0, sizeof(ws));
+  ws.ws_col = (unsigned short)cols;
+  ws.ws_row = (unsigned short)rows;
+  if (ioctl((int)fd, TIOCSWINSZ, &ws) != 0) {
+    objc2_pty_errno_tls = errno;
+    return -1;
+  }
+  objc2_pty_errno_tls = 0;
+  return 0;
+}
+
+void objc2_pty_close(int32_t fd) {
+  if (fd >= 0) {
+    (void)close((int)fd);
+  }
+}
+
+int32_t objc2_pty_open_rw(moonbit_bytes_t path) {
+  if (path == NULL) {
+    return -1;
+  }
+  int fd = open((const char *)path, O_RDWR | O_NOCTTY | O_CLOEXEC);
+  return (int32_t)fd;
+}
+
+int64_t objc2_pty_get_winsize(int32_t fd) {
+  struct winsize ws;
+  memset(&ws, 0, sizeof(ws));
+  if (fd < 0 || ioctl((int)fd, TIOCGWINSZ, &ws) != 0) {
+    return -1;
+  }
+  return ((int64_t)ws.ws_col) | (((int64_t)ws.ws_row) << 32);
+}
+#endif
 
 MOONBIT_FFI_EXPORT
 void *objc2_nsdata_from_bytes_slice(moonbit_bytes_t bytes, int32_t offset,

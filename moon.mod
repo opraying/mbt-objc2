@@ -22,8 +22,8 @@ supported_targets = "native"
 
 description = "libobjc runtime + generated ObjC facades for MoonBit"
 
-// Per-platform framework link flags (OBJC2_TARGET). See scripts/prebuild.py.
+// Per-platform framework link flags (OBJC2_TARGET). See scripts/prebuild.mjs.
 
 options(
-  "--moonbit-unstable-prebuild": "scripts/prebuild.py",
+  "--moonbit-unstable-prebuild": "scripts/prebuild.mjs",
 )
