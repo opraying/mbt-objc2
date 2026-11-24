@@ -1517,3 +1517,37 @@ test "Wave 21: GlobalHotKey registration, modifiers, and idempotent unregister" 
   assert_false(sub.is_active())
   sub.cancel()
 }
+
+///|
+test "Wave 22: NSView geometry, layer, backing_scale_factor, and fill_superview helpers" {
+  let root = @AppKit.NSView::with_frame(
+    @CoreFoundation.CGRect::new(0.0, 0.0, 400.0, 300.0),
+  )
+  assert_eq(root.frame_rect(), (0.0, 0.0, 400.0, 300.0))
+  assert_eq(root.origin(), (0.0, 0.0))
+  assert_eq(root.size(), (400.0, 300.0))
+  assert_true(root.backing_scale_factor() > 0.0)
+
+  let child = @AppKit.NSView::with_frame(
+    @CoreFoundation.CGRect::new(10.0, 20.0, 50.0, 60.0),
+  )
+  root.add_subview(child)
+  assert_eq(root.subview_list().length(), 1)
+  child.set_origin(15.0, 25.0)
+  child.set_size(80.0, 90.0)
+  assert_eq(child.frame_rect(), (15.0, 25.0, 80.0, 90.0))
+  child.set_bounds_rect(0.0, 0.0, 80.0, 90.0)
+  assert_eq(child.bounds_rect(), (0.0, 0.0, 80.0, 90.0))
+
+  child.set_background_rgba(0.1, 0.2, 0.3, 1.0)
+  child.set_corner_radius(8.0)
+  let layer = need(child.ensure_layer(), "ensure_layer")
+  assert_eq(layer.corner_radius(), 8.0)
+  assert_true(layer.masks_to_bounds())
+
+  child.fill_superview()
+  assert_eq(child.frame_rect(), (0.0, 0.0, 400.0, 300.0))
+
+  root.remove_all_subviews()
+  assert_eq(root.subview_list().length(), 0)
+}

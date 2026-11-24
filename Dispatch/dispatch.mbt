@@ -57,6 +57,21 @@ extern "C" fn objc2_dispatch_barrier_sync_block_ffi(
 
 ///|
 #borrow(queue, block)
+extern "C" fn objc2_dispatch_apply_ffi(
+  iterations : Int64,
+  queue : @Objc2Runtime.Object,
+  block : @Objc2Runtime.Block,
+) -> Unit = "objc2_dispatch_apply"
+
+///|
+#borrow(block)
+extern "C" fn objc2_dispatch_apply_auto_ffi(
+  iterations : Int64,
+  block : @Objc2Runtime.Block,
+) -> Unit = "objc2_dispatch_apply_auto"
+
+///|
+#borrow(queue, block)
 extern "C" fn objc2_dispatch_after_ns_block_ffi(
   queue : @Objc2Runtime.Object,
   delay_ns : Int64,
@@ -508,6 +523,128 @@ pub async fn[T] DispatchQueue::submit_async(
   match out.val {
     Some(v) => v
     None => abort("DispatchQueue::submit_async: block did not execute")
+  }
+}
+
+///|
+/// Execute `f(index)` across `0..<iterations` on `self` (`dispatch_apply`),
+/// waiting until all iterations complete.
+pub fn DispatchQueue::apply(
+  self : DispatchQueue,
+  iterations : Int,
+  f : (Int) -> Unit,
+) -> Unit {
+  if iterations <= 0 {
+    return
+  }
+  match @Objc2Runtime.block_i64(fn(idx) { f(idx.to_int()) }) {
+    Some(b) => objc2_dispatch_apply_ffi(iterations.to_int64(), self.obj, b)
+    None => ()
+  }
+}
+
+///|
+/// Execute `f(index)` across `0..<iterations` on `DISPATCH_APPLY_AUTO`,
+/// letting GCD choose optimal thread concurrency for the current system.
+pub fn DispatchQueue::apply_auto(
+  iterations : Int,
+  f : (Int) -> Unit,
+) -> Unit {
+  if iterations <= 0 {
+    return
+  }
+  match @Objc2Runtime.block_i64(fn(idx) { f(idx.to_int()) }) {
+    Some(b) => objc2_dispatch_apply_auto_ffi(iterations.to_int64(), b)
+    None => ()
+  }
+}
+
+///|
+/// Apply `f` over `items` via `dispatch_apply` on `self`, returning results in
+/// exact input order.
+pub fn[T, U] DispatchQueue::map_batch(
+  self : DispatchQueue,
+  items : Array[T],
+  f : (T) -> U,
+) -> Array[U] {
+  let n = items.length()
+  if n == 0 {
+    return []
+  }
+  let slots : FixedArray[U?] = FixedArray::make(n, None)
+  self.apply(n, fn(i) { slots[i] = Some(f(items[i])) })
+  let out : Array[U] = Array(capacity=n)
+  for i in 0..<n {
+    match slots[i] {
+      Some(v) => out.push(v)
+      None => abort("DispatchQueue::map_batch: missing slot")
+    }
+  }
+  out
+}
+
+///|
+/// Execute `f` on the main thread and return its typed result.
+///
+/// Calls `f()` inline when already on the main thread (avoiding a
+/// `dispatch_sync(dispatch_get_main_queue())` deadlock), and dispatches via
+/// `DispatchQueue::main().exec_sync` when called from a worker thread.
+pub fn[T] DispatchQueue::sync_main(f : () -> T) -> T {
+  if @Objc2Runtime.is_main_thread() {
+    f()
+  } else {
+    DispatchQueue::main().exec_sync(f)
+  }
+}
+
+///|
+/// Execute raising closure `f` on the main thread and propagate any raised
+/// error to the caller, safely avoiding deadlock when already on main.
+pub fn[T, E : Error] DispatchQueue::sync_main_try(
+  f : () -> T raise E,
+) -> T raise E {
+  if @Objc2Runtime.is_main_thread() {
+    f()
+  } else {
+    DispatchQueue::main().exec_sync_try(f)
+  }
+}
+
+///|
+/// Execute `f` synchronously on `DispatchQueue::global(qos~)` and return its
+/// typed result.
+pub fn[T] DispatchQueue::exec_sync_global(
+  qos? : DispatchQoS = Default,
+  f : () -> T,
+) -> T {
+  DispatchQueue::global(qos~).exec_sync(f)
+}
+
+///|
+/// Execute raising closure `f` synchronously as a barrier on `self`
+/// (`dispatch_barrier_sync`) and propagate any raised error.
+pub fn[T, E : Error] DispatchQueue::exec_barrier_sync_try(
+  self : DispatchQueue,
+  f : () -> T raise E,
+) -> T raise E {
+  let out : Ref[Result[T, E]?] = { val: None }
+  match
+    @Objc2Runtime.block_void(fn() {
+      out.val = Some(
+        try f() catch {
+          e => Err(e)
+        } noraise {
+          v => Ok(v)
+        },
+      )
+    }) {
+    Some(b) => self.barrier_sync_block(b)
+    None => abort("DispatchQueue::exec_barrier_sync_try: failed to allocate Block")
+  }
+  match out.val {
+    Some(Ok(v)) => v
+    Some(Err(e)) => raise e
+    None => abort("DispatchQueue::exec_barrier_sync_try: block did not execute")
   }
 }
 

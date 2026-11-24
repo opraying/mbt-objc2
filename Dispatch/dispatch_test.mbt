@@ -252,3 +252,70 @@ test "OC-12 DispatchQueue exec_sync, exec_sync_try, exec_barrier_sync, exec_asyn
     assert_eq(hits.val, 2)
   })
 }
+
+///|
+test "Wave 22 DispatchQueue apply, apply_auto, map_batch, sync_main, exec_sync_global, exec_barrier_sync_try" {
+  let cq = @Dispatch.DispatchQueue::concurrent("com.objc2.wave22.apply", qos=UserInitiated)
+  let visited = FixedArray::make(32, 0)
+  cq.apply(32, fn(i) { visited[i] = i * 3 + 1 })
+  for i in 0..<32 {
+    assert_eq(visited[i], i * 3 + 1)
+  }
+
+  let auto_sum = Ref(0)
+  @Dispatch.DispatchQueue::apply_auto(16, fn(i) { auto_sum.val = auto_sum.val + i })
+  assert_eq(auto_sum.val, 120)
+
+  let inputs : Array[Int] = Array(capacity=64)
+  for i in 0..<64 {
+    inputs.push(i)
+  }
+  let mapped = cq.map_batch(inputs, fn(x) { "item-\{x * x}" })
+  assert_eq(mapped.length(), 64)
+  assert_eq(mapped[0], "item-0")
+  assert_eq(mapped[9], "item-81")
+  assert_eq(mapped[63], "item-3969")
+
+  // sync_main on main thread must not deadlock
+  assert_eq(@Dispatch.DispatchQueue::sync_main(fn() { 123 }), 123)
+  let try_ok : Result[Int, DispatchTestBoom] = try
+    Ok(
+      @Dispatch.DispatchQueue::sync_main_try(fn() raise DispatchTestBoom {
+        if false {
+          raise DispatchTestBoom("nope")
+        }
+        456
+      }),
+    )
+  catch {
+    e => Err(e)
+  }
+  assert_true(try_ok is Ok(456))
+
+  let g_val = @Dispatch.DispatchQueue::exec_sync_global(qos=UserInitiated, fn() {
+    "global-ok"
+  })
+  assert_eq(g_val, "global-ok")
+
+  let bar_err : Result[Int, DispatchTestBoom] = try
+    Ok(
+      cq.exec_barrier_sync_try(fn() -> Int raise DispatchTestBoom {
+        raise DispatchTestBoom("barrier-boom")
+      }),
+    )
+  catch {
+    e => Err(e)
+  }
+  match bar_err {
+    Err(DispatchTestBoom(msg)) => assert_eq(msg, "barrier-boom")
+    Ok(_) => abort("expected DispatchTestBoom")
+  }
+
+  // sync_main from a real GCD worker thread hops onto main thread safely
+  @Objc2Runtime.run_async_with_runloop(() => {
+    let hopped = cq.submit_async(fn() {
+      @Dispatch.DispatchQueue::sync_main(fn() { @Objc2Runtime.is_main_thread() })
+    })
+    assert_true(hopped)
+  })
+}

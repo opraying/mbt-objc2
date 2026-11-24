@@ -154,3 +154,44 @@ test "IOSurface attachments set / copy / remove" {
   assert_false(@IOSurface.io_surface_is_in_use(surf))
   @CoreFoundation.cf_release_now(@IOSurface.iosurface_as_cftype(surf))
 }
+
+///|
+test "Wave 22: IOSurface::create_bgra8/rgba8, upload_pixels, read_pixels, and with_locked_bytes" {
+  let surf = need(@IOSurface.IOSurface::create_bgra8(4, 2), "create_bgra8")
+  // Upload RGBA8 bytes with R<->B swizzle into BGRA8 surface
+  let rgba = b"\xFF\x10\x20\xFF\x00\xFF\x00\xFF\x00\x00\xFF\xFF\xAA\xBB\xCC\xFF" +
+    b"\x11\x22\x33\xFF\x44\x55\x66\xFF\x77\x88\x99\xFF\x01\x02\x03\xFF"
+  assert_true(surf.raw().upload_pixels(4, 2, rgba, swizzle_rb=true))
+
+  // Verify raw BGRA byte order inside with_locked_bytes
+  let (lw, lh, lbpr, first_b) = need(
+    surf.raw().with_locked_bytes(read_only=true, fn(ptr, w, h, bpr) {
+      (w, h, bpr, ptr.read_u8(offset=0L))
+    }),
+    "with_locked_bytes",
+  )
+  assert_eq(lw, 4)
+  assert_eq(lh, 2)
+  assert_true(lbpr >= 16)
+  assert_eq(first_b, 0x20)
+
+  // Read back swizzled to RGBA8
+  let (rw, rh, read_rgba) = need(
+    surf.raw().read_pixels(swizzle_rb=true),
+    "read_pixels",
+  )
+  assert_eq(rw, 4)
+  assert_eq(rh, 2)
+  assert_eq(read_rgba, rgba)
+
+  // Sub-rect upload into RGBA8 surface without swizzle
+  let rgba_surf = need(@IOSurface.IOSurface::create_rgba8(4, 4), "create_rgba8")
+  let patch = b"\xFE\xED\xFA\xFF\xCA\xFE\xBA\xFF"
+  assert_true(rgba_surf.raw().upload_pixels(2, 1, patch, dst_x=1, dst_y=2))
+  assert_false(rgba_surf.raw().upload_pixels(2, 1, patch, dst_x=3, dst_y=0))
+  let (_, _, full_out) = need(rgba_surf.raw().read_pixels(), "read_pixels rgba")
+  let p = (2 * 4 + 1) * 4
+  assert_eq(full_out[p:p + 8].to_owned(), patch)
+  rgba_surf.release()
+  surf.release()
+}

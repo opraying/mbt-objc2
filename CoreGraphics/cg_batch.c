@@ -9,6 +9,13 @@
 #include <stdlib.h>
 #include <string.h>
 
+#if __has_include(<IOSurface/IOSurfaceRef.h>)
+#include <IOSurface/IOSurfaceRef.h>
+#define OBJC2_CG_HAS_IOSURFACE 1
+#else
+#define OBJC2_CG_HAS_IOSURFACE 0
+#endif
+
 #ifndef MOONBIT_FFI_EXPORT
 #define MOONBIT_FFI_EXPORT
 #endif
@@ -675,3 +682,147 @@ done:
   }
   return status < 0 ? status : executed;
 }
+
+#if OBJC2_CG_HAS_IOSURFACE
+MOONBIT_FFI_EXPORT
+void *objc2_cg_image_from_iosurface(void *surf_ptr, int32_t premultiplied,
+                                    int32_t use_srgb) {
+  IOSurfaceRef surf = (IOSurfaceRef)surf_ptr;
+  if (surf == NULL) {
+    return NULL;
+  }
+  size_t w = IOSurfaceGetWidth(surf);
+  size_t h = IOSurfaceGetHeight(surf);
+  size_t bpe = IOSurfaceGetBytesPerElement(surf);
+  if (w == 0u || h == 0u || bpe != 4u || w > SIZE_MAX / 4u / h) {
+    return NULL;
+  }
+  OSType fmt = IOSurfaceGetPixelFormat(surf);
+  if (IOSurfaceLock(surf, kIOSurfaceLockReadOnly, NULL) != 0) {
+    return NULL;
+  }
+  const uint8_t *src = (const uint8_t *)IOSurfaceGetBaseAddress(surf);
+  size_t src_bpr = IOSurfaceGetBytesPerRow(surf);
+  size_t tight_bpr = w * 4u;
+  size_t total = tight_bpr * h;
+  if (src == NULL || src_bpr < tight_bpr || total > (size_t)INT32_MAX) {
+    IOSurfaceUnlock(surf, kIOSurfaceLockReadOnly, NULL);
+    return NULL;
+  }
+  CFMutableDataRef data = CFDataCreateMutable(kCFAllocatorDefault, (CFIndex)total);
+  if (data == NULL) {
+    IOSurfaceUnlock(surf, kIOSurfaceLockReadOnly, NULL);
+    return NULL;
+  }
+  CFDataSetLength(data, (CFIndex)total);
+  uint8_t *dst = CFDataGetMutableBytePtr(data);
+  if (src_bpr == tight_bpr) {
+    memcpy(dst, src, total);
+  } else {
+    for (size_t y = 0; y < h; y++) {
+      memcpy(dst + y * tight_bpr, src + y * src_bpr, tight_bpr);
+    }
+  }
+  IOSurfaceUnlock(surf, kIOSurfaceLockReadOnly, NULL);
+
+  CGColorSpaceRef space = objc2_cg_color_space(use_srgb);
+  CGDataProviderRef dp = CGDataProviderCreateWithCFData(data);
+  CFRelease(data);
+  if (space == NULL || dp == NULL) {
+    if (dp != NULL) {
+      CGDataProviderRelease(dp);
+    }
+    return NULL;
+  }
+  CGBitmapInfo info;
+  if (fmt == 0x52474241u) { /* 'RGBA' */
+    info = (CGBitmapInfo)(
+        (premultiplied ? kCGImageAlphaPremultipliedLast : kCGImageAlphaLast) |
+        kCGBitmapByteOrder32Big);
+  } else { /* 'BGRA' or default 32-bit surface */
+    info = (CGBitmapInfo)(
+        (premultiplied ? kCGImageAlphaPremultipliedFirst : kCGImageAlphaFirst) |
+        kCGBitmapByteOrder32Little);
+  }
+  CGImageRef img = CGImageCreate(w, h, 8, 32, tight_bpr, space, info, dp, NULL,
+                                 false, kCGRenderingIntentDefault);
+  CGDataProviderRelease(dp);
+  return (void *)img;
+}
+
+MOONBIT_FFI_EXPORT
+int32_t objc2_cg_context_copy_to_iosurface(CGContextRef ctx, void *surf_ptr) {
+  IOSurfaceRef surf = (IOSurfaceRef)surf_ptr;
+  if (ctx == NULL || surf == NULL) {
+    return 0;
+  }
+  const uint8_t *src = (const uint8_t *)CGBitmapContextGetData(ctx);
+  if (src == NULL || CGBitmapContextGetBitsPerPixel(ctx) != 32u) {
+    return 0;
+  }
+  size_t ctx_w = CGBitmapContextGetWidth(ctx);
+  size_t ctx_h = CGBitmapContextGetHeight(ctx);
+  size_t ctx_bpr = CGBitmapContextGetBytesPerRow(ctx);
+  size_t surf_w = IOSurfaceGetWidth(surf);
+  size_t surf_h = IOSurfaceGetHeight(surf);
+  size_t surf_bpe = IOSurfaceGetBytesPerElement(surf);
+  if (ctx_w == 0u || ctx_h == 0u || surf_bpe != 4u || ctx_w != surf_w ||
+      ctx_h != surf_h) {
+    return 0;
+  }
+  CGBitmapInfo ctx_info = CGBitmapContextGetBitmapInfo(ctx);
+  int ctx_is_big_rgba =
+      (ctx_info & kCGBitmapByteOrderMask) == kCGBitmapByteOrder32Big;
+  OSType surf_fmt = IOSurfaceGetPixelFormat(surf);
+  int swizzle_rb = (ctx_is_big_rgba && surf_fmt != 0x52474241u) ? 1 : 0;
+
+  if (IOSurfaceLock(surf, 0, NULL) != 0) {
+    return 0;
+  }
+  uint8_t *dst = (uint8_t *)IOSurfaceGetBaseAddress(surf);
+  size_t dst_bpr = IOSurfaceGetBytesPerRow(surf);
+  if (dst == NULL || dst_bpr < surf_w * 4u || ctx_bpr < ctx_w * 4u) {
+    IOSurfaceUnlock(surf, 0, NULL);
+    return 0;
+  }
+  size_t row_bytes = ctx_w * 4u;
+  if (!swizzle_rb) {
+    if (ctx_bpr == dst_bpr) {
+      memcpy(dst, src, ctx_h * dst_bpr);
+    } else {
+      for (size_t y = 0; y < ctx_h; y++) {
+        memcpy(dst + y * dst_bpr, src + y * ctx_bpr, row_bytes);
+      }
+    }
+  } else {
+    for (size_t y = 0; y < ctx_h; y++) {
+      uint8_t *d = dst + y * dst_bpr;
+      const uint8_t *s = src + y * ctx_bpr;
+      for (size_t x = 0; x < ctx_w; x++, d += 4, s += 4) {
+        d[0] = s[2];
+        d[1] = s[1];
+        d[2] = s[0];
+        d[3] = s[3];
+      }
+    }
+  }
+  IOSurfaceUnlock(surf, 0, NULL);
+  return 1;
+}
+#else
+MOONBIT_FFI_EXPORT
+void *objc2_cg_image_from_iosurface(void *surf_ptr, int32_t premultiplied,
+                                    int32_t use_srgb) {
+  (void)surf_ptr;
+  (void)premultiplied;
+  (void)use_srgb;
+  return NULL;
+}
+
+MOONBIT_FFI_EXPORT
+int32_t objc2_cg_context_copy_to_iosurface(CGContextRef ctx, void *surf_ptr) {
+  (void)ctx;
+  (void)surf_ptr;
+  return 0;
+}
+#endif

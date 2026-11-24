@@ -491,3 +491,43 @@ test "CALayerDelegate::on_draw_layer receives CALayer and CGContextRef" {
   assert_true(g >= 240 && a == 255)
   ignore(del)
 }
+
+///|
+test "Wave 22: CATransaction::without_actions/with_duration and CALayer geometry/styling/contents helpers" {
+  let root = @QuartzCore.CALayer::new()
+  let child = @QuartzCore.CALayer::new()
+  root.set_frame_rect(0.0, 0.0, 200.0, 100.0)
+  assert_eq(root.frame_rect(), (0.0, 0.0, 200.0, 100.0))
+  assert_eq(root.bounds_rect(), (0.0, 0.0, 200.0, 100.0))
+  assert_eq(root.size(), (200.0, 100.0))
+
+  @QuartzCore.CATransaction::without_actions(fn() {
+    child.set_geometry(10.0, 20.0, 80.0, 40.0)
+    child.set_background_rgba(0.2, 0.4, 0.8, 1.0)
+    child.set_border_rgba(1.0, 1.0, 1.0, 0.5, width=2.0)
+    child.set_shadow(opacity=0.6, offset_x=1.0, offset_y=-3.0, radius=5.0)
+    root.add_sublayer(child)
+  })
+  assert_eq(child.frame_rect(), (10.0, 20.0, 80.0, 40.0))
+  assert_eq(child.border_width(), 2.0)
+  assert_true((child.shadow_opacity() - 0.6).abs() < 1.0e-6)
+  assert_eq(child.shadow_radius(), 5.0)
+  assert_eq(root.sublayer_list().length(), 1)
+  assert_true(root.hit_test_xy(25.0, 30.0) is Some(_))
+
+  @QuartzCore.CATransaction::with_duration(0.25, fn() {
+    child.set_size(90.0, 50.0)
+    child.set_origin(5.0, 6.0)
+  })
+  assert_eq(child.size(), (90.0, 50.0))
+  assert_eq(child.frame_rect(), (5.0, 6.0, 90.0, 50.0))
+
+  let rgba = b"\xFF\x00\x00\xFF\x00\xFF\x00\xFF\x00\x00\xFF\xFF\xFF\xFF\xFF\xFF"
+  assert_true(child.set_contents_rgba8(2, 2, rgba))
+  assert_true(child.contents() is Some(_))
+  child.set_contents_cgimage(None)
+  assert_true(child.contents() is None)
+
+  root.remove_all_sublayers()
+  assert_eq(root.sublayer_list().length(), 0)
+}

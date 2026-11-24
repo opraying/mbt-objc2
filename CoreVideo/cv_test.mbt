@@ -503,3 +503,56 @@ test "CVPixelBuffer upcasts to CVImageBuffer and CVBuffer (typedef chain)" {
   let none = @CoreVideo.cv_buffer_retain(None)
   assert_true(@Objc2Runtime.ptr_is_null(none.as_ptr()))
 }
+
+///|
+test "Wave 22: CVPixelBuffer zero-copy bytes, upload_rgba8/read_rgba8, to_cgimage, and IOSurface interop" {
+  let px = b"\xFF\x00\x00\xFF\x00\xFF\x00\xFF\x00\x00\xFF\xFF\xFF\xFF\xFF\xFF"
+  let pb = need(@CoreVideo.cv_pixel_buffer_bgra8(2, 2), "cv_pixel_buffer_bgra8")
+  assert_true(pb.raw().upload_rgba8(2, 2, px))
+  let (w, h, read_back) = need(pb.raw().read_rgba8(), "read_rgba8")
+  assert_eq(w, 2)
+  assert_eq(h, 2)
+  assert_eq(read_back, px)
+
+  let cg_img = need(pb.raw().to_cgimage(srgb=false), "to_cgimage")
+  let (_, _, cg_px) = need(
+    cg_img.raw().to_rgba_bytes(premultiplied=true, srgb=false),
+    "cg_img to_rgba_bytes",
+  )
+  assert_eq(cg_px, px)
+  cg_img.release()
+  pb.release()
+
+  // Zero-copy CVPixelBufferCreateWithBytes (32BGRA default)
+  let bgra_px = b"\x00\x00\xFF\xFF\x00\xFF\x00\xFF\xFF\x00\x00\xFF\xFF\xFF\xFF\xFF"
+  let zc_pb = need(
+    @CoreVideo.CVPixelBuffer::create_from_bytes_zero_copy(2, 2, bgra_px),
+    "create_from_bytes_zero_copy",
+  )
+  let (_, _, zc_read) = need(zc_pb.raw().read_rgba8(), "zc read_rgba8")
+  assert_eq(zc_read, px)
+  zc_pb.release()
+
+  match @CoreVideo.cv_pixel_buffer_rgba8(2, 2) {
+    Some(rpb) => {
+      assert_true(rpb.raw().upload_rgba8(2, 2, px))
+      let (_, _, rr) = need(rpb.raw().read_rgba8(), "rpb read_rgba8")
+      assert_eq(rr, px)
+      rpb.release()
+    }
+    None => ()
+  }
+
+  if !(@Objc2Runtime.target_os() is @Objc2Runtime.WatchOS) {
+    let surf = need(@IOSurface.IOSurface::create_bgra8(2, 2), "iosurface")
+    assert_true(surf.raw().upload_pixels(2, 2, px, swizzle_rb=true))
+    let surf_pb = need(
+      @CoreVideo.CVPixelBuffer::create_from_iosurface(surf.raw()),
+      "create_from_iosurface",
+    )
+    let (_, _, s_read) = need(surf_pb.raw().read_rgba8(), "surf_pb read_rgba8")
+    assert_eq(s_read, px)
+    surf_pb.release()
+    surf.release()
+  }
+}

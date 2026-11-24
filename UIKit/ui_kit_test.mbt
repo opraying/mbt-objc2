@@ -360,3 +360,39 @@ test "Wave 19: UITextView::selection_range and set_selection_range" {
     tv_stub.set_selection_range(1, 2)
   }
 }
+
+///|
+test "Wave 22: UIView geometry, center, corner_radius, background_rgba, and fill_superview" {
+  if @UIKit.is_uikit_available() {
+    let root = @UIKit.UIView::with_frame(0.0, 0.0, 320.0, 240.0).unwrap()
+    let child = @UIKit.UIView::with_frame(10.0, 20.0, 80.0, 60.0).unwrap()
+    root.add_subview(child)
+    assert_eq(child.origin(), (10.0, 20.0))
+    assert_eq(child.size(), (80.0, 60.0))
+    child.set_origin(12.0, 24.0)
+    child.set_size(100.0, 50.0)
+    assert_eq(child.origin(), (12.0, 24.0))
+    assert_eq(child.size(), (100.0, 50.0))
+    child.set_center_xy(160.0, 120.0)
+    assert_eq(child.center_xy(), (160.0, 120.0))
+    child.set_bounds_rect(0.0, 0.0, 100.0, 50.0)
+    child.set_background_rgba(0.2, 0.5, 0.8, 1.0)
+    child.set_border_rgba(1.0, 1.0, 1.0, 1.0, width=2.0)
+    child.set_corner_radius(10.0)
+    assert_true(child.backing_scale_factor() > 0.0)
+    assert_eq(root.subview_list().length(), 1)
+    child.fill_superview()
+    assert_eq(child.size(), (320.0, 240.0))
+    root.remove_all_subviews()
+    assert_eq(root.subview_list().length(), 0)
+  } else {
+    let stub = @UIKit.UIView::from_object(@Foundation.NSObject::new().as_object())
+    assert_eq(stub.origin(), (0.0, 0.0))
+    assert_eq(stub.size(), (0.0, 0.0))
+    assert_eq(stub.backing_scale_factor(), 1.0)
+    assert_eq(stub.subview_list().length(), 0)
+    stub.set_background_rgba(1.0, 0.0, 0.0, 1.0)
+    stub.set_corner_radius(6.0)
+    stub.fill_superview()
+  }
+}

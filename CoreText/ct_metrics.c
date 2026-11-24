@@ -1,10 +1,14 @@
 #include <CoreFoundation/CoreFoundation.h>
 #include <CoreGraphics/CoreGraphics.h>
 #include <CoreText/CoreText.h>
+#include <dispatch/dispatch.h>
 #include <moonbit.h>
 #include "../Objc2Runtime/runtime.h"
 #include <math.h>
+#include <stdatomic.h>
 #include <stdint.h>
+#include <stdlib.h>
+#include <unistd.h>
 
 #ifndef MOONBIT_FFI_EXPORT
 #define MOONBIT_FFI_EXPORT
@@ -244,4 +248,323 @@ int32_t objc2_ct_measure_frames_batch(CTFontRef font, moonbit_string_t *texts,
   }
   CFRelease(attrs);
   return done;
+}
+
+typedef struct {
+  const UniChar *chars;
+  CFIndex len;
+} objc2_ct_utf16_slice_t;
+
+static int32_t objc2_ct_resolve_chunks(int32_t count, int32_t max_threads) {
+  if (count <= 1 || max_threads == 1) {
+    return 1;
+  }
+  int32_t threads = max_threads;
+  if (threads <= 0) {
+    long ncpu = sysconf(_SC_NPROCESSORS_ONLN);
+    threads = ncpu > 0 ? (int32_t)ncpu : 4;
+    if (threads > 8) {
+      threads = 8;
+    }
+  } else if (threads > 32) {
+    threads = 32;
+  }
+  if (threads < 1) {
+    threads = 1;
+  }
+  return count < threads ? count : threads;
+}
+
+static CFStringRef objc2_ct_wrap_slice(const objc2_ct_utf16_slice_t *sl) {
+  if (sl == NULL || sl->chars == NULL || sl->len <= 0) {
+    return (CFStringRef)CFRetain(CFSTR(""));
+  }
+  CFStringRef s = CFStringCreateWithCharactersNoCopy(
+      kCFAllocatorDefault, sl->chars, sl->len, kCFAllocatorNull);
+  if (s != NULL) {
+    return s;
+  }
+  return CFStringCreateWithCharacters(kCFAllocatorDefault, sl->chars, sl->len);
+}
+
+typedef struct {
+  CTFontRef font;
+  const objc2_ct_utf16_slice_t *slices;
+  int32_t count;
+  int32_t chunks;
+  double *out;
+  _Atomic int32_t done;
+} objc2_ct_lines_par_ctx_t;
+
+static void objc2_ct_lines_worker(void *raw_ctx, size_t chunk_idx) {
+  objc2_ct_lines_par_ctx_t *ctx = (objc2_ct_lines_par_ctx_t *)raw_ctx;
+  int32_t count = ctx->count;
+  int32_t chunks = ctx->chunks;
+  int32_t start = (int32_t)(((int64_t)chunk_idx * count) / chunks);
+  int32_t end = (int32_t)(((int64_t)(chunk_idx + 1u) * count) / chunks);
+  CFDictionaryRef attrs = objc2_ct_make_font_attrs(ctx->font);
+  if (attrs == NULL) {
+    return;
+  }
+  int32_t local_done = 0;
+  for (int32_t i = start; i < end; i++) {
+    CFStringRef cfstr = objc2_ct_wrap_slice(&ctx->slices[i]);
+    if (cfstr == NULL) {
+      break;
+    }
+    CFAttributedStringRef attr =
+        CFAttributedStringCreate(kCFAllocatorDefault, cfstr, attrs);
+    CFRelease(cfstr);
+    if (attr == NULL) {
+      break;
+    }
+    CTLineRef line = CTLineCreateWithAttributedString(attr);
+    CFRelease(attr);
+    if (line == NULL) {
+      break;
+    }
+    CGFloat ascent = 0.0, descent = 0.0, leading = 0.0;
+    double width =
+        CTLineGetTypographicBounds(line, &ascent, &descent, &leading);
+    double trailing = CTLineGetTrailingWhitespaceWidth(line);
+    CFRelease(line);
+    double *dst = ctx->out + (size_t)i * 5u;
+    dst[0] = width;
+    dst[1] = (double)ascent;
+    dst[2] = (double)descent;
+    dst[3] = (double)leading;
+    dst[4] = trailing;
+    local_done++;
+  }
+  CFRelease(attrs);
+  atomic_fetch_add_explicit(&ctx->done, local_done, memory_order_relaxed);
+}
+
+MOONBIT_FFI_EXPORT
+int32_t objc2_ct_measure_lines_parallel(CTFontRef font, moonbit_string_t *texts,
+                                        int32_t count, int32_t max_threads,
+                                        double *out) {
+  if (font == NULL || texts == NULL || out == NULL || count <= 0) {
+    return 0;
+  }
+  if (Moonbit_array_length(texts) < count ||
+      (int64_t)Moonbit_array_length(out) < (int64_t)count * 5) {
+    return 0;
+  }
+  objc2_ct_utf16_slice_t stack_slices[64];
+  objc2_ct_utf16_slice_t *slices = stack_slices;
+  if (count > 64) {
+    slices = (objc2_ct_utf16_slice_t *)malloc((size_t)count *
+                                              sizeof(objc2_ct_utf16_slice_t));
+    if (slices == NULL) {
+      return 0;
+    }
+  }
+  for (int32_t i = 0; i < count; i++) {
+    moonbit_string_t s = texts[i];
+    slices[i].chars = (const UniChar *)s;
+    slices[i].len = s != NULL ? (CFIndex)Moonbit_array_length(s) : 0;
+  }
+
+  int32_t chunks = objc2_ct_resolve_chunks(count, max_threads);
+  CFRetain(font);
+  objc2_ct_lines_par_ctx_t ctx = {font, slices, count, chunks, out, 0};
+  atomic_init(&ctx.done, 0);
+  {
+    OBJC2_GIL_RELEASE_SCOPE;
+    if (chunks == 1) {
+      objc2_ct_lines_worker(&ctx, 0);
+    } else {
+      dispatch_apply_f((size_t)chunks,
+                       dispatch_get_global_queue(QOS_CLASS_USER_INITIATED, 0),
+                       &ctx, objc2_ct_lines_worker);
+    }
+  }
+  CFRelease(font);
+  if (slices != stack_slices) {
+    free(slices);
+  }
+  return atomic_load_explicit(&ctx.done, memory_order_acquire);
+}
+
+typedef struct {
+  CTFontRef font;
+  const objc2_ct_utf16_slice_t *slices;
+  const double *max_widths;
+  int32_t count;
+  int32_t chunks;
+  double max_height;
+  int32_t max_lines;
+  double font_ascent;
+  double font_descent;
+  double font_leading;
+  double *out;
+  _Atomic int32_t done;
+} objc2_ct_frames_par_ctx_t;
+
+static void objc2_ct_frames_worker(void *raw_ctx, size_t chunk_idx) {
+  objc2_ct_frames_par_ctx_t *ctx = (objc2_ct_frames_par_ctx_t *)raw_ctx;
+  int32_t count = ctx->count;
+  int32_t chunks = ctx->chunks;
+  int32_t start = (int32_t)(((int64_t)chunk_idx * count) / chunks);
+  int32_t end = (int32_t)(((int64_t)(chunk_idx + 1u) * count) / chunks);
+  CFDictionaryRef attrs = objc2_ct_make_font_attrs(ctx->font);
+  if (attrs == NULL) {
+    return;
+  }
+  CGFloat ch = ctx->max_height > 0.0 ? (CGFloat)ctx->max_height : (CGFloat)1.0e7;
+  int32_t max_lines = ctx->max_lines;
+  int32_t local_done = 0;
+
+  for (int32_t i = start; i < end; i++) {
+    CFStringRef cfstr = objc2_ct_wrap_slice(&ctx->slices[i]);
+    if (cfstr == NULL) {
+      break;
+    }
+    CFAttributedStringRef attr =
+        CFAttributedStringCreate(kCFAllocatorDefault, cfstr, attrs);
+    CFRelease(cfstr);
+    if (attr == NULL) {
+      break;
+    }
+    CTFramesetterRef fs = CTFramesetterCreateWithAttributedString(attr);
+    CFRelease(attr);
+    if (fs == NULL) {
+      break;
+    }
+    double mw = ctx->max_widths[i];
+    CGFloat cw = mw > 0.0 ? (CGFloat)mw : (CGFloat)1.0e7;
+    CFRange fit_range = CFRangeMake(0, 0);
+    CGSize suggested = CTFramesetterSuggestFrameSizeWithConstraints(
+        fs, CFRangeMake(0, 0), NULL, CGSizeMake(cw, ch), &fit_range);
+
+    CGFloat path_w =
+        mw > 0.0 ? cw : (CGFloat)ceil((double)suggested.width) + 2.0;
+    CGFloat path_h = (CGFloat)ceil((double)suggested.height) + 4.0;
+    if (path_w < 1.0) {
+      path_w = 1.0;
+    }
+    if (path_h < 1.0) {
+      path_h = 1.0;
+    }
+    CGPathRef path =
+        CGPathCreateWithRect(CGRectMake(0.0, 0.0, path_w, path_h), NULL);
+    CTFrameRef frame = path != NULL ? CTFramesetterCreateFrame(
+                                          fs, CFRangeMake(0, 0), path, NULL)
+                                    : NULL;
+
+    double out_w = (double)suggested.width;
+    double out_h = (double)suggested.height;
+    double out_ascent = ctx->font_ascent;
+    double out_descent = ctx->font_descent;
+    double out_leading = ctx->font_leading;
+    CFIndex used_lines = 0;
+    CFIndex fit_len = fit_range.length;
+
+    if (frame != NULL) {
+      CFArrayRef lines = CTFrameGetLines(frame);
+      CFIndex total_lines = lines != NULL ? CFArrayGetCount(lines) : 0;
+      used_lines = (max_lines > 0 && total_lines > (CFIndex)max_lines)
+                       ? (CFIndex)max_lines
+                       : total_lines;
+      if (used_lines > 0) {
+        double max_lw = 0.0;
+        double sum_h = 0.0;
+        for (CFIndex li = 0; li < used_lines; li++) {
+          CTLineRef line = (CTLineRef)CFArrayGetValueAtIndex(lines, li);
+          CGFloat la = 0.0, ld = 0.0, ll = 0.0;
+          double lw = CTLineGetTypographicBounds(line, &la, &ld, &ll);
+          if (lw > max_lw) {
+            max_lw = lw;
+          }
+          sum_h += (double)la + (double)ld + (double)ll;
+          if (li == 0) {
+            out_ascent = (double)la;
+            out_leading = (double)ll;
+          }
+          if (li == used_lines - 1) {
+            out_descent = (double)ld;
+            CFRange lr = CTLineGetStringRange(line);
+            fit_len = lr.location + lr.length;
+          }
+        }
+        out_w = max_lw;
+        out_h = sum_h;
+      }
+      CFRelease(frame);
+    }
+    if (path != NULL) {
+      CGPathRelease(path);
+    }
+    CFRelease(fs);
+
+    double *dst = ctx->out + (size_t)i * 7u;
+    dst[0] = out_w;
+    dst[1] = out_h;
+    dst[2] = out_ascent;
+    dst[3] = out_descent;
+    dst[4] = out_leading;
+    dst[5] = (double)used_lines;
+    dst[6] = (double)fit_len;
+    local_done++;
+  }
+  CFRelease(attrs);
+  atomic_fetch_add_explicit(&ctx->done, local_done, memory_order_relaxed);
+}
+
+MOONBIT_FFI_EXPORT
+int32_t objc2_ct_measure_frames_parallel(CTFontRef font,
+                                         moonbit_string_t *texts,
+                                         double *max_widths, int32_t count,
+                                         double max_height, int32_t max_lines,
+                                         int32_t max_threads, double *out) {
+  if (font == NULL || texts == NULL || max_widths == NULL || out == NULL ||
+      count <= 0) {
+    return 0;
+  }
+  if (Moonbit_array_length(texts) < count ||
+      Moonbit_array_length(max_widths) < count ||
+      (int64_t)Moonbit_array_length(out) < (int64_t)count * 7) {
+    return 0;
+  }
+  objc2_ct_utf16_slice_t stack_slices[64];
+  objc2_ct_utf16_slice_t *slices = stack_slices;
+  if (count > 64) {
+    slices = (objc2_ct_utf16_slice_t *)malloc((size_t)count *
+                                              sizeof(objc2_ct_utf16_slice_t));
+    if (slices == NULL) {
+      return 0;
+    }
+  }
+  for (int32_t i = 0; i < count; i++) {
+    moonbit_string_t s = texts[i];
+    slices[i].chars = (const UniChar *)s;
+    slices[i].len = s != NULL ? (CFIndex)Moonbit_array_length(s) : 0;
+  }
+
+  double font_ascent = (double)CTFontGetAscent(font);
+  double font_descent = (double)CTFontGetDescent(font);
+  double font_leading = (double)CTFontGetLeading(font);
+  int32_t chunks = objc2_ct_resolve_chunks(count, max_threads);
+  CFRetain(font);
+  objc2_ct_frames_par_ctx_t ctx = {
+      font,         slices,       max_widths,   count,       chunks, max_height,
+      max_lines,    font_ascent,  font_descent, font_leading, out,   0,
+  };
+  atomic_init(&ctx.done, 0);
+  {
+    OBJC2_GIL_RELEASE_SCOPE;
+    if (chunks == 1) {
+      objc2_ct_frames_worker(&ctx, 0);
+    } else {
+      dispatch_apply_f((size_t)chunks,
+                       dispatch_get_global_queue(QOS_CLASS_USER_INITIATED, 0),
+                       &ctx, objc2_ct_frames_worker);
+    }
+  }
+  CFRelease(font);
+  if (slices != stack_slices) {
+    free(slices);
+  }
+  return atomic_load_explicit(&ctx.done, memory_order_acquire);
 }

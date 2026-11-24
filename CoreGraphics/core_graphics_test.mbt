@@ -823,3 +823,37 @@ test "CGDrawBatch replays 2D draw commands and rasterizes pixels accurately" {
   assert_eq(ctx.raw().replay_batch(b"\xFF"), -2)
   ctx.release()
 }
+
+///|
+test "Wave 22: CGContext::copy_to_iosurface and CGImage::from_iosurface round-trip" {
+  if @Objc2Runtime.target_os() is @Objc2Runtime.WatchOS {
+    return
+  }
+  let ctx = need(
+    @CoreGraphics.cg_bitmap_context_rgba8_srgb(4, 2, premultiplied=true),
+    "ctx",
+  )
+  let px = b"\xFF\x00\x00\xFF\x00\xFF\x00\xFF\x00\x00\xFF\xFF\xFF\xFF\x00\xFF" +
+    b"\x10\x20\x30\xFF\x40\x50\x60\xFF\x70\x80\x90\xFF\xAA\xBB\xCC\xFF"
+  assert_true(ctx.raw().upload_rgba8(4, 2, px))
+  let surf = need(@IOSurface.IOSurface::create_bgra8(4, 2), "iosurface")
+  assert_true(ctx.raw().copy_to_iosurface(surf.raw()))
+  let img = need(
+    @CoreGraphics.CGImage::from_iosurface(
+      surf.raw(),
+      premultiplied=true,
+      srgb=false,
+    ),
+    "from_iosurface",
+  )
+  let (w, h, roundtrip) = need(
+    img.raw().to_rgba_bytes(premultiplied=true, srgb=false),
+    "to_rgba_bytes",
+  )
+  assert_eq(w, 4)
+  assert_eq(h, 2)
+  assert_eq(roundtrip, px)
+  img.release()
+  surf.release()
+  ctx.release()
+}

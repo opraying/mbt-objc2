@@ -104,6 +104,19 @@ extern "C" fn objc2_cg_replay_batch(
 ) -> Int = "objc2_cg_replay_batch"
 
 ///|
+extern "C" fn objc2_cg_image_from_iosurface(
+  surface : @IOSurface.IOSurface,
+  premultiplied : Bool,
+  use_srgb : Bool,
+) -> CGImage = "objc2_cg_image_from_iosurface"
+
+///|
+extern "C" fn objc2_cg_context_copy_to_iosurface(
+  ctx : CGContext,
+  surface : @IOSurface.IOSurface,
+) -> Bool = "objc2_cg_context_copy_to_iosurface"
+
+///|
 /// Create a GC-managed 8-bpc RGBA `CGImage` directly backed by MoonBit `bytes`
 /// without copying pixel memory (`CGDataProviderCreateWithData`).
 ///
@@ -754,4 +767,27 @@ pub fn CGDrawBatch::draw_image(
   self.push_f32(h)
   self.push_u32(idx.reinterpret_as_uint())
   self.count = self.count + 1
+}
+
+///|
+/// Snapshot a 32-bpp `'BGRA'` or `'RGBA'` `IOSurface` into a GC-managed
+/// `CFRetained[CGImage]` (returns `None` on watchOS or incompatible surfaces).
+pub fn CGImage::from_iosurface(
+  surface : @IOSurface.IOSurface,
+  premultiplied? : Bool = true,
+  srgb? : Bool = true,
+) -> @Objc2Runtime.CFRetained[CGImage]? {
+  @Objc2Runtime.CFRetained::adopt(
+    objc2_cg_image_from_iosurface(surface, premultiplied, srgb),
+  )
+}
+
+///|
+/// Copy pixels from a 32-bpp `CGBitmapContext` directly into `surface`,
+/// auto-swizzling `RGBA -> BGRA` when needed.
+pub fn CGContext::copy_to_iosurface(
+  self : CGContext,
+  surface : @IOSurface.IOSurface,
+) -> Bool {
+  objc2_cg_context_copy_to_iosurface(self, surface)
 }

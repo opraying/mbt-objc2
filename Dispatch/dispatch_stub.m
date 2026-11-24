@@ -589,6 +589,29 @@ void objc2_dispatch_read(int32_t fd, int64_t length, void *queue,
 }
 
 MOONBIT_FFI_EXPORT
+void objc2_dispatch_apply(int64_t iterations, void *queue, void *block) {
+  if (iterations <= 0) {
+    return;
+  }
+  dispatch_queue_t q = queue != NULL ? (dispatch_queue_t)objc2_unwrap(queue)
+                                     : DISPATCH_APPLY_AUTO;
+  void (^b)(int64_t) = (void (^)(int64_t))objc2_unwrap(block);
+  if (b == nil) {
+    return;
+  }
+  OBJC2_TRY
+  dispatch_apply((size_t)iterations, q, ^(size_t idx) {
+    b((int64_t)idx);
+  });
+  OBJC2_END_CATCH_VOID
+}
+
+MOONBIT_FFI_EXPORT
+void objc2_dispatch_apply_auto(int64_t iterations, void *block) {
+  objc2_dispatch_apply(iterations, NULL, block);
+}
+
+MOONBIT_FFI_EXPORT
 void objc2_dispatch_write(int32_t fd, void *data, void *queue, void *handler) {
   dispatch_queue_t q = (dispatch_queue_t)objc2_unwrap(queue);
   dispatch_data_t d = (dispatch_data_t)objc2_unwrap(data);

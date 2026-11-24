@@ -500,3 +500,99 @@ test "CoreText: ct_measure_frame and ct_measure_frames_batch wrap and clamp line
 
   font.release()
 }
+
+///|
+test "CoreText: Scoped-GIL parallel line and frame shaping match serial batch" {
+  let font = need(@CoreText.ct_font_with_name("Helvetica", 15.0), "Helvetica 15")
+  let n = 128
+  let texts : Array[String] = Array(capacity=n)
+  let widths : Array[Double] = Array(capacity=n)
+  for i in 0..<n {
+    let s = if i % 7 == 0 {
+      ""
+    } else if i % 5 == 0 {
+      "并行 CoreText 排版测试 #\{i} — multi-word text line"
+    } else {
+      "The quick brown fox jumps over lazy dog #\{i} with extra spacing "
+    }
+    texts.push(s)
+    widths.push(if i % 3 == 0 { 110.0 } else { 180.0 })
+  }
+
+  let serial_lines = @CoreText.ct_measure_lines_batch(font.raw(), texts)
+  let par_lines_auto = @CoreText.ct_measure_lines_parallel(font.raw(), texts)
+  let par_lines_1 = @CoreText.ct_measure_lines_parallel(
+    font.raw(),
+    texts,
+    max_threads=1,
+  )
+  let par_lines_4 = @CoreText.ct_measure_lines_parallel(
+    font.raw(),
+    texts,
+    max_threads=4,
+  )
+  assert_eq(par_lines_auto.length(), n)
+  assert_eq(par_lines_1.length(), n)
+  assert_eq(par_lines_4.length(), n)
+  for i in 0..<n {
+    assert_true((par_lines_auto[i].width - serial_lines[i].width).abs() < 1.0e-9)
+    assert_true((par_lines_auto[i].ascent - serial_lines[i].ascent).abs() < 1.0e-9)
+    assert_true((par_lines_1[i].width - serial_lines[i].width).abs() < 1.0e-9)
+    assert_true((par_lines_4[i].width - serial_lines[i].width).abs() < 1.0e-9)
+    assert_true(
+      (par_lines_4[i].trailing_whitespace - serial_lines[i].trailing_whitespace).abs() <
+      1.0e-9,
+    )
+  }
+
+  let fixed_texts = FixedArray::from_array(texts)
+  let out_into = FixedArray::make(n * 5, 0.0)
+  assert_eq(
+    @CoreText.ct_measure_lines_parallel_into(
+      font.raw(),
+      fixed_texts,
+      out_into,
+      max_threads=4,
+    ),
+    n,
+  )
+  assert_true((out_into[5] - serial_lines[1].width).abs() < 1.0e-9)
+
+  let serial_frames = @CoreText.ct_measure_frames_batch(
+    font.raw(),
+    texts,
+    widths,
+    max_lines=3,
+  )
+  let par_frames = @CoreText.ct_measure_frames_parallel(
+    font.raw(),
+    texts,
+    widths,
+    max_lines=3,
+    max_threads=4,
+  )
+  assert_eq(par_frames.length(), n)
+  for i in 0..<n {
+    assert_eq(par_frames[i].line_count, serial_frames[i].line_count)
+    assert_eq(par_frames[i].fit_utf16_len, serial_frames[i].fit_utf16_len)
+    assert_true((par_frames[i].width - serial_frames[i].width).abs() < 1.0e-9)
+    assert_true((par_frames[i].height - serial_frames[i].height).abs() < 1.0e-9)
+  }
+
+  let fixed_widths = FixedArray::from_array(widths)
+  let out_frames_into = FixedArray::make(n * 7, 0.0)
+  assert_eq(
+    @CoreText.ct_measure_frames_parallel_into(
+      font.raw(),
+      fixed_texts,
+      fixed_widths,
+      1.0e7,
+      0,
+      out_frames_into,
+      max_threads=2,
+    ),
+    n,
+  )
+  assert_true(out_frames_into[7 + 5] >= 1.0)
+  font.release()
+}
