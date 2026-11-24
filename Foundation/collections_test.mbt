@@ -184,3 +184,49 @@ test "typed collections: lazy iter(), op_get, mutable iter / iter2" {
   }
   assert_true(md.is_empty())
 }
+
+///|
+test "Foundation ArrayView constructors, mutable subscript/push, NSSet/NSIndexSet::iter" {
+  let s0 = @Foundation.NSString::of("zero")
+  let s1 = @Foundation.NSString::of("one")
+  let s2 = @Foundation.NSString::of("two")
+  let s3 = @Foundation.NSString::of("three")
+  let items = [s0, s1, s2, s3]
+  let sliced = @Foundation.NSArray::of(items[1:3])
+  assert_eq(sliced.len(), 2L)
+  assert_eq(sliced.to_objects().map(fn(o) { o.to_string() }), ["one", "two"])
+  let typed_sliced = @Foundation.NSArrayOf::from_array(items[1:4])
+  assert_eq(typed_sliced.len(), 3)
+
+  let ma = @Foundation.NSMutableArray::of(items[0:2])
+  ma.push(s2)
+  ma[1] = s3
+  assert_eq(ma.get(0).map(fn(o) { o.to_string() }), Some("zero"))
+  assert_eq(ma[1].map(fn(o) { o.to_string() }), Some("three"))
+  assert_eq(ma[2].map(fn(o) { o.to_string() }), Some("two"))
+
+  let pair_src = [(s0, s1), (s2, s3)]
+  let d = @Foundation.NSDictionary::of_pairs(pair_src[1:2])
+  assert_eq(d.len(), 1L)
+  assert_eq(d.get_str("two").map(fn(v : @Foundation.NSString) { v.to_string() }), Some("three"))
+
+  let mdict = @Foundation.NSMutableDictionary::dictionary()
+  mdict[s0.as_nsobject()] = s1
+  mdict.put_str("k", s2)
+  assert_eq(mdict[s0.as_nsobject()].map(fn(o) { o.to_string() }), Some("one"))
+  assert_eq(mdict[@Foundation.NSString::of("k").as_nsobject()].map(fn(o) { o.to_string() }), Some("two"))
+
+  let set_items = [s0.as_nsobject(), s1.as_nsobject(), s2.as_nsobject()]
+  let nsset = @Foundation.NSSet::from_objects(set_items[1:3])
+  assert_eq(nsset.iter().count(), 2)
+
+  let iset = @Foundation.NSIndexSet::index_set_with_indexes_in_range(
+    @Foundation.NSRange::new(5UL, 3UL),
+  )
+  let collected : Array[UInt64] = []
+  for idx in iset.iter() {
+    collected.push(idx)
+  }
+  assert_eq(collected, [5UL, 6UL, 7UL])
+  assert_eq(@Foundation.NSIndexSet::index_set().iter().count(), 0)
+}

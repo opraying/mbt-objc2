@@ -541,3 +541,68 @@ pub fn[R] with_c_argv(args : Array[String], f : (Int, Ptr) -> R raise?) -> R rai
   defer objc2_c_argv_free(argv, n)
   f(n, argv)
 }
+
+///|
+extern "C" fn objc2_gil_release_ffi() -> Int32 = "objc2_gil_release"
+
+///|
+extern "C" fn objc2_gil_restore_ffi(token : Int32) -> Unit = "objc2_gil_restore"
+
+///|
+#borrow(b)
+extern "C" fn objc2_keep_alive_bytes(b : Bytes) -> Unit = "objc2_keep_alive"
+
+///|
+/// Ensure GC keeps `b`'s backing buffer alive until after the enclosing scope.
+pub fn keep_alive_bytes(b : Bytes) -> Unit {
+  objc2_keep_alive_bytes(b)
+}
+
+///|
+/// Release the MoonBit GIL across `f()` and always restore it via `defer`
+/// (including when `f` raises), so concurrent GCD / worker blocks can enter
+/// MoonBit without deadlocking.
+pub fn[R] with_gil_released(f : () -> R raise?) -> R raise? {
+  let tok = objc2_gil_release_ffi()
+  defer objc2_gil_restore_ffi(tok)
+  f()
+}
+
+///|
+#borrow(bytes)
+extern "C" fn objc2_nsdata_from_bytes_slice_ffi(
+  bytes : Bytes,
+  offset : Int32,
+  len : Int32,
+) -> NullableObject = "objc2_nsdata_from_bytes_slice"
+
+///|
+#borrow(target, bytes)
+extern "C" fn objc2_nsmutabledata_append_bytes_slice_ffi(
+  target : Object,
+  bytes : Bytes,
+  offset : Int32,
+  len : Int32,
+) -> Unit = "objc2_nsmutabledata_append_bytes_slice"
+
+///|
+/// Allocate an `NSData` copying `bytes[offset ..< offset + len]` with no
+/// intermediate MoonBit `Bytes` allocation.
+pub fn nsdata_from_bytes_slice(bytes : Bytes, offset : Int, len : Int) -> Object {
+  match adopt_object(objc2_nsdata_from_bytes_slice_ffi(bytes, offset, len)) {
+    Some(o) => o
+    None => abort("NSData dataWithBytes:length: returned nil")
+  }
+}
+
+///|
+/// Append `bytes[offset ..< offset + len]` directly to an `NSMutableData`
+/// with no intermediate MoonBit `Bytes` allocation.
+pub fn nsmutabledata_append_bytes_slice(
+  target : Object,
+  bytes : Bytes,
+  offset : Int,
+  len : Int,
+) -> Unit {
+  objc2_nsmutabledata_append_bytes_slice_ffi(target, bytes, offset, len)
+}

@@ -15,7 +15,7 @@ pub fn NSSet::is_empty(self : NSSet) -> Bool {
 
 ///|
 /// New set holding `objs` (duplicates by `isEqual:` collapse).
-pub fn NSSet::from_objects(objs : Array[NSObject]) -> NSSet {
+pub fn NSSet::from_objects(objs : ArrayView[NSObject]) -> NSSet {
   NSMutableSet::from_objects(objs).as_nsset()
 }
 
@@ -28,7 +28,7 @@ pub fn NSSet::iter(self : NSSet) -> Iter[NSObject] {
 
 ///|
 /// New mutable set holding `objs` (duplicates by `isEqual:` collapse).
-pub fn NSMutableSet::from_objects(objs : Array[NSObject]) -> NSMutableSet {
+pub fn NSMutableSet::from_objects(objs : ArrayView[NSObject]) -> NSMutableSet {
   let s = NSMutableSet::set()
   for o in objs {
     s.add_object(o)
@@ -108,9 +108,9 @@ pub fn[T] NSSetOf::empty() -> NSSetOf[T] {
 }
 
 ///|
-/// Create an `NSSetOf[T]` from a MoonBit `Array[T]`.
+/// Create an `NSSetOf[T]` from a slice or MoonBit `Array[T]`.
 pub fn[T : @Objc2Runtime.ObjCObject] NSSetOf::from_array(
-  items : Array[T],
+  items : ArrayView[T],
 ) -> NSSetOf[T] {
   let arr = NSArrayOf::from_array(items)
   { raw: NSSet::set_with_array(arr.as_nsarray()) }
@@ -299,9 +299,9 @@ pub fn[T] NSMutableSetOf::new() -> NSMutableSetOf[T] {
 }
 
 ///|
-/// Create a new `NSMutableSetOf[T]` from a MoonBit `Array[T]`.
+/// Create a new `NSMutableSetOf[T]` from a slice or MoonBit `Array[T]`.
 pub fn[T : @Objc2Runtime.ObjCObject] NSMutableSetOf::from_array(
-  items : Array[T],
+  items : ArrayView[T],
 ) -> NSMutableSetOf[T] {
   let out : NSMutableSetOf[T] = NSMutableSetOf::new()
   for x in items {

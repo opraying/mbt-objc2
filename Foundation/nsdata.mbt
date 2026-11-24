@@ -8,6 +8,33 @@ pub fn NSData::from_bytes(bytes : Bytes) -> NSData {
 }
 
 ///|
+/// `dataWithBytes:length:` from a zero-copy `BytesView` slice (no intermediate `Bytes` copy).
+pub fn NSData::from_bytes_view(view : BytesView) -> NSData {
+  let raw = view.data()
+  defer @Objc2Runtime.keep_alive_bytes(raw)
+  NSData::from_object(
+    @Objc2Runtime.nsdata_from_bytes_slice(raw, view.start_offset(), view.length()),
+  )
+}
+
+///|
+/// Append the bytes of `view` directly onto `self` (`appendBytes:length:`) with
+/// no intermediate `Bytes` copy.
+pub fn NSMutableData::append_bytes_view(
+  self : NSMutableData,
+  view : BytesView,
+) -> Unit {
+  let raw = view.data()
+  defer @Objc2Runtime.keep_alive_bytes(raw)
+  @Objc2Runtime.nsmutabledata_append_bytes_slice(
+    self.as_object(),
+    raw,
+    view.start_offset(),
+    view.length(),
+  )
+}
+
+///|
 /// New mutable data holding a copy of `bytes`.
 pub fn NSMutableData::from_bytes(bytes : Bytes) -> NSMutableData {
   NSMutableData::data_with_bytes(bytes, length=bytes.length().to_uint64())

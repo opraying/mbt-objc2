@@ -138,6 +138,18 @@ pub fn cg_bitmap_context_rgba8(
 }
 
 ///|
+/// Save the graphics state of `self`, execute `f()`, and always restore it via
+/// `defer` even if `f` raises.
+pub fn[R] CGContext::with_gstate(
+  self : CGContext,
+  f : () -> R raise?,
+) -> R raise? {
+  cg_context_save_g_state(Some(self))
+  defer cg_context_restore_g_state(Some(self))
+  f()
+}
+
+///|
 /// Snapshot a `CGBitmapContext` into a GC-managed `CFRetained[CGImage]`.
 pub fn cg_bitmap_to_image(
   ctx : CGContext,

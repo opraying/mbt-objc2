@@ -319,3 +319,21 @@ test "Wave 22 DispatchQueue apply, apply_auto, map_batch, sync_main, exec_sync_g
     assert_true(hopped)
   })
 }
+
+///|
+test "DispatchQueue::sync returns value and propagates raised errors" {
+  let sq = @Dispatch.DispatchQueue::serial("objc2.sync.test")
+  let sum = sq.sync(fn() { 10 + 32 })
+  assert_eq(sum, 42)
+  let err_res : Result[Int, DispatchTestBoom] = try
+    Ok(sq.sync(fn() -> Int raise DispatchTestBoom {
+      raise DispatchTestBoom("sync-err")
+    }))
+  catch {
+    e => Err(e)
+  }
+  match err_res {
+    Err(DispatchTestBoom(msg)) => assert_eq(msg, "sync-err")
+    Ok(_) => fail("expected DispatchTestBoom")
+  }
+}

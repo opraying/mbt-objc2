@@ -325,6 +325,34 @@ pub fn DispatchQueue::sync_block(
 }
 
 ///|
+/// Execute `f()` synchronously on `self` and return its result, propagating
+/// any error raised inside `f()`.
+pub fn[R] DispatchQueue::sync(
+  self : DispatchQueue,
+  f : () -> R raise?,
+) -> R raise? {
+  let out = Ref(None)
+  match
+    @Objc2Runtime.block_void(fn() {
+      out.val = Some(
+        try f() catch {
+          e => Err(e)
+        } noraise {
+          v => Ok(v)
+        },
+      )
+    }) {
+    Some(b) => self.sync_block(b)
+    None => abort("DispatchQueue::sync: failed to allocate block")
+  }
+  match out.val {
+    Some(Ok(v)) => v
+    Some(Err(err)) => raise err
+    None => abort("DispatchQueue::sync: block did not execute")
+  }
+}
+
+///|
 /// Enqueue a barrier `block` asynchronously on `self` (`dispatch_barrier_async`).
 pub fn DispatchQueue::barrier_async_block(
   self : DispatchQueue,

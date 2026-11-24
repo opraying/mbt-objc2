@@ -17,6 +17,12 @@ pub fn CGPoint::new(x : Double, y : Double) -> CGPoint {
 }
 
 ///|
+/// Labeled `CGPoint` constructor.
+pub fn CGPoint::make(x~ : Double, y~ : Double) -> CGPoint {
+  { x, y }
+}
+
+///|
 pub extend CGPoint with Eq::{equal, not_equal}
 
 ///|
@@ -57,6 +63,12 @@ pub fn CGSize::new(width : Double, height : Double) -> CGSize {
 }
 
 ///|
+/// Labeled `CGSize` constructor.
+pub fn CGSize::make(width~ : Double, height~ : Double) -> CGSize {
+  { width, height }
+}
+
+///|
 pub extend CGSize with Eq::{equal, not_equal}
 
 ///|
@@ -93,6 +105,17 @@ pub(all) struct CGRect {
 
 ///|
 pub fn CGRect::new(x : Double, y : Double, width : Double, height : Double) -> CGRect {
+  { origin: { x, y }, size: { width, height } }
+}
+
+///|
+/// Labeled `CGRect` constructor (`x` and `y` default to `0.0`).
+pub fn CGRect::make(
+  x? : Double = 0.0,
+  y? : Double = 0.0,
+  width~ : Double,
+  height~ : Double,
+) -> CGRect {
   { origin: { x, y }, size: { width, height } }
 }
 

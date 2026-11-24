@@ -95,4 +95,16 @@ test "mutable_data: test_extend" {
   assert_eq(data.as_nsdata().to_bytes(), b"\x01\x02\x03\x04\x05\x06\x07")
 }
 
+///|
+test "NSData::from_bytes_view and NSMutableData::append_bytes_view copy sub-slices" {
+  let src = b"\x00\x11\x22\x33\x44\x55\x66\x77\x88"
+  let d = @Foundation.NSData::from_bytes_view(src[2:6])
+  assert_eq(d.to_bytes(), b"\x22\x33\x44\x55")
+  assert_eq(@Foundation.NSData::from_bytes_view(src[3:3]).to_bytes(), b"")
+  let m = @Foundation.NSMutableData::data_with_data(d)
+  m.append_bytes_view(src[6:9])
+  m.append_bytes_view(src[0:0])
+  assert_eq(m.to_bytes(), b"\x22\x33\x44\x55\x66\x77\x88")
+}
+
 // ----------------------------------------------------- attributed_string.rs

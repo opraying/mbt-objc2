@@ -15,4 +15,8 @@ test "DispatchData: bytes round trip, concat, subrange" {
   let o = ab.as_object()
   assert_eq(@Dispatch.DispatchData::from_object(o).to_bytes(), b"hello world")
   assert_true(@Dispatch.DispatchData::adopt(@Objc2Runtime.null_object()) is None)
+  let src = b"xxhello worldyy"
+  let sliced = @Dispatch.DispatchData::from_bytes_view(src[2:13])
+  assert_eq(sliced.to_bytes(), b"hello world")
+  assert_eq(@Dispatch.DispatchData::from_bytes_view(src[0:0]).to_bytes(), b"")
 }

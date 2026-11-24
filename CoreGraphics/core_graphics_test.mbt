@@ -857,3 +857,36 @@ test "Wave 22: CGContext::copy_to_iosurface and CGImage::from_iosurface round-tr
   surf.release()
   ctx.release()
 }
+
+///|
+suberror GStateBoom {
+  GStateBoom
+}
+
+///|
+test "CGContext::with_gstate restores CTM on return and error; CG::make builders" {
+  let ctx = need(@CoreGraphics.cg_bitmap_context_rgba8(64, 48), "bitmap ctx")
+  let pt = @CoreGraphics.CGPoint::make(x=2.0, y=3.0)
+  let sz = @CoreGraphics.CGSize::make(width=16.0, height=12.0)
+  let rect = @CoreGraphics.CGRect::make(width=sz.width, height=sz.height)
+  assert_eq(pt.x, 2.0)
+  assert_eq(rect.origin, @CoreGraphics.CGPoint::zero())
+  let ctm_inner = ctx.raw().with_gstate(fn() {
+    @CoreGraphics.cg_context_translate_ctm(Some(ctx.raw()), 14.0, 9.0)
+    @CoreGraphics.cg_context_get_ctm(Some(ctx.raw())).tx
+  })
+  assert_eq(ctm_inner, 14.0)
+  assert_eq(@CoreGraphics.cg_context_get_ctm(Some(ctx.raw())).tx, 0.0)
+  let err : Result[Unit, GStateBoom] = try
+    Ok(ctx.raw().with_gstate(fn() -> Unit raise GStateBoom {
+      @CoreGraphics.cg_context_translate_ctm(Some(ctx.raw()), 25.0, 30.0)
+      raise GStateBoom
+    }))
+  catch {
+    e => Err(e)
+  }
+  assert_true(err is Err(GStateBoom))
+  assert_eq(@CoreGraphics.cg_context_get_ctm(Some(ctx.raw())).tx, 0.0)
+  assert_eq(@CoreGraphics.cg_context_get_ctm(Some(ctx.raw())).ty, 0.0)
+  ctx.release()
+}

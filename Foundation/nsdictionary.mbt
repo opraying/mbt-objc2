@@ -53,8 +53,8 @@ pub fn NSDictionary::iter2(self : NSDictionary) -> Iter2[NSObject, NSObject] {
 ///|
 /// Keys and objects must be the same length (objc2 panics otherwise).
 pub fn NSDictionary::from_objects(
-  keys : Array[NSObject],
-  objects : Array[NSObject],
+  keys : ArrayView[NSObject],
+  objects : ArrayView[NSObject],
 ) -> NSDictionary {
   if keys.length() != objects.length() {
     abort("NSDictionary::from_objects: key/object length mismatch")
@@ -72,7 +72,7 @@ pub fn NSDictionary::from_objects(
 ///|
 /// Build an `NSDictionary` from `(key, value)` pairs of any `ObjCObject` types.
 pub fn[K : @Objc2Runtime.ObjCObject, V : @Objc2Runtime.ObjCObject] NSDictionary::of_pairs(
-  pairs : Array[(K, V)],
+  pairs : ArrayView[(K, V)],
 ) -> NSDictionary {
   let d = NSMutableDictionary::dictionary()
   for pair in pairs {
@@ -107,8 +107,19 @@ pub fn[V : @Objc2Runtime.ObjCObject] NSDictionary::get_str(
 }
 
 ///|
-/// Sets `key` to `val` (`setObject:forKey:`; the key is copied, as in Objective-C).
-pub fn[K : @Objc2Runtime.ObjCObject, V : @Objc2Runtime.ObjCObject] NSMutableDictionary::put_obj(
+/// Lookup `key` (`dict[key]` / `objectForKey:`).
+#alias("_[_]")
+pub fn NSMutableDictionary::get(
+  self : NSMutableDictionary,
+  key : NSObject,
+) -> NSObject? {
+  self.as_nsdictionary().get(key)
+}
+
+///|
+/// Insert or overwrite `key` with `val` (`dict[key] = val` / `setObject:forKey:`).
+#alias("_[_]=_")
+pub fn[K : @Objc2Runtime.ObjCObject, V : @Objc2Runtime.ObjCObject] NSMutableDictionary::set(
   self : NSMutableDictionary,
   key : K,
   val : V,
@@ -117,6 +128,26 @@ pub fn[K : @Objc2Runtime.ObjCObject, V : @Objc2Runtime.ObjCObject] NSMutableDict
     NSObject::from_object(val.as_object()),
     NSObject::from_object(key.as_object()),
   )
+}
+
+///|
+/// Insert or overwrite `NSString` `key` with `val` (`setObject:forKey:`).
+pub fn[V : @Objc2Runtime.ObjCObject] NSMutableDictionary::put_str(
+  self : NSMutableDictionary,
+  key : String,
+  val : V,
+) -> Unit {
+  self.set(NSString::of(key), val)
+}
+
+///|
+/// Sets `key` to `val` (`setObject:forKey:`; the key is copied, as in Objective-C).
+pub fn[K : @Objc2Runtime.ObjCObject, V : @Objc2Runtime.ObjCObject] NSMutableDictionary::put_obj(
+  self : NSMutableDictionary,
+  key : K,
+  val : V,
+) -> Unit {
+  self.set(key, val)
 }
 
 ///|
@@ -199,9 +230,9 @@ pub fn[K, V] NSDictionaryOf::empty() -> NSDictionaryOf[K, V] {
 }
 
 ///|
-/// Create an `NSDictionaryOf[K, V]` from an array of `(K, V)` pairs.
+/// Create an `NSDictionaryOf[K, V]` from a slice or array of `(K, V)` pairs.
 pub fn[K : @Objc2Runtime.ObjCObject, V : @Objc2Runtime.ObjCObject] NSDictionaryOf::from_pairs(
-  pairs : Array[(K, V)],
+  pairs : ArrayView[(K, V)],
 ) -> NSDictionaryOf[K, V] {
   { raw: NSDictionary::of_pairs(pairs) }
 }
@@ -370,9 +401,9 @@ pub fn[K, V] NSMutableDictionaryOf::new() -> NSMutableDictionaryOf[K, V] {
 }
 
 ///|
-/// Create a new `NSMutableDictionaryOf[K, V]` from an array of `(K, V)` pairs.
+/// Create a new `NSMutableDictionaryOf[K, V]` from a slice or array of `(K, V)` pairs.
 pub fn[K : @Objc2Runtime.ObjCObject, V : @Objc2Runtime.ObjCObject] NSMutableDictionaryOf::from_pairs(
-  pairs : Array[(K, V)],
+  pairs : ArrayView[(K, V)],
 ) -> NSMutableDictionaryOf[K, V] {
   let out : NSMutableDictionaryOf[K, V] = NSMutableDictionaryOf::new()
   for pair in pairs {

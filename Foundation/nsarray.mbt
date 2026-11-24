@@ -26,7 +26,7 @@ pub fn NSArray::get(self : NSArray, i : Int64) -> NSObject? {
 
 ///|
 /// `from_slice` analogue. Empty slice → empty immutable array.
-pub fn NSArray::from_objects(objs : Array[NSObject]) -> NSArray {
+pub fn NSArray::from_objects(objs : ArrayView[NSObject]) -> NSArray {
   NSArray::array_with_array(NSMutableArray::from_objects(objs).as_nsarray())
 }
 
@@ -48,7 +48,9 @@ pub fn NSArray::to_objects(self : NSArray) -> Array[NSObject] {
 
 ///|
 /// New mutable array holding `objs` in order.
-pub fn NSMutableArray::from_objects(objs : Array[NSObject]) -> NSMutableArray {
+pub fn NSMutableArray::from_objects(
+  objs : ArrayView[NSObject],
+) -> NSMutableArray {
   let a = NSMutableArray::array()
   for o in objs {
     a.add_object(o)
@@ -59,7 +61,9 @@ pub fn NSMutableArray::from_objects(objs : Array[NSObject]) -> NSMutableArray {
 ///|
 /// Build an immutable `NSArray` from any slice of `ObjCObject` values without
 /// manual `.as_nsobject()` upcasts.
-pub fn[T : @Objc2Runtime.ObjCObject] NSArray::of(items : Array[T]) -> NSArray {
+pub fn[T : @Objc2Runtime.ObjCObject] NSArray::of(
+  items : ArrayView[T],
+) -> NSArray {
   let m = NSMutableArray::array()
   for x in items {
     m.add_object(NSObject::from_object(x.as_object()))
@@ -122,7 +126,7 @@ pub fn NSArray::iter(self : NSArray) -> Iter[NSObject] {
 ///|
 /// New mutable array holding `items` in order (each upcast to `NSObject`).
 pub fn[T : @Objc2Runtime.ObjCObject] NSMutableArray::of(
-  items : Array[T],
+  items : ArrayView[T],
 ) -> NSMutableArray {
   let m = NSMutableArray::array()
   for x in items {
@@ -132,12 +136,42 @@ pub fn[T : @Objc2Runtime.ObjCObject] NSMutableArray::of(
 }
 
 ///|
+/// Bounds-checked element lookup (`arr[index]`). Out-of-bounds → `None`.
+#alias("_[_]")
+pub fn NSMutableArray::get(self : NSMutableArray, index : Int) -> NSObject? {
+  self.as_nsarray().get(index.to_int64())
+}
+
+///|
+/// Replace element at `index` (`arr[index] = value` / `replaceObjectAtIndex:withObject:`).
+#alias("_[_]=_")
+pub fn[T : @Objc2Runtime.ObjCObject] NSMutableArray::set(
+  self : NSMutableArray,
+  index : Int,
+  value : T,
+) -> Unit {
+  self.replace_object_at_index(
+    index.to_uint64(),
+    with_object=NSObject::from_object(value.as_object()),
+  )
+}
+
+///|
+/// Appends `item` (`addObject:`).
+pub fn[T : @Objc2Runtime.ObjCObject] NSMutableArray::push(
+  self : NSMutableArray,
+  item : T,
+) -> Unit {
+  self.add_object(NSObject::from_object(item.as_object()))
+}
+
+///|
 /// Appends `item` (`addObject:`).
 pub fn[T : @Objc2Runtime.ObjCObject] NSMutableArray::push_obj(
   self : NSMutableArray,
   item : T,
 ) -> Unit {
-  self.add_object(NSObject::from_object(item.as_object()))
+  self.push(item)
 }
 
 ///|
@@ -216,9 +250,9 @@ pub fn[T] NSArrayOf::empty() -> NSArrayOf[T] {
 }
 
 ///|
-/// Create an `NSArrayOf[T]` from a MoonBit `Array[T]`.
+/// Create an `NSArrayOf[T]` from a slice or `Array[T]`.
 pub fn[T : @Objc2Runtime.ObjCObject] NSArrayOf::from_array(
-  items : Array[T],
+  items : ArrayView[T],
 ) -> NSArrayOf[T] {
   { raw: NSArray::of(items) }
 }
@@ -413,9 +447,9 @@ pub fn[T] NSMutableArrayOf::new() -> NSMutableArrayOf[T] {
 }
 
 ///|
-/// Create a new `NSMutableArrayOf[T]` from a MoonBit `Array[T]`.
+/// Create a new `NSMutableArrayOf[T]` from a slice or `Array[T]`.
 pub fn[T : @Objc2Runtime.ObjCObject] NSMutableArrayOf::from_array(
-  items : Array[T],
+  items : ArrayView[T],
 ) -> NSMutableArrayOf[T] {
   { raw: NSMutableArray::of(items) }
 }

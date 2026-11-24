@@ -1899,3 +1899,29 @@ test "CocoaError: failure_reason, recovery_suggestion, help_anchor, user_info, u
   assert_eq(thrown.user_info_string("ExcKey"), Some("exc-val"))
   assert_true(thrown.underlying_error() is None)
 }
+
+///|
+suberror GilTestBoom {
+  GilTestBoom(String)
+}
+
+///|
+test "with_gil_released returns value, restores on error, and Bitflags::without/^" {
+  let v = @Objc2Runtime.with_gil_released(fn() { 21 * 2 })
+  assert_eq(v, 42)
+  let err_res : Result[Int, GilTestBoom] = try
+    Ok(@Objc2Runtime.with_gil_released(fn() -> Int raise GilTestBoom {
+      raise GilTestBoom("gil-err")
+    }))
+  catch {
+    e => Err(e)
+  }
+  match err_res {
+    Err(GilTestBoom(msg)) => assert_eq(msg, "gil-err")
+    Ok(_) => fail("expected GilTestBoom")
+  }
+  let a : @Objc2Runtime.Bitflags[TestStyleTag] = @Objc2Runtime.Bitflags::new(0b1101L)
+  let b : @Objc2Runtime.Bitflags[TestStyleTag] = @Objc2Runtime.Bitflags::new(0b0101L)
+  assert_eq((a ^ b).bits(), 0b1000L)
+  assert_eq(a.without(b).bits(), 0b1000L)
+}

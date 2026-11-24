@@ -10,6 +10,14 @@ extern "C" fn objc2_dispatch_data_create_ffi(
 ) -> @Objc2Runtime.NullableObject = "objc2_dispatch_data_create"
 
 ///|
+#borrow(bytes)
+extern "C" fn objc2_dispatch_data_create_slice_ffi(
+  bytes : Bytes,
+  offset : Int32,
+  len : Int32,
+) -> @Objc2Runtime.NullableObject = "objc2_dispatch_data_create_slice"
+
+///|
 extern "C" fn objc2_dispatch_data_empty_ffi() -> @Objc2Runtime.NullableObject = "objc2_dispatch_data_empty"
 
 ///|
@@ -105,6 +113,25 @@ pub fn DispatchData::of_bytes(bytes : Bytes) -> DispatchData {
   match @Objc2Runtime.adopt_object(objc2_dispatch_data_create_ffi(bytes)) {
     Some(obj) => { obj, }
     None => abort("dispatch_data_create returned nil")
+  }
+}
+
+///|
+/// A `dispatch_data_t` holding a copy of `view` with no intermediate
+/// MoonBit `Bytes` allocation.
+pub fn DispatchData::from_bytes_view(view : BytesView) -> DispatchData {
+  let raw = view.data()
+  defer @Objc2Runtime.keep_alive_bytes(raw)
+  match
+    @Objc2Runtime.adopt_object(
+      objc2_dispatch_data_create_slice_ffi(
+        raw,
+        view.start_offset(),
+        view.length(),
+      ),
+    ) {
+    Some(obj) => { obj, }
+    None => abort("dispatch_data_create_slice returned nil")
   }
 }
 

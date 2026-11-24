@@ -358,6 +358,20 @@ void *objc2_dispatch_data_create(moonbit_bytes_t bytes) {
 }
 
 MOONBIT_FFI_EXPORT
+void *objc2_dispatch_data_create_slice(moonbit_bytes_t bytes, int32_t offset,
+                                       int32_t len) {
+  int32_t total = bytes != NULL ? (int32_t)Moonbit_array_length(bytes) : 0;
+  size_t n = (bytes != NULL && offset >= 0 && len > 0 &&
+              offset <= total && len <= total - offset)
+                 ? (size_t)len
+                 : 0;
+  const void *ptr = n > 0 ? (const uint8_t *)bytes + offset : NULL;
+  dispatch_data_t d = dispatch_data_create(ptr, n, NULL,
+                                           DISPATCH_DATA_DESTRUCTOR_DEFAULT);
+  return objc2_wrap_returned((id)d, OBJC2_FAMILY_ALLOC);
+}
+
+MOONBIT_FFI_EXPORT
 void *objc2_dispatch_data_empty(void) {
   return objc2_wrap_returned((id)dispatch_data_empty, OBJC2_FAMILY_OTHER);
 }

@@ -5297,6 +5297,33 @@ void *objc2_cf_box_raw(void *box) {
 
 void objc2_keep_alive(void *p) { (void)p; }
 
+MOONBIT_FFI_EXPORT
+void *objc2_nsdata_from_bytes_slice(moonbit_bytes_t bytes, int32_t offset,
+                                    int32_t len) {
+  int32_t total = bytes != NULL ? (int32_t)Moonbit_array_length(bytes) : 0;
+  NSUInteger n = (bytes != NULL && offset >= 0 && len > 0 &&
+                  offset <= total && len <= total - offset)
+                     ? (NSUInteger)len
+                     : 0;
+  const void *ptr = n > 0 ? (const uint8_t *)bytes + offset : NULL;
+  NSData *data = [NSData dataWithBytes:ptr length:n];
+  return objc2_wrap_returned(data, OBJC2_FAMILY_OTHER);
+}
+
+MOONBIT_FFI_EXPORT
+void objc2_nsmutabledata_append_bytes_slice(void *target, moonbit_bytes_t bytes,
+                                            int32_t offset, int32_t len) {
+  NSMutableData *dst = (NSMutableData *)objc2_unwrap(target);
+  if (dst == nil || bytes == NULL || offset < 0 || len <= 0) {
+    return;
+  }
+  int32_t total = (int32_t)Moonbit_array_length(bytes);
+  if (offset > total || len > total - offset) {
+    return;
+  }
+  [dst appendBytes:(const uint8_t *)bytes + offset length:(NSUInteger)len];
+}
+
 /* The raw pointer with no lifetime extension. For callers that keep the box
  * alive themselves (`with_raw` + keep_alive) or only test it for NULL
  * (`is_released`): `objc2_cf_box_raw` would push a retain into the

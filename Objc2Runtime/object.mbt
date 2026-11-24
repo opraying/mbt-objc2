@@ -4371,6 +4371,15 @@ pub fn[T] Bitflags::remove(
 }
 
 ///|
+/// Alias for `Bitflags::remove` (`self & ~other`).
+pub fn[T] Bitflags::without(
+  self : Bitflags[T],
+  other : Bitflags[T],
+) -> Bitflags[T] {
+  self.remove(other)
+}
+
+///|
 /// Return a new `Bitflags[T]` with raw `mask` bits cleared.
 pub fn[T] Bitflags::remove_bits(self : Bitflags[T], mask : Int64) -> Bitflags[T] {
   { val: self.val & mask.lnot() }
