@@ -7,7 +7,7 @@
     nixpkgs.url = "github:NixOS/nixpkgs/ef34387ddd751e1ab8857adf4676492d32eb24ec";
     # Binary MoonBit toolchain (moon / moonc / moonbit-lsp). Same pin as holt.
     # Packages exist for aarch64-darwin + x86_64-linux (see moonbit-overlay README).
-    moonbit-overlay.url = "github:moonbit-community/moonbit-overlay/0cf20613878554f111c5b2867ed9902d13ce59d4";
+    moonbit-overlay.url = "github:moonbit-community/moonbit-overlay/dd4b15dc1801c954b571322598a943c577b5bca1";
   };
 
   outputs =

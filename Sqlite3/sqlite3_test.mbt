@@ -50,7 +50,7 @@ test "Sqlite3 prepared statement Int64/Double/String/Bytes/NULL roundtrip and re
   ins.bind_int64(2, 42L)
   ins.bind_double(3, -0.5)
   ins.bind_text(4, "")
-  ins.bind_blob(5, Bytes::new(0))
+  ins.bind_blob(5, b"")
   ins.bind_null(6)
   assert_false(ins.step())
 
@@ -79,7 +79,7 @@ test "Sqlite3 prepared statement Int64/Double/String/Bytes/NULL roundtrip and re
   assert_eq(sel.column_text(3), "hello 世界 🚀")
   assert_eq(sel.column_blob(4), payload)
   assert_eq(sel.column_text(5), "")
-  assert_eq(sel.column_blob(5), Bytes::new(0))
+  assert_eq(sel.column_blob(5), b"")
 
   assert_true(sel.step())
   assert_eq(sel.column_int64(0), 2L)
@@ -88,7 +88,7 @@ test "Sqlite3 prepared statement Int64/Double/String/Bytes/NULL roundtrip and re
   assert_eq(sel.column_type(3), @Sqlite3.SQLITE_TEXT)
   assert_eq(sel.column_text(3), "")
   assert_eq(sel.column_type(4), @Sqlite3.SQLITE_BLOB)
-  assert_eq(sel.column_blob(4), Bytes::new(0))
+  assert_eq(sel.column_blob(4), b"")
   assert_eq(sel.column_type(5), @Sqlite3.SQLITE_NULL)
 
   assert_false(sel.step())

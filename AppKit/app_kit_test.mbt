@@ -566,7 +566,7 @@ test "NSApplication::stop_and_wake returns from run() promptly" {
 test "NSBitmapImageRep pointer-to-pointer arguments" {
   let rep = need(
     @AppKit.NSBitmapImageRep::new_with_bitmap_data_planes(
-      Bytes::new(0),
+      b"",
       pixels_wide=4L,
       pixels_high=4L,
       bits_per_sample=8L,
@@ -632,7 +632,7 @@ test "NSControl::on_action and NSMenuItem::on_action fire and cancel cleanly" {
 test "NSBitmapImageRep::bitmap_data returns Ptr and preserves interior 0x00 RGBA bytes" {
   let rep = need(
     @AppKit.NSBitmapImageRep::new_with_bitmap_data_planes(
-      Bytes::new(0),
+      b"",
       pixels_wide=2L,
       pixels_high=2L,
       bits_per_sample=8L,

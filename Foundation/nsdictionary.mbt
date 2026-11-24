@@ -40,14 +40,14 @@ pub fn NSDictionary::objects_iter(self : NSDictionary) -> Iter[NSObject] {
 /// Iterate `(key, value)` pairs of an `NSDictionary` via `for k, v in dict.iter2()`.
 pub fn NSDictionary::iter2(self : NSDictionary) -> Iter2[NSObject, NSObject] {
   let keys = self.keys_iter()
-  Iter2::new(fn() {
+  Iter2(Iter(fn() {
     for k in keys {
       if self.get(k) is Some(v) {
         return Some((k, v))
       }
     }
     None
-  })
+  }))
 }
 
 ///|
@@ -544,14 +544,14 @@ pub fn[K : @Objc2Runtime.ObjCObject, V : @Objc2Runtime.ObjCObject] NSDictionaryO
   self : NSDictionaryOf[K, V],
 ) -> Iter2[K, V] {
   let keys = self.keys_iter()
-  Iter2::new(fn() {
+  Iter2(Iter(fn() {
     for k in keys {
       if self.get(k) is Some(v) {
         return Some((k, v))
       }
     }
     None
-  })
+  }))
 }
 
 ///|

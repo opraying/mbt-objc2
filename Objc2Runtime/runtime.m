@@ -31,6 +31,7 @@
 #include <mach/mach.h>
 #include <mach/mach_error.h>
 #include <errno.h>
+#include <fcntl.h>
 #include <moonbit.h>
 #include <pthread.h>
 #include <stdatomic.h>
@@ -6295,6 +6296,24 @@ int32_t objc2_async_box_is_ready(void *box) {
   int32_t done = raw->completed;
   pthread_mutex_unlock(&raw->mu);
   return done;
+}
+
+int64_t objc2_async_open_pipe(void) {
+  int fds[2];
+  if (pipe(fds) != 0) {
+    return -1;
+  }
+  (void)fcntl(fds[0], F_SETFD, FD_CLOEXEC);
+  (void)fcntl(fds[1], F_SETFD, FD_CLOEXEC);
+  return ((int64_t)(uint32_t)fds[0]) | (((int64_t)(uint32_t)fds[1]) << 32);
+}
+
+int32_t objc2_async_fd_from_int(int32_t fd) { return fd; }
+
+void objc2_async_close_fd(int32_t fd) {
+  if (fd >= 0) {
+    (void)close(fd);
+  }
 }
 
 int32_t objc2_async_box_arm_fd(void *box, int32_t fd) {

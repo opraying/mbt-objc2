@@ -358,7 +358,7 @@ test "memory: Out / Ref slots and TLS lanes" {
   @Objc2Runtime.ref_u32_back(b"\x01", r)
   assert_eq(r.val, 7U)
   let d = Ref(2.5)
-  @Objc2Runtime.ref_f64_back(Bytes::new(0), d)
+  @Objc2Runtime.ref_f64_back(b"", d)
   assert_eq(d.val, 2.5)
   let o = @Objc2Runtime.Out::new()
   for i in 0..<1000 {

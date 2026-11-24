@@ -71,7 +71,7 @@ pub fn FastEnumerator::next(self : FastEnumerator) -> Object? {
 ///|
 /// MoonBit `Iter` over the remaining items (aborts on mutation; see `next`).
 pub fn FastEnumerator::iter(self : FastEnumerator) -> Iter[Object] {
-  Iter::new(fn() { self.next() })
+  Iter(fn() { self.next() })
 }
 
 ///|

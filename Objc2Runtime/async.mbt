@@ -529,6 +529,15 @@ extern "C" fn objc2_async_box_new_ffi() -> AsyncBox = "objc2_async_box_new"
 extern "C" fn objc2_async_box_is_ready_ffi(box : AsyncBox) -> Int32 = "objc2_async_box_is_ready"
 
 ///|
+extern "C" fn objc2_async_open_pipe_ffi() -> Int64 = "objc2_async_open_pipe"
+
+///|
+extern "C" fn objc2_async_fd_from_int(fd : Int32) -> @types.Fd = "objc2_async_fd_from_int"
+
+///|
+extern "C" fn objc2_async_close_fd_ffi(fd : Int32) -> Unit = "objc2_async_close_fd"
+
+///|
 #borrow(box)
 extern "C" fn objc2_async_box_arm_fd_ffi(box : AsyncBox, fd : Int32) -> Int32 = "objc2_async_box_arm_fd"
 
@@ -788,21 +797,43 @@ pub fn AsyncBox::cancel_with(self : AsyncBox, target : Object) -> Unit {
 }
 
 ///|
-async fn AsyncBox::wait_ready_pipe(self : AsyncBox) -> Unit noraise {
-  let armed = try {
-    let (r, w) = @pipe.pipe()
-    defer {
-      objc2_async_box_disarm_fd_ffi(self)
-      w.close()
-      r.close()
+async fn wait_wakeup_pipe(
+  arm : (Int32) -> Int32,
+  disarm : () -> Unit,
+) -> Bool noraise {
+  let packed = objc2_async_open_pipe_ffi()
+  if packed < 0L {
+    return false
+  }
+  let read_fd = (packed & 0xFFFF_FFFFL).to_int()
+  let write_fd = ((packed >> 32) & 0xFFFF_FFFFL).to_int()
+  let mut stream : @raw_fd.RawFdStream? = None
+  defer {
+    disarm()
+    objc2_async_close_fd_ffi(write_fd)
+    match stream {
+      Some(s) => s.close()
+      None => objc2_async_close_fd_ffi(read_fd)
     }
-    if objc2_async_box_arm_fd_ffi(self, w.fd()) == (0 : Int32) {
+  }
+  try {
+    let r = @raw_fd.RawFdStream(objc2_async_fd_from_int(read_fd))
+    stream = Some(r)
+    if arm(write_fd) == (0 : Int32) {
       ignore(r.read_exactly(1))
     }
     true
   } catch {
     _ => false
   }
+}
+
+///|
+async fn AsyncBox::wait_ready_pipe(self : AsyncBox) -> Unit noraise {
+  let armed = wait_wakeup_pipe(
+    fn(fd) { objc2_async_box_arm_fd_ffi(self, fd) },
+    fn() { objc2_async_box_disarm_fd_ffi(self) },
+  )
   if !armed {
     poll_until_ready(() => self.is_ready())
   }
@@ -1381,20 +1412,10 @@ async fn AsyncStream::wait_pop(self : AsyncStream) -> Bool noraise {
     if st < (0 : Int32) {
       return false
     }
-    let armed = try {
-      let (r, w) = @pipe.pipe()
-      defer {
-        objc2_async_stream_disarm_fd_ffi(self)
-        w.close()
-        r.close()
-      }
-      if objc2_async_stream_arm_fd_ffi(self, w.fd()) == (0 : Int32) {
-        ignore(r.read_exactly(1))
-      }
-      true
-    } catch {
-      _ => false
-    }
+    let armed = wait_wakeup_pipe(
+      fn(fd) { objc2_async_stream_arm_fd_ffi(self, fd) },
+      fn() { objc2_async_stream_disarm_fd_ffi(self) },
+    )
     if !armed {
       @async.sleep(1)
     }

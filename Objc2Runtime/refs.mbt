@@ -45,7 +45,7 @@ pub fn ref_i32_back(b : Bytes, r : Ref[Int]) -> Unit {
 pub fn ref_opt_i32_buf(r : Ref[Int]?) -> Bytes {
   match r {
     Some(r) => ref_i32_buf(r)
-    None => Bytes::new(0)
+    None => b""
   }
 }
 
@@ -81,7 +81,7 @@ pub fn ref_i16_back(b : Bytes, r : Ref[Int]) -> Unit {
 pub fn ref_opt_i16_buf(r : Ref[Int]?) -> Bytes {
   match r {
     Some(r) => ref_i16_buf(r)
-    None => Bytes::new(0)
+    None => b""
   }
 }
 
@@ -117,7 +117,7 @@ pub fn ref_u32_back(b : Bytes, r : Ref[UInt]) -> Unit {
 pub fn ref_opt_u32_buf(r : Ref[UInt]?) -> Bytes {
   match r {
     Some(r) => ref_u32_buf(r)
-    None => Bytes::new(0)
+    None => b""
   }
 }
 
@@ -153,7 +153,7 @@ pub fn ref_u16_back(b : Bytes, r : Ref[UInt16]) -> Unit {
 pub fn ref_opt_u16_buf(r : Ref[UInt16]?) -> Bytes {
   match r {
     Some(r) => ref_u16_buf(r)
-    None => Bytes::new(0)
+    None => b""
   }
 }
 
@@ -189,7 +189,7 @@ pub fn ref_i64_back(b : Bytes, r : Ref[Int64]) -> Unit {
 pub fn ref_opt_i64_buf(r : Ref[Int64]?) -> Bytes {
   match r {
     Some(r) => ref_i64_buf(r)
-    None => Bytes::new(0)
+    None => b""
   }
 }
 
@@ -225,7 +225,7 @@ pub fn ref_u64_back(b : Bytes, r : Ref[UInt64]) -> Unit {
 pub fn ref_opt_u64_buf(r : Ref[UInt64]?) -> Bytes {
   match r {
     Some(r) => ref_u64_buf(r)
-    None => Bytes::new(0)
+    None => b""
   }
 }
 
@@ -277,7 +277,7 @@ pub fn ref_f64_back(b : Bytes, r : Ref[Double]) -> Unit {
 pub fn ref_opt_f64_buf(r : Ref[Double]?) -> Bytes {
   match r {
     Some(r) => ref_f64_buf(r)
-    None => Bytes::new(0)
+    None => b""
   }
 }
 
@@ -313,7 +313,7 @@ pub fn ref_f32_back(b : Bytes, r : Ref[Double]) -> Unit {
 pub fn ref_opt_f32_buf(r : Ref[Double]?) -> Bytes {
   match r {
     Some(r) => ref_f32_buf(r)
-    None => Bytes::new(0)
+    None => b""
   }
 }
 
@@ -349,7 +349,7 @@ pub fn ref_bool_back(b : Bytes, r : Ref[Bool]) -> Unit {
 pub fn ref_opt_bool_buf(r : Ref[Bool]?) -> Bytes {
   match r {
     Some(r) => ref_bool_buf(r)
-    None => Bytes::new(0)
+    None => b""
   }
 }
 
