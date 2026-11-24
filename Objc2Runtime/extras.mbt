@@ -549,6 +549,12 @@ extern "C" fn objc2_gil_release_ffi() -> Int32 = "objc2_gil_release"
 extern "C" fn objc2_gil_restore_ffi(token : Int32) -> Unit = "objc2_gil_restore"
 
 ///|
+extern "C" fn objc2_gil_enter_ffi() -> Int32 = "objc2_gil_enter"
+
+///|
+extern "C" fn objc2_gil_exit_ffi(acquired : Int32) -> Unit = "objc2_gil_exit"
+
+///|
 #borrow(b)
 extern "C" fn objc2_keep_alive_bytes(b : Bytes) -> Unit = "objc2_keep_alive"
 
@@ -559,6 +565,15 @@ pub fn keep_alive_bytes(b : Bytes) -> Unit {
 }
 
 ///|
+/// Acquire the MoonBit GIL across `f()` and always release it via `defer`
+/// (including when `f` raises). Safe for reentrant calls (`objc2_gil_enter`/`exit`).
+pub fn[R] with_gil_acquired(f : () -> R raise?) -> R raise? {
+  let acq = objc2_gil_enter_ffi()
+  defer objc2_gil_exit_ffi(acq)
+  f()
+}
+
+///|
 /// Release the MoonBit GIL across `f()` and always restore it via `defer`
 /// (including when `f` raises), so concurrent GCD / worker blocks can enter
 /// MoonBit without deadlocking.
@@ -566,6 +581,42 @@ pub fn[R] with_gil_released(f : () -> R raise?) -> R raise? {
   let tok = objc2_gil_release_ffi()
   defer objc2_gil_restore_ffi(tok)
   f()
+}
+
+///|
+/// Opaque single-restore token for releasing the MoonBit GIL across callbacks
+/// (such as debugger pause/resume hooks). Calling `restore()` multiple times is
+/// safe and idempotent.
+pub struct GilReleaseToken {
+  priv mut tok : Int32
+}
+
+///|
+/// Construct an inactive `GilReleaseToken` (no-op on `restore()`).
+pub fn GilReleaseToken::none() -> GilReleaseToken {
+  { tok: 0 }
+}
+
+///|
+/// Release the MoonBit GIL and return a token whose `restore()` re-acquires it.
+pub fn GilReleaseToken::release() -> GilReleaseToken {
+  { tok: objc2_gil_release_ffi() }
+}
+
+///|
+/// `true` when this token holds an un-restored GIL release state.
+pub fn GilReleaseToken::is_active(self : GilReleaseToken) -> Bool {
+  self.tok > 0
+}
+
+///|
+/// Restore the MoonBit GIL if active, clearing the token so repeat calls are no-ops.
+pub fn GilReleaseToken::restore(self : GilReleaseToken) -> Unit {
+  let t = self.tok
+  if t > 0 {
+    self.tok = 0
+    objc2_gil_restore_ffi(t)
+  }
 }
 
 ///|

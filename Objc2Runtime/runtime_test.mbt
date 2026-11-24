@@ -1925,3 +1925,39 @@ test "with_gil_released returns value, restores on error, and Bitflags::without/
   assert_eq((a ^ b).bits(), 0b1000L)
   assert_eq(a.without(b).bits(), 0b1000L)
 }
+
+///|
+test "with_gil_acquired and GilReleaseToken::{none, release, is_active, restore}" {
+  let none_tok = @Objc2Runtime.GilReleaseToken::none()
+  assert_false(none_tok.is_active())
+  none_tok.restore()
+  none_tok.restore()
+  assert_false(none_tok.is_active())
+
+  let got = @Objc2Runtime.with_gil_acquired(fn() { 99 })
+  assert_eq(got, 99)
+
+  let err_res : Result[Int, GilTestBoom] = try
+    Ok(@Objc2Runtime.with_gil_acquired(fn() -> Int raise GilTestBoom {
+      raise GilTestBoom("acq-err")
+    }))
+  catch {
+    e => Err(e)
+  }
+  match err_res {
+    Err(GilTestBoom(msg)) => assert_eq(msg, "acq-err")
+    Ok(_) => fail("expected GilTestBoom")
+  }
+
+  let active_source = @Objc2Runtime.block_void(fn() { () })
+  @Objc2Runtime.with_gil_acquired(() => {
+    let tok = @Objc2Runtime.GilReleaseToken::release()
+    assert_true(tok.is_active())
+    tok.restore()
+    assert_false(tok.is_active())
+    // Second restore must be an idempotent no-op.
+    tok.restore()
+    assert_false(tok.is_active())
+  })
+  ignore(active_source)
+}
