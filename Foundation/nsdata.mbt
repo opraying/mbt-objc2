@@ -1,4 +1,6 @@
 ///|
+/// - **Overlay**: builder-values
+///
 /// Handwritten NSData entry points (objc2 `data.rs`).
 
 ///|

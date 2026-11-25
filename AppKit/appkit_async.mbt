@@ -1,4 +1,6 @@
 ///|
+/// - **Overlay**: raii-async
+///
 /// `MainThreadMarker`-witnessed AppKit UI entry points and `async` main-RunLoop
 /// coordination helpers (analogous to `objc2-app-kit`'s `MainThreadMarker` API).
 

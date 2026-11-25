@@ -1,4 +1,6 @@
 ///|
+/// - **Overlay**: builder-values
+///
 /// Handwritten NSURL entry points (objc2 `url.rs`). Class constructors,
 /// not alloc+init.
 

@@ -1,4 +1,6 @@
 ///|
+/// - **Overlay**: stdlib-traits
+///
 /// Handwritten NSDictionary entry points (objc2 `dictionary.rs`).
 /// `initWithObjects:forKeys:count:` is a C array of ids; we loop
 /// `setObject:forKey:` on `NSMutableDictionary`.

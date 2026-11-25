@@ -1,4 +1,6 @@
 ///|
+/// - **Overlay**: builder-values
+///
 /// C value structs declared by Foundation headers (`NSRange.h`, `NSGeometry.h`,
 /// `NSProcessInfo.h`).
 /// Field order is the C layout order.

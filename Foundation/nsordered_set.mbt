@@ -1,4 +1,7 @@
 ///|
+/// - **Overlay**: stdlib-traits
+
+///|
 /// Fast enumeration of an untyped `NSOrderedSet` (`for x in set.iter()`).
 pub fn NSOrderedSet::iter(self : NSOrderedSet) -> Iter[NSObject] {
   @Objc2Runtime.fast_enumerate(self.as_object()).map(NSObject::from_object)

@@ -1,4 +1,7 @@
 ///|
+/// - **Overlay**: builder-values
+
+///|
 /// Runtime `Object` so generated stubs typecheck in this package.
 pub using @Objc2Runtime { type Object, type NullableObject, type Class, type Sel }
 

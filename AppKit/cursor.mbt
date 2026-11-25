@@ -1,4 +1,6 @@
 ///|
+/// - **Overlay**: raii-async
+///
 /// Ergonomic standard `NSCursor` helpers and `NSView` cursor-rect assignment.
 
 ///|

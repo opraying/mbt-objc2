@@ -1,4 +1,6 @@
 ///|
+/// - **Overlay**: c-procedural
+///
 /// NIST SP 800-38D AES-GCM authenticated encryption backed by public
 /// `<CommonCrypto/CommonCryptor.h>` (`kCCAlgorithmAES` + `kCCOptionECBMode`)
 /// and GF(2^128) GHASH (zero private `CCCryptorGCM*` SPI).

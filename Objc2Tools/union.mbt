@@ -804,6 +804,8 @@ fn fn_mbt_type_eq(a : FnIr, b : FnIr) -> Bool {
   true
 }
 
+///|
+/// Emit the union of platform SDK declarations and return updated IR and artifacts.
 pub fn emit_union(
   un : UnionResult,
   stub : String,

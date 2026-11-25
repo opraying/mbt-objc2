@@ -1,4 +1,6 @@
 ///|
+/// - **Overlay**: builder-values
+///
 /// Handwritten NSNumber constructors / getters (objc2 `number.rs`).
 /// Non-BOOL `c` / `C` (`numberWithChar:`, `charValue`, …) are `Int` lanes;
 /// the Apple ABI extends small ints, so i8 / u8 ride an `Int`.

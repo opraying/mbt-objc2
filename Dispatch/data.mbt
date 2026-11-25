@@ -1,4 +1,6 @@
 ///|
+/// - **Overlay**: c-procedural
+///
 /// `dispatch_data_t` (`OS_dispatch_data`): an immutable, possibly
 /// discontiguous byte buffer (Network `send` / `receive` content,
 /// `dispatch_io`). GC-retained like any `Object`.

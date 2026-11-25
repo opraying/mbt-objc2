@@ -1,4 +1,6 @@
 ///|
+/// - **Overlay**: raii-async
+///
 /// Idiomatic MoonBit `async` covers for `NSURLSession`, `NSOperationQueue`,
 /// and `NSNotificationCenter`.
 /// These build on `@Objc2Runtime.AsyncBox` and `@Objc2Runtime.AsyncStream`,

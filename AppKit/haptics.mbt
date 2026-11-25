@@ -1,4 +1,6 @@
 ///|
+/// - **Overlay**: builder-values
+///
 /// Force Touch haptic feedback helpers (`NSHapticFeedbackManager`).
 
 ///|

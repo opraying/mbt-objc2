@@ -1,4 +1,6 @@
 ///|
+/// - **Overlay**: builder-values
+///
 /// C value structs declared by QuartzCore headers (`CATransform3D.h`).
 /// Field order is the C layout order.
 

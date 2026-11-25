@@ -1,4 +1,6 @@
 ///|
+/// - **Overlay**: builder-values
+///
 /// Ergonomic vibrancy (`NSVisualEffectView`), Liquid Glass (`NSGlassEffectView`
 /// on macOS 26+ with `NSVisualEffectView` fallback), hit-test passthrough host,
 /// and `NSWindow` titlebar / safe-area helpers.

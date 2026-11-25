@@ -1,4 +1,6 @@
 ///|
+/// - **Overlay**: builder-values
+///
 /// Ergonomic `NSWindow` chromeless titlebar, window-drag, and vibrancy helpers.
 
 ///|

@@ -1,4 +1,6 @@
 ///|
+/// - **Overlay**: higher-order
+///
 /// Ergonomic `CATransaction` and `CALayer` geometry, styling, and image
 /// contents helpers (`QuartzCore`).
 

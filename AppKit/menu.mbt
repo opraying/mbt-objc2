@@ -1,4 +1,6 @@
 ///|
+/// - **Overlay**: builder-values
+///
 /// Ergonomic `NSMenu` popup context-menu builder.
 
 ///|

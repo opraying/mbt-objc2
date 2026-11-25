@@ -1,4 +1,6 @@
 ///|
+/// - **Overlay**: stdlib-traits
+///
 /// Toll-free bridging between Foundation classes and their CoreFoundation
 /// twins: `NSString::to_cf(s)` is the same object as a `CFRetained[CFString]`
 /// (+1, released by the GC), `NSString::from_cf(cf)` the same object as an

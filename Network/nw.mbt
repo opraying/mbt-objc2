@@ -1,4 +1,6 @@
 ///|
+/// - **Overlay**: c-procedural
+///
 /// Ergonomic covers for Apple's `Network` framework (`nw_*` objects).
 ///
 /// Under Objective-C / ARC interop, all `nw_*` objects (`nw_endpoint_t`,

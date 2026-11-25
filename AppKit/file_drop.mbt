@@ -1,4 +1,6 @@
 ///|
+/// - **Overlay**: higher-order
+///
 /// Ergonomic `NSView` local file-drop destination using `@Objc2Runtime.ClassDecl`
 /// (`NSPasteboardTypeFileURL`).
 

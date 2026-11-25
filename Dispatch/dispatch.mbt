@@ -1,4 +1,6 @@
 ///|
+/// - **Overlay**: raii-async
+///
 /// Apple Grand Central Dispatch (`libdispatch`) bindings for `objc2`.
 ///
 /// On Apple platforms (`OS_OBJECT_USE_OBJC=1`), `dispatch_queue_t` and

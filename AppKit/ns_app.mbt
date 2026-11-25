@@ -1,4 +1,7 @@
 ///|
+/// - **Overlay**: higher-order
+
+///|
 /// `[NSApplication sharedApplication]`. Does not call `NSApplicationMain`.
 pub fn ns_app() -> NSApplication {
   NSApplication::from_object(NSApplication::shared_application().as_object())

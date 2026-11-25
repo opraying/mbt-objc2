@@ -1,4 +1,6 @@
 ///|
+/// - **Overlay**: raii-async
+///
 /// System Tray (`NSStatusBar` / `NSStatusItem`) ergonomic wrapper with title,
 /// SF Symbol / RGBA8 / NSImage template icons, `NSMenu` action closures, and
 /// show/hide/remove lifecycle.

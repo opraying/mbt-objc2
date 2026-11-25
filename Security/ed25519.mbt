@@ -1,4 +1,6 @@
 ///|
+/// - **Overlay**: c-procedural
+///
 /// Pure RFC 8032 Ed25519 signature verification backed by public CommonCrypto
 /// SHA-512 (`CC_SHA512_*`, zero private Apple SPI).
 

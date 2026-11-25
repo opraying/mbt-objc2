@@ -1,4 +1,6 @@
 ///|
+/// - **Overlay**: stdlib-traits
+///
 /// Handwritten NSSet entry points (objc2 `set.rs`).
 
 ///|

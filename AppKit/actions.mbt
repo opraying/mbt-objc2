@@ -1,4 +1,6 @@
 ///|
+/// - **Overlay**: higher-order
+///
 /// Unique associated-object key holding a control/menu-item's `Obc2AppKitActionTarget`
 /// instance alive as long as the control/menu-item itself.
 fn action_assoc_key() -> @Objc2Runtime.Ptr {

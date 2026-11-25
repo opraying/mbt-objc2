@@ -1,4 +1,6 @@
 ///|
+/// - **Overlay**: builder-values
+///
 /// Handwritten NSError constructors (objc2 `error.rs`).
 
 ///|

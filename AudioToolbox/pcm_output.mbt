@@ -1,4 +1,6 @@
 ///|
+/// - **Overlay**: raii-async
+///
 /// Low-latency float32 interleaved PCM audio output stream (`AudioUnit` +
 /// lock-free SPSC ring buffer) usable across macOS and iOS as the Apple native
 /// backend for `AudioContext`.

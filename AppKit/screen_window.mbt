@@ -1,4 +1,6 @@
 ///|
+/// - **Overlay**: builder-values
+///
 /// Multi-screen enumeration (`NSScreen`) and secondary `NSWindow` lifecycle
 /// helpers for macOS desktop applications.
 

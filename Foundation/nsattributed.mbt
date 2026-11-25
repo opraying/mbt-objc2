@@ -1,4 +1,6 @@
 ///|
+/// - **Overlay**: builder-values
+///
 /// objc2 `attributed_string.rs` `from_nsstring` is `alloc` +
 /// `initWithString:`. That is Init-family in-place (same as `NSUUID`):
 /// wrapping the alloc payload then wrapping the init return double-releases

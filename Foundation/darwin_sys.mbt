@@ -1,4 +1,6 @@
 ///|
+/// - **Overlay**: c-procedural
+///
 /// Darwin system, Mach task, dyld executable, and atomic APFS/VFS helpers
 /// (`sysctlbyname`, `gethostuuid`, `_NSGetExecutablePath`, `task_info`,
 /// `clock_gettime_nsec_np`, `renameatx_np`).

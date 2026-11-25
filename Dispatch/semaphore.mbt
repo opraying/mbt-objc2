@@ -1,4 +1,6 @@
 ///|
+/// - **Overlay**: raii-async
+///
 /// Counting semaphore (`dispatch_semaphore_t` / `OS_dispatch_semaphore`).
 /// `wait` / `wait_ms` block the calling thread with the MoonBit lock
 /// released, so a handler on another queue can `signal` meanwhile.

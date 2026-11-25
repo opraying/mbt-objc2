@@ -1,4 +1,6 @@
 ///|
+/// - **Overlay**: builder-values
+///
 /// C value structs declared by UIKit headers (`UIGeometry.h`).
 /// Field order is the C layout order.
 

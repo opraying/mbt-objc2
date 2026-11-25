@@ -1,4 +1,6 @@
 ///|
+/// - **Overlay**: builder-values
+///
 /// `[NSRunLoop]` mode from the exported CFString symbol, not a string
 /// retyped from the constant's C name.
 ///

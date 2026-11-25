@@ -1,4 +1,6 @@
 ///|
+/// - **Overlay**: stdlib-traits
+///
 /// Handwritten NSArray / NSMutableArray entry points (objc2 `array.rs`).
 /// `initWithObjects:count:` is skipped (`r^@`); we build via `NSMutableArray`.
 

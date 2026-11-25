@@ -55,6 +55,9 @@ echo "==> 1. check-tree"
 echo "==> 1b. check-c-extern-abi"
 node ./scripts/check-c-extern-abi.mjs || fail=1
 
+echo "==> 1c. check-mbt-idioms"
+node ./scripts/check-mbt-idioms.mjs || fail=1
+
 echo "==> 2. host unit tests"
 ./scripts/objc2-build.sh test || fail=1
 

@@ -183,3 +183,105 @@ test "WKWebView custom configuration and concurrent evaluate_javascript_async" {
     assert_eq(results, [42L, 123L, 7L])
   })
 }
+
+///|
+test "WKWebViewConfiguration::non_persistent, WKPreferences::configure, and script builders" {
+  let cfg = @WebKit.WKWebViewConfiguration::non_persistent(
+    application_name="objc2-webkit",
+    allows_content_javascript=false,
+  )
+  assert_true(!cfg.website_data_store().is_persistent())
+  assert_eq(cfg.application_name_for_user_agent(), Some("objc2-webkit"))
+  let page_prefs = need(
+    cfg.default_webpage_preferences(),
+    "defaultWebpagePreferences",
+  )
+  assert_true(!page_prefs.allows_content_java_script())
+  cfg.set_content_js_enabled(true)
+  assert_true(
+    need(cfg.default_webpage_preferences(), "defaultWebpagePreferences").allows_content_java_script(),
+  )
+
+  let prefs = cfg.preferences()
+  prefs.configure(
+    js_can_open_windows=true,
+    minimum_font_size=14.0,
+    fraudulent_website_warning=false,
+    element_fullscreen=true,
+    tab_focuses_links=true,
+  )
+  assert_true(prefs.java_script_can_open_windows_automatically())
+  assert_eq(prefs.minimum_font_size(), 14.0)
+  assert_true(!prefs.is_fraudulent_website_warning_enabled())
+  assert_true(prefs.is_element_fullscreen_enabled())
+  assert_true(prefs.tab_focuses_links())
+
+  let s1 = cfg.add_user_script("window.__a = 1;")
+  let s2 = cfg.add_user_script("window.__b = 2;", at_end=true, main_frame_only=false)
+  assert_eq(s1.injection_time(), @WebKit.WKUserScriptInjectionTimeAtDocumentStart)
+  assert_eq(s2.injection_time(), @WebKit.WKUserScriptInjectionTimeAtDocumentEnd)
+  assert_true(!s2.is_for_main_frame_only())
+  assert_eq(cfg.user_content_controller().scripts().length(), 2)
+  cfg.user_content_controller().remove_all_user_scripts()
+  assert_eq(cfg.user_content_controller().scripts().length(), 0)
+}
+
+///|
+test "WKWebView load_html, user_agent, on_script_message, and typed JS eval" {
+  @Objc2Runtime.run_async(() => {
+    let cfg = @WebKit.WKWebViewConfiguration::non_persistent()
+    let received : Array[(String, String)] = []
+    let sub = cfg.user_content_controller().on_script_message("ping", fn(msg) {
+      let body = match @Foundation.NSString::cast(msg.body()) {
+        Some(s) => s.to_string()
+        None => "<non-string>"
+      }
+      received.push((msg.name(), body))
+    })
+    assert_true(sub.is_active())
+
+    let view = need(
+      @WebKit.WKWebView::with_frame(
+        @CoreFoundation.CGRect::new(0.0, 0.0, 320.0, 240.0),
+        configuration=cfg,
+      ),
+      "WKWebView::with_frame",
+    )
+    view.set_user_agent(Some("Objc2TestAgent/1.0"))
+    assert_eq(view.custom_user_agent(), Some("Objc2TestAgent/1.0"))
+
+    // Invalid/empty URL returns None without crashing.
+    assert_true(view.load_url_string("") is None)
+    assert_true(view.load_url_string("http://[invalid") is None)
+    assert_true(view.current_url_string() is None)
+
+    ignore(
+      view.load_html(
+        "<html><body>ok</body></html>",
+        base_url="https://example.invalid/",
+      ),
+    )
+
+    let str_res = view.evaluate_js_string_async("navigator.userAgent")
+    assert_eq(str_res, Some("Objc2TestAgent/1.0"))
+    assert_eq(view.evaluate_js_string_async("undefined"), None)
+
+    assert_eq(view.evaluate_js_double_async("3.5 + 1.5"), Some(5.0))
+    assert_eq(view.evaluate_js_bool_async("10 > 3"), Some(true))
+    assert_eq(view.evaluate_js_bool_async("null"), None)
+
+    ignore(
+      view.evaluate_js_string_async(
+        "window.webkit.messageHandlers.ping.postMessage('hello-wk'); 'sent'",
+      ),
+    )
+    let mut spins = 0
+    while received.length() == 0 && spins < 1000 {
+      @Objc2Runtime.pump_main_run_loop_ms(5)
+      spins = spins + 1
+    }
+    assert_eq(received, [("ping", "hello-wk")])
+    sub.cancel()
+    assert_true(!sub.is_active())
+  })
+}

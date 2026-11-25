@@ -1,4 +1,6 @@
 ///|
+/// - **Overlay**: builder-values
+///
 /// Handwritten NSException constructors (objc2 `exception.rs`).
 /// Class method; no `userInfo`.
 

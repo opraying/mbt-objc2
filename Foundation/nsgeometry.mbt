@@ -1,4 +1,6 @@
 ///|
+/// - **Overlay**: builder-values
+///
 /// Geometry (objc2 `geometry.rs`): `NSPoint`/`NSSize`/`NSRect` are
 /// aliases of the CoreFoundation CG types. Re-export those.
 

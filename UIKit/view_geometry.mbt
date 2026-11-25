@@ -1,4 +1,6 @@
 ///|
+/// - **Overlay**: builder-values
+///
 /// Ergonomic `UIView` frame/bounds/center/layer geometry helpers (`UIKit`).
 /// All methods guard `is_uikit_available()` so plain macOS stub runs stay safe.
 

@@ -1,4 +1,6 @@
 ///|
+/// - **Overlay**: builder-values
+///
 /// Ergonomic `NSView` frame/bounds/size/layer geometry helpers (`AppKit`).
 
 ///|

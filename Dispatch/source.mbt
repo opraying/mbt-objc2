@@ -1,4 +1,6 @@
 ///|
+/// - **Overlay**: raii-async
+///
 /// Grand Central Dispatch sources (`dispatch_source_t` / `OS_dispatch_source`):
 /// GCD timers and vnode (file / directory) watchers.
 ///

@@ -1,4 +1,6 @@
 ///|
+/// - **Overlay**: builder-values
+///
 /// Handwritten NSUUID constructors / conversions (objc2 `uuid.rs`).
 
 ///|

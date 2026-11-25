@@ -1,4 +1,6 @@
 ///|
+/// - **Overlay**: builder-values
+///
 /// C value structs declared by AppKit headers
 /// (`NSCollectionViewCompositionalLayout.h`).
 /// Field order is the C layout order.

@@ -1,4 +1,6 @@
 ///|
+/// - **Overlay**: builder-values
+///
 /// Handwritten NSThread helpers (objc2 `thread.rs`).
 
 ///|

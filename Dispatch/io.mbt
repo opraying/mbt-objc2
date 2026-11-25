@@ -1,4 +1,6 @@
 ///|
+/// - **Overlay**: raii-async
+///
 /// Dispatch I/O channels (`dispatch_io_t` / `OS_dispatch_io`) and the
 /// one-shot `dispatch_read` / `dispatch_write`. Handlers are MoonBit
 /// closures run on the given queue; data arrives as `DispatchData`.

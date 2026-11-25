@@ -1,4 +1,6 @@
 ///|
+/// - **Overlay**: builder-values
+///
 /// `NSRange` itself is defined in `values.mbt` (`NSRange.h`).
 
 ///|

@@ -1,4 +1,6 @@
 ///|
+/// - **Overlay**: c-procedural
+///
 /// Idiomatic MoonBit covers for `Security`: CSPRNG (`SecRandomCopyBytes`),
 /// common `OSStatus` constants, human-readable error strings, and
 /// `CFRetained` `SecPolicy` constructors.

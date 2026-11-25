@@ -1,4 +1,7 @@
 ///|
+/// - **Overlay**: builder-values
+
+///|
 fn pasteboard_string_type() -> String {
   match ns_pasteboard_type_string() {
     Some(t) => t

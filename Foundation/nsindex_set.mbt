@@ -1,4 +1,6 @@
 ///|
+/// - **Overlay**: stdlib-traits
+///
 /// Handwritten `NSIndexSet` iteration helpers.
 const NS_NOT_FOUND_U64 : UInt64 = 0x7FFF_FFFF_FFFF_FFFFUL
 

@@ -1,4 +1,6 @@
 ///|
+/// - **Overlay**: c-procedural
+///
 /// SQLite3 C library bindings (`<sqlite3.h>`, `-lsqlite3` on Apple targets).
 
 ///|

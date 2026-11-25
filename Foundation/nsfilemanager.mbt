@@ -1,4 +1,6 @@
 ///|
+/// - **Overlay**: builder-values
+///
 /// Handwritten NSFileManager cover. `BOOL *isDirectory` is a typed out
 /// (the generated method already returns `(exists, is_dir)`).
 

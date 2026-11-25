@@ -1,4 +1,6 @@
 ///|
+/// - **Overlay**: raii-async
+///
 /// Ergonomic `NSURLSession` HTTP and WebSocket helpers built on
 /// `NSURLSession::shared_session()` and `@Objc2Runtime.AsyncBox`.
 

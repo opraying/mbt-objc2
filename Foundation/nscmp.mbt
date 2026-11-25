@@ -1,4 +1,6 @@
 ///|
+/// - **Overlay**: stdlib-traits
+///
 /// `NSComparisonResult` (objc2 `comparison_result.rs`) is the generated
 /// newtype: `NSComparisonResult::ordered_ascending()` / `ordered_same()` /
 /// `ordered_descending()`, raw `NSOrderedAscending` … for `match` on `.0`.

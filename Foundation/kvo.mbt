@@ -1,4 +1,7 @@
 ///|
+/// - **Overlay**: higher-order
+
+///|
 /// Register `observeValueForKeyPath:ofObject:change:context:` on `decl` as an
 /// `NSInvocation`-backed Key-Value Observing override (`void *context` crosses
 /// as `@Objc2Runtime.Ptr`).

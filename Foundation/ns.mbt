@@ -1,4 +1,6 @@
 ///|
+/// - **Overlay**: builder-values
+///
 /// Runtime `Object` so generated stubs typecheck in this package.
 /// `Class` / `Sel` are `#external` (no unwrap). CFType is from
 /// `opraying/objc2/CoreFoundation` (objc2-foundation uses CF types).

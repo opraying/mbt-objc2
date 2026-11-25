@@ -1,4 +1,6 @@
 ///|
+/// - **Overlay**: c-procedural
+///
 /// Zero-copy RGBA8 image/bitmap upload helpers and batched 2D draw command-list
 /// replay (`CGDrawBatch`) over a flat little-endian `Bytes` buffer.
 

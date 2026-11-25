@@ -1,4 +1,6 @@
 ///|
+/// - **Overlay**: builder-values
+///
 /// Ergonomic MoonBit cover for UIKit (`UIColor`, `UIFont`, `UIImage`,
 /// `UIDevice`, `UIView`, `UILabel`, and geometry/text/image constants from
 /// upstream `objc2-ui-kit`). Works seamlessly with both full `--target ios-sim`

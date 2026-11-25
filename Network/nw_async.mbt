@@ -1,4 +1,6 @@
 ///|
+/// - **Overlay**: raii-async
+///
 /// Native `async` TCP/UDP networking (`NWAsyncListener` + `NWAsyncConnection`) over
 /// Apple's `Network.framework`, bridged to MoonBit coroutines via
 /// `@Objc2Runtime.AsyncBox` and `@Objc2Runtime.AsyncStream` with zero MoonBit

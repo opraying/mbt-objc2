@@ -1,4 +1,6 @@
 ///|
+/// - **Overlay**: builder-values
+///
 /// Handwritten NSString / NSMutableString entry points. Generated
 /// selectors stay `string_with_utf8_string` / `init_with_bytes_length_encoding`;
 /// this is the language-side API (objc2 `string.rs`). `NSUTF8StringEncoding`

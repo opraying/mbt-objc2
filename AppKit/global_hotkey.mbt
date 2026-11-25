@@ -1,4 +1,6 @@
 ///|
+/// - **Overlay**: raii-async
+///
 /// Global system-wide keyboard hotkey registration (`RegisterEventHotKey` /
 /// `UnregisterEventHotKey` dynamically resolved via HIToolbox/Carbon on macOS).
 

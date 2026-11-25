@@ -1,4 +1,6 @@
 ///|
+/// - **Overlay**: higher-order
+///
 /// Handwritten NSNotificationCenter covers with MoonBit `String` notification
 /// names and synchronous block observers.
 

@@ -1,4 +1,6 @@
 ///|
+/// - **Overlay**: builder-values
+///
 /// Ergonomic `NSOpenPanel` and `NSSavePanel` configuration and presentation
 /// helpers.
 

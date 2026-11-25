@@ -1,4 +1,6 @@
 ///|
+/// - **Overlay**: builder-values
+///
 /// Handwritten NSBundle entry points (objc2 `bundle.rs`).
 
 ///|

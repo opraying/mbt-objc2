@@ -1,4 +1,6 @@
 ///|
+/// - **Overlay**: c-procedural
+///
 /// Handwritten CoreGraphics entry points (objc2 `error.rs`, `image.rs`,
 /// `lib.rs` window levels). Geometry lives in CoreFoundation.
 /// Skip: `thread_safety.rs` Send/Sync, `pdf_context.rs` opaque types.
