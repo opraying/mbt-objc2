@@ -599,7 +599,7 @@ typedef struct {
 static void objc2_weak_finalize(void *p) {
   objc2_weak_t *w = (objc2_weak_t *)p;
   if (w != NULL) {
-    OBJC2_GIL_RELEASE_SCOPE;
+    OBJC2_GIL_LEAF_SCOPE;
     objc_destroyWeak(&w->obj);
   }
 }
@@ -617,7 +617,7 @@ void *objc2_weak_new(void *wrapped) {
     }
   }
   if (w != NULL && target != nil) {
-    OBJC2_GIL_RELEASE_SCOPE;
+    OBJC2_GIL_LEAF_SCOPE;
     objc_initWeak(&w->obj, target);
   }
   return w;
@@ -630,7 +630,7 @@ void *objc2_weak_load(void *wp) {
   objc2_weak_t *w = (objc2_weak_t *)wp;
   id loaded = nil;
   {
-    OBJC2_GIL_RELEASE_SCOPE;
+    OBJC2_GIL_LEAF_SCOPE;
     loaded = objc_loadWeakRetained(&w->obj);
   }
   if (loaded == nil) {
@@ -666,7 +666,7 @@ void objc2_set_associated_object(void *obj, void *key, void *value,
   }
   id val = value == NULL ? nil : (id)objc2_unwrap(value);
   objc_AssociationPolicy p = objc2_map_assoc_policy(policy);
-  OBJC2_GIL_RELEASE_SCOPE; @try {
+  OBJC2_GIL_LEAF_SCOPE; @try {
     objc_setAssociatedObject(target, key, val, p);
   }
   OBJC2_CATCH_VOID
@@ -679,7 +679,7 @@ void *objc2_get_associated_object(void *obj, void *key) {
   }
   id val = nil;
   {
-    OBJC2_GIL_RELEASE_SCOPE; @try {
+    OBJC2_GIL_LEAF_SCOPE; @try {
       val = objc_getAssociatedObject(target, key);
     }
     OBJC2_CATCH_RET(NULL)
@@ -692,7 +692,7 @@ void objc2_remove_associated_objects(void *obj) {
   if (target == nil) {
     return;
   }
-  OBJC2_GIL_RELEASE_SCOPE; @try {
+  OBJC2_GIL_LEAF_SCOPE; @try {
     objc_removeAssociatedObjects(target);
   }
   OBJC2_CATCH_VOID
@@ -924,7 +924,7 @@ void *objc2_ptr_read_bytes(void *p, int32_t len) {
   if (p == NULL || len <= 0) {
     return moonbit_make_bytes(0, 0);
   }
-  moonbit_bytes_t b = moonbit_make_bytes(len, 0);
+  moonbit_bytes_t b = moonbit_make_bytes_raw(len);
   if (b != NULL) {
     memcpy(b, p, (size_t)len);
   }
