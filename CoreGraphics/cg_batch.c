@@ -187,7 +187,7 @@ moonbit_bytes_t objc2_cg_bitmap_context_read_rgba8(CGContextRef ctx) {
   if (total > (size_t)INT32_MAX || src_bpr < w * 4u) {
     return moonbit_make_bytes(0, 0);
   }
-  moonbit_bytes_t out = moonbit_make_bytes((int32_t)total, 0);
+  moonbit_bytes_t out = moonbit_make_bytes_raw((int32_t)total);
   if (out == NULL) {
     return moonbit_make_bytes(0, 0);
   }

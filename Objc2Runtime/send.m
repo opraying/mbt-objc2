@@ -28,22 +28,23 @@
 #define OBJC2_MSGSEND_FPRET objc_msgSend
 #endif
 
-static int recv_obj(void *obj, void *sel, id *r, SEL *op) {
+static inline int recv_obj(void *obj, void *sel, id *r, SEL *op) {
   *r = objc2_unwrap(obj);
   *op = (SEL)sel;
   return *r != nil && *op != NULL;
 }
 
-static int recv_obj_family(void *obj, void *sel, int32_t family, id *r,
-                           SEL *op) {
+static inline int recv_obj_family(void *obj, void *sel, int32_t family, id *r,
+                                  SEL *op) {
   /* No send without a selector: do not take the init retain (it would leak). */
-  *r = (family == OBJC2_FAMILY_INIT && sel != NULL) ? (id)objc2_unwrap_init(obj)
-                                                    : (id)objc2_unwrap(obj);
+  *r = (__builtin_expect(family == OBJC2_FAMILY_INIT, 0) && sel != NULL)
+           ? (id)objc2_unwrap_init(obj)
+           : (id)objc2_unwrap(obj);
   *op = (SEL)sel;
   return *r != nil && *op != NULL;
 }
 
-static int recv_cls(void *cls, void *sel, id *r, SEL *op) {
+static inline int recv_cls(void *cls, void *sel, id *r, SEL *op) {
   *r = (id)cls;
   *op = (SEL)sel;
   return *r != nil && *op != NULL;
@@ -4424,28 +4425,23 @@ void *objc2_msg_send_str(void *obj, void *sel, int32_t family) {
   if (ns == nil) {
     return NULL;
   }
-  OBJC2_GIL_HOLD_SCOPE;
   void *out = NULL;
-  @try {
-    out = objc2_nsstring_copy_utf16((void *)ns);
+  {
+    /* Caller from MoonBit already restored the GIL above; HOLD_SCOPE is a
+     * 2-instruction TLS depth bump when held and acquires only if called from
+     * an unheld foreign context. */
+    OBJC2_GIL_HOLD_SCOPE;
+    @try {
+      out = objc2_nsstring_copy_utf16_held((void *)ns);
+    }
+    @catch (id objc2_caught) {
+      objc2_catch_store(objc2_caught);
+      out = NULL;
+    }
   }
-  @catch (id objc2_caught) {
-    objc2_catch_store(objc2_caught);
-    out = NULL;
-  }
-  switch (family) {
-  case OBJC2_FAMILY_ALLOC:
-  case OBJC2_FAMILY_NEW:
-  case OBJC2_FAMILY_COPY:
-  case OBJC2_FAMILY_MUTABLE_COPY:
-  case OBJC2_FAMILY_INIT: {
-    OBJC2_GIL_RELEASE_SCOPE;
+  if (__builtin_expect((uint32_t)family < (uint32_t)OBJC2_FAMILY_OTHER, 0)) {
+    OBJC2_GIL_LEAF_SCOPE;
     objc2_release_obj((void *)ns);
-    break;
-  }
-  case OBJC2_FAMILY_OTHER:
-  default:
-    break;
   }
   return out;
 }

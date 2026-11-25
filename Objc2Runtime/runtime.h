@@ -46,6 +46,7 @@ void objc2_catch_store(void *e);
  * the MoonBit heap take it themselves (`OBJC2_GIL_HOLD_SCOPE`).
  */
 int32_t objc2_gil_release(void);
+int32_t objc2_gil_leaf_release(void);
 void objc2_gil_restore(int32_t token);
 void objc2_gil_restore_ptr(int32_t *token);
 int32_t objc2_gil_enter(void);
@@ -54,6 +55,9 @@ void objc2_gil_exit_ptr(int32_t *acquired);
 #define OBJC2_GIL_RELEASE_SCOPE                                                \
   int32_t objc2_gil_tok_ __attribute__((cleanup(objc2_gil_restore_ptr),       \
                                         unused)) = objc2_gil_release()
+#define OBJC2_GIL_LEAF_SCOPE                                                   \
+  int32_t objc2_gil_tok_ __attribute__((cleanup(objc2_gil_restore_ptr),       \
+                                        unused)) = objc2_gil_leaf_release()
 #define OBJC2_GIL_HOLD_SCOPE                                                   \
   int32_t objc2_gil_acq_ __attribute__((cleanup(objc2_gil_exit_ptr),          \
                                         unused)) = objc2_gil_enter()
@@ -110,6 +114,12 @@ void objc2_gil_exit_ptr(int32_t *acquired);
 
 /* NullableObject FFI: Object? has no C ABI. NULL or a wrapped Object. */
 void *objc2_unwrap(void *p);
+static inline void *objc2_unwrap_inline(void *p) {
+  return p == (void *)0 ? (void *)0 : *(void *const *)p;
+}
+#ifndef OBJC2_NO_INLINE_UNWRAP
+#define objc2_unwrap(p) objc2_unwrap_inline(p)
+#endif
 void *objc2_unwrap_init(void *p);
 int32_t objc2_is_null(void *p);
 int32_t objc2_ptr_eq(void *a, void *b);
@@ -397,6 +407,7 @@ int32_t objc2_object_is_kind_of(void *a, void *cls);
 void *objc2_nsstring_from_mbt_string(void *s);
 void *objc2_nsstring_to_mbt_string(void *obj);
 void *objc2_nsstring_copy_utf16(void *ns);
+void *objc2_nsstring_copy_utf16_held(void *ns);
 void objc2_release_obj(void *obj);
 void *objc2_cfstring_from_mbt_string(void *s);
 void *objc2_cfstring_to_mbt_string(void *cf);

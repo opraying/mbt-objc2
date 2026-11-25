@@ -10,6 +10,7 @@
 #include <stdlib.h>
 #include <unistd.h>
 
+#include <pthread.h>
 #ifndef MOONBIT_FFI_EXPORT
 #define MOONBIT_FFI_EXPORT
 #endif
@@ -23,6 +24,35 @@ static CFDictionaryRef objc2_ct_make_font_attrs(CTFontRef font) {
   return CFDictionaryCreate(kCFAllocatorDefault, keys, vals, 1,
                             &kCFTypeDictionaryKeyCallBacks,
                             &kCFTypeDictionaryValueCallBacks);
+}
+
+/* Main-thread 1-slot cache avoiding CFDictionaryCreate/CFRelease per line;
+ * worker threads allocate transiently so exiting GCD threads never leak. */
+static CTFontRef g_ct_cached_font = NULL;
+static CFDictionaryRef g_ct_cached_attrs = NULL;
+
+static CFDictionaryRef objc2_ct_retain_font_attrs(CTFontRef font) {
+  if (font == NULL) {
+    return NULL;
+  }
+  if (pthread_main_np() != 0) {
+    if (g_ct_cached_font == font && g_ct_cached_attrs != NULL) {
+      return (CFDictionaryRef)CFRetain(g_ct_cached_attrs);
+    }
+    CFDictionaryRef fresh = objc2_ct_make_font_attrs(font);
+    if (fresh != NULL) {
+      if (g_ct_cached_attrs != NULL) {
+        CFRelease(g_ct_cached_attrs);
+      }
+      if (g_ct_cached_font != NULL) {
+        CFRelease(g_ct_cached_font);
+      }
+      g_ct_cached_font = (CTFontRef)CFRetain(font);
+      g_ct_cached_attrs = (CFDictionaryRef)CFRetain(fresh);
+    }
+    return fresh;
+  }
+  return objc2_ct_make_font_attrs(font);
 }
 
 static CFStringRef objc2_ct_wrap_mbt_string(moonbit_string_t text) {
@@ -49,7 +79,7 @@ int32_t objc2_ct_measure_line_single(CTFontRef font, moonbit_string_t text,
   if (font == NULL || out5 == NULL || Moonbit_array_length(out5) < 5) {
     return 0;
   }
-  CFDictionaryRef attrs = objc2_ct_make_font_attrs(font);
+  CFDictionaryRef attrs = objc2_ct_retain_font_attrs(font);
   if (attrs == NULL) {
     return 0;
   }
@@ -92,7 +122,7 @@ int32_t objc2_ct_measure_lines_batch(CTFontRef font, moonbit_string_t *texts,
       (int64_t)Moonbit_array_length(out) < (int64_t)count * 5) {
     return 0;
   }
-  CFDictionaryRef attrs = objc2_ct_make_font_attrs(font);
+  CFDictionaryRef attrs = objc2_ct_retain_font_attrs(font);
   if (attrs == NULL) {
     return 0;
   }
@@ -144,7 +174,7 @@ int32_t objc2_ct_measure_frames_batch(CTFontRef font, moonbit_string_t *texts,
       (int64_t)Moonbit_array_length(out) < (int64_t)count * 7) {
     return 0;
   }
-  CFDictionaryRef attrs = objc2_ct_make_font_attrs(font);
+  CFDictionaryRef attrs = objc2_ct_retain_font_attrs(font);
   if (attrs == NULL) {
     return 0;
   }

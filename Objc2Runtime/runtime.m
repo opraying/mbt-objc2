@@ -73,45 +73,85 @@ extern void objc_destroyWeak(id *location);
  * decremented `objc2_gil_sources` to 0 before releasing the mutex.
  */
 static pthread_mutex_t objc2_gil = PTHREAD_MUTEX_INITIALIZER;
-static _Thread_local int32_t objc2_gil_depth = 0;
-static _Thread_local int32_t objc2_gil_base = 0;
-static _Thread_local int32_t objc2_gil_foreign = 0;
+typedef struct {
+  int32_t depth;
+  int32_t base;
+  int32_t foreign;
+  int8_t is_main; /* 0 = unknown, 1 = main thread, -1 = worker thread */
+} objc2_gil_tls_t;
+static _Thread_local objc2_gil_tls_t objc2_gil_tls = {0, 0, 0, 0};
 static _Atomic int64_t objc2_gil_sources = 0;
+static _Atomic int32_t objc2_gil_waiters = 0;
 
-#define OBJC2_GIL_HELD() (objc2_gil_depth > 0 || objc2_gil_base != 0)
+static inline int objc2_is_main_thread_fast(objc2_gil_tls_t *tls) {
+  if (__builtin_expect(tls->is_main == 0, 0)) {
+    tls->is_main = pthread_main_np() != 0 ? 1 : -1;
+  }
+  return tls->is_main > 0;
+}
 
-static inline void objc2_gil_maybe_drop(void) {
-  if (objc2_gil_base &&
+static inline void objc2_gil_lock_raw(void) {
+  if (__builtin_expect(pthread_mutex_trylock(&objc2_gil) != 0, 0)) {
+    atomic_fetch_add_explicit(&objc2_gil_waiters, 1, memory_order_relaxed);
+    pthread_mutex_lock(&objc2_gil);
+    atomic_fetch_sub_explicit(&objc2_gil_waiters, 1, memory_order_relaxed);
+  }
+}
+
+#define OBJC2_GIL_HELD_TLS(t) ((t)->depth > 0 || (t)->base != 0)
+#define OBJC2_GIL_HELD() OBJC2_GIL_HELD_TLS(&objc2_gil_tls)
+
+static inline void objc2_gil_maybe_drop_tls(objc2_gil_tls_t *t) {
+  if (t->base &&
       atomic_load_explicit(&objc2_gil_sources, memory_order_acquire) <= 0) {
-    objc2_gil_base = 0;
-    if (objc2_gil_depth == 0) {
+    t->base = 0;
+    if (t->depth == 0) {
       pthread_mutex_unlock(&objc2_gil);
     }
   }
 }
 
 static void objc2_gil_source_acquire(void) {
+  objc2_gil_tls_t *t = &objc2_gil_tls;
   atomic_fetch_add_explicit(&objc2_gil_sources, 1, memory_order_acq_rel);
-  if (!objc2_gil_foreign && !objc2_gil_base && pthread_main_np() != 0) {
-    if (!OBJC2_GIL_HELD()) {
-      pthread_mutex_lock(&objc2_gil);
+  if (!t->foreign && !t->base && objc2_is_main_thread_fast(t)) {
+    if (!OBJC2_GIL_HELD_TLS(t)) {
+      objc2_gil_lock_raw();
     }
-    objc2_gil_base = 1;
+    t->base = 1;
   }
 }
 
 static void objc2_gil_source_release(void) {
   atomic_fetch_sub_explicit(&objc2_gil_sources, 1, memory_order_acq_rel);
-  objc2_gil_maybe_drop();
+  objc2_gil_maybe_drop_tls(&objc2_gil_tls);
 }
 
 int32_t objc2_gil_release(void) {
-  if (!OBJC2_GIL_HELD()) {
+  objc2_gil_tls_t *t = &objc2_gil_tls;
+  if (!OBJC2_GIL_HELD_TLS(t)) {
     return 0;
   }
-  int32_t token = (objc2_gil_depth << 1) | (objc2_gil_base ? 1 : 0);
-  objc2_gil_depth = 0;
-  objc2_gil_base = 0;
+  int32_t token = (t->depth << 1) | (t->base ? 1 : 0);
+  t->depth = 0;
+  t->base = 0;
+  pthread_mutex_unlock(&objc2_gil);
+  return token;
+}
+
+int32_t objc2_gil_leaf_release(void) {
+  objc2_gil_tls_t *t = &objc2_gil_tls;
+  if (!OBJC2_GIL_HELD_TLS(t)) {
+    return 0;
+  }
+  if (__builtin_expect(
+          atomic_load_explicit(&objc2_gil_waiters, memory_order_relaxed) == 0,
+          1)) {
+    return 0;
+  }
+  int32_t token = (t->depth << 1) | (t->base ? 1 : 0);
+  t->depth = 0;
+  t->base = 0;
   pthread_mutex_unlock(&objc2_gil);
   return token;
 }
@@ -120,31 +160,38 @@ void objc2_gil_restore(int32_t token) {
   if (token <= 0) {
     return;
   }
-  if (!OBJC2_GIL_HELD()) {
-    pthread_mutex_lock(&objc2_gil);
+  objc2_gil_tls_t *t = &objc2_gil_tls;
+  if (!OBJC2_GIL_HELD_TLS(t)) {
+    objc2_gil_lock_raw();
   }
-  objc2_gil_depth = token >> 1;
+  t->depth = token >> 1;
   if (token & 1) {
-    objc2_gil_base = 1;
+    t->base = 1;
   }
-  objc2_gil_maybe_drop();
+  objc2_gil_maybe_drop_tls(t);
 }
 
-void objc2_gil_restore_ptr(int32_t *token) { objc2_gil_restore(*token); }
+void objc2_gil_restore_ptr(int32_t *token) {
+  int32_t tok = *token;
+  if (tok > 0) {
+    objc2_gil_restore(tok);
+  }
+}
 
 int32_t objc2_gil_enter(void) {
-  if (OBJC2_GIL_HELD()) {
-    objc2_gil_depth += 1;
+  objc2_gil_tls_t *t = &objc2_gil_tls;
+  if (OBJC2_GIL_HELD_TLS(t)) {
+    t->depth += 1;
     return 0;
   }
   if (atomic_load_explicit(&objc2_gil_sources, memory_order_acquire) <= 0 &&
-      pthread_main_np() != 0) {
+      objc2_is_main_thread_fast(t)) {
     return 2; /* single-threaded fast path */
   }
-  pthread_mutex_lock(&objc2_gil);
-  objc2_gil_depth = 1;
-  if (pthread_main_np() == 0) {
-    objc2_gil_foreign += 1;
+  objc2_gil_lock_raw();
+  t->depth = 1;
+  if (!objc2_is_main_thread_fast(t)) {
+    t->foreign += 1;
   }
   return 1;
 }
@@ -153,19 +200,25 @@ void objc2_gil_exit(int32_t acquired) {
   if (acquired == 2) {
     return;
   }
-  if (acquired == 1 && pthread_main_np() == 0 && objc2_gil_foreign > 0) {
-    objc2_gil_foreign -= 1;
+  objc2_gil_tls_t *t = &objc2_gil_tls;
+  if (acquired == 1 && !objc2_is_main_thread_fast(t) && t->foreign > 0) {
+    t->foreign -= 1;
   }
-  if (objc2_gil_depth > 0) {
-    objc2_gil_depth -= 1;
-    if (!OBJC2_GIL_HELD()) {
+  if (t->depth > 0) {
+    t->depth -= 1;
+    if (!OBJC2_GIL_HELD_TLS(t)) {
       pthread_mutex_unlock(&objc2_gil);
     }
   }
-  objc2_gil_maybe_drop();
+  objc2_gil_maybe_drop_tls(t);
 }
 
-void objc2_gil_exit_ptr(int32_t *acquired) { objc2_gil_exit(*acquired); }
+void objc2_gil_exit_ptr(int32_t *acquired) {
+  int32_t acq = *acquired;
+  if (acq != 2) {
+    objc2_gil_exit(acq);
+  }
+}
 
 static pthread_mutex_t objc2_deferred_mu = PTHREAD_MUTEX_INITIALIZER;
 static void **objc2_deferred_ptrs = NULL;
@@ -289,12 +342,11 @@ static void *objc2_wrap(id obj) {
   return o;
 }
 
+#undef objc2_unwrap
 void *objc2_unwrap(void *p) {
-  if (p == NULL) {
-    return NULL;
-  }
-  return ((objc2_object_t *)p)->obj;
+  return objc2_unwrap_inline(p);
 }
+#define objc2_unwrap(p) objc2_unwrap_inline(p)
 
 void *objc2_unwrap_init(void *p) {
   id obj = (id)objc2_unwrap(p);
@@ -1188,14 +1240,8 @@ static inline void objc2_lookup_put(objc2_lookup_slot_t *table, uintptr_t key,
     }                                                                          \
   } while (0)
 
-void *objc2_class_get(moonbit_bytes_t name) {
-  int cacheable = objc2_bytes_is_static(name);
-  if (cacheable) {
-    void *hit = objc2_lookup_get(objc2_class_cache, (uintptr_t)name);
-    if (hit != NULL) {
-      return hit;
-    }
-  }
+__attribute__((noinline))
+static void *objc2_class_get_slow(moonbit_bytes_t name, int cacheable) {
   Class cls = Nil;
   OBJC2_WITH_CSTR(name, cstr, cls = objc_getClass(cstr));
   /* Only found classes are cached: a missing class may be registered later
@@ -1206,20 +1252,36 @@ void *objc2_class_get(moonbit_bytes_t name) {
   return (void *)cls;
 }
 
-void *objc2_sel_register(moonbit_bytes_t name) {
+void *objc2_class_get(moonbit_bytes_t name) {
   int cacheable = objc2_bytes_is_static(name);
-  if (cacheable) {
-    void *hit = objc2_lookup_get(objc2_sel_cache, (uintptr_t)name);
-    if (hit != NULL) {
+  if (__builtin_expect(cacheable != 0, 1)) {
+    void *hit = objc2_lookup_get(objc2_class_cache, (uintptr_t)name);
+    if (__builtin_expect(hit != NULL, 1)) {
       return hit;
     }
   }
+  return objc2_class_get_slow(name, cacheable);
+}
+
+__attribute__((noinline))
+static void *objc2_sel_register_slow(moonbit_bytes_t name, int cacheable) {
   SEL sel = NULL;
   OBJC2_WITH_CSTR(name, cstr, sel = sel_registerName(cstr));
   if (cacheable && sel != NULL) {
     objc2_lookup_put(objc2_sel_cache, (uintptr_t)name, (void *)sel);
   }
   return (void *)sel;
+}
+
+void *objc2_sel_register(moonbit_bytes_t name) {
+  int cacheable = objc2_bytes_is_static(name);
+  if (__builtin_expect(cacheable != 0, 1)) {
+    void *hit = objc2_lookup_get(objc2_sel_cache, (uintptr_t)name);
+    if (__builtin_expect(hit != NULL, 1)) {
+      return hit;
+    }
+  }
+  return objc2_sel_register_slow(name, cacheable);
 }
 
 void *objc2_sel_name(void *sel) {
@@ -4946,17 +5008,24 @@ int32_t objc2_object_hash(void *a) {
   OBJC2_CATCH_RET(0)
 }
 
-static moonbit_string_t objc2_copy_nsstring_utf16(NSString *ns) {
-  OBJC2_GIL_HOLD_SCOPE;
+static moonbit_string_t objc2_copy_nsstring_utf16_held(NSString *ns) {
   if (ns == nil) {
     return moonbit_make_string_raw(0);
   }
-  NSUInteger n = [ns length];
+  CFIndex n = CFStringGetLength((CFStringRef)ns);
+  if (n <= 0) {
+    return moonbit_make_string_raw(0);
+  }
   moonbit_string_t out = moonbit_make_string_raw((int32_t)n);
-  if (n > 0 && out != NULL) {
-    [ns getCharacters:(unichar *)out range:NSMakeRange(0, n)];
+  if (out != NULL) {
+    CFStringGetCharacters((CFStringRef)ns, CFRangeMake(0, n), (UniChar *)out);
   }
   return out;
+}
+
+static moonbit_string_t objc2_copy_nsstring_utf16(NSString *ns) {
+  OBJC2_GIL_HOLD_SCOPE;
+  return objc2_copy_nsstring_utf16_held(ns);
 }
 
 /* MoonBit Strings for `CocoaError` (Show, domain(), message()). */
@@ -5158,6 +5227,10 @@ void *objc2_nsstring_to_mbt_string(void *obj) {
 
 void *objc2_nsstring_copy_utf16(void *ns) {
   return objc2_copy_nsstring_utf16((NSString *)ns);
+}
+
+void *objc2_nsstring_copy_utf16_held(void *ns) {
+  return objc2_copy_nsstring_utf16_held((NSString *)ns);
 }
 
 void objc2_release_obj(void *obj) {

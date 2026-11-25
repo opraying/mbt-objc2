@@ -372,7 +372,7 @@ moonbit_bytes_t objc2_cv_pixel_buffer_read_rgba8(CVPixelBufferRef pb) {
     CVPixelBufferUnlockBaseAddress(pb, kCVPixelBufferLock_ReadOnly);
     return moonbit_make_bytes(0, 0);
   }
-  moonbit_bytes_t out = moonbit_make_bytes((int32_t)total, 0);
+  moonbit_bytes_t out = moonbit_make_bytes_raw((int32_t)total);
   if (out == NULL) {
     CVPixelBufferUnlockBaseAddress(pb, kCVPixelBufferLock_ReadOnly);
     return moonbit_make_bytes(0, 0);
