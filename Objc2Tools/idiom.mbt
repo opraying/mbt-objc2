@@ -267,6 +267,109 @@ fn should_bridge_nsstring_return(
 }
 
 ///|
+/// Rewrite a 0-arg `NSString *` instance getter emitted via `msg_send_id_object`
+/// directly onto `msg_send_str` / `msg_send_str_nonnull`, bypassing the
+/// intermediate `Object` wrapper, `NSString::from_object`, and `.map(...)`.
+fn fast_nsstring_getter_body(
+  body_lines : Array[String],
+  is_opt : Bool,
+) -> Array[String]? {
+  let guards : Array[String] = []
+  let mut idx = 0
+  while idx < body_lines.length() {
+    let t = body_lines[idx].trim().to_owned()
+    if t.has_prefix("@Objc2Runtime.require_os(") ||
+      t.has_prefix("@Objc2Runtime.require_symbol(") {
+      guards.push(body_lines[idx])
+      idx = idx + 1
+    } else {
+      break
+    }
+  }
+  let rem = body_lines.length() - idx
+  if is_opt {
+    if rem != 4 {
+      return None
+    }
+    let l0 = body_lines[idx].trim().to_owned()
+    let l1 = body_lines[idx + 1].trim().to_owned()
+    let l2 = body_lines[idx + 2].trim().to_owned()
+    let l3 = body_lines[idx + 3].trim().to_owned()
+    let pfx = "match @Objc2Runtime.msg_send_id_object("
+    let sfx = ") {"
+    if !l0.has_prefix(pfx) || !l0.has_suffix(sfx) || l1 != "None => None" || l3 != "}" {
+      return None
+    }
+    if l2 != "Some(o) => Some(NSString::from_object(o))" &&
+      l2 != "Some(o) => Some(@Foundation.NSString::from_object(o))" {
+      return None
+    }
+    let args = l0[pfx.length():l0.length() - sfx.length()].to_owned()
+    guards.push("  @Objc2Runtime.msg_send_str(\{args})")
+    return Some(guards)
+  }
+  if rem != 1 {
+    return None
+  }
+  let l0 = body_lines[idx].trim().to_owned()
+  let pfx = if l0.has_prefix(
+    "NSString::from_object(@Objc2Runtime.nonnull_result(@Objc2Runtime.msg_send_id_object(",
+  ) {
+    "NSString::from_object(@Objc2Runtime.nonnull_result(@Objc2Runtime.msg_send_id_object("
+  } else if l0.has_prefix(
+    "@Foundation.NSString::from_object(@Objc2Runtime.nonnull_result(@Objc2Runtime.msg_send_id_object(",
+  ) {
+    "@Foundation.NSString::from_object(@Objc2Runtime.nonnull_result(@Objc2Runtime.msg_send_id_object("
+  } else {
+    return None
+  }
+  if !l0.has_suffix("))") {
+    return None
+  }
+  let n = l0.length()
+  let mut pos = pfx.length()
+  let mut depth = 1
+  let mut in_str = false
+  let mut esc = false
+  while pos < n && depth > 0 {
+    let c = l0[pos]
+    if in_str {
+      if esc {
+        esc = false
+      } else if c == '\\' {
+        esc = true
+      } else if c == '"' {
+        in_str = false
+      }
+    } else if c == '"' {
+      in_str = true
+    } else if c == '(' {
+      depth = depth + 1
+    } else if c == ')' {
+      depth = depth - 1
+      if depth == 0 {
+        break
+      }
+    }
+    pos = pos + 1
+  }
+  if depth != 0 || pos >= n - 2 {
+    return None
+  }
+  let args = l0[pfx.length():pos].to_owned()
+  let rest = l0[pos + 1:n - 2].trim().to_owned()
+  if !rest.has_prefix(",") {
+    return None
+  }
+  let what = rest[1:].trim().to_owned()
+  if !what.has_prefix("\"") || !what.has_suffix("\"") {
+    return None
+  }
+  guards.push("  @Objc2Runtime.msg_send_str_nonnull(\{args}, \{what})")
+  Some(guards)
+}
+
+///|
 /// Bridge `NSString` / `NSString?` return types of generated `pub fn` and
 /// `pub async fn` items to `String` / `String?` (Swift bridging), keeping
 /// `NSString` constructors/upcasts and `[strings]` escape-hatch entries intact.
@@ -344,6 +447,14 @@ pub fn rewrite_nsstring_returns(
     if is_dep_fwd || is_raw_fwd || is_cf_callee_fwd {
       for k in (i + 1)..<end {
         out.push(lines[k])
+      }
+    } else if fast_nsstring_getter_body(
+        lines[i + 1:end].iter().map(fn(s) { s }).collect(),
+        is_opt,
+      )
+      is Some(fast_lines) {
+      for line in fast_lines {
+        out.push(line)
       }
     } else if end == i + 2 {
       let expr = lines[i + 1].trim().to_owned()

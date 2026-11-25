@@ -4405,3 +4405,47 @@ void * objc2_msg_send_id_id_id_i64_error_class(
   }
   OBJC2_CATCH_ERR_RET(NULL)
 }
+
+MOONBIT_FFI_EXPORT
+void *objc2_msg_send_str(void *obj, void *sel, int32_t family) {
+  id r;
+  SEL op;
+  if (!recv_obj_family(obj, sel, family, &r, &op)) {
+    return NULL;
+  }
+  id ns = nil;
+  {
+    OBJC2_GIL_RELEASE_SCOPE;
+    @try {
+      ns = ((id(*)(id, SEL))objc_msgSend)(r, op);
+    }
+    OBJC2_CATCH_RET(NULL)
+  }
+  if (ns == nil) {
+    return NULL;
+  }
+  OBJC2_GIL_HOLD_SCOPE;
+  void *out = NULL;
+  @try {
+    out = objc2_nsstring_copy_utf16((void *)ns);
+  }
+  @catch (id objc2_caught) {
+    objc2_catch_store(objc2_caught);
+    out = NULL;
+  }
+  switch (family) {
+  case OBJC2_FAMILY_ALLOC:
+  case OBJC2_FAMILY_NEW:
+  case OBJC2_FAMILY_COPY:
+  case OBJC2_FAMILY_MUTABLE_COPY:
+  case OBJC2_FAMILY_INIT: {
+    OBJC2_GIL_RELEASE_SCOPE;
+    objc2_release_obj((void *)ns);
+    break;
+  }
+  case OBJC2_FAMILY_OTHER:
+  default:
+    break;
+  }
+  return out;
+}

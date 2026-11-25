@@ -396,3 +396,23 @@ test "Wave 22: UIView geometry, center, corner_radius, background_rgba, and fill
     stub.fill_superview()
   }
 }
+
+///|
+test "IsUIView trait object helper: UIView::add_view" {
+  if @UIKit.is_uikit_available() {
+    let root = @UIKit.UIView::with_frame(0.0, 0.0, 320.0, 240.0).unwrap()
+    let label = @UIKit.UILabel::new()
+    root.add_view(label)
+    assert_eq(root.subview_list().length(), 1)
+    let views : Array[&@UIKit.IsUIView] = [label, root]
+    ignore(views[0].as_uiview())
+  } else {
+    let stub = @UIKit.UIView::from_object(@Foundation.NSObject::new().as_object())
+    let label_stub = @UIKit.UILabel::from_object(
+      @Foundation.NSObject::new().as_object(),
+    )
+    stub.add_view(label_stub)
+    let views : Array[&@UIKit.IsUIView] = [label_stub, stub]
+    ignore(views[0].as_uiview())
+  }
+}

@@ -14,30 +14,28 @@ pub fn NSEnumerator::iter(self : NSEnumerator) -> Iter[NSObject] {
 /// Statically-typed wrapper around `NSOrderedSet` whose elements are of type
 /// `T` (`NSOrderedSet<T *> *` in headers).
 #warnings("-unused_type_variable")
-pub struct NSOrderedSetOf[T] {
-  priv raw : NSOrderedSet
-}
+pub struct NSOrderedSetOf[T](NSOrderedSet)
 
 ///|
 /// Typed view of `s`. No copy and no element check: the caller asserts every element is a `T`.
 pub fn[T] NSOrderedSetOf::from_nsorderedset(s : NSOrderedSet) -> NSOrderedSetOf[T] {
-  { raw: s }
+  NSOrderedSetOf(s)
 }
 
 ///|
 /// The untyped `NSOrderedSet` behind this view (no copy).
 pub fn[T] NSOrderedSetOf::as_nsorderedset(self : NSOrderedSetOf[T]) -> NSOrderedSet {
-  self.raw
+  self.0
 }
 
 ///|
 pub impl[T] @Objc2Runtime.ObjCObject for NSOrderedSetOf[T] with as_object(self) {
-  self.raw.as_object()
+  self.0.as_object()
 }
 
 ///|
 pub impl[T] @Objc2Runtime.ObjCObject for NSOrderedSetOf[T] with from_object(raw) {
-  { raw: NSOrderedSet::from_object(raw) }
+  NSOrderedSetOf(NSOrderedSet::from_object(raw))
 }
 
 ///|
@@ -50,11 +48,12 @@ pub extend NSOrderedSetOf with @Objc2Runtime.ObjCObject::{
   as_object,
   from_object,
   static_class,
+  tap,
 }
 
 ///|
 pub impl[T] Eq for NSOrderedSetOf[T] with equal(self, other) {
-  self.raw == other.raw
+  self.0 == other.0
 }
 
 ///|
@@ -62,7 +61,7 @@ pub extend NSOrderedSetOf with Eq::{equal, not_equal}
 
 ///|
 pub impl[T] Hash for NSOrderedSetOf[T] with hash_combine(self, hasher) {
-  self.raw.hash_combine(hasher)
+  self.0.hash_combine(hasher)
 }
 
 ///|
@@ -70,7 +69,7 @@ pub extend NSOrderedSetOf with Hash::{hash_combine, hash}
 
 ///|
 pub impl[T] Show for NSOrderedSetOf[T] with output(self, logger) {
-  self.raw.output(logger)
+  self.0.output(logger)
 }
 
 ///|
@@ -79,7 +78,7 @@ pub extend NSOrderedSetOf with Show::{output, to_string}
 ///|
 /// Create an empty `NSOrderedSetOf[T]`.
 pub fn[T] NSOrderedSetOf::empty() -> NSOrderedSetOf[T] {
-  { raw: NSOrderedSet::ordered_set() }
+  NSOrderedSetOf(NSOrderedSet::ordered_set())
 }
 
 ///|
@@ -89,25 +88,25 @@ pub fn[T : @Objc2Runtime.ObjCObject] NSOrderedSetOf::from_array(
   items : Array[T],
 ) -> NSOrderedSetOf[T] {
   let arr = NSArrayOf::from_array(items)
-  { raw: NSOrderedSet::ordered_set_with_array(arr.as_nsarray()) }
+  NSOrderedSetOf(NSOrderedSet::ordered_set_with_array(arr.as_nsarray()))
 }
 
 ///|
 /// `-count`.
 pub fn[T] NSOrderedSetOf::count(self : NSOrderedSetOf[T]) -> UInt64 {
-  self.raw.count()
+  self.0.count()
 }
 
 ///|
 /// Number of elements (`count`).
 pub fn[T] NSOrderedSetOf::len(self : NSOrderedSetOf[T]) -> Int {
-  self.raw.count().to_int()
+  self.0.count().to_int()
 }
 
 ///|
 /// `true` when the set has no elements.
 pub fn[T] NSOrderedSetOf::is_empty(self : NSOrderedSetOf[T]) -> Bool {
-  self.raw.count() == 0UL
+  self.0.count() == 0UL
 }
 
 ///|
@@ -116,10 +115,10 @@ pub fn[T : @Objc2Runtime.ObjCObject] NSOrderedSetOf::object_at_index(
   self : NSOrderedSetOf[T],
   index : UInt64,
 ) -> T? {
-  if index >= self.raw.count() {
+  if index >= self.0.count() {
     return None
   }
-  Some(T::from_object(self.raw.object_at_index(index).as_object()))
+  Some(T::from_object(self.0.object_at_index(index).as_object()))
 }
 
 ///|
@@ -141,7 +140,7 @@ pub fn[T : @Objc2Runtime.ObjCObject] NSOrderedSetOf::get(
 pub fn[T : @Objc2Runtime.ObjCObject] NSOrderedSetOf::first_object(
   self : NSOrderedSetOf[T],
 ) -> T? {
-  self.raw.first_object().map(fn(o) { T::from_object(o.as_object()) })
+  self.0.first_object().map(fn(o) { T::from_object(o.as_object()) })
 }
 
 ///|
@@ -149,7 +148,7 @@ pub fn[T : @Objc2Runtime.ObjCObject] NSOrderedSetOf::first_object(
 pub fn[T : @Objc2Runtime.ObjCObject] NSOrderedSetOf::last_object(
   self : NSOrderedSetOf[T],
 ) -> T? {
-  self.raw.last_object().map(fn(o) { T::from_object(o.as_object()) })
+  self.0.last_object().map(fn(o) { T::from_object(o.as_object()) })
 }
 
 ///|
@@ -158,7 +157,7 @@ pub fn[T : @Objc2Runtime.ObjCObject] NSOrderedSetOf::contains_object(
   self : NSOrderedSetOf[T],
   item : T,
 ) -> Bool {
-  self.raw.contains_object(NSObject::from_object(item.as_object()))
+  self.0.contains_object(NSObject::from_object(item.as_object()))
 }
 
 ///|
@@ -167,8 +166,8 @@ pub fn[T : @Objc2Runtime.ObjCObject] NSOrderedSetOf::index_of_object(
   self : NSOrderedSetOf[T],
   item : T,
 ) -> UInt64? {
-  let i = self.raw.index_of_object(NSObject::from_object(item.as_object()))
-  if i >= self.raw.count() {
+  let i = self.0.index_of_object(NSObject::from_object(item.as_object()))
+  if i >= self.0.count() {
     None
   } else {
     Some(i)
@@ -181,10 +180,10 @@ pub fn[T : @Objc2Runtime.ObjCObject] NSOrderedSetOf::to_array(
   self : NSOrderedSetOf[T],
 ) -> Array[T] {
   let out : Array[T] = []
-  let n = self.raw.count()
+  let n = self.0.count()
   let mut i = 0UL
   while i < n {
-    out.push(T::from_object(self.raw.object_at_index(i).as_object()))
+    out.push(T::from_object(self.0.object_at_index(i).as_object()))
     i = i + 1UL
   }
   out
@@ -196,7 +195,7 @@ pub fn[T : @Objc2Runtime.ObjCObject] NSOrderedSetOf::to_array(
 pub fn[T : @Objc2Runtime.ObjCObject] NSOrderedSetOf::iter(
   self : NSOrderedSetOf[T],
 ) -> Iter[T] {
-  @Objc2Runtime.fast_enumerate(self.raw.as_object()).map(T::from_object)
+  @Objc2Runtime.fast_enumerate(self.0.as_object()).map(T::from_object)
 }
 
 ///|

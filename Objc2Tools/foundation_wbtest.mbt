@@ -57,7 +57,7 @@ test "Foundation skiplist default emits stub selectors" {
   inspect(out.mbt.contains("msg_send_id_id_class"), content="true")
   inspect(out.mbt.contains("msg_send_id("), content="true")
   inspect(out.mbt.contains("msg_send_void_id_id"), content="true")
-  inspect(out.mbt.contains("priv sup : NSValue"), content="true")
+  inspect(out.mbt.contains("pub struct NSNumber(Object)"), content="true")
   inspect(out.mbt.contains("fn NSNumber::as_nsobject"), content="true")
   inspect(out.c.contains("/* skip"), content="false")
   inspect(out.mbt.contains("msg_send_cstr"), content="true")

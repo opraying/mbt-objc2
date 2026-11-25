@@ -2,9 +2,7 @@
 /// Counting semaphore (`dispatch_semaphore_t` / `OS_dispatch_semaphore`).
 /// `wait` / `wait_ms` block the calling thread with the MoonBit lock
 /// released, so a handler on another queue can `signal` meanwhile.
-pub struct DispatchSemaphore {
-  priv obj : @Objc2Runtime.Object
-}
+pub struct DispatchSemaphore(@Objc2Runtime.Object)
 
 ///|
 extern "C" fn objc2_dispatch_semaphore_create_ffi(
@@ -26,12 +24,12 @@ extern "C" fn objc2_dispatch_semaphore_wait_ffi(
 
 ///|
 pub impl @Objc2Runtime.ObjCObject for DispatchSemaphore with as_object(self) {
-  self.obj
+  self.0
 }
 
 ///|
 pub impl @Objc2Runtime.ObjCObject for DispatchSemaphore with from_object(obj) {
-  { obj, }
+  DispatchSemaphore(obj)
 }
 
 ///|
@@ -44,11 +42,12 @@ pub extend DispatchSemaphore with @Objc2Runtime.ObjCObject::{
   as_object,
   from_object,
   static_class,
+  tap,
 }
 
 ///|
 pub impl Eq for DispatchSemaphore with equal(self, other) {
-  @Objc2Runtime.object_is_equal(self.obj, other.obj)
+  @Objc2Runtime.object_is_equal(self.0, other.0)
 }
 
 ///|
@@ -56,7 +55,7 @@ pub extend DispatchSemaphore with Eq::{ equal, not_equal }
 
 ///|
 pub impl Hash for DispatchSemaphore with hash_combine(self, hasher) {
-  hasher.combine_int(@Objc2Runtime.object_hash(self.obj))
+  hasher.combine_int(@Objc2Runtime.object_hash(self.0))
 }
 
 ///|
@@ -64,7 +63,7 @@ pub extend DispatchSemaphore with Hash::{ hash_combine, hash }
 
 ///|
 pub impl Show for DispatchSemaphore with output(self, logger) {
-  logger.write_string(@Objc2Runtime.object_description_string(self.obj))
+  logger.write_string(@Objc2Runtime.object_description_string(self.0))
 }
 
 ///|
@@ -75,7 +74,7 @@ pub extend DispatchSemaphore with Show::{ output, to_string }
 pub fn DispatchSemaphore::adopt(
   p : @Objc2Runtime.NullableObject,
 ) -> DispatchSemaphore? {
-  @Objc2Runtime.adopt_object(p).map(fn(obj) { { obj, } })
+  @Objc2Runtime.adopt_object(p).map(fn(obj) { DispatchSemaphore(obj) })
 }
 
 ///|
@@ -84,7 +83,7 @@ pub fn DispatchSemaphore::adopt(
 /// its count is below the initial `value`: libdispatch traps on that.
 pub fn DispatchSemaphore::new(value? : Int64 = 0L) -> DispatchSemaphore {
   match @Objc2Runtime.adopt_object(objc2_dispatch_semaphore_create_ffi(value)) {
-    Some(obj) => { obj, }
+    Some(obj) => DispatchSemaphore(obj)
     None => abort("dispatch_semaphore_create(\{value}) returned NULL")
   }
 }
@@ -93,14 +92,14 @@ pub fn DispatchSemaphore::new(value? : Int64 = 0L) -> DispatchSemaphore {
 /// Increment the count (`dispatch_semaphore_signal`); `true` when a
 /// waiting thread was woken.
 pub fn DispatchSemaphore::signal(self : DispatchSemaphore) -> Bool {
-  objc2_dispatch_semaphore_signal_ffi(self.obj) != 0L
+  objc2_dispatch_semaphore_signal_ffi(self.0) != 0L
 }
 
 ///|
 /// Decrement the count, blocking until it is positive
 /// (`DISPATCH_TIME_FOREVER`).
 pub fn DispatchSemaphore::wait(self : DispatchSemaphore) -> Unit {
-  ignore(objc2_dispatch_semaphore_wait_ffi(self.obj, -1L))
+  ignore(objc2_dispatch_semaphore_wait_ffi(self.0, -1L))
 }
 
 ///|
@@ -108,5 +107,5 @@ pub fn DispatchSemaphore::wait(self : DispatchSemaphore) -> Unit {
 /// acquired, `false` on timeout (the count is then unchanged).
 pub fn DispatchSemaphore::wait_ms(self : DispatchSemaphore, ms : Int64) -> Bool {
   let ns = if ms <= 0L { 0L } else { ms * 1_000_000L }
-  objc2_dispatch_semaphore_wait_ffi(self.obj, ns) == 0L
+  objc2_dispatch_semaphore_wait_ffi(self.0, ns) == 0L
 }

@@ -193,7 +193,7 @@ test "emit: doc lines sit right before the documented items" {
   let mbt = emit(ir, "doc.generated.m").unwrap().mbt
   assert_true(
     mbt.contains(
-      "/// A documented widget.\n///\n/// Widgets hold things.\npub struct DocWidget {",
+      "/// A documented widget.\n///\n/// Widgets hold things.\npub struct DocWidget(Object)",
     ),
   )
   assert_true(

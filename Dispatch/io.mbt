@@ -29,9 +29,7 @@ fn DispatchIOType::code(self : DispatchIOType) -> Int {
 
 ///|
 /// Dispatch I/O channel (`dispatch_io_t`).
-pub struct DispatchIO {
-  priv obj : @Objc2Runtime.Object
-}
+pub struct DispatchIO(@Objc2Runtime.Object)
 
 ///|
 #borrow(queue, cleanup)
@@ -114,12 +112,12 @@ extern "C" fn objc2_dispatch_write_ffi(
 
 ///|
 pub impl @Objc2Runtime.ObjCObject for DispatchIO with as_object(self) {
-  self.obj
+  self.0
 }
 
 ///|
 pub impl @Objc2Runtime.ObjCObject for DispatchIO with from_object(obj) {
-  { obj, }
+  DispatchIO(obj)
 }
 
 ///|
@@ -132,11 +130,12 @@ pub extend DispatchIO with @Objc2Runtime.ObjCObject::{
   as_object,
   from_object,
   static_class,
+  tap,
 }
 
 ///|
 pub impl Eq for DispatchIO with equal(self, other) {
-  @Objc2Runtime.object_is_equal(self.obj, other.obj)
+  @Objc2Runtime.object_is_equal(self.0, other.0)
 }
 
 ///|
@@ -144,7 +143,7 @@ pub extend DispatchIO with Eq::{ equal, not_equal }
 
 ///|
 pub impl Hash for DispatchIO with hash_combine(self, hasher) {
-  hasher.combine_int(@Objc2Runtime.object_hash(self.obj))
+  hasher.combine_int(@Objc2Runtime.object_hash(self.0))
 }
 
 ///|
@@ -152,7 +151,7 @@ pub extend DispatchIO with Hash::{ hash_combine, hash }
 
 ///|
 pub impl Show for DispatchIO with output(self, logger) {
-  logger.write_string(@Objc2Runtime.object_description_string(self.obj))
+  logger.write_string(@Objc2Runtime.object_description_string(self.0))
 }
 
 ///|
@@ -161,7 +160,7 @@ pub extend DispatchIO with Show::{ output, to_string }
 ///|
 /// Adopt a `dispatch_io_t`; `None` for NULL.
 pub fn DispatchIO::adopt(p : @Objc2Runtime.NullableObject) -> DispatchIO? {
-  @Objc2Runtime.adopt_object(p).map(fn(obj) { { obj, } })
+  @Objc2Runtime.adopt_object(p).map(fn(obj) { DispatchIO(obj) })
 }
 
 ///|
@@ -255,7 +254,7 @@ pub fn DispatchIO::read(
   handler : (Bool, DispatchData?, Int) -> Unit,
 ) -> Unit {
   objc2_dispatch_io_read_ffi(
-    self.obj,
+    self.0,
     offset,
     length,
     queue.as_object(),
@@ -274,7 +273,7 @@ pub fn DispatchIO::write(
   handler : (Bool, DispatchData?, Int) -> Unit,
 ) -> Unit {
   objc2_dispatch_io_write_ffi(
-    self.obj,
+    self.0,
     offset,
     data.as_object(),
     queue.as_object(),
@@ -287,26 +286,26 @@ pub fn DispatchIO::write(
 /// (`DISPATCH_IO_STOP`) cancels pending operations (their handlers get
 /// `ECANCELED`); otherwise they finish first.
 pub fn DispatchIO::close(self : DispatchIO, stop? : Bool = false) -> Unit {
-  objc2_dispatch_io_close_ffi(self.obj, if stop { 1 } else { 0 })
+  objc2_dispatch_io_close_ffi(self.0, if stop { 1 } else { 0 })
 }
 
 ///|
 /// Deliver read data in chunks of at most `bytes` (`dispatch_io_set_high_water`).
 pub fn DispatchIO::set_high_water(self : DispatchIO, bytes : Int64) -> Unit {
-  objc2_dispatch_io_set_water_ffi(self.obj, 1, bytes)
+  objc2_dispatch_io_set_water_ffi(self.0, 1, bytes)
 }
 
 ///|
 /// Deliver read data in chunks of at least `bytes` (`dispatch_io_set_low_water`).
 pub fn DispatchIO::set_low_water(self : DispatchIO, bytes : Int64) -> Unit {
-  objc2_dispatch_io_set_water_ffi(self.obj, 0, bytes)
+  objc2_dispatch_io_set_water_ffi(self.0, 0, bytes)
 }
 
 ///|
 /// The channel's file descriptor (`dispatch_io_get_descriptor`); `-1`
 /// before a `with_path` channel has opened its file or after it closed.
 pub fn DispatchIO::descriptor(self : DispatchIO) -> Int {
-  objc2_dispatch_io_get_descriptor_ffi(self.obj)
+  objc2_dispatch_io_get_descriptor_ffi(self.0)
 }
 
 ///|

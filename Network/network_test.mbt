@@ -420,3 +420,135 @@ test "typed NWListener / NWConnection: send and receive with main-queue callback
   listener.cancel()
   @Objc2Runtime.pump_main_run_loop_ms(20)
 }
+
+///|
+test "NWAsyncListener and NWAsyncConnection cancellation resets started state and cancels operations" {
+  @Objc2Runtime.run_async(() => {
+    // Cancelling NWAsyncListener::start_async resets `started` and cancels the listener
+    let cancelled_listener = need(
+      @Network.NWAsyncListener::tcp_loopback(),
+      "NWAsyncListener::tcp_loopback",
+    )
+    let race_l = @Objc2Runtime.any_async([
+      () => {
+        ignore(cancelled_listener.start_async())
+        "started"
+      },
+      () => "cancelled",
+    ])
+    assert_eq(race_l, "cancelled")
+    assert_true(cancelled_listener.start_async() is Err(_))
+    assert_true(cancelled_listener.accept_async() is None)
+
+    // Cancelling NWAsyncConnection::start_async resets `started` and cancels the connection
+    let listener = need(
+      @Network.NWAsyncListener::tcp_loopback(),
+      "NWAsyncListener::tcp_loopback",
+    )
+    defer listener.cancel()
+    let port = match listener.start_async() {
+      Ok(p) => p
+      Err(code) => abort("listener start failed: \{code}")
+    }
+
+    let cancelled_conn = need(
+      @Network.NWAsyncConnection::connect_tcp("127.0.0.1", port),
+      "connect_tcp",
+    )
+    let race_c = @Objc2Runtime.any_async([
+      () => {
+        ignore(cancelled_conn.start_async())
+        "started"
+      },
+      () => "cancelled",
+    ])
+    assert_eq(race_c, "cancelled")
+    assert_true(cancelled_conn.start_async() is Err(_))
+
+    // Cancelling accept_async mid-wait cancels the listener so subsequent accept returns None
+    let idle_listener = need(
+      @Network.NWAsyncListener::tcp_loopback(),
+      "idle listener",
+    )
+    assert_true(idle_listener.start_async() is Ok(_))
+    let accept_timed_out = @Objc2Runtime.with_timeout_ms(20, () => {
+      idle_listener.accept_async()
+    })
+    assert_true(accept_timed_out is None)
+    assert_true(idle_listener.accept_async() is None)
+
+    // Cancelling receive_async mid-wait cancels the connection cleanly
+    let client = need(
+      @Network.NWAsyncConnection::connect_tcp("127.0.0.1", port),
+      "client connect_tcp",
+    )
+    assert_eq(client.start_async(), Ok(()))
+    let server_conn = need(listener.accept_async(), "server accept_async")
+    defer server_conn.cancel()
+    assert_eq(server_conn.start_async(), Ok(()))
+    let recv_timed_out = @Objc2Runtime.with_timeout_ms(20, () => {
+      client.receive_async(min_len=1, max_len=64)
+    })
+    assert_true(recv_timed_out is None)
+    // Underlying nw_connection was cancelled by errdefer, so a new receive errors rather than hanging
+    assert_true(client.receive_async(min_len=1, max_len=64) is Err(_))
+  })
+}
+
+///|
+test "NWConnectionStream implements @io.BinaryReader and @io.BinaryWriter over TCP loopback" {
+  @Objc2Runtime.run_async(() => {
+    let listener = need(
+      @Network.NWAsyncListener::tcp_loopback(),
+      "NWAsyncListener::tcp_loopback",
+    )
+    defer listener.cancel()
+
+    let port = match listener.start_async() {
+      Ok(p) => p
+      Err(code) => abort("listener start_async failed: \{code}")
+    }
+
+    let results = need(
+      @Objc2Runtime.with_timeout_ms(5000, () => {
+        let tasks : Array[async () -> Bytes] = [
+          () => {
+            let server_conn = need(
+              listener.accept_async(),
+              "server accept_async",
+            )
+            defer server_conn.cancel()
+            assert_eq(server_conn.start_async(), Ok(()))
+            let stream = server_conn.stream()
+            let line = need(stream.read_until(b"\n"), "server read_until")
+            let body = stream.read_exactly(6)
+            stream.write(concat_bytes(line, concat_bytes(b":", body)))
+            assert_eq(server_conn.send_async(b"", is_complete=true), Ok(()))
+            concat_bytes(line, body)
+          },
+          () => {
+            let client = need(
+              @Network.NWAsyncConnection::connect_tcp("127.0.0.1", port),
+              "connect_tcp",
+            )
+            defer client.cancel()
+            assert_eq(client.start_async(), Ok(()))
+            let stream = client.stream()
+            stream.write(b"hello\nworld!")
+            let header = need(
+              stream.read_until(b":", include_delimiter=true),
+              "client read_until",
+            )
+            let rest = stream.read_exactly(6)
+            assert_eq(stream.read(), None)
+            concat_bytes(header, rest)
+          },
+        ]
+        @Objc2Runtime.all_async(tasks[:])
+      }),
+      "NWConnectionStream TCP loopback timed out",
+    )
+    assert_eq(results[0], b"helloworld!")
+    assert_eq(results[1], b"hello:world!")
+  })
+}

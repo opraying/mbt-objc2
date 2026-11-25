@@ -396,6 +396,8 @@ int32_t objc2_object_is_kind_of(void *a, void *cls);
 /* Zero-transcode UTF-16 MoonBit `String` (`uint16_t *`) ↔ `NSString` / `CFString`. */
 void *objc2_nsstring_from_mbt_string(void *s);
 void *objc2_nsstring_to_mbt_string(void *obj);
+void *objc2_nsstring_copy_utf16(void *ns);
+void objc2_release_obj(void *obj);
 void *objc2_cfstring_from_mbt_string(void *s);
 void *objc2_cfstring_to_mbt_string(void *cf);
 

@@ -167,3 +167,51 @@ test "rewrite_nsstring_returns: bridges NSString returns to String unless skippe
   inspect(out.contains("pub fn NSURL::path(self : NSURL) -> String? {"), content="true")
   inspect(out.contains("pub fn NSData::fast_str(self : NSData) -> @Foundation.NSString {"), content="true")
 }
+
+///|
+test "rewrite_nsstring_returns: 0-arg NSString getters use msg_send_str fast path" {
+  let src =
+    #|pub fn NSObject::description(self : NSObject) -> NSString? {
+    #|  match @Objc2Runtime.msg_send_id_object(self.as_object(), @Objc2Runtime.sel_register(b"description"), @Objc2Runtime.Other) {
+    #|    None => None
+    #|    Some(o) => Some(NSString::from_object(o))
+    #|  }
+    #|}
+    #|pub fn NSNumber::string_value(self : NSNumber) -> NSString {
+    #|  NSString::from_object(@Objc2Runtime.nonnull_result(@Objc2Runtime.msg_send_id_object(self.as_object(), @Objc2Runtime.sel_register(b"stringValue"), @Objc2Runtime.Other), "NSNumber::stringValue"))
+    #|}
+    #|pub fn NSView::accessibility_label(self : NSView) -> @Foundation.NSString? raise @Objc2Runtime.CocoaError {
+    #|  @Objc2Runtime.require_os("NSView::accessibilityLabel", 101500, 0, 0, 0, 0, 0)
+    #|  match @Objc2Runtime.msg_send_id_object(self.as_object(), @Objc2Runtime.sel_register(b"accessibilityLabel"), @Objc2Runtime.Other) {
+    #|    None => None
+    #|    Some(o) => Some(@Foundation.NSString::from_object(o))
+    #|  }
+    #|}
+    #|pub fn NSString::string_by_appending(self : NSString, s : NSString) -> NSString {
+    #|  NSString::from_object(@Objc2Runtime.nonnull_result(@Objc2Runtime.msg_send_id_id(self.as_object(), @Objc2Runtime.sel_register(b"stringByAppendingString:"), s.as_object(), @Objc2Runtime.Other), "NSString::stringByAppendingString:"))
+    #|}
+  let cfg = parse_config("").unwrap()
+  let out = rewrite_nsstring_returns(src, cfg)
+  inspect(
+    out.contains(
+      "pub fn NSObject::description(self : NSObject) -> String? {\n  @Objc2Runtime.msg_send_str(self.as_object(), @Objc2Runtime.sel_register(b\"description\"), @Objc2Runtime.Other)\n}",
+    ),
+    content="true",
+  )
+  inspect(
+    out.contains(
+      "pub fn NSNumber::string_value(self : NSNumber) -> String {\n  @Objc2Runtime.msg_send_str_nonnull(self.as_object(), @Objc2Runtime.sel_register(b\"stringValue\"), @Objc2Runtime.Other, \"NSNumber::stringValue\")\n}",
+    ),
+    content="true",
+  )
+  inspect(
+    out.contains(
+      "pub fn NSView::accessibility_label(self : NSView) -> String? raise @Objc2Runtime.CocoaError {\n  @Objc2Runtime.require_os(\"NSView::accessibilityLabel\", 101500, 0, 0, 0, 0, 0)\n  @Objc2Runtime.msg_send_str(self.as_object(), @Objc2Runtime.sel_register(b\"accessibilityLabel\"), @Objc2Runtime.Other)\n}",
+    ),
+    content="true",
+  )
+  inspect(
+    out.contains("pub fn NSString::string_by_appending(self : NSString, s : NSString) -> String {\n  @Objc2Runtime.nsstring_to_string("),
+    content="true",
+  )
+}

@@ -159,3 +159,11 @@ pub fn UIView::fill_superview(self : UIView) -> Unit {
     None => ()
   }
 }
+
+///|
+/// Add any `&IsUIView` (e.g. `UILabel`, `UITextField`, `UIView`) as a subview
+/// of `self`. No-op when UIKit is unavailable.
+pub fn UIView::add_view(self : UIView, subview : &IsUIView) -> Unit {
+  guard is_uikit_available() else { return () }
+  self.add_subview(subview.as_uiview())
+}

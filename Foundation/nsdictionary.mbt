@@ -153,16 +153,14 @@ pub fn[K : @Objc2Runtime.ObjCObject, V : @Objc2Runtime.ObjCObject] NSMutableDict
 ///|
 /// Statically-typed wrapper around `NSDictionary` with keys of type `K` and values of type `V`.
 #warnings("-unused_type_variable")
-pub struct NSDictionaryOf[K, V] {
-  priv raw : NSDictionary
-}
+pub struct NSDictionaryOf[K, V](NSDictionary)
 
 ///|
 /// Typed view of `dict`. No copy and no entry check: the caller asserts every key is a `K` and every value a `V`.
 pub fn[K, V] NSDictionaryOf::from_nsdictionary(
   dict : NSDictionary,
 ) -> NSDictionaryOf[K, V] {
-  { raw: dict }
+  NSDictionaryOf(dict)
 }
 
 ///|
@@ -170,21 +168,21 @@ pub fn[K, V] NSDictionaryOf::from_nsdictionary(
 pub fn[K, V] NSDictionaryOf::as_nsdictionary(
   self : NSDictionaryOf[K, V],
 ) -> NSDictionary {
-  self.raw
+  self.0
 }
 
 ///|
 pub impl[K, V] @Objc2Runtime.ObjCObject for NSDictionaryOf[K, V] with as_object(
   self,
 ) {
-  self.raw.as_object()
+  self.0.as_object()
 }
 
 ///|
 pub impl[K, V] @Objc2Runtime.ObjCObject for NSDictionaryOf[K, V] with from_object(
   raw,
 ) {
-  { raw: NSDictionary::from_object(raw) }
+  NSDictionaryOf(NSDictionary::from_object(raw))
 }
 
 ///|
@@ -197,11 +195,12 @@ pub extend NSDictionaryOf with @Objc2Runtime.ObjCObject::{
   as_object,
   from_object,
   static_class,
+  tap,
 }
 
 ///|
 pub impl[K, V] Eq for NSDictionaryOf[K, V] with equal(self, other) {
-  self.raw == other.raw
+  self.0 == other.0
 }
 
 ///|
@@ -209,7 +208,7 @@ pub extend NSDictionaryOf with Eq::{equal, not_equal}
 
 ///|
 pub impl[K, V] Hash for NSDictionaryOf[K, V] with hash_combine(self, hasher) {
-  self.raw.hash_combine(hasher)
+  self.0.hash_combine(hasher)
 }
 
 ///|
@@ -217,7 +216,7 @@ pub extend NSDictionaryOf with Hash::{hash_combine, hash}
 
 ///|
 pub impl[K, V] Show for NSDictionaryOf[K, V] with output(self, logger) {
-  self.raw.output(logger)
+  self.0.output(logger)
 }
 
 ///|
@@ -226,7 +225,7 @@ pub extend NSDictionaryOf with Show::{output, to_string}
 ///|
 /// Create an empty `NSDictionaryOf[K, V]`.
 pub fn[K, V] NSDictionaryOf::empty() -> NSDictionaryOf[K, V] {
-  { raw: NSDictionary::dictionary() }
+  NSDictionaryOf(NSDictionary::dictionary())
 }
 
 ///|
@@ -234,19 +233,19 @@ pub fn[K, V] NSDictionaryOf::empty() -> NSDictionaryOf[K, V] {
 pub fn[K : @Objc2Runtime.ObjCObject, V : @Objc2Runtime.ObjCObject] NSDictionaryOf::from_pairs(
   pairs : ArrayView[(K, V)],
 ) -> NSDictionaryOf[K, V] {
-  { raw: NSDictionary::of_pairs(pairs) }
+  NSDictionaryOf(NSDictionary::of_pairs(pairs))
 }
 
 ///|
 /// Number of key-value entries in the dictionary.
 pub fn[K, V] NSDictionaryOf::len(self : NSDictionaryOf[K, V]) -> Int {
-  self.raw.len().to_int()
+  self.0.len().to_int()
 }
 
 ///|
 /// True when the dictionary has no entries.
 pub fn[K, V] NSDictionaryOf::is_empty(self : NSDictionaryOf[K, V]) -> Bool {
-  self.raw.is_empty()
+  self.0.is_empty()
 }
 
 ///|
@@ -256,7 +255,7 @@ pub fn[K : @Objc2Runtime.ObjCObject, V : @Objc2Runtime.ObjCObject] NSDictionaryO
   self : NSDictionaryOf[K, V],
   key : K,
 ) -> V? {
-  match self.raw.object_for_key(NSObject::from_object(key.as_object())) {
+  match self.0.object_for_key(NSObject::from_object(key.as_object())) {
     None => None
     Some(obj) => Some(V::from_object(obj.as_object()))
   }
@@ -268,7 +267,7 @@ pub fn[K : @Objc2Runtime.ObjCObject, V] NSDictionaryOf::contains_key(
   self : NSDictionaryOf[K, V],
   key : K,
 ) -> Bool {
-  self.raw.object_for_key(NSObject::from_object(key.as_object())) is Some(_)
+  self.0.object_for_key(NSObject::from_object(key.as_object())) is Some(_)
 }
 
 ///|
@@ -276,7 +275,7 @@ pub fn[K : @Objc2Runtime.ObjCObject, V] NSDictionaryOf::contains_key(
 pub fn[K : @Objc2Runtime.ObjCObject, V] NSDictionaryOf::keys(
   self : NSDictionaryOf[K, V],
 ) -> Array[K] {
-  NSArrayOf::from_nsarray(self.raw.all_keys().as_nsarray()).to_array()
+  NSArrayOf::from_nsarray(self.0.all_keys().as_nsarray()).to_array()
 }
 
 ///|
@@ -284,7 +283,7 @@ pub fn[K : @Objc2Runtime.ObjCObject, V] NSDictionaryOf::keys(
 pub fn[K, V : @Objc2Runtime.ObjCObject] NSDictionaryOf::values(
   self : NSDictionaryOf[K, V],
 ) -> Array[V] {
-  NSArrayOf::from_nsarray(self.raw.all_values().as_nsarray()).to_array()
+  NSArrayOf::from_nsarray(self.0.all_values().as_nsarray()).to_array()
 }
 
 ///|
@@ -305,16 +304,14 @@ pub fn[K : @Objc2Runtime.ObjCObject, V : @Objc2Runtime.ObjCObject] NSDictionaryO
 ///|
 /// Statically-typed wrapper around `NSMutableDictionary` with keys `K` and values `V`.
 #warnings("-unused_type_variable")
-pub struct NSMutableDictionaryOf[K, V] {
-  priv raw : NSMutableDictionary
-}
+pub struct NSMutableDictionaryOf[K, V](NSMutableDictionary)
 
 ///|
 /// Typed view of `dict`. No copy and no entry check: the caller asserts every key is a `K` and every value a `V`.
 pub fn[K, V] NSMutableDictionaryOf::from_nsmutabledictionary(
   dict : NSMutableDictionary,
 ) -> NSMutableDictionaryOf[K, V] {
-  { raw: dict }
+  NSMutableDictionaryOf(dict)
 }
 
 ///|
@@ -322,7 +319,7 @@ pub fn[K, V] NSMutableDictionaryOf::from_nsmutabledictionary(
 pub fn[K, V] NSMutableDictionaryOf::as_nsmutabledictionary(
   self : NSMutableDictionaryOf[K, V],
 ) -> NSMutableDictionary {
-  self.raw
+  self.0
 }
 
 ///|
@@ -330,7 +327,7 @@ pub fn[K, V] NSMutableDictionaryOf::as_nsmutabledictionary(
 pub fn[K, V] NSMutableDictionaryOf::as_nsdictionary(
   self : NSMutableDictionaryOf[K, V],
 ) -> NSDictionary {
-  self.raw.as_nsdictionary()
+  self.0.as_nsdictionary()
 }
 
 ///|
@@ -338,21 +335,21 @@ pub fn[K, V] NSMutableDictionaryOf::as_nsdictionary(
 pub fn[K, V] NSMutableDictionaryOf::as_nsdictionary_of(
   self : NSMutableDictionaryOf[K, V],
 ) -> NSDictionaryOf[K, V] {
-  { raw: self.raw.as_nsdictionary() }
+  NSDictionaryOf(self.0.as_nsdictionary())
 }
 
 ///|
 pub impl[K, V] @Objc2Runtime.ObjCObject for NSMutableDictionaryOf[K, V] with as_object(
   self,
 ) {
-  self.raw.as_object()
+  self.0.as_object()
 }
 
 ///|
 pub impl[K, V] @Objc2Runtime.ObjCObject for NSMutableDictionaryOf[K, V] with from_object(
   raw,
 ) {
-  { raw: NSMutableDictionary::from_object(raw) }
+  NSMutableDictionaryOf(NSMutableDictionary::from_object(raw))
 }
 
 ///|
@@ -365,11 +362,12 @@ pub extend NSMutableDictionaryOf with @Objc2Runtime.ObjCObject::{
   as_object,
   from_object,
   static_class,
+  tap,
 }
 
 ///|
 pub impl[K, V] Eq for NSMutableDictionaryOf[K, V] with equal(self, other) {
-  self.raw == other.raw
+  self.0 == other.0
 }
 
 ///|
@@ -380,7 +378,7 @@ pub impl[K, V] Hash for NSMutableDictionaryOf[K, V] with hash_combine(
   self,
   hasher,
 ) {
-  self.raw.hash_combine(hasher)
+  self.0.hash_combine(hasher)
 }
 
 ///|
@@ -388,7 +386,7 @@ pub extend NSMutableDictionaryOf with Hash::{hash_combine, hash}
 
 ///|
 pub impl[K, V] Show for NSMutableDictionaryOf[K, V] with output(self, logger) {
-  self.raw.output(logger)
+  self.0.output(logger)
 }
 
 ///|
@@ -397,7 +395,7 @@ pub extend NSMutableDictionaryOf with Show::{output, to_string}
 ///|
 /// Create a new empty `NSMutableDictionaryOf[K, V]`.
 pub fn[K, V] NSMutableDictionaryOf::new() -> NSMutableDictionaryOf[K, V] {
-  { raw: NSMutableDictionary::dictionary() }
+  NSMutableDictionaryOf(NSMutableDictionary::dictionary())
 }
 
 ///|
@@ -418,7 +416,7 @@ pub fn[K : @Objc2Runtime.ObjCObject, V : @Objc2Runtime.ObjCObject] NSMutableDict
 pub fn[K, V] NSMutableDictionaryOf::len(
   self : NSMutableDictionaryOf[K, V],
 ) -> Int {
-  self.raw.as_nsdictionary().len().to_int()
+  self.0.as_nsdictionary().len().to_int()
 }
 
 ///|
@@ -426,7 +424,7 @@ pub fn[K, V] NSMutableDictionaryOf::len(
 pub fn[K, V] NSMutableDictionaryOf::is_empty(
   self : NSMutableDictionaryOf[K, V],
 ) -> Bool {
-  self.raw.as_nsdictionary().is_empty()
+  self.0.as_nsdictionary().is_empty()
 }
 
 ///|
@@ -447,7 +445,7 @@ pub fn[K : @Objc2Runtime.ObjCObject, V : @Objc2Runtime.ObjCObject] NSMutableDict
   key : K,
   value : V,
 ) -> Unit {
-  self.raw.set_object_for_key(
+  self.0.set_object_for_key(
     NSObject::from_object(value.as_object()),
     NSObject::from_object(key.as_object()),
   )
@@ -459,7 +457,7 @@ pub fn[K : @Objc2Runtime.ObjCObject, V] NSMutableDictionaryOf::remove(
   self : NSMutableDictionaryOf[K, V],
   key : K,
 ) -> Unit {
-  self.raw.remove_object_for_key(NSObject::from_object(key.as_object()))
+  self.0.remove_object_for_key(NSObject::from_object(key.as_object()))
 }
 
 ///|
@@ -467,7 +465,7 @@ pub fn[K : @Objc2Runtime.ObjCObject, V] NSMutableDictionaryOf::remove(
 pub fn[K, V] NSMutableDictionaryOf::clear(
   self : NSMutableDictionaryOf[K, V],
 ) -> Unit {
-  self.raw.remove_all_objects()
+  self.0.remove_all_objects()
 }
 
 ///|
@@ -526,7 +524,7 @@ pub fn[K, V : @Objc2Runtime.ObjCObject] NSMutableDictionaryOf::values(
 pub fn[K : @Objc2Runtime.ObjCObject, V] NSDictionaryOf::keys_iter(
   self : NSDictionaryOf[K, V],
 ) -> Iter[K] {
-  @Objc2Runtime.fast_enumerate(self.raw.as_object()).map(K::from_object)
+  @Objc2Runtime.fast_enumerate(self.0.as_object()).map(K::from_object)
 }
 
 ///|
@@ -534,7 +532,7 @@ pub fn[K : @Objc2Runtime.ObjCObject, V] NSDictionaryOf::keys_iter(
 pub fn[K, V : @Objc2Runtime.ObjCObject] NSDictionaryOf::values_iter(
   self : NSDictionaryOf[K, V],
 ) -> Iter[V] {
-        @Objc2Runtime.fast_enumerate(self.raw.object_enumerator().as_object()).map(V::from_object)
+        @Objc2Runtime.fast_enumerate(self.0.object_enumerator().as_object()).map(V::from_object)
 }
 
 ///|
@@ -557,7 +555,7 @@ pub fn[K : @Objc2Runtime.ObjCObject, V : @Objc2Runtime.ObjCObject] NSDictionaryO
 ///|
 /// `-count` (Apple name; `len` is the MoonBit one).
 pub fn[K, V] NSDictionaryOf::count(self : NSDictionaryOf[K, V]) -> UInt64 {
-  self.raw.count()
+  self.0.count()
 }
 
 ///|
@@ -575,7 +573,7 @@ pub fn[K, V : @Objc2Runtime.ObjCObject] NSDictionaryOf::get_str(
   self : NSDictionaryOf[K, V],
   key : String,
 ) -> V? {
-  match self.raw.object_for_key(NSObject::from_object(NSString::of(key).as_object())) {
+  match self.0.object_for_key(NSObject::from_object(NSString::of(key).as_object())) {
     None => None
     Some(obj) => Some(V::from_object(obj.as_object()))
   }
@@ -587,5 +585,5 @@ pub fn[K, V, K2 : @Objc2Runtime.ObjCObject, U : @Objc2Runtime.ObjCObject] NSDict
   self : NSDictionaryOf[K, V],
   key : K2,
 ) -> U? {
-  self.raw.get_as(key)
+  self.0.get_as(key)
 }

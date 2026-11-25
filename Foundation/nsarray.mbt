@@ -181,30 +181,28 @@ pub fn[T : @Objc2Runtime.ObjCObject] NSMutableArray::push_obj(
 /// `@Objc2Runtime.ObjCObject`, so `NSArrayOf[T]` works with `NSString`,
 /// `NSNumber`, `NSURL`, `NSView`, or any class across all frameworks.
 #warnings("-unused_type_variable")
-pub struct NSArrayOf[T] {
-  priv raw : NSArray
-}
+pub struct NSArrayOf[T](NSArray)
 
 ///|
 /// Typed view of `arr`. No copy and no element check: the caller asserts every element is a `T`.
 pub fn[T] NSArrayOf::from_nsarray(arr : NSArray) -> NSArrayOf[T] {
-  { raw: arr }
+  NSArrayOf(arr)
 }
 
 ///|
 /// The untyped `NSArray` behind this view (no copy).
 pub fn[T] NSArrayOf::as_nsarray(self : NSArrayOf[T]) -> NSArray {
-  self.raw
+  self.0
 }
 
 ///|
 pub impl[T] @Objc2Runtime.ObjCObject for NSArrayOf[T] with as_object(self) {
-  self.raw.as_object()
+  self.0.as_object()
 }
 
 ///|
 pub impl[T] @Objc2Runtime.ObjCObject for NSArrayOf[T] with from_object(raw) {
-  { raw: NSArray::from_object(raw) }
+  NSArrayOf(NSArray::from_object(raw))
 }
 
 ///|
@@ -217,11 +215,12 @@ pub extend NSArrayOf with @Objc2Runtime.ObjCObject::{
   as_object,
   from_object,
   static_class,
+  tap,
 }
 
 ///|
 pub impl[T] Eq for NSArrayOf[T] with equal(self, other) {
-  self.raw == other.raw
+  self.0 == other.0
 }
 
 ///|
@@ -229,7 +228,7 @@ pub extend NSArrayOf with Eq::{equal, not_equal}
 
 ///|
 pub impl[T] Hash for NSArrayOf[T] with hash_combine(self, hasher) {
-  self.raw.hash_combine(hasher)
+  self.0.hash_combine(hasher)
 }
 
 ///|
@@ -237,7 +236,7 @@ pub extend NSArrayOf with Hash::{hash_combine, hash}
 
 ///|
 pub impl[T] Show for NSArrayOf[T] with output(self, logger) {
-  self.raw.output(logger)
+  self.0.output(logger)
 }
 
 ///|
@@ -246,7 +245,7 @@ pub extend NSArrayOf with Show::{output, to_string}
 ///|
 /// Create an empty `NSArrayOf[T]`.
 pub fn[T] NSArrayOf::empty() -> NSArrayOf[T] {
-  { raw: NSArray::array() }
+  NSArrayOf(NSArray::array())
 }
 
 ///|
@@ -254,19 +253,19 @@ pub fn[T] NSArrayOf::empty() -> NSArrayOf[T] {
 pub fn[T : @Objc2Runtime.ObjCObject] NSArrayOf::from_array(
   items : ArrayView[T],
 ) -> NSArrayOf[T] {
-  { raw: NSArray::of(items) }
+  NSArrayOf(NSArray::of(items))
 }
 
 ///|
 /// Number of elements in the array.
 pub fn[T] NSArrayOf::len(self : NSArrayOf[T]) -> Int {
-  self.raw.len().to_int()
+  self.0.len().to_int()
 }
 
 ///|
 /// True when the array has no elements.
 pub fn[T] NSArrayOf::is_empty(self : NSArrayOf[T]) -> Bool {
-  self.raw.is_empty()
+  self.0.is_empty()
 }
 
 ///|
@@ -276,7 +275,7 @@ pub fn[T : @Objc2Runtime.ObjCObject] NSArrayOf::get(
   self : NSArrayOf[T],
   index : Int,
 ) -> T? {
-  match self.raw.get(index.to_int64()) {
+  match self.0.get(index.to_int64()) {
     None => None
     Some(obj) => Some(T::from_object(obj.as_object()))
   }
@@ -287,7 +286,7 @@ pub fn[T : @Objc2Runtime.ObjCObject] NSArrayOf::get(
 pub fn[T : @Objc2Runtime.ObjCObject] NSArrayOf::first(
   self : NSArrayOf[T],
 ) -> T? {
-  match self.raw.first_object() {
+  match self.0.first_object() {
     None => None
     Some(obj) => Some(T::from_object(obj.as_object()))
   }
@@ -298,7 +297,7 @@ pub fn[T : @Objc2Runtime.ObjCObject] NSArrayOf::first(
 pub fn[T : @Objc2Runtime.ObjCObject] NSArrayOf::last(
   self : NSArrayOf[T],
 ) -> T? {
-  match self.raw.last_object() {
+  match self.0.last_object() {
     None => None
     Some(obj) => Some(T::from_object(obj.as_object()))
   }
@@ -310,7 +309,7 @@ pub fn[T : @Objc2Runtime.ObjCObject] NSArrayOf::contains(
   self : NSArrayOf[T],
   item : T,
 ) -> Bool {
-  self.raw.contains_object(NSObject::from_object(item.as_object()))
+  self.0.contains_object(NSObject::from_object(item.as_object()))
 }
 
 ///|
@@ -350,22 +349,20 @@ pub fn[T : @Objc2Runtime.ObjCObject] NSArrayOf::each(
 pub fn[T : @Objc2Runtime.ObjCObject] NSArrayOf::iter(
   self : NSArrayOf[T],
 ) -> Iter[T] {
-  @Objc2Runtime.fast_enumerate(self.raw.as_object()).map(T::from_object)
+  @Objc2Runtime.fast_enumerate(self.0.as_object()).map(T::from_object)
 }
 
 ///|
 /// Statically-typed wrapper around `NSMutableArray` whose elements are of type `T`.
 #warnings("-unused_type_variable")
-pub struct NSMutableArrayOf[T] {
-  priv raw : NSMutableArray
-}
+pub struct NSMutableArrayOf[T](NSMutableArray)
 
 ///|
 /// Typed view of `arr`. No copy and no element check: the caller asserts every element is a `T`.
 pub fn[T] NSMutableArrayOf::from_nsmutablearray(
   arr : NSMutableArray,
 ) -> NSMutableArrayOf[T] {
-  { raw: arr }
+  NSMutableArrayOf(arr)
 }
 
 ///|
@@ -373,13 +370,13 @@ pub fn[T] NSMutableArrayOf::from_nsmutablearray(
 pub fn[T] NSMutableArrayOf::as_nsmutablearray(
   self : NSMutableArrayOf[T],
 ) -> NSMutableArray {
-  self.raw
+  self.0
 }
 
 ///|
 /// Untyped immutable view (`NSArray`).
 pub fn[T] NSMutableArrayOf::as_nsarray(self : NSMutableArrayOf[T]) -> NSArray {
-  self.raw.as_nsarray()
+  self.0.as_nsarray()
 }
 
 ///|
@@ -387,21 +384,21 @@ pub fn[T] NSMutableArrayOf::as_nsarray(self : NSMutableArrayOf[T]) -> NSArray {
 pub fn[T] NSMutableArrayOf::as_nsarray_of(
   self : NSMutableArrayOf[T],
 ) -> NSArrayOf[T] {
-  { raw: self.raw.as_nsarray() }
+  NSArrayOf(self.0.as_nsarray())
 }
 
 ///|
 pub impl[T] @Objc2Runtime.ObjCObject for NSMutableArrayOf[T] with as_object(
   self,
 ) {
-  self.raw.as_object()
+  self.0.as_object()
 }
 
 ///|
 pub impl[T] @Objc2Runtime.ObjCObject for NSMutableArrayOf[T] with from_object(
   raw,
 ) {
-  { raw: NSMutableArray::from_object(raw) }
+  NSMutableArrayOf(NSMutableArray::from_object(raw))
 }
 
 ///|
@@ -414,11 +411,12 @@ pub extend NSMutableArrayOf with @Objc2Runtime.ObjCObject::{
   as_object,
   from_object,
   static_class,
+  tap,
 }
 
 ///|
 pub impl[T] Eq for NSMutableArrayOf[T] with equal(self, other) {
-  self.raw == other.raw
+  self.0 == other.0
 }
 
 ///|
@@ -426,7 +424,7 @@ pub extend NSMutableArrayOf with Eq::{equal, not_equal}
 
 ///|
 pub impl[T] Hash for NSMutableArrayOf[T] with hash_combine(self, hasher) {
-  self.raw.hash_combine(hasher)
+  self.0.hash_combine(hasher)
 }
 
 ///|
@@ -434,7 +432,7 @@ pub extend NSMutableArrayOf with Hash::{hash_combine, hash}
 
 ///|
 pub impl[T] Show for NSMutableArrayOf[T] with output(self, logger) {
-  self.raw.output(logger)
+  self.0.output(logger)
 }
 
 ///|
@@ -443,7 +441,7 @@ pub extend NSMutableArrayOf with Show::{output, to_string}
 ///|
 /// Create a new empty `NSMutableArrayOf[T]`.
 pub fn[T] NSMutableArrayOf::new() -> NSMutableArrayOf[T] {
-  { raw: NSMutableArray::array() }
+  NSMutableArrayOf(NSMutableArray::array())
 }
 
 ///|
@@ -451,19 +449,19 @@ pub fn[T] NSMutableArrayOf::new() -> NSMutableArrayOf[T] {
 pub fn[T : @Objc2Runtime.ObjCObject] NSMutableArrayOf::from_array(
   items : ArrayView[T],
 ) -> NSMutableArrayOf[T] {
-  { raw: NSMutableArray::of(items) }
+  NSMutableArrayOf(NSMutableArray::of(items))
 }
 
 ///|
 /// Number of elements (`count`).
 pub fn[T] NSMutableArrayOf::len(self : NSMutableArrayOf[T]) -> Int {
-  self.raw.as_nsarray().len().to_int()
+  self.0.as_nsarray().len().to_int()
 }
 
 ///|
 /// `true` when the array has no elements.
 pub fn[T] NSMutableArrayOf::is_empty(self : NSMutableArrayOf[T]) -> Bool {
-  self.raw.as_nsarray().is_empty()
+  self.0.as_nsarray().is_empty()
 }
 
 ///|
@@ -484,7 +482,7 @@ pub fn[T : @Objc2Runtime.ObjCObject] NSMutableArrayOf::set(
   index : Int,
   value : T,
 ) -> Unit {
-  self.raw.replace_object_at_index(
+  self.0.replace_object_at_index(
     index.to_uint64(),
     with_object=NSObject::from_object(value.as_object()),
   )
@@ -496,7 +494,7 @@ pub fn[T : @Objc2Runtime.ObjCObject] NSMutableArrayOf::push(
   self : NSMutableArrayOf[T],
   item : T,
 ) -> Unit {
-  self.raw.add_object(NSObject::from_object(item.as_object()))
+  self.0.add_object(NSObject::from_object(item.as_object()))
 }
 
 ///|
@@ -504,11 +502,11 @@ pub fn[T : @Objc2Runtime.ObjCObject] NSMutableArrayOf::push(
 pub fn[T : @Objc2Runtime.ObjCObject] NSMutableArrayOf::pop(
   self : NSMutableArrayOf[T],
 ) -> T? {
-  match self.raw.as_nsarray().last_object() {
+  match self.0.as_nsarray().last_object() {
     None => None
     Some(obj) => {
       let v = T::from_object(obj.as_object())
-      self.raw.remove_last_object()
+      self.0.remove_last_object()
       Some(v)
     }
   }
@@ -517,7 +515,7 @@ pub fn[T : @Objc2Runtime.ObjCObject] NSMutableArrayOf::pop(
 ///|
 /// Remove all elements (`-removeAllObjects`).
 pub fn[T] NSMutableArrayOf::clear(self : NSMutableArrayOf[T]) -> Unit {
-  self.raw.remove_all_objects()
+  self.0.remove_all_objects()
 }
 
 ///|
@@ -541,7 +539,7 @@ pub fn[T : @Objc2Runtime.ObjCObject] NSMutableArrayOf::iter(
 ///|
 /// `-count` (Apple name; `len` is the MoonBit one).
 pub fn[T] NSArrayOf::count(self : NSArrayOf[T]) -> UInt64 {
-  self.raw.count()
+  self.0.count()
 }
 
 ///|
@@ -550,10 +548,10 @@ pub fn[T : @Objc2Runtime.ObjCObject] NSArrayOf::object_at_index(
   self : NSArrayOf[T],
   index : UInt64,
 ) -> T? {
-  if index >= self.raw.count() {
+  if index >= self.0.count() {
     return None
   }
-  Some(T::from_object(self.raw.object_at_index(index).as_object()))
+  Some(T::from_object(self.0.object_at_index(index).as_object()))
 }
 
 ///|
@@ -587,7 +585,7 @@ pub fn[T : @Objc2Runtime.ObjCObject] NSArrayOf::index_of_object(
   self : NSArrayOf[T],
   item : T,
 ) -> UInt64 {
-  self.raw.index_of_object(NSObject::from_object(item.as_object()))
+  self.0.index_of_object(NSObject::from_object(item.as_object()))
 }
 
 ///|
@@ -596,5 +594,5 @@ pub fn[T, U : @Objc2Runtime.ObjCObject] NSArrayOf::get_as(
   self : NSArrayOf[T],
   i : Int,
 ) -> U? {
-  self.raw.get_as(i)
+  self.0.get_as(i)
 }

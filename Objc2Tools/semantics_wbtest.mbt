@@ -453,5 +453,5 @@ test "class whose methods all skip still emits its type" {
     docs: Map([]),
   }
   let out = emit(ir, "fe.generated.m").unwrap()
-  inspect(out.mbt.contains("pub struct NSFastEnumeration {"), content="true")
+  inspect(out.mbt.contains("pub struct NSFastEnumeration(Object)"), content="true")
 }

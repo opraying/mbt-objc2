@@ -107,4 +107,22 @@ test "NSData::from_bytes_view and NSMutableData::append_bytes_view copy sub-slic
   assert_eq(m.to_bytes(), b"\x22\x33\x44\x55\x66\x77\x88")
 }
 
+///|
+test "NSData::clamped_view slice syntax and ObjCObject::tap" {
+  let d = @Foundation.NSData::from_bytes(b"\x00\x11\x22\x33\x44\x55\x66\x77")
+  assert_eq(d[2:6].to_bytes(), b"\x22\x33\x44\x55")
+  assert_eq(d[:3].to_bytes(), b"\x00\x11\x22")
+  assert_eq(d[5:].to_bytes(), b"\x55\x66\x77")
+  assert_eq(d[:].to_bytes(), b"\x00\x11\x22\x33\x44\x55\x66\x77")
+  assert_eq(d[-3:2].to_bytes(), b"\x00\x11")
+  assert_eq(d[4:100].to_bytes(), b"\x44\x55\x66\x77")
+  assert_eq(d[100:200].to_bytes(), b"")
+  assert_eq(d[6:2].to_bytes(), b"")
+  assert_eq(@Foundation.NSData::new()[:].to_bytes(), b"")
+  let tapped = @Foundation.NSMutableData::from_bytes(b"\x01").tap(fn(m) {
+    m.append_bytes(b"\x02\x03", length=2UL)
+  })
+  assert_eq(tapped.to_bytes(), b"\x01\x02\x03")
+}
+
 // ----------------------------------------------------- attributed_string.rs

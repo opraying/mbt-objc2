@@ -5645,3 +5645,34 @@ extern "C" fn objc2_msg_send_block_class(
 pub fn msg_send_block_class(receiver : Class, sel : Sel) -> Block? {
   adopt_block(objc2_msg_send_block_class(receiver, sel))
 }
+
+///|
+#borrow(receiver, sel)
+extern "C" fn objc2_msg_send_str(
+  receiver : Object,
+  sel : Sel,
+  family : RetainFamily,
+) -> NullableString = "objc2_msg_send_str"
+
+///|
+/// Fast-path 0-arg `NSString*` instance getter -> `String?`.
+/// Bypasses intermediate `Object` wrapping and `.map(nsstring_to_string)`.
+pub fn msg_send_str(
+  receiver : Object,
+  sel : Sel,
+  family : RetainFamily,
+) -> String? {
+  adopt_string(objc2_msg_send_str(receiver, sel, family))
+}
+
+///|
+/// Fast-path nonnull 0-arg `NSString*` instance getter -> `String`.
+/// Aborts with "`what` returned nil" (or caught ObjC exception) if nil.
+pub fn msg_send_str_nonnull(
+  receiver : Object,
+  sel : Sel,
+  family : RetainFamily,
+  what : String,
+) -> String {
+  nonnull_string(objc2_msg_send_str(receiver, sel, family), what)
+}

@@ -67,11 +67,7 @@ extern "C" fn objc2_pty_close_ffi(fd : Int32) -> Unit = "objc2_pty_close"
 
 ///|
 fn pty_utf8_to_string(bytes : Bytes) -> String {
-  if bytes.length() == 0 {
-    ""
-  } else {
-    nsstring_to_string(nsstring_from_utf8(bytes))
-  }
+  runtime_utf8_to_string(bytes)
 }
 
 ///|

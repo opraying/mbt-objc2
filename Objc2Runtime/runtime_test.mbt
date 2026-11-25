@@ -1961,3 +1961,42 @@ test "with_gil_acquired and GilReleaseToken::{none, release, is_active, restore}
   })
   ignore(active_source)
 }
+
+///|
+test "msg_send_str fast path and ObjCObject::tap" {
+  let ns = @Objc2Runtime.nsstring_from_string("Hello ObjC2")
+  let upper = @Objc2Runtime.msg_send_str(
+    ns,
+    @Objc2Runtime.sel_register(b"uppercaseString"),
+    @Objc2Runtime.Other,
+  )
+  assert_eq(upper, Some("HELLO OBJC2"))
+  let upper_nn = @Objc2Runtime.msg_send_str_nonnull(
+    ns,
+    @Objc2Runtime.sel_register(b"uppercaseString"),
+    @Objc2Runtime.Other,
+    "NSString::uppercaseString",
+  )
+  assert_eq(upper_nn, "HELLO OBJC2")
+  let copied = @Objc2Runtime.msg_send_str(
+    ns,
+    @Objc2Runtime.sel_register(b"copy"),
+    @Objc2Runtime.Copy,
+  )
+  assert_eq(copied, Some("Hello ObjC2"))
+  let nil_obj = @Objc2Runtime.object_or_none(None)
+  assert_eq(
+    @Objc2Runtime.msg_send_str(
+      nil_obj,
+      @Objc2Runtime.sel_register(b"description"),
+      @Objc2Runtime.Other,
+    ),
+    None,
+  )
+  let tapped_len = Ref(0)
+  let same = ns.tap(fn(o) {
+    tapped_len.val = @Objc2Runtime.nsstring_to_string(o).length()
+  })
+  assert_eq(tapped_len.val, 11)
+  assert_eq(@Objc2Runtime.nsstring_to_string(same), "Hello ObjC2")
+}

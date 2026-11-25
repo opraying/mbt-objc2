@@ -80,3 +80,36 @@ pub fn[S : ToNSString] NSData::write_to_file(
 ) -> Bool {
   self.write_to_file_atomically(path, atomically)
 }
+
+///|
+/// Return a sub-slice of bytes clamped to `[0, self.len()]` (`nsdata[start:end]`).
+#alias("_[_:_]")
+pub fn NSData::clamped_view(
+  self : NSData,
+  start? : Int = 0,
+  end? : Int,
+) -> NSData {
+  let total = self.len()
+  let start64 = start.to_int64()
+  let s = if start64 < 0L {
+    0L
+  } else if start64 > total {
+    total
+  } else {
+    start64
+  }
+  let end64 = match end {
+    Some(v) => v.to_int64()
+    None => total
+  }
+  let e = if end64 < s {
+    s
+  } else if end64 > total {
+    total
+  } else {
+    end64
+  }
+  self.subdata_with_range(
+    NSRange::new(s.reinterpret_as_uint64(), (e - s).reinterpret_as_uint64()),
+  )
+}

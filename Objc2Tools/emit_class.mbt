@@ -479,6 +479,14 @@ fn class_protocol_upcasts(
 }
 
 ///|
+fn qualify_is_trait(config : TranslationConfig, name : String) -> String {
+  match config.external_class.get(name) {
+    None => "Is\{name}"
+    Some(pkg) => "@\{pkg}.Is\{name}"
+  }
+}
+
+///|
 fn emit_class_type(
   cls : ClassIr,
   names : Map[String, Bool],
@@ -494,51 +502,24 @@ fn emit_class_type(
   // Walk supers in the raw IR: the chain continues through classes owned by
   // other packages (`MXUnitSignalBars` → `NSDimension` → `NSUnit` → `NSObject`).
   let ancestors = emitted_ancestor_names(cls, names, raw_ir)
-  if ancestors.length() == 0 {
-    buf.write_string("pub struct \{cls.name} {\n")
-    buf.write_string("  priv obj : Object\n")
-    buf.write_string("}\n\n")
+  buf.write_string("pub struct \{cls.name}(Object)\n\n")
+  buf.write_string(
+    "pub fn \{cls.name}::from_object(obj : Object) -> \{cls.name} {\n",
+  )
+  buf.write_string("  \{cls.name}(obj)\n")
+  buf.write_string("}\n\n")
+  buf.write_string(
+    "pub fn \{cls.name}::as_object(self : \{cls.name}) -> Object {\n",
+  )
+  buf.write_string("  self.0\n")
+  buf.write_string("}\n\n")
+  for a in ancestors {
+    let qa = config.qualify(a)
     buf.write_string(
-      "pub fn \{cls.name}::from_object(obj : Object) -> \{cls.name} {\n",
+      "pub fn \{cls.name}::as_\{a.to_lower()}(self : \{cls.name}) -> \{qa} {\n",
     )
-    buf.write_string("  { obj : obj }\n")
+    buf.write_string("  \{qa}::from_object(self.0)\n")
     buf.write_string("}\n\n")
-    buf.write_string(
-      "pub fn \{cls.name}::as_object(self : \{cls.name}) -> Object {\n",
-    )
-    buf.write_string("  self.obj\n")
-    buf.write_string("}\n\n")
-  } else {
-    let sup = ancestors[0]
-    let qsup = config.qualify(sup)
-    buf.write_string("pub struct \{cls.name} {\n")
-    buf.write_string("  priv sup : \{qsup}\n")
-    buf.write_string("}\n\n")
-    buf.write_string(
-      "pub fn \{cls.name}::from_object(obj : Object) -> \{cls.name} {\n",
-    )
-    buf.write_string("  { sup : \{qsup}::from_object(obj) }\n")
-    buf.write_string("}\n\n")
-    buf.write_string(
-      "pub fn \{cls.name}::as_object(self : \{cls.name}) -> Object {\n",
-    )
-    buf.write_string("  self.sup.as_object()\n")
-    buf.write_string("}\n\n")
-    let mut i = 0
-    for a in ancestors {
-      let qa = config.qualify(a)
-      buf.write_string(
-        "pub fn \{cls.name}::as_\{a.to_lower()}(self : \{cls.name}) -> \{qa} {\n",
-      )
-      if i == 0 {
-        buf.write_string("  self.sup\n")
-      } else {
-        // Not `self.sup.as_x()`: the super's own package may stop earlier.
-        buf.write_string("  \{qa}::from_object(self.as_object())\n")
-      }
-      buf.write_string("}\n\n")
-      i = i + 1
-    }
   }
   let extras = extra_upcast_names(cls, names, raw_ir, ancestors)
   for x in extras {
@@ -604,6 +585,12 @@ fn emit_class_type(
   )
   buf.write_string("  \{cls.name}::static_class()\n")
   buf.write_string("}\n\n")
+  if !used_meth.contains("tap") &&
+    config.handwritten_methods.get("\{cls.name}\ttap") != Some(true) {
+    buf.write_string(
+      "pub extend \{cls.name} with @Objc2Runtime.ObjCObject::{tap}\n\n",
+    )
+  }
   buf.write_string("pub impl Eq for \{cls.name} with equal(self, other) {\n")
   buf.write_string(
     "  @Objc2Runtime.object_is_equal(self.as_object(), other.as_object())\n",
@@ -660,6 +647,35 @@ fn emit_class_type(
       config.handwritten_methods.get("\{cls.name}\talloc_on_main") != Some(true) {
       buf.write_string(
         "\npub fn \{cls.name}::alloc_on_main(mtm : @Objc2Runtime.MainThreadMarker) -> \{cls.name} {\n  @Objc2Runtime.nonnull_result(mtm.alloc(), \"\{cls.name}::alloc\")\n}\n",
+      )
+    }
+  }
+  let is_trait = "Is\{cls.name}"
+  let as_self = "as_\{cls.name.to_lower()}"
+  if !names.contains(is_trait) &&
+    !config.is_external(is_trait) &&
+    !dispatch_handle_types.contains(cls.name) {
+    buf.write_string(
+      "\npub(open) trait \{is_trait} {\n  \{as_self}(Self) -> \{cls.name}\n}\n",
+    )
+    buf.write_string(
+      "\npub impl \{is_trait} for \{cls.name} with \{as_self}(self) {\n  self\n}\n",
+    )
+    if !used_meth.contains(as_self) &&
+      config.handwritten_methods.get("\{cls.name}\t\{as_self}") != Some(true) {
+      buf.write_string(
+        "\npub extend \{cls.name} with \{is_trait}::{\{as_self}}\n",
+      )
+    }
+  }
+  for a in ancestors {
+    let anc_trait = "Is\{a}"
+    if !names.contains(anc_trait) &&
+      !config.is_external(anc_trait) &&
+      !dispatch_handle_types.contains(a) {
+      let qual_is_a = qualify_is_trait(config, a)
+      buf.write_string(
+        "\npub impl \{qual_is_a} for \{cls.name} with as_\{a.to_lower()}(self) {\n  self.as_\{a.to_lower()}()\n}\n",
       )
     }
   }

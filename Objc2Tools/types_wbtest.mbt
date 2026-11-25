@@ -159,7 +159,7 @@ test "upcasts follow supers through other packages and the other platform's supe
   }
   let out = emit_with_config(ir, "x.m", cfg).unwrap()
   assert_true(out.mbt.contains("pub fn MXUnitSignalBars::as_nsdimension(self : MXUnitSignalBars) -> @Foundation.NSDimension {"))
-  assert_true(out.mbt.contains("pub fn MXUnitSignalBars::as_nsunit(self : MXUnitSignalBars) -> @Foundation.NSUnit {\n  @Foundation.NSUnit::from_object(self.as_object())"))
+  assert_true(out.mbt.contains("pub fn MXUnitSignalBars::as_nsunit(self : MXUnitSignalBars) -> @Foundation.NSUnit {\n  @Foundation.NSUnit::from_object(self.0)"))
   assert_true(out.mbt.contains("pub fn MXUnitSignalBars::as_nsobject(self : MXUnitSignalBars) -> @Foundation.NSObject {"))
   assert_true(out.mbt.contains("pub fn BCChatButton::as_nscontrol(self : BCChatButton) -> @AppKit.NSControl {"))
   assert_true(out.mbt.contains("pub fn BCChatButton::as_uicontrol(self : BCChatButton) -> @UIKit.UIControl {\n  @UIKit.UIControl::from_object(self.as_object())"))
@@ -240,4 +240,84 @@ test "a class owned by two packages resolves to the one in the closure" {
   both.set("AppKit", true)
   both.set("UIKit", true)
   assert_eq(known_owners_for(known, both, fn(_) { false }).get("NSLayoutConstraint"), Some("UIKit"))
+}
+
+///|
+test "Is<Class> hierarchy traits are object-safe, cross-package qualified, and collision-safe" {
+  let ir : HeaderIr = {
+    classes: [
+      ty_cls("NSObject", None, [ty_void("hash")]),
+      ty_cls("NSUnit", Some("NSObject"), [ty_void("symbol")]),
+      ty_cls("NSDimension", Some("NSUnit"), [ty_void("converter")]),
+      ty_cls("UIControl", Some("NSObject"), [ty_void("state")]),
+      ty_cls("MXUnitSignalBars", Some("NSDimension"), [ty_void("bars")]),
+      ty_cls("LocalChild", Some("MXUnitSignalBars"), [ty_void("asLocalchild")]),
+      ty_cls("IsColliding", None, [ty_void("ping")]),
+      ty_cls("Colliding", Some("NSObject"), [ty_void("pong")]),
+      ty_cls("BCChatButton", Some("NSDimension"), [
+        ty_void("style"),
+        ty_void("!super:UIControl"),
+      ]),
+    ],
+    functions: [],
+    constants: [],
+    docs: Map([]),
+  }
+  let cfg = TranslationConfig::empty()
+  for c in ["NSObject", "NSUnit", "NSDimension", "UIControl"] {
+    cfg.add_external(c, if c == "UIControl" { "UIKit" } else { "Foundation" })
+  }
+  let out = emit_with_config(ir, "x.m", cfg).unwrap()
+  // Object-safe trait: no `: @Objc2Runtime.ObjCObject` supertrait, only `as_<cls>(Self) -> <Cls>`.
+  assert_true(
+    out.mbt.contains(
+      "pub(open) trait IsMXUnitSignalBars {\n  as_mxunitsignalbars(Self) -> MXUnitSignalBars\n}",
+    ),
+  )
+  assert_false(out.mbt.contains("trait IsMXUnitSignalBars: @Objc2Runtime.ObjCObject"))
+  assert_true(
+    out.mbt.contains(
+      "pub impl IsMXUnitSignalBars for MXUnitSignalBars with as_mxunitsignalbars(self) {\n  self\n}",
+    ),
+  )
+  assert_true(
+    out.mbt.contains(
+      "pub extend MXUnitSignalBars with IsMXUnitSignalBars::{as_mxunitsignalbars}",
+    ),
+  )
+  // Cross-package ancestor impls use @Pkg.Is<Anc>
+  assert_true(
+    out.mbt.contains(
+      "pub impl @Foundation.IsNSDimension for MXUnitSignalBars with as_nsdimension(self) {\n  self.as_nsdimension()\n}",
+    ),
+  )
+  assert_true(
+    out.mbt.contains(
+      "pub impl @Foundation.IsNSObject for MXUnitSignalBars with as_nsobject(self) {\n  self.as_nsobject()\n}",
+    ),
+  )
+  // Local ancestor impl uses unqualified Is<Anc>
+  assert_true(
+    out.mbt.contains(
+      "pub impl IsMXUnitSignalBars for LocalChild with as_mxunitsignalbars(self) {\n  self.as_mxunitsignalbars()\n}",
+    ),
+  )
+  // Method collision on `as_localchild` keeps impl, skips `pub extend`
+  assert_true(
+    out.mbt.contains(
+      "pub impl IsLocalChild for LocalChild with as_localchild(self) {\n  self\n}",
+    ),
+  )
+  assert_false(
+    out.mbt.contains("pub extend LocalChild with IsLocalChild::{as_localchild}"),
+  )
+  // Name collision on `IsColliding` skips `pub(open) trait IsColliding`
+  assert_false(out.mbt.contains("pub(open) trait IsColliding"))
+  assert_true(
+    out.mbt.contains(
+      "pub impl @Foundation.IsNSObject for Colliding with as_nsobject(self) {\n  self.as_nsobject()\n}",
+    ),
+  )
+  // `!super:UIControl` extra upcast is NOT a true superclass so no IsUIControl impl
+  assert_false(out.mbt.contains("pub impl @UIKit.IsUIControl for BCChatButton"))
 }

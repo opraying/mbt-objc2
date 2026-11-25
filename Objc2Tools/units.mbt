@@ -470,6 +470,7 @@ pub fn render_target_moon_pkg(
   let header_lines : Array[String] = []
   let mut native_stub_line = ""
   let mut stub_cc_flags_line = ""
+  let mut allow_exp_line = ""
   let mut in_header = true
   // Handwritten `import { … } for "test"` blocks survive regeneration, and
   // their packages stay out of the main import list.
@@ -518,7 +519,16 @@ pub fn render_target_moon_pkg(
       native_stub_line = trimmed
     } else if trimmed.has_prefix("\"stub-cc-flags\":") {
       stub_cc_flags_line = trimmed
+    } else if trimmed.has_prefix("\"allow-experimental-packages\":") {
+      allow_exp_line = trimmed
     }
+  }
+  if allow_exp_line.is_empty() &&
+    extra_imports.contains("moonbitlang/core/async/io") {
+    allow_exp_line = "\"allow-experimental-packages\": [ \"moonbitlang/core/async/io\" ],"
+  }
+  if !allow_exp_line.is_empty() && !allow_exp_line.has_suffix(",") {
+    allow_exp_line = "\{allow_exp_line},"
   }
   if debug && !extra_imports.contains("moonbitlang/core/debug") {
     extra_imports.push("moonbitlang/core/debug")
@@ -567,6 +577,9 @@ pub fn render_target_moon_pkg(
     buf.write_string("} for \"test\"\n")
   }
   buf.write_string("\nsupported_targets = \"native\"\n\noptions(\n")
+  if !allow_exp_line.is_empty() {
+    buf.write_string("  \{allow_exp_line}\n")
+  }
   buf.write_string("  \{native_stub_line}\n")
   if !stub_cc_flags_line.is_empty() {
     buf.write_string("  link: {\n")

@@ -10,9 +10,7 @@ fn habit_window() -> Unit {
       style,
     )
     win.set_title("Hello")
-    win.set_content_view(
-      Some(@AppKit.NSTextField::label("Hello from MoonBit").as_nsview()),
-    )
+    win.set_view(view=@AppKit.NSTextField::label("Hello from MoonBit"))
     win.make_key_and_order_front()
   })
 }

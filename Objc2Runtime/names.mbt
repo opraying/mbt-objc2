@@ -13,22 +13,10 @@ extern "C" fn objc2_sel_is_null_ffi(sel : Sel) -> Bool = "objc2_is_null"
 
 ///|
 fn runtime_utf8_to_string(bytes : Bytes) -> String {
-  // `objc2_cstr_to_bytes` stops at the NUL; names are almost always ASCII.
-  let ascii = for i in 0..<bytes.length() {
-    if bytes[i] >= (0x80 : Byte) {
-      break false
-    }
-  } nobreak {
-    true
-  }
-  if ascii {
-    let sb = StringBuilder()
-    for b in bytes {
-      sb.write_char(b.to_int().unsafe_to_char())
-    }
-    sb.to_string()
+  if bytes.length() == 0 {
+    ""
   } else {
-    nsstring_to_string(nsstring_from_utf8(bytes))
+    @utf8.decode_lossy(bytes[:])
   }
 }
 

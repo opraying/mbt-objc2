@@ -1551,3 +1551,27 @@ test "Wave 22: NSView geometry, layer, backing_scale_factor, and fill_superview 
   root.remove_all_subviews()
   assert_eq(root.subview_list().length(), 0)
 }
+
+///|
+test "IsNSView trait object helpers: NSWindow::set_view and NSView::add_view" {
+  let root = @AppKit.NSView::with_frame(
+    @CoreFoundation.CGRect::new(0.0, 0.0, 300.0, 200.0),
+  )
+  let label = @AppKit.NSTextField::label("Hello")
+  root.add_view(label)
+  assert_eq(root.subview_list().length(), 1)
+  let views : Array[&@AppKit.IsNSView] = [label, root]
+  assert_eq(views.length(), 2)
+  ignore(views[0].as_nsview())
+
+  let style = @AppKit.NSWindowStyleMask::titled()
+  let win = @AppKit.NSWindow::buffered_rect(
+    @CoreFoundation.CGRect::new(0.0, 0.0, 200.0, 120.0),
+    style,
+  )
+  win.set_view(view=@AppKit.NSTextField::label("Hello from MoonBit"))
+  assert_true(win.content_view() is Some(_))
+  win.set_view()
+  // Note: AppKit restores a default contentView when setContentView(nil) is called.
+  ignore(win.content_view())
+}

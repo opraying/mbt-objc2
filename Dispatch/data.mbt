@@ -50,18 +50,16 @@ extern "C" fn objc2_dispatch_data_subrange_ffi(
 
 ///|
 /// Grand Central Dispatch data (`dispatch_data_t` / `OS_dispatch_data`).
-pub struct DispatchData {
-  priv obj : @Objc2Runtime.Object
-}
+pub struct DispatchData(@Objc2Runtime.Object)
 
 ///|
 pub impl @Objc2Runtime.ObjCObject for DispatchData with as_object(self) {
-  self.obj
+  self.0
 }
 
 ///|
 pub impl @Objc2Runtime.ObjCObject for DispatchData with from_object(obj) {
-  { obj, }
+  DispatchData(obj)
 }
 
 ///|
@@ -74,11 +72,12 @@ pub extend DispatchData with @Objc2Runtime.ObjCObject::{
   as_object,
   from_object,
   static_class,
+  tap,
 }
 
 ///|
 pub impl Eq for DispatchData with equal(self, other) {
-  @Objc2Runtime.object_is_equal(self.obj, other.obj)
+  @Objc2Runtime.object_is_equal(self.0, other.0)
 }
 
 ///|
@@ -86,7 +85,7 @@ pub extend DispatchData with Eq::{ equal, not_equal }
 
 ///|
 pub impl Hash for DispatchData with hash_combine(self, hasher) {
-  hasher.combine_int(@Objc2Runtime.object_hash(self.obj))
+  hasher.combine_int(@Objc2Runtime.object_hash(self.0))
 }
 
 ///|
@@ -94,7 +93,7 @@ pub extend DispatchData with Hash::{ hash_combine, hash }
 
 ///|
 pub impl Show for DispatchData with output(self, logger) {
-  logger.write_string(@Objc2Runtime.object_description_string(self.obj))
+  logger.write_string(@Objc2Runtime.object_description_string(self.0))
 }
 
 ///|
@@ -104,14 +103,14 @@ pub extend DispatchData with Show::{ output, to_string }
 /// Adopt a `dispatch_data_t` wrapper; `None` for NULL. Generated
 /// bindings return `dispatch_data_t` through this.
 pub fn DispatchData::adopt(p : @Objc2Runtime.NullableObject) -> DispatchData? {
-  @Objc2Runtime.adopt_object(p).map(fn(obj) { { obj, } })
+  @Objc2Runtime.adopt_object(p).map(fn(obj) { DispatchData(obj) })
 }
 
 ///|
 /// A `dispatch_data_t` holding a copy of `bytes` (`dispatch_data_create`).
 pub fn DispatchData::of_bytes(bytes : Bytes) -> DispatchData {
   match @Objc2Runtime.adopt_object(objc2_dispatch_data_create_ffi(bytes)) {
-    Some(obj) => { obj, }
+    Some(obj) => DispatchData(obj)
     None => abort("dispatch_data_create returned nil")
   }
 }
@@ -130,7 +129,7 @@ pub fn DispatchData::from_bytes_view(view : BytesView) -> DispatchData {
         view.length(),
       ),
     ) {
-    Some(obj) => { obj, }
+    Some(obj) => DispatchData(obj)
     None => abort("dispatch_data_create_slice returned nil")
   }
 }
@@ -139,7 +138,7 @@ pub fn DispatchData::from_bytes_view(view : BytesView) -> DispatchData {
 /// `dispatch_data_empty`.
 pub fn DispatchData::empty() -> DispatchData {
   match @Objc2Runtime.adopt_object(objc2_dispatch_data_empty_ffi()) {
-    Some(obj) => { obj, }
+    Some(obj) => DispatchData(obj)
     None => abort("dispatch_data_empty is nil")
   }
 }
@@ -147,18 +146,18 @@ pub fn DispatchData::empty() -> DispatchData {
 ///|
 /// Total size in bytes (`dispatch_data_get_size`).
 pub fn DispatchData::size(self : DispatchData) -> Int64 {
-  objc2_dispatch_data_size_ffi(self.obj)
+  objc2_dispatch_data_size_ffi(self.0)
 }
 
 ///|
 /// A copy of all regions as one `Bytes` (`dispatch_data_apply`).
 pub fn DispatchData::to_bytes(self : DispatchData) -> Bytes {
-  let n = objc2_dispatch_data_size_ffi(self.obj).to_int()
+  let n = objc2_dispatch_data_size_ffi(self.0).to_int()
   if n <= 0 {
     return b""
   }
   let buf = FixedArray::make(n, b'\x00')
-  objc2_dispatch_data_copy_ffi(self.obj, buf)
+  objc2_dispatch_data_copy_ffi(self.0, buf)
   Bytes::from_array(buf[:])
 }
 
@@ -168,8 +167,8 @@ pub fn DispatchData::concat(
   self : DispatchData,
   other : DispatchData,
 ) -> DispatchData {
-  match @Objc2Runtime.adopt_object(objc2_dispatch_data_concat_ffi(self.obj, other.obj)) {
-    Some(obj) => { obj, }
+  match @Objc2Runtime.adopt_object(objc2_dispatch_data_concat_ffi(self.0, other.0)) {
+    Some(obj) => DispatchData(obj)
     None => abort("dispatch_data_create_concat returned nil")
   }
 }
@@ -184,9 +183,9 @@ pub fn DispatchData::subrange(
 ) -> DispatchData {
   match
     @Objc2Runtime.adopt_object(
-      objc2_dispatch_data_subrange_ffi(self.obj, offset, length),
+      objc2_dispatch_data_subrange_ffi(self.0, offset, length),
     ) {
-    Some(obj) => { obj, }
+    Some(obj) => DispatchData(obj)
     None => abort("dispatch_data_create_subrange returned nil")
   }
 }

@@ -91,6 +91,40 @@ pub fn[T] nonnull_result(x : T?, what : String) -> T {
 }
 
 ///|
+/// FFI stand-in for a nullable `String` (`moonbit_string_t`). `String?` has no
+/// C ABI; C returns NULL or a `moonbit_string_t` as this `#external` type.
+#external
+pub type NullableString
+
+///|
+#borrow(p)
+extern "C" fn objc2_string_is_null(p : NullableString) -> Bool = "objc2_is_null"
+
+///|
+#borrow(p)
+extern "C" fn objc2_assume_string(p : NullableString) -> String = "objc2_assume_object"
+
+///|
+/// NULL -> `None`. Non-NULL is an owned `String` from C.
+pub fn adopt_string(p : NullableString) -> String? {
+  if objc2_string_is_null(p) {
+    None
+  } else {
+    Some(objc2_assume_string(p))
+  }
+}
+
+///|
+/// Non-null string result: the string, or abort with "`what` returned nil".
+pub fn nonnull_string(p : NullableString, what : String) -> String {
+  if objc2_string_is_null(p) {
+    nil_result_abort(what)
+  } else {
+    objc2_assume_string(p)
+  }
+}
+
+///|
 /// The NULL `NullableObject` (`adopt_object(null_object())` is `None`).
 pub fn null_object() -> NullableObject {
   objc2_null_object()
@@ -773,11 +807,11 @@ pub fn[T : IsCFType] CFRetained::raw(self : CFRetained[T]) -> T {
 /// across `f` without touching the autorelease pool.
 pub fn[T : IsCFType, R] CFRetained::with_raw(
   self : CFRetained[T],
-  f : (T) -> R,
-) -> R {
-  let r = f(T::from_cftype(objc2_cf_box_peek(self.box)))
-  objc2_cf_box_keep_alive(self.box)
-  r
+  f : (T) -> R raise?,
+) -> R raise? {
+  let raw = T::from_cftype(objc2_cf_box_peek(self.box))
+  defer objc2_cf_box_keep_alive(self.box)
+  f(raw)
 }
 
 ///|
@@ -3845,6 +3879,13 @@ pub(open) trait ObjCObject {
   as_object(Self) -> Object
   from_object(Object) -> Self
   static_class() -> Class?
+  tap(Self, (Self) -> Unit) -> Self = _
+}
+
+///|
+impl ObjCObject with tap(self, f) {
+  f(self)
+  self
 }
 
 ///|
@@ -3863,7 +3904,7 @@ pub impl ObjCObject for Object with static_class() {
 }
 
 ///|
-pub extend Object with ObjCObject::{as_object, from_object, static_class}
+pub extend Object with ObjCObject::{as_object, from_object, static_class, tap}
 
 ///|
 #borrow(e)

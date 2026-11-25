@@ -107,6 +107,7 @@ pub struct NWAsyncListener {
   priv is_datagram : Bool
   priv mut started : Bool
   priv mut start_result : Result[Int, Int]?
+  priv mut cancelled : Bool
 }
 
 ///|
@@ -122,6 +123,7 @@ pub fn NWAsyncListener::tcp_loopback(port? : Int = 0) -> NWAsyncListener? {
         is_datagram: false,
         started: false,
         start_result: None,
+        cancelled: false,
       })
     None => None
   }
@@ -138,6 +140,7 @@ pub fn NWAsyncListener::udp_loopback(port? : Int = 0) -> NWAsyncListener? {
         is_datagram: true,
         started: false,
         start_result: None,
+        cancelled: false,
       })
     None => None
   }
@@ -157,6 +160,7 @@ pub fn NWAsyncListener::from_parameters(
         is_datagram,
         started: false,
         start_result: None,
+        cancelled: false,
       })
     None => None
   }
@@ -185,8 +189,15 @@ pub async fn NWAsyncListener::start_async(self : NWAsyncListener) -> Result[Int,
       None => Ok(self.port())
     }
   }
+  if self.cancelled {
+    return Err(89)
+  }
   self.started = true
   let ready_box = @Objc2Runtime.AsyncBox::new()
+  errdefer {
+    self.started = false
+    self.cancel()
+  }
   objc2_nw_listener_start_async(self.raw, ready_box, self.accept_stream)
   let code = ready_box.wait_i64().to_int()
   let res = if code == 0 { Ok(self.port()) } else { Err(code) }
@@ -204,6 +215,7 @@ pub async fn NWAsyncListener::accept_async(self : NWAsyncListener) -> NWAsyncCon
       Err(_) => return None
     }
   }
+  errdefer self.cancel()
   while true {
     match self.accept_stream.next_id() {
       None => return None
@@ -213,6 +225,7 @@ pub async fn NWAsyncListener::accept_async(self : NWAsyncListener) -> NWAsyncCon
           is_datagram: self.is_datagram,
           started: false,
           start_result: None,
+          cancelled: false,
         })
       Some(None) => continue
     }
@@ -223,6 +236,7 @@ pub async fn NWAsyncListener::accept_async(self : NWAsyncListener) -> NWAsyncCon
 ///|
 /// Cancel the listener and close its incoming connection stream.
 pub fn NWAsyncListener::cancel(self : NWAsyncListener) -> Unit {
+  self.cancelled = true
   self.accept_stream.close()
   objc2_nw_listener_cancel_sync(self.raw)
 }
@@ -234,6 +248,7 @@ pub struct NWAsyncConnection {
   priv is_datagram : Bool
   priv mut started : Bool
   priv mut start_result : Result[Unit, Int]?
+  priv mut cancelled : Bool
 }
 
 ///|
@@ -245,7 +260,13 @@ pub fn NWAsyncConnection::connect_tcp(host : String, port : Int) -> NWAsyncConne
       objc2_nw_connection_create_endpoint(host_utf8, port, 0),
     ) {
     Some(raw) =>
-      Some({ raw, is_datagram: false, started: false, start_result: None })
+      Some({
+        raw,
+        is_datagram: false,
+        started: false,
+        start_result: None,
+        cancelled: false,
+      })
     None => None
   }
 }
@@ -259,7 +280,13 @@ pub fn NWAsyncConnection::connect_udp(host : String, port : Int) -> NWAsyncConne
       objc2_nw_connection_create_endpoint(host_utf8, port, 1),
     ) {
     Some(raw) =>
-      Some({ raw, is_datagram: true, started: false, start_result: None })
+      Some({
+        raw,
+        is_datagram: true,
+        started: false,
+        start_result: None,
+        cancelled: false,
+      })
     None => None
   }
 }
@@ -272,7 +299,13 @@ pub fn NWAsyncConnection::from_endpoint(
   is_datagram? : Bool = false,
 ) -> NWAsyncConnection? {
   let raw = nw_connection_create(endpoint, parameters).as_object()
-  Some({ raw, is_datagram, started: false, start_result: None })
+  Some({
+    raw,
+    is_datagram,
+    started: false,
+    start_result: None,
+    cancelled: false,
+  })
 }
 
 ///|
@@ -291,8 +324,15 @@ pub async fn NWAsyncConnection::start_async(self : NWAsyncConnection) -> Result[
       None => Ok(())
     }
   }
+  if self.cancelled {
+    return Err(89)
+  }
   self.started = true
   let ready_box = @Objc2Runtime.AsyncBox::new()
+  errdefer {
+    self.started = false
+    self.cancel()
+  }
   objc2_nw_connection_start_async(self.raw, ready_box)
   let code = ready_box.wait_i64().to_int()
   let res = if code == 0 { Ok(()) } else { Err(code) }
@@ -316,6 +356,7 @@ pub async fn NWAsyncConnection::send_async(
     }
   }
   let done_box = @Objc2Runtime.AsyncBox::new()
+  errdefer self.cancel()
   objc2_nw_connection_send_async(
     self.raw,
     data,
@@ -345,6 +386,7 @@ async fn NWAsyncConnection::receive_internal_async(
     }
   }
   let recv_box = @Objc2Runtime.AsyncBox::new()
+  errdefer self.cancel()
   objc2_nw_connection_receive_async(
     self.raw,
     min_len,
@@ -390,5 +432,163 @@ pub async fn NWAsyncConnection::receive_message_async(
 ///|
 /// Cancel the connection and release its network resources.
 pub fn NWAsyncConnection::cancel(self : NWAsyncConnection) -> Unit {
+  self.cancelled = true
   objc2_nw_connection_cancel_sync(self.raw)
+}
+
+///|
+/// Error raised by `NWConnectionStream` I/O operations on non-zero
+/// `Network.framework` error codes.
+pub(all) suberror NWAsyncError {
+  NWAsyncError(code~ : Int)
+}
+
+///|
+pub impl Show for NWAsyncError with output(self, logger) {
+  let NWAsyncError(code~) = self
+  logger.write_string("NWAsyncError(code=\{code})")
+}
+
+///|
+pub extend NWAsyncError with Show::{ output, to_string }
+
+///|
+/// Buffered `@io.BinaryReader` / `@io.BinaryWriter` adapter over an
+/// `NWAsyncConnection`.
+pub struct NWConnectionStream {
+  priv conn : NWAsyncConnection
+  priv reader_ctrl : @io.BinaryReaderController
+  priv writer_ctrl : @io.BinaryWriterController
+  priv mut eof : Bool
+}
+
+///|
+/// Wrap `self` in an `NWConnectionStream` implementing `@io.BinaryReader` and
+/// `@io.BinaryWriter`.
+pub fn NWAsyncConnection::stream(
+  self : NWAsyncConnection,
+) -> NWConnectionStream {
+  {
+    conn: self,
+    reader_ctrl: @io.BinaryReaderController(),
+    writer_ctrl: @io.BinaryWriterController(),
+    eof: false,
+  }
+}
+
+///|
+/// Return the underlying `NWAsyncConnection`.
+pub fn NWConnectionStream::connection(
+  self : NWConnectionStream,
+) -> NWAsyncConnection {
+  self.conn
+}
+
+///|
+pub impl @io.BinaryReader for NWConnectionStream
+
+///|
+impl @io.BinaryReaderImpl for NWConnectionStream with fn name(_self) {
+  "@Network.NWConnectionStream"
+}
+
+///|
+impl @io.BinaryReaderImpl for NWConnectionStream with fn get_controller(self) {
+  self.reader_ctrl
+}
+
+///|
+impl @io.BinaryReaderImpl for NWConnectionStream with fn raw_read_impl(
+  self,
+  buf,
+  offset~,
+  max_len~,
+) {
+  if self.eof || max_len <= 0 {
+    return 0
+  }
+  while true {
+    match self.conn.receive_async(min_len=1, max_len~) {
+      Err(code) => raise NWAsyncError(code~)
+      Ok((bytes, is_complete)) => {
+        let n = bytes.length()
+        if n > 0 {
+          buf.blit_from_bytes(offset, bytes, 0, n)
+          if is_complete {
+            self.eof = true
+          }
+          return n
+        }
+        if is_complete {
+          self.eof = true
+          return 0
+        }
+      }
+    }
+  }
+  0
+}
+
+///|
+pub extend NWConnectionStream with @io.BinaryReader::{
+  read_into,
+  read,
+  read_at_least,
+  peek,
+  peek_at_least,
+  read_exactly,
+  drop_exactly,
+  peek_exactly,
+  read_all,
+  drop_all,
+  read_until,
+  peek_until,
+}
+
+///|
+pub impl @io.BinaryWriter for NWConnectionStream
+
+///|
+impl @io.BinaryWriterImpl for NWConnectionStream with fn name(_self) {
+  "@Network.NWConnectionStream"
+}
+
+///|
+impl @io.BinaryWriterImpl for NWConnectionStream with fn get_controller(self) {
+  self.writer_ctrl
+}
+
+///|
+impl @io.BinaryWriterImpl for NWConnectionStream with fn raw_write_impl(
+  self,
+  buf,
+  offset~,
+  len~,
+) {
+  if len <= 0 {
+    return 0
+  }
+  let chunk = if offset == 0 && len == buf.length() {
+    buf
+  } else {
+    buf[offset:offset + len].to_owned()
+  }
+  match self.conn.send_async(chunk) {
+    Ok(_) => len
+    Err(code) => raise NWAsyncError(code~)
+  }
+}
+
+///|
+impl @io.BinaryWriterImpl for NWConnectionStream with fn flush_partial_data(
+  self,
+) {
+  ignore(self)
+}
+
+///|
+pub extend NWConnectionStream with @io.BinaryWriter::{
+  write,
+  write_reader,
+  flush_partial_data,
 }

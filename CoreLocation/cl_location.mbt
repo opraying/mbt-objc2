@@ -104,23 +104,21 @@ pub fn cl_time_interval_max() -> Double {
 
 ///|
 /// Logical building floor (`CLFloor`).
-pub struct CLFloor {
-  priv sup : @Foundation.NSObject
-}
+pub struct CLFloor(Object)
 
 ///|
 pub fn CLFloor::from_object(obj : Object) -> CLFloor {
-  { sup: @Foundation.NSObject::from_object(obj) }
+  CLFloor(obj)
 }
 
 ///|
 pub fn CLFloor::as_object(self : CLFloor) -> Object {
-  self.sup.as_object()
+  self.0
 }
 
 ///|
 pub fn CLFloor::as_nsobject(self : CLFloor) -> @Foundation.NSObject {
-  self.sup
+  @Foundation.NSObject::from_object(self.0)
 }
 
 ///|
@@ -150,6 +148,9 @@ pub impl @Objc2Runtime.ObjCObject for CLFloor with from_object(obj) {
 pub impl @Objc2Runtime.ObjCObject for CLFloor with static_class() {
   CLFloor::static_class()
 }
+
+///|
+pub extend CLFloor with @Objc2Runtime.ObjCObject::{tap}
 
 ///|
 pub impl Eq for CLFloor with equal(self, other) {
@@ -225,29 +226,27 @@ pub fn CLFloor::level(self : CLFloor) -> Int64 {
 
 ///|
 /// Metadata about the origin of a `CLLocation` (`CLLocationSourceInformation`).
-pub struct CLLocationSourceInformation {
-  priv sup : @Foundation.NSObject
-}
+pub struct CLLocationSourceInformation(Object)
 
 ///|
 pub fn CLLocationSourceInformation::from_object(
   obj : Object,
 ) -> CLLocationSourceInformation {
-  { sup: @Foundation.NSObject::from_object(obj) }
+  CLLocationSourceInformation(obj)
 }
 
 ///|
 pub fn CLLocationSourceInformation::as_object(
   self : CLLocationSourceInformation,
 ) -> Object {
-  self.sup.as_object()
+  self.0
 }
 
 ///|
 pub fn CLLocationSourceInformation::as_nsobject(
   self : CLLocationSourceInformation,
 ) -> @Foundation.NSObject {
-  self.sup
+  @Foundation.NSObject::from_object(self.0)
 }
 
 ///|
@@ -285,6 +284,9 @@ pub impl @Objc2Runtime.ObjCObject for CLLocationSourceInformation with from_obje
 pub impl @Objc2Runtime.ObjCObject for CLLocationSourceInformation with static_class() {
   CLLocationSourceInformation::static_class()
 }
+
+///|
+pub extend CLLocationSourceInformation with @Objc2Runtime.ObjCObject::{tap}
 
 ///|
 pub impl Eq for CLLocationSourceInformation with equal(self, other) {
@@ -411,23 +413,21 @@ pub fn CLLocationSourceInformation::is_produced_by_accessory(
 
 ///|
 /// Geographical location with altitude, accuracy, course, speed, and timestamp (`CLLocation`).
-pub struct CLLocation {
-  priv sup : @Foundation.NSObject
-}
+pub struct CLLocation(Object)
 
 ///|
 pub fn CLLocation::from_object(obj : Object) -> CLLocation {
-  { sup: @Foundation.NSObject::from_object(obj) }
+  CLLocation(obj)
 }
 
 ///|
 pub fn CLLocation::as_object(self : CLLocation) -> Object {
-  self.sup.as_object()
+  self.0
 }
 
 ///|
 pub fn CLLocation::as_nsobject(self : CLLocation) -> @Foundation.NSObject {
-  self.sup
+  @Foundation.NSObject::from_object(self.0)
 }
 
 ///|
@@ -457,6 +457,9 @@ pub impl @Objc2Runtime.ObjCObject for CLLocation with from_object(obj) {
 pub impl @Objc2Runtime.ObjCObject for CLLocation with static_class() {
   CLLocation::static_class()
 }
+
+///|
+pub extend CLLocation with @Objc2Runtime.ObjCObject::{tap}
 
 ///|
 pub impl Eq for CLLocation with equal(self, other) {

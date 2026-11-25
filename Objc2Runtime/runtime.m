@@ -5156,6 +5156,16 @@ void *objc2_nsstring_to_mbt_string(void *obj) {
   OBJC2_CATCH_RET(moonbit_make_string_raw(0))
 }
 
+void *objc2_nsstring_copy_utf16(void *ns) {
+  return objc2_copy_nsstring_utf16((NSString *)ns);
+}
+
+void objc2_release_obj(void *obj) {
+  if (obj != NULL) {
+    [(id)obj release];
+  }
+}
+
 void *objc2_cfstring_from_mbt_string(void *s) {
   OBJC2_GIL_HOLD_SCOPE;
   moonbit_string_t str = (moonbit_string_t)s;

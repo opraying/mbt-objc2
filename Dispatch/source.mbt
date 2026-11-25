@@ -153,6 +153,7 @@ pub extend DispatchSource with @Objc2Runtime.ObjCObject::{
   as_object,
   from_object,
   static_class,
+  tap,
 }
 
 ///|

@@ -160,3 +160,9 @@ pub fn NSView::fill_superview(self : NSView) -> Unit {
     None => ()
   }
 }
+
+///|
+/// Add any `&IsNSView` (e.g. `NSTextField`, `NSButton`, `NSView`) as a subview of `self`.
+pub fn NSView::add_view(self : NSView, subview : &IsNSView) -> Unit {
+  self.add_subview(subview.as_nsview())
+}

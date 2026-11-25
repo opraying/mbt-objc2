@@ -128,9 +128,12 @@ Nullability comes from attributed types (`IncludeAttributedTypes`): `nonnull`
 returns `T` via `@Objc2Runtime.nonnull_result`/`nonnull_object`, while
 explicit `nullable` and unspecified results stay `T?`. Non-`id` args drop
 nullability). `NSString *` returns are bridged to `String`/`String?` by
-`rewrite_nsstring_returns` unless excluded via `[strings]` in
-`translation-config.toml`. `T::cast` is emitted on every class and protocol
-wrapper, `<name>_available() -> Bool` accompanies `require_os`/`require_symbol`
+`rewrite_nsstring_returns` (with 0-arg `NSString *` instance getters routed
+directly onto `@Objc2Runtime.msg_send_str` / `msg_send_str_nonnull`, bypassing
+intermediate `Object` / `NSString` wrappers) unless excluded via `[strings]` in
+`translation-config.toml`. `T::cast` and `ObjCObject::tap` are emitted on every
+class and protocol wrapper, `<name>_available() -> Bool` accompanies
+`require_os`/`require_symbol`
 guards (with enclosing class/protocol availability floor propagated to members
 and `weak_fns` guarded via `require_symbol`), and doc links emit
 `Docs: <url>` last.
@@ -358,7 +361,16 @@ Emit does not parse `@?<…>` into per-signature FuncRef types.
   TLS i64 lanes read back through typed `objc2_lane_ptr` externs; all
   NULL on failure. Object / C-string pointees and a primary-result
   return (`JSObjectMakeDeferredPromise`) still skip.
-- Class types: `from_object` / `as_object` / `adopt` / `as_<super>`.
+- Class types: zero-box tuple structs `pub struct Cls(Object)` with
+  `from_object` / `as_object` / `adopt` / `as_<super>`, `@Objc2Runtime.ObjCObject`
+  (including `tap` unless colliding with a selector/handwritten `tap`), and
+  object-safe hierarchy traits (`EMIT_SCHEMA` `142`): each class emits
+  `pub(open) trait Is<Class> { as_<cls>(Self) -> <Class> }` (when `Is<Class>`
+  does not collide), `impl Is<Class> for <Class>`, `extend <Class> with
+  Is<Class>::{as_<cls>}` (when `as_<cls>` does not collide), plus `impl
+  [@Pkg.]Is<Anc> for <Class>` for every true superclass in `ancestors` whose
+  `Is<Anc>` exists (so `&IsNSView` / `&IsUIView` work as trait objects without
+  `Error [4038]`).
 - Method names: `isEqualToString:` → `is_equal_to_string`. Toml
   `renamed` wins. Class/instance collision keeps `_cls`.
 

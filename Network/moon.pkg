@@ -5,10 +5,12 @@ import {
   "opraying/objc2/Dispatch",
   "opraying/objc2/Foundation",
   "opraying/objc2/CoreFoundation",
+  "moonbitlang/core/async/io",
 }
 
 supported_targets = "native"
 
 options(
+  "allow-experimental-packages": [ "moonbitlang/core/async/io" ],
   "native-stub": [ "network.generated.m", "nw_stub.c" ],
 )

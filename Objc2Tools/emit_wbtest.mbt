@@ -1279,7 +1279,7 @@ test "super chain walks past classes with no methods" {
     docs: Map([]),
 }
   let out = emit(ir, "x.c").unwrap()
-  inspect(out.mbt.contains("pub struct NSNumber {\n  priv sup : NSObject\n}"), content="true")
+  inspect(out.mbt.contains("pub struct NSNumber(Object)"), content="true")
 }
 
 ///|
@@ -1464,10 +1464,10 @@ test "emitted super chain exposes as_ casts to each ancestor" {
     docs: Map([]),
 }
   let out = emit(ir, "x.c").unwrap()
-  inspect(out.mbt.contains("pub struct NSNumber {\n  priv sup : NSValue\n}"), content="true")
+  inspect(out.mbt.contains("pub struct NSNumber(Object)"), content="true")
   inspect(out.mbt.contains("fn NSNumber::as_nsvalue"), content="true")
   inspect(out.mbt.contains("fn NSNumber::as_nsobject"), content="true")
-  inspect(out.mbt.contains("NSObject::from_object(self.as_object())"), content="true")
+  inspect(out.mbt.contains("NSObject::from_object(self.0)"), content="true")
 }
 
 ///|
@@ -3232,6 +3232,10 @@ test "ObjCObject Eq Hash Show avoid collision with ObjC output and hash selector
   let out = emit(ir, "stream.generated.m").unwrap()
   inspect(
     out.mbt.contains("pub impl @Objc2Runtime.ObjCObject for StreamNode"),
+    content="true",
+  )
+  inspect(
+    out.mbt.contains("pub extend StreamNode with @Objc2Runtime.ObjCObject::{tap}"),
     content="true",
   )
   inspect(out.mbt.contains("pub impl Show for StreamNode with output"), content="true")

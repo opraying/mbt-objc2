@@ -188,18 +188,16 @@ pub extend DispatchQoS with Show::{ output, to_string }
 
 ///|
 /// Grand Central Dispatch queue (`dispatch_queue_t` / `OS_dispatch_queue`).
-pub struct DispatchQueue {
-  priv obj : @Objc2Runtime.Object
-}
+pub struct DispatchQueue(@Objc2Runtime.Object)
 
 ///|
 pub impl @Objc2Runtime.ObjCObject for DispatchQueue with as_object(self) {
-  self.obj
+  self.0
 }
 
 ///|
 pub impl @Objc2Runtime.ObjCObject for DispatchQueue with from_object(obj) {
-  { obj, }
+  DispatchQueue(obj)
 }
 
 ///|
@@ -212,11 +210,12 @@ pub extend DispatchQueue with @Objc2Runtime.ObjCObject::{
   as_object,
   from_object,
   static_class,
+  tap,
 }
 
 ///|
 pub impl Eq for DispatchQueue with equal(self, other) {
-  @Objc2Runtime.object_is_equal(self.obj, other.obj)
+  @Objc2Runtime.object_is_equal(self.0, other.0)
 }
 
 ///|
@@ -224,7 +223,7 @@ pub extend DispatchQueue with Eq::{ equal, not_equal }
 
 ///|
 pub impl Hash for DispatchQueue with hash_combine(self, hasher) {
-  hasher.combine_int(@Objc2Runtime.object_hash(self.obj))
+  hasher.combine_int(@Objc2Runtime.object_hash(self.0))
 }
 
 ///|
@@ -232,7 +231,7 @@ pub extend DispatchQueue with Hash::{ hash_combine, hash }
 
 ///|
 pub impl Show for DispatchQueue with output(self, logger) {
-  logger.write_string(@Objc2Runtime.object_description_string(self.obj))
+  logger.write_string(@Objc2Runtime.object_description_string(self.0))
 }
 
 ///|
@@ -244,14 +243,14 @@ pub extend DispatchQueue with Show::{ output, to_string }
 pub fn DispatchQueue::adopt(
   p : @Objc2Runtime.NullableObject,
 ) -> DispatchQueue? {
-  @Objc2Runtime.adopt_object(p).map(fn(obj) { { obj, } })
+  @Objc2Runtime.adopt_object(p).map(fn(obj) { DispatchQueue(obj) })
 }
 
 ///|
 /// Return the serial main dispatch queue (`dispatch_get_main_queue()`).
 pub fn DispatchQueue::main() -> DispatchQueue {
   match @Objc2Runtime.adopt_object(objc2_dispatch_main_queue_ffi()) {
-    Some(o) => { obj: o }
+    Some(o) => DispatchQueue(o)
     None => abort("dispatch_get_main_queue returned nil")
   }
 }
@@ -261,7 +260,7 @@ pub fn DispatchQueue::main() -> DispatchQueue {
 pub fn DispatchQueue::global(qos? : DispatchQoS = Default) -> DispatchQueue {
   match
     @Objc2Runtime.adopt_object(objc2_dispatch_global_queue_ffi(qos.to_code())) {
-    Some(o) => { obj: o }
+    Some(o) => DispatchQueue(o)
     None => abort("dispatch_get_global_queue returned nil")
   }
 }
@@ -278,7 +277,7 @@ pub fn DispatchQueue::serial(
     qos.to_code(),
   )
   match @Objc2Runtime.adopt_object(raw) {
-    Some(o) => { obj: o }
+    Some(o) => DispatchQueue(o)
     None => abort("dispatch_queue_create(serial) returned nil")
   }
 }
@@ -295,7 +294,7 @@ pub fn DispatchQueue::concurrent(
     qos.to_code(),
   )
   match @Objc2Runtime.adopt_object(raw) {
-    Some(o) => { obj: o }
+    Some(o) => DispatchQueue(o)
     None => abort("dispatch_queue_create(concurrent) returned nil")
   }
 }
@@ -303,7 +302,7 @@ pub fn DispatchQueue::concurrent(
 ///|
 /// Return the queue's UTF-8 label (`dispatch_queue_get_label`).
 pub fn DispatchQueue::label(self : DispatchQueue) -> String {
-  dispatch_utf8_to_string(objc2_dispatch_queue_label_ffi(self.obj))
+  dispatch_utf8_to_string(objc2_dispatch_queue_label_ffi(self.0))
 }
 
 ///|
@@ -312,7 +311,7 @@ pub fn DispatchQueue::async_block(
   self : DispatchQueue,
   block : @Objc2Runtime.Block,
 ) -> Unit {
-  objc2_dispatch_async_block_ffi(self.obj, block)
+  objc2_dispatch_async_block_ffi(self.0, block)
 }
 
 ///|
@@ -321,7 +320,7 @@ pub fn DispatchQueue::sync_block(
   self : DispatchQueue,
   block : @Objc2Runtime.Block,
 ) -> Unit {
-  objc2_dispatch_sync_block_ffi(self.obj, block)
+  objc2_dispatch_sync_block_ffi(self.0, block)
 }
 
 ///|
@@ -358,7 +357,7 @@ pub fn DispatchQueue::barrier_async_block(
   self : DispatchQueue,
   block : @Objc2Runtime.Block,
 ) -> Unit {
-  objc2_dispatch_barrier_async_block_ffi(self.obj, block)
+  objc2_dispatch_barrier_async_block_ffi(self.0, block)
 }
 
 ///|
@@ -368,7 +367,7 @@ pub fn DispatchQueue::after_ns_block(
   delay_ns : Int64,
   block : @Objc2Runtime.Block,
 ) -> Unit {
-  objc2_dispatch_after_ns_block_ffi(self.obj, delay_ns, block)
+  objc2_dispatch_after_ns_block_ffi(self.0, delay_ns, block)
 }
 
 ///|
@@ -416,7 +415,7 @@ pub fn DispatchQueue::barrier_sync_block(
   self : DispatchQueue,
   block : @Objc2Runtime.Block,
 ) -> Unit {
-  objc2_dispatch_barrier_sync_block_ffi(self.obj, block)
+  objc2_dispatch_barrier_sync_block_ffi(self.0, block)
 }
 
 ///|
@@ -470,27 +469,12 @@ pub fn DispatchQueue::async_background(f : () -> Unit) -> Unit {
 }
 
 ///|
-/// Execute `f` synchronously on `self` (`dispatch_sync`) and return its result.
-pub fn[T] DispatchQueue::exec_sync(self : DispatchQueue, f : () -> T) -> T {
-  let out : Ref[T?] = { val: None }
-  match @Objc2Runtime.block_void(fn() { out.val = Some(f()) }) {
-    Some(b) => self.sync_block(b)
-    None => abort("DispatchQueue::exec_sync: failed to allocate Block")
-  }
-  match out.val {
-    Some(v) => v
-    None => abort("DispatchQueue::exec_sync: block did not execute")
-  }
-}
-
-///|
-/// Execute raising closure `f` synchronously on `self` (`dispatch_sync`) and
-/// propagate any raised error to the caller.
-pub fn[T, E : Error] DispatchQueue::exec_sync_try(
-  self : DispatchQueue,
-  f : () -> T raise E,
-) -> T raise E {
-  let out : Ref[Result[T, E]?] = { val: None }
+fn[T] DispatchQueue::exec_sync_with_runner(
+  name : String,
+  run : (@Objc2Runtime.Block) -> Unit,
+  f : () -> T raise?,
+) -> T raise? {
+  let out = Ref(None)
   match
     @Objc2Runtime.block_void(fn() {
       out.val = Some(
@@ -501,32 +485,52 @@ pub fn[T, E : Error] DispatchQueue::exec_sync_try(
         },
       )
     }) {
-    Some(b) => self.sync_block(b)
-    None => abort("DispatchQueue::exec_sync_try: failed to allocate Block")
+    Some(b) => run(b)
+    None => abort("\{name}: failed to allocate Block")
   }
   match out.val {
     Some(Ok(v)) => v
     Some(Err(e)) => raise e
-    None => abort("DispatchQueue::exec_sync_try: block did not execute")
+    None => abort("\{name}: block did not execute")
   }
 }
 
 ///|
+/// Execute `f` synchronously on `self` (`dispatch_sync`) and return its result,
+/// propagating any error raised inside `f()`.
+pub fn[T] DispatchQueue::exec_sync(
+  self : DispatchQueue,
+  f : () -> T raise?,
+) -> T raise? {
+  DispatchQueue::exec_sync_with_runner(
+    "DispatchQueue::exec_sync",
+    fn(b) { self.sync_block(b) },
+    f,
+  )
+}
+
+///|
+/// Execute raising closure `f` synchronously on `self` (`dispatch_sync`) and
+/// propagate any raised error to the caller.
+pub fn[T, E : Error] DispatchQueue::exec_sync_try(
+  self : DispatchQueue,
+  f : () -> T raise E,
+) -> T raise E {
+  self.exec_sync(f)
+}
+
+///|
 /// Execute `f` synchronously as a barrier on `self` (`dispatch_barrier_sync`)
-/// and return its result.
+/// and return its result, propagating any error raised inside `f()`.
 pub fn[T] DispatchQueue::exec_barrier_sync(
   self : DispatchQueue,
-  f : () -> T,
-) -> T {
-  let out : Ref[T?] = { val: None }
-  match @Objc2Runtime.block_void(fn() { out.val = Some(f()) }) {
-    Some(b) => self.barrier_sync_block(b)
-    None => abort("DispatchQueue::exec_barrier_sync: failed to allocate Block")
-  }
-  match out.val {
-    Some(v) => v
-    None => abort("DispatchQueue::exec_barrier_sync: block did not execute")
-  }
+  f : () -> T raise?,
+) -> T raise? {
+  DispatchQueue::exec_sync_with_runner(
+    "DispatchQueue::exec_barrier_sync",
+    fn(b) { self.barrier_sync_block(b) },
+    f,
+  )
 }
 
 ///|
@@ -555,52 +559,76 @@ pub async fn[T] DispatchQueue::submit_async(
 }
 
 ///|
-/// Execute `f(index)` across `0..<iterations` on `self` (`dispatch_apply`),
-/// waiting until all iterations complete.
-pub fn DispatchQueue::apply(
-  self : DispatchQueue,
+fn apply_with_runner(
   iterations : Int,
-  f : (Int) -> Unit,
-) -> Unit {
+  run : (@Objc2Runtime.Block) -> Unit,
+  f : (Int) -> Unit raise?,
+) -> Unit raise? {
   if iterations <= 0 {
     return
   }
-  match @Objc2Runtime.block_i64(fn(idx) { f(idx.to_int()) }) {
-    Some(b) => objc2_dispatch_apply_ffi(iterations.to_int64(), self.obj, b)
+  let err = Ref(None)
+  match
+    @Objc2Runtime.block_i64(fn(idx) {
+      try f(idx.to_int()) catch {
+        e =>
+          if err.val is None {
+            err.val = Some(e)
+          }
+      }
+    }) {
+    Some(b) => run(b)
     None => ()
   }
+  if err.val is Some(e) {
+    raise e
+  }
+}
+
+///|
+/// Execute `f(index)` across `0..<iterations` on `self` (`dispatch_apply`),
+/// waiting until all iterations complete and propagating any raised error.
+pub fn DispatchQueue::apply(
+  self : DispatchQueue,
+  iterations : Int,
+  f : (Int) -> Unit raise?,
+) -> Unit raise? {
+  apply_with_runner(
+    iterations,
+    fn(b) { objc2_dispatch_apply_ffi(iterations.to_int64(), self.0, b) },
+    f,
+  )
 }
 
 ///|
 /// Execute `f(index)` across `0..<iterations` on `DISPATCH_APPLY_AUTO`,
-/// letting GCD choose optimal thread concurrency for the current system.
+/// letting GCD choose optimal thread concurrency for the current system and
+/// propagating any raised error.
 pub fn DispatchQueue::apply_auto(
   iterations : Int,
-  f : (Int) -> Unit,
-) -> Unit {
-  if iterations <= 0 {
-    return
-  }
-  match @Objc2Runtime.block_i64(fn(idx) { f(idx.to_int()) }) {
-    Some(b) => objc2_dispatch_apply_auto_ffi(iterations.to_int64(), b)
-    None => ()
-  }
+  f : (Int) -> Unit raise?,
+) -> Unit raise? {
+  apply_with_runner(
+    iterations,
+    fn(b) { objc2_dispatch_apply_auto_ffi(iterations.to_int64(), b) },
+    f,
+  )
 }
 
 ///|
 /// Apply `f` over `items` via `dispatch_apply` on `self`, returning results in
-/// exact input order.
+/// exact input order and propagating any raised error.
 pub fn[T, U] DispatchQueue::map_batch(
   self : DispatchQueue,
   items : Array[T],
-  f : (T) -> U,
-) -> Array[U] {
+  f : (T) -> U raise?,
+) -> Array[U] raise? {
   let n = items.length()
   if n == 0 {
     return []
   }
   let slots : FixedArray[U?] = FixedArray::make(n, None)
-  self.apply(n, fn(i) { slots[i] = Some(f(items[i])) })
+  self.apply(n, i => slots[i] = Some(f(items[i])))
   let out : Array[U] = Array(capacity=n)
   for i in 0..<n {
     match slots[i] {
@@ -612,12 +640,13 @@ pub fn[T, U] DispatchQueue::map_batch(
 }
 
 ///|
-/// Execute `f` on the main thread and return its typed result.
+/// Execute `f` on the main thread and return its typed result, propagating any
+/// raised error.
 ///
 /// Calls `f()` inline when already on the main thread (avoiding a
 /// `dispatch_sync(dispatch_get_main_queue())` deadlock), and dispatches via
 /// `DispatchQueue::main().exec_sync` when called from a worker thread.
-pub fn[T] DispatchQueue::sync_main(f : () -> T) -> T {
+pub fn[T] DispatchQueue::sync_main(f : () -> T raise?) -> T raise? {
   if @Objc2Runtime.is_main_thread() {
     f()
   } else {
@@ -631,20 +660,16 @@ pub fn[T] DispatchQueue::sync_main(f : () -> T) -> T {
 pub fn[T, E : Error] DispatchQueue::sync_main_try(
   f : () -> T raise E,
 ) -> T raise E {
-  if @Objc2Runtime.is_main_thread() {
-    f()
-  } else {
-    DispatchQueue::main().exec_sync_try(f)
-  }
+  DispatchQueue::sync_main(f)
 }
 
 ///|
 /// Execute `f` synchronously on `DispatchQueue::global(qos~)` and return its
-/// typed result.
+/// typed result, propagating any raised error.
 pub fn[T] DispatchQueue::exec_sync_global(
   qos? : DispatchQoS = Default,
-  f : () -> T,
-) -> T {
+  f : () -> T raise?,
+) -> T raise? {
   DispatchQueue::global(qos~).exec_sync(f)
 }
 
@@ -655,41 +680,21 @@ pub fn[T, E : Error] DispatchQueue::exec_barrier_sync_try(
   self : DispatchQueue,
   f : () -> T raise E,
 ) -> T raise E {
-  let out : Ref[Result[T, E]?] = { val: None }
-  match
-    @Objc2Runtime.block_void(fn() {
-      out.val = Some(
-        try f() catch {
-          e => Err(e)
-        } noraise {
-          v => Ok(v)
-        },
-      )
-    }) {
-    Some(b) => self.barrier_sync_block(b)
-    None => abort("DispatchQueue::exec_barrier_sync_try: failed to allocate Block")
-  }
-  match out.val {
-    Some(Ok(v)) => v
-    Some(Err(e)) => raise e
-    None => abort("DispatchQueue::exec_barrier_sync_try: block did not execute")
-  }
+  self.exec_barrier_sync(f)
 }
 
 ///|
 /// Grand Central Dispatch group (`dispatch_group_t` / `OS_dispatch_group`).
-pub struct DispatchGroup {
-  priv obj : @Objc2Runtime.Object
-}
+pub struct DispatchGroup(@Objc2Runtime.Object)
 
 ///|
 pub impl @Objc2Runtime.ObjCObject for DispatchGroup with as_object(self) {
-  self.obj
+  self.0
 }
 
 ///|
 pub impl @Objc2Runtime.ObjCObject for DispatchGroup with from_object(obj) {
-  { obj, }
+  DispatchGroup(obj)
 }
 
 ///|
@@ -702,11 +707,12 @@ pub extend DispatchGroup with @Objc2Runtime.ObjCObject::{
   as_object,
   from_object,
   static_class,
+  tap,
 }
 
 ///|
 pub impl Eq for DispatchGroup with equal(self, other) {
-  @Objc2Runtime.object_is_equal(self.obj, other.obj)
+  @Objc2Runtime.object_is_equal(self.0, other.0)
 }
 
 ///|
@@ -714,7 +720,7 @@ pub extend DispatchGroup with Eq::{ equal, not_equal }
 
 ///|
 pub impl Hash for DispatchGroup with hash_combine(self, hasher) {
-  hasher.combine_int(@Objc2Runtime.object_hash(self.obj))
+  hasher.combine_int(@Objc2Runtime.object_hash(self.0))
 }
 
 ///|
@@ -722,7 +728,7 @@ pub extend DispatchGroup with Hash::{ hash_combine, hash }
 
 ///|
 pub impl Show for DispatchGroup with output(self, logger) {
-  logger.write_string(@Objc2Runtime.object_description_string(self.obj))
+  logger.write_string(@Objc2Runtime.object_description_string(self.0))
 }
 
 ///|
@@ -733,14 +739,14 @@ pub extend DispatchGroup with Show::{ output, to_string }
 pub fn DispatchGroup::adopt(
   p : @Objc2Runtime.NullableObject,
 ) -> DispatchGroup? {
-  @Objc2Runtime.adopt_object(p).map(fn(obj) { { obj, } })
+  @Objc2Runtime.adopt_object(p).map(fn(obj) { DispatchGroup(obj) })
 }
 
 ///|
 /// Create a new dispatch group (`dispatch_group_create`).
 pub fn DispatchGroup::new() -> DispatchGroup {
   match @Objc2Runtime.adopt_object(objc2_dispatch_group_create_ffi()) {
-    Some(o) => { obj: o }
+    Some(o) => DispatchGroup(o)
     None => abort("dispatch_group_create returned nil")
   }
 }
@@ -748,13 +754,13 @@ pub fn DispatchGroup::new() -> DispatchGroup {
 ///|
 /// Manually indicate a block has entered the group (`dispatch_group_enter`).
 pub fn DispatchGroup::enter(self : DispatchGroup) -> Unit {
-  objc2_dispatch_group_enter_ffi(self.obj)
+  objc2_dispatch_group_enter_ffi(self.0)
 }
 
 ///|
 /// Manually indicate a block in the group has completed (`dispatch_group_leave`).
 pub fn DispatchGroup::leave(self : DispatchGroup) -> Unit {
-  objc2_dispatch_group_leave_ffi(self.obj)
+  objc2_dispatch_group_leave_ffi(self.0)
 }
 
 ///|
@@ -764,7 +770,7 @@ pub fn DispatchGroup::async_block(
   queue : DispatchQueue,
   block : @Objc2Runtime.Block,
 ) -> Unit {
-  objc2_dispatch_group_async_block_ffi(self.obj, queue.obj, block)
+  objc2_dispatch_group_async_block_ffi(self.0, queue.0, block)
 }
 
 ///|
@@ -774,7 +780,7 @@ pub fn DispatchGroup::notify_block(
   queue : DispatchQueue,
   block : @Objc2Runtime.Block,
 ) -> Unit {
-  objc2_dispatch_group_notify_block_ffi(self.obj, queue.obj, block)
+  objc2_dispatch_group_notify_block_ffi(self.0, queue.0, block)
 }
 
 ///|

@@ -60,3 +60,21 @@ test "PtyMaster: open, pts_name, set_winsize, read/write across PTY pair, idempo
   }
   assert_true(post_res is Err(_))
 }
+
+///|
+test "runtime_utf8_to_string and pty_utf8_to_string decode non-ASCII and invalid UTF-8 lossily" {
+  assert_eq(runtime_utf8_to_string(b""), "")
+  assert_eq(runtime_utf8_to_string(b"NSObject"), "NSObject")
+  // 2-byte, 3-byte CJK, and 4-byte emoji UTF-8 sequences
+  assert_eq(
+    runtime_utf8_to_string(b"caf\xc3\xa9-\xe4\xb8\xad\xe6\x96\x87-\xf0\x9f\x98\x80"),
+    "caf\u{e9}-\u{4e2d}\u{6587}-\u{1F600}",
+  )
+  // Lossy replacement on invalid UTF-8
+  assert_eq(runtime_utf8_to_string(b"\xff\xfeok"), "\u{FFFD}\u{FFFD}ok")
+  assert_eq(runtime_utf8_to_string(b"abc\xe6\x97"), "abc\u{FFFD}")
+  // pty_utf8_to_string shares the same pure-MoonBit decoder
+  assert_eq(pty_utf8_to_string(b""), "")
+  assert_eq(pty_utf8_to_string(b"caf\xc3\xa9"), "caf\u{e9}")
+  assert_eq(pty_utf8_to_string(b"\xffok"), "\u{FFFD}ok")
+}

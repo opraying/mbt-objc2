@@ -14,6 +14,10 @@ test "Sel String APIs: from_string, Show, null" {
   assert_true(n != s)
   // Non-ASCII names survive the UTF-8 round trip.
   assert_eq(@Objc2Runtime.Sel::from_string("caf\u{e9}:").to_string(), "caf\u{e9}:")
+  assert_eq(
+    @Objc2Runtime.Sel::from_string("ping:\u{4e2d}\u{1F600}:").to_string(),
+    "ping:\u{4e2d}\u{1F600}:",
+  )
 }
 
 ///|

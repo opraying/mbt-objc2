@@ -337,3 +337,144 @@ test "DispatchQueue::sync returns value and propagates raised errors" {
     Ok(_) => fail("expected DispatchTestBoom")
   }
 }
+
+///|
+test "DispatchQueue raise? polymorphism across exec_sync, exec_barrier_sync, sync_main, exec_sync_global, apply, apply_auto, and map_batch" {
+  let sq = @Dispatch.DispatchQueue::serial("com.objc2.raise.serial", qos=UserInitiated)
+  let cq = @Dispatch.DispatchQueue::concurrent("com.objc2.raise.concurrent", qos=UserInitiated)
+
+  let exec_err : Result[Int, DispatchTestBoom] = try
+    Ok(
+      sq.exec_sync(fn() -> Int raise DispatchTestBoom {
+        raise DispatchTestBoom("exec-sync-boom")
+      }),
+    )
+  catch {
+    e => Err(e)
+  }
+  match exec_err {
+    Err(DispatchTestBoom(msg)) => assert_eq(msg, "exec-sync-boom")
+    Ok(_) => fail("expected exec-sync-boom")
+  }
+
+  let barrier_err : Result[Int, DispatchTestBoom] = try
+    Ok(
+      cq.exec_barrier_sync(fn() -> Int raise DispatchTestBoom {
+        raise DispatchTestBoom("barrier-sync-boom")
+      }),
+    )
+  catch {
+    e => Err(e)
+  }
+  match barrier_err {
+    Err(DispatchTestBoom(msg)) => assert_eq(msg, "barrier-sync-boom")
+    Ok(_) => fail("expected barrier-sync-boom")
+  }
+
+  let main_err : Result[Int, DispatchTestBoom] = try
+    Ok(
+      @Dispatch.DispatchQueue::sync_main(fn() -> Int raise DispatchTestBoom {
+        raise DispatchTestBoom("sync-main-boom")
+      }),
+    )
+  catch {
+    e => Err(e)
+  }
+  match main_err {
+    Err(DispatchTestBoom(msg)) => assert_eq(msg, "sync-main-boom")
+    Ok(_) => fail("expected sync-main-boom")
+  }
+
+  // sync_main from a worker thread propagates raised error back across main queue hop
+  @Objc2Runtime.run_async_with_runloop(() => {
+    let hopped_err = cq.submit_async(fn() {
+      try
+        Ok(
+          @Dispatch.DispatchQueue::sync_main(fn() -> Int raise DispatchTestBoom {
+            raise DispatchTestBoom("worker-main-boom")
+          }),
+        )
+      catch {
+        e => Err(e)
+      }
+    })
+    match hopped_err {
+      Err(DispatchTestBoom(msg)) => assert_eq(msg, "worker-main-boom")
+      Ok(_) => fail("expected worker-main-boom")
+    }
+  })
+
+  let global_err : Result[Int, DispatchTestBoom] = try
+    Ok(
+      @Dispatch.DispatchQueue::exec_sync_global(
+        qos=UserInitiated,
+        fn() -> Int raise DispatchTestBoom {
+          raise DispatchTestBoom("global-boom")
+        },
+      ),
+    )
+  catch {
+    e => Err(e)
+  }
+  match global_err {
+    Err(DispatchTestBoom(msg)) => assert_eq(msg, "global-boom")
+    Ok(_) => fail("expected global-boom")
+  }
+
+  let apply_err : Result[Unit, DispatchTestBoom] = try
+    Ok(
+      cq.apply(8, fn(i) raise DispatchTestBoom {
+        if i == 5 {
+          raise DispatchTestBoom("apply-boom")
+        }
+      }),
+    )
+  catch {
+    e => Err(e)
+  }
+  match apply_err {
+    Err(DispatchTestBoom(msg)) => assert_eq(msg, "apply-boom")
+    Ok(_) => fail("expected apply-boom")
+  }
+
+  let auto_err : Result[Unit, DispatchTestBoom] = try
+    Ok(
+      @Dispatch.DispatchQueue::apply_auto(8, fn(i) raise DispatchTestBoom {
+        if i == 3 {
+          raise DispatchTestBoom("auto-boom")
+        }
+      }),
+    )
+  catch {
+    e => Err(e)
+  }
+  match auto_err {
+    Err(DispatchTestBoom(msg)) => assert_eq(msg, "auto-boom")
+    Ok(_) => fail("expected auto-boom")
+  }
+
+  let map_ok = cq.map_batch([1, 2, 3], fn(x) -> Int raise DispatchTestBoom {
+    if false {
+      raise DispatchTestBoom("never")
+    }
+    x * 10
+  })
+  assert_eq(map_ok, [10, 20, 30])
+
+  let map_err : Result[Array[Int], DispatchTestBoom] = try
+    Ok(
+      cq.map_batch([1, 2, 3, 4], fn(x) -> Int raise DispatchTestBoom {
+        if x == 3 {
+          raise DispatchTestBoom("map-boom")
+        }
+        x * 10
+      }),
+    )
+  catch {
+    e => Err(e)
+  }
+  match map_err {
+    Err(DispatchTestBoom(msg)) => assert_eq(msg, "map-boom")
+    Ok(_) => fail("expected map-boom")
+  }
+}

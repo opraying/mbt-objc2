@@ -480,3 +480,50 @@ test "StatusError: kind, code, Show with platform messages" {
   }
   assert_true(@Objc2Runtime.take_cferror() is None)
 }
+
+///|
+priv suberror CFWithRawTestError {
+  Boom(String)
+}
+
+///|
+test "CFRetained::with_raw supports non-raising and raising closures with keep_alive" {
+  let s = @Objc2Runtime.cfstring_from_string("hello-cf").unwrap()
+  let plain = s.with_raw(fn(raw) { @Objc2Runtime.cfstring_to_string(raw) })
+  assert_eq(plain, "hello-cf")
+
+  let ok_res : Result[String, CFWithRawTestError] = try
+    Ok(
+      s.with_raw(fn(raw) raise CFWithRawTestError {
+        if false {
+          raise Boom("never")
+        }
+        @Objc2Runtime.cfstring_to_string(raw)
+      }),
+    )
+  catch {
+    e => Err(e)
+  }
+  assert_true(ok_res is Ok("hello-cf"))
+
+  let s2 = @Objc2Runtime.cfstring_from_string("with-raw-raise").unwrap()
+  let seen_rc = Ref(0L)
+  let seen_str = Ref("")
+  let err_res : Result[String, CFWithRawTestError] = try
+    Ok(
+      s2.with_raw(fn(raw) raise CFWithRawTestError {
+        seen_rc.val = @Objc2Runtime.cf_retain_count(raw)
+        seen_str.val = @Objc2Runtime.cfstring_to_string(raw)
+        raise Boom("cf-boom")
+      }),
+    )
+  catch {
+    e => Err(e)
+  }
+  assert_true(seen_rc.val >= 1L)
+  assert_eq(seen_str.val, "with-raw-raise")
+  match err_res {
+    Err(Boom(msg)) => assert_eq(msg, "cf-boom")
+    Ok(_) => fail("expected Boom")
+  }
+}

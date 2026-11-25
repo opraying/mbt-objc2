@@ -2,9 +2,7 @@
 /// The `NSInvocation` an invocation method (`Methods::add_invocation`)
 /// receives. Argument indices are 0-based (the first argument after `_cmd`);
 /// a getter on a mismatched or missing argument returns zero / `None`.
-pub struct Invocation {
-  priv obj : Object
-}
+pub struct Invocation(Object)
 
 ///|
 #borrow(inv)
@@ -91,53 +89,53 @@ extern "C" fn objc2_inv_ret_ptr(inv : Object, p : Ptr) -> Unit = "objc2_inv_ret_
 ///|
 /// Wrap an `NSInvocation` object.
 pub fn Invocation::from_object(obj : Object) -> Invocation {
-  { obj, }
+  Invocation(obj)
 }
 
 ///|
 pub fn Invocation::as_object(self : Invocation) -> Object {
-  self.obj
+  self.0
 }
 
 ///|
 /// The invoked selector.
 pub fn Invocation::selector(self : Invocation) -> Sel {
-  objc2_inv_selector(self.obj)
+  objc2_inv_selector(self.0)
 }
 
 ///|
 /// Number of arguments after `self` and `_cmd`.
 pub fn Invocation::arg_count(self : Invocation) -> Int {
-  objc2_inv_arg_count(self.obj)
+  objc2_inv_arg_count(self.0)
 }
 
 ///|
 /// Integer argument `i` (`char` … `long long`, `BOOL`), sign- or
 /// zero-extended by its declared type.
 pub fn Invocation::arg_int(self : Invocation, i : Int) -> Int64 {
-  objc2_inv_arg_int(self.obj, i)
+  objc2_inv_arg_int(self.0, i)
 }
 
 ///|
 pub fn Invocation::arg_uint(self : Invocation, i : Int) -> UInt64 {
-  objc2_inv_arg_int(self.obj, i).reinterpret_as_uint64()
+  objc2_inv_arg_int(self.0, i).reinterpret_as_uint64()
 }
 
 ///|
 pub fn Invocation::arg_bool(self : Invocation, i : Int) -> Bool {
-  objc2_inv_arg_int(self.obj, i) != 0L
+  objc2_inv_arg_int(self.0, i) != 0L
 }
 
 ///|
 /// `double` / `float` argument `i`.
 pub fn Invocation::arg_double(self : Invocation, i : Int) -> Double {
-  objc2_inv_arg_double(self.obj, i)
+  objc2_inv_arg_double(self.0, i)
 }
 
 ///|
 /// Object (or Block / Class) argument `i`, retained; `None` for `nil`.
 pub fn Invocation::arg_object(self : Invocation, i : Int) -> Object? {
-  adopt_object(objc2_inv_arg_object(self.obj, i))
+  adopt_object(objc2_inv_arg_object(self.0, i))
 }
 
 ///|
@@ -146,14 +144,14 @@ pub fn Invocation::arg_object(self : Invocation, i : Int) -> Object? {
 pub fn Invocation::arg_block(self : Invocation, i : Int) -> Block? {
   match self.arg_object(i) {
     None => None
-    Some(_) => Some(objc2_inv_arg_block(self.obj, i))
+    Some(_) => Some(objc2_inv_arg_block(self.0, i))
   }
 }
 
 ///|
 /// Selector argument `i`.
 pub fn Invocation::arg_sel(self : Invocation, i : Int) -> Sel {
-  objc2_inv_arg_sel(self.obj, i)
+  objc2_inv_arg_sel(self.0, i)
 }
 
 ///|
@@ -161,36 +159,36 @@ pub fn Invocation::arg_sel(self : Invocation, i : Int) -> Sel {
 /// `CGSize` 2).
 pub fn Invocation::arg_doubles(self : Invocation, i : Int, n : Int) -> FixedArray[Double] {
   let out = FixedArray::make(n, 0.0)
-  objc2_inv_arg_doubles(self.obj, i, out, n)
+  objc2_inv_arg_doubles(self.0, i, out, n)
   out
 }
 
 ///|
 /// Set an integer / `BOOL` result (narrowed to the declared type).
 pub fn Invocation::set_return_int(self : Invocation, v : Int64) -> Unit {
-  objc2_inv_ret_int(self.obj, v)
+  objc2_inv_ret_int(self.0, v)
 }
 
 ///|
 pub fn Invocation::set_return_bool(self : Invocation, v : Bool) -> Unit {
-  objc2_inv_ret_int(self.obj, if v { 1L } else { 0L })
+  objc2_inv_ret_int(self.0, if v { 1L } else { 0L })
 }
 
 ///|
 pub fn Invocation::set_return_double(self : Invocation, v : Double) -> Unit {
-  objc2_inv_ret_double(self.obj, v)
+  objc2_inv_ret_double(self.0, v)
 }
 
 ///|
 /// Set an object result (returned +0 and autoreleased, like a getter).
 pub fn Invocation::set_return_object(self : Invocation, v : Object?) -> Unit {
-  objc2_inv_ret_object(self.obj, object_or_none(v))
+  objc2_inv_ret_object(self.0, object_or_none(v))
 }
 
 ///|
 /// Pointer (`^...` / `*`) argument `i` (`Ptr::null()` when mismatched or NULL).
 pub fn Invocation::arg_ptr(self : Invocation, i : Int) -> Ptr {
-  objc2_inv_arg_ptr(self.obj, i)
+  objc2_inv_arg_ptr(self.0, i)
 }
 
 ///|
@@ -201,7 +199,7 @@ pub fn Invocation::arg_u64s(
   n : Int,
 ) -> FixedArray[Int64] {
   let out = FixedArray::make(n, 0L)
-  objc2_inv_arg_u64s(self.obj, i, out, n)
+  objc2_inv_arg_u64s(self.0, i, out, n)
   out
 }
 
@@ -211,7 +209,7 @@ pub fn Invocation::set_return_doubles(
   self : Invocation,
   vals : FixedArray[Double],
 ) -> Unit {
-  objc2_inv_ret_doubles(self.obj, vals, vals.length())
+  objc2_inv_ret_doubles(self.0, vals, vals.length())
 }
 
 ///|
@@ -220,11 +218,11 @@ pub fn Invocation::set_return_u64s(
   self : Invocation,
   vals : FixedArray[Int64],
 ) -> Unit {
-  objc2_inv_ret_u64s(self.obj, vals, vals.length())
+  objc2_inv_ret_u64s(self.0, vals, vals.length())
 }
 
 ///|
 /// Set a raw pointer (`^...` / `*`) return value.
 pub fn Invocation::set_return_ptr(self : Invocation, p : Ptr) -> Unit {
-  objc2_inv_ret_ptr(self.obj, p)
+  objc2_inv_ret_ptr(self.0, p)
 }

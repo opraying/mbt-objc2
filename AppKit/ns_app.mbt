@@ -24,6 +24,16 @@ pub fn NSWindow::buffered_rect(
 }
 
 ///|
+/// Set `self`'s content view from any `&IsNSView` (or clear it when `view` is omitted).
+pub fn NSWindow::set_view(self : NSWindow, view? : &IsNSView) -> Unit {
+  let raw = match view {
+    Some(v) => Some(v.as_nsview())
+    None => None
+  }
+  self.set_content_view(raw)
+}
+
+///|
 /// Allocate and initialize an `NSView` with `frame`.
 pub fn NSView::with_frame(frame : @CoreFoundation.CGRect) -> NSView {
   NSView::alloc().init_with_frame(frame)
