@@ -30,8 +30,10 @@
             config.allowUnfree = true;
           };
           libclang = pkgs.llvmPackages.libclang;
-          # Missing on platforms without a mirrored binary (e.g. x86_64-darwin).
-          moonbitToolchain = moonbit-overlay.packages.${system}.latest or null;
+          # Compiler every mbt-* package is built and checked with.
+          # Missing on systems the overlay does not publish.
+          moonbitVersion = "v0.10.22+124d61d05+738607b";
+          moonbitToolchain = moonbit-overlay.packages.${system}.${moonbitVersion} or null;
         in
         {
           default = pkgs.mkShellNoCC {
