@@ -15,8 +15,13 @@ pub(all) struct UIEdgeInsets {
 }
 
 ///|
-pub fn UIEdgeInsets::new(top : Double, left : Double, bottom : Double, right : Double) -> UIEdgeInsets {
-  { top, left, bottom, right }
+pub fn UIEdgeInsets::new(
+  top : Double,
+  left : Double,
+  bottom : Double,
+  right : Double,
+) -> UIEdgeInsets {
+  { top, left, bottom, right, }
 }
 
 ///|
@@ -29,7 +34,7 @@ pub extend UIEdgeInsets with Default::{default}
 pub extend UIEdgeInsets with @debug.Debug::{to_repr}
 
 ///|
-pub impl Show for UIEdgeInsets with output(self, logger) {
+pub impl Show for UIEdgeInsets with fn output(self, logger) {
   logger.write_string("UIEdgeInsets { ")
   logger.write_string("top: ")
   logger.write_string(self.top.to_string())
@@ -63,7 +68,7 @@ pub extend UIOffset with Default::{default}
 pub extend UIOffset with @debug.Debug::{to_repr}
 
 ///|
-pub impl Show for UIOffset with output(self, logger) {
+pub impl Show for UIOffset with fn output(self, logger) {
   logger.write_string("UIOffset { ")
   logger.write_string("horizontal: ")
   logger.write_string(self.horizontal.to_string())
@@ -77,7 +82,7 @@ pub extend UIOffset with Show::{output, to_string}
 
 ///|
 pub fn UIOffset::new(horizontal : Double, vertical : Double) -> UIOffset {
-  { horizontal, vertical }
+  { horizontal, vertical, }
 }
 
 ///|
@@ -100,7 +105,7 @@ pub extend NSDirectionalEdgeInsets with Default::{default}
 pub extend NSDirectionalEdgeInsets with @debug.Debug::{to_repr}
 
 ///|
-pub impl Show for NSDirectionalEdgeInsets with output(self, logger) {
+pub impl Show for NSDirectionalEdgeInsets with fn output(self, logger) {
   logger.write_string("NSDirectionalEdgeInsets { ")
   logger.write_string("top: ")
   logger.write_string(self.top.to_string())
@@ -123,5 +128,5 @@ pub fn NSDirectionalEdgeInsets::new(
   bottom : Double,
   trailing : Double,
 ) -> NSDirectionalEdgeInsets {
-  { top, leading, bottom, trailing }
+  { top, leading, bottom, trailing, }
 }

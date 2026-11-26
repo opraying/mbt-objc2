@@ -63,7 +63,11 @@ fn record_split(encode : String, spelling : String) -> SplitStruct? {
     if count == 0 {
       decl.write_string("  \{base} \{fname};\n")
       for f in sp.fields {
-        fields.push({ ..f, name: "\{fname}_\{f.name}", access: "\{fname}.\{f.access}" })
+        fields.push({
+          ..f,
+          name: "\{fname}_\{f.name}",
+          access: "\{fname}.\{f.access}",
+        })
       }
     } else {
       decl.write_string("  \{base} \{fname}[\{count}];\n")

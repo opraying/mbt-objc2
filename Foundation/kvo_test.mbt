@@ -8,8 +8,12 @@
 test "KVO: observeValueForKeyPath receives Ptr context and change dict until removed" {
   let events : Array[(String, String, String, Int64)] = []
   let ctx_a = @Objc2Runtime.Ptr::from_addr(0xCAFEBABEL)
-  let new_key = @Foundation.NSString::of(@Foundation.ns_key_value_change_new_key().unwrap()).as_nsobject()
-  let old_key = @Foundation.NSString::of(@Foundation.ns_key_value_change_old_key().unwrap()).as_nsobject()
+  let new_key = @Foundation.NSString::of(
+    @Foundation.ns_key_value_change_new_key().unwrap(),
+  ).as_nsobject()
+  let old_key = @Foundation.NSString::of(
+    @Foundation.ns_key_value_change_old_key().unwrap(),
+  ).as_nsobject()
   let str_cls = @Foundation.NSString::static_class().unwrap()
 
   let observer_decl = @Objc2Runtime.ClassDecl::new("Obc2FoundationKvoObserver")
@@ -27,7 +31,8 @@ test "KVO: observeValueForKeyPath receives Ptr context and change dict until rem
       let new_s = match change {
         Some(d) =>
           match d.object_for_key(new_key) {
-            Some(v) => @Foundation.NSString::from_object(v.as_object()).to_string()
+            Some(v) =>
+              @Foundation.NSString::from_object(v.as_object()).to_string()
             None => "<none>"
           }
         None => "<nodict>"
@@ -56,7 +61,12 @@ test "KVO: observeValueForKeyPath receives Ptr context and change dict until rem
   let opts = @Foundation.NSKeyValueObservingOptions::new() |
     @Foundation.NSKeyValueObservingOptions::old()
 
-  target.add_observer(observer, for_key_path="title", options=opts, context=ctx_a)
+  target.add_observer(
+    observer,
+    for_key_path="title",
+    options=opts,
+    context=ctx_a,
+  )
   target_dict.set_object_for_key(
     @Foundation.NSString::of("first").as_nsobject(),
     key,

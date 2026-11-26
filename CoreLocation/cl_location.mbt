@@ -21,7 +21,7 @@ pub fn cl_location_coordinate2d_make(
   latitude : Double,
   longitude : Double,
 ) -> CLLocationCoordinate2D {
-  { latitude, longitude }
+  { latitude, longitude, }
 }
 
 ///|
@@ -135,17 +135,17 @@ pub fn CLFloor::static_class() -> Class? {
 }
 
 ///|
-pub impl @Objc2Runtime.ObjCObject for CLFloor with as_object(self) {
+pub impl @Objc2Runtime.ObjCObject for CLFloor with fn as_object(self) {
   self.as_object()
 }
 
 ///|
-pub impl @Objc2Runtime.ObjCObject for CLFloor with from_object(obj) {
+pub impl @Objc2Runtime.ObjCObject for CLFloor with fn from_object(obj) {
   CLFloor::from_object(obj)
 }
 
 ///|
-pub impl @Objc2Runtime.ObjCObject for CLFloor with static_class() {
+pub impl @Objc2Runtime.ObjCObject for CLFloor with fn static_class() {
   CLFloor::static_class()
 }
 
@@ -153,7 +153,7 @@ pub impl @Objc2Runtime.ObjCObject for CLFloor with static_class() {
 pub extend CLFloor with @Objc2Runtime.ObjCObject::{tap}
 
 ///|
-pub impl Eq for CLFloor with equal(self, other) {
+pub impl Eq for CLFloor with fn equal(self, other) {
   @Objc2Runtime.object_is_equal(self.as_object(), other.as_object())
 }
 
@@ -161,7 +161,7 @@ pub impl Eq for CLFloor with equal(self, other) {
 pub extend CLFloor with Eq::{equal, not_equal}
 
 ///|
-pub impl Hash for CLFloor with hash_combine(self, hasher) {
+pub impl Hash for CLFloor with fn hash_combine(self, hasher) {
   hasher.combine_int(@Objc2Runtime.object_hash(self.as_object()))
 }
 
@@ -169,7 +169,7 @@ pub impl Hash for CLFloor with hash_combine(self, hasher) {
 pub extend CLFloor with Hash::{hash_combine, hash}
 
 ///|
-pub impl Show for CLFloor with output(self, logger) {
+pub impl Show for CLFloor with fn output(self, logger) {
   logger.write_string(@Objc2Runtime.object_description_string(self.as_object()))
 }
 
@@ -267,21 +267,21 @@ pub fn CLLocationSourceInformation::static_class() -> Class? {
 }
 
 ///|
-pub impl @Objc2Runtime.ObjCObject for CLLocationSourceInformation with as_object(
+pub impl @Objc2Runtime.ObjCObject for CLLocationSourceInformation with fn as_object(
   self,
 ) {
   self.as_object()
 }
 
 ///|
-pub impl @Objc2Runtime.ObjCObject for CLLocationSourceInformation with from_object(
+pub impl @Objc2Runtime.ObjCObject for CLLocationSourceInformation with fn from_object(
   obj,
 ) {
   CLLocationSourceInformation::from_object(obj)
 }
 
 ///|
-pub impl @Objc2Runtime.ObjCObject for CLLocationSourceInformation with static_class() {
+pub impl @Objc2Runtime.ObjCObject for CLLocationSourceInformation with fn static_class() {
   CLLocationSourceInformation::static_class()
 }
 
@@ -289,7 +289,7 @@ pub impl @Objc2Runtime.ObjCObject for CLLocationSourceInformation with static_cl
 pub extend CLLocationSourceInformation with @Objc2Runtime.ObjCObject::{tap}
 
 ///|
-pub impl Eq for CLLocationSourceInformation with equal(self, other) {
+pub impl Eq for CLLocationSourceInformation with fn equal(self, other) {
   @Objc2Runtime.object_is_equal(self.as_object(), other.as_object())
 }
 
@@ -297,7 +297,7 @@ pub impl Eq for CLLocationSourceInformation with equal(self, other) {
 pub extend CLLocationSourceInformation with Eq::{equal, not_equal}
 
 ///|
-pub impl Hash for CLLocationSourceInformation with hash_combine(self, hasher) {
+pub impl Hash for CLLocationSourceInformation with fn hash_combine(self, hasher) {
   hasher.combine_int(@Objc2Runtime.object_hash(self.as_object()))
 }
 
@@ -305,7 +305,7 @@ pub impl Hash for CLLocationSourceInformation with hash_combine(self, hasher) {
 pub extend CLLocationSourceInformation with Hash::{hash_combine, hash}
 
 ///|
-pub impl Show for CLLocationSourceInformation with output(self, logger) {
+pub impl Show for CLLocationSourceInformation with fn output(self, logger) {
   logger.write_string(@Objc2Runtime.object_description_string(self.as_object()))
 }
 
@@ -369,7 +369,11 @@ pub fn CLLocationSourceInformation::init_with_software_simulation_state_and_exte
   is_accessory : Bool,
 ) -> CLLocationSourceInformation? {
   CLLocationSourceInformation::adopt(
-    objc2_cl_source_info_init_states(self.as_object(), is_software, is_accessory),
+    objc2_cl_source_info_init_states(
+      self.as_object(),
+      is_software,
+      is_accessory,
+    ),
   )
 }
 
@@ -383,8 +387,7 @@ pub fn CLLocationSourceInformation::from_states(
     None => None
     Some(s) =>
       s.init_with_software_simulation_state_and_external_accessory_state(
-        is_software,
-        is_accessory,
+        is_software, is_accessory,
       )
   }
 }
@@ -444,17 +447,17 @@ pub fn CLLocation::static_class() -> Class? {
 }
 
 ///|
-pub impl @Objc2Runtime.ObjCObject for CLLocation with as_object(self) {
+pub impl @Objc2Runtime.ObjCObject for CLLocation with fn as_object(self) {
   self.as_object()
 }
 
 ///|
-pub impl @Objc2Runtime.ObjCObject for CLLocation with from_object(obj) {
+pub impl @Objc2Runtime.ObjCObject for CLLocation with fn from_object(obj) {
   CLLocation::from_object(obj)
 }
 
 ///|
-pub impl @Objc2Runtime.ObjCObject for CLLocation with static_class() {
+pub impl @Objc2Runtime.ObjCObject for CLLocation with fn static_class() {
   CLLocation::static_class()
 }
 
@@ -462,7 +465,7 @@ pub impl @Objc2Runtime.ObjCObject for CLLocation with static_class() {
 pub extend CLLocation with @Objc2Runtime.ObjCObject::{tap}
 
 ///|
-pub impl Eq for CLLocation with equal(self, other) {
+pub impl Eq for CLLocation with fn equal(self, other) {
   @Objc2Runtime.object_is_equal(self.as_object(), other.as_object())
 }
 
@@ -470,7 +473,7 @@ pub impl Eq for CLLocation with equal(self, other) {
 pub extend CLLocation with Eq::{equal, not_equal}
 
 ///|
-pub impl Hash for CLLocation with hash_combine(self, hasher) {
+pub impl Hash for CLLocation with fn hash_combine(self, hasher) {
   hasher.combine_int(@Objc2Runtime.object_hash(self.as_object()))
 }
 
@@ -478,7 +481,7 @@ pub impl Hash for CLLocation with hash_combine(self, hasher) {
 pub extend CLLocation with Hash::{hash_combine, hash}
 
 ///|
-pub impl Show for CLLocation with output(self, logger) {
+pub impl Show for CLLocation with fn output(self, logger) {
   logger.write_string(@Objc2Runtime.object_description_string(self.as_object()))
 }
 
@@ -742,11 +745,7 @@ pub fn CLLocation::from_coordinate(
     None => None
     Some(loc) =>
       loc.init_with_coordinate_altitude_horizontal_accuracy_vertical_accuracy_timestamp(
-        coordinate,
-        altitude,
-        horizontal_accuracy,
-        vertical_accuracy,
-        timestamp,
+        coordinate, altitude, horizontal_accuracy, vertical_accuracy, timestamp,
       )
   }
 }
@@ -758,7 +757,7 @@ pub fn CLLocation::coordinate(self : CLLocation) -> CLLocationCoordinate2D {
     self.as_object(),
     @Objc2Runtime.sel_register(b"coordinate"),
   )
-  { latitude, longitude }
+  { latitude, longitude, }
 }
 
 ///|
@@ -912,7 +911,7 @@ pub fn CLCircularRegion::from_center(
 ) -> CLCircularRegion {
   CLCircularRegion::alloc().init_with_center(
     center,
-    radius=radius,
+    radius~,
     identifier=@Foundation.NSString::of(identifier),
   )
 }

@@ -26,8 +26,8 @@ test "CBUUID 16-bit, 128-bit, data, and NSUUID round-trips" {
   assert_eq(hr.uuid_string(), "180D")
   assert_eq(hr.data().to_bytes(), b"\x18\x0d")
   let from_data = @CoreBluetooth.CBUUID::uuid_with_data(
-      @Foundation.NSData::from_bytes(b"\x2a\x37"),
-    )
+    @Foundation.NSData::from_bytes(b"\x2a\x37"),
+  )
   assert_eq(from_data.uuid_string(), "2A37")
   assert_true(from_data.as_nsobject().is_equal(uuid("2a37").as_nsobject()))
   assert_false(from_data.as_nsobject().is_equal(hr.as_nsobject()))
@@ -45,10 +45,10 @@ test "CBMutableService, CBMutableCharacteristic, CBMutableDescriptor" {
     @CoreBluetooth.CBCharacteristicProperties::notify()
   let perms = @CoreBluetooth.CBAttributePermissions::readable()
   let chr = @CoreBluetooth.CBMutableCharacteristic::alloc().init_with_type(
-      uuid("2A37"),
-      properties=props,
-      permissions=perms,
-    )
+    uuid("2A37"),
+    properties=props,
+    permissions=perms,
+  )
   assert_eq(chr.properties().bits(), 18L)
   assert_eq(chr.permissions().bits(), 1L)
   assert_true(chr.value() is None)
@@ -63,24 +63,28 @@ test "CBMutableService, CBMutableCharacteristic, CBMutableDescriptor" {
     ),
   )
   let desc = @CoreBluetooth.CBMutableDescriptor::alloc().init_with_type(
-      desc_uuid,
-      value=@Foundation.NSString::of("Heart Rate").as_nsobject(),
-    )
+    desc_uuid,
+    value=@Foundation.NSString::of("Heart Rate").as_nsobject(),
+  )
   let desc_val : @Foundation.NSString = need(
     @Objc2Runtime.cast(need(desc.as_cbdescriptor().value(), "descriptor value")),
     "cast descriptor value",
   )
   assert_eq(desc_val.to_string(), "Heart Rate")
-  chr.set_descriptors(Some(@Foundation.NSArrayOf::from_array([desc.as_cbdescriptor()])))
+  chr.set_descriptors(
+    Some(@Foundation.NSArrayOf::from_array([desc.as_cbdescriptor()])),
+  )
   assert_eq(need(chr.descriptors(), "descriptors").count(), 1UL)
 
   let svc = @CoreBluetooth.CBMutableService::alloc().init_with_type(
-      uuid("180D"),
-      primary=true,
-    )
+    uuid("180D"),
+    primary=true,
+  )
   assert_true(svc.as_cbservice().is_primary())
   assert_true(svc.characteristics() is None)
-  svc.set_characteristics(Some(@Foundation.NSArrayOf::from_array([chr.as_cbcharacteristic()])))
+  svc.set_characteristics(
+    Some(@Foundation.NSArrayOf::from_array([chr.as_cbcharacteristic()])),
+  )
   assert_eq(need(svc.characteristics(), "characteristics").count(), 1UL)
   let svc_uuid = svc.as_cbattribute().uuid()
   assert_eq(svc_uuid.uuid_string(), "180D")
@@ -90,10 +94,19 @@ test "CBMutableService, CBMutableCharacteristic, CBMutableDescriptor" {
 
 ///|
 test "CoreBluetooth constants and class-level authorization" {
-  assert_eq(need(@CoreBluetooth.cb_error_domain(), "CBErrorDomain"), "CBErrorDomain")
-  assert_eq(need(@CoreBluetooth.cbatt_error_domain(), "CBATTErrorDomain"), "CBATTErrorDomain")
   assert_eq(
-    need(@CoreBluetooth.cbuuid_client_characteristic_configuration_string(), "CCCD"),
+    need(@CoreBluetooth.cb_error_domain(), "CBErrorDomain"),
+    "CBErrorDomain",
+  )
+  assert_eq(
+    need(@CoreBluetooth.cbatt_error_domain(), "CBATTErrorDomain"),
+    "CBATTErrorDomain",
+  )
+  assert_eq(
+    need(
+      @CoreBluetooth.cbuuid_client_characteristic_configuration_string(),
+      "CCCD",
+    ),
     "2902",
   )
   assert_eq(

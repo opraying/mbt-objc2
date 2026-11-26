@@ -24,7 +24,8 @@ fn ns(s : Bytes) -> @Foundation.NSString {
 ///|
 /// `NSAppleScript` is a macOS-only Foundation class.
 fn on_macos() -> Bool {
-  @Objc2Runtime.adopt_class(@Objc2Runtime.class_get(b"NSAppleScript")) is Some(_)
+  @Objc2Runtime.adopt_class(@Objc2Runtime.class_get(b"NSAppleScript"))
+  is Some(_)
 }
 
 ///|
@@ -51,7 +52,7 @@ test "SKMutablePayment username, request data, ask-to-buy, discount" {
   let discount = @StoreKit.SKPaymentDiscount::alloc().init_with_identifier(
     ns(b"intro-offer"),
     key_identifier=ns(b"KEY123"),
-    nonce=nonce,
+    nonce~,
     signature=ns(b"c2lnbmF0dXJl"),
     timestamp=@Foundation.NSNumber::new_i64(1700000000000L),
   )
@@ -68,8 +69,14 @@ test "SKMutablePayment username, request data, ask-to-buy, discount" {
   // Read back through the immutable SKPayment view.
   let base = pay.as_skpayment()
   assert_eq(base.product_identifier(), "com.objc2.sub.monthly")
-  assert_eq(need(base.application_username(), "applicationUsername"), "hashed-user-42")
-  assert_eq(need(base.request_data(), "requestData").to_bytes(), b"\x00\x01\x02")
+  assert_eq(
+    need(base.application_username(), "applicationUsername"),
+    "hashed-user-42",
+  )
+  assert_eq(
+    need(base.request_data(), "requestData").to_bytes(),
+    b"\x00\x01\x02",
+  )
   assert_true(base.simulates_ask_to_buy_in_sandbox())
   assert_eq(base.quantity(), 1L)
   assert_eq(
@@ -86,18 +93,33 @@ test "SKProductsRequest and SKReceiptRefreshRequest configuration" {
     ns(b"com.objc2.a"),
     ns(b"com.objc2.b"),
   ])
-  let req = @StoreKit.SKProductsRequest::alloc().init_with_product_identifiers(ids)
+  let req = @StoreKit.SKProductsRequest::alloc().init_with_product_identifiers(
+    ids,
+  )
   let delegate = @Foundation.NSObject::new()
-  req.set_delegate(Some(@StoreKit.SKProductsRequestDelegate::from_object(delegate.as_object())))
-  assert_true(need(req.delegate(), "delegate").as_object() == delegate.as_object())
+  req.set_delegate(
+    Some(@StoreKit.SKProductsRequestDelegate::from_object(delegate.as_object())),
+  )
+  assert_true(
+    need(req.delegate(), "delegate").as_object() == delegate.as_object(),
+  )
   req.set_delegate(None)
   assert_true(req.delegate() is None)
   let _ : @StoreKit.SKRequest = req.as_skrequest()
 
-  let expired = need(@StoreKit.sk_receipt_property_is_expired(), "SKReceiptPropertyIsExpired")
+  let expired = need(
+    @StoreKit.sk_receipt_property_is_expired(),
+    "SKReceiptPropertyIsExpired",
+  )
   assert_eq(expired, "expired")
-  assert_eq(need(@StoreKit.sk_receipt_property_is_revoked(), "revoked"), "revoked")
-  assert_eq(need(@StoreKit.sk_receipt_property_is_volume_purchase(), "vpp"), "vpp")
+  assert_eq(
+    need(@StoreKit.sk_receipt_property_is_revoked(), "revoked"),
+    "revoked",
+  )
+  assert_eq(
+    need(@StoreKit.sk_receipt_property_is_volume_purchase(), "vpp"),
+    "vpp",
+  )
   let props = @Foundation.NSDictionary::of_pairs([
     (@Foundation.NSString::of(expired), @Foundation.NSNumber::new_bool(true)),
   ])
@@ -135,7 +157,10 @@ test "StoreKit constants" {
   assert_eq(@StoreKit.SKErrorUnsupportedPlatform, 19L)
   assert_eq(@StoreKit.SKPaymentTransactionStateDeferred, 4L)
   assert_eq(@StoreKit.SKProductPeriodUnitYear, 3UL)
-  assert_eq(@StoreKit.SKCloudServiceCapability::add_to_cloud_music_library().bits(), 256L)
+  assert_eq(
+    @StoreKit.SKCloudServiceCapability::add_to_cloud_music_library().bits(),
+    256L,
+  )
   assert_eq(@StoreKit.SKANErrorImpressionTooShort, 11L)
 }
 

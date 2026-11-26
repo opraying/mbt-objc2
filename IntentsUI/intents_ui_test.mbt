@@ -38,15 +38,15 @@ fn sample_shortcut() -> @Intents.INShortcut {
     @Foundation.NSString::of("dev.objc2.order-coffee"),
   )
   activity.set_title(Some(@Foundation.NSString::of("Order coffee")))
-  @Intents.INShortcut::alloc().init_with_user_activity(
-    activity,
-  )
+  @Intents.INShortcut::alloc().init_with_user_activity(activity)
 }
 
 ///|
 test "INUIAddVoiceShortcutButton class" {
   guard platform_has(["INUIAddVoiceShortcutButton"]) else { return }
-  ignore(@IntentsUI.INUIAddVoiceShortcutButton::is_compatible_with_responsive_scrolling())
+  ignore(
+    @IntentsUI.INUIAddVoiceShortcutButton::is_compatible_with_responsive_scrolling(),
+  )
   assert_true(@IntentsUI.INUIAddVoiceShortcutButton::hash() != 0UL)
 }
 
@@ -66,10 +66,7 @@ test "INUIAddVoiceShortcutButton style, cornerRadius, shortcut round-trip" {
   button.set_shortcut(Some(sample_shortcut()))
   let back = need(button.shortcut(), "shortcut")
   let activity = need(back.user_activity(), "userActivity")
-  assert_eq(
-    activity.activity_type(),
-    "dev.objc2.order-coffee",
-  )
+  assert_eq(activity.activity_type(), "dev.objc2.order-coffee")
   button.set_shortcut(None)
   assert_true(button.shortcut() is None)
 }

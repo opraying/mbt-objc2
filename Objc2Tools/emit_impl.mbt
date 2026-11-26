@@ -110,8 +110,7 @@ fn emit_impl_hook(
   let ret_shape = if ret == 'Q' { 'q' } else { ret }
   let add_fn = match impl_add_fn(ret_shape, shape.to_string()) {
     Some(f) => f
-    None =>
-      return emit_inv_hook(owner, is_protocol, meth, hook, names, config)
+    None => return emit_inv_hook(owner, is_protocol, meth, hook, names, config)
   }
   let lam : Array[String] = ["me"]
   let tys : Array[String] = [owner]
@@ -133,14 +132,23 @@ fn emit_impl_hook(
         let nullable = meth.args[i].ty.nullability == Some("nullable")
         if nullable {
           tys.push("\{t}?")
-          conv.push(if t == "Object" { v } else { "\{v}.map(fn(x) { \{t}::from_object(x) })" })
+          conv.push(
+            if t == "Object" {
+              v
+            } else {
+              "\{v}.map(fn(x) { \{t}::from_object(x) })"
+            },
+          )
         } else {
           tys.push(t)
           guards.push("      guard \{v} is Some(\{v}) else { \{default} }")
           conv.push(if t == "Object" { v } else { "\{t}::from_object(\{v})" })
         }
       }
-      'q' | 'Q' if typed_scalar_of(meth.args[i].ty.encode, meth.args[i].ty.spelling)
+      'q' | 'Q' if typed_scalar_of(
+          meth.args[i].ty.encode,
+          meth.args[i].ty.spelling,
+        )
         is Some(ts) => {
         lam.push(v)
         tys.push(ts.pub_ty())
@@ -190,7 +198,8 @@ fn emit_impl_hook(
   let conform = if is_protocol { ".conform(\"\{owner}\")" } else { "" }
   let what = if is_protocol { "protocol" } else { "override of" }
   let lines = [
-    "///|", "/// Implement `-\{meth.selector}` (\{what} `\{owner}`) on the class `decl`",
+    "///|",
+    "/// Implement `-\{meth.selector}` (\{what} `\{owner}`) on the class `decl`",
     "/// declares; selector and `@encode` from the SDK. A `nil` for a non-null",
     "/// argument skips `f`.",
     "pub fn \{owner}::\{hook}(decl : @Objc2Runtime.ClassDecl, f : (\{tys.join(", ")}) -> \{ret_ty}) -> @Objc2Runtime.ClassDecl {",
@@ -244,7 +253,7 @@ fn impl_hook_chunks(
   }
   // Short names first (`on_number_of_rows_in_section`), long form when the
   // short one collides inside this owner.
-  let short_count : Map[String, Int] = Map([])
+  let short_count : Map[String, Int32] = Map([])
   let shorts = pending.map(fn(item) {
     let s = impl_short_name(item.0, item.1)
     short_count.set(s, short_count.get(s).unwrap_or(0) + 1)
@@ -259,7 +268,7 @@ fn impl_hook_chunks(
   // (`tableView:willDisplayCell:forRowAtIndexPath:` → `will_display_cell`,
   // `URLSession:task:didSendBodyData:…` → `task_did_send_body_data`).
   let prefixes = pending.map(fn(item) { impl_piece_prefixes(item.0) })
-  let prefix_count : Map[String, Int] = Map([])
+  let prefix_count : Map[String, Int32] = Map([])
   for ps in prefixes {
     for p in ps {
       prefix_count.set(p, prefix_count.get(p).unwrap_or(0) + 1)
@@ -276,13 +285,15 @@ fn impl_hook_chunks(
     } else {
       long
     }
-    let pick = prefixes[i].iter().find_first(fn(p) {
-      p.length() < short.length() &&
-      prefix_count.get(p) == Some(1) &&
-      short_count.get(p) is None &&
-      !long_names.contains(p) &&
-      !used_meth.contains("on_\{p}")
-    })
+    let pick = prefixes[i]
+      .iter()
+      .find_first(fn(p) {
+        p.length() < short.length() &&
+        prefix_count.get(p) == Some(1) &&
+        short_count.get(p) is None &&
+        !long_names.contains(p) &&
+        !used_meth.contains("on_\{p}")
+      })
     let name = match pick {
       Some(p) => p
       None => short
@@ -322,15 +333,35 @@ fn inv_encode(encode : String) -> String {
 ///|
 /// MoonBit type and `Invocation` read of a scalar argument / result kind;
 /// `None` when unsupported. `(type, read(i), to_int64(v))`.
-fn inv_scalar(enc : String) -> (String, (String) -> String, (String) -> String)? {
+fn inv_scalar(
+  enc : String,
+) -> (String, (String) -> String, (String) -> String)? {
   match enc {
     "B" | "c" =>
-      Some(("Bool", fn(i) { "inv.arg_bool(\{i})" }, fn(v) { "if \{v} { 1L } else { 0L }" }))
+      Some(
+        (
+          "Bool",
+          fn(i) { "inv.arg_bool(\{i})" },
+          fn(v) { "if \{v} { 1L } else { 0L }" },
+        ),
+      )
     "q" | "l" => Some(("Int64", fn(i) { "inv.arg_int(\{i})" }, fn(v) { v }))
     "Q" | "L" =>
-      Some(("UInt64", fn(i) { "inv.arg_uint(\{i})" }, fn(v) { "\{v}.reinterpret_as_int64()" }))
+      Some(
+        (
+          "UInt64",
+          fn(i) { "inv.arg_uint(\{i})" },
+          fn(v) { "\{v}.reinterpret_as_int64()" },
+        ),
+      )
     "i" | "s" =>
-      Some(("Int", fn(i) { "inv.arg_int(\{i}).to_int()" }, fn(v) { "\{v}.to_int64()" }))
+      Some(
+        (
+          "Int",
+          fn(i) { "inv.arg_int(\{i}).to_int()" },
+          fn(v) { "\{v}.to_int64()" },
+        ),
+      )
     "I" | "S" | "C" =>
       Some(
         (
@@ -340,7 +371,14 @@ fn inv_scalar(enc : String) -> (String, (String) -> String, (String) -> String)?
         ),
       )
     "d" => Some(("Double", fn(i) { "inv.arg_double(\{i})" }, fn(v) { v }))
-    "f" => Some(("Float", fn(i) { "Float::from_double(inv.arg_double(\{i}))" }, fn(v) { v }))
+    "f" =>
+      Some(
+        (
+          "Float",
+          fn(i) { "Float::from_double(inv.arg_double(\{i}))" },
+          fn(v) { v },
+        ),
+      )
     _ => None
   }
 }
@@ -372,7 +410,13 @@ fn inv_block_closure(
       let t = impl_obj_type(b, names, config)
       kinds.push("id")
       tys.push("\{t}?")
-      pass.push(if t == "Object" { v } else { "\{v}.map(fn(o) { o.as_object() })" })
+      pass.push(
+        if t == "Object" {
+          v
+        } else {
+          "\{v}.map(fn(o) { o.as_object() })"
+        },
+      )
     } else if e == "B" || e == "c" {
       kinds.push("bool")
       tys.push("Bool")
@@ -427,7 +471,9 @@ fn inv_block_closure(
   Some(
     (
       "(\{tys.join(", ")}) -> Unit",
-      fn(b) { "fn(\{vars.join(", ")}) { @Objc2Runtime.\{helper}(\{b}\{args_s}) }" },
+      fn(b) {
+        "fn(\{vars.join(", ")}) { @Objc2Runtime.\{helper}(\{b}\{args_s}) }"
+      },
     ),
   )
 }
@@ -436,16 +482,20 @@ fn inv_block_closure(
 fn is_inv_nsrange(enc : String, ty : TypeIr) -> Bool {
   enc.has_prefix("{_NSRange=") ||
   enc.has_prefix("{NSRange=") ||
-  ((enc.has_prefix("{?=QQ}") || enc.has_prefix("{?=qq}")) &&
-    ty.spelling.contains("NSRange"))
+  (
+    (enc.has_prefix("{?=QQ}") || enc.has_prefix("{?=qq}")) &&
+    ty.spelling.contains("NSRange")
+  )
 }
 
 ///|
 fn is_inv_cfrange(enc : String, ty : TypeIr) -> Bool {
   enc.has_prefix("{_CFRange=") ||
   enc.has_prefix("{CFRange=") ||
-  ((enc.has_prefix("{?=qq}") || enc.has_prefix("{?=QQ}")) &&
-    ty.spelling.contains("CFRange"))
+  (
+    (enc.has_prefix("{?=qq}") || enc.has_prefix("{?=QQ}")) &&
+    ty.spelling.contains("CFRange")
+  )
 }
 
 ///|
@@ -491,7 +541,9 @@ fn emit_inv_hook(
         )
       } else {
         tys.push(t)
-        pre.push("      guard inv.arg_object(\{i}) is Some(\{v}) else { \{default} }")
+        pre.push(
+          "      guard inv.arg_object(\{i}) is Some(\{v}) else { \{default} }",
+        )
         if t != "Object" {
           pre.push("      let \{v} = \{t}::from_object(\{v})")
         }
@@ -502,11 +554,15 @@ fn emit_inv_hook(
         Some((cty, wrap)) =>
           if nullable {
             tys.push("(\{cty})?")
-            pre.push("      let \{v} = inv.arg_block(\{i}).map(fn(b) { \{wrap("b")} })")
+            pre.push(
+              "      let \{v} = inv.arg_block(\{i}).map(fn(b) { \{wrap("b")} })",
+            )
             conv.push(v)
           } else {
             tys.push(cty)
-            pre.push("      guard inv.arg_block(\{i}) is Some(\{v}) else { \{default} }")
+            pre.push(
+              "      guard inv.arg_block(\{i}) is Some(\{v}) else { \{default} }",
+            )
             conv.push(wrap(v))
           }
         None =>
@@ -516,7 +572,9 @@ fn emit_inv_hook(
             conv.push(v)
           } else {
             tys.push("@Objc2Runtime.Block")
-            pre.push("      guard inv.arg_block(\{i}) is Some(\{v}) else { \{default} }")
+            pre.push(
+              "      guard inv.arg_block(\{i}) is Some(\{v}) else { \{default} }",
+            )
             conv.push(v)
           }
       }
@@ -526,7 +584,9 @@ fn emit_inv_hook(
     } else if e.has_prefix("{CGRect=") {
       tys.push("@CoreFoundation.CGRect")
       pre.push("      let \{v} = inv.arg_doubles(\{i}, 4)")
-      conv.push("@CoreFoundation.CGRect::new(\{v}[0], \{v}[1], \{v}[2], \{v}[3])")
+      conv.push(
+        "@CoreFoundation.CGRect::new(\{v}[0], \{v}[1], \{v}[2], \{v}[3])",
+      )
     } else if e.has_prefix("{CGPoint=") {
       tys.push("@CoreFoundation.CGPoint")
       pre.push("      let \{v} = inv.arg_doubles(\{i}, 2)")
@@ -584,8 +644,7 @@ fn emit_inv_hook(
     ("Float", "inv.set_return_double(\{call}.to_double())")
   } else if ret_enc.has_prefix("{CGRect=") {
     (
-      "@CoreFoundation.CGRect",
-      "inv.set_return_doubles([r.origin.x, r.origin.y, r.size.width, r.size.height])",
+      "@CoreFoundation.CGRect", "inv.set_return_doubles([r.origin.x, r.origin.y, r.size.width, r.size.height])",
     )
   } else if ret_enc.has_prefix("{CGPoint=") {
     ("@CoreFoundation.CGPoint", "inv.set_return_doubles([r.x, r.y])")
@@ -593,8 +652,7 @@ fn emit_inv_hook(
     ("@CoreFoundation.CGSize", "inv.set_return_doubles([r.width, r.height])")
   } else if is_inv_nsrange(ret_enc, meth.return_ty) {
     (
-      "@Foundation.NSRange",
-      "inv.set_return_u64s([r.location.reinterpret_as_int64(), r.length.reinterpret_as_int64()])",
+      "@Foundation.NSRange", "inv.set_return_u64s([r.location.reinterpret_as_int64(), r.length.reinterpret_as_int64()])",
     )
   } else if is_inv_cfrange(ret_enc, meth.return_ty) {
     ("@CoreFoundation.CFRange", "inv.set_return_u64s([r.location, r.length])")
@@ -619,7 +677,10 @@ fn emit_inv_hook(
       _ => return None
     }
   }
-  let body = if ret_enc != "v" && ret_enc != "@" && ret_enc != "d" && ret_enc != "f" {
+  let body = if ret_enc != "v" &&
+    ret_enc != "@" &&
+    ret_enc != "d" &&
+    ret_enc != "f" {
     "let r = \{call}\n      \{body}"
   } else {
     body
@@ -627,7 +688,8 @@ fn emit_inv_hook(
   let conform = if is_protocol { ".conform(\"\{owner}\")" } else { "" }
   let what = if is_protocol { "protocol" } else { "override of" }
   let lines = [
-    "///|", "/// Implement `-\{meth.selector}` (\{what} `\{owner}`) on the class `decl`",
+    "///|",
+    "/// Implement `-\{meth.selector}` (\{what} `\{owner}`) on the class `decl`",
     "/// declares; selector and `@encode` (`\{types.to_string()}`) from the SDK. A `nil`",
     "/// for a non-null argument skips `f`. Invocation-based (`NSInvocation` per call).",
     "pub fn \{owner}::\{hook}(decl : @Objc2Runtime.ClassDecl, f : (\{tys.join(", ")}) -> \{ret_ty}) -> @Objc2Runtime.ClassDecl {",
@@ -670,7 +732,8 @@ fn impl_piece_prefixes(meth : MethodIr) -> Array[String] {
     }
     cur.write_string(p)
     let s = cur.to_string()
-    if s.is_empty() || (s[0].to_int() >= '0'.to_int() && s[0].to_int() <= '9'.to_int()) {
+    if s.is_empty() ||
+      (s[0].to_int() >= '0'.to_int() && s[0].to_int() <= '9'.to_int()) {
       continue
     }
     out.push(mbt_safe_ident(s))
@@ -723,15 +786,24 @@ fn impl_short_name(meth : MethodIr, long : String) -> String {
   }
   match meth.args.last() {
     Some(a) if inv_encode(a.ty.encode).has_prefix("@?") =>
-      for suffix in ["_completion_handler", "_decision_handler", "_reply_handler", "_completion", "_handler"] {
+      for
+        suffix in [
+          "_completion_handler", "_decision_handler", "_reply_handler", "_completion",
+          "_handler",
+        ] {
         if name.has_suffix(suffix) && name.length() > suffix.length() + 2 {
-          name = chars_slice(name.to_array(), 0, name.length() - suffix.length())
+          name = chars_slice(
+            name.to_array(),
+            0,
+            name.length() - suffix.length(),
+          )
           break
         }
       }
     _ => ()
   }
-  if name.is_empty() || (name[0].to_int() >= '0'.to_int() && name[0].to_int() <= '9'.to_int()) {
+  if name.is_empty() ||
+    (name[0].to_int() >= '0'.to_int() && name[0].to_int() <= '9'.to_int()) {
     long
   } else {
     name

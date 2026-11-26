@@ -29,16 +29,20 @@ fn rw_flags() -> @Objc2Runtime.Bitflags[@AudioToolbox.AudioUnitParameterOptions]
 }
 
 ///|
-fn make_param(id : String, name : String, address : UInt64) -> @AudioToolbox.AUParameter {
+fn make_param(
+  id : String,
+  name : String,
+  address : UInt64,
+) -> @AudioToolbox.AUParameter {
   @AudioToolbox.AUParameterTree::create_parameter_with_identifier(
-      @Foundation.NSString::of(id),
-      name=@Foundation.NSString::of(name),
-      address=address,
-      min=0.0,
-      max=10.0,
-      unit=@AudioToolbox.kAudioUnitParameterUnit_Seconds,
-      flags=rw_flags(),
-    )
+    @Foundation.NSString::of(id),
+    name=@Foundation.NSString::of(name),
+    address~,
+    min=0.0,
+    max=10.0,
+    unit=@AudioToolbox.kAudioUnitParameterUnit_Seconds,
+    flags=rw_flags(),
+  )
 }
 
 ///|
@@ -53,8 +57,10 @@ test "AUAudioUnit is NSObject subclass" {
 ///|
 test "AUParameterTree createTreeWithChildren empty" {
   let tree = @AudioToolbox.AUParameterTree::create_tree_with_children(
-      @Foundation.NSArrayOf::from_array(([] : Array[@AudioToolbox.AUParameterNode])),
-    )
+    @Foundation.NSArrayOf::from_array(
+      ([] : Array[@AudioToolbox.AUParameterNode]),
+    ),
+  )
   let params = tree.as_auparametergroup().all_parameters()
   assert_eq(params.len(), 0)
 }
@@ -72,22 +78,22 @@ test "AUParameterTree parameters, groups, lookup and value round-trip" {
 
   let feedback = make_param("feedback", "Feedback", 8UL)
   let group = @AudioToolbox.AUParameterTree::create_group_with_identifier(
-      @Foundation.NSString::of("fx"),
-      name=@Foundation.NSString::of("Effect"),
-      children=@Foundation.NSArrayOf::from_array([feedback.as_auparameternode()]),
-    )
+    @Foundation.NSString::of("fx"),
+    name=@Foundation.NSString::of("Effect"),
+    children=@Foundation.NSArrayOf::from_array([feedback.as_auparameternode()]),
+  )
   let tree = @AudioToolbox.AUParameterTree::create_tree_with_children(
-      @Foundation.NSArrayOf::from_array([delay.as_auparameternode(), group.as_auparameternode()]),
-    )
+    @Foundation.NSArrayOf::from_array([
+      delay.as_auparameternode(),
+      group.as_auparameternode(),
+    ]),
+  )
   let all = tree.as_auparametergroup().all_parameters()
   assert_eq(all.len(), 2)
   assert_eq(tree.as_auparametergroup().children().len(), 2)
   // keyPath reflects group nesting.
   assert_eq(delay.as_auparameternode().key_path(), "delay")
-  assert_eq(
-    feedback.as_auparameternode().key_path(),
-    "fx.feedback",
-  )
+  assert_eq(feedback.as_auparameternode().key_path(), "fx.feedback")
   let found = need(tree.parameter_with_address(8UL), "parameterWithAddress:")
   assert_true(found.as_object() == feedback.as_object())
   assert_true(tree.parameter_with_address(99UL) is None)
@@ -101,11 +107,8 @@ test "AUParameterTree parameters, groups, lookup and value round-trip" {
 test "AUGraphNodeInfo returns the node's AudioUnit slot and description" {
   let graph = @AudioToolbox.new_au_graph()
   let desc = (
-    @AudioToolbox.kAudioUnitType_Effect,
-    @AudioToolbox.kAudioUnitSubType_Delay,
-    @AudioToolbox.kAudioUnitManufacturer_Apple,
-    0U,
-    0U,
+    @AudioToolbox.kAudioUnitType_Effect, @AudioToolbox.kAudioUnitSubType_Delay, @AudioToolbox.kAudioUnitManufacturer_Apple,
+    0U, 0U,
   )
   let node = @AudioToolbox.au_graph_add_node(graph, desc)
   let count = Ref(0U)
@@ -122,14 +125,11 @@ test "AUGraphNodeInfo returns the node's AudioUnit slot and description" {
 ///|
 test "AUAudioUnit instantiates Apple AUDelay in-process" {
   let au = @AudioToolbox.AUAudioUnit::alloc().init_with_component_description(
-      (
-        @AudioToolbox.kAudioUnitType_Effect,
-        @AudioToolbox.kAudioUnitSubType_Delay,
-        @AudioToolbox.kAudioUnitManufacturer_Apple,
-        0,
-        0,
-      ),
-    )
+    (
+      @AudioToolbox.kAudioUnitType_Effect, @AudioToolbox.kAudioUnitSubType_Delay,
+      @AudioToolbox.kAudioUnitManufacturer_Apple, 0, 0,
+    ),
+  )
   let (ty, sub, manu, _, _) = au.component_description()
   assert_eq(ty, @AudioToolbox.kAudioUnitType_Effect)
   assert_eq(sub, @AudioToolbox.kAudioUnitSubType_Delay)
@@ -140,8 +140,14 @@ test "AUAudioUnit instantiates Apple AUDelay in-process" {
 
   // C AudioComponent API on the same component.
   let comp = au.component()
-  let name_cf = need(@AudioToolbox.audio_component_copy_name(comp), "AudioComponentCopyName")
-  let name : @Foundation.NSString = need(@Objc2Runtime.bridge_from_cf(name_cf.raw()), "AudioComponentCopyName")
+  let name_cf = need(
+    @AudioToolbox.audio_component_copy_name(comp),
+    "AudioComponentCopyName",
+  )
+  let name : @Foundation.NSString = need(
+    @Objc2Runtime.bridge_from_cf(name_cf.raw()),
+    "AudioComponentCopyName",
+  )
   assert_true(name.to_string().contains("AUDelay"))
   name_cf.release()
   let ver = @AudioToolbox.audio_component_get_version(comp)
@@ -164,7 +170,9 @@ test "AUAudioUnit instantiates Apple AUDelay in-process" {
   mix.set_value(25.0)
   assert_eq(mix.value(), 25.0)
   assert_true(tree.as_auparametergroup().all_parameters().len() >= 2)
-  assert_true(need(au.parameter_tree(), "parameterTree").as_object() == tree.as_object())
+  assert_true(
+    need(au.parameter_tree(), "parameterTree").as_object() == tree.as_object(),
+  )
 }
 
 ///|
@@ -207,7 +215,10 @@ test "MusicSequence tracks, tempo, and Standard MIDI File round-trip" {
     ),
     "SMF data",
   )
-  let data : @Foundation.NSData = need(@Objc2Runtime.bridge_from_cf(data_cf.raw()), "SMF data")
+  let data : @Foundation.NSData = need(
+    @Objc2Runtime.bridge_from_cf(data_cf.raw()),
+    "SMF data",
+  )
   let bytes = data.to_bytes()
   assert_true(bytes.length() > 14)
   assert_eq(bytes[0:4].to_owned(), b"MThd")
@@ -263,7 +274,9 @@ test "Wave 21: PcmOutputStream offline SPSC ring buffer, wrap-around, underrun, 
   let src : FixedArray[Float] = FixedArray::makei(400 * 2, fn(i) {
     let frame = i / 2
     let ch = i % 2
-    Float::from_double((frame + 1).to_double() * (if ch == 0 { 0.001 } else { -0.001 }))
+    Float::from_double(
+      (frame + 1).to_double() * (if ch == 0 { 0.001 } else { -0.001 }),
+    )
   })
   assert_eq(stream.push_f32_samples(src), 400)
   assert_eq(stream.buffered_frames(), 400)
@@ -275,7 +288,10 @@ test "Wave 21: PcmOutputStream offline SPSC ring buffer, wrap-around, underrun, 
   assert_eq(stream.available_write_frames(), 0)
 
   // Drain 300 frames, leaving 212 in ring, then push 300 frames across ring wrap-around
-  let out1 : FixedArray[Float] = FixedArray::make(300 * 2, Float::from_double(0.0))
+  let out1 : FixedArray[Float] = FixedArray::make(
+    300 * 2,
+    Float::from_double(0.0),
+  )
   assert_eq(stream.render_offline_f32(out1), 300)
   assert_eq(stream.frames_rendered(), 300UL)
   assert_eq(stream.underrun_frames(), 0UL)
@@ -291,7 +307,10 @@ test "Wave 21: PcmOutputStream offline SPSC ring buffer, wrap-around, underrun, 
   assert_eq(stream.buffered_frames(), 412)
 
   // Drain remaining 212 + 200 = 412, plus 88 underrun frames in one 500-frame pull
-  let out2 : FixedArray[Float] = FixedArray::make(500 * 2, Float::from_double(99.0))
+  let out2 : FixedArray[Float] = FixedArray::make(
+    500 * 2,
+    Float::from_double(99.0),
+  )
   let pulled = stream.render_offline_f32(out2)
   assert_eq(pulled, 412)
   assert_eq(stream.buffered_frames(), 0)
@@ -334,15 +353,16 @@ test "Wave 21: PcmOutputStream offline SPSC ring buffer, wrap-around, underrun, 
 
 ///|
 test "Wave 21: PcmOutputStream live AudioUnit lifecycle (macOS/iOS)" {
-  let live_res : Result[@AudioToolbox.PcmOutputStream, @Objc2Runtime.StatusError] = try
-    Ok(
-      @AudioToolbox.PcmOutputStream::new(
-        sample_rate=48000.0,
-        channels=2,
-        frames_per_buffer=256,
-      ),
-    )
-  catch {
+  let live_res : Result[
+    @AudioToolbox.PcmOutputStream,
+    @Objc2Runtime.StatusError,
+  ] = Ok(
+    @AudioToolbox.PcmOutputStream::new(
+      sample_rate=48000.0,
+      channels=2,
+      frames_per_buffer=256,
+    ),
+  ) catch {
     e => Err(e)
   }
   match live_res {

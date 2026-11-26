@@ -12,7 +12,8 @@
 ///|
 /// `NSAppleScript` is a macOS-only Foundation class.
 fn on_macos() -> Bool {
-  @Objc2Runtime.adopt_class(@Objc2Runtime.class_get(b"NSAppleScript")) is Some(_)
+  @Objc2Runtime.adopt_class(@Objc2Runtime.class_get(b"NSAppleScript"))
+  is Some(_)
 }
 
 ///|
@@ -44,14 +45,15 @@ test "APActivationPayloadErrorDomain NSError round-trip" {
     Some(domain) => {
       assert_eq(domain, "APActivationPayloadErrorDomain")
       let err = @Foundation.NSError::error_with_domain(
-          domain,
-          code=@AppClip.APActivationPayloadErrorCodeDoesNotMatch,
-        )
+        domain,
+        code=@AppClip.APActivationPayloadErrorCodeDoesNotMatch,
+      )
       assert_eq(err.code(), 2L)
       assert_eq(err.domain_str(), "APActivationPayloadErrorDomain")
     }
   }
 }
+
 ///|
 test "NSUserActivity appClipActivationPayload category" {
   // Category on a Foundation class: emitted as a free function. Only an App
@@ -60,7 +62,9 @@ test "NSUserActivity appClipActivationPayload category" {
     return
   }
   let act = @Foundation.NSUserActivity::alloc().init_with_activity_type(
-      @Foundation.NSString::of("com.example.objc2.appclip"),
-    )
-  assert_true(@AppClip.ns_user_activity_app_clip_activation_payload(act) is None)
+    @Foundation.NSString::of("com.example.objc2.appclip"),
+  )
+  assert_true(
+    @AppClip.ns_user_activity_app_clip_activation_payload(act) is None,
+  )
 }

@@ -13,13 +13,13 @@ pub(all) struct CGPoint {
 
 ///|
 pub fn CGPoint::new(x : Double, y : Double) -> CGPoint {
-  { x, y }
+  { x, y, }
 }
 
 ///|
 /// Labeled `CGPoint` constructor.
 pub fn CGPoint::make(x~ : Double, y~ : Double) -> CGPoint {
-  { x, y }
+  { x, y, }
 }
 
 ///|
@@ -32,7 +32,7 @@ pub extend CGPoint with Default::{default}
 pub extend CGPoint with @debug.Debug::{to_repr}
 
 ///|
-pub impl Show for CGPoint with output(self, logger) {
+pub impl Show for CGPoint with fn output(self, logger) {
   logger.write_string("CGPoint { ")
   logger.write_string("x: ")
   logger.write_string(self.x.to_string())
@@ -46,7 +46,7 @@ pub extend CGPoint with Show::{output, to_string}
 
 ///|
 pub fn CGPoint::zero() -> CGPoint {
-  { x: 0.0, y: 0.0 }
+  { x: 0.0, y: 0.0, }
 }
 
 ///|
@@ -59,13 +59,13 @@ pub(all) struct CGSize {
 
 ///|
 pub fn CGSize::new(width : Double, height : Double) -> CGSize {
-  { width, height }
+  { width, height, }
 }
 
 ///|
 /// Labeled `CGSize` constructor.
 pub fn CGSize::make(width~ : Double, height~ : Double) -> CGSize {
-  { width, height }
+  { width, height, }
 }
 
 ///|
@@ -78,7 +78,7 @@ pub extend CGSize with Default::{default}
 pub extend CGSize with @debug.Debug::{to_repr}
 
 ///|
-pub impl Show for CGSize with output(self, logger) {
+pub impl Show for CGSize with fn output(self, logger) {
   logger.write_string("CGSize { ")
   logger.write_string("width: ")
   logger.write_string(self.width.to_string())
@@ -92,7 +92,7 @@ pub extend CGSize with Show::{output, to_string}
 
 ///|
 pub fn CGSize::zero() -> CGSize {
-  { width: 0.0, height: 0.0 }
+  { width: 0.0, height: 0.0, }
 }
 
 ///|
@@ -104,19 +104,24 @@ pub(all) struct CGRect {
 }
 
 ///|
-pub fn CGRect::new(x : Double, y : Double, width : Double, height : Double) -> CGRect {
-  { origin: { x, y }, size: { width, height } }
+pub fn CGRect::new(
+  x : Double,
+  y : Double,
+  width : Double,
+  height : Double,
+) -> CGRect {
+  { origin: { x, y, }, size: { width, height, }, }
 }
 
 ///|
 /// Labeled `CGRect` constructor (`x` and `y` default to `0.0`).
 pub fn CGRect::make(
-  x? : Double = 0.0,
-  y? : Double = 0.0,
+  x~ : Double = 0.0,
+  y~ : Double = 0.0,
   width~ : Double,
   height~ : Double,
 ) -> CGRect {
-  { origin: { x, y }, size: { width, height } }
+  { origin: { x, y, }, size: { width, height, }, }
 }
 
 ///|
@@ -149,7 +154,7 @@ pub extend CGRect with Default::{default}
 pub extend CGRect with @debug.Debug::{to_repr}
 
 ///|
-pub impl Show for CGRect with output(self, logger) {
+pub impl Show for CGRect with fn output(self, logger) {
   logger.write_string("CGRect { ")
   logger.write_string("origin: ")
   logger.write_string(self.origin.to_string())
@@ -163,7 +168,7 @@ pub extend CGRect with Show::{output, to_string}
 
 ///|
 pub fn CGRect::zero() -> CGRect {
-  { origin: CGPoint::zero(), size: CGSize::zero() }
+  { origin: CGPoint::zero(), size: CGSize::zero(), }
 }
 
 ///|
@@ -176,7 +181,7 @@ pub(all) struct CGVector {
 
 ///|
 pub fn CGVector::new(dx : Double, dy : Double) -> CGVector {
-  { dx, dy }
+  { dx, dy, }
 }
 
 ///|
@@ -189,7 +194,7 @@ pub extend CGVector with Default::{default}
 pub extend CGVector with @debug.Debug::{to_repr}
 
 ///|
-pub impl Show for CGVector with output(self, logger) {
+pub impl Show for CGVector with fn output(self, logger) {
   logger.write_string("CGVector { ")
   logger.write_string("dx: ")
   logger.write_string(self.dx.to_string())
@@ -216,7 +221,7 @@ pub(all) struct CGAffineTransform {
 ///|
 /// `CGAffineTransformIdentity`.
 pub fn CGAffineTransform::identity() -> CGAffineTransform {
-  { a: 1.0, b: 0.0, c: 0.0, d: 1.0, tx: 0.0, ty: 0.0 }
+  { a: 1.0, b: 0.0, c: 0.0, d: 1.0, tx: 0.0, ty: 0.0, }
 }
 
 ///|
@@ -229,7 +234,7 @@ pub extend CGAffineTransform with Default::{default}
 pub extend CGAffineTransform with @debug.Debug::{to_repr}
 
 ///|
-pub impl Show for CGAffineTransform with output(self, logger) {
+pub impl Show for CGAffineTransform with fn output(self, logger) {
   logger.write_string("CGAffineTransform { ")
   logger.write_string("a: ")
   logger.write_string(self.a.to_string())
@@ -259,7 +264,7 @@ pub(all) struct CFRange {
 
 ///|
 pub fn CFRange::new(location : Int64, length : Int64) -> CFRange {
-  { location, length }
+  { location, length, }
 }
 
 ///|
@@ -272,7 +277,7 @@ pub extend CFRange with Default::{default}
 pub extend CFRange with @debug.Debug::{to_repr}
 
 ///|
-pub impl Show for CFRange with output(self, logger) {
+pub impl Show for CFRange with fn output(self, logger) {
   logger.write_string("CFRange { ")
   logger.write_string("location: ")
   logger.write_string(self.location.to_string())

@@ -36,23 +36,19 @@ test "OSLogStore is NSObject subclass" {
 ///|
 test "OSLogStore current process position" {
   let store = @OSLog.OSLogStore::store_with_scope(1L)
-  ignore(
-    store.position_with_time_interval_since_end(1.0),
-  )
+  ignore(store.position_with_time_interval_since_end(1.0))
 }
 
 ///|
 fn current_store() -> @OSLog.OSLogStore raise @Objc2Runtime.CocoaError {
-  @OSLog.OSLogStore::store_with_scope(
-    @OSLog.OSLogStoreCurrentProcessIdentifier,
-  )
+  @OSLog.OSLogStore::store_with_scope(@OSLog.OSLogStoreCurrentProcessIdentifier)
 }
 
 ///|
 fn predicate(format : String) -> @Foundation.NSPredicate {
   @Foundation.NSPredicate::predicate_with_format(
-      @Foundation.NSString::of(format),
-    )
+    @Foundation.NSString::of(format),
+  )
 }
 
 ///|
@@ -86,11 +82,11 @@ test "OSLogStore positions from date, end, and boot" {
 ///|
 test "OSLogStore enumerator options and predicate validation" {
   let store = current_store()
-  let supported = (try store.entries_enumerator() catch {
+  let supported = try store.entries_enumerator() catch {
     _ => false
   } noraise {
     _ => true
-  })
+  }
   // A key OSLog does not know is always rejected.
   let rejected = try
     store.entries_enumerator_with_options(

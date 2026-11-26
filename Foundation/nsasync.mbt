@@ -18,15 +18,18 @@ pub async fn NSURLSession::data_from_url_async(
   let box = @Objc2Runtime.AsyncBox::new()
   let task = {
     let t = self.data_task_with_url_completion_handler_raw(
-    url,
-    box.block_id_id_error(),
-  )
+      url,
+      box.block_id_id_error(),
+    )
     t
   }
   defer task.as_nsurlsessiontask().cancel()
   task.as_nsurlsessiontask().resume_()
   let (d_opt, r_opt) = box.wait_id_id_error()
-  (NSData::from_object(d_opt.unwrap()), NSURLResponse::from_object(r_opt.unwrap()))
+  (
+    NSData::from_object(d_opt.unwrap()),
+    NSURLResponse::from_object(r_opt.unwrap()),
+  )
 }
 
 ///|
@@ -40,15 +43,18 @@ pub async fn NSURLSession::data_with_request_async(
   let box = @Objc2Runtime.AsyncBox::new()
   let task = {
     let t = self.data_task_with_request_completion_handler_raw(
-    request,
-    box.block_id_id_error(),
-  )
+      request,
+      box.block_id_id_error(),
+    )
     t
   }
   defer task.as_nsurlsessiontask().cancel()
   task.as_nsurlsessiontask().resume_()
   let (d_opt, r_opt) = box.wait_id_id_error()
-  (NSData::from_object(d_opt.unwrap()), NSURLResponse::from_object(r_opt.unwrap()))
+  (
+    NSData::from_object(d_opt.unwrap()),
+    NSURLResponse::from_object(r_opt.unwrap()),
+  )
 }
 
 ///|
@@ -86,11 +92,11 @@ pub fn NSNotificationCenter::notifications(
   let stream = @Objc2Runtime.AsyncStream::new()
   let token = self.add_observer_for_name_raw(
     Some(NSString::of(name)),
-    object=object,
+    object~,
     queue=None,
     using_block=stream.block_id(),
   )
-  { center: self, token: Some(token), stream }
+  { center: self, token: Some(token), stream, }
 }
 
 ///|

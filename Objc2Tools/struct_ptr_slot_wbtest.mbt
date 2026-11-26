@@ -19,7 +19,9 @@ test "struct pointer out plus one pointer out with a status: (slot, struct)" {
   // Scalar outs before the slot: typed locals, `&` in the call.
   inspect(out.c.contains("} objc2_struct_scalar_u32;"), content="true")
   inspect(
-    out.c.contains("GetOwnerLike(access, (void *)&user_id, (void *)&group_id, &acl_list);"),
+    out.c.contains(
+      "GetOwnerLike(access, (void *)&user_id, (void *)&group_id, &acl_list);",
+    ),
     content="true",
   )
 }

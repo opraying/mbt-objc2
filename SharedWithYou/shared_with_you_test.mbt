@@ -68,13 +68,26 @@ test "SWAttributionView configuration round-trip" {
   let view = @SharedWithYou.SWAttributionView::new_on_main(mtm)
   assert_true(view.highlight() is None)
   view.set_display_context(@SharedWithYou.SWAttributionViewDisplayContextDetail)
-  view.set_horizontal_alignment(@SharedWithYou.SWAttributionViewHorizontalAlignmentTrailing)
-  view.set_background_style(@SharedWithYou.SWAttributionViewBackgroundStyleMaterial)
+  view.set_horizontal_alignment(
+    @SharedWithYou.SWAttributionViewHorizontalAlignmentTrailing,
+  )
+  view.set_background_style(
+    @SharedWithYou.SWAttributionViewBackgroundStyleMaterial,
+  )
   view.set_preferred_max_layout_width(240.0)
   view.set_menu_title_for_hide_action(Some(@Foundation.NSString::of("Hide")))
-  assert_eq(view.display_context(), @SharedWithYou.SWAttributionViewDisplayContextDetail)
-  assert_eq(view.horizontal_alignment(), @SharedWithYou.SWAttributionViewHorizontalAlignmentTrailing)
-  assert_eq(view.background_style(), @SharedWithYou.SWAttributionViewBackgroundStyleMaterial)
+  assert_eq(
+    view.display_context(),
+    @SharedWithYou.SWAttributionViewDisplayContextDetail,
+  )
+  assert_eq(
+    view.horizontal_alignment(),
+    @SharedWithYou.SWAttributionViewHorizontalAlignmentTrailing,
+  )
+  assert_eq(
+    view.background_style(),
+    @SharedWithYou.SWAttributionViewBackgroundStyleMaterial,
+  )
   assert_eq(view.preferred_max_layout_width(), 240.0)
   assert_eq(need(view.menu_title_for_hide_action(), "menuTitle"), "Hide")
   // enablesMarquee is API_UNAVAILABLE(ios, macos): not emitted.

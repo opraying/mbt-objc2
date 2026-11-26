@@ -24,7 +24,9 @@ test "NSExceptionHandler defaultExceptionHandler is a singleton" {
   )
   assert_true(a.as_object() == b.as_object())
   assert_true(
-    a.as_nsobject().is_kind_of_class(@ExceptionHandling.NSExceptionHandler::class()),
+    a
+    .as_nsobject()
+    .is_kind_of_class(@ExceptionHandling.NSExceptionHandler::class()),
   )
 }
 
@@ -47,10 +49,8 @@ test "NSExceptionHandler handling and hanging masks round-trip" {
 
   let orig_hang = h.exception_hanging_mask()
   h.set_exception_hanging_mask(
-    (
-      @ExceptionHandling.NSHangOnUncaughtExceptionMask |
-      @ExceptionHandling.NSHangOnOtherExceptionMask
-    ).to_uint64(),
+    (@ExceptionHandling.NSHangOnUncaughtExceptionMask |
+    @ExceptionHandling.NSHangOnOtherExceptionMask).to_uint64(),
   )
   assert_eq(h.exception_hanging_mask(), 17UL)
   h.set_exception_hanging_mask(orig_hang)
@@ -83,7 +83,10 @@ test "ExceptionHandling constants match NSExceptionHandler.h" {
     need(@ExceptionHandling.ns_uncaught_runtime_error_exception(), "rt"),
     "NSUncaughtRuntimeErrorException",
   )
-  assert_eq(need(@ExceptionHandling.ns_stack_trace_key(), "key"), "NSStackTraceKey")
+  assert_eq(
+    need(@ExceptionHandling.ns_stack_trace_key(), "key"),
+    "NSStackTraceKey",
+  )
   assert_eq(@ExceptionHandling.NSHandleUncaughtExceptionMask, 2U)
   assert_eq(@ExceptionHandling.NSHandleOtherExceptionMask, 512U)
   assert_eq(@ExceptionHandling.NSHangOnTopLevelExceptionMask, 8U)

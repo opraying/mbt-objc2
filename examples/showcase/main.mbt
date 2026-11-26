@@ -31,7 +31,7 @@ fn uptime() -> Double {
 }
 
 ///|
-fn parse_int(text : String) -> Int? {
+fn parse_int(text : String) -> Int32? {
   if text.length() == 0 {
     return None
   }
@@ -48,7 +48,7 @@ fn parse_int(text : String) -> Int? {
 
 ///|
 /// `OBJC2_SHOWCASE_FRAMES`, or 0 to run until the window closes.
-fn frame_budget() -> Int {
+fn frame_budget() -> Int32 {
   let env = @Foundation.NSProcessInfo::process_info().environment()
   let raw : @Foundation.NSString? = env.get_str("OBJC2_SHOWCASE_FRAMES")
   match raw {
@@ -85,80 +85,80 @@ fn f32_bytes(xs : Array[Float]) -> Bytes {
 fn shader_source() -> String {
   let src =
     #|#include <metal_stdlib>
-  #|using namespace metal;
-  #|
-  #|struct Uniforms {
-  #|    float time;
-  #|    float speed;
-  #|    float mode;
-  #|    float aspect;
-  #|};
-  #|
-  #|struct Varyings {
-  #|    float4 position [[position]];
-  #|    float2 uv;
-  #|};
-  #|
-  #|vertex Varyings fullscreen_vs(uint vid [[vertex_id]]) {
-  #|    float2 p = float2(-1.0, -1.0);
-  #|    if (vid == 1u) p = float2(3.0, -1.0);
-  #|    if (vid == 2u) p = float2(-1.0, 3.0);
-  #|    Varyings o;
-  #|    o.position = float4(p, 0.0, 1.0);
-  #|    o.uv = p * 0.5 + 0.5;
-  #|    return o;
-  #|}
-  #|
-  #|static float2 centered(float2 uv, float aspect) {
-  #|    return float2((uv.x - 0.5) * aspect, uv.y - 0.5);
-  #|}
-  #|
-  #|fragment float4 fs_plasma(Varyings in [[stage_in]], constant Uniforms &u [[buffer(0)]]) {
-  #|    float2 p = centered(in.uv, u.aspect);
-  #|    float t = u.time * u.speed;
-  #|    float v = sin(p.x * 10.0 + t) + sin(p.y * 8.0 - t * 1.3) + sin((p.x + p.y) * 6.0 + t * 0.7);
-  #|    float n = v * 0.25 + 0.5;
-  #|    float3 col = 0.55 + 0.45 * cos(6.28318 * (n + float3(0.00, 0.33, 0.67)) + t * 0.15);
-  #|    return float4(col, 1.0);
-  #|}
-  #|
-  #|fragment float4 fs_waves(Varyings in [[stage_in]], constant Uniforms &u [[buffer(0)]]) {
-  #|    float2 p = centered(in.uv, u.aspect);
-  #|    float t = u.time * u.speed;
-  #|    float y = p.y + 0.06 * sin(p.x * 14.0 + t * 2.0);
-  #|    float band = abs(fract(y * 6.0 - t * 0.35) - 0.5);
-  #|    float glow = smoothstep(0.25, 0.02, band);
-  #|    float3 col = mix(float3(0.02, 0.05, 0.10), float3(0.35, 0.85, 1.0), glow);
-  #|    return float4(col, 1.0);
-  #|}
-  #|
-  #|fragment float4 fs_rings(Varyings in [[stage_in]], constant Uniforms &u [[buffer(0)]]) {
-  #|    float2 p = centered(in.uv, u.aspect);
-  #|    float t = u.time * u.speed;
-  #|    float r = length(p);
-  #|    float a = atan2(p.y, p.x);
-  #|    float v = 0.5 + 0.5 * sin(22.0 * r - t * 3.0 + 4.0 * a);
-  #|    float3 col = float3(0.45 + 0.40 * v, 0.15 + 0.35 * sin(a + t), 0.75 - 0.25 * v);
-  #|    return float4(col, 1.0);
-  #|}
-  #|
-  #|fragment float4 fs_sweep(Varyings in [[stage_in]], constant Uniforms &u [[buffer(0)]]) {
-  #|    float t = u.time * u.speed;
-  #|    float sweep = fract(in.uv.x + t * 0.08);
-  #|    float3 col = mix(float3(0.95, 0.35, 0.22), float3(0.12, 0.28, 0.95), sweep);
-  #|    col += 0.06 * sin(in.uv.y * 48.0 + t * 2.0);
-  #|    return float4(col, 1.0);
-  #|}
-  #|
-  #|fragment float4 fs_grid(Varyings in [[stage_in]], constant Uniforms &u [[buffer(0)]]) {
-  #|    float2 p = float2(in.uv.x * u.aspect, in.uv.y);
-  #|    float t = u.time * u.speed;
-  #|    float2 g = abs(fract(p * float2(8.0, 6.0) + float2(t * 0.08, 0.0)) - 0.5);
-  #|    float d = min(g.x, g.y);
-  #|    float line = smoothstep(0.08, 0.015, d);
-  #|    float3 col = mix(float3(0.04, 0.05, 0.07), float3(0.96, 0.78, 0.32), line);
-  #|    return float4(col, 1.0);
-  #|}
+    #|using namespace metal;
+    #|
+    #|struct Uniforms {
+    #|    float time;
+    #|    float speed;
+    #|    float mode;
+    #|    float aspect;
+    #|};
+    #|
+    #|struct Varyings {
+    #|    float4 position [[position]];
+    #|    float2 uv;
+    #|};
+    #|
+    #|vertex Varyings fullscreen_vs(uint vid [[vertex_id]]) {
+    #|    float2 p = float2(-1.0, -1.0);
+    #|    if (vid == 1u) p = float2(3.0, -1.0);
+    #|    if (vid == 2u) p = float2(-1.0, 3.0);
+    #|    Varyings o;
+    #|    o.position = float4(p, 0.0, 1.0);
+    #|    o.uv = p * 0.5 + 0.5;
+    #|    return o;
+    #|}
+    #|
+    #|static float2 centered(float2 uv, float aspect) {
+    #|    return float2((uv.x - 0.5) * aspect, uv.y - 0.5);
+    #|}
+    #|
+    #|fragment float4 fs_plasma(Varyings in [[stage_in]], constant Uniforms &u [[buffer(0)]]) {
+    #|    float2 p = centered(in.uv, u.aspect);
+    #|    float t = u.time * u.speed;
+    #|    float v = sin(p.x * 10.0 + t) + sin(p.y * 8.0 - t * 1.3) + sin((p.x + p.y) * 6.0 + t * 0.7);
+    #|    float n = v * 0.25 + 0.5;
+    #|    float3 col = 0.55 + 0.45 * cos(6.28318 * (n + float3(0.00, 0.33, 0.67)) + t * 0.15);
+    #|    return float4(col, 1.0);
+    #|}
+    #|
+    #|fragment float4 fs_waves(Varyings in [[stage_in]], constant Uniforms &u [[buffer(0)]]) {
+    #|    float2 p = centered(in.uv, u.aspect);
+    #|    float t = u.time * u.speed;
+    #|    float y = p.y + 0.06 * sin(p.x * 14.0 + t * 2.0);
+    #|    float band = abs(fract(y * 6.0 - t * 0.35) - 0.5);
+    #|    float glow = smoothstep(0.25, 0.02, band);
+    #|    float3 col = mix(float3(0.02, 0.05, 0.10), float3(0.35, 0.85, 1.0), glow);
+    #|    return float4(col, 1.0);
+    #|}
+    #|
+    #|fragment float4 fs_rings(Varyings in [[stage_in]], constant Uniforms &u [[buffer(0)]]) {
+    #|    float2 p = centered(in.uv, u.aspect);
+    #|    float t = u.time * u.speed;
+    #|    float r = length(p);
+    #|    float a = atan2(p.y, p.x);
+    #|    float v = 0.5 + 0.5 * sin(22.0 * r - t * 3.0 + 4.0 * a);
+    #|    float3 col = float3(0.45 + 0.40 * v, 0.15 + 0.35 * sin(a + t), 0.75 - 0.25 * v);
+    #|    return float4(col, 1.0);
+    #|}
+    #|
+    #|fragment float4 fs_sweep(Varyings in [[stage_in]], constant Uniforms &u [[buffer(0)]]) {
+    #|    float t = u.time * u.speed;
+    #|    float sweep = fract(in.uv.x + t * 0.08);
+    #|    float3 col = mix(float3(0.95, 0.35, 0.22), float3(0.12, 0.28, 0.95), sweep);
+    #|    col += 0.06 * sin(in.uv.y * 48.0 + t * 2.0);
+    #|    return float4(col, 1.0);
+    #|}
+    #|
+    #|fragment float4 fs_grid(Varyings in [[stage_in]], constant Uniforms &u [[buffer(0)]]) {
+    #|    float2 p = float2(in.uv.x * u.aspect, in.uv.y);
+    #|    float t = u.time * u.speed;
+    #|    float2 g = abs(fract(p * float2(8.0, 6.0) + float2(t * 0.08, 0.0)) - 0.5);
+    #|    float d = min(g.x, g.y);
+    #|    float line = smoothstep(0.08, 0.015, d);
+    #|    float3 col = mix(float3(0.04, 0.05, 0.07), float3(0.96, 0.78, 0.32), line);
+    #|    return float4(col, 1.0);
+    #|}
   src
 }
 
@@ -203,7 +203,7 @@ fn make_gpu() -> Gpu {
   }
   let device_name = device.name()
   let queue = expect(device.new_command_queue(), "MTLCommandQueue")
-  let lib = try compile_library(device, shader_source()) catch {
+  let lib = compile_library(device, shader_source()) catch {
     err => {
       println("Metal compile failed: \{err.message()}")
       abort("newLibraryWithSource")
@@ -212,7 +212,7 @@ fn make_gpu() -> Gpu {
   let names = ["fs_plasma", "fs_waves", "fs_rings", "fs_sweep", "fs_grid"]
   let pipelines = []
   for name in names {
-    let pipe = try make_pipeline(device, lib, name) catch {
+    let pipe = make_pipeline(device, lib, name) catch {
       err => {
         println("pipeline \{name}: \{err.message()}")
         abort("newRenderPipelineState")
@@ -229,23 +229,23 @@ fn make_gpu() -> Gpu {
   layer.set_maximum_drawable_count(3UL)
   let color = @AppKit.NSColor::black_color()
   layer.as_calayer().set_background_color(Some(color.cg_color()))
-  { device_name, queue, pipelines, layer }
+  { device_name, queue, pipelines, layer, }
 }
 
 ///|
 struct Demo {
   names : Array[String]
-  mode : Ref[Int]
+  mode : Ref[Int32]
   speed : Ref[Double]
   animate : Ref[Bool]
   time : Ref[Double]
   last : Ref[Double]
-  frames : Ref[Int]
+  frames : Ref[Int32]
   fps_stamp : Ref[Double]
   fps : Ref[Double]
-  ticks : Ref[Int]
+  ticks : Ref[Int32]
   drew : Ref[Bool]
-  budget : Int
+  budget : Int32
   timer : Ref[@Foundation.NSTimer?]
   status : @AppKit.NSTextField
   table : @AppKit.NSTableView
@@ -264,7 +264,9 @@ fn refresh_status(demo : Demo) -> Unit {
   }
   let anim = if demo.animate.val { "animating" } else { "paused" }
   let fps = demo.fps.val.to_int()
-  demo.status.as_nscontrol().set_string_value(
+  demo.status
+  .as_nscontrol()
+  .set_string_value(
     ns(
       "\{name}  ·  \{speed_text(demo.speed.val)}×  ·  \{anim}  ·  \{fps} fps",
     ),
@@ -276,17 +278,18 @@ fn stop_app() -> Unit {
   let app = @AppKit.ns_app()
   app.stop()
   // `stop:` returns from `run` only after another event is dequeued.
-  match @AppKit.NSEvent::other_event_with_type(
-    @AppKit.NSEventTypeApplicationDefined,
-    location=@CoreGraphics.CGPoint::new(0.0, 0.0),
-    modifier_flags=@Objc2Runtime.Bitflags::new(0L),
-    timestamp=0.0,
-    window_number=0L,
-    context=None,
-    subtype=0,
-    data1=0L,
-    data2=0L,
-  ) {
+  match
+    @AppKit.NSEvent::other_event_with_type(
+      @AppKit.NSEventTypeApplicationDefined,
+      location=@CoreGraphics.CGPoint::new(0.0, 0.0),
+      modifier_flags=@Objc2Runtime.Bitflags::new(0L),
+      timestamp=0.0,
+      window_number=0L,
+      context=None,
+      subtype=0,
+      data1=0L,
+      data2=0L,
+    ) {
     Some(event) => app.post_event(event, at_start=true)
     None => ()
   }
@@ -321,7 +324,11 @@ fn draw(demo : Demo) -> Unit {
   let bounds = demo.metal_view.bounds()
   let scale = {
     let s = demo.window.backing_scale_factor()
-    if s > 0.0 { s } else { 1.0 }
+    if s > 0.0 {
+      s
+    } else {
+      1.0
+    }
   }
   let px_w = bounds.size.width * scale
   let px_h = bounds.size.height * scale
@@ -415,16 +422,18 @@ fn cell_view(
     None => "shader"
   }
   let text = names[row.to_int()]
-  let field = match table.make_view_with_identifier(
-    ident,
-    owner=@Foundation.NSObject::from_object(me),
-  ) {
+  let field = match
+    table.make_view_with_identifier(
+      ident,
+      owner=@Foundation.NSObject::from_object(me),
+    ) {
     Some(view) => @AppKit.NSTextField::from_object(view.as_object())
     None => {
       let created = @AppKit.NSTextField::label(text)
-      created.as_nsview().as_nsuserinterfaceitemidentification().set_identifier(
-        Some(ns(ident)),
-      )
+      created
+      .as_nsview()
+      .as_nsuserinterfaceitemidentification()
+      .set_identifier(Some(ns(ident)))
       created
     }
   }
@@ -482,7 +491,7 @@ fn make_controller(demo : Demo) -> @Foundation.NSObject {
     .action("animateChanged:", fn(_me, sender) { on_animate(demo, sender) })
     |> @AppKit.NSTableViewDataSource::on_number_of_rows_in_table_view(fn(
       _me,
-      _table
+      _table,
     ) {
       names.length().to_int64()
     })
@@ -490,13 +499,13 @@ fn make_controller(demo : Demo) -> @Foundation.NSObject {
       me,
       table,
       column,
-      row
+      row,
     ) {
       cell_view(me.as_object(), table, column, row, names)
     })
     |> @AppKit.NSTableViewDelegate::on_table_view_selection_did_change(fn(
       _me,
-      _note
+      _note,
     ) {
       on_selection(demo)
     })
@@ -505,7 +514,7 @@ fn make_controller(demo : Demo) -> @Foundation.NSObject {
     })
     |> @AppKit.NSApplicationDelegate::on_application_did_finish_launching(fn(
       _me,
-      _note
+      _note,
     ) {
       @AppKit.ns_app().activate_ignoring_other_apps(true)
     })
@@ -542,7 +551,11 @@ const STRETCH : UInt64 = 18UL
 const STRETCH_HEIGHT : UInt64 = 16UL
 
 ///|
-fn place(view : @AppKit.NSView, frame : @CoreGraphics.CGRect, mask : UInt64) -> Unit {
+fn place(
+  view : @AppKit.NSView,
+  frame : @CoreGraphics.CGRect,
+  mask : UInt64,
+) -> Unit {
   view.set_translates_autoresizing_mask_into_constraints(true)
   view.set_frame(frame)
   view.set_autoresizing_mask(
@@ -570,7 +583,7 @@ struct Chrome {
 }
 
 ///|
-fn open_window(gpu : Gpu, budget : Int) -> Chrome {
+fn open_window(gpu : Gpu, budget : Int32) -> Chrome {
   let names = ["Plasma", "Waves", "Rings", "Sweep", "Grid"]
   let root_w = 980.0
   let root_h = 640.0
@@ -609,21 +622,31 @@ fn open_window(gpu : Gpu, budget : Int) -> Chrome {
   let rect = fn(x, y, w, h) { @CoreGraphics.CGRect::new(x, y, w, h) }
   let sidebar = @AppKit.NSView::with_frame(rect(0.0, 0.0, side_w, height))
   place(sidebar, rect(0.0, 0.0, side_w, height), STRETCH_HEIGHT)
-  let title = place_label("objc2", rect(inner_x, title_y, inner_w, title_h), PIN_TOP)
-  title.as_nscontrol().set_font(Some(@AppKit.NSFont::system_font_of_size_weight(18.0, 0.4)))
+  let title = place_label(
+    "objc2",
+    rect(inner_x, title_y, inner_w, title_h),
+    PIN_TOP,
+  )
+  title
+  .as_nscontrol()
+  .set_font(Some(@AppKit.NSFont::system_font_of_size_weight(18.0, 0.4)))
   let device_label = place_label(
     gpu.device_name,
     rect(inner_x, device_y, inner_w, device_h),
     PIN_TOP,
   )
-  device_label.as_nscontrol().set_font(Some(@AppKit.NSFont::system_font_of_size(12.0)))
+  device_label
+  .as_nscontrol()
+  .set_font(Some(@AppKit.NSFont::system_font_of_size(12.0)))
   device_label.set_text_color(Some(@AppKit.NSColor::secondary_label_color()))
   let section = place_label(
     "Shaders",
     rect(inner_x, section_y, inner_w, section_h),
     PIN_TOP,
   )
-  section.as_nscontrol().set_font(Some(@AppKit.NSFont::system_font_of_size_weight(12.0, 0.3)))
+  section
+  .as_nscontrol()
+  .set_font(Some(@AppKit.NSFont::system_font_of_size_weight(12.0, 0.3)))
   let scroll = @AppKit.NSScrollView::alloc().init_with_frame(
     rect(inner_x, table_bottom, inner_w, table_h),
   )
@@ -632,14 +655,20 @@ fn open_window(gpu : Gpu, budget : Int) -> Chrome {
   scroll.set_autohides_scrollers(true)
   scroll.set_border_type(0UL)
   scroll.set_draws_background(false)
-  place(scroll.as_nsview(), rect(inner_x, table_bottom, inner_w, table_h), STRETCH)
+  place(
+    scroll.as_nsview(),
+    rect(inner_x, table_bottom, inner_w, table_h),
+    STRETCH,
+  )
   let table = @AppKit.NSTableView::alloc().init_with_frame(
     rect(0.0, 0.0, inner_w, table_h),
   )
   let column = @AppKit.NSTableColumn::alloc().init_with_identifier(ns("shader"))
   column.set_title("Shader")
   column.set_width(inner_w)
-  column.set_resizing_mask(@AppKit.NSTableColumnResizingOptions::autoresizing_mask())
+  column.set_resizing_mask(
+    @AppKit.NSTableColumnResizingOptions::autoresizing_mask(),
+  )
   table.add_table_column(column)
   table.set_header_view(None)
   table.set_column_autoresizing_style(
@@ -658,7 +687,9 @@ fn open_window(gpu : Gpu, budget : Int) -> Chrome {
     rect(inner_x, speed_y, inner_w, speed_h),
     PIN_BOTTOM,
   )
-  speed_label.as_nscontrol().set_font(Some(@AppKit.NSFont::system_font_of_size(12.0)))
+  speed_label
+  .as_nscontrol()
+  .set_font(Some(@AppKit.NSFont::system_font_of_size(12.0)))
   let slider = @AppKit.NSSlider::slider_with_value(
     1.0,
     min_value=0.2,
@@ -684,7 +715,9 @@ fn open_window(gpu : Gpu, budget : Int) -> Chrome {
     rect(inner_x, status_y, inner_w, 22.0),
     PIN_BOTTOM,
   )
-  status.as_nscontrol().set_font(Some(@AppKit.NSFont::system_font_of_size(12.0)))
+  status
+  .as_nscontrol()
+  .set_font(Some(@AppKit.NSFont::system_font_of_size(12.0)))
   status.set_text_color(Some(@AppKit.NSColor::secondary_label_color()))
   sidebar.add_subview(title.as_nsview())
   sidebar.add_subview(device_label.as_nsview())
@@ -737,7 +770,7 @@ fn open_window(gpu : Gpu, budget : Int) -> Chrome {
     gpu,
   }
   win.center()
-  { demo, slider, animate, reset }
+  { demo, slider, animate, reset, }
 }
 
 ///|
@@ -770,17 +803,18 @@ fn wire(chrome : Chrome, controller : @Foundation.NSObject) -> Unit {
 ///|
 fn wake_app() -> Unit {
   let app = @AppKit.ns_app()
-  match @AppKit.NSEvent::other_event_with_type(
-    @AppKit.NSEventTypeApplicationDefined,
-    location=@CoreGraphics.CGPoint::new(0.0, 0.0),
-    modifier_flags=@Objc2Runtime.Bitflags::new(0L),
-    timestamp=0.0,
-    window_number=0L,
-    context=None,
-    subtype=0,
-    data1=0L,
-    data2=0L,
-  ) {
+  match
+    @AppKit.NSEvent::other_event_with_type(
+      @AppKit.NSEventTypeApplicationDefined,
+      location=@CoreGraphics.CGPoint::new(0.0, 0.0),
+      modifier_flags=@Objc2Runtime.Bitflags::new(0L),
+      timestamp=0.0,
+      window_number=0L,
+      context=None,
+      subtype=0,
+      data1=0L,
+      data2=0L,
+    ) {
     Some(event) => app.post_event(event, at_start=true)
     None => ()
   }

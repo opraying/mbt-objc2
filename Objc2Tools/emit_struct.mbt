@@ -39,8 +39,8 @@ priv struct ScalarLeaf {
   mbt_ty : String
   to_c : String
   from_c : String
-  size : Int
-  align : Int
+  size : Int32
+  align : Int32
 }
 
 ///|
@@ -59,32 +59,28 @@ fn struct_split(encode : String, config : TranslationConfig) -> SplitStruct? {
           let nd = count_doubles(enc)
           if nd > 0 {
             let type_name = c_struct_ident(name, nd, "double")
-            return Some(
-              {
-                type_name,
-                fields: uniform_fields(
-                  struct_field_names(config, type_name, nd, false),
-                  "double",
-                  "Double",
-                ),
-                pack_c_ty: None,
-                record_decl: "",
-              },
-            )
+            return Some({
+              type_name,
+              fields: uniform_fields(
+                struct_field_names(config, type_name, nd, false),
+                "double",
+                "Double",
+              ),
+              pack_c_ty: None,
+              record_decl: "",
+            })
           }
           let nf = count_floats(enc)
           if nf > 0 {
             let type_name = c_struct_ident(name, nf, "float")
-            return Some(
-              {
-                type_name,
-                fields: float_fields(
-                  struct_field_names_float(config, type_name, nf),
-                ),
-                pack_c_ty: None,
-                record_decl: "",
-              },
-            )
+            return Some({
+              type_name,
+              fields: float_fields(
+                struct_field_names_float(config, type_name, nf),
+              ),
+              pack_c_ty: None,
+              record_decl: "",
+            })
           }
           match collect_scalar_leaves(enc) {
             None => None
@@ -101,40 +97,36 @@ fn struct_split(encode : String, config : TranslationConfig) -> SplitStruct? {
               if scalar_leaves_are_int64(leaves) {
                 let n = leaves.length()
                 let type_name = c_struct_ident(name, n, "int64_t")
-                Some(
-                  {
-                    type_name,
-                    // `NSUInteger` leaves publish as `UInt64` (`field_pub_ty`).
-                    fields: uniform_fields(
-                      struct_field_names(config, type_name, n, true),
-                      "int64_t",
-                      "Int64",
-                    ).mapi(fn(k, f) {
-                      if leaves[k].c_ty == "uint64_t" {
-                        { ..f, pub_ty: "UInt64" }
-                      } else {
-                        f
-                      }
-                    }),
-                    pack_c_ty: None,
-                record_decl: "",
-                  },
-                )
+                Some({
+                  type_name,
+                  // `NSUInteger` leaves publish as `UInt64` (`field_pub_ty`).
+                  fields: uniform_fields(
+                    struct_field_names(config, type_name, n, true),
+                    "int64_t",
+                    "Int64",
+                  ).mapi(fn(k, f) {
+                    if leaves[k].c_ty == "uint64_t" {
+                      { ..f, pub_ty: "UInt64", }
+                    } else {
+                      f
+                    }
+                  }),
+                  pack_c_ty: None,
+                  record_decl: "",
+                })
               } else {
                 let tags = scalar_leaf_tags(leaves)
                 let type_name = c_struct_ident_mixed(name, tags)
                 let n = leaves.length()
-                Some(
-                  {
-                    type_name,
-                    fields: zip_scalar_fields(
-                      struct_field_names_mixed(config, type_name, tags, n),
-                      leaves,
-                    ),
-                    pack_c_ty: None,
-                record_decl: "",
-                  },
-                )
+                Some({
+                  type_name,
+                  fields: zip_scalar_fields(
+                    struct_field_names_mixed(config, type_name, tags, n),
+                    leaves,
+                  ),
+                  pack_c_ty: None,
+                  record_decl: "",
+                })
               }
             }
           }
@@ -145,12 +137,16 @@ fn struct_split(encode : String, config : TranslationConfig) -> SplitStruct? {
 }
 
 ///|
-fn count_floats(enc : @Objc2Encode.Encoding) -> Int {
+fn count_floats(enc : @Objc2Encode.Encoding) -> Int32 {
   match enc {
     Float => 1
     Array(n, elem) => {
       let k = count_floats(elem)
-      if k < 0 || n == 0UL || n > 16UL { -1 } else { k * n.to_int() }
+      if k < 0 || n == 0UL || n > 16UL {
+        -1
+      } else {
+        k * n.to_int()
+      }
     }
     Struct(_, fields) => {
       let mut n = 0
@@ -168,12 +164,16 @@ fn count_floats(enc : @Objc2Encode.Encoding) -> Int {
 }
 
 ///|
-fn count_doubles(enc : @Objc2Encode.Encoding) -> Int {
+fn count_doubles(enc : @Objc2Encode.Encoding) -> Int32 {
   match enc {
     Double => 1
     Array(n, elem) => {
       let k = count_doubles(elem)
-      if k < 0 || n == 0UL || n > 16UL { -1 } else { k * n.to_int() }
+      if k < 0 || n == 0UL || n > 16UL {
+        -1
+      } else {
+        k * n.to_int()
+      }
     }
     Struct(_, fields) => {
       let mut n = 0
@@ -197,204 +197,176 @@ fn count_doubles(enc : @Objc2Encode.Encoding) -> Int {
 fn collect_scalar_leaves(enc : @Objc2Encode.Encoding) -> Array[ScalarLeaf]? {
   match enc {
     Char =>
-      Some(
-        [
-          {
-            tag: "c",
-            c_ty: "int32_t",
-            mbt_ty: "Int32",
-            to_c: "(int8_t)",
-            from_c: "(int32_t)",
-            size: 1,
-            align: 1,
-          },
-        ],
-      )
+      Some([
+        {
+          tag: "c",
+          c_ty: "int32_t",
+          mbt_ty: "Int32",
+          to_c: "(int8_t)",
+          from_c: "(int32_t)",
+          size: 1,
+          align: 1,
+        },
+      ])
     UChar =>
-      Some(
-        [
-          {
-            tag: "C",
-            c_ty: "int32_t",
-            mbt_ty: "Int32",
-            to_c: "(uint8_t)",
-            from_c: "(int32_t)",
-            size: 1,
-            align: 1,
-          },
-        ],
-      )
+      Some([
+        {
+          tag: "C",
+          c_ty: "int32_t",
+          mbt_ty: "Int32",
+          to_c: "(uint8_t)",
+          from_c: "(int32_t)",
+          size: 1,
+          align: 1,
+        },
+      ])
     Bool =>
-      Some(
-        [
-          {
-            tag: "B",
-            c_ty: "int32_t",
-            mbt_ty: "Bool",
-            to_c: "(_Bool)",
-            from_c: "(int32_t)",
-            size: 1,
-            align: 1,
-          },
-        ],
-      )
+      Some([
+        {
+          tag: "B",
+          c_ty: "int32_t",
+          mbt_ty: "Bool",
+          to_c: "(_Bool)",
+          from_c: "(int32_t)",
+          size: 1,
+          align: 1,
+        },
+      ])
     Short =>
-      Some(
-        [
-          {
-            tag: "s",
-            c_ty: "int32_t",
-            mbt_ty: "Int32",
-            to_c: "(int16_t)",
-            from_c: "(int32_t)",
-            size: 2,
-            align: 2,
-          },
-        ],
-      )
+      Some([
+        {
+          tag: "s",
+          c_ty: "int32_t",
+          mbt_ty: "Int32",
+          to_c: "(int16_t)",
+          from_c: "(int32_t)",
+          size: 2,
+          align: 2,
+        },
+      ])
     UShort =>
-      Some(
-        [
-          {
-            tag: "S",
-            c_ty: "int32_t",
-            mbt_ty: "Int32",
-            to_c: "(uint16_t)",
-            from_c: "(int32_t)",
-            size: 2,
-            align: 2,
-          },
-        ],
-      )
+      Some([
+        {
+          tag: "S",
+          c_ty: "int32_t",
+          mbt_ty: "Int32",
+          to_c: "(uint16_t)",
+          from_c: "(int32_t)",
+          size: 2,
+          align: 2,
+        },
+      ])
     Int =>
-      Some(
-        [
-          {
-            tag: "i",
-            c_ty: "int32_t",
-            mbt_ty: "Int32",
-            to_c: "",
-            from_c: "",
-            size: 4,
-            align: 4,
-          },
-        ],
-      )
+      Some([
+        {
+          tag: "i",
+          c_ty: "int32_t",
+          mbt_ty: "Int32",
+          to_c: "",
+          from_c: "",
+          size: 4,
+          align: 4,
+        },
+      ])
     UInt =>
-      Some(
-        [
-          {
-            tag: "I",
-            c_ty: "uint32_t",
-            mbt_ty: "Int32",
-            to_c: "",
-            from_c: "",
-            size: 4,
-            align: 4,
-          },
-        ],
-      )
+      Some([
+        {
+          tag: "I",
+          c_ty: "uint32_t",
+          mbt_ty: "Int32",
+          to_c: "",
+          from_c: "",
+          size: 4,
+          align: 4,
+        },
+      ])
     Float =>
-      Some(
-        [
-          {
-            tag: "f",
-            c_ty: "double",
-            mbt_ty: "Double",
-            to_c: "(float)",
-            from_c: "(double)",
-            size: 4,
-            align: 4,
-          },
-        ],
-      )
+      Some([
+        {
+          tag: "f",
+          c_ty: "double",
+          mbt_ty: "Double",
+          to_c: "(float)",
+          from_c: "(double)",
+          size: 4,
+          align: 4,
+        },
+      ])
     Long =>
-      Some(
-        [
-          {
-            tag: "l",
-            c_ty: "int64_t",
-            mbt_ty: "Int64",
-            to_c: "",
-            from_c: "",
-            size: 8,
-            align: 8,
-          },
-        ],
-      )
+      Some([
+        {
+          tag: "l",
+          c_ty: "int64_t",
+          mbt_ty: "Int64",
+          to_c: "",
+          from_c: "",
+          size: 8,
+          align: 8,
+        },
+      ])
     LongLong =>
-      Some(
-        [
-          {
-            tag: "q",
-            c_ty: "int64_t",
-            mbt_ty: "Int64",
-            to_c: "",
-            from_c: "",
-            size: 8,
-            align: 8,
-          },
-        ],
-      )
+      Some([
+        {
+          tag: "q",
+          c_ty: "int64_t",
+          mbt_ty: "Int64",
+          to_c: "",
+          from_c: "",
+          size: 8,
+          align: 8,
+        },
+      ])
     ULong =>
-      Some(
-        [
-          {
-            tag: "L",
-            c_ty: "uint64_t",
-            mbt_ty: "Int64",
-            to_c: "",
-            from_c: "",
-            size: 8,
-            align: 8,
-          },
-        ],
-      )
+      Some([
+        {
+          tag: "L",
+          c_ty: "uint64_t",
+          mbt_ty: "Int64",
+          to_c: "",
+          from_c: "",
+          size: 8,
+          align: 8,
+        },
+      ])
     ULongLong =>
-      Some(
-        [
-          {
-            tag: "Q",
-            c_ty: "uint64_t",
-            mbt_ty: "Int64",
-            to_c: "",
-            from_c: "",
-            size: 8,
-            align: 8,
-          },
-        ],
-      )
+      Some([
+        {
+          tag: "Q",
+          c_ty: "uint64_t",
+          mbt_ty: "Int64",
+          to_c: "",
+          from_c: "",
+          size: 8,
+          align: 8,
+        },
+      ])
     Double =>
-      Some(
-        [
-          {
-            tag: "d",
-            c_ty: "double",
-            mbt_ty: "Double",
-            to_c: "",
-            from_c: "",
-            size: 8,
-            align: 8,
-          },
-        ],
-      )
+      Some([
+        {
+          tag: "d",
+          c_ty: "double",
+          mbt_ty: "Double",
+          to_c: "",
+          from_c: "",
+          size: 8,
+          align: 8,
+        },
+      ])
     // Pointer fields (`{?=QQ^v}` NSHashEnumerator, `{?=I^{__CFDictionary}}`
     // CGContentToneMappingInfo) cross as an address in an `Int64` lane and
     // publish as `@Objc2Runtime.Ptr` (`field_from_ffi`).
     Pointer(_) =>
-      Some(
-        [
-          {
-            tag: "p",
-            c_ty: "int64_t",
-            mbt_ty: "Int64",
-            to_c: "(void *)(intptr_t)",
-            from_c: "(int64_t)(intptr_t)",
-            size: 8,
-            align: 8,
-          },
-        ],
-      )
+      Some([
+        {
+          tag: "p",
+          c_ty: "int64_t",
+          mbt_ty: "Int64",
+          to_c: "(void *)(intptr_t)",
+          from_c: "(int64_t)(intptr_t)",
+          size: 8,
+          align: 8,
+        },
+      ])
     // Fixed C arrays inside a struct (`{?=[16q]}` MPSNDArrayOffsets,
     // `{?=[10f]}`, `{?=[3C]}`): one leaf per element.
     Array(n, elem) => {
@@ -435,7 +407,7 @@ fn collect_scalar_leaves(enc : @Objc2Encode.Encoding) -> Array[ScalarLeaf]? {
 }
 
 ///|
-fn align_up(offset : Int, align : Int) -> Int {
+fn align_up(offset : Int32, align : Int32) -> Int32 {
   let rem = offset % align
   if rem == 0 {
     offset
@@ -445,7 +417,9 @@ fn align_up(offset : Int, align : Int) -> Int {
 }
 
 ///|
-fn nested_c_layout(enc : @Objc2Encode.Encoding) -> (Int, Int, Array[Int])? {
+fn nested_c_layout(
+  enc : @Objc2Encode.Encoding,
+) -> (Int32, Int32, Array[Int32])? {
   match enc {
     Struct(_, fields) => {
       if fields.length() == 0 {
@@ -453,7 +427,7 @@ fn nested_c_layout(enc : @Objc2Encode.Encoding) -> (Int, Int, Array[Int])? {
       }
       let mut off = 0
       let mut max_align = 1
-      let offsets : Array[Int] = []
+      let offsets : Array[Int32] = []
       for f in fields {
         match nested_c_layout(f) {
           None => return None
@@ -475,7 +449,7 @@ fn nested_c_layout(enc : @Objc2Encode.Encoding) -> (Int, Int, Array[Int])? {
       match nested_c_layout(elem) {
         None => None
         Some((esz, eal, eoffs)) => {
-          let offsets : Array[Int] = []
+          let offsets : Array[Int32] = []
           for i in 0..<n.to_int() {
             for o in eoffs {
               offsets.push(i * esz + o)
@@ -507,7 +481,7 @@ fn struct_flattens_cleanly(
     Some((nsz, nal, noffs)) => {
       let mut off = 0
       let mut max_align = 1
-      let foffs : Array[Int] = []
+      let foffs : Array[Int32] = []
       for leaf in leaves {
         let start = align_up(off, leaf.align)
         foffs.push(start)
@@ -564,7 +538,15 @@ fn uniform_fields(
 ) -> Array[SplitField] {
   let out : Array[SplitField] = []
   for n in names {
-    out.push({ name: n, c_ty, mbt_ty, access: n, to_c: "", from_c: "", pub_ty: "" })
+    out.push({
+      name: n,
+      c_ty,
+      mbt_ty,
+      access: n,
+      to_c: "",
+      from_c: "",
+      pub_ty: "",
+    })
   }
   out
 }
@@ -574,17 +556,15 @@ fn uniform_fields(
 fn float_fields(names : Array[String]) -> Array[SplitField] {
   let out : Array[SplitField] = []
   for n in names {
-    out.push(
-      {
-        name: n,
-        c_ty: "double",
-        mbt_ty: "Double",
-        access: n,
-        to_c: "(float)",
-        from_c: "(double)",
-        pub_ty: "",
-      },
-    )
+    out.push({
+      name: n,
+      c_ty: "double",
+      mbt_ty: "Double",
+      access: n,
+      to_c: "(float)",
+      from_c: "(double)",
+      pub_ty: "",
+    })
   }
   out
 }
@@ -598,17 +578,19 @@ fn zip_scalar_fields(
   let mut i = 0
   while i < names.length() && i < leaves.length() {
     let leaf = leaves[i]
-    out.push(
-      {
-        name: names[i],
-        c_ty: leaf.c_ty,
-        mbt_ty: leaf.mbt_ty,
-        access: names[i],
-        to_c: leaf.to_c,
-        from_c: leaf.from_c,
-        pub_ty: if leaf.tag == "p" { "@Objc2Runtime.Ptr" } else { "" },
+    out.push({
+      name: names[i],
+      c_ty: leaf.c_ty,
+      mbt_ty: leaf.mbt_ty,
+      access: names[i],
+      to_c: leaf.to_c,
+      from_c: leaf.from_c,
+      pub_ty: if leaf.tag == "p" {
+        "@Objc2Runtime.Ptr"
+      } else {
+        ""
       },
-    )
+    })
     i = i + 1
   }
   out
@@ -618,7 +600,7 @@ fn zip_scalar_fields(
 fn struct_field_names(
   config : TranslationConfig,
   type_name : String,
-  n : Int,
+  n : Int32,
   int64s : Bool,
 ) -> Array[String] {
   match config.struct_fields.get(type_name) {
@@ -632,7 +614,7 @@ fn struct_field_names_mixed(
   config : TranslationConfig,
   type_name : String,
   tags : String,
-  n : Int,
+  n : Int32,
 ) -> Array[String] {
   match config.struct_fields.get(type_name) {
     Some(fs) => if fs.length() == n { fs } else { mixed_default_names(tags, n) }
@@ -644,16 +626,21 @@ fn struct_field_names_mixed(
 fn struct_field_names_float(
   config : TranslationConfig,
   type_name : String,
-  n : Int,
+  n : Int32,
 ) -> Array[String] {
   match config.struct_fields.get(type_name) {
-    Some(fs) => if fs.length() == n { fs } else { float_default_names(type_name, n) }
+    Some(fs) =>
+      if fs.length() == n {
+        fs
+      } else {
+        float_default_names(type_name, n)
+      }
     None => float_default_names(type_name, n)
   }
 }
 
 ///|
-fn float_default_names(type_name : String, n : Int) -> Array[String] {
+fn float_default_names(type_name : String, n : Int32) -> Array[String] {
   if type_name == "CAFrameRateRange" && n == 3 {
     ["minimum", "maximum", "preferred"]
   } else if type_name == "AVAudio3DPoint" && n == 3 {
@@ -668,7 +655,7 @@ fn float_default_names(type_name : String, n : Int) -> Array[String] {
 }
 
 ///|
-fn c_struct_ident(name : String, n : Int, c_ty : String) -> String {
+fn c_struct_ident(name : String, n : Int32, c_ty : String) -> String {
   let tag = if c_ty == "int64_t" {
     "q"
   } else if c_ty == "float" {
@@ -693,7 +680,7 @@ fn c_struct_ident_mixed(name : String, tags : String) -> String {
 }
 
 ///|
-fn numbered_fields(n : Int, int64s : Bool) -> Array[String] {
+fn numbered_fields(n : Int32, int64s : Bool) -> Array[String] {
   if int64s && n == 2 {
     ["location", "length"]
   } else {
@@ -710,19 +697,13 @@ fn numbered_fields(n : Int, int64s : Bool) -> Array[String] {
 ///|
 /// CMTime `{?=qiIq}` and CMTimeRange (two CMTimes). Other mixed layouts
 /// stay `f0`… unless toml names them.
-fn mixed_default_names(tags : String, n : Int) -> Array[String] {
+fn mixed_default_names(tags : String, n : Int32) -> Array[String] {
   if tags == "qiIq" && n == 4 {
     ["value", "timescale", "flags", "epoch"]
   } else if tags == "qiIqqiIq" && n == 8 {
     [
-      "start_value",
-      "start_timescale",
-      "start_flags",
-      "start_epoch",
-      "duration_value",
-      "duration_timescale",
-      "duration_flags",
-      "duration_epoch",
+      "start_value", "start_timescale", "start_flags", "start_epoch", "duration_value",
+      "duration_timescale", "duration_flags", "duration_epoch",
     ]
   } else {
     numbered_fields(n, false)
@@ -805,15 +786,16 @@ fn emit_struct_pack(split : SplitStruct, ident : String) -> String {
   let buf = StringBuilder()
   buf.write_string("  \{ty} \{ident};\n")
   for f in split.fields {
-    buf.write_string(
-      "  \{ident}.\{f.access} = \{f.to_c}\{ident}_\{f.name};\n",
-    )
+    buf.write_string("  \{ident}.\{f.access} = \{f.to_c}\{ident}_\{f.name};\n")
   }
   buf.to_string()
 }
 
 ///|
-fn meth_split_struct(meth : MethodIr, config : TranslationConfig) -> SplitStruct? {
+fn meth_split_struct(
+  meth : MethodIr,
+  config : TranslationConfig,
+) -> SplitStruct? {
   if is_struct_getter(meth, config) {
     type_split(meth.return_ty, config)
   } else if is_struct_setter(meth, config) {
@@ -837,7 +819,8 @@ fn is_struct_getter(meth : MethodIr, config : TranslationConfig) -> Bool {
 
 ///|
 fn is_struct_setter(meth : MethodIr, config : TranslationConfig) -> Bool {
-  if meth.args.length() != 1 || meth.class_method ||
+  if meth.args.length() != 1 ||
+    meth.class_method ||
     encode_key(meth.return_ty.encode) != "v" {
     false
   } else {
@@ -906,7 +889,7 @@ fn named_struct(split : SplitStruct) -> NamedStruct? {
     "{ top: $0, left: $1, bottom: $2, right: $3 }",
   )
   // `CMTimeFlags` is a `uint32_t` option set: `Bitflags[CMTimeFlags]` publicly.
-  let cmtime_flags = fn(k : Int) {
+  let cmtime_flags = fn(k : Int32) {
     "@Objc2Runtime.Bitflags::from_bits(($\{k}).reinterpret_as_uint().to_uint64().reinterpret_as_int64())"
   }
   let cmtime_lit = "{ value: $0, timescale: $1, flags: \{cmtime_flags(2)}, epoch: $3 }"
@@ -932,8 +915,8 @@ fn named_struct(split : SplitStruct) -> NamedStruct? {
     "CATransform3D" => {
       let ps : Array[String] = []
       let ls : Array[String] = []
-      for r in 1..=4 {
-        for c in 1..=4 {
+      for r in 1..<=4 {
+        for c in 1..<=4 {
           ps.push(".m\{r}\{c}")
           ls.push("m\{r}\{c}: $\{(r - 1) * 4 + c - 1}")
         }
@@ -945,7 +928,10 @@ fn named_struct(split : SplitStruct) -> NamedStruct? {
       let ns = match split.type_name {
         "MTLOrigin" => ["x", "y", "z"]
         "MTLSize" => ["width", "height", "depth"]
-        _ => ["origin.x", "origin.y", "origin.z", "size.width", "size.height", "size.depth"]
+        _ =>
+          [
+            "origin.x", "origin.y", "origin.z", "size.width", "size.height", "size.depth",
+          ]
       }
       let lit = match split.type_name {
         "MTLOrigin" => "{ x: $0, y: $1, z: $2 }"
@@ -996,7 +982,12 @@ fn named_struct(split : SplitStruct) -> NamedStruct? {
         "{ location: ($0).reinterpret_as_uint64(), length: ($1).reinterpret_as_uint64() }",
       )
     "CFRange" =>
-      ("CFRange", [q, q], [".location", ".length"], "{ location: $0, length: $1 }")
+      (
+        "CFRange",
+        [q, q],
+        [".location", ".length"],
+        "{ location: $0, length: $1 }",
+      )
     "NSOperatingSystemVersion" =>
       (
         "NSOperatingSystemVersion",
@@ -1037,7 +1028,7 @@ fn named_struct(split : SplitStruct) -> NamedStruct? {
     [first, ..] => first
     [] => return None
   }
-  Some({ ty: "@\{owner}.\{name}", paths, lit })
+  Some({ ty: "@\{owner}.\{name}", paths, lit, })
 }
 
 ///|
@@ -1047,8 +1038,12 @@ fn named_struct(split : SplitStruct) -> NamedStruct? {
 /// `NSDirectionalEdgeInsets` is declared by both UIKit and AppKit.
 fn value_struct_owners(name : String) -> Array[String] {
   match name {
-    "CGPoint" | "CGSize" | "CGRect" | "CGVector" | "CGAffineTransform" | "CFRange" =>
-      ["CoreFoundation"]
+    "CGPoint"
+    | "CGSize"
+    | "CGRect"
+    | "CGVector"
+    | "CGAffineTransform"
+    | "CFRange" => ["CoreFoundation"]
     "NSRange" | "NSEdgeInsets" | "NSOperatingSystemVersion" => ["Foundation"]
     "CATransform3D" => ["QuartzCore"]
     "UIEdgeInsets" | "UIOffset" => ["UIKit"]
@@ -1274,7 +1269,7 @@ fn field0_c_expr(f : SplitField, val_expr : String) -> String {
 }
 
 ///|
-fn field_lane_clear_c(f : SplitField, idx : Int) -> String {
+fn field_lane_clear_c(f : SplitField, idx : Int32) -> String {
   if f.mbt_ty == "Double" {
     "  objc2_set_lane_f64(\{idx}, 0.0);\n"
   } else {
@@ -1283,7 +1278,7 @@ fn field_lane_clear_c(f : SplitField, idx : Int) -> String {
 }
 
 ///|
-fn field_lane_set_c(f : SplitField, idx : Int, val_expr : String) -> String {
+fn field_lane_set_c(f : SplitField, idx : Int32, val_expr : String) -> String {
   match f.mbt_ty {
     "Double" => "  objc2_set_lane_f64(\{idx}, \{f.from_c}\{val_expr});\n"
     "Bool" =>
@@ -1295,7 +1290,7 @@ fn field_lane_set_c(f : SplitField, idx : Int, val_expr : String) -> String {
 }
 
 ///|
-fn field_lane_get_mbt(f : SplitField, idx : Int) -> String {
+fn field_lane_get_mbt(f : SplitField, idx : Int32) -> String {
   match f.mbt_ty {
     "Double" => "@Objc2Runtime.lane_f64(\{idx})"
     "Bool" => "@Objc2Runtime.lane_bool(\{idx})"
@@ -1305,10 +1300,7 @@ fn field_lane_get_mbt(f : SplitField, idx : Int) -> String {
 }
 
 ///|
-fn emit_mbt_tuple_body(
-  call_expr : String,
-  split : SplitStruct,
-) -> String {
+fn emit_mbt_tuple_body(call_expr : String, split : SplitStruct) -> String {
   let parts : Array[String] = ["objc2_v0"]
   let mut k = 1
   while k < split.fields.length() {
@@ -1422,8 +1414,8 @@ fn emit_c_struct_ret(
   send_tys : Array[String],
   send_args : Array[String],
   pack_stmts : String,
-  post? : String = "",
-  stash? : String = "",
+  post~ : String = "",
+  stash~ : String = "",
 ) -> String {
   let base = c_symbol_ex(class_name, meth.selector, cls_suffix)
   let ty = split_pack_ty(split)
@@ -1505,7 +1497,7 @@ fn emit_mbt_struct_ret(
   let pre = StringBuilder()
   let mut i = 0
   let mut last_sa = ""
-  let sa_names : Map[Int, String] = Map([])
+  let sa_names : Map[Int32, String] = Map([])
   let out_lanes = LaneAlloc::starting(split.fields.length())
   let out_tys : Array[String] = []
   let out_exprs : Array[String] = []
@@ -1519,7 +1511,13 @@ fn emit_mbt_struct_ret(
       stub_params.push("\{name} : Object")
       stub_borrows.push(name)
       call_args.push(in_var)
-      match named_objc_class(out_pointee_ty(a.ty), class_name, names, config.root_class_name()) {
+      match
+        named_objc_class(
+          out_pointee_ty(a.ty),
+          class_name,
+          names,
+          config.root_class_name(),
+        ) {
         Some(c) => {
           let qc = config.qualify(c)
           meth_params.push("\{name} : @Objc2Runtime.Out[\{qc}]")
@@ -1532,7 +1530,9 @@ fn emit_mbt_struct_ret(
         }
         None => {
           meth_params.push("\{name} : @Objc2Runtime.Out[Object]")
-          pre.write_string("  let \{in_var} = @Objc2Runtime.object_or_none(\{name}.val)\n")
+          pre.write_string(
+            "  let \{in_var} = @Objc2Runtime.object_or_none(\{name}.val)\n",
+          )
           id_post.write_string(
             "  \{name}.val = @Objc2Runtime.adopt_object(@Objc2Runtime.take_out_id(\{out_idx}))\n",
           )
@@ -1562,7 +1562,10 @@ fn emit_mbt_struct_ret(
           pre.write_string(
             sa_group_guard(
               guarded.map(fn(k) {
-                (sa_names.get(k).unwrap_or(""), sa_is_optional(meth.args, k, config))
+                (
+                  sa_names.get(k).unwrap_or(""),
+                  sa_is_optional(meth.args, k, config),
+                )
               }),
               cname,
               unsigned_pub_ty(a.ty, t).unwrap_or(t),
@@ -1598,7 +1601,14 @@ fn emit_mbt_struct_ret(
     match type_split(a.ty, config) {
       Some(sp) => {
         let base = arg_ident_taken(a, i, taken)
-        split_arg_mbt(sp, base, taken, Some(stub_params), meth_params, call_args)
+        split_arg_mbt(
+          sp,
+          base,
+          taken,
+          Some(stub_params),
+          meth_params,
+          call_args,
+        )
       }
       None => {
         let name = arg_ident_taken(a, i, taken)
@@ -1614,12 +1624,8 @@ fn emit_mbt_struct_ret(
         if is_borrowable(ffi_ty) {
           stub_borrows.push(name)
         }
-        let class_arg = match named_objc_class(
-          a.ty,
-          class_name,
-          names,
-          config.root_class_name(),
-        ) {
+        let class_arg = match
+          named_objc_class(a.ty, class_name, names, config.root_class_name()) {
           None => None
           Some(c) => Some(config.qualify(c))
         }
@@ -1660,16 +1666,19 @@ fn emit_mbt_struct_ret(
     i = i + 1
   }
   let pre = pre.to_string()
-  if out_tys.length() != 0 &&
-    (split.fields.length() < 2 || !out_lanes.fits()) {
-    return Err("struct return with struct * out-params on \{class_name} \{meth.selector}: lanes")
+  if out_tys.length() != 0 && (split.fields.length() < 2 || !out_lanes.fits()) {
+    return Err(
+      "struct return with struct * out-params on \{class_name} \{meth.selector}: lanes",
+    )
   }
   let buf = StringBuilder()
   // With struct outs only the tuple form is published (per-field accessors
   // would drop the outs).
   let id_post = id_post.to_string()
   if !id_post.is_empty() && split.fields.length() < 2 {
-    return Err("struct return with id * out-param on \{class_name} \{meth.selector}")
+    return Err(
+      "struct return with id * out-param on \{class_name} \{meth.selector}",
+    )
   }
   // The `(ret, outs)` body; `id *` outs are stored after it runs.
   let finish = fn(body : String) -> String {
@@ -1679,7 +1688,14 @@ fn emit_mbt_struct_ret(
       "  let objc2_res = {\n\{body}  }\n\{id_post}  objc2_res\n"
     }
   }
-  for f in (if out_tys.length() == 0 && id_post.is_empty() && split_has_field_accessors(split) { split.fields } else { [] }) {
+  for
+    f in (if out_tys.length() == 0 &&
+      id_post.is_empty() &&
+      split_has_field_accessors(split) {
+      split.fields
+    } else {
+      []
+    }) {
     let field_meth = uniquify_ident("\{meth_name}_\{f.name}", used_meth)
     if stub_borrows.length() != 0 {
       buf.write_string("#borrow(\{join_comma(stub_borrows)})\n")
@@ -1711,7 +1727,9 @@ fn emit_mbt_struct_ret(
       )
       buf.write_string(pre)
       buf.write_string(
-        finish(emit_mbt_tuple_body("\{stub}_pack(\{join_comma(call_args)})", split)),
+        finish(
+          emit_mbt_tuple_body("\{stub}_pack(\{join_comma(call_args)})", split),
+        ),
       )
     } else {
       // `-glyphRangeForCharacterRange:actualCharacterRange:` → (ret, out…).
@@ -1860,7 +1878,11 @@ fn emit_mbt_struct_tramp(
 /// `frame`); `value` when the header has none.
 fn setter_value_name(meth : MethodIr) -> String {
   let n = arg_ident(meth.args[0], 0)
-  if n == "self" || n.has_prefix("a0") { "value" } else { n }
+  if n == "self" || n.has_prefix("a0") {
+    "value"
+  } else {
+    n
+  }
 }
 
 ///|
@@ -1873,7 +1895,12 @@ fn emit_mbt_struct_get(
   used_meth : Map[String, Bool],
 ) -> String {
   let buf = StringBuilder()
-  for f in (if split_has_field_accessors(split) || split.fields.length() < 2 { split.fields } else { [] }) {
+  for
+    f in (if split_has_field_accessors(split) || split.fields.length() < 2 {
+      split.fields
+    } else {
+      []
+    }) {
     let field_meth = uniquify_ident("\{meth_name}_\{f.name}", used_meth)
     buf.write_string("#borrow(obj)\n")
     buf.write_string(
@@ -1883,7 +1910,9 @@ fn emit_mbt_struct_get(
     buf.write_string(
       "pub fn \{class_name}::\{field_meth}(self : \{class_name}) -> \{field_pub_ty(f)} {\n",
     )
-    buf.write_string("  \{field_from_ffi(f, "\{stub}_\{f.name}(self.as_object())")}\n")
+    buf.write_string(
+      "  \{field_from_ffi(f, "\{stub}_\{f.name}(self.as_object())")}\n",
+    )
     buf.write_string("}\n\n")
   }
   if split.fields.length() >= 2 && split.fields.length() <= 16 {
@@ -1895,7 +1924,9 @@ fn emit_mbt_struct_get(
     buf.write_string(
       "pub fn \{class_name}::\{meth_name}(self : \{class_name}) -> \{split_tuple_mbt_type(split)} {\n",
     )
-    buf.write_string(emit_mbt_tuple_body("\{stub}_pack(self.as_object())", split))
+    buf.write_string(
+      emit_mbt_tuple_body("\{stub}_pack(self.as_object())", split),
+    )
     buf.write_string("}\n")
   }
   buf.to_string()
@@ -1908,7 +1939,7 @@ fn emit_mbt_struct_set(
   meth_name : String,
   cname : String,
   split : SplitStruct,
-  value? : String = "value",
+  value~ : String = "value",
 ) -> String {
   let stub_params : Array[String] = ["obj : Object"]
   let meth_params : Array[String] = ["self : \{class_name}"]

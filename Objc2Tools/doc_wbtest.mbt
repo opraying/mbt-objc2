@@ -197,9 +197,13 @@ test "emit: doc lines sit right before the documented items" {
     ),
   )
   assert_true(
-    mbt.contains("///\n/// Returns: YES on success.\npub fn DocWidget::resize_to("),
+    mbt.contains(
+      "///\n/// Returns: YES on success.\npub fn DocWidget::resize_to(",
+    ),
   )
-  assert_true(mbt.contains("///|\n/// The widget's size.\npub fn DocWidget::size("))
+  assert_true(
+    mbt.contains("///|\n/// The widget's size.\npub fn DocWidget::size("),
+  )
   assert_true(mbt.contains("///|\npub fn DocWidget::new("))
   assert_true(
     mbt.contains(
@@ -207,7 +211,9 @@ test "emit: doc lines sit right before the documented items" {
     ),
   )
   assert_true(mbt.contains("///|\n/// The first mode.\npub const DocModeFirst"))
-  assert_true(mbt.contains("///|\n/// The second mode.\npub const DocModeSecond"))
+  assert_true(
+    mbt.contains("///|\n/// The second mode.\npub const DocModeSecond"),
+  )
   // Every doc line is a plain `/// ` line; `///|` separators stay intact.
   for line in mbt.split("\n") {
     if line.has_prefix("///") && !line.has_prefix("///|") {
@@ -231,7 +237,7 @@ test "union: merge_slices keeps the first slice's docs, adds the rest" {
     docs: Map([("fn:F", "From B."), ("fn:H", "Only B.")]),
   }
   let (m, _) = merge_slices(
-    [{ target: MacOS, ir: a }, { target: IOSSim, ir: b }],
+    [{ target: MacOS, ir: a, }, { target: IOSSim, ir: b, }],
     "X",
   )
   inspect(doc_of(m, "fn:F"), content="From A.")

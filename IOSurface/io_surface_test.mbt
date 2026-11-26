@@ -23,7 +23,9 @@ test "IOSurfaceCreate width height" {
   let h = need(@CoreFoundation.cf_number_i64(16L), "height")
   let bpp = need(@CoreFoundation.cf_number_i64(4L), "bpp")
   let fmt = need(
-    @CoreFoundation.cf_number_i64(@IOSurface.IO_SURFACE_PIXEL_FORMAT_BGRA.to_int64()),
+    @CoreFoundation.cf_number_i64(
+      @IOSurface.IO_SURFACE_PIXEL_FORMAT_BGRA.to_int64(),
+    ),
     "format",
   )
   let dict = @CoreFoundation.cf_dictionary_create_mutable(
@@ -64,7 +66,11 @@ test "IOSurfaceCreate width height" {
   let seed0 = @IOSurface.io_surface_get_seed(surf)
   // `uint32_t *seed` is `Ref[UInt]?`; `None` passes NULL.
   let seed_out = Ref(0U)
-  @IOSurface.io_surface_lock(surf, @Objc2Runtime.Bitflags::empty(), Some(seed_out))
+  @IOSurface.io_surface_lock(
+    surf,
+    @Objc2Runtime.Bitflags::empty(),
+    Some(seed_out),
+  )
   assert_eq(seed_out.val, @IOSurface.io_surface_get_seed(surf))
   assert_true(@IOSurface.io_surface_get_bytes_per_row(surf) >= 128UL)
   assert_true(@IOSurface.io_surface_get_alloc_size(surf) >= 128UL * 16UL)
@@ -78,7 +84,10 @@ test "IOSurfaceCreate width height" {
   assert_eq(@IOSurface.io_surface_get_use_count(surf), 1)
   @IOSurface.io_surface_decrement_use_count(surf)
   let found = @IOSurface.io_surface_lookup(@IOSurface.io_surface_get_id(surf))
-  assert_eq(@IOSurface.io_surface_get_id(found), @IOSurface.io_surface_get_id(surf))
+  assert_eq(
+    @IOSurface.io_surface_get_id(found),
+    @IOSurface.io_surface_get_id(surf),
+  )
   @CoreFoundation.cf_release_now(@IOSurface.iosurface_as_cftype(found))
   let plane = @IOSurface.iosurface_plane_size(
     @IOSurface.iosurface_as_cftype(surf),
@@ -88,8 +97,12 @@ test "IOSurfaceCreate width height" {
   assert_eq(plane.1, 16L)
   surf_owned.release()
 }
+
 ///|
-fn make_surface(w : Int64, h : Int64) -> @Objc2Runtime.CFRetained[@IOSurface.IOSurface] {
+fn make_surface(
+  w : Int64,
+  h : Int64,
+) -> @Objc2Runtime.CFRetained[@IOSurface.IOSurface] {
   let dict = need(@CoreFoundation.cf_mutable_dictionary(), "dict")
   let keys = [
     (@IOSurface.k_iosurface_width(), w),
@@ -116,27 +129,25 @@ test "IOSurface attachments set / copy / remove" {
   )
   let n0 = @CoreFoundation.cf_dictionary_count(base.raw())
   assert_true(@CoreFoundation.cf_dictionary_get(base.raw(), key.raw()) is None)
-  assert_true(
-    @IOSurface.io_surface_copy_value(surf, key.raw())
-    is None,
-  )
+  assert_true(@IOSurface.io_surface_copy_value(surf, key.raw()) is None)
   @IOSurface.io_surface_set_value(surf, key.raw(), value.raw())
   let got = need(
     @IOSurface.io_surface_copy_value(surf, key.raw()),
     "copy_value",
   )
-  assert_eq(@CoreFoundation.cfnumber_as_i64(@CoreFoundation.CFNumber::from_cftype(got.raw())), 42L)
-  let all = need(
-    @IOSurface.io_surface_copy_all_values(surf),
-    "copy_all_values",
+  assert_eq(
+    @CoreFoundation.cfnumber_as_i64(
+      @CoreFoundation.CFNumber::from_cftype(got.raw()),
+    ),
+    42L,
   )
+  let all = need(@IOSurface.io_surface_copy_all_values(surf), "copy_all_values")
   assert_eq(@CoreFoundation.cf_dictionary_count(all.raw()), n0 + 1L)
-  assert_true(@CoreFoundation.cf_dictionary_get(all.raw(), key.raw()) is Some(_))
-  @IOSurface.io_surface_remove_value(surf, key.raw())
   assert_true(
-    @IOSurface.io_surface_copy_value(surf, key.raw())
-    is None,
+    @CoreFoundation.cf_dictionary_get(all.raw(), key.raw()) is Some(_),
   )
+  @IOSurface.io_surface_remove_value(surf, key.raw())
+  assert_true(@IOSurface.io_surface_copy_value(surf, key.raw()) is None)
   @IOSurface.io_surface_set_value(surf, key.raw(), value.raw())
   @IOSurface.io_surface_remove_all_values(surf)
   let after = need(
@@ -146,7 +157,10 @@ test "IOSurface attachments set / copy / remove" {
   assert_true(@CoreFoundation.cf_dictionary_get(after.raw(), key.raw()) is None)
   // Single-plane surface; property alignment helpers are pure functions.
   assert_eq(@IOSurface.io_surface_get_plane_count(surf), 0UL)
-  let width_key = need(@IOSurface.k_io_surface_bytes_per_row(), "kIOSurfaceBytesPerRow")
+  let width_key = need(
+    @IOSurface.k_io_surface_bytes_per_row(),
+    "kIOSurfaceBytesPerRow",
+  )
   let align = @IOSurface.io_surface_get_property_alignment(width_key)
   assert_true(align >= 1UL)
   assert_eq(@IOSurface.io_surface_align_property(width_key, 1UL) % align, 0UL)
@@ -165,7 +179,9 @@ test "Wave 22: IOSurface::create_bgra8/rgba8, upload_pixels, read_pixels, and wi
 
   // Verify raw BGRA byte order inside with_locked_bytes
   let (lw, lh, lbpr, first_b) = need(
-    surf.raw().with_locked_bytes(read_only=true, fn(ptr, w, h, bpr) {
+    surf
+    .raw()
+    .with_locked_bytes(read_only=true, fn(ptr, w, h, bpr) {
       (w, h, bpr, ptr.read_u8(offset=0L))
     }),
     "with_locked_bytes",

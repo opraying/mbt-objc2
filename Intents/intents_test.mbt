@@ -21,17 +21,17 @@ fn ns(s : String) -> @Foundation.NSString {
 ///|
 fn make_person(handle : String, given : String) -> @Intents.INPerson {
   let h = @Intents.INPersonHandle::alloc().init_with_value_type(
-      Some(ns(handle)),
-      @Intents.INPersonHandleTypeEmailAddress,
-    )
+    Some(ns(handle)),
+    @Intents.INPersonHandleTypeEmailAddress,
+  )
   let names = @Foundation.NSPersonNameComponents::new()
   names.set_given_name(Some(ns(given)))
   @Intents.INPerson::alloc().init_with_person_handle(
-      h,
-      name_components=names,
-      display_name=ns(given + " Display"),
-      custom_identifier=ns("custom-" + given),
-    )
+    h,
+    name_components=names,
+    display_name=ns(given + " Display"),
+    custom_identifier=ns("custom-" + given),
+  )
 }
 
 ///|
@@ -62,15 +62,17 @@ test "INVocabulary shared" {
 ///|
 test "INSpeakableString via the INSpeakable protocol" {
   let s = @Intents.INSpeakableString::alloc().init_with_vocabulary_identifier(
-      ns("vocab-1"),
-      spoken_phrase=ns("Grocery List"),
-      pronunciation_hint=ns("grow-sir-ee"),
-    )
+    ns("vocab-1"),
+    spoken_phrase=ns("Grocery List"),
+    pronunciation_hint=ns("grow-sir-ee"),
+  )
   let sp = @Intents.INSpeakable::from_object(s.as_object())
   assert_eq(sp.spoken_phrase(), "Grocery List")
   assert_eq(need(sp.vocabulary_identifier(), "vocabularyIdentifier"), "vocab-1")
   assert_eq(need(sp.pronunciation_hint(), "pronunciationHint"), "grow-sir-ee")
-  let plain = @Intents.INSpeakableString::alloc().init_with_spoken_phrase(ns("Hello"))
+  let plain = @Intents.INSpeakableString::alloc().init_with_spoken_phrase(
+    ns("Hello"),
+  )
   let psp = @Intents.INSpeakable::from_object(plain.as_object())
   assert_eq(psp.spoken_phrase(), "Hello")
   assert_true(psp.pronunciation_hint() is None)
@@ -96,46 +98,53 @@ test "INPersonHandle and INPerson round-trip" {
 test "INSendMessageIntent fields and NSSecureCoding round-trip" {
   let bob = make_person("bob@example.com", "Bob")
   let alice = make_person("alice@example.com", "Alice")
-  let group = @Intents.INSpeakableString::alloc().init_with_spoken_phrase(ns("Team"))
+  let group = @Intents.INSpeakableString::alloc().init_with_spoken_phrase(
+    ns("Team"),
+  )
   let intent = @Intents.INSendMessageIntent::alloc().init_with_recipients_outgoing_message_type(
-      Some(@Foundation.NSArrayOf::from_array([bob])),
-      @Intents.INOutgoingMessageTypeOutgoingMessageText,
-      content=ns("Lunch at noon?"),
-      speakable_group_name=group,
-      conversation_identifier=ns("conv-42"),
-      sender=alice,
-    )
+    Some(@Foundation.NSArrayOf::from_array([bob])),
+    @Intents.INOutgoingMessageTypeOutgoingMessageText,
+    content=ns("Lunch at noon?"),
+    speakable_group_name=group,
+    conversation_identifier=ns("conv-42"),
+    sender=alice,
+  )
   assert_eq(need(intent.content(), "content"), "Lunch at noon?")
-  assert_eq(intent.outgoing_message_type(), @Intents.INOutgoingMessageTypeOutgoingMessageText)
-  assert_eq(need(intent.conversation_identifier(), "conversationIdentifier"), "conv-42")
-  assert_eq(need(intent.recipients(), "recipients").len(), 1)
   assert_eq(
-    need(intent.sender(), "sender").display_name(),
-    "Alice Display",
+    intent.outgoing_message_type(),
+    @Intents.INOutgoingMessageTypeOutgoingMessageText,
   )
   assert_eq(
-    @Intents.INSpeakable::from_object(need(intent.speakable_group_name(), "group").as_object()).spoken_phrase(),
+    need(intent.conversation_identifier(), "conversationIdentifier"),
+    "conv-42",
+  )
+  assert_eq(need(intent.recipients(), "recipients").len(), 1)
+  assert_eq(need(intent.sender(), "sender").display_name(), "Alice Display")
+  assert_eq(
+    @Intents.INSpeakable::from_object(
+      need(intent.speakable_group_name(), "group").as_object(),
+    ).spoken_phrase(),
     "Team",
   )
 
   let data = @Foundation.NSKeyedArchiver::archived_data_with_root_object_requiring_secure_coding(
-      intent.as_nsobject(),
-      true,
-    )
+    intent.as_nsobject(),
+    true,
+  )
   assert_true(data.len() > 0L)
   let back = {
-  let o = @Foundation.NSKeyedUnarchiver::unarchived_object_of_class(
+    let o = @Foundation.NSKeyedUnarchiver::unarchived_object_of_class(
       need(@Intents.INSendMessageIntent::static_class(), "class"),
       from_data=data,
     )
-  @Intents.INSendMessageIntent::from_object(o.as_object())
-}
+    @Intents.INSendMessageIntent::from_object(o.as_object())
+  }
   assert_eq(need(back.content(), "content"), "Lunch at noon?")
   assert_eq(need(back.conversation_identifier(), "conv"), "conv-42")
   assert_eq(
     @Intents.INPerson::from_object(
-        need(need(back.recipients(), "recipients").get(0), "bob").as_object(),
-      ).display_name(),
+      need(need(back.recipients(), "recipients").get(0), "bob").as_object(),
+    ).display_name(),
     "Bob Display",
   )
 }
@@ -143,18 +152,18 @@ test "INSendMessageIntent fields and NSSecureCoding round-trip" {
 ///|
 test "INInteraction wraps an intent and response" {
   let intent = @Intents.INSendMessageIntent::alloc().init_with_recipients_outgoing_message_type(
-      None,
-      @Intents.INOutgoingMessageTypeUnknown,
-      content=ns("hi"),
-    )
+    None,
+    @Intents.INOutgoingMessageTypeUnknown,
+    content=ns("hi"),
+  )
   let response = @Intents.INSendMessageIntentResponse::alloc().init_with_code(
-      @Intents.INSendMessageIntentResponseCodeSuccess,
-    )
+    @Intents.INSendMessageIntentResponseCodeSuccess,
+  )
   assert_eq(response.code(), @Intents.INSendMessageIntentResponseCodeSuccess)
   let interaction = @Intents.INInteraction::alloc().init_with_intent(
-      intent.as_inintent(),
-      response=response.as_inintentresponse(),
-    )
+    intent.as_inintent(),
+    response=response.as_inintentresponse(),
+  )
   // INInteraction copies the intent and response.
   let got = @Intents.INSendMessageIntent::from_object(
     interaction.intent().as_object(),
@@ -175,9 +184,11 @@ test "INInteraction wraps an intent and response" {
 ///|
 test "INCurrencyAmount and INDateComponentsRange" {
   let amount = @Intents.INCurrencyAmount::alloc().init_with_amount(
-      @Foundation.NSDecimalNumber::decimal_number_with_string(number_value=ns("12.50")),
-      currency_code=ns("EUR"),
-    )
+    @Foundation.NSDecimalNumber::decimal_number_with_string(
+      number_value=ns("12.50"),
+    ),
+    currency_code=ns("EUR"),
+  )
   assert_eq(need(amount.currency_code(), "currencyCode"), "EUR")
   assert_eq(need(amount.amount(), "amount").double_value(), 12.5)
 
@@ -185,8 +196,8 @@ test "INCurrencyAmount and INDateComponentsRange" {
   start.set_year(2024L)
   start.set_month(3L)
   let range = @Intents.INDateComponentsRange::alloc().init_with_start_date_components_end_date_components(
-      start_date_components=start,
-    )
+    start_date_components=start,
+  )
   let s = need(range.start_date_components(), "startDateComponents")
   assert_eq(s.year(), 2024L)
   assert_eq(s.month(), 3L)

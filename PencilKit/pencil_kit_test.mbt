@@ -131,9 +131,7 @@ test "PKStroke and PKDrawing data representation round-trip" {
   assert_eq(decoded.path().count(), 3UL)
   // Garbage is rejected with an NSError, not a crash.
   let junk = @Foundation.NSData::from_bytes(b"not a drawing")
-  let rejected = try
-    @PencilKit.PKDrawing::alloc().init_with_data(junk)
-  catch {
+  let rejected = try @PencilKit.PKDrawing::alloc().init_with_data(junk) catch {
     @Objc2Runtime.Failed(_) => true
     _ => false
   } noraise {
@@ -159,7 +157,9 @@ test "PKDrawing transform and append" {
   assert_true((o1.y - o0.y - 50.0).abs() < 0.001)
   let both = drawing.drawing_by_appending_drawing(moved)
   assert_eq(both.strokes().count(), 2UL)
-  let three = both.drawing_by_appending_strokes(@Foundation.NSArrayOf::from_array([sample_stroke()]))
+  let three = both.drawing_by_appending_strokes(
+    @Foundation.NSArrayOf::from_array([sample_stroke()]),
+  )
   assert_eq(three.strokes().count(), 3UL)
 }
 
@@ -167,8 +167,14 @@ test "PKDrawing transform and append" {
 test "PKInkingTool, PKEraserTool, and ink-type constants" {
   let pen = need(@PencilKit.pk_ink_type_pen(), "PKInkTypePen")
   assert_eq(pen, "com.apple.ink.pen")
-  assert_eq(need(@PencilKit.pk_ink_type_pencil(), "pencil"), "com.apple.ink.pencil")
-  assert_eq(need(@PencilKit.pk_ink_type_marker(), "marker"), "com.apple.ink.marker")
+  assert_eq(
+    need(@PencilKit.pk_ink_type_pencil(), "pencil"),
+    "com.apple.ink.pencil",
+  )
+  assert_eq(
+    need(@PencilKit.pk_ink_type_marker(), "marker"),
+    "com.apple.ink.marker",
+  )
   let tool = @PencilKit.PKInkingTool::alloc().init_with_ink_type_color_width(
     pen,
     black(),

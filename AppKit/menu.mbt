@@ -6,7 +6,7 @@
 ///|
 /// Construct an `NSMenu` configured for manual item enablement
 /// (`autoenablesItems = false`), suitable for popup context menus.
-pub fn NSMenu::new_popup(title? : String = "") -> NSMenu {
+pub fn NSMenu::new_popup(title~ : String = "") -> NSMenu {
   let menu = NSMenu::alloc().init_with_title(title)
   menu.set_autoenables_items(false)
   menu
@@ -19,9 +19,9 @@ pub fn NSMenu::add_action_item(
   self : NSMenu,
   title : String,
   on_click : (NSMenuItem) -> Unit,
-  enabled? : Bool = true,
-  key_equivalent? : String = "",
-  checked? : Bool = false,
+  enabled~ : Bool = true,
+  key_equivalent~ : String = "",
+  checked~ : Bool = false,
 ) -> @Objc2Runtime.Subscription {
   let item = NSMenuItem::alloc().init_with_title(
     title,

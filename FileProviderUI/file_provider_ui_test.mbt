@@ -40,7 +40,9 @@ test "FPUIActionExtensionViewController outside an extension" {
     @FileProviderUI.FPUIActionExtensionViewController::static_class(),
     "class",
   )
-  assert_true(@Foundation.NSObject::from_object(vc.as_object()).is_kind_of_class(cls))
+  assert_true(
+    @Foundation.NSObject::from_object(vc.as_object()).is_kind_of_class(cls),
+  )
   // No host: the extension context is nil.
   assert_true(vc.extension_context() is None)
   let nsvc = vc.as_nsviewcontroller()
@@ -51,6 +53,8 @@ test "FPUIActionExtensionViewController outside an extension" {
   // Default implementations are no-ops.
   vc.prepare_for_action_with_identifier(
     @Foundation.NSString::of("com.example.action"),
-    item_identifiers=@Foundation.NSArrayOf::from_array([@Foundation.NSString::of("item-1")]),
+    item_identifiers=@Foundation.NSArrayOf::from_array([
+      @Foundation.NSString::of("item-1"),
+    ]),
   )
 }

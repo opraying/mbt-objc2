@@ -7,10 +7,22 @@
 
 ///|
 test "ATTrackingManagerAuthorizationStatus values match ATTrackingManager.h" {
-  assert_eq(@AppTrackingTransparency.ATTrackingManagerAuthorizationStatusNotDetermined, 0UL)
-  assert_eq(@AppTrackingTransparency.ATTrackingManagerAuthorizationStatusRestricted, 1UL)
-  assert_eq(@AppTrackingTransparency.ATTrackingManagerAuthorizationStatusDenied, 2UL)
-  assert_eq(@AppTrackingTransparency.ATTrackingManagerAuthorizationStatusAuthorized, 3UL)
+  assert_eq(
+    @AppTrackingTransparency.ATTrackingManagerAuthorizationStatusNotDetermined,
+    0UL,
+  )
+  assert_eq(
+    @AppTrackingTransparency.ATTrackingManagerAuthorizationStatusRestricted,
+    1UL,
+  )
+  assert_eq(
+    @AppTrackingTransparency.ATTrackingManagerAuthorizationStatusDenied,
+    2UL,
+  )
+  assert_eq(
+    @AppTrackingTransparency.ATTrackingManagerAuthorizationStatusAuthorized,
+    3UL,
+  )
 }
 
 ///|
@@ -34,8 +46,10 @@ test "ATTrackingManager class lookup and trackingAuthorizationStatus" {
   // record, so it is one of the four documented values.
   let status = @AppTrackingTransparency.ATTrackingManager::tracking_authorization_status()
   assert_true(
-    status.0 >= @AppTrackingTransparency.ATTrackingManagerAuthorizationStatusNotDetermined &&
-    status.0 <= @AppTrackingTransparency.ATTrackingManagerAuthorizationStatusAuthorized,
+    status.0 >=
+    @AppTrackingTransparency.ATTrackingManagerAuthorizationStatusNotDetermined &&
+    status.0 <=
+    @AppTrackingTransparency.ATTrackingManagerAuthorizationStatusAuthorized,
   )
   // Stable across calls.
   assert_eq(
@@ -46,5 +60,7 @@ test "ATTrackingManager class lookup and trackingAuthorizationStatus" {
 
 ///|
 test "AppTrackingTransparencyVersionNumber" {
-  assert_true(@AppTrackingTransparency.app_tracking_transparency_version_number() > 0.0)
+  assert_true(
+    @AppTrackingTransparency.app_tracking_transparency_version_number() > 0.0,
+  )
 }

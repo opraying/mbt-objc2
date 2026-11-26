@@ -27,17 +27,26 @@ test "MPNowPlayingInfoCenter default" {
     Some(s) => assert_true(s.length() > 0)
   }
   // playbackState is macOS / Catalyst only.
-  if center.as_nsobject().responds_to_selector(@Objc2Runtime.sel_register(b"setPlaybackState:")) {
+  if center
+    .as_nsobject()
+    .responds_to_selector(@Objc2Runtime.sel_register(b"setPlaybackState:")) {
     center.set_playback_state(@MediaPlayer.MPNowPlayingPlaybackStatePaused)
-    assert_eq(center.playback_state(), @MediaPlayer.MPNowPlayingPlaybackStatePaused)
+    assert_eq(
+      center.playback_state(),
+      @MediaPlayer.MPNowPlayingPlaybackStatePaused,
+    )
   }
 }
 
 ///|
 test "MPNowPlayingInfoCenter nowPlayingInfo round-trip" {
   let center = @MediaPlayer.MPNowPlayingInfoCenter::default_center()
-  let title_key = ns(need(@MediaPlayer.mp_media_item_property_title(), "title key"))
-  let artist_key = ns(need(@MediaPlayer.mp_media_item_property_artist(), "artist key"))
+  let title_key = ns(
+    need(@MediaPlayer.mp_media_item_property_title(), "title key"),
+  )
+  let artist_key = ns(
+    need(@MediaPlayer.mp_media_item_property_artist(), "artist key"),
+  )
   let duration_key = ns(
     need(
       @MediaPlayer.mp_media_item_property_playback_duration(),
@@ -45,10 +54,7 @@ test "MPNowPlayingInfoCenter nowPlayingInfo round-trip" {
     ),
   )
   let rate_key = ns(
-    need(
-      @MediaPlayer.mp_now_playing_info_property_playback_rate(),
-      "rate key",
-    ),
+    need(@MediaPlayer.mp_now_playing_info_property_playback_rate(), "rate key"),
   )
   let info = @Foundation.NSDictionary::of_pairs([
     (title_key, ns("Moonlight Sonata").as_nsobject()),
@@ -119,11 +125,16 @@ test "MPNowPlayingInfoLanguageOption and group" {
   let english = @MediaPlayer.MPNowPlayingInfoLanguageOption::alloc().init_with_type(
     @MediaPlayer.MPNowPlayingInfoLanguageOptionTypeAudible,
     language_tag=ns("en"),
-    characteristics=Some(@Foundation.NSArrayOf::from_array([ns(characteristic)])),
+    characteristics=Some(
+      @Foundation.NSArrayOf::from_array([ns(characteristic)]),
+    ),
     display_name=ns("English"),
     identifier=ns("audio-en"),
   )
-  assert_eq(english.language_option_type(), @MediaPlayer.MPNowPlayingInfoLanguageOptionTypeAudible)
+  assert_eq(
+    english.language_option_type(),
+    @MediaPlayer.MPNowPlayingInfoLanguageOptionTypeAudible,
+  )
   assert_eq(need(english.language_tag(), "tag"), "en")
   assert_eq(need(english.display_name(), "displayName"), "English")
   assert_eq(need(english.identifier(), "identifier"), "audio-en")
@@ -157,18 +168,34 @@ test "MPMediaPropertyPredicate keeps property, value, and comparison" {
     "cast value",
   )
   assert_eq(v.to_string(), "Sonata")
-  assert_eq(pred.comparison_type(), @MediaPlayer.MPMediaPredicateComparisonContains)
-  let eq = @MediaPlayer.MPMediaPropertyPredicate::predicate_with_value(
-    Some(@Foundation.NSNumber::number_with_unsigned_long_long(@MediaPlayer.MPMediaType::music().bits().reinterpret_as_uint64()).as_nsobject()),
-    for_property=need(@MediaPlayer.mp_media_item_property_media_type(), "media type"),
+  assert_eq(
+    pred.comparison_type(),
+    @MediaPlayer.MPMediaPredicateComparisonContains,
   )
-  assert_eq(eq.comparison_type(), @MediaPlayer.MPMediaPredicateComparisonEqualTo)
+  let eq = @MediaPlayer.MPMediaPropertyPredicate::predicate_with_value(
+    Some(
+      @Foundation.NSNumber::number_with_unsigned_long_long(
+        @MediaPlayer.MPMediaType::music().bits().reinterpret_as_uint64(),
+      ).as_nsobject(),
+    ),
+    for_property=need(
+      @MediaPlayer.mp_media_item_property_media_type(),
+      "media type",
+    ),
+  )
+  assert_eq(
+    eq.comparison_type(),
+    @MediaPlayer.MPMediaPredicateComparisonEqualTo,
+  )
 }
 
 ///|
 test "MediaPlayer constants match headers" {
   assert_eq(need(@MediaPlayer.mp_media_item_property_title(), "title"), "title")
-  assert_eq(need(@MediaPlayer.mp_media_item_property_artist(), "artist"), "artist")
+  assert_eq(
+    need(@MediaPlayer.mp_media_item_property_artist(), "artist"),
+    "artist",
+  )
   assert_eq(
     need(@MediaPlayer.mp_now_playing_info_property_playback_rate(), "rate"),
     "MPNowPlayingInfoPropertyPlaybackRate",

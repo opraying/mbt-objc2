@@ -11,23 +11,38 @@
 /// Bump when `HeaderIr` / `.hir` layout or `clang_ir.c` extract shape changes.
 pub const IR_CACHE_SCHEMA : String = "hir27"
 
-let ir_cache_hits : Array[Int] = [0]
-let ir_cache_misses : Array[Int] = [0]
+///|
+let ir_cache_hits : Array[Int32] = [0]
+
+///|
+let ir_cache_misses : Array[Int32] = [0]
+
+///|
 /// Milliseconds spent in parse_header_with_target (cache read + JSON→IR or clang).
 let ir_parse_ms : Array[UInt64] = [0UL]
+
+///|
 /// Milliseconds spent in merge_union + emit_union / emit_with_config.
 let ir_emit_ms : Array[UInt64] = [0UL]
+
+///|
 /// Milliseconds spent writing generated outputs + syncing moon.pkg.
 let ir_write_ms : Array[UInt64] = [0UL]
+
+///|
 /// Sub-phase: disk read of cached IR JSON.
 let ir_json_read_ms : Array[UInt64] = [0UL]
+
+///|
 /// Sub-phase: `@json.parse` only.
 let ir_json_parse_ms : Array[UInt64] = [0UL]
+
+///|
 /// Sub-phase: Json → HeaderIr walk.
 let ir_json_build_ms : Array[UInt64] = [0UL]
 
 ///|
-pub fn ir_cache_stats() -> (Int, Int) {
+pub fn ir_cache_stats() -> (Int32, Int32) {
   (ir_cache_hits[0], ir_cache_misses[0])
 }
 

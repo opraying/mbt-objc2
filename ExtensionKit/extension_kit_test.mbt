@@ -25,9 +25,17 @@ test "EXHostViewController placeholder view and delegate round-trip" {
   let got = vc.placeholder_view()
   assert_true(got.as_object() == placeholder.as_object())
   let delegate = @Foundation.NSObject::new()
-  vc.set_delegate(Some(@ExtensionKit.EXHostViewControllerDelegate::from_object(delegate.as_object())))
+  vc.set_delegate(
+    Some(
+      @ExtensionKit.EXHostViewControllerDelegate::from_object(
+        delegate.as_object(),
+      ),
+    ),
+  )
   // delegate is weak; `delegate` is still alive here.
-  assert_true(need(vc.delegate(), "delegate").as_object() == delegate.as_object())
+  assert_true(
+    need(vc.delegate(), "delegate").as_object() == delegate.as_object(),
+  )
   vc.set_delegate(None)
   assert_true(vc.delegate() is None)
   // It is a real NSViewController subclass.

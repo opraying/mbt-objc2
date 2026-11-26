@@ -100,7 +100,10 @@ test "XCTWaiter results: completed, timed out, inverted, partial" {
   two.fulfill()
   let waiter = @XCTest.XCTWaiter::alloc().init_with_delegate(None)
   assert_eq(
-    waiter.wait_for_expectations_timeout(@Foundation.NSArrayOf::from_array([two]), 0.1),
+    waiter.wait_for_expectations_timeout(
+      @Foundation.NSArrayOf::from_array([two]),
+      0.1,
+    ),
     @XCTest.XCTWaiterResultTimedOut,
   )
   assert_eq(waiter.fulfilled_expectations().count(), 0UL)
@@ -116,16 +119,16 @@ test "XCTAttachment, XCTIssue, XCTSourceCodeLocation, XCTMeasureOptions" {
   assert_eq(att.lifetime(), @XCTest.XCTAttachmentLifetimeDeleteOnSuccess)
 
   let issue = @XCTest.XCTIssue::alloc().init_with_type(
-      @XCTest.XCTIssueTypeThrownError,
-      compact_description=ns("boom"),
-    )
+    @XCTest.XCTIssueTypeThrownError,
+    compact_description=ns("boom"),
+  )
   assert_eq(issue.type_(), @XCTest.XCTIssueTypeThrownError)
   assert_eq(issue.compact_description(), "boom")
 
   let loc = @XCTest.XCTSourceCodeLocation::alloc().init_with_file_path(
-      ns("/tmp/objc2/x_test.mbt"),
-      line_number=42L,
-    )
+    ns("/tmp/objc2/x_test.mbt"),
+    line_number=42L,
+  )
   assert_eq(loc.line_number(), 42L)
   assert_eq(
     need(loc.file_url().absolute_string(), "absoluteString"),
@@ -134,7 +137,10 @@ test "XCTAttachment, XCTIssue, XCTSourceCodeLocation, XCTMeasureOptions" {
 
   let opts = @XCTest.XCTMeasureOptions::default_options()
   assert_eq(opts.iteration_count(), 5UL)
-  assert_eq(opts.invocation_options(), @XCTest.XCTMeasurementInvocationOptions::none())
+  assert_eq(
+    opts.invocation_options(),
+    @XCTest.XCTMeasurementInvocationOptions::none(),
+  )
   opts.set_iteration_count(10UL)
   assert_eq(opts.iteration_count(), 10UL)
 }

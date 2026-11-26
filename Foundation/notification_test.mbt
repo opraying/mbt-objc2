@@ -12,13 +12,13 @@ test "NSNotificationCenter synchronous post_name and block observer" {
   let seen_sender_matches = Ref(false)
 
   let token = center.observe_name(note_name, fn(note) {
-      count.val = count.val + 1
-      seen_name.val = note.name()
-      match note.object() {
-        Some(o) => seen_sender_matches.val = o == sender.as_nsobject()
-        None => seen_sender_matches.val = false
-      }
-    })
+    count.val = count.val + 1
+    seen_name.val = note.name()
+    match note.object() {
+      Some(o) => seen_sender_matches.val = o == sender.as_nsobject()
+      None => seen_sender_matches.val = false
+    }
+  })
 
   center.post_name(note_name, Some(sender.as_nsobject()))
   assert_eq(count.val, 1)

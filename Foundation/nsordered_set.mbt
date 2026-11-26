@@ -21,28 +21,36 @@ pub struct NSOrderedSetOf[T](NSOrderedSet)
 
 ///|
 /// Typed view of `s`. No copy and no element check: the caller asserts every element is a `T`.
-pub fn[T] NSOrderedSetOf::from_nsorderedset(s : NSOrderedSet) -> NSOrderedSetOf[T] {
+pub fn[T] NSOrderedSetOf::from_nsorderedset(
+  s : NSOrderedSet,
+) -> NSOrderedSetOf[T] {
   NSOrderedSetOf(s)
 }
 
 ///|
 /// The untyped `NSOrderedSet` behind this view (no copy).
-pub fn[T] NSOrderedSetOf::as_nsorderedset(self : NSOrderedSetOf[T]) -> NSOrderedSet {
+pub fn[T] NSOrderedSetOf::as_nsorderedset(
+  self : NSOrderedSetOf[T],
+) -> NSOrderedSet {
   self.0
 }
 
 ///|
-pub impl[T] @Objc2Runtime.ObjCObject for NSOrderedSetOf[T] with as_object(self) {
+pub impl[T] @Objc2Runtime.ObjCObject for NSOrderedSetOf[T] with fn as_object(
+  self,
+) {
   self.0.as_object()
 }
 
 ///|
-pub impl[T] @Objc2Runtime.ObjCObject for NSOrderedSetOf[T] with from_object(raw) {
+pub impl[T] @Objc2Runtime.ObjCObject for NSOrderedSetOf[T] with fn from_object(
+  raw,
+) {
   NSOrderedSetOf(NSOrderedSet::from_object(raw))
 }
 
 ///|
-pub impl[T] @Objc2Runtime.ObjCObject for NSOrderedSetOf[T] with static_class() {
+pub impl[T] @Objc2Runtime.ObjCObject for NSOrderedSetOf[T] with fn static_class() {
   NSOrderedSet::static_class()
 }
 
@@ -55,7 +63,7 @@ pub extend NSOrderedSetOf with @Objc2Runtime.ObjCObject::{
 }
 
 ///|
-pub impl[T] Eq for NSOrderedSetOf[T] with equal(self, other) {
+pub impl[T] Eq for NSOrderedSetOf[T] with fn equal(self, other) {
   self.0 == other.0
 }
 
@@ -63,7 +71,7 @@ pub impl[T] Eq for NSOrderedSetOf[T] with equal(self, other) {
 pub extend NSOrderedSetOf with Eq::{equal, not_equal}
 
 ///|
-pub impl[T] Hash for NSOrderedSetOf[T] with hash_combine(self, hasher) {
+pub impl[T] Hash for NSOrderedSetOf[T] with fn hash_combine(self, hasher) {
   self.0.hash_combine(hasher)
 }
 
@@ -71,7 +79,7 @@ pub impl[T] Hash for NSOrderedSetOf[T] with hash_combine(self, hasher) {
 pub extend NSOrderedSetOf with Hash::{hash_combine, hash}
 
 ///|
-pub impl[T] Show for NSOrderedSetOf[T] with output(self, logger) {
+pub impl[T] Show for NSOrderedSetOf[T] with fn output(self, logger) {
   self.0.output(logger)
 }
 
@@ -102,7 +110,7 @@ pub fn[T] NSOrderedSetOf::count(self : NSOrderedSetOf[T]) -> UInt64 {
 
 ///|
 /// Number of elements (`count`).
-pub fn[T] NSOrderedSetOf::len(self : NSOrderedSetOf[T]) -> Int {
+pub fn[T] NSOrderedSetOf::len(self : NSOrderedSetOf[T]) -> Int32 {
   self.0.count().to_int()
 }
 
@@ -129,7 +137,7 @@ pub fn[T : @Objc2Runtime.ObjCObject] NSOrderedSetOf::object_at_index(
 #alias("_[_]")
 pub fn[T : @Objc2Runtime.ObjCObject] NSOrderedSetOf::get(
   self : NSOrderedSetOf[T],
-  index : Int,
+  index : Int32,
 ) -> T? {
   if index < 0 {
     None

@@ -34,13 +34,13 @@ test "PTChannelDescriptor and PTParticipant initWithName:image: (iOS)" {
     return
   }
   let desc = @PushToTalk.PTChannelDescriptor::alloc().init_with_name(
-      @Foundation.NSString::of("Ops channel"),
-    )
+    @Foundation.NSString::of("Ops channel"),
+  )
   assert_eq(desc.name(), "Ops channel")
   assert_true(desc.image() is None)
   let who = @PushToTalk.PTParticipant::alloc().init_with_name(
-      @Foundation.NSString::of("Dispatcher"),
-    )
+    @Foundation.NSString::of("Dispatcher"),
+  )
   assert_eq(who.name(), "Dispatcher")
   assert_true(who.image() is None)
 }
@@ -52,14 +52,19 @@ test "PTPushResult factories and error domains (iOS)" {
   }
   let leave = @PushToTalk.PTPushResult::leave_channel_push_result()
   let who = @PushToTalk.PTParticipant::alloc().init_with_name(
-      @Foundation.NSString::of("Remote"),
-    )
-  let active = @PushToTalk.PTPushResult::push_result_for_active_remote_participant(who)
+    @Foundation.NSString::of("Remote"),
+  )
+  let active = @PushToTalk.PTPushResult::push_result_for_active_remote_participant(
+    who,
+  )
   let cls = need(@PushToTalk.PTPushResult::static_class(), "PTPushResult class")
   assert_true(leave.as_nsobject().is_kind_of_class(cls))
   assert_true(active.as_nsobject().is_kind_of_class(cls))
   assert_eq(
-    need(@PushToTalk.pt_instantiation_error_domain(), "PTInstantiationErrorDomain"),
+    need(
+      @PushToTalk.pt_instantiation_error_domain(),
+      "PTInstantiationErrorDomain",
+    ),
     "com.apple.pushtotalk.instantiation",
   )
   assert_eq(

@@ -13,9 +13,11 @@
 /// - Skip (Rust-only): Display/Debug/ToOwned/iter/enumerator/copying
 ///   traits, generics (`NSArray<T>`), macros (`ns_string!`), Send/Sync
 ///   (`user_defaults.rs`), util pointer casts, value.rs generic Encode.
-pub using @Objc2Runtime { type Object, type NullableObject, type Class, type Sel }
+pub using @Objc2Runtime {type Object, type NullableObject, type Class, type Sel}
+
+///|
 /// Re-export of `@CoreFoundation.CFType` so Foundation users can name CF values without importing CoreFoundation.
-pub using @CoreFoundation { type CFType }
+pub using @CoreFoundation {type CFType}
 
 ///|
 /// Object-typed wrappers over the generated class methods.
@@ -155,7 +157,8 @@ pub fn nsdictionary_from_pair(value : Object, key : Object) -> Object {
 ///|
 /// `-[NSDictionary objectForKey:]`. Missing key → None.
 pub fn nsdictionary_get(dict : Object, key : Object) -> Object? {
-  match NSDictionary::from_object(dict).object_for_key(NSObject::from_object(key)) {
+  match
+    NSDictionary::from_object(dict).object_for_key(NSObject::from_object(key)) {
     None => None
     Some(v) => Some(v.as_object())
   }

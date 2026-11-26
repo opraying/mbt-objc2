@@ -107,17 +107,18 @@ fn send_of(meth : MethodIr) -> SendTrampoline? {
   }
   let err_i = error_out_index(meth)
   match err_i {
-    Some(n) =>
-      if n != meth.args.length() - 1 {
-        return None
-      }
+    Some(n) => if n != meth.args.length() - 1 { return None }
     None => ()
   }
   let args : Array[String] = []
   let mut i = 0
   for a in meth.args {
     match err_i {
-      Some(n) => if i == n { i = i + 1; continue }
+      Some(n) =>
+        if i == n {
+          i = i + 1
+          continue
+        }
       None => ()
     }
     if is_out_param(a.ty) {
@@ -139,14 +140,10 @@ fn send_of(meth : MethodIr) -> SendTrampoline? {
         "\{join_underscore(args)}_error"
       }
   }
-  let k = if meth.class_method {
-    "c|\{ret}|\{a}"
-  } else {
-    "i|\{ret}|\{a}"
-  }
+  let k = if meth.class_method { "c|\{ret}|\{a}" } else { "i|\{ret}|\{a}" }
   match send_name(k) {
     None => None
-    Some(name) => Some({ name : name, family: ret == "id" })
+    Some(name) => Some({ name, family: ret == "id", })
   }
 }
 
@@ -410,7 +407,11 @@ fn send_name(key : String) -> String? {
 ///|
 /// Trampoline `id` arguments are GC `Object`. Nullable public params are
 /// `Object?` / `T?`; `None` becomes the nil sentinel.
-fn trampoline_id_arg(name : String, ffi_ty : String, as_object : Bool) -> String {
+fn trampoline_id_arg(
+  name : String,
+  ffi_ty : String,
+  as_object : Bool,
+) -> String {
   if ffi_ty == "NullableObject" {
     if as_object {
       "@Objc2Runtime.object_or_none(match \{name} {\n    None => None\n    Some(v) => Some(v.as_object())\n  })"
@@ -444,12 +445,13 @@ fn emit_mbt_send(
     Err(e) => return Err(e)
     Ok(t) => t
   }
-  let class_ret = match named_objc_class(
-    meth.return_ty,
-    class_name,
-    names,
-    config.root_class_name(),
-  ) {
+  let class_ret = match
+    named_objc_class(
+      meth.return_ty,
+      class_name,
+      names,
+      config.root_class_name(),
+    ) {
     None => None
     Some(c) => Some(config.qualify(c))
   }
@@ -497,7 +499,11 @@ fn emit_mbt_send(
   let mut i = 0
   for a in meth.args {
     match err_i {
-      Some(n) => if i == n { i = i + 1; continue }
+      Some(n) =>
+        if i == n {
+          i = i + 1
+          continue
+        }
       None => ()
     }
     match type_split(a.ty, config) {
@@ -511,12 +517,8 @@ fn emit_mbt_send(
           Err(e) => return Err(e)
           Ok(t) => t
         }
-        let class_arg = match named_objc_class(
-          a.ty,
-          class_name,
-          names,
-          config.root_class_name(),
-        ) {
+        let class_arg = match
+          named_objc_class(a.ty, class_name, names, config.root_class_name()) {
           None => None
           Some(c) => Some(config.qualify(c))
         }
@@ -631,7 +633,7 @@ fn wrap_send(
   ffi_ret : String,
   class_ret : String?,
   id_ret : Bool,
-  what? : String = "object",
+  what~ : String = "object",
 ) -> String {
   if !id_ret {
     return call

@@ -33,7 +33,8 @@ fn struct_layout_encode(encode : String) -> String {
   let mut i = 0
   while i < chars.length() {
     let c = chars[i]
-    if c == '^' && i + 1 < chars.length() &&
+    if c == '^' &&
+      i + 1 < chars.length() &&
       (chars[i + 1] == '{' || chars[i + 1] == '(' || chars[i + 1] == '?') {
       buf.write_string("^v")
       if chars[i + 1] == '?' {
@@ -72,7 +73,8 @@ fn record_tail_fields(encode : String) -> Array[(String, String)] {
   for i in 1..<parts.length() {
     let p = parts[i]
     match p.rev_find("|") {
-      Some(b) => out.push((p[:b].trim(chars=" ").to_owned(), p[b + 1:].to_owned()))
+      Some(b) =>
+        out.push((p[:b].trim(chars=" ").to_owned(), p[b + 1:].to_owned()))
       None => return []
     }
   }
@@ -89,7 +91,7 @@ fn typed_struct_split(ty : TypeIr, config : TranslationConfig) -> SplitStruct? {
     Some(sp) => {
       let sp = if sp.type_name.has_prefix("anon") &&
         anon_struct_typedef(last_c_ident(ty.spelling)) {
-        { ..sp, type_name: last_c_ident(ty.spelling) }
+        { ..sp, type_name: last_c_ident(ty.spelling), }
       } else {
         sp
       }
@@ -118,7 +120,8 @@ fn collect_struct_tail_ty(
     return
   }
   match @Objc2Encode.Encoding::parse(struct_layout_encode(k)) {
-    Ok(Struct(tag, fs)) if !tag.is_empty() && tag != "?" &&
+    Ok(Struct(tag, fs)) if !tag.is_empty() &&
+      tag != "?" &&
       fs.length() == tail.length() =>
       if !out.contains(tag) {
         out.set(tag, tail)
@@ -153,7 +156,7 @@ fn apply_struct_field_types(
   fields : Array[@Objc2Encode.Encoding],
   tail : Array[(String, String)],
   out : Array[SplitField],
-  idx : Ref[Int],
+  idx : Ref[Int32],
 ) -> Bool {
   for k, f in fields {
     let leaves = match collect_scalar_leaves(f) {
@@ -166,7 +169,7 @@ fn apply_struct_field_types(
       out[idx.val].pub_ty == "" &&
       (out[idx.val].mbt_ty == "Int32" || out[idx.val].mbt_ty == "Int64") {
       match typed_scalar_of(leaves[0].tag, tail[k].0) {
-        Some(ts) => out[idx.val] = { ..out[idx.val], pub_ty: ts.pub_ty() }
+        Some(ts) => out[idx.val] = { ..out[idx.val], pub_ty: ts.pub_ty(), }
         None => ()
       }
       idx.val = idx.val + 1
@@ -192,7 +195,8 @@ fn apply_struct_field_types(
 /// known enum / options group.
 fn type_struct_fields(sp : SplitStruct, encode : String) -> SplitStruct {
   let tail = record_tail_fields(encode)
-  let fields = match @Objc2Encode.Encoding::parse(struct_layout_encode(encode)) {
+  let fields = match
+    @Objc2Encode.Encoding::parse(struct_layout_encode(encode)) {
     Ok(Struct(_, fs)) => fs
     _ => return sp
   }
@@ -200,11 +204,12 @@ fn type_struct_fields(sp : SplitStruct, encode : String) -> SplitStruct {
     return sp
   }
   let out = sp.fields.copy()
-  let idx : Ref[Int] = { val: 0 }
-  if !apply_struct_field_types(fields, tail, out, idx) || idx.val != out.length() {
+  let idx : Ref[Int32] = { val: 0, }
+  if !apply_struct_field_types(fields, tail, out, idx) ||
+    idx.val != out.length() {
     return sp
   }
-  { ..sp, fields: out }
+  { ..sp, fields: out, }
 }
 
 ///|
@@ -224,8 +229,17 @@ fn typed_field_scalar(f : SplitField) -> TypedScalar? {
     return Some(Options(t[bf.length():t.length() - 1].to_owned()))
   }
   match t {
-    "" | "UInt64" | "UInt" | "UInt16" | "Byte" | "Int64" | "Int32" | "Int" | "Double"
-    | "Bool" | "@Objc2Runtime.Ptr" => None
+    ""
+    | "UInt64"
+    | "UInt"
+    | "UInt16"
+    | "Byte"
+    | "Int64"
+    | "Int32"
+    | "Int"
+    | "Double"
+    | "Bool"
+    | "@Objc2Runtime.Ptr" => None
     _ => Some(Enum(t))
   }
 }
@@ -235,7 +249,9 @@ fn typed_field_scalar(f : SplitField) -> TypedScalar? {
 fn field_lane_as_i64(f : SplitField, e : String) -> String {
   if f.mbt_ty != "Int32" {
     e
-  } else if f.c_ty == "uint32_t" || f.to_c == "(uint16_t)" || f.to_c == "(uint8_t)" {
+  } else if f.c_ty == "uint32_t" ||
+    f.to_c == "(uint16_t)" ||
+    f.to_c == "(uint8_t)" {
     "(\{e}).reinterpret_as_uint().to_uint64().reinterpret_as_int64()"
   } else {
     "(\{e}).to_int64()"

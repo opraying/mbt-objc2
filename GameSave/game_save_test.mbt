@@ -37,7 +37,9 @@ test "GSSyncState values and GameSaveVersionNumber" {
 
 ///|
 test "openDirectoryForContainerIdentifier without entitlement, then close" {
-  let dir = @GameSave.GSSyncedDirectory::open_directory_for_container_identifier(None)
+  let dir = @GameSave.GSSyncedDirectory::open_directory_for_container_identifier(
+    None,
+  )
   let state = dir.directory_state()
   assert_eq(state.state(), @GameSave.GSSyncStateError)
   assert_true(state.url() is None)

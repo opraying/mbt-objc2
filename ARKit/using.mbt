@@ -1,3 +1,9 @@
 ///|
 /// Runtime types used by generated facades.
-pub using @Objc2Runtime { type Object, type NullableObject, type Class, type Sel, type CFType }
+pub using @Objc2Runtime {
+  type Object,
+  type NullableObject,
+  type Class,
+  type Sel,
+  type CFType,
+}

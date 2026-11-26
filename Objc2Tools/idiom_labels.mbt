@@ -6,7 +6,11 @@ const DEPRECATED_LONG_NAMES : Bool = false
 /// Selector pieces: `initWithContentRect:styleMask:backing:defer:` →
 /// `[initWithContentRect, styleMask, backing, defer]`.
 fn selector_pieces(sel : String) -> Array[String] {
-  sel.split(":").map(fn(s) { s.to_owned() }).filter(fn(s) { !s.is_empty() }).to_array()
+  sel
+  .split(":")
+  .map(fn(s) { s.to_owned() })
+  .filter(fn(s) { !s.is_empty() })
+  .to_array()
 }
 
 ///|
@@ -16,11 +20,11 @@ fn piece_ident(piece : String) -> String {
 
 ///|
 priv struct LabelPlan {
-  line : Int
+  line : Int32
   h : FnHeader
   short : String
   /// Index in `h.params` of the first labelled parameter.
-  first : Int
+  first : Int32
   labels : Array[String]
 }
 
@@ -41,9 +45,9 @@ fn bare_param_name(p : String) -> String {
 /// The plan for one header, or `None` when it does not qualify.
 fn label_plan(
   lines : Array[String],
-  i : Int,
+  i : Int32,
   selectors : Map[String, String],
-  base_pieces : Int,
+  base_pieces : Int32,
 ) -> LabelPlan? {
   let line = lines[i]
   let h = match parse_fn_header(line) {
@@ -54,7 +58,10 @@ fn label_plan(
     Some((a, b)) => (a.to_owned(), b.to_owned())
     None => return None
   }
-  if m.has_suffix("_cls") || h.params.iter().any(fn(p) { bare_param_name(p).is_empty() || p.contains("~ :") }) {
+  if m.has_suffix("_cls") ||
+    h.params
+    .iter()
+    .any(fn(p) { bare_param_name(p).is_empty() || p.contains("~ :") }) {
     return None
   }
   // Selector of this method, or of the one it derives from.
@@ -116,7 +123,11 @@ fn label_plan(
   if drop_last {
     ignore(pieces.pop())
   }
-  let self_off = if h.params.length() > 0 && h.params[0].has_prefix("self : ") { 1 } else { 0 }
+  let self_off = if h.params.length() > 0 && h.params[0].has_prefix("self : ") {
+    1
+  } else {
+    0
+  }
   let n = h.params.length() - self_off
   if pieces.length() == n + 1 && pieces[pieces.length() - 1] == "error" {
     ignore(pieces.pop())
@@ -156,7 +167,7 @@ fn label_plan(
       }
     }
   }
-  Some({ line: i, h, short, first: self_off + base_pieces, labels })
+  Some({ line: i, h, short, first: self_off + base_pieces, labels, })
 }
 
 ///|
@@ -177,28 +188,38 @@ pub fn add_labelled_forms(text : String, handwritten : String) -> String {
   if selectors.is_empty() {
     return text
   }
-  let lines : Array[String] = text.split("\n").map(fn(s) { s.to_owned() }).to_array()
+  let lines : Array[String] = text
+    .split("\n")
+    .map(fn(s) { s.to_owned() })
+    .to_array()
   let taken : Map[String, Bool] = Map([])
   note_defined_methods(text, taken)
   let defined_before : Map[String, Bool] = Map([])
   note_defined_methods(text, defined_before)
   note_defined_methods(handwritten, taken)
   // `note_defined_methods` reads `pub fn` / `fn` only.
-  let hw_lines = handwritten.split("\n").map(fn(s) { s.trim().to_owned() }).to_array()
+  let hw_lines = handwritten
+    .split("\n")
+    .map(fn(s) { s.trim().to_owned() })
+    .to_array()
   for line in lines.iter().concat(hw_lines.iter()) {
     if line.has_prefix("pub async fn") || line.has_prefix("async fn") {
       let line = if line.has_prefix("async fn") { "pub \{line}" } else { line }
       // Multi-line hand-written headers: only the name matters.
-      let line = if line.has_suffix("{") { line } else { "\{line.split("(").next().unwrap_or("")}() {" }
+      let line = if line.has_suffix("{") {
+        line
+      } else {
+        "\{line.split("(").next().unwrap_or("")}() {"
+      }
       match parse_fn_header(line) {
         Some(h) => taken.set(h.name, true)
         None => ()
       }
     }
   }
-  let chosen : Map[Int, LabelPlan] = Map([])
+  let chosen : Map[Int32, LabelPlan] = Map([])
   // Members a group owner's labels extend: their own names stay, unrelabelled.
-  let done : Map[Int, Bool] = Map([])
+  let done : Map[Int32, Bool] = Map([])
   // Round k: the base is the first k selector pieces. A method left out of
   // round k (its base is taken, or its group has no single owner) retries
   // with one more piece.
@@ -244,7 +265,7 @@ pub fn add_labelled_forms(text : String, handwritten : String) -> String {
   for _, p in chosen {
     chosen_by_name.set(p.h.name, p)
   }
-  let drop : Array[Int] = []
+  let drop : Array[Int32] = []
   for i, p in chosen {
     for sfx in ["_raw", "_async"] {
       if p.h.name.has_suffix(sfx) && p.short.has_suffix(sfx) {
@@ -283,7 +304,11 @@ pub fn add_labelled_forms(text : String, handwritten : String) -> String {
             args.push(
               match split_param(prm) {
                 Some((nm, ty)) if nm.has_suffix("?") =>
-                  if ty.contains(" = ") { "\{bare}=\{bare}" } else { "\{bare}?=\{bare}" }
+                  if ty.contains(" = ") {
+                    "\{bare}=\{bare}"
+                  } else {
+                    "\{bare}?=\{bare}"
+                  }
                 _ => bare
               },
             )
@@ -294,7 +319,13 @@ pub fn add_labelled_forms(text : String, handwritten : String) -> String {
           if nm.has_suffix("?") {
             params.push("\{label}? : \{ty}")
             // `p? : T = d` binds a `T`; `p? : T` binds a `T?`.
-            args.push(if ty.contains(" = ") { "\{label}=\{bare}" } else { "\{label}?=\{bare}" })
+            args.push(
+              if ty.contains(" = ") {
+                "\{label}=\{bare}"
+              } else {
+                "\{label}?=\{bare}"
+              },
+            )
           } else {
             params.push("\{label}~ : \{ty}")
             args.push("\{label}=\{bare}")
@@ -308,9 +339,13 @@ pub fn add_labelled_forms(text : String, handwritten : String) -> String {
         for r in rebinds {
           out.push(r)
         }
-        pending_alias = if !DEPRECATED_LONG_NAMES { None } else { Some(
-          "\n///|\n#deprecated(\"Use `\{p.short}` with labelled arguments.\")\n\{h.kw}\{tp} \{h.name}(\{h.params.join(", ")})\{h.tail}\n  \{p.short}(\{args.join(", ")})\n}",
-        ) }
+        pending_alias = if !DEPRECATED_LONG_NAMES {
+          None
+        } else {
+          Some(
+            "\n///|\n#deprecated(\"Use `\{p.short}` with labelled arguments.\")\n\{h.kw}\{tp} \{h.name}(\{h.params.join(", ")})\{h.tail}\n  \{p.short}(\{args.join(", ")})\n}",
+          )
+        }
         calls.set(h.name, p)
       }
       None => {
@@ -333,7 +368,10 @@ pub fn add_labelled_forms(text : String, handwritten : String) -> String {
 ///|
 /// `Type::long(args)` → `Type::short(args with labels)` for every call in
 /// `text` to a function `add_labelled_forms` relabelled.
-fn rewrite_labelled_calls(text : String, calls : Map[String, LabelPlan]) -> String {
+fn rewrite_labelled_calls(
+  text : String,
+  calls : Map[String, LabelPlan],
+) -> String {
   if calls.is_empty() {
     return text
   }
@@ -376,7 +414,8 @@ fn rewrite_labelled_calls(text : String, calls : Map[String, LabelPlan]) -> Stri
     while b >= 0 && chars[b] == ' ' {
       b = b - 1
     }
-    if (b >= 1 && chars[b] == 'n' && chars[b - 1] == 'f') || (b >= 0 && chars[b] == ']') {
+    if (b >= 1 && chars[b] == 'n' && chars[b - 1] == 'f') ||
+      (b >= 0 && chars[b] == ']') {
       buf.write_string(tok)
       continue
     }
@@ -393,7 +432,8 @@ fn rewrite_labelled_calls(text : String, calls : Map[String, LabelPlan]) -> Stri
     for pos, a in args {
       // `name?=e` / `name=e` (optional args) or positional.
       let (lbl, op, e) = match a.split_once("?=") {
-        Some((l, e)) if is_plain_ident(l.to_owned()) => (Some(l.to_owned()), "?=", e.to_owned())
+        Some((l, e)) if is_plain_ident(l.to_owned()) =>
+          (Some(l.to_owned()), "?=", e.to_owned())
         _ =>
           match a.split_once("=") {
             Some((l, e)) if is_plain_ident(l.to_owned()) && !e.has_prefix("=") =>
@@ -430,29 +470,32 @@ fn rewrite_labelled_calls(text : String, calls : Map[String, LabelPlan]) -> Stri
   }
   buf.to_string()
 }
+
 ///|
 /// The member of a same-base group that gets the base name: the one whose
 /// labels extend every other member's with optional arguments only, else
 /// the single member with the fewest labels (`false`). `None` on a tie.
 fn group_owner(members : Array[LabelPlan]) -> (LabelPlan, Bool)? {
   for cand in members {
-    let ok = members.iter().all(fn(o) {
-      if o.labels.length() > cand.labels.length() {
-        return false
-      }
-      for k, l in o.labels {
-        if cand.labels[k] != l {
+    let ok = members
+      .iter()
+      .all(fn(o) {
+        if o.labels.length() > cand.labels.length() {
           return false
         }
-      }
-      for k in o.labels.length()..<cand.labels.length() {
-        match split_param(cand.h.params[cand.first + k]) {
-          Some((nm, _)) if nm.has_suffix("?") => ()
-          _ => return false
+        for k, l in o.labels {
+          if cand.labels[k] != l {
+            return false
+          }
         }
-      }
-      true
-    })
+        for k in o.labels.length()..<cand.labels.length() {
+          match split_param(cand.h.params[cand.first + k]) {
+            Some((nm, _)) if nm.has_suffix("?") => ()
+            _ => return false
+          }
+        }
+        true
+      })
     if ok {
       return Some((cand, true))
     }

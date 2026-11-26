@@ -8,7 +8,7 @@
 /// Construct a `WKUserScript` injected at document start (`WKUserScriptInjectionTimeAtDocumentStart`).
 pub fn WKUserScript::at_document_start(
   source : String,
-  main_frame_only? : Bool = true,
+  main_frame_only~ : Bool = true,
 ) -> WKUserScript? {
   Some(
     WKUserScript::alloc().init_with_source(
@@ -23,7 +23,7 @@ pub fn WKUserScript::at_document_start(
 /// Construct a `WKUserScript` injected at document end (`WKUserScriptInjectionTimeAtDocumentEnd`).
 pub fn WKUserScript::at_document_end(
   source : String,
-  main_frame_only? : Bool = true,
+  main_frame_only~ : Bool = true,
 ) -> WKUserScript? {
   Some(
     WKUserScript::alloc().init_with_source(
@@ -138,8 +138,8 @@ pub fn WKWebViewConfiguration::set_content_js_enabled(
 pub fn WKWebViewConfiguration::add_user_script(
   self : WKWebViewConfiguration,
   source : String,
-  at_end? : Bool = false,
-  main_frame_only? : Bool = true,
+  at_end~ : Bool = false,
+  main_frame_only~ : Bool = true,
 ) -> WKUserScript {
   let controller = self.user_content_controller()
   if at_end {
@@ -202,7 +202,7 @@ fn add_inline_user_script(
 pub fn WKUserContentController::add_document_start_script(
   self : WKUserContentController,
   source : String,
-  main_frame_only? : Bool = true,
+  main_frame_only~ : Bool = true,
 ) -> WKUserScript {
   add_inline_user_script(
     self,
@@ -217,7 +217,7 @@ pub fn WKUserContentController::add_document_start_script(
 pub fn WKUserContentController::add_document_end_script(
   self : WKUserContentController,
   source : String,
-  main_frame_only? : Bool = true,
+  main_frame_only~ : Bool = true,
 ) -> WKUserScript {
   add_inline_user_script(
     self,
@@ -252,7 +252,7 @@ pub fn WKUserContentController::on_script_message(
       let msg_handler = WKScriptMessageHandler::from_object(obj)
       self.add_script_message_handler(msg_handler, name~)
       let weak_ctrl = @Objc2Runtime.WeakRef::new(self)
-      let active : Ref[Bool] = { val: true }
+      let active : Ref[Bool] = { val: true, }
       @Objc2Runtime.Subscription::with_active(
         fn() {
           if active.val {
@@ -264,7 +264,7 @@ pub fn WKUserContentController::on_script_message(
           }
           ignore(msg_handler)
         },
-        fn() { active.val && (weak_ctrl.get() is Some(_)) },
+        fn() { active.val && weak_ctrl.get() is Some(_) },
       )
     }
   }

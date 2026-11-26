@@ -38,7 +38,9 @@ let m_t : (
   Double,
   Double,
   Double,
-) = (2.0, 0.0, 0.0, 0.0, 0.0, 4.0, 0.0, 0.0, 0.0, 0.0, 8.0, 0.0, 1.0, 2.0, 3.0, 1.0)
+) = (
+  2.0, 0.0, 0.0, 0.0, 0.0, 4.0, 0.0, 0.0, 0.0, 0.0, 8.0, 0.0, 1.0, 2.0, 3.0, 1.0,
+)
 
 ///|
 let m : FixedArray[Double] = tuple16(m_t)
@@ -75,7 +77,10 @@ fn tuple16(
 }
 
 ///|
-fn assert_mat(got : FixedArray[Double], want : FixedArray[Double]) -> Unit raise {
+fn assert_mat(
+  got : FixedArray[Double],
+  want : FixedArray[Double],
+) -> Unit raise {
   assert_eq(got.length(), want.length())
   for i in 0..<got.length() {
     if (got[i] - want[i]).abs() > 1.0e-6 {
@@ -110,16 +115,15 @@ test "GLKTextureLoader class" {
 ///|
 test "GLKMatrix4Invert flattens the (_GLKMatrix4=[16f]) union" {
   let ok = Bytes::make(1, b'\x00')
-  let inv = tuple16(
-@GLKit.glk_matrix4_invert(m_t, ok),
-  )
+  let inv = tuple16(@GLKit.glk_matrix4_invert(m_t, ok))
   assert_eq(ok[0], b'\x01')
   assert_mat(inv, m_inv)
   // A singular matrix reports isInvertible = false.
   let ok2 = Bytes::make(1, b'\x01')
   let _ = @GLKit.glk_matrix4_invert(
     (
-      0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0,
+      0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0,
+      0.0,
     ),
     ok2,
   )
@@ -251,7 +255,10 @@ test "GLKit enum values and constants" {
   assert_eq(@GLKit.GLKVertexAttribTexCoord1, 4)
   assert_eq(@GLKit.GLKTextureLoaderErrorUnsupportedTextureTarget, 19U)
   assert_eq(
-    need(@GLKit.glk_texture_loader_error_domain(), "GLKTextureLoaderErrorDomain"),
+    need(
+      @GLKit.glk_texture_loader_error_domain(),
+      "GLKTextureLoaderErrorDomain",
+    ),
     "GLKTextureLoaderErrorDomain",
   )
 }

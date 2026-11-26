@@ -15,17 +15,14 @@ let png_1x1 : Bytes = b"\x89PNG\r\n\x1a\n\x00\x00\x00\rIHDR\x00\x00\x00\x01\x00\
 test "UIRectEdge, UIAxis, NSTextAlignment, and UIImageResizingMode constants" {
   inspect(
     @UIKit.UI_RECT_EDGE_TOP |
-      @UIKit.UI_RECT_EDGE_LEFT |
-      @UIKit.UI_RECT_EDGE_BOTTOM |
-      @UIKit.UI_RECT_EDGE_RIGHT,
+    @UIKit.UI_RECT_EDGE_LEFT |
+    @UIKit.UI_RECT_EDGE_BOTTOM |
+    @UIKit.UI_RECT_EDGE_RIGHT,
     content="15",
   )
   inspect(@UIKit.UI_RECT_EDGE_ALL, content="15")
   inspect(@UIKit.UI_RECT_EDGE_NONE, content="0")
-  inspect(
-    @UIKit.UI_AXIS_HORIZONTAL | @UIKit.UI_AXIS_VERTICAL,
-    content="3",
-  )
+  inspect(@UIKit.UI_AXIS_HORIZONTAL | @UIKit.UI_AXIS_VERTICAL, content="3")
   inspect(@UIKit.UI_AXIS_BOTH, content="3")
   inspect(@UIKit.NS_TEXT_ALIGNMENT_CENTER, content="1")
   inspect(@UIKit.NS_TEXT_ALIGNMENT_RIGHT, content="2")
@@ -97,10 +94,7 @@ test "UIView frame, bounds, hierarchy, alpha, hidden, tag, and UILabel text" {
     inspect((bx, by, bw, bh) == (0.0, 0.0, 240.0, 120.0), content="true")
 
     root.set_frame_rect(4.0, 8.0, 300.0, 160.0)
-    inspect(
-      root.frame_rect() == (4.0, 8.0, 300.0, 160.0),
-      content="true",
-    )
+    inspect(root.frame_rect() == (4.0, 8.0, 300.0, 160.0), content="true")
 
     root.set_alpha_value(0.75)
     inspect(root.alpha_value(), content="0.75")
@@ -142,7 +136,9 @@ test "OC-09: UIView::on_user_interface_style_change Subscription" {
     sub.cancel()
     assert_false(sub.is_active())
   } else {
-    let stub = @UIKit.UIView::from_object(@Foundation.NSObject::new().as_object())
+    let stub = @UIKit.UIView::from_object(
+      @Foundation.NSObject::new().as_object(),
+    )
     let sub = stub.on_user_interface_style_change(fn(_v) { () })
     assert_false(sub.is_active())
     sub.cancel()
@@ -152,7 +148,7 @@ test "OC-09: UIView::on_user_interface_style_change Subscription" {
 ///|
 test "UIKit convenience wrappers: contentMode, clipsToBounds, accessibilityLabel, secureTextEntry, run_app" {
   // Typecheck reference for @UIKit.run_app without launching UIApplicationMain.
-  let _run_app_fn : (Array[String]?, String?, String?) -> Int raise @Objc2Runtime.CocoaError = (
+  let _run_app_fn : (Array[String]?, String?, String?) -> Int32 raise @Objc2Runtime.CocoaError = (
     _a,
     _p,
     _d,
@@ -174,14 +170,20 @@ test "UIKit convenience wrappers: contentMode, clipsToBounds, accessibilityLabel
     tv.set_secure_text_entry(true)
     assert_true(tv.is_secure_text_entry())
   } else {
-    let stub = @UIKit.UIView::from_object(@Foundation.NSObject::new().as_object())
+    let stub = @UIKit.UIView::from_object(
+      @Foundation.NSObject::new().as_object(),
+    )
     stub.set_content_mode(@UIKit.UIViewContentMode::scale_aspect_fit())
     stub.set_clips_to_bounds(true)
     stub.set_accessibility_label(Some("Stub"))
-    let tf_stub = @UIKit.UITextField::from_object(@Foundation.NSObject::new().as_object())
+    let tf_stub = @UIKit.UITextField::from_object(
+      @Foundation.NSObject::new().as_object(),
+    )
     tf_stub.set_secure_text_entry(true)
     assert_false(tf_stub.is_secure_text_entry())
-    let tv_stub = @UIKit.UITextView::from_object(@Foundation.NSObject::new().as_object())
+    let tv_stub = @UIKit.UITextView::from_object(
+      @Foundation.NSObject::new().as_object(),
+    )
     tv_stub.set_secure_text_entry(true)
     assert_false(tv_stub.is_secure_text_entry())
   }
@@ -235,7 +237,9 @@ test "UIPasteboard, clipboard helpers, UIButton::on_click, UITextField::on_text_
   }
 
   ignore(@UIKit.is_reduce_motion_enabled())
-  let dl_view = @UIKit.UIView::from_object(@Foundation.NSObject::new().as_object())
+  let dl_view = @UIKit.UIView::from_object(
+    @Foundation.NSObject::new().as_object(),
+  )
   let dl_sub = dl_view.on_display_frame(fn(_ts_ms) { () })
   if @UIKit.is_uikit_available() {
     assert_true(dl_sub.is_active())
@@ -386,7 +390,9 @@ test "Wave 22: UIView geometry, center, corner_radius, background_rgba, and fill
     root.remove_all_subviews()
     assert_eq(root.subview_list().length(), 0)
   } else {
-    let stub = @UIKit.UIView::from_object(@Foundation.NSObject::new().as_object())
+    let stub = @UIKit.UIView::from_object(
+      @Foundation.NSObject::new().as_object(),
+    )
     assert_eq(stub.origin(), (0.0, 0.0))
     assert_eq(stub.size(), (0.0, 0.0))
     assert_eq(stub.backing_scale_factor(), 1.0)
@@ -407,7 +413,9 @@ test "IsUIView trait object helper: UIView::add_view" {
     let views : Array[&@UIKit.IsUIView] = [label, root]
     ignore(views[0].as_uiview())
   } else {
-    let stub = @UIKit.UIView::from_object(@Foundation.NSObject::new().as_object())
+    let stub = @UIKit.UIView::from_object(
+      @Foundation.NSObject::new().as_object(),
+    )
     let label_stub = @UIKit.UILabel::from_object(
       @Foundation.NSObject::new().as_object(),
     )

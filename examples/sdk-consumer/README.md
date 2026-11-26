@@ -14,7 +14,7 @@ closure. Generated stubs live once under `generated/` (symlinked into packages).
 moon run examples/sdk-consumer --target native
 ```
 
-(`moon.work` at the repo root includes this example.)
+This directory is a package of `opraying/objc2`, same as `examples/hello`.
 
 ## Run against a packed release
 

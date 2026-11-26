@@ -23,8 +23,8 @@ let avail_display : Array[String] = [
 
 ///|
 let avail_env_keys : Array[String] = [
-  "OBJC2_MIN_MACOS", "OBJC2_MIN_IOS", "OBJC2_MIN_TVOS", "OBJC2_MIN_WATCHOS",
-  "OBJC2_MIN_VISIONOS", "OBJC2_MIN_MACCATALYST",
+  "OBJC2_MIN_MACOS", "OBJC2_MIN_IOS", "OBJC2_MIN_TVOS", "OBJC2_MIN_WATCHOS", "OBJC2_MIN_VISIONOS",
+  "OBJC2_MIN_MACCATALYST",
 ]
 
 ///|
@@ -35,7 +35,7 @@ let avail_default_floor : Array[String] = [
 
 ///|
 /// `"15.4"` / `"15.4.1"` → `150401`; 0 when malformed.
-fn pack_version(s : String) -> Int {
+fn pack_version(s : String) -> Int32 {
   let parts = s.trim().split(".").to_array()
   if parts.length() == 0 || parts.length() > 3 {
     return 0
@@ -65,7 +65,7 @@ fn pack_version(s : String) -> Int {
 
 ///|
 /// `150401` → `"15.4.1"`, `150000` → `"15.0"`.
-fn version_text(v : Int) -> String {
+fn version_text(v : Int32) -> String {
   let major = v / 10000
   let minor = v / 100 % 100
   let patch = v % 100
@@ -86,7 +86,11 @@ fn parse_min_os_env(text : String) -> Map[String, String] {
     if line.is_empty() || line.has_prefix("#") {
       continue
     }
-    let line = if line.has_prefix("export ") { line[7:].to_owned() } else { line }
+    let line = if line.has_prefix("export ") {
+      line[7:].to_owned()
+    } else {
+      line
+    }
     guard line.find("=") is Some(eq) else { continue }
     let key = line[:eq].trim().to_owned()
     let mut val = line[eq + 1:].trim().to_owned()
@@ -107,10 +111,10 @@ fn parse_min_os_env(text : String) -> Map[String, String] {
 
 ///|
 /// Packed floor per platform (`avail_platforms` order).
-fn load_min_os() -> Array[Int] {
+fn load_min_os() -> Array[Int32] {
   let file = objc2_read_utf8_file("scripts/min-os.env")
   let vals = parse_min_os_env(file)
-  let out : Array[Int] = []
+  let out : Array[Int32] = []
   for i, key in avail_env_keys {
     let text = match @env.get_env_var(key) {
       Some(v) if pack_version(v) > 0 => v
@@ -126,11 +130,11 @@ fn load_min_os() -> Array[Int] {
 }
 
 ///|
-let min_os_cache : Ref[Array[Int]?] = Ref(None)
+let min_os_cache : Ref[Array[Int32]?] = Ref(None)
 
 ///|
 /// The floors this run generates for (cached).
-fn min_os() -> Array[Int] {
+fn min_os() -> Array[Int32] {
   match min_os_cache.val {
     Some(v) => v
     None => {
@@ -154,13 +158,13 @@ fn min_os_text() -> String {
 ///|
 /// One platform's availability attribute.
 struct AvailEntry {
-  intro : Int
-  dep : Int
+  intro : Int32
+  dep : Int32
   unavail : Bool
 }
 
 ///|
-fn avail_int(s : String) -> Int {
+fn avail_int(s : String) -> Int32 {
   let mut n = 0
   for c in s {
     if c < '0' || c > '9' {
@@ -187,7 +191,7 @@ fn parse_avail(text : String) -> Map[String, AvailEntry] {
     let nums = tok[eq + 1:].to_owned().split(",").to_array()
     guard nums.length() == 3 else { continue }
     let ints = nums.map(fn(s) { avail_int(s.to_owned()) })
-    out.set(plat, { intro: ints[0], dep: ints[1], unavail: ints[2] != 0 })
+    out.set(plat, { intro: ints[0], dep: ints[1], unavail: ints[2] != 0, })
   }
   out
 }
@@ -231,7 +235,7 @@ fn merge_avail(a : String, b : String) -> String {
 ///|
 /// iOS → watchOS version (`SDKSettings.json` map): iOS 18.x is watchOS
 /// 11.x; from 26 the numbers match. 0 stays 0.
-fn ios_to_watchos(v : Int) -> Int {
+fn ios_to_watchos(v : Int32) -> Int32 {
   let major = v / 10000
   if v == 0 || major >= 26 {
     v
@@ -245,7 +249,7 @@ fn ios_to_watchos(v : Int) -> Int {
 ///|
 /// iOS → visionOS version: iOS 17.x and below is visionOS 1.0, 18.x is
 /// 2.x; from 26 the numbers match. 0 stays 0.
-fn ios_to_visionos(v : Int) -> Int {
+fn ios_to_visionos(v : Int32) -> Int32 {
   let major = v / 10000
   if v == 0 || major >= 26 {
     v
@@ -261,7 +265,7 @@ fn ios_to_visionos(v : Int) -> Int {
 struct AvailReq {
   /// Packed version per platform (`avail_platforms` order); 0 = the floor
   /// already has it.
-  need : Array[Int]
+  need : Array[Int32]
   /// Deprecated at the floor on every platform that has it.
   deprecated : String?
 }
@@ -287,7 +291,7 @@ fn avail_req(
               None => own.set(p, e)
               Some(o) =>
                 if e.intro > o.intro {
-                  own.set(p, { ..o, intro: e.intro })
+                  own.set(p, { ..o, intro: e.intro, })
                 }
             }
           }
@@ -311,18 +315,26 @@ fn avail_req_of(own : Map[String, AvailEntry]) -> AvailReq? {
   match own.get("ios") {
     Some(i) if !i.unavail && i.intro > 0 => {
       if !own.contains("tvos") {
-        own.set("tvos", { ..i, dep: i.dep })
+        own.set("tvos", { ..i, dep: i.dep, })
       }
       if !own.contains("watchos") {
-        own.set("watchos", { intro: ios_to_watchos(i.intro), dep: ios_to_watchos(i.dep), unavail: false })
+        own.set("watchos", {
+          intro: ios_to_watchos(i.intro),
+          dep: ios_to_watchos(i.dep),
+          unavail: false,
+        })
       }
       if !own.contains("visionos") {
-        own.set("visionos", { intro: ios_to_visionos(i.intro), dep: ios_to_visionos(i.dep), unavail: false })
+        own.set("visionos", {
+          intro: ios_to_visionos(i.intro),
+          dep: ios_to_visionos(i.dep),
+          unavail: false,
+        })
       }
     }
     _ => ()
   }
-  let need : Array[Int] = []
+  let need : Array[Int32] = []
   let mut any = false
   for i, p in avail_platforms {
     // Mac Catalyst inherits iOS availability unless it names its own.
@@ -363,7 +375,7 @@ fn avail_req_of(own : Map[String, AvailEntry]) -> AvailReq? {
   if !any && deprecated is None {
     return None
   }
-  Some({ need, deprecated })
+  Some({ need, deprecated, })
 }
 
 ///|
@@ -492,10 +504,13 @@ fn fn_avail_req(docs : Map[String, String], f : FnIr) -> AvailReq? {
 /// Header docs + `Since:` line + Apple documentation link (last line) for a C function.
 fn fn_avail_doc(on : Bool, docs : Map[String, String], f : FnIr) -> String? {
   let key = doc_key_fn(f.name)
-  let summary = join_doc(docs.get(key), match fn_avail_req(docs, f) {
-    Some(r) => r.doc()
-    None => None
-  })
+  let summary = join_doc(
+    docs.get(key),
+    match fn_avail_req(docs, f) {
+      Some(r) => r.doc()
+      None => None
+    },
+  )
   if on {
     with_link(summary, doc_link_path(key))
   } else {
@@ -525,7 +540,9 @@ fn guard_weak_symbol(chunk : String, c_name : String) -> String {
         "\{l[:l.length() - 2]} raise @Objc2Runtime.CocoaError {"
       }
       out.write_string(hdr)
-      out.write_string("\n  @Objc2Runtime.require_symbol(\"\{name}\", b\"\{c_name}\")")
+      out.write_string(
+        "\n  @Objc2Runtime.require_symbol(\"\{name}\", b\"\{c_name}\")",
+      )
       changed = true
     } else {
       out.write_string(l)
@@ -540,12 +557,17 @@ fn guard_weak_symbol(chunk : String, c_name : String) -> String {
     chunk
   }
 }
+
 ///|
 /// The status error model (`apply_error_model`) wraps a guarded C function
 /// as `x_status` (raw code, `raise CocoaError` from the guard) plus `x`
 /// raising `StatusError`: `x` then raises either, so it is declared with
 /// a plain `raise` (`Error`); catch `StatusError` / `CocoaError` there.
-fn guard_status_forms(chunks : Array[String], req : AvailReq?, weak? : Bool = false) -> Array[String] {
+fn guard_status_forms(
+  chunks : Array[String],
+  req : AvailReq?,
+  weak~ : Bool = false,
+) -> Array[String] {
   let need = weak || (req is Some(r) && r.guarded())
   guard need else { return chunks }
   chunks.map(fn(ch) {
@@ -570,8 +592,11 @@ fn class_avail_doc(docs : Map[String, String], name : String) -> String? {
     since.push("\{avail_display[i]} \{version_text(v)}")
     floors.push("\{avail_display[i]} \{version_text(floor[i])}")
   }
-  Some("Since: \{since.join(", ")} (floor \{floors.join(", ")}); absent on older systems (`static_class()` is `None`).")
+  Some(
+    "Since: \{since.join(", ")} (floor \{floors.join(", ")}); absent on older systems (`static_class()` is `None`).",
+  )
 }
+
 ///|
 /// `pub extern "C" fn name(params) -> R = "sym"` (a direct binding to the
 /// C stub) → a private `extern` plus a guarded `pub fn name` forwarding to
@@ -654,7 +679,10 @@ pub fn add_available_twins(text : String, handwritten : String) -> String {
     !text.contains("@Objc2Runtime.require_symbol(") {
     return text
   }
-  let lines : Array[String] = text.split("\n").map(fn(s) { s.to_owned() }).to_array()
+  let lines : Array[String] = text
+    .split("\n")
+    .map(fn(s) { s.to_owned() })
+    .to_array()
   let taken : Map[String, Bool] = Map([])
   note_defined_methods(text, taken)
   note_defined_methods(handwritten, taken)
@@ -705,7 +733,9 @@ pub fn add_available_twins(text : String, handwritten : String) -> String {
   // Also emit `<Cls>::new_with_*_available()` when its `init_*` target is guarded.
   for i in 0..<lines.length() {
     let line = lines[i]
-    if !line.has_prefix("pub fn ") || !line.contains("::new_with_") || !line.has_suffix("{") {
+    if !line.has_prefix("pub fn ") ||
+      !line.contains("::new_with_") ||
+      !line.has_suffix("{") {
       continue
     }
     let h = match parse_fn_header(line) {

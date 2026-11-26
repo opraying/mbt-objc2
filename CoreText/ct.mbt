@@ -71,7 +71,7 @@ pub fn ct_run_delegate_with_callbacks(
   get_descent~ : () -> Double,
   get_width~ : () -> Double,
 ) -> @Objc2Runtime.CFRetained[CTRunDelegate]? {
-  let box : CTRunDelegateBox = { get_ascent, get_descent, get_width }
+  let box : CTRunDelegateBox = { get_ascent, get_descent, get_width, }
   @Objc2Runtime.CFRetained::adopt(
     objc2_ct_run_delegate_with_callbacks(
       box,

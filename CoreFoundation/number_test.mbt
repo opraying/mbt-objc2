@@ -6,7 +6,9 @@ test "number: to_from_bool" {
   let cffalse = @CoreFoundation.cf_boolean(false)
   let cftrue = @CoreFoundation.cf_boolean(true)
   assert_false(@CoreFoundation.cf_equal(cffalse, cftrue))
-  assert_true(@CoreFoundation.cf_equal(cftrue, @CoreFoundation.cf_boolean(true)))
+  assert_true(
+    @CoreFoundation.cf_equal(cftrue, @CoreFoundation.cf_boolean(true)),
+  )
   assert_true(
     @CoreFoundation.cf_equal(cffalse, @CoreFoundation.cf_boolean(false)),
   )
@@ -35,8 +37,12 @@ test "number: new" {
   assert_true(eq(@CoreFoundation.kCFNumberSInt32Type, port_le(442L, 4)))
   assert_true(eq(@CoreFoundation.kCFNumberSInt64Type, port_le(442L, 8)))
   assert_true(eq(@CoreFoundation.kCFNumberCFIndexType, port_le(442L, 8)))
-  assert_true(eq(@CoreFoundation.kCFNumberFloat32Type, port_le(PORT_F32_442, 4)))
-  assert_true(eq(@CoreFoundation.kCFNumberFloat64Type, port_le(PORT_F64_442, 8)))
+  assert_true(
+    eq(@CoreFoundation.kCFNumberFloat32Type, port_le(PORT_F32_442, 4)),
+  )
+  assert_true(
+    eq(@CoreFoundation.kCFNumberFloat64Type, port_le(PORT_F64_442, 8)),
+  )
   assert_true(n == need(@CoreFoundation.cf_number_i64(442L), "i64"))
   assert_true(n == need(@CoreFoundation.cf_number_f64(442.0), "f64"))
   n.release()
@@ -79,10 +85,19 @@ test "number: value" {
 
 ///|
 test "number: cmp_number" {
-  let i = fn(v : Int) { need(@CoreFoundation.cf_number_i32(v), "n").raw() }
-  assert_true(@CoreFoundation.cf_number_compare(i(2), i(3), @Objc2Runtime.Ptr::null()).0 < 0L)
-  assert_eq(@CoreFoundation.cf_number_compare(i(3), i(3), @Objc2Runtime.Ptr::null()), 0L)
-  assert_true(@CoreFoundation.cf_number_compare(i(4), i(3), @Objc2Runtime.Ptr::null()).0 > 0L)
+  let i = fn(v : Int32) { need(@CoreFoundation.cf_number_i32(v), "n").raw() }
+  assert_true(
+    @CoreFoundation.cf_number_compare(i(2), i(3), @Objc2Runtime.Ptr::null()).0 <
+    0L,
+  )
+  assert_eq(
+    @CoreFoundation.cf_number_compare(i(3), i(3), @Objc2Runtime.Ptr::null()),
+    0L,
+  )
+  assert_true(
+    @CoreFoundation.cf_number_compare(i(4), i(3), @Objc2Runtime.Ptr::null()).0 >
+    0L,
+  )
 }
 
 ///|

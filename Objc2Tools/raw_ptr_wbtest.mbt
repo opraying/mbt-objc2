@@ -14,13 +14,19 @@ fn rp_out() -> Emitted {
 test "IR: structs with an enum field carry field spellings" {
   let ir = rp_ir()
   let thing = ir.class("RPThing").unwrap()
-  let tone = thing.methods.iter().find_first(fn(m) { m.selector == "toneMappingInfo" }).unwrap()
+  let tone = thing.methods
+    .iter()
+    .find_first(fn(m) { m.selector == "toneMappingInfo" })
+    .unwrap()
   inspect(
     tone.return_ty.encode,
     content="{?=I^{__CFDictionary}}\tRPToneMapping|method\tCFDictionaryRef|options",
   )
   // No enum field: the plain encode.
-  let en = thing.methods.iter().find_first(fn(m) { m.selector == "enumerator" }).unwrap()
+  let en = thing.methods
+    .iter()
+    .find_first(fn(m) { m.selector == "enumerator" })
+    .unwrap()
   inspect(en.return_ty.encode, content="{?=QQ^v}")
 }
 
@@ -39,7 +45,12 @@ test "^? function pointers are Ptr arguments and returns" {
     ),
     content="true",
   )
-  inspect(out.c.contains("void *objc2_NSObject_methodForSelector_(void *obj, void *a_selector) {"), content="true")
+  inspect(
+    out.c.contains(
+      "void *objc2_NSObject_methodForSelector_(void *obj, void *a_selector) {",
+    ),
+    content="true",
+  )
   inspect(out.c.contains("skip"), content="false")
 }
 
@@ -58,7 +69,12 @@ test "pointer-to-pointer arguments: Ref[Ptr] slots, char ** tables stay Bytes" {
     ),
     content="true",
   )
-  inspect(out.mbt.contains("pub fn RPThing::get_planes(self : RPThing, planes : Bytes) -> Unit {"), content="true")
+  inspect(
+    out.mbt.contains(
+      "pub fn RPThing::get_planes(self : RPThing, planes : Bytes) -> Unit {",
+    ),
+    content="true",
+  )
   // Empty `Bytes` is NULL (`initWithBitmapDataPlanes:` allocates then).
   inspect(
     out.c.contains("sel_registerName(\"getPlanes:\");") &&
@@ -76,9 +92,18 @@ test "pointer struct fields: address lanes, Ptr publicly" {
     ),
     content="true",
   )
-  inspect(out.mbt.contains("@Objc2Runtime.ptr_from_addr(@Objc2Runtime.lane_i64(2)))"), content="true")
-  inspect(out.c.contains("  void * f2;\n} objc2_struct_anon_QQp;"), content="true")
-  inspect(out.c.contains("objc2_set_lane_i64(2, (int64_t)((int64_t)(intptr_t)s.f2));"), content="true")
+  inspect(
+    out.mbt.contains("@Objc2Runtime.ptr_from_addr(@Objc2Runtime.lane_i64(2)))"),
+    content="true",
+  )
+  inspect(
+    out.c.contains("  void * f2;\n} objc2_struct_anon_QQp;"),
+    content="true",
+  )
+  inspect(
+    out.c.contains("objc2_set_lane_i64(2, (int64_t)((int64_t)(intptr_t)s.f2));"),
+    content="true",
+  )
   inspect(out.c.contains("s.f2 = (void *)(intptr_t)f2;"), content="true")
 }
 
@@ -113,7 +138,9 @@ test "enum / option-set struct fields use the newtype and Bitflags" {
   inspect(out.mbt.contains("(format.2.bits()).to_int()"), content="true")
   // C functions returning such a struct are typed the same way.
   inspect(
-    out.mbt.contains("pub fn rp_get_tone_mapping_info() -> (RPToneMapping, @Objc2Runtime.Ptr) {"),
+    out.mbt.contains(
+      "pub fn rp_get_tone_mapping_info() -> (RPToneMapping, @Objc2Runtime.Ptr) {",
+    ),
     content="true",
   )
 }
@@ -139,8 +166,16 @@ test "pointer result next to several outs: (result, out, out)" {
     ),
     content="true",
   )
-  inspect(out.c.contains("void *objc2_ret = (void *)RPMakeDeferred(ctx, &resolve, &reject);"), content="true")
-  inspect(out.c.contains("objc2_set_lane_i64(2, (int64_t)(intptr_t)reject);"), content="true")
+  inspect(
+    out.c.contains(
+      "void *objc2_ret = (void *)RPMakeDeferred(ctx, &resolve, &reject);",
+    ),
+    content="true",
+  )
+  inspect(
+    out.c.contains("objc2_set_lane_i64(2, (int64_t)(intptr_t)reject);"),
+    content="true",
+  )
 }
 
 ///|
@@ -152,7 +187,12 @@ test "scalar outs next to several pointer outs: lanes after the slots" {
     ),
     content="true",
   )
-  inspect(out.mbt.contains("(@Objc2Runtime.lane_i32(2)).reinterpret_as_uint(), @Objc2Runtime.lane_i32(3))"), content="true")
+  inspect(
+    out.mbt.contains(
+      "(@Objc2Runtime.lane_i32(2)).reinterpret_as_uint(), @Objc2Runtime.lane_i32(3))",
+    ),
+    content="true",
+  )
   inspect(
     out.c.contains(
       "int32_t os_status = RPCopyStatus(op, (void *)&stage, (void *)&error, &status_dictionary, &info);\n  objc2_set_lane_i64(2, (int64_t)(int32_t)(stage.value));",
@@ -163,7 +203,10 @@ test "scalar outs next to several pointer outs: lanes after the slots" {
 
 ///|
 test "struct_layout_encode reduces pointer fields" {
-  inspect(struct_layout_encode("{?=I^{__CFDictionary}}\tA|a\tB|b"), content="{?=I^v}")
+  inspect(
+    struct_layout_encode("{?=I^{__CFDictionary}}\tA|a\tB|b"),
+    content="{?=I^v}",
+  )
   inspect(struct_layout_encode("{?=^?^{A={B=ii}}q}"), content="{?=^v^vq}")
   inspect(struct_layout_encode("{?=qiIq}"), content="{?=qiIq}")
 }

@@ -14,11 +14,19 @@ fn te_out() -> Emitted {
 test "enum groups: newtype over the constants' published type" {
   let out = te_out()
   inspect(
-    out.mbt.contains("#derive(Eq, Hash, Compare, Debug)\npub(all) struct NSAppPolicy(Int64)\n"),
+    out.mbt.contains(
+      "#derive(Eq, Hash, Compare, Debug)\npub(all) struct NSAppPolicy(Int64)\n",
+    ),
     content="true",
   )
-  inspect(out.mbt.contains("pub extend NSAppPolicy with @debug.Debug::{to_repr}"), content="true")
-  inspect(out.mbt.contains("pub(all) struct NSCountStyle(UInt64)\n"), content="true")
+  inspect(
+    out.mbt.contains("pub extend NSAppPolicy with @debug.Debug::{to_repr}"),
+    content="true",
+  )
+  inspect(
+    out.mbt.contains("pub(all) struct NSCountStyle(UInt64)\n"),
+    content="true",
+  )
   // Plain C `enum`: `unsigned int` underlying type.
   inspect(out.mbt.contains("pub(all) struct DemoEdge(UInt)\n"), content="true")
   inspect(
@@ -33,23 +41,43 @@ test "enum groups: newtype over the constants' published type" {
     ),
     content="true",
   )
-  inspect(out.mbt.contains("pub extend NSAppPolicy with Show::{output, to_string}"), content="true")
+  inspect(
+    out.mbt.contains("pub extend NSAppPolicy with Show::{output, to_string}"),
+    content="true",
+  )
 }
 
 ///|
 test "enum constants: typed case methods, raw consts keep their names" {
   let out = te_out()
   inspect(
-    out.mbt.contains("pub fn NSAppPolicy::accessory() -> NSAppPolicy {\n  NSAppPolicy(NSAppPolicyAccessory)\n}"),
+    out.mbt.contains(
+      "pub fn NSAppPolicy::accessory() -> NSAppPolicy {\n  NSAppPolicy(NSAppPolicyAccessory)\n}",
+    ),
     content="true",
   )
-  inspect(out.mbt.contains("pub const NSAppPolicyAccessory : Int64 = 1L"), content="true")
-  inspect(out.mbt.contains("pub fn NSCountStyle::memory() -> NSCountStyle {"), content="true")
-  inspect(out.mbt.contains("pub const NSCountStyleMemory : UInt64 = 2UL"), content="true")
+  inspect(
+    out.mbt.contains("pub const NSAppPolicyAccessory : Int64 = 1L"),
+    content="true",
+  )
+  inspect(
+    out.mbt.contains("pub fn NSCountStyle::memory() -> NSCountStyle {"),
+    content="true",
+  )
+  inspect(
+    out.mbt.contains("pub const NSCountStyleMemory : UInt64 = 2UL"),
+    content="true",
+  )
   // Options stay `Bitflags`, anonymous enums stay plain.
-  inspect(out.mbt.contains("pub fn DemoMask::a() -> @Objc2Runtime.Bitflags[DemoMask]"), content="true")
+  inspect(
+    out.mbt.contains("pub fn DemoMask::a() -> @Objc2Runtime.Bitflags[DemoMask]"),
+    content="true",
+  )
   inspect(out.mbt.contains("struct DemoMask"), content="false")
-  inspect(out.mbt.contains("pub let kDemoAnonymous : UInt = 7U"), content="true")
+  inspect(
+    out.mbt.contains("pub let kDemoAnonymous : UInt = 7U"),
+    content="true",
+  )
 }
 
 ///|
@@ -103,26 +131,40 @@ test "enum groups from another package resolve to the declaring package" {
   // map (`generated_owned_classes` over the declaring package's output)
   // supplies its owner.
   let decl = te_out()
-  inspect(generated_owned_classes(decl.mbt).contains("NSAppPolicy"), content="true")
-  inspect(generated_owned_classes(decl.mbt).contains("DemoEdge"), content="true")
+  inspect(
+    generated_owned_classes(decl.mbt).contains("NSAppPolicy"),
+    content="true",
+  )
+  inspect(
+    generated_owned_classes(decl.mbt).contains("DemoEdge"),
+    content="true",
+  )
   let ir = te_ir()
-  let user : HeaderIr = { ..ir, constants: [] }
+  let user : HeaderIr = { ..ir, constants: [], }
   let cfg = TranslationConfig::empty()
   cfg.add_external("NSAppPolicy", "AppKit")
   cfg.add_external("DemoEdge", "CoreGraphics")
   let out = emit_with_config(user, "u.generated.m", cfg).unwrap()
   inspect(out.mbt.contains("struct NSAppPolicy"), content="false")
   inspect(
-    out.mbt.contains("pub fn NSApp::activation_policy(self : NSApp) -> @AppKit.NSAppPolicy {"),
+    out.mbt.contains(
+      "pub fn NSApp::activation_policy(self : NSApp) -> @AppKit.NSAppPolicy {",
+    ),
     content="true",
   )
   inspect(out.mbt.contains(") : @AppKit.NSAppPolicy)"), content="true")
-  inspect(out.mbt.contains("edge : @CoreGraphics.DemoEdge, amount : Double"), content="true")
+  inspect(
+    out.mbt.contains("edge : @CoreGraphics.DemoEdge, amount : Double"),
+    content="true",
+  )
   // Not resolvable: stays a plain integer.
   inspect(out.mbt.contains("style : UInt64"), content="true")
   // The serial path registers the same names.
   let owned = TranslationConfig::empty().own_emitted_classes(ir)
-  inspect(owned.contains("NSCountStyle") && !owned.contains("DemoMask"), content="true")
+  inspect(
+    owned.contains("NSCountStyle") && !owned.contains("DemoMask"),
+    content="true",
+  )
 }
 
 ///|
@@ -141,11 +183,29 @@ test "NSOperatingSystemVersion is a named Foundation struct" {
     content="true",
   )
 }
+
 ///|
 test "enum newtypes pull in the debug import" {
   let existing = "import {\n  \"opraying/objc2/Objc2Runtime\",\n}\n"
-  let out = render_target_moon_pkg("X", existing, "x.generated.m", ["Objc2Runtime"], debug=true)
-  inspect(out.contains("  \"opraying/objc2/Objc2Runtime\",\n  \"moonbitlang/core/debug\",\n}"), content="true")
-  let again = render_target_moon_pkg("X", out, "x.generated.m", ["Objc2Runtime"], debug=true)
+  let out = render_target_moon_pkg(
+    "X",
+    existing,
+    "x.generated.m",
+    ["Objc2Runtime"],
+    debug=true,
+  )
+  inspect(
+    out.contains(
+      "  \"opraying/objc2/Objc2Runtime\",\n  \"moonbitlang/core/debug\",\n}",
+    ),
+    content="true",
+  )
+  let again = render_target_moon_pkg(
+    "X",
+    out,
+    "x.generated.m",
+    ["Objc2Runtime"],
+    debug=true,
+  )
   inspect(again == out, content="true")
 }

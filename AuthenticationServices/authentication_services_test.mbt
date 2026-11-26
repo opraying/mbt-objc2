@@ -30,6 +30,7 @@ fn platform_has(names : Array[String]) -> Bool {
 }
 
 ///|
+
 ///|
 test "ASPasswordCredential user password" {
   let cred = @AuthenticationServices.ASPasswordCredential::credential_with_user(
@@ -47,7 +48,11 @@ test "ASPasswordCredential user password" {
 
 ///|
 test "ASCredentialServiceIdentifier and ASPasswordCredentialIdentity" {
-  guard platform_has(["ASCredentialServiceIdentifier","ASPasswordCredentialIdentity"]) else { return }
+  guard platform_has([
+    "ASCredentialServiceIdentifier", "ASPasswordCredentialIdentity",
+  ]) else {
+    return
+  }
   let sid = @AuthenticationServices.ASCredentialServiceIdentifier::alloc().init_with_identifier(
     "example.com",
     type_=@AuthenticationServices.ASCredentialServiceIdentifierTypeDomain,
@@ -78,7 +83,9 @@ test "ASCredentialServiceIdentifier and ASPasswordCredentialIdentity" {
 
 ///|
 test "ASPasskeyCredentialIdentity and ASOneTimeCodeCredential" {
-  guard platform_has(["ASPasskeyCredentialIdentity","ASOneTimeCodeCredential"]) else { return }
+  guard platform_has(["ASPasskeyCredentialIdentity", "ASOneTimeCodeCredential"]) else {
+    return
+  }
   let cred_id = @Foundation.NSData::from_bytes(b"\x01\x02\x03\x04")
   let handle = @Foundation.NSData::from_bytes(b"user-handle")
   let pk = @AuthenticationServices.ASPasskeyCredentialIdentity::identity_with_relying_party_identifier(
@@ -99,7 +106,11 @@ test "ASPasskeyCredentialIdentity and ASOneTimeCodeCredential" {
 
 ///|
 test "ASAuthorizationAppleIDProvider request scopes, state, nonce" {
-  guard platform_has(["ASAuthorizationAppleIDProvider","ASAuthorizationController"]) else { return }
+  guard platform_has([
+    "ASAuthorizationAppleIDProvider", "ASAuthorizationController",
+  ]) else {
+    return
+  }
   let provider = @AuthenticationServices.ASAuthorizationAppleIDProvider::new()
   let req = provider.create_request()
   let oidc = req.as_asauthorizationopenidrequest()
@@ -144,7 +155,12 @@ test "ASAuthorizationAppleIDProvider request scopes, state, nonce" {
 
 ///|
 test "ASAuthorizationPlatformPublicKeyCredentialProvider registration and assertion requests" {
-  guard platform_has(["ASAuthorizationPlatformPublicKeyCredentialProvider","ASAuthorizationPlatformPublicKeyCredentialDescriptor","ASAuthorizationPublicKeyCredentialParameters"]) else { return }
+  guard platform_has([
+    "ASAuthorizationPlatformPublicKeyCredentialProvider", "ASAuthorizationPlatformPublicKeyCredentialDescriptor",
+    "ASAuthorizationPublicKeyCredentialParameters",
+  ]) else {
+    return
+  }
   let provider = @AuthenticationServices.ASAuthorizationPlatformPublicKeyCredentialProvider::alloc().init_with_relying_party_identifier(
     "example.com",
   )
@@ -154,7 +170,7 @@ test "ASAuthorizationPlatformPublicKeyCredentialProvider registration and assert
   let reg = provider.create_credential_registration_request_with_challenge(
     challenge,
     name="ada",
-    user_id=user_id,
+    user_id~,
   )
   let base = @AuthenticationServices.ASAuthorizationPublicKeyCredentialRegistrationRequest::from_object(
     reg.as_object(),
@@ -179,7 +195,9 @@ test "ASAuthorizationPlatformPublicKeyCredentialProvider registration and assert
   base.set_attestation_preference(direct)
   assert_eq(base.attestation_preference(), "direct")
   assert_eq(reg.request_style(), 0L)
-  let assertion = provider.create_credential_assertion_request_with_challenge(challenge)
+  let assertion = provider.create_credential_assertion_request_with_challenge(
+    challenge,
+  )
   let desc = @AuthenticationServices.ASAuthorizationPlatformPublicKeyCredentialDescriptor::alloc().init_with_credential_id(
     @Foundation.NSData::from_bytes(b"cid"),
   )
@@ -193,21 +211,33 @@ test "ASAuthorizationPlatformPublicKeyCredentialProvider registration and assert
 
 ///|
 test "ASWebAuthenticationSessionCallback matches URLs; session properties" {
-  guard platform_has(["ASWebAuthenticationSessionCallback","ASWebAuthenticationSession"]) else { return }
+  guard platform_has([
+    "ASWebAuthenticationSessionCallback", "ASWebAuthenticationSession",
+  ]) else {
+    return
+  }
   let cb = @AuthenticationServices.ASWebAuthenticationSessionCallback::callback_with_custom_scheme(
     "myapp",
   )
-  assert_true(cb.matches_url(need(@Foundation.NSURL::parse("myapp://done?code=1"), "url")))
-  assert_false(cb.matches_url(need(@Foundation.NSURL::parse("other://done"), "url2")))
+  assert_true(
+    cb.matches_url(need(@Foundation.NSURL::parse("myapp://done?code=1"), "url")),
+  )
+  assert_false(
+    cb.matches_url(need(@Foundation.NSURL::parse("other://done"), "url2")),
+  )
   let https = @AuthenticationServices.ASWebAuthenticationSessionCallback::callback_with_https_host(
     "example.com",
     path="/auth/done",
   )
   assert_true(
-    https.matches_url(need(@Foundation.NSURL::parse("https://example.com/auth/done"), "u3")),
+    https.matches_url(
+      need(@Foundation.NSURL::parse("https://example.com/auth/done"), "u3"),
+    ),
   )
   assert_false(
-    https.matches_url(need(@Foundation.NSURL::parse("https://evil.com/auth/done"), "u4")),
+    https.matches_url(
+      need(@Foundation.NSURL::parse("https://evil.com/auth/done"), "u4"),
+    ),
   )
   let handler = need(@Objc2Runtime.block_id_id(fn(_, _) { () }), "block")
   let session = @AuthenticationServices.ASWebAuthenticationSession::alloc().init_with_url_callback_raw(
@@ -235,13 +265,25 @@ test "AuthenticationServices error domains and enum values" {
     "com.apple.AuthenticationServices.AuthorizationError",
   )
   assert_eq(
-    need(@AuthenticationServices.as_web_authentication_session_error_domain(), "domain"),
+    need(
+      @AuthenticationServices.as_web_authentication_session_error_domain(),
+      "domain",
+    ),
     "com.apple.AuthenticationServices.WebAuthenticationSession",
   )
   assert_eq(@AuthenticationServices.ASAuthorizationErrorCanceled, 1001L)
   assert_eq(@AuthenticationServices.ASAuthorizationErrorNotInteractive, 1005L)
-  assert_eq(@AuthenticationServices.ASWebAuthenticationSessionErrorCodeCanceledLogin, 1L)
+  assert_eq(
+    @AuthenticationServices.ASWebAuthenticationSessionErrorCodeCanceledLogin,
+    1L,
+  )
   assert_eq(@AuthenticationServices.ASCredentialServiceIdentifierTypeApp, 2L)
-  assert_eq(@AuthenticationServices.ASAuthorizationAppleIDProviderCredentialTransferred, 3L)
-  assert_eq(@AuthenticationServices.ASCredentialIdentityTypes::one_time_code().bits(), 4L)
+  assert_eq(
+    @AuthenticationServices.ASAuthorizationAppleIDProviderCredentialTransferred,
+    3L,
+  )
+  assert_eq(
+    @AuthenticationServices.ASCredentialIdentityTypes::one_time_code().bits(),
+    4L,
+  )
 }

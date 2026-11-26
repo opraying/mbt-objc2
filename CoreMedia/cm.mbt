@@ -5,5 +5,3 @@
 ///|
 #borrow(p)
 pub extern "C" fn cmblockbuffer_as_cftype(p : CMBlockBuffer) -> CFType = "objc2_assume_object"
-
-

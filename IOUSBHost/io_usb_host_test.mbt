@@ -21,7 +21,10 @@ fn num(v : Int64) -> @Foundation.NSNumber {
 }
 
 ///|
-fn[D : @CoreFoundation.AsCFDictionary] dict_i64(dict : D, key : String?) -> Int64 {
+fn[D : @CoreFoundation.AsCFDictionary] dict_i64(
+  dict : D,
+  key : String?,
+) -> Int64 {
   let key = need(key, "matching key")
   let v = need(
     @CoreFoundation.cf_dictionary_get(
@@ -54,14 +57,20 @@ test "IOUSBHostDevice createMatchingDictionary round-trips vendor / product / cl
   )
   assert_false(@Objc2Runtime.cftype_is_null(raw))
   // Returned as CFMutableDictionaryRef (+1).
-  let dict = need(
-    @Objc2Runtime.CFRetained::adopt(raw),
-    "matching dict",
-  )
+  let dict = need(@Objc2Runtime.CFRetained::adopt(raw), "matching dict")
   let d = dict.raw()
-  assert_eq(dict_i64(d, @IOUSBHost.iousb_host_matching_property_key_vendor_id()), 0x05ACL)
-  assert_eq(dict_i64(d, @IOUSBHost.iousb_host_matching_property_key_product_id()), 0x12A8L)
-  assert_eq(dict_i64(d, @IOUSBHost.iousb_host_matching_property_key_device_class()), 9L)
+  assert_eq(
+    dict_i64(d, @IOUSBHost.iousb_host_matching_property_key_vendor_id()),
+    0x05ACL,
+  )
+  assert_eq(
+    dict_i64(d, @IOUSBHost.iousb_host_matching_property_key_product_id()),
+    0x12A8L,
+  )
+  assert_eq(
+    dict_i64(d, @IOUSBHost.iousb_host_matching_property_key_device_class()),
+    9L,
+  )
   // Unset criteria are absent.
   assert_true(
     @CoreFoundation.cf_dictionary_get(
@@ -84,28 +93,36 @@ test "IOUSBHostInterface createMatchingDictionary carries interface fields" {
     configuration_value=num(1L),
     interface_class=num(3L),
   )
-  let dict = need(
-    @Objc2Runtime.CFRetained::adopt(raw),
-    "matching dict",
-  )
+  let dict = need(@Objc2Runtime.CFRetained::adopt(raw), "matching dict")
   let d = dict.raw()
-  assert_eq(dict_i64(d, @IOUSBHost.iousb_host_matching_property_key_vendor_id()), 0x1234L)
+  assert_eq(
+    dict_i64(d, @IOUSBHost.iousb_host_matching_property_key_vendor_id()),
+    0x1234L,
+  )
   assert_eq(
     dict_i64(d, @IOUSBHost.iousb_host_matching_property_key_interface_number()),
     2L,
   )
   assert_eq(
-    dict_i64(d, @IOUSBHost.iousb_host_matching_property_key_configuration_value()),
+    dict_i64(
+      d,
+      @IOUSBHost.iousb_host_matching_property_key_configuration_value(),
+    ),
     1L,
   )
-  assert_eq(dict_i64(d, @IOUSBHost.iousb_host_matching_property_key_interface_class()), 3L)
+  assert_eq(
+    dict_i64(d, @IOUSBHost.iousb_host_matching_property_key_interface_class()),
+    3L,
+  )
 }
 
 ///|
 test "IOUSBHostDevice initWithIOService:IO_OBJECT_NULL fails with an NSError" {
-  let handler = fn(_obj, _message_type : UInt, _arg) { () }
+  let handler = fn(_obj, _message_type : UInt32, _arg) { () }
   let dev = @IOUSBHost.IOUSBHostDevice::alloc().as_iousbhostobject()
-  try dev.init_with_io_service_queue_error_interest_handler(0, None, handler) catch {
+  try
+    dev.init_with_io_service_queue_error_interest_handler(0, None, handler)
+  catch {
     @Objc2Runtime.Failed(e) => {
       let err = @Foundation.NSError::from_runtime(e)
       assert_eq(
@@ -134,7 +151,10 @@ test "IOUSBHost constants match IOUSBHostDefinitions.h" {
     need(@IOUSBHost.iousb_host_property_key_location_id(), "locationID"),
     "locationID",
   )
-  assert_eq(need(@IOUSBHost.iousb_host_error_domain(), "domain"), "IOUSBHostErrorDomain")
+  assert_eq(
+    need(@IOUSBHost.iousb_host_error_domain(), "domain"),
+    "IOUSBHostErrorDomain",
+  )
   assert_eq(@IOUSBHost.iousb_host_default_control_completion_timeout(), 5.0)
   assert_true(@IOUSBHost.iousb_host_version_number() > 0.0)
   assert_eq(@IOUSBHost.IOUSBHostObjectInitOptions::device_seize().bits(), 2L)

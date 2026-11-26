@@ -42,7 +42,9 @@ test "BrowserKit availability: classes and constants resolve together" {
       "com.apple.BrowserKit.BrowserDataExchangeError",
     )
     assert_true(@BrowserKit.BEExportOptions::static_class() is Some(_))
-    assert_true(@BrowserKit.BEBrowserDataImportManager::static_class() is Some(_))
+    assert_true(
+      @BrowserKit.BEBrowserDataImportManager::static_class() is Some(_),
+    )
   } else {
     // macOS: the framework does not exist, so nothing binds.
     assert_true(domain is None)
@@ -55,20 +57,20 @@ test "BEBrowserDataBookmark and BEBrowserDataReadingListItem round-trip" {
   guard browser_kit_present() else { return }
   let url = need(@Foundation.NSURL::parse("https://example.com/a"), "url")
   let folder = @BrowserKit.BEBrowserDataBookmark::alloc().init_as_folder(
-      true,
-      title=@Foundation.NSString::of("Favorites"),
-      identifier=@Foundation.NSString::of("f1"),
-    )
+    true,
+    title=@Foundation.NSString::of("Favorites"),
+    identifier=@Foundation.NSString::of("f1"),
+  )
   assert_true(folder.is_folder())
   assert_true(folder.url() is None)
   assert_true(folder.parent_identifier() is None)
   let mark = @BrowserKit.BEBrowserDataBookmark::alloc().init_as_folder(
-      false,
-      title=@Foundation.NSString::of("Example"),
-      identifier=@Foundation.NSString::of("b1"),
-      url=url,
-      parent_identifier=@Foundation.NSString::of("f1"),
-    )
+    false,
+    title=@Foundation.NSString::of("Example"),
+    identifier=@Foundation.NSString::of("b1"),
+    url~,
+    parent_identifier=@Foundation.NSString::of("f1"),
+  )
   assert_false(mark.is_folder())
   assert_eq(mark.title(), "Example")
   assert_eq(mark.identifier(), "b1")
@@ -80,10 +82,10 @@ test "BEBrowserDataBookmark and BEBrowserDataReadingListItem round-trip" {
 
   let date = @Foundation.NSDate::date_with_time_interval_since1970(1.0e9)
   let item = @BrowserKit.BEBrowserDataReadingListItem::alloc().init_with_title(
-      @Foundation.NSString::of("Later"),
-      url=url,
-      date_of_last_visit=date,
-    )
+    @Foundation.NSString::of("Later"),
+    url~,
+    date_of_last_visit=date,
+  )
   assert_eq(item.title(), "Later")
   assert_eq(
     need(item.date_of_last_visit(), "date").time_interval_since1970(),
@@ -98,34 +100,37 @@ test "BEBrowserDataHistoryVisit and BEBrowserDataExtension round-trip" {
   let dest = need(@Foundation.NSURL::parse("https://example.com/end"), "dest")
   let date = @Foundation.NSDate::date_with_time_interval_since1970(1.5e9)
   let visit = @BrowserKit.BEBrowserDataHistoryVisit::alloc().init_with_url(
-      url,
-      date_of_last_visit=date,
-      title=Some(@Foundation.NSString::of("Start")),
-      loaded_successfully=true,
-      http_get=false,
-      redirect_source_url=None,
-      redirect_source_date_of_visit=None,
-      redirect_destination_url=Some(dest),
-      redirect_destination_date_of_visit=Some(date),
-      visit_count=42UL,
-    )
+    url,
+    date_of_last_visit=date,
+    title=Some(@Foundation.NSString::of("Start")),
+    loaded_successfully=true,
+    http_get=false,
+    redirect_source_url=None,
+    redirect_source_date_of_visit=None,
+    redirect_destination_url=Some(dest),
+    redirect_destination_date_of_visit=Some(date),
+    visit_count=42UL,
+  )
   assert_eq(need(visit.title(), "title"), "Start")
   assert_true(visit.loaded_successfully())
   assert_false(visit.http_get())
   assert_eq(visit.visit_count(), 42UL)
   assert_true(visit.redirect_source_url() is None)
   assert_eq(
-    need(need(visit.redirect_destination_url(), "dest").absolute_string(), "abs"),
+    need(
+      need(visit.redirect_destination_url(), "dest").absolute_string(),
+      "abs",
+    ),
     "https://example.com/end",
   )
   assert_eq(visit.date_of_last_visit().time_interval_since1970(), 1.5e9)
 
   let ext = @BrowserKit.BEBrowserDataExtension::alloc().init_with_display_name(
-      @Foundation.NSString::of("Blocker"),
-      developer_name=@Foundation.NSString::of("Acme"),
-      identifier=@Foundation.NSString::of("com.acme.blocker"),
-      store_identifier=@Foundation.NSString::of("123456"),
-    )
+    @Foundation.NSString::of("Blocker"),
+    developer_name=@Foundation.NSString::of("Acme"),
+    identifier=@Foundation.NSString::of("com.acme.blocker"),
+    store_identifier=@Foundation.NSString::of("123456"),
+  )
   assert_eq(ext.display_name(), "Blocker")
   assert_eq(ext.developer_name(), "Acme")
   assert_eq(ext.identifier(), "com.acme.blocker")
@@ -138,18 +143,18 @@ test "BEExportOptions and BEExportMetadata round-trip" {
   let types = @BrowserKit.BEExportDataTypes::bookmarks() |
     @BrowserKit.BEExportDataTypes::history()
   let opts = @BrowserKit.BEExportOptions::alloc().init_with_export_to_files(
-      true,
-      data_types=types,
-    )
+    true,
+    data_types=types,
+  )
   assert_true(opts.export_to_files())
   assert_eq(opts.data_types().bits(), 5L)
   let meta = @BrowserKit.BEExportMetadata::alloc().init_with_support_for_export_to_files(
-      false,
-      bookmarks_count=3L,
-      reading_list_count=4L,
-      history_count=5L,
-      extensions_count=6L,
-    )
+    false,
+    bookmarks_count=3L,
+    reading_list_count=4L,
+    history_count=5L,
+    extensions_count=6L,
+  )
   assert_false(meta.support_export_to_files())
   assert_eq(meta.bookmarks_count(), 3L)
   assert_eq(meta.reading_list_count(), 4L)

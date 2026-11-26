@@ -15,7 +15,11 @@ pub fn NSData::from_bytes_view(view : BytesView) -> NSData {
   let raw = view.data()
   defer @Objc2Runtime.keep_alive_bytes(raw)
   NSData::from_object(
-    @Objc2Runtime.nsdata_from_bytes_slice(raw, view.start_offset(), view.length()),
+    @Objc2Runtime.nsdata_from_bytes_slice(
+      raw,
+      view.start_offset(),
+      view.length(),
+    ),
   )
 }
 
@@ -78,7 +82,7 @@ pub fn NSMutableData::to_bytes(self : NSMutableData) -> Bytes {
 pub fn[S : ToNSString] NSData::write_to_file(
   self : NSData,
   path : S,
-  atomically? : Bool = true,
+  atomically~ : Bool = true,
 ) -> Bool {
   self.write_to_file_atomically(path, atomically)
 }
@@ -88,8 +92,8 @@ pub fn[S : ToNSString] NSData::write_to_file(
 #alias("_[_:_]")
 pub fn NSData::clamped_view(
   self : NSData,
-  start? : Int = 0,
-  end? : Int,
+  start~ : Int32 = 0,
+  end? : Int32,
 ) -> NSData {
   let total = self.len()
   let start64 = start.to_int64()
@@ -104,13 +108,7 @@ pub fn NSData::clamped_view(
     Some(v) => v.to_int64()
     None => total
   }
-  let e = if end64 < s {
-    s
-  } else if end64 > total {
-    total
-  } else {
-    end64
-  }
+  let e = if end64 < s { s } else if end64 > total { total } else { end64 }
   self.subdata_with_range(
     NSRange::new(s.reinterpret_as_uint64(), (e - s).reinterpret_as_uint64()),
   )

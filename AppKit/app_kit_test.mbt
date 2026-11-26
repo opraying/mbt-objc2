@@ -81,7 +81,9 @@ test "headless NSWindow buffered_rect, NSApplicationDelegate, and RunLoop pump" 
     "delegate",
   )
   let app = @AppKit.ns_app()
-  app.set_delegate(Some(@AppKit.NSApplicationDelegate::from_object(del.as_object())))
+  app.set_delegate(
+    Some(@AppKit.NSApplicationDelegate::from_object(del.as_object())),
+  )
   @Objc2Runtime.msg_send_void_id(
     del.as_object(),
     @Objc2Runtime.sel_register(b"applicationDidFinishLaunching:"),
@@ -104,7 +106,6 @@ test "headless NSWindow buffered_rect, NSApplicationDelegate, and RunLoop pump" 
     @Objc2Runtime.object_or_none(None),
   )
 }
-
 
 ///|
 test "NSTextField::label, NSImage::from_named, and NSEvent type constants" {
@@ -134,7 +135,6 @@ test "NSTextField::label, NSImage::from_named, and NSEvent type constants" {
   assert_eq(@AppKit.NS_TEXT_ALIGNMENT_CENTER, 2L)
 }
 
-
 ///|
 test "NSButton creation, title, checkbox state, and NSAlert buttons" {
   ignore(@AppKit.ns_app())
@@ -147,8 +147,8 @@ test "NSButton creation, title, checkbox state, and NSAlert buttons" {
   let action = @Objc2Runtime.sel_register(b"performClick:")
   let checkbox = @AppKit.NSButton::checkbox_with_title(
     @Foundation.NSString::of("Enable Logs"),
-    target=target,
-    action=action,
+    target~,
+    action~,
   )
   assert_eq(checkbox.title(), "Enable Logs")
   assert_eq(checkbox.state(), 0L)
@@ -169,10 +169,10 @@ test "NSButton creation, title, checkbox state, and NSAlert buttons" {
 test "NSScreen mainScreen positive dimensions and backing scale" {
   ignore(@AppKit.ns_app())
   let screen = need(@AppKit.NSScreen::main_screen(), "NSScreen::main_screen")
-  let { width: w, height: h } = screen.frame().size
+  let { width: w, height: h, } = screen.frame().size
   assert_true(w > 0.0)
   assert_true(h > 0.0)
-  let { width: vw, height: vh } = screen.visible_frame().size
+  let { width: vw, height: vh, } = screen.visible_frame().size
   assert_true(vw > 0.0 && vw <= w)
   assert_true(vh > 0.0 && vh <= h)
   assert_true(screen.backing_scale_factor() >= 1.0)
@@ -234,7 +234,7 @@ test "NSWorkspace sharedWorkspace inspection" {
 
 ///|
 test "MainThreadMarker synchronous UI covers and background thread obtain None" {
-  @AppKit.with_main_thread_ui((mtm) => {
+  @AppKit.with_main_thread_ui(mtm => {
     let app = @AppKit.NSApplication::shared_on_main(mtm)
     let expected = @AppKit.ns_app()
     assert_true(app == expected)
@@ -277,7 +277,7 @@ test "MainThreadMarker synchronous UI covers and background thread obtain None" 
 ///|
 test "run_async_with_runloop + with_main_thread_ui_async offscreen NSWindow hierarchy and NSOperationQueue block_main_id" {
   @Objc2Runtime.run_async_with_runloop(() => {
-    @AppKit.with_main_thread_ui_async((mtm) => {
+    @AppKit.with_main_thread_ui_async(mtm => {
       let app = @AppKit.NSApplication::shared_on_main(mtm)
       assert_true(
         app.as_nsobject().is_kind_of_class(@AppKit.NSApplication::class()),
@@ -329,7 +329,7 @@ test "run_async_with_runloop + with_main_thread_ui_async offscreen NSWindow hier
       let worker_ran_off_main = Ref(false)
 
       let main_ui_cb = need(
-        @Objc2Runtime.block_main_id((raw_obj) => {
+        @Objc2Runtime.block_main_id(raw_obj => {
           callback_ran_on_main.val = @Objc2Runtime.is_main_thread()
           let hop_mtm = @Objc2Runtime.MainThreadMarker::assert_main()
           let title_ns = @Foundation.NSString::from_object(
@@ -386,7 +386,10 @@ test "run_async_with_runloop + with_main_thread_ui_async offscreen NSWindow hier
       )
 
       assert_eq(content.frame().size, @CoreFoundation.CGSize::new(640.0, 480.0))
-      assert_eq(detail.frame(), @CoreFoundation.CGRect::new(180.0, 28.0, 460.0, 404.0))
+      assert_eq(
+        detail.frame(),
+        @CoreFoundation.CGRect::new(180.0, 28.0, 460.0, 404.0),
+      )
 
       assert_eq(content.subviews().len(), 4)
       assert_eq(detail.subviews().len(), 1)
@@ -398,7 +401,7 @@ test "run_async_with_runloop + with_main_thread_ui_async offscreen NSWindow hier
 ///|
 test "run_async_with_runloop concurrent NSOperationQueue barrier and dynamic NSView layout resize" {
   @Objc2Runtime.run_async_with_runloop(() => {
-    @AppKit.with_main_thread_ui_async((mtm) => {
+    @AppKit.with_main_thread_ui_async(mtm => {
       let style_mask = @AppKit.NSWindowStyleMask::borderless()
       let win = @AppKit.NSWindow::buffered_rect_on_main(
         mtm,
@@ -447,13 +450,13 @@ test "run_async_with_runloop concurrent NSOperationQueue barrier and dynamic NSV
       let mut j = 0
       while j < 3 {
         let old = cards[j].frame()
-        cards[j].set_frame({
-          ..old,
-          size: { ..old.size, height: heights[j] },
-        })
+        cards[j].set_frame({ ..old, size: { ..old.size, height: heights[j], }, })
         j = j + 1
       }
-      win.set_frame(@CoreFoundation.CGRect::new(0.0, 0.0, 520.0, 320.0), display=false)
+      win.set_frame(
+        @CoreFoundation.CGRect::new(0.0, 0.0, 520.0, 320.0),
+        display=false,
+      )
       win.set_title("Layout Synchronized")
 
       assert_eq(win.title(), "Layout Synchronized")
@@ -464,7 +467,10 @@ test "run_async_with_runloop concurrent NSOperationQueue barrier and dynamic NSV
       assert_eq(cards[0].frame().size.height, 120.0)
       assert_eq(cards[1].frame().size.height, 160.0)
       assert_eq(cards[2].frame().size.height, 200.0)
-      assert_eq(cards[1].frame(), @CoreFoundation.CGRect::new(160.0, 10.0, 150.0, 160.0))
+      assert_eq(
+        cards[1].frame(),
+        @CoreFoundation.CGRect::new(160.0, 10.0, 150.0, 160.0),
+      )
     })
   })
 }
@@ -534,7 +540,7 @@ test "NSSpellChecker grammar check: NSRange return plus details Out[NSArray]" {
     language=None,
     wrap=false,
     in_spell_document_with_tag=tag,
-    details=details,
+    details~,
   )
   // No grammar issue: NSNotFound location, and details (if any) is empty.
   assert_true(range.location != 0UL || range.length == 0UL)
@@ -544,6 +550,7 @@ test "NSSpellChecker grammar check: NSRange return plus details Out[NSArray]" {
   }
   checker.close_spell_document_with_tag(tag)
 }
+
 ///|
 test "NSApplication::stop_and_wake returns from run() promptly" {
   let app = @AppKit.ns_app()
@@ -560,6 +567,7 @@ test "NSApplication::stop_and_wake returns from run() promptly" {
   app.run()
   assert_true(fired.val)
 }
+
 ///|
 /// `unsigned char **planes` is `Bytes` (empty → NULL, so AppKit allocates);
 /// single `T **` slots are `Ref[Ptr]` (`Objc2Tools/emit_raw_ptr.mbt`).
@@ -573,7 +581,10 @@ test "NSBitmapImageRep pointer-to-pointer arguments" {
       samples_per_pixel=4L,
       has_alpha=true,
       is_planar=false,
-      color_space_name=need(@AppKit.ns_device_rgb_color_space(), "NSDeviceRGBColorSpace"),
+      color_space_name=need(
+        @AppKit.ns_device_rgb_color_space(),
+        "NSDeviceRGBColorSpace",
+      ),
       bytes_per_row=0L,
       bits_per_pixel=0L,
     ),
@@ -588,7 +599,7 @@ test "NSBitmapImageRep pointer-to-pointer arguments" {
   assert_true(addr != 0L)
   let list = Ref(@Objc2Runtime.Ptr::null())
   let count = Ref(0L)
-  @AppKit.NSBitmapImageRep::get_tiff_compression_types(list, count=count)
+  @AppKit.NSBitmapImageRep::get_tiff_compression_types(list, count~)
   assert_true(count.val > 0L)
   assert_false(list.val.is_null())
 }
@@ -598,9 +609,9 @@ test "NSControl::on_action and NSMenuItem::on_action fire and cancel cleanly" {
   ignore(@AppKit.ns_app())
   let btn = @AppKit.NSButton::new()
   let btn_clicks = Ref(0)
-  let btn_sub = btn.as_nscontrol().on_action(fn(_ctrl) {
-    btn_clicks.val = btn_clicks.val + 1
-  })
+  let btn_sub = btn
+    .as_nscontrol()
+    .on_action(fn(_ctrl) { btn_clicks.val = btn_clicks.val + 1 })
   assert_true(btn_sub.is_active())
   btn.as_nscontrol().perform_click()
   assert_eq(btn_clicks.val, 1)
@@ -766,7 +777,8 @@ test "NSCursor helpers, CursorStyle, and NSView::set_cursor / clear_cursor" {
   ignore(@AppKit.ns_app())
   assert_true(@AppKit.NSCursor::arrow() == @AppKit.NSCursor::arrow_cursor())
   assert_true(
-    @AppKit.NSCursor::pointing_hand() == @AppKit.NSCursor::pointing_hand_cursor(),
+    @AppKit.NSCursor::pointing_hand() ==
+    @AppKit.NSCursor::pointing_hand_cursor(),
   )
   assert_true(@AppKit.NSCursor::ibeam() == @AppKit.NSCursor::i_beam_cursor())
   assert_true(
@@ -865,9 +877,7 @@ test "NSView::on_file_drop registers NSPasteboardTypeFileURL and dispatches loca
   let subs = view.subviews()
   assert_eq(subs.len(), 1)
   let drop_view = need(subs[0], "drop_view")
-  let ptype = @AppKit.ns_pasteboard_type_file_url().unwrap_or(
-    "public.file-url",
-  )
+  let ptype = @AppKit.ns_pasteboard_type_file_url().unwrap_or("public.file-url")
   let reg_arr : Array[@Foundation.NSString] = drop_view
     .registered_dragged_types()
     .to_array()
@@ -882,8 +892,7 @@ test "NSView::on_file_drop registers NSPasteboardTypeFileURL and dispatches loca
   let drag_info_obj = need(
     @Objc2Runtime.ClassDecl::new(
       "Obc2TestDraggingInfo_\{@Objc2Runtime.image_id()}",
-    )
-    .conform("NSDraggingInfo")
+    ).conform("NSDraggingInfo")
     |> @AppKit.NSDraggingInfo::on_dragging_pasteboard(fn(_me) { Some(pb) })
     |> @AppKit.NSDraggingInfo::on_dragging_location(fn(_me) {
       @CoreFoundation.CGPoint::new(24.0, 36.0)
@@ -952,7 +961,9 @@ test "NSView::begin_file_drag validation and windowless rejection" {
   )
   win.set_content_view(Some(view))
   assert_false(view.begin_file_drag([], ev))
-  assert_false(view.begin_file_drag(["relative/path.txt", "https://example.com/a"], ev))
+  assert_false(
+    view.begin_file_drag(["relative/path.txt", "https://example.com/a"], ev),
+  )
 }
 
 ///|
@@ -1008,9 +1019,7 @@ test "Wave 15: cursor extensions, local event monitor, mouse tracking, and file_
     on_ended=fn() { phases.push("end") },
   )
   let drop_view = need(view.subviews()[0], "drop_view")
-  let ptype = @AppKit.ns_pasteboard_type_file_url().unwrap_or(
-    "public.file-url",
-  )
+  let ptype = @AppKit.ns_pasteboard_type_file_url().unwrap_or("public.file-url")
   let pb = @AppKit.NSPasteboard::pasteboard_with_unique_name()
   defer pb.release_globally()
   ignore(pb.clear_contents())
@@ -1019,8 +1028,7 @@ test "Wave 15: cursor extensions, local event monitor, mouse tracking, and file_
   let drag_info_obj = need(
     @Objc2Runtime.ClassDecl::new(
       "Obc2TestDraggingInfoW15_\{@Objc2Runtime.image_id()}",
-    )
-    .conform("NSDraggingInfo")
+    ).conform("NSDraggingInfo")
     |> @AppKit.NSDraggingInfo::on_dragging_pasteboard(fn(_me) { Some(pb) })
     |> @AppKit.NSDraggingInfo::on_dragging_location(fn(_me) {
       @CoreFoundation.CGPoint::new(10.0, 20.0)
@@ -1038,15 +1046,9 @@ test "Wave 15: cursor extensions, local event monitor, mouse tracking, and file_
   dest.dragging_exited()
   assert_true(dest.perform_drag_operation(drag_info))
   dest.dragging_ended(drag_info)
-  assert_eq(
-    phases,
-    [
-      "enter:/tmp/objc2-w15-drop.txt",
-      "exit",
-      "perform:/tmp/objc2-w15-drop.txt",
-      "end",
-    ],
-  )
+  assert_eq(phases, [
+    "enter:/tmp/objc2-w15-drop.txt", "exit", "perform:/tmp/objc2-w15-drop.txt", "end",
+  ])
   drop_sub.cancel()
 }
 
@@ -1078,7 +1080,7 @@ test "Wave 15: panels config, passthrough vibrancy/glass, and NSWindow titlebar/
   }
   let _open_async : async (@AppKit.NSOpenPanel, @AppKit.NSWindow?) -> Array[
     @Foundation.NSURL,
-  ] raise @Objc2Runtime.CocoaError = (p, w) => { p.pick_urls_async(window?=w) }
+  ] raise @Objc2Runtime.CocoaError = (p, w) => p.pick_urls_async(window?=w)
   ignore(_open_present)
   ignore(_open_async)
 
@@ -1101,9 +1103,7 @@ test "Wave 15: panels config, passthrough vibrancy/glass, and NSWindow titlebar/
   let _save_async : async (@AppKit.NSSavePanel, @AppKit.NSWindow?) -> @Foundation.NSURL? raise @Objc2Runtime.CocoaError = (
     p,
     w,
-  ) => {
-    p.pick_url_async(window?=w)
-  }
+  ) => p.pick_url_async(window?=w)
   ignore(_save_present)
   ignore(_save_async)
 
@@ -1296,7 +1296,9 @@ test "Wave 20: NSWindow::configure_chromeless_titlebar, perform_drag_with_curren
   assert_true(win.titlebar_appears_transparent())
   assert_eq(win.title_visibility(), @AppKit.NSWindowTitleVisibility::hidden())
   assert_true(
-    win.style_mask().contains(@AppKit.NSWindowStyleMask::full_size_content_view()),
+    win
+    .style_mask()
+    .contains(@AppKit.NSWindowStyleMask::full_size_content_view()),
   )
 
   win.configure_chromeless_titlebar(
@@ -1307,7 +1309,9 @@ test "Wave 20: NSWindow::configure_chromeless_titlebar, perform_drag_with_curren
   assert_false(win.titlebar_appears_transparent())
   assert_eq(win.title_visibility(), @AppKit.NSWindowTitleVisibility::visible())
   assert_false(
-    win.style_mask().contains(@AppKit.NSWindowStyleMask::full_size_content_view()),
+    win
+    .style_mask()
+    .contains(@AppKit.NSWindowStyleMask::full_size_content_view()),
   )
 
   // Headless test has no mouse-down currentEvent -> safely returns false
@@ -1346,7 +1350,10 @@ test "Wave 20: NSWindow::configure_chromeless_titlebar, perform_drag_with_curren
     @CoreFoundation.CGRect::new(0.0, 0.0, 200.0, 150.0),
     style,
   )
-  let vev2 = need(@AppKit.install_vibrancy_view(win2), "install_vibrancy_view default")
+  let vev2 = need(
+    @AppKit.install_vibrancy_view(win2),
+    "install_vibrancy_view default",
+  )
   assert_eq(
     vev2.material(),
     @AppKit.NSVisualEffectMaterial::under_window_background(),
@@ -1394,7 +1401,9 @@ test "Wave 21: NSScreen enumeration and secondary NSWindow lifecycle helpers" {
   assert_eq(child.level(), @AppKit.NS_WINDOW_LEVEL_FLOATING)
 
   let moved_hits = Ref(0)
-  let move_sub = child.on_did_move(fn(_w) { moved_hits.val = moved_hits.val + 1 })
+  let move_sub = child.on_did_move(fn(_w) {
+    moved_hits.val = moved_hits.val + 1
+  })
   let key_sub = parent.on_did_become_key(fn(_w) { () })
   let resign_sub = parent.on_did_resign_key(fn(_w) { () })
   let screen_sub = parent.on_did_change_screen(fn(_w) { () })
@@ -1421,10 +1430,7 @@ test "Wave 21: NSScreen enumeration and secondary NSWindow lifecycle helpers" {
 ///|
 test "Wave 21: SystemTrayItem status bar item, SF symbol, RGBA8 icon, NSMenu actions, and lifecycle" {
   ignore(@AppKit.ns_app())
-  let tray = @AppKit.SystemTrayItem::new(
-    title="Holt",
-    tooltip="Holt Tray",
-  )
+  let tray = @AppKit.SystemTrayItem::new(title="Holt", tooltip="Holt Tray")
   assert_eq(tray.title(), "Holt")
   assert_false(tray.is_removed())
 

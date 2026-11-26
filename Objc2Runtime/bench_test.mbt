@@ -81,12 +81,16 @@ test "bench: runtime hot paths" {
   // call reads NSProcessInfo; keep it out of the timing).
   ignore(@Objc2Runtime.os_version())
   bench_case(verbose, "require_os (passing guard)", n, fn() {
-    @Objc2Runtime.require_os("Bench::guarded", 140000, 170000, 170000, 100000, 10000, 170000) catch {
+    @Objc2Runtime.require_os(
+      "Bench::guarded", 140000, 170000, 170000, 100000, 10000, 170000,
+    ) catch {
       _ => abort("guard")
     }
   })
   bench_case(verbose, "require_os + msg_send_i64 -hash (guarded member)", n, fn() {
-    @Objc2Runtime.require_os("Bench::guarded", 140000, 170000, 170000, 100000, 10000, 170000) catch {
+    @Objc2Runtime.require_os(
+      "Bench::guarded", 140000, 170000, 170000, 100000, 10000, 170000,
+    ) catch {
       _ => abort("guard")
     }
     sink.val = sink.val + @Objc2Runtime.msg_send_i64(o, hash)

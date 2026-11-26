@@ -8,13 +8,13 @@
 // `NULL`.
 
 ///|
-fn ref_le_bytes(v : UInt64, n : Int) -> Bytes {
+fn ref_le_bytes(v : UInt64, n : Int32) -> Bytes {
   // One allocation, no intermediate Array (was Array::push + from_array).
   Bytes::makei(n, i => ((v >> (8 * i)) & 0xFFUL).to_byte())
 }
 
 ///|
-fn ref_le_read(b : Bytes, n : Int) -> UInt64 {
+fn ref_le_read(b : Bytes, n : Int32) -> UInt64 {
   let mut x = 0UL
   for i in 0..<n {
     x = x | (b[i].to_uint64() << (8 * i))
@@ -24,14 +24,14 @@ fn ref_le_read(b : Bytes, n : Int) -> UInt64 {
 
 ///|
 /// `Int` → 4-byte C slot for an in/out pointer argument.
-pub fn ref_i32_buf(r : Ref[Int]) -> Bytes {
+pub fn ref_i32_buf(r : Ref[Int32]) -> Bytes {
   let v = r.val
   ref_le_bytes(v.to_int64().reinterpret_as_uint64(), 4)
 }
 
 ///|
 /// The 4-byte C slot `b` → `r` (after the call).
-pub fn ref_i32_back(b : Bytes, r : Ref[Int]) -> Unit {
+pub fn ref_i32_back(b : Bytes, r : Ref[Int32]) -> Unit {
   if b.length() < 4 {
     return
   }
@@ -42,7 +42,7 @@ pub fn ref_i32_back(b : Bytes, r : Ref[Int]) -> Unit {
 ///|
 /// `ref_i32_buf` for an optional in/out pointer: `None` is an empty `Bytes`,
 /// which C-function stubs pass as `NULL`.
-pub fn ref_opt_i32_buf(r : Ref[Int]?) -> Bytes {
+pub fn ref_opt_i32_buf(r : Ref[Int32]?) -> Bytes {
   match r {
     Some(r) => ref_i32_buf(r)
     None => b""
@@ -51,7 +51,7 @@ pub fn ref_opt_i32_buf(r : Ref[Int]?) -> Bytes {
 
 ///|
 /// `ref_i32_back` for an optional in/out pointer (no-op for `None`).
-pub fn ref_opt_i32_back(b : Bytes, r : Ref[Int]?) -> Unit {
+pub fn ref_opt_i32_back(b : Bytes, r : Ref[Int32]?) -> Unit {
   match r {
     Some(r) => ref_i32_back(b, r)
     None => ()
@@ -60,25 +60,32 @@ pub fn ref_opt_i32_back(b : Bytes, r : Ref[Int]?) -> Unit {
 
 ///|
 /// `Int` → 2-byte C slot for an in/out pointer argument.
-pub fn ref_i16_buf(r : Ref[Int]) -> Bytes {
+pub fn ref_i16_buf(r : Ref[Int32]) -> Bytes {
   let v = r.val
   ref_le_bytes(v.to_int64().reinterpret_as_uint64(), 2)
 }
 
 ///|
 /// The 2-byte C slot `b` → `r` (after the call).
-pub fn ref_i16_back(b : Bytes, r : Ref[Int]) -> Unit {
+pub fn ref_i16_back(b : Bytes, r : Ref[Int32]) -> Unit {
   if b.length() < 2 {
     return
   }
   let x = ref_le_read(b, 2)
-  r.val = { let w = x.to_int(); if w >= 0x8000 { w - 0x10000 } else { w } }
+  r.val = {
+    let w = x.to_int()
+    if w >= 0x8000 {
+      w - 0x10000
+    } else {
+      w
+    }
+  }
 }
 
 ///|
 /// `ref_i16_buf` for an optional in/out pointer: `None` is an empty `Bytes`,
 /// which C-function stubs pass as `NULL`.
-pub fn ref_opt_i16_buf(r : Ref[Int]?) -> Bytes {
+pub fn ref_opt_i16_buf(r : Ref[Int32]?) -> Bytes {
   match r {
     Some(r) => ref_i16_buf(r)
     None => b""
@@ -87,7 +94,7 @@ pub fn ref_opt_i16_buf(r : Ref[Int]?) -> Bytes {
 
 ///|
 /// `ref_i16_back` for an optional in/out pointer (no-op for `None`).
-pub fn ref_opt_i16_back(b : Bytes, r : Ref[Int]?) -> Unit {
+pub fn ref_opt_i16_back(b : Bytes, r : Ref[Int32]?) -> Unit {
   match r {
     Some(r) => ref_i16_back(b, r)
     None => ()
@@ -96,14 +103,14 @@ pub fn ref_opt_i16_back(b : Bytes, r : Ref[Int]?) -> Unit {
 
 ///|
 /// `UInt` → 4-byte C slot for an in/out pointer argument.
-pub fn ref_u32_buf(r : Ref[UInt]) -> Bytes {
+pub fn ref_u32_buf(r : Ref[UInt32]) -> Bytes {
   let v = r.val
   ref_le_bytes(v.to_uint64(), 4)
 }
 
 ///|
 /// The 4-byte C slot `b` → `r` (after the call).
-pub fn ref_u32_back(b : Bytes, r : Ref[UInt]) -> Unit {
+pub fn ref_u32_back(b : Bytes, r : Ref[UInt32]) -> Unit {
   if b.length() < 4 {
     return
   }
@@ -114,7 +121,7 @@ pub fn ref_u32_back(b : Bytes, r : Ref[UInt]) -> Unit {
 ///|
 /// `ref_u32_buf` for an optional in/out pointer: `None` is an empty `Bytes`,
 /// which C-function stubs pass as `NULL`.
-pub fn ref_opt_u32_buf(r : Ref[UInt]?) -> Bytes {
+pub fn ref_opt_u32_buf(r : Ref[UInt32]?) -> Bytes {
   match r {
     Some(r) => ref_u32_buf(r)
     None => b""
@@ -123,7 +130,7 @@ pub fn ref_opt_u32_buf(r : Ref[UInt]?) -> Bytes {
 
 ///|
 /// `ref_u32_back` for an optional in/out pointer (no-op for `None`).
-pub fn ref_opt_u32_back(b : Bytes, r : Ref[UInt]?) -> Unit {
+pub fn ref_opt_u32_back(b : Bytes, r : Ref[UInt32]?) -> Unit {
   match r {
     Some(r) => ref_u32_back(b, r)
     None => ()
@@ -330,7 +337,7 @@ pub fn ref_opt_f32_back(b : Bytes, r : Ref[Double]?) -> Unit {
 /// `Bool` → 1-byte C slot for an in/out pointer argument.
 pub fn ref_bool_buf(r : Ref[Bool]) -> Bytes {
   let v = r.val
-  ref_le_bytes((if v { 1UL } else { 0UL }), 1)
+  ref_le_bytes(if v { 1UL } else { 0UL }, 1)
 }
 
 ///|

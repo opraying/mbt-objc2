@@ -18,8 +18,8 @@ pub extern "C" fn gil_source_count() -> Int64 = "objc2_gil_source_count"
 #borrow(block)
 pub extern "C" fn stress_dispatch_start(
   block : Block,
-  threads : Int,
-  iters_per_thread : Int,
+  threads : Int32,
+  iters_per_thread : Int32,
 ) -> Ptr = "objc2_stress_dispatch_start"
 
 ///|

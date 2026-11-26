@@ -47,11 +47,11 @@ test "MIDIGetNumberOfDevices and sources" {
 ///|
 test "MIDI2DeviceInfo byte-array structs round-trip ({?=[3C]} / {?=[4C]})" {
   let info = @CoreMIDI.MIDI2DeviceInfo::alloc().init_with_manufacturer_id(
-      (0x12, 0x34, 0x56),
-      family=7,
-      model_number=9,
-      revision_level=(1, 2, 3, 0xFF),
-    )
+    (0x12, 0x34, 0x56),
+    family=7,
+    model_number=9,
+    revision_level=(1, 2, 3, 0xFF),
+  )
   assert_eq(info.manufacturer_id(), (0x12, 0x34, 0x56))
   assert_eq(info.family(), 7)
   assert_eq(info.model_number(), 9)
@@ -62,21 +62,21 @@ test "MIDI2DeviceInfo byte-array structs round-trip ({?=[3C]} / {?=[4C]})" {
 test "MIDICIProfile and MIDICIProfileState" {
   let id_bytes = b"\x7e\x00\x01\x02\x03"
   let profile = @CoreMIDI.MIDICIProfile::alloc().init_with_data_name(
-      data(id_bytes),
-      ns("General MIDI 2"),
-    )
+    data(id_bytes),
+    ns("General MIDI 2"),
+  )
   assert_eq(profile.name(), "General MIDI 2")
   assert_eq(profile.profile_id().to_bytes(), id_bytes)
 
   let other = @CoreMIDI.MIDICIProfile::alloc().init_with_data_name(
-      data(b"\x7e\x00\x01\x02\x04"),
-      ns("Other"),
-    )
+    data(b"\x7e\x00\x01\x02\x04"),
+    ns("Other"),
+  )
   let state = @CoreMIDI.MIDICIProfileState::alloc().init_with_channel(
-      5,
-      enabled_profiles=@Foundation.NSArrayOf::from_array([profile]),
-      disabled_profiles=@Foundation.NSArrayOf::from_array([other, profile]),
-    )
+    5,
+    enabled_profiles=@Foundation.NSArrayOf::from_array([profile]),
+    disabled_profiles=@Foundation.NSArrayOf::from_array([other, profile]),
+  )
   assert_eq(state.midi_channel(), 5)
   assert_eq(state.enabled_profiles().count(), 1UL)
   assert_eq(state.disabled_profiles().count(), 2UL)
@@ -92,20 +92,17 @@ test "MIDICIProfile and MIDICIProfileState" {
 ///|
 test "MIDICIDeviceInfo NSData fields round-trip" {
   let info = @CoreMIDI.MIDICIDeviceInfo::alloc().init_with_destination(
-      42,
-      manufacturer=data(b"\x00\x21\x09"),
-      family=data(b"\x01\x02"),
-      model=data(b"\x03\x04"),
-      revision=data(b"\x05\x06\x07\x08"),
-    )
+    42,
+    manufacturer=data(b"\x00\x21\x09"),
+    family=data(b"\x01\x02"),
+    model=data(b"\x03\x04"),
+    revision=data(b"\x05\x06\x07\x08"),
+  )
   assert_eq(info.midi_destination(), 42)
   assert_eq(info.manufacturer_id().to_bytes(), b"\x00\x21\x09")
   assert_eq(info.family().to_bytes(), b"\x01\x02")
   assert_eq(info.model_number().to_bytes(), b"\x03\x04")
-  assert_eq(
-    info.revision_level().to_bytes(),
-    b"\x05\x06\x07\x08",
-  )
+  assert_eq(info.revision_level().to_bytes(), b"\x05\x06\x07\x08")
 }
 
 ///|
@@ -161,15 +158,15 @@ test "MIDINetworkHost and MIDINetworkConnection" {
   assert_eq(host.address(), "192.0.2.10")
   assert_eq(host.port(), 5004UL)
   let same = @CoreMIDI.MIDINetworkHost::host_with_name_address(
-      ns("Other name"),
-      ns("192.0.2.10"),
-      port=5004UL,
-    )
+    ns("Other name"),
+    ns("192.0.2.10"),
+    port=5004UL,
+  )
   let different = @CoreMIDI.MIDINetworkHost::host_with_name_address(
-      ns("Studio"),
-      ns("192.0.2.11"),
-      port=5004UL,
-    )
+    ns("Studio"),
+    ns("192.0.2.11"),
+    port=5004UL,
+  )
   assert_true(host.has_same_address_as(need(same, "same")))
   assert_false(host.has_same_address_as(need(different, "different")))
   let conn = @CoreMIDI.MIDINetworkConnection::connection_with_host(host)
@@ -179,7 +176,10 @@ test "MIDINetworkHost and MIDINetworkConnection" {
 ///|
 test "CoreMIDI string constants" {
   assert_eq(
-    need(@CoreMIDI.midi_network_bonjour_service_type(), "MIDINetworkBonjourServiceType"),
+    need(
+      @CoreMIDI.midi_network_bonjour_service_type(),
+      "MIDINetworkBonjourServiceType",
+    ),
     "_apple-midi._udp",
   )
   match @CoreMIDI.k_midi_property_name() {

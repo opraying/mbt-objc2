@@ -39,7 +39,10 @@ test "EAGL constants" {
     "EAGLColorFormat8888",
   )
   assert_eq(
-    need(@OpenGLES.k_eagl_drawable_property_color_format(), "kEAGLDrawablePropertyColorFormat"),
+    need(
+      @OpenGLES.k_eagl_drawable_property_color_format(),
+      "kEAGLDrawablePropertyColorFormat",
+    ),
     "EAGLDrawablePropertyColorFormat",
   )
 }
@@ -75,8 +78,7 @@ test "EAGLContext ES2 / ES3 create, sharegroup, labels, current context" {
   // A second context in the same sharegroup.
   let ctx_b = need(
     @OpenGLES.EAGLContext::alloc().init_with_api_sharegroup(
-      @OpenGLES.kEAGLRenderingAPIOpenGLES2,
-      group,
+      @OpenGLES.kEAGLRenderingAPIOpenGLES2, group,
     ),
     "EAGLContext ES2 shared",
   )
@@ -94,9 +96,7 @@ test "EAGLContext ES2 / ES3 create, sharegroup, labels, current context" {
   assert_true(ctx3.sharegroup() != group)
 
   // An invalid API value is refused (nil).
-  assert_true(
-    @OpenGLES.EAGLContext::alloc().init_with_api(99UL) is None,
-  )
+  assert_true(@OpenGLES.EAGLContext::alloc().init_with_api(99UL) is None)
 
   assert_true(@OpenGLES.EAGLContext::set_current_context(Some(ctx)))
   assert_true(need(@OpenGLES.EAGLContext::current_context(), "current") == ctx)

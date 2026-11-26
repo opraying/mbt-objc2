@@ -26,17 +26,17 @@ extern "C" fn objc2_dispatch_source_timer_create_ffi(
 ///|
 #borrow(queue)
 extern "C" fn objc2_dispatch_source_vnode_create_ffi(
-  fd : Int,
+  fd : Int32,
   mask : UInt64,
   queue : @Objc2Runtime.Object,
 ) -> @Objc2Runtime.NullableObject = "objc2_dispatch_source_vnode_create"
 
 ///|
 #borrow(path)
-extern "C" fn objc2_dispatch_open_evtonly_ffi(path : Bytes) -> Int = "objc2_dispatch_open_evtonly"
+extern "C" fn objc2_dispatch_open_evtonly_ffi(path : Bytes) -> Int32 = "objc2_dispatch_open_evtonly"
 
 ///|
-extern "C" fn objc2_dispatch_close_fd_ffi(fd : Int) -> Unit = "objc2_dispatch_close_fd"
+extern "C" fn objc2_dispatch_close_fd_ffi(fd : Int32) -> Unit = "objc2_dispatch_close_fd"
 
 ///|
 #borrow(source, block)
@@ -50,26 +50,32 @@ extern "C" fn objc2_dispatch_source_set_event_handler_ffi(
 extern "C" fn objc2_dispatch_source_set_cancel_handler_ffi(
   source : @Objc2Runtime.Object,
   block : @Objc2Runtime.Block,
-  fd : Int,
+  fd : Int32,
 ) -> Unit = "objc2_dispatch_source_set_cancel_handler"
 
 ///|
 #borrow(source)
-extern "C" fn objc2_dispatch_source_resume_ffi(source : @Objc2Runtime.Object) -> Unit = "objc2_dispatch_source_resume"
+extern "C" fn objc2_dispatch_source_resume_ffi(
+  source : @Objc2Runtime.Object,
+) -> Unit = "objc2_dispatch_source_resume"
 
 ///|
 #borrow(source)
-extern "C" fn objc2_dispatch_source_suspend_ffi(source : @Objc2Runtime.Object) -> Unit = "objc2_dispatch_source_suspend"
+extern "C" fn objc2_dispatch_source_suspend_ffi(
+  source : @Objc2Runtime.Object,
+) -> Unit = "objc2_dispatch_source_suspend"
 
 ///|
 #borrow(source)
-extern "C" fn objc2_dispatch_source_cancel_ffi(source : @Objc2Runtime.Object) -> Unit = "objc2_dispatch_source_cancel"
+extern "C" fn objc2_dispatch_source_cancel_ffi(
+  source : @Objc2Runtime.Object,
+) -> Unit = "objc2_dispatch_source_cancel"
 
 ///|
 #borrow(source)
 extern "C" fn objc2_dispatch_source_testcancel_ffi(
   source : @Objc2Runtime.Object,
-) -> Int = "objc2_dispatch_source_testcancel"
+) -> Int32 = "objc2_dispatch_source_testcancel"
 
 ///|
 #borrow(source)
@@ -113,21 +119,18 @@ pub const DISPATCH_VNODE_FUNLOCK : UInt64 = 0x100UL
 /// Grand Central Dispatch source (`dispatch_source_t`). See the file header.
 pub struct DispatchSource {
   priv obj : @Objc2Runtime.Object
-  priv fd : Int
+  priv fd : Int32
   priv activated : Ref[Bool]
-  priv suspends : Ref[Int]
+  priv suspends : Ref[Int32]
   priv cancelled : Ref[Bool]
 }
 
 ///|
-fn DispatchSource::wrap(obj : @Objc2Runtime.Object, fd : Int) -> DispatchSource {
-  {
-    obj,
-    fd,
-    activated: Ref(false),
-    suspends: Ref(0),
-    cancelled: Ref(false),
-  }
+fn DispatchSource::wrap(
+  obj : @Objc2Runtime.Object,
+  fd : Int32,
+) -> DispatchSource {
+  { obj, fd, activated: Ref(false), suspends: Ref(0), cancelled: Ref(false), }
 }
 
 ///|
@@ -136,17 +139,17 @@ fn DispatchSource::wrap(obj : @Objc2Runtime.Object, fd : Int) -> DispatchSource 
 /// e.g. a timer source) wraps a source its creator already activated: the
 /// suspend / cancel bookkeeping starts from "active, not suspended", and no
 /// file descriptor is owned.
-pub impl @Objc2Runtime.ObjCObject for DispatchSource with as_object(self) {
+pub impl @Objc2Runtime.ObjCObject for DispatchSource with fn as_object(self) {
   self.obj
 }
 
 ///|
-pub impl @Objc2Runtime.ObjCObject for DispatchSource with from_object(obj) {
-  { ..DispatchSource::wrap(obj, -1), activated: Ref(true) }
+pub impl @Objc2Runtime.ObjCObject for DispatchSource with fn from_object(obj) {
+  { ..DispatchSource::wrap(obj, -1), activated: Ref(true), }
 }
 
 ///|
-pub impl @Objc2Runtime.ObjCObject for DispatchSource with static_class() {
+pub impl @Objc2Runtime.ObjCObject for DispatchSource with fn static_class() {
   @Objc2Runtime.adopt_class(@Objc2Runtime.class_get(b"OS_dispatch_source"))
 }
 
@@ -159,20 +162,20 @@ pub extend DispatchSource with @Objc2Runtime.ObjCObject::{
 }
 
 ///|
-pub impl Eq for DispatchSource with equal(self, other) {
+pub impl Eq for DispatchSource with fn equal(self, other) {
   @Objc2Runtime.object_is_equal(self.obj, other.obj)
 }
 
 ///|
-pub extend DispatchSource with Eq::{ equal, not_equal }
+pub extend DispatchSource with Eq::{equal, not_equal}
 
 ///|
-pub impl Hash for DispatchSource with hash_combine(self, hasher) {
+pub impl Hash for DispatchSource with fn hash_combine(self, hasher) {
   hasher.combine_int(@Objc2Runtime.object_hash(self.obj))
 }
 
 ///|
-pub extend DispatchSource with Hash::{ hash_combine, hash }
+pub extend DispatchSource with Hash::{hash_combine, hash}
 
 ///|
 /// Adopt a `dispatch_source_t` some other API returned (see `from_object`);
@@ -184,12 +187,12 @@ pub fn DispatchSource::adopt(
 }
 
 ///|
-pub impl Show for DispatchSource with output(self, logger) {
+pub impl Show for DispatchSource with fn output(self, logger) {
   logger.write_string(@Objc2Runtime.object_description_string(self.obj))
 }
 
 ///|
-pub extend DispatchSource with Show::{ output, to_string }
+pub extend DispatchSource with Show::{output, to_string}
 
 ///|
 /// A repeating GCD timer on `queue` (`DISPATCH_SOURCE_TYPE_TIMER`). The first
@@ -202,7 +205,11 @@ pub fn DispatchSource::timer(
   leeway_ms : Int64,
   handler : () -> Unit,
 ) -> DispatchSource {
-  let interval_ns = if interval_ms <= 0L { 1L } else { interval_ms * 1_000_000L }
+  let interval_ns = if interval_ms <= 0L {
+    1L
+  } else {
+    interval_ms * 1_000_000L
+  }
   let leeway_ns = if leeway_ms <= 0L { 0L } else { leeway_ms * 1_000_000L }
   let raw = objc2_dispatch_source_timer_create_ffi(
     queue.as_object(),
@@ -224,7 +231,7 @@ pub fn DispatchSource::timer(
 /// `handler` receives the bits that fired (`dispatch_source_get_data`).
 /// The source starts inactive: call `resume_()`.
 pub fn DispatchSource::vnode(
-  fd : Int,
+  fd : Int32,
   mask : UInt64,
   queue : DispatchQueue,
   handler : (UInt64) -> Unit,

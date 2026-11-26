@@ -229,7 +229,7 @@ pub fn sdk_dev_frameworks_dir(sdk_root : String) -> String? {
 extern "C" fn objc2_framework_headers(
   sdk_root : String,
   framework : String,
-  catalyst : Int,
+  catalyst : Int32,
 ) -> String = "objc2_framework_headers"
 
 ///|
@@ -243,7 +243,11 @@ pub fn sdk_framework_headers(
   let raw = objc2_framework_headers(
     sdk_root,
     framework,
-    if catalyst { 1 } else { 0 },
+    if catalyst {
+      1
+    } else {
+      0
+    },
   )
   let out : Array[String] = []
   for line in raw.split("\n") {
@@ -262,11 +266,15 @@ pub fn sdk_framework_link_kind(
   sdk_root : String,
   framework : String,
   catalyst : Bool,
-) -> Int {
+) -> Int32 {
   objc2_sdk_framework_link_kind(
     sdk_root,
     framework,
-    if catalyst { 1 } else { 0 },
+    if catalyst {
+      1
+    } else {
+      0
+    },
   )
 }
 
@@ -280,12 +288,15 @@ pub fn read_pkg_handwritten_mbt(dir : String) -> String {
 #borrow(path)
 extern "C" fn objc2_read_utf8_file(path : String) -> String = "objc2_read_utf8_file"
 
+///|
 #borrow(path)
 extern "C" fn objc2_file_exists_nonempty(path : String) -> Int32 = "objc2_file_exists_nonempty"
 
+///|
 #borrow(path)
 extern "C" fn objc2_file_fnv1a(path : String) -> String = "objc2_file_fnv1a"
 
+///|
 #borrow(path)
 extern "C" fn objc2_file_size(path : String) -> Int64 = "objc2_file_size"
 
@@ -296,10 +307,7 @@ pub fn file_exists_nonempty(path : String) -> Bool {
 
 ///|
 #borrow(path, contents)
-extern "C" fn objc2_write_utf8_file(
-  path : String,
-  contents : String,
-) -> Int32 = "objc2_write_utf8_file"
+extern "C" fn objc2_write_utf8_file(path : String, contents : String) -> Int32 = "objc2_write_utf8_file"
 
 ///|
 /// Read a UTF-8 file from the module root (translator tests' cwd).
@@ -314,7 +322,10 @@ pub fn read_utf8_file(path : String) -> Result[String, String] {
 
 ///|
 /// Write a UTF-8 file (overwrite) from the module root.
-pub fn write_utf8_file(path : String, contents : String) -> Result[Unit, String] {
+pub fn write_utf8_file(
+  path : String,
+  contents : String,
+) -> Result[Unit, String] {
   if objc2_write_utf8_file(path, contents) != 0 {
     Err("cannot write \{path}")
   } else {
@@ -363,12 +374,7 @@ pub fn parse_header_with_target(
     source
   }
   let cache_path = ir_cache_path(
-    filename,
-    key_source,
-    sdk_root,
-    target_triple,
-    catalyst,
-    flags,
+    filename, key_source, sdk_root, target_triple, catalyst, flags,
   )
   let t0 = @env.now()
   match ir_cache_load_hir(cache_path) {
@@ -386,7 +392,9 @@ pub fn parse_header_with_target(
     }
     None => ()
   }
-  let json = if sdk_root.is_empty() && target_triple.is_empty() && !catalyst &&
+  let json = if sdk_root.is_empty() &&
+    target_triple.is_empty() &&
+    !catalyst &&
     flags.is_empty() {
     objc2_clang_ir_json(filename, source)
   } else {
@@ -395,7 +403,11 @@ pub fn parse_header_with_target(
       source,
       sdk_root,
       target_triple,
-      if catalyst { 1 } else { 0 },
+      if catalyst {
+        1
+      } else {
+        0
+      },
       flags,
     )
   }
@@ -500,7 +512,7 @@ fn classes_from_object(obj : Map[String, Json]) -> Result[HeaderIr, String] {
             Err(e) => return Err(e)
             Ok(cs) => cs
           }
-          Ok({ classes, functions, constants, docs: docs_from_object(obj) })
+          Ok({ classes, functions, constants, docs: docs_from_object(obj), })
         }
       }
   }
@@ -603,7 +615,7 @@ fn const_from_json(json : Json) -> Result[ConstIr, String] {
         Some(String(s)) => s
         Some(_) => return Err("bad const text")
       }
-      Ok({ name, value, framework, encode, group, options, text })
+      Ok({ name, value, framework, encode, group, options, text, })
     }
   }
 }
@@ -772,7 +784,7 @@ fn arg_from_json(json : Json) -> Result[ArgIr, String] {
         Ok(j) =>
           match type_from_json(j) {
             Err(e) => Err(e)
-            Ok(ty) => Ok({ name, ty: arg_type(ty) })
+            Ok(ty) => Ok({ name, ty: arg_type(ty), })
           }
       }
     }
@@ -797,7 +809,7 @@ fn type_from_json(json : Json) -> Result[TypeIr, String] {
         Some(String(s)) => Some(s)
         Some(_) => return Err("bad nullability")
       }
-      Ok({ spelling, encode: char_int_encode(spelling, encode), nullability })
+      Ok({ spelling, encode: char_int_encode(spelling, encode), nullability, })
     }
   }
 }
@@ -816,7 +828,7 @@ fn arg_type(t : TypeIr) -> TypeIr {
   if k == "@" || k.has_prefix("^") || k == "*" || k == ":" {
     t
   } else {
-    { ..t, nullability: None }
+    { ..t, nullability: None, }
   }
 }
 

@@ -6,7 +6,7 @@
 /// and `NSWindow` titlebar / safe-area helpers.
 
 ///|
-let passthrough_view_decl : Ref[@Objc2Runtime.ClassDecl?] = { val: None }
+let passthrough_view_decl : Ref[@Objc2Runtime.ClassDecl?] = { val: None, }
 
 ///|
 fn get_passthrough_view_decl() -> @Objc2Runtime.ClassDecl {
@@ -38,7 +38,9 @@ pub fn NSView::new_passthrough(frame : @CoreFoundation.CGRect) -> NSView {
 }
 
 ///|
-let passthrough_visual_effect_decl : Ref[@Objc2Runtime.ClassDecl?] = { val: None }
+let passthrough_visual_effect_decl : Ref[@Objc2Runtime.ClassDecl?] = {
+  val: None,
+}
 
 ///|
 fn get_passthrough_visual_effect_decl() -> @Objc2Runtime.ClassDecl {
@@ -61,19 +63,17 @@ fn get_passthrough_visual_effect_decl() -> @Objc2Runtime.ClassDecl {
 /// transparent via `passthrough_hit_test`).
 pub fn make_visual_effect_view(
   frame : @CoreFoundation.CGRect,
-  material? : NSVisualEffectMaterial = NSVisualEffectMaterial::popover(),
-  blending_mode? : NSVisualEffectBlendingMode = NSVisualEffectBlendingMode::within_window(),
-  state? : NSVisualEffectState = NSVisualEffectState::active(),
-  passthrough_hit_test? : Bool = false,
+  material~ : NSVisualEffectMaterial = NSVisualEffectMaterial::popover(),
+  blending_mode~ : NSVisualEffectBlendingMode = NSVisualEffectBlendingMode::within_window(),
+  state~ : NSVisualEffectState = NSVisualEffectState::active(),
+  passthrough_hit_test~ : Bool = false,
 ) -> NSView {
   let vev = if passthrough_hit_test {
     let decl = get_passthrough_visual_effect_decl()
     match
       decl.instance_with(fn(o) {
         Some(
-          NSVisualEffectView::from_object(o)
-          .init_with_frame(frame)
-          .as_object(),
+          NSVisualEffectView::from_object(o).init_with_frame(frame).as_object(),
         )
       }) {
       Some(obj) => NSVisualEffectView::from_object(obj)
@@ -98,10 +98,10 @@ pub fn make_visual_effect_view(
 /// hit-testing returns `None`.
 pub fn make_glass_or_visual_effect_view(
   frame : @CoreFoundation.CGRect,
-  clear_glass? : Bool = false,
-  corner_radius? : Double = 0.0,
-  fallback_material? : NSVisualEffectMaterial = NSVisualEffectMaterial::popover(),
-  passthrough_hit_test? : Bool = false,
+  clear_glass~ : Bool = false,
+  corner_radius~ : Double = 0.0,
+  fallback_material~ : NSVisualEffectMaterial = NSVisualEffectMaterial::popover(),
+  passthrough_hit_test~ : Bool = false,
 ) -> (NSView, Bool) {
   if NSGlassEffectView::alloc_available() &&
     NSGlassEffectView::init_with_frame_available() &&
@@ -112,31 +112,29 @@ pub fn make_glass_or_visual_effect_view(
       frame.size.width,
       frame.size.height,
     )
-    let glass_opt : NSGlassEffectView? = try
-      Some(
-        {
-          let g = NSGlassEffectView::alloc()
-          let g = g.init_with_frame(
-            if passthrough_hit_test {
-              local_rect
-            } else {
-              frame
-            },
-          )
-          let style = if clear_glass {
-            NSGlassEffectViewStyle::clear()
+    let glass_opt : NSGlassEffectView? = Some(
+      {
+        let g = NSGlassEffectView::alloc()
+        let g = g.init_with_frame(
+          if passthrough_hit_test {
+            local_rect
           } else {
-            NSGlassEffectViewStyle::regular()
-          }
-          g.set_style(style)
-          if corner_radius > 0.0 &&
-            NSGlassEffectView::set_corner_radius_available() {
-            g.set_corner_radius(corner_radius)
-          }
-          g
-        },
-      )
-    catch {
+            frame
+          },
+        )
+        let style = if clear_glass {
+          NSGlassEffectViewStyle::clear()
+        } else {
+          NSGlassEffectViewStyle::regular()
+        }
+        g.set_style(style)
+        if corner_radius > 0.0 &&
+          NSGlassEffectView::set_corner_radius_available() {
+          g.set_corner_radius(corner_radius)
+        }
+        g
+      },
+    ) catch {
       _ => None
     }
     match glass_opt {
@@ -174,7 +172,7 @@ pub fn make_glass_or_visual_effect_view(
 pub fn NSWindow::set_titlebar_style(
   self : NSWindow,
   transparent~ : Bool,
-  hide_title? : Bool = true,
+  hide_title~ : Bool = true,
 ) -> Unit {
   let full_size = NSWindowStyleMask::full_size_content_view()
   let mask = self.style_mask()
@@ -222,10 +220,18 @@ pub fn NSWindow::effective_safe_area_insets(
         let s_bottom = s.bottom - (wf.min_y() - sf.min_y())
         let s_left = s.left - (wf.min_x() - sf.min_x())
         let s_right = s.right - (sf.max_x() - wf.max_x())
-        if s_top > top { top = s_top }
-        if s_bottom > bottom { bottom = s_bottom }
-        if s_left > left { left = s_left }
-        if s_right > right { right = s_right }
+        if s_top > top {
+          top = s_top
+        }
+        if s_bottom > bottom {
+          bottom = s_bottom
+        }
+        if s_left > left {
+          left = s_left
+        }
+        if s_right > right {
+          right = s_right
+        }
       }
       None => ()
     }

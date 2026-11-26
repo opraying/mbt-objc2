@@ -10,7 +10,7 @@ extern "C" fn objc2_sec_ed25519_verify(
   public_key : Bytes,
   message : Bytes,
   signature : Bytes,
-) -> Int = "objc2_sec_ed25519_verify"
+) -> Int32 = "objc2_sec_ed25519_verify"
 
 ///|
 /// Verify an RFC 8032 Ed25519 `signature` (64 bytes) over `message` against

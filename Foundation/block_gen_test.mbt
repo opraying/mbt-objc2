@@ -6,8 +6,8 @@
 ///|
 test "generated Block: NSIndexSet enumerate_indexes (NSUInteger, BOOL *stop)" {
   let set = @Foundation.NSIndexSet::index_set_with_indexes_in_range(
-      @Foundation.NSRange::new(3UL, 5UL),
-    )
+    @Foundation.NSRange::new(3UL, 5UL),
+  )
   let seen : Array[UInt64] = []
   set.enumerate_indexes_using_block(fn(i) {
     seen.push(i)
@@ -23,7 +23,9 @@ test "generated Block: NSIndexSet enumerate_ranges (NSRange by value, BOOL *stop
   set.add_indexes_in_range(@Foundation.NSRange::new(10UL, 3UL))
   set.add_indexes_in_range(@Foundation.NSRange::new(20UL, 1UL))
   let seen : Array[(UInt64, UInt64)] = []
-  set.as_nsindexset().enumerate_ranges_using_block(fn(r) {
+  set
+  .as_nsindexset()
+  .enumerate_ranges_using_block(fn(r) {
     seen.push((r.location, r.length))
     seen.length() == 2
   })
@@ -62,12 +64,11 @@ test "generated Block: NSString enumerate_lines (id, BOOL *stop)" {
 ///|
 test "generated Block: NSPredicate predicate_with_block (BOOL return)" {
   let p = @Foundation.NSPredicate::predicate_with_block(fn(obj, _bindings) {
-      match obj {
-        Some(o) =>
-          @Foundation.NSNumber::from_object(o).long_long_value() > 10L
-        None => false
-      }
-    })
+    match obj {
+      Some(o) => @Foundation.NSNumber::from_object(o).long_long_value() > 10L
+      None => false
+    }
+  })
   assert_true(p.evaluate_with_object(Some(port_i32(42).as_nsobject())))
   assert_false(p.evaluate_with_object(Some(port_i32(7).as_nsobject())))
 }
@@ -75,23 +76,27 @@ test "generated Block: NSPredicate predicate_with_block (BOOL return)" {
 ///|
 test "generated Block: NSExpression expression_for_block (id return)" {
   let arg = @Foundation.NSExpression::expression_for_constant_value(
-      obj=port_i32(5).as_nsobject(),
-    )
+    obj=port_i32(5).as_nsobject(),
+  )
   let e = @Foundation.NSExpression::expression_for_block(
-      fn(_obj, exprs, _ctx) {
-        // Arguments arrive evaluated: [5] → 5 * 7.
-        let n = @Foundation.NSNumber::from_object(
-          need(exprs.first_object(), "first").as_object(),
-        )
-        Some(
-          @Foundation.NSNumber::number_with_long_long(n.long_long_value() * 7L).as_object(),
-        )
-      },
-      arguments=@Foundation.NSArrayOf::from_array([arg]),
-    )
+    fn(_obj, exprs, _ctx) {
+      // Arguments arrive evaluated: [5] → 5 * 7.
+      let n = @Foundation.NSNumber::from_object(
+        need(exprs.first_object(), "first").as_object(),
+      )
+      Some(
+        @Foundation.NSNumber::number_with_long_long(n.long_long_value() * 7L).as_object(),
+      )
+    },
+    arguments=@Foundation.NSArrayOf::from_array([arg]),
+  )
   let v = need(e.expression_value_with_object(), "value")
-  assert_eq(@Foundation.NSNumber::from_object(v.as_object()).long_long_value(), 35L)
+  assert_eq(
+    @Foundation.NSNumber::from_object(v.as_object()).long_long_value(),
+    35L,
+  )
 }
+
 ///|
 test "generated Block: NSArray index_of_object_passing_test (BOOL return + stop)" {
   let arr = port_sample_number_array(6)
@@ -118,7 +123,10 @@ test "generated main-queue Block: NSItemProvider in-place load completion runs o
   let path = port_ns("/tmp/objc2-blk-main-test.txt")
   port_ns("hello").write_to_file_atomically_encoding(path, true, 4UL) // UTF-8
   let url = @Foundation.NSURL::file_url_with_path(path)
-  let provider = need(@Foundation.NSItemProvider::new_with_contents_of_url(url), "provider")
+  let provider = need(
+    @Foundation.NSItemProvider::new_with_contents_of_url(url),
+    "provider",
+  )
   let uti = port_ns("public.plain-text")
   // The provider calls back on a background queue: an inline runtime Block
   // (`(id, BOOL)` prefix of the `(NSURL *, BOOL, NSError *)` handler) sees it.
@@ -146,17 +154,21 @@ test "generated main-queue Block: NSItemProvider in-place load completion runs o
   let done = Ref(false)
   let on_main = Ref(false)
   let got_url = Ref("")
-  let _ = provider.load_in_place_file_representation_for_type_identifier(
-    uti,
-    fn(u, _in_place, err) {
-      on_main.val = @Objc2Runtime.is_main_thread()
-      got_url.val = match u {
-        Some(x) => port_str_of(x.path().map(fn(p) { @Foundation.NSString::of(p).as_nsobject() }))
-        None => "nil: " + err.map(fn(e) { e.to_string() }).unwrap_or("")
-      }
-      done.val = true
-    },
-  )
+  let _ = provider.load_in_place_file_representation_for_type_identifier(uti, fn(
+    u,
+    _in_place,
+    err,
+  ) {
+    on_main.val = @Objc2Runtime.is_main_thread()
+    got_url.val = match u {
+      Some(x) =>
+        port_str_of(
+          x.path().map(fn(p) { @Foundation.NSString::of(p).as_nsobject() }),
+        )
+      None => "nil: " + err.map(fn(e) { e.to_string() }).unwrap_or("")
+    }
+    done.val = true
+  })
   spins = 0
   while !done.val && spins < 1000 {
     @Objc2Runtime.pump_main_run_loop_ms(5)

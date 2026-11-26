@@ -21,12 +21,18 @@ test "CoreFoundation sdk-stubs parse CFRetain/CFRelease/CFString" {
   inspect(ir.functions.length(), content="6")
   inspect(ir.function("CFRetain").unwrap().name, content="CFRetain")
   inspect(ir.function("CFRelease").unwrap().name, content="CFRelease")
-  inspect(ir.function("CFStringGetLength").unwrap().name, content="CFStringGetLength")
+  inspect(
+    ir.function("CFStringGetLength").unwrap().name,
+    content="CFStringGetLength",
+  )
   inspect(
     ir.function("CFStringCreateWithCString").unwrap().name,
     content="CFStringCreateWithCString",
   )
-  inspect(ir.function("CFNotAllowlisted").unwrap().name, content="CFNotAllowlisted")
+  inspect(
+    ir.function("CFNotAllowlisted").unwrap().name,
+    content="CFNotAllowlisted",
+  )
 }
 
 ///|
@@ -58,7 +64,10 @@ test "CoreFoundation skiplist default emits stub symbols" {
   let ir = cf_ir()
   let applied = cf_cfg().apply(ir)
   inspect(applied.functions.length(), content="6")
-  inspect(applied.function("CFNotAllowlisted").unwrap().name, content="CFNotAllowlisted")
+  inspect(
+    applied.function("CFNotAllowlisted").unwrap().name,
+    content="CFNotAllowlisted",
+  )
   let out = cf_out()
   inspect(out.c.contains("objc2_CFRetain"), content="false")
   inspect(out.c.contains("objc2_CFRelease"), content="false")
@@ -67,7 +76,10 @@ test "CoreFoundation skiplist default emits stub symbols" {
   inspect(out.c.contains("objc_msgSend"), content="false")
   inspect(out.c.contains("objc2_msg_send"), content="false")
   inspect(out.mbt.contains("extern \"C\" fn cf_retain"), content="true")
-  inspect(out.mbt.contains("extern \"C\" fn cf_string_get_length"), content="true")
+  inspect(
+    out.mbt.contains("extern \"C\" fn cf_string_get_length"),
+    content="true",
+  )
   inspect(out.mbt.contains("= \"CFRetain\""), content="true")
   inspect(out.mbt.contains("= \"CFRelease\""), content="true")
   inspect(out.mbt.contains("cf_retain"), content="true")
@@ -89,8 +101,7 @@ test "CoreFoundation generated C/.mbt/native-stub goldens" {
   match sdk_root() {
     None => inspect(true, content="true")
     Some(_) => {
-      let golden_mbt = read_utf8_file("CoreFoundation/cf.generated.mbt")
-        .unwrap()
+      let golden_mbt = read_utf8_file("CoreFoundation/cf.generated.mbt").unwrap()
       inspect(golden_mbt.contains("cf_retain("), content="true")
       inspect(golden_mbt.contains("cf_string_get_length("), content="true")
     }

@@ -119,18 +119,24 @@ test "VNDetectBarcodesRequest symbologies and VNGenerateImageFeaturePrintRequest
   assert_true(supported.len() > 0)
 
   let qr = need(@Vision.vn_barcode_symbology_qr(), "VNBarcodeSymbologyQR")
-  barcode_req.set_symbologies(@Foundation.NSArrayOf::from_array([@Foundation.NSString::of(qr)]))
+  barcode_req.set_symbologies(
+    @Foundation.NSArrayOf::from_array([@Foundation.NSString::of(qr)]),
+  )
   let active = barcode_req.symbologies()
   assert_eq(active.len(), 1)
   let first_sym : @Foundation.NSString = need(active.get_as(0), "QR symbology")
   assert_eq(first_sym.to_string(), qr)
 
   if @Objc2Runtime.target_os() is WatchOS {
-    println("skip: VNGenerateImageFeaturePrintRequest has no revisions on watchOS")
+    println(
+      "skip: VNGenerateImageFeaturePrintRequest has no revisions on watchOS",
+    )
     return
   }
   let fp_req = @Vision.VNGenerateImageFeaturePrintRequest::new()
-  fp_req.set_image_crop_and_scale_option(@Vision.VNImageCropAndScaleOptionScaleFit)
+  fp_req.set_image_crop_and_scale_option(
+    @Vision.VNImageCropAndScaleOptionScaleFit,
+  )
   assert_eq(
     fp_req.image_crop_and_scale_option(),
     @Vision.VNImageCropAndScaleOptionScaleFit,
@@ -161,7 +167,10 @@ test "VNImageRequestHandler perform_async runs 4 concurrent vision pipelines and
         req.set_maximum_observations(4UL)
         req.as_vnrequest().set_uses_cpu_only(true)
         handler.perform_async([req.as_vnrequest()])
-        let results = need(req.results(), "VNDetectRectanglesRequest async results")
+        let results = need(
+          req.results(),
+          "VNDetectRectanglesRequest async results",
+        )
         assert_true(results.len() >= 1)
         let obs : @Vision.VNRectangleObservation = need(
           results.get_as(0),

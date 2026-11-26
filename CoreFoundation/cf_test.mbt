@@ -167,7 +167,11 @@ test "CFNumber i64 and CFBoolean" {
   assert_true(n == m)
   assert_false(n == p)
   assert_true(
-    @CoreFoundation.cf_number_compare(n.raw(), p.raw(), @Objc2Runtime.Ptr::null()).0 <
+    @CoreFoundation.cf_number_compare(
+      n.raw(),
+      p.raw(),
+      @Objc2Runtime.Ptr::null(),
+    ).0 <
     0L,
   )
   let t = @CoreFoundation.cf_boolean(true)
@@ -337,7 +341,10 @@ test "CFRetained CFURL string and path roundtrip" {
     @CoreFoundation.cf_url_from_string("https://example.com/foo/bar"),
     "web_url",
   )
-  assert_eq(@CoreFoundation.cf_url_string(web.raw()), "https://example.com/foo/bar")
+  assert_eq(
+    @CoreFoundation.cf_url_string(web.raw()),
+    "https://example.com/foo/bar",
+  )
   assert_eq(@CoreFoundation.cf_url_path_str(web.raw()), Some("/foo/bar"))
   let file = need(
     @CoreFoundation.cf_url_from_path_str("/tmp/objc2-cf-url.txt"),

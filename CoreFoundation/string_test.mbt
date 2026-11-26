@@ -18,13 +18,14 @@ test "string: cstr_conversion" {
       b"abc\xf8xyz\x00",
       @CoreFoundation.kCFStringEncodingISOLatin1,
     ),
-    "latin1")
+    "latin1",
+  )
   assert_eq(port_to_string(s.raw()), "abc\u{f8}xyz")
 }
 
 ///|
 test "string: byte_conversion" {
-  let table : Array[(Bytes, UInt, String)] = [
+  let table : Array[(Bytes, UInt32, String)] = [
     (b"\xf8", @CoreFoundation.kCFStringEncodingISOLatin1, "\u{f8}"),
     (b"\x26\x65", @CoreFoundation.kCFStringEncodingUTF16BE, "\u{2665}"),
     (b"\x65\x26", @CoreFoundation.kCFStringEncodingUTF16LE, "\u{2665}"),
@@ -41,7 +42,8 @@ test "string: byte_conversion" {
         encoding,
         false,
       ),
-      expected)
+      expected,
+    )
     assert_eq(port_to_string(s.raw()), expected)
     s.release()
   }
@@ -57,7 +59,8 @@ test "string: from_incomplete" {
       @CoreFoundation.kCFStringEncodingUTF16BE,
       false,
     ),
-    "incomplete")
+    "incomplete",
+  )
   // macOS CF substitutes U+FFFD for the dangling high surrogate; the
   // iOS Simulator CF keeps the lone surrogate (0xD83D). Either way one unit.
   let got = port_to_string(s.raw())

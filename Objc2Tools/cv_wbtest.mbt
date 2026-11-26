@@ -17,7 +17,10 @@ fn cv_out() -> Emitted {
 test "CoreVideo sdk-stubs parse CVMetalTextureCacheCreate/import plane" {
   let ir = cv_ir()
   inspect(ir.classes.length(), content="0")
-  inspect(ir.functions.filter(fn(f) { !f.name.has_prefix("@") }).length(), content="3")
+  inspect(
+    ir.functions.filter(fn(f) { !f.name.has_prefix("@") }).length(),
+    content="3",
+  )
   inspect(
     ir.function("CVMetalTextureCacheCreate").unwrap().name,
     content="CVMetalTextureCacheCreate",
@@ -26,7 +29,10 @@ test "CoreVideo sdk-stubs parse CVMetalTextureCacheCreate/import plane" {
     ir.function("CVMetalTextureCacheCreateTextureFromImage").unwrap().name,
     content="CVMetalTextureCacheCreateTextureFromImage",
   )
-  inspect(ir.function("CVNotAllowlisted").unwrap().name, content="CVNotAllowlisted")
+  inspect(
+    ir.function("CVNotAllowlisted").unwrap().name,
+    content="CVNotAllowlisted",
+  )
 }
 
 ///|
@@ -48,7 +54,8 @@ test "CoreVideo IR encodings for allowlist types" {
   inspect(create.args[3].name, content="textureAttributes")
   inspect(create.args[4].name, content="cacheOut")
   inspect(create.args[4].ty.encode, content="r^^{__CVMetalTextureCache}")
-  let import_plane = ir.function("CVMetalTextureCacheCreateTextureFromImage")
+  let import_plane = ir
+    .function("CVMetalTextureCacheCreateTextureFromImage")
     .unwrap()
   inspect(import_plane.args.length(), content="9")
   inspect(import_plane.args[1].name, content="textureCache")
@@ -72,7 +79,10 @@ test "CoreVideo skiplist default emits stub symbols" {
     applied.functions.filter(fn(f) { !f.name.has_prefix("@") }).length(),
     content="3",
   )
-  inspect(applied.function("CVNotAllowlisted").unwrap().name, content="CVNotAllowlisted")
+  inspect(
+    applied.function("CVNotAllowlisted").unwrap().name,
+    content="CVNotAllowlisted",
+  )
   let out = cv_out()
   inspect(out.mbt.contains("= \"CVNotAllowlisted\""), content="true")
   inspect(out.c.contains("objc2_CVMetalTextureCacheCreate"), content="true")
@@ -87,9 +97,7 @@ test "CoreVideo skiplist default emits stub symbols" {
     content="true",
   )
   inspect(
-    out.mbt.contains(
-      "fn cv_metal_texture_cache_create_texture_from_image(",
-    ),
+    out.mbt.contains("fn cv_metal_texture_cache_create_texture_from_image("),
     content="true",
   )
   inspect(out.mbt.contains("cache_out"), content="false")

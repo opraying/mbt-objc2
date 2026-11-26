@@ -3,40 +3,40 @@
 /// as an untyped enum, so the generated constant is skipped in
 /// `translation-config.toml`; upstream `src/lib.rs` defines it by hand as an
 /// `AudioObjectID`. `UInt` matches the `UInt32` object-ID arguments.
-pub let kAudioObjectSystemObject : UInt = 1U
+pub let kAudioObjectSystemObject : UInt32 = 1U
 
 ///|
 /// `kAudioObjectSystemObject`.
-pub const K_AUDIO_OBJECT_SYSTEM_OBJECT : UInt = 1U
+pub const K_AUDIO_OBJECT_SYSTEM_OBJECT : UInt32 = 1U
 
 ///|
 /// `kAudioHardwarePropertyDefaultOutputDevice` (`'dOut'`).
-pub const K_AUDIO_HARDWARE_PROPERTY_DEFAULT_OUTPUT_DEVICE : UInt = 1682929012U
+pub const K_AUDIO_HARDWARE_PROPERTY_DEFAULT_OUTPUT_DEVICE : UInt32 = 1682929012U
 
 ///|
 /// `kAudioHardwarePropertyDefaultInputDevice` (`'dIn '`).
-pub const K_AUDIO_HARDWARE_PROPERTY_DEFAULT_INPUT_DEVICE : UInt = 1682533920U
+pub const K_AUDIO_HARDWARE_PROPERTY_DEFAULT_INPUT_DEVICE : UInt32 = 1682533920U
 
 ///|
 /// `kAudioHardwarePropertyDevices` (`'dev#'`).
-pub const K_AUDIO_HARDWARE_PROPERTY_DEVICES : UInt = 1684370979U
+pub const K_AUDIO_HARDWARE_PROPERTY_DEVICES : UInt32 = 1684370979U
 
 ///|
 /// CoreAudio `AudioObjectPropertyAddress`.
 #derive(Eq, Debug, Default)
 pub(all) struct AudioObjectPropertyAddress {
-  selector : UInt
-  scope : UInt
-  element : UInt
+  selector : UInt32
+  scope : UInt32
+  element : UInt32
 }
 
 ///|
 pub fn AudioObjectPropertyAddress::new(
-  selector : UInt,
-  scope? : UInt = 1735159650U,
-  element? : UInt = 0U,
+  selector : UInt32,
+  scope~ : UInt32 = 1735159650U,
+  element~ : UInt32 = 0U,
 ) -> AudioObjectPropertyAddress {
-  { selector, scope, element }
+  { selector, scope, element, }
 }
 
 ///|
@@ -49,7 +49,7 @@ pub extend AudioObjectPropertyAddress with Default::{default}
 pub extend AudioObjectPropertyAddress with @debug.Debug::{to_repr}
 
 ///|
-pub impl Show for AudioObjectPropertyAddress with output(self, logger) {
+pub impl Show for AudioObjectPropertyAddress with fn output(self, logger) {
   logger.write_string("AudioObjectPropertyAddress { ")
   logger.write_string("selector: ")
   logger.write_string(self.selector.to_string())
@@ -84,10 +84,10 @@ extern "C" fn objc2_assume_ca_listener(
 ///|
 #borrow(box)
 extern "C" fn objc2_ca_add_property_listener(
-  object_id : UInt,
-  selector : UInt,
-  scope : UInt,
-  element : UInt,
+  object_id : UInt32,
+  selector : UInt32,
+  scope : UInt32,
+  element : UInt32,
   box : AudioListenerBox,
   invoke : FuncRef[(AudioListenerBox, @Objc2Runtime.Ptr, Int32) -> Unit],
 ) -> NullableObject = "objc2_ca_add_property_listener"
@@ -104,7 +104,7 @@ extern "C" fn objc2_ca_remove_property_listener(
 /// calls `AudioObjectRemovePropertyListener` and frees the closure box.
 /// Returns an inactive subscription on non-macOS platforms or if registration fails.
 pub fn on_audio_property_changed(
-  object_id : UInt,
+  object_id : UInt32,
   address : AudioObjectPropertyAddress,
   handler : (Array[AudioObjectPropertyAddress]) -> Unit,
 ) -> @Objc2Runtime.Subscription {

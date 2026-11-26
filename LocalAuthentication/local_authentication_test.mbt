@@ -33,7 +33,9 @@ test "LAContext localized properties, canEvaluatePolicy preflight, and invalidat
     !@Objc2Runtime.symbol_available(
       b"LATouchIDAuthenticationMaximumAllowableReuseDuration",
     ) {
-    println("skip: LATouchIDAuthenticationMaximumAllowableReuseDuration unavailable on this platform")
+    println(
+      "skip: LATouchIDAuthenticationMaximumAllowableReuseDuration unavailable on this platform",
+    )
   } else {
     assert_true(
       @LocalAuthentication.la_touch_id_authentication_maximum_allowable_reuse_duration() >
@@ -69,9 +71,14 @@ test "LAContext localized properties, canEvaluatePolicy preflight, and invalidat
     ] {
     ctx.can_evaluate_policy_error(policy) catch {
       // tvOS / watchOS lack these policies and answer NO without an error.
-      @Objc2Runtime.Failed(_) as e if @Objc2Runtime.target_os() is (TvOS | WatchOS) &&
+      @Objc2Runtime.Failed(_) as e if @Objc2Runtime.target_os()
+        is (TvOS | WatchOS) &&
         e.domain() == "__objc2.missingError" =>
-        println("skip: LAPolicy " + policy.to_string() + " preflight gives no error on this platform")
+        println(
+          "skip: LAPolicy " +
+          policy.to_string() +
+          " preflight gives no error on this platform",
+        )
       @Objc2Runtime.Failed(raw_err) => {
         let err = @Foundation.NSError::from_runtime(raw_err)
         assert_eq(err.domain_str(), "com.apple.LocalAuthentication")
@@ -89,7 +96,9 @@ test "LAContext localized properties, canEvaluatePolicy preflight, and invalidat
   ) catch {
     Failed(_) as err if @Objc2Runtime.target_os() is (TvOS | WatchOS) &&
       err.domain() == "__objc2.missingError" =>
-      println("skip: invalidated LAContext preflight gives no error on this platform")
+      println(
+        "skip: invalidated LAContext preflight gives no error on this platform",
+      )
     Failed(_) as err => {
       assert_eq(err.domain(), "com.apple.LocalAuthentication")
       assert_true(err.code() < 0L)
@@ -118,7 +127,8 @@ test "LAContext evaluate_policy_async on invalidated context completes via backg
       }
       e => fail("unexpected \{e}")
     } noraise {
-      _ => fail("expected Failed(LAErrorInvalidContext) on invalidated LAContext")
+      _ =>
+        fail("expected Failed(LAErrorInvalidContext) on invalidated LAContext")
     }
   })
 }

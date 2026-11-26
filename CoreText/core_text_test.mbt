@@ -23,10 +23,7 @@ test "CTFont Helvetica size and glyphs" {
 
 ///|
 test "CTTypesetter invalid indices" {
-  let attr = need(
-    @CoreFoundation.cf_attributed_string_from_str(b"foo"),
-    "attr",
-  )
+  let attr = need(@CoreFoundation.cf_attributed_string_from_str(b"foo"), "attr")
   assert_eq(@CoreFoundation.cf_attributed_string_get_length(attr.raw()), 3L)
   let ts = need(
     @CoreText.ct_typesetter_create_with_attributed_string(attr.raw()),
@@ -60,7 +57,10 @@ test "CTLine from attributed string" {
 
 ///|
 test "CFRetained ct_font_with_name, family_name_str, and CGRect bounding box" {
-  let font = need(@CoreText.ct_font_with_name("Helvetica", 18.0), "Helvetica 18")
+  let font = need(
+    @CoreText.ct_font_with_name("Helvetica", 18.0),
+    "Helvetica 18",
+  )
   assert_eq(@CoreText.ct_font_get_size(font.raw()), 18.0)
   assert_eq(@CoreText.ct_font_family_name_str(font.raw()), "Helvetica")
   let bbox = @CoreText.ct_font_get_bounding_box(font.raw())
@@ -68,10 +68,12 @@ test "CFRetained ct_font_with_name, family_name_str, and CGRect bounding box" {
   assert_true(bbox.size.height > 0.0)
 }
 
-
 ///|
 test "CTFont Helvetica advanced typographic metrics" {
-  let font = need(@CoreText.ct_font_with_name("Helvetica", 24.0), "Helvetica 24")
+  let font = need(
+    @CoreText.ct_font_with_name("Helvetica", 24.0),
+    "Helvetica 24",
+  )
   let ascent = @CoreText.ct_font_get_ascent(font.raw())
   let descent = @CoreText.ct_font_get_descent(font.raw())
   let leading = @CoreText.ct_font_get_leading(font.raw())
@@ -93,19 +95,30 @@ test "CTFont Helvetica advanced typographic metrics" {
 
 ///|
 test "CTLine string range, typographic bounds, carets, and CTRun inspection" {
-  let font = need(@CoreText.ct_font_with_name("Helvetica", 16.0), "Helvetica 16")
-  let font_key = need(@CoreText.k_ct_font_attribute_name(), "kCTFontAttributeName")
+  let font = need(
+    @CoreText.ct_font_with_name("Helvetica", 16.0),
+    "Helvetica 16",
+  )
+  let font_key = need(
+    @CoreText.k_ct_font_attribute_name(),
+    "kCTFontAttributeName",
+  )
   let attrs = need(
-    @CoreFoundation.cf_dictionary_from_pairs([(font_key, font.raw().as_cftype())]),
+    @CoreFoundation.cf_dictionary_from_pairs([
+      (font_key, font.raw().as_cftype()),
+    ]),
     "attrs",
   )
-  let text = need(@CoreFoundation.cfstring_from_string("Hello CoreText"), "text")
+  let text = need(
+    @CoreFoundation.cfstring_from_string("Hello CoreText"),
+    "text",
+  )
   let attr_str : @Objc2Runtime.CFRetained[@CoreFoundation.CFAttributedString] = need(
     @CoreFoundation.cf_attributed_string_create(
-        @CoreFoundation.cf_null(),
-        text.raw(),
-        attrs.raw(),
-      ),
+      @CoreFoundation.cf_null(),
+      text.raw(),
+      attrs.raw(),
+    ),
     "attr_str",
   )
   let line : @Objc2Runtime.CFRetained[@CoreText.CTLine] = need(
@@ -153,7 +166,10 @@ test "CTLine string range, typographic bounds, carets, and CTRun inspection" {
 
   let runs = @CoreText.ct_line_get_glyph_runs(line.raw())
   assert_true(@CoreFoundation.cf_array_count(runs) >= 1L)
-  let first_run_cf = need(@CoreFoundation.cf_array_get_value(runs, 0L), "first run")
+  let first_run_cf = need(
+    @CoreFoundation.cf_array_get_value(runs, 0L),
+    "first run",
+  )
   let run = @CoreText.CTRun::from_cftype(first_run_cf)
   assert_eq(@CoreText.ct_run_get_glyph_count(run), 14L)
   assert_eq(
@@ -164,8 +180,14 @@ test "CTLine string range, typographic bounds, carets, and CTRun inspection" {
 
 ///|
 test "CTFont multiple families (Courier, Times, Menlo) sizes and traits" {
-  let courier12 = need(@CoreText.ct_font_with_name("Courier", 12.0), "Courier 12")
-  let courier24 = need(@CoreText.ct_font_with_name("Courier", 24.0), "Courier 24")
+  let courier12 = need(
+    @CoreText.ct_font_with_name("Courier", 12.0),
+    "Courier 12",
+  )
+  let courier24 = need(
+    @CoreText.ct_font_with_name("Courier", 24.0),
+    "Courier 24",
+  )
   let times16 = need(@CoreText.ct_font_with_name("Times", 16.0), "Times 16")
   let menlo16 = need(@CoreText.ct_font_with_name("Menlo", 16.0), "Menlo 16")
 
@@ -186,15 +208,15 @@ test "CTFont multiple families (Courier, Times, Menlo) sizes and traits" {
 
   assert_true(
     @CoreText.ct_font_get_ascent(courier24.raw()) >
-      @CoreText.ct_font_get_ascent(courier12.raw()),
+    @CoreText.ct_font_get_ascent(courier12.raw()),
   )
   assert_true(
     @CoreText.ct_font_get_cap_height(courier24.raw()) >
-      @CoreText.ct_font_get_cap_height(courier12.raw()),
+    @CoreText.ct_font_get_cap_height(courier12.raw()),
   )
   assert_true(
     @CoreText.ct_font_get_x_height(courier24.raw()) >
-      @CoreText.ct_font_get_x_height(courier12.raw()),
+    @CoreText.ct_font_get_x_height(courier12.raw()),
   )
 
   let courier_traits = @CoreText.ct_font_get_symbolic_traits(courier12.raw())
@@ -210,10 +232,18 @@ test "CTFont multiple families (Courier, Times, Menlo) sizes and traits" {
 
 ///|
 test "CoreText out-buffer functions accept @Objc2Runtime.Ptr without IsCFType" {
-  let font = need(@CoreText.ct_font_with_name("Helvetica", 16.0), "Helvetica 16")
-  let font_key = need(@CoreText.k_ct_font_attribute_name(), "kCTFontAttributeName")
+  let font = need(
+    @CoreText.ct_font_with_name("Helvetica", 16.0),
+    "Helvetica 16",
+  )
+  let font_key = need(
+    @CoreText.k_ct_font_attribute_name(),
+    "kCTFontAttributeName",
+  )
   let attrs = need(
-    @CoreFoundation.cf_dictionary_from_pairs([(font_key, font.raw().as_cftype())]),
+    @CoreFoundation.cf_dictionary_from_pairs([
+      (font_key, font.raw().as_cftype()),
+    ]),
     "attrs",
   )
   let text = need(@CoreFoundation.cfstring_from_string("Hello"), "text")
@@ -230,7 +260,9 @@ test "CoreText out-buffer functions accept @Objc2Runtime.Ptr without IsCFType" {
     "framesetter",
   )
   let box_path = need(
-    @CoreGraphics.cg_path_with_rect(@CoreFoundation.CGRect::new(0.0, 0.0, 200.0, 100.0)),
+    @CoreGraphics.cg_path_with_rect(
+      @CoreFoundation.CGRect::new(0.0, 0.0, 200.0, 100.0),
+    ),
     "cg_path",
   )
   let frame = need(
@@ -254,7 +286,9 @@ test "CoreText out-buffer functions accept @Objc2Runtime.Ptr without IsCFType" {
     "origins_buf",
   )
   @CoreFoundation.cf_data_set_length(origins_buf.raw(), 16L)
-  let origins_ptr = @CoreFoundation.cf_data_get_mutable_byte_ptr(origins_buf.raw())
+  let origins_ptr = @CoreFoundation.cf_data_get_mutable_byte_ptr(
+    origins_buf.raw(),
+  )
   @CoreText.ct_frame_get_line_origins(
     frame.raw(),
     @CoreFoundation.CFRange::new(0L, 1L),
@@ -273,7 +307,11 @@ test "CoreText out-buffer functions accept @Objc2Runtime.Ptr without IsCFType" {
   )
   @CoreFoundation.cf_data_set_length(pos_buf.raw(), 80L)
   let pos_ptr = @CoreFoundation.cf_data_get_mutable_byte_ptr(pos_buf.raw())
-  @CoreText.ct_run_get_positions(run, @CoreFoundation.CFRange::new(0L, 5L), pos_ptr)
+  @CoreText.ct_run_get_positions(
+    run,
+    @CoreFoundation.CFRange::new(0L, 5L),
+    pos_ptr,
+  )
   // Second glyph x-position (offset 16 bytes) must be strictly positive.
   assert_true(pos_ptr.read_f64(offset=16L) > 0.0)
 
@@ -356,9 +394,7 @@ test "OC-08: CTRunDelegate fixed metrics and closure-driven callbacks" {
     "ct_run_delegate_with_callbacks",
   )
   let attrs2 = need(
-    @CoreFoundation.cf_dictionary_from_pairs([
-      (key, del_cb.raw().as_cftype()),
-    ]),
+    @CoreFoundation.cf_dictionary_from_pairs([(key, del_cb.raw().as_cftype())]),
     "attrs2",
   )
   let s2 = need(@CoreFoundation.cfstring_from_string(obj_replacement), "s2")
@@ -387,7 +423,10 @@ test "OC-08: CTRunDelegate fixed metrics and closure-driven callbacks" {
 
 ///|
 test "CoreText: ct_attributed_string_create and CTFramesetter safe constructors" {
-  let font = need(@CoreText.ct_font_with_name("Helvetica", 18.0), "Helvetica 18")
+  let font = need(
+    @CoreText.ct_font_with_name("Helvetica", 18.0),
+    "Helvetica 18",
+  )
   let attr = need(
     @CoreText.ct_attributed_string_create("Hello Holt!", font.raw()),
     "ct_attributed_string_create",
@@ -401,14 +440,21 @@ test "CoreText: ct_attributed_string_create and CTFramesetter safe constructors"
     "ct_framesetter_with_attributed_string",
   )
   let path = need(
-    @CoreGraphics.cg_path_with_rect(@CoreFoundation.CGRect::new(0.0, 0.0, 200.0, 100.0)),
+    @CoreGraphics.cg_path_with_rect(
+      @CoreFoundation.CGRect::new(0.0, 0.0, 200.0, 100.0),
+    ),
     "path",
   )
   let frame = need(
-    fs1.raw().create_frame(@CoreFoundation.CFRange::new(0L, 11L), path.raw(), None),
+    fs1
+    .raw()
+    .create_frame(@CoreFoundation.CFRange::new(0L, 11L), path.raw(), None),
     "frame",
   )
-  assert_true(@CoreFoundation.cf_array_count(@CoreText.ct_frame_get_lines(frame.raw())) >= 1L)
+  assert_true(
+    @CoreFoundation.cf_array_count(@CoreText.ct_frame_get_lines(frame.raw())) >=
+    1L,
+  )
   frame.release()
   path.release()
   fs2.release()
@@ -419,7 +465,10 @@ test "CoreText: ct_attributed_string_create and CTFramesetter safe constructors"
 
 ///|
 test "CoreText: ct_measure_line and ct_measure_lines_batch match CTLine bounds" {
-  let font = need(@CoreText.ct_font_with_name("Helvetica", 16.0), "Helvetica 16")
+  let font = need(
+    @CoreText.ct_font_with_name("Helvetica", 16.0),
+    "Helvetica 16",
+  )
   let sample = "Hello CoreText! "
   let attr = need(
     @CoreText.ct_attributed_string_create(sample, font.raw()),
@@ -471,7 +520,10 @@ test "CoreText: ct_measure_line and ct_measure_lines_batch match CTLine bounds" 
 
 ///|
 test "CoreText: ct_measure_frame and ct_measure_frames_batch wrap and clamp lines" {
-  let font = need(@CoreText.ct_font_with_name("Helvetica", 14.0), "Helvetica 14")
+  let font = need(
+    @CoreText.ct_font_with_name("Helvetica", 14.0),
+    "Helvetica 14",
+  )
   let para = "The quick brown fox jumps over the lazy dog repeatedly across lines."
   let single = @CoreText.ct_measure_line(font.raw(), para)
   let wrapped = @CoreText.ct_measure_frame(font.raw(), para, 100.0)
@@ -487,13 +539,13 @@ test "CoreText: ct_measure_frame and ct_measure_frames_batch wrap and clamp line
     max_lines=1,
   )
   assert_eq(one_line.line_count, 1)
-  assert_true(one_line.fit_utf16_len > 0 && one_line.fit_utf16_len < para.length())
-
-  let batch = @CoreText.ct_measure_frames_batch(
-    font.raw(),
-    ["Short", para],
-    [200.0, 90.0],
+  assert_true(
+    one_line.fit_utf16_len > 0 && one_line.fit_utf16_len < para.length(),
   )
+
+  let batch = @CoreText.ct_measure_frames_batch(font.raw(), ["Short", para], [
+    200.0, 90.0,
+  ])
   assert_eq(batch.length(), 2)
   assert_eq(batch[0].line_count, 1)
   assert_true(batch[1].line_count >= 3)
@@ -503,7 +555,10 @@ test "CoreText: ct_measure_frame and ct_measure_frames_batch wrap and clamp line
 
 ///|
 test "CoreText: Scoped-GIL parallel line and frame shaping match serial batch" {
-  let font = need(@CoreText.ct_font_with_name("Helvetica", 15.0), "Helvetica 15")
+  let font = need(
+    @CoreText.ct_font_with_name("Helvetica", 15.0),
+    "Helvetica 15",
+  )
   let n = 128
   let texts : Array[String] = Array(capacity=n)
   let widths : Array[Double] = Array(capacity=n)
@@ -535,8 +590,12 @@ test "CoreText: Scoped-GIL parallel line and frame shaping match serial batch" {
   assert_eq(par_lines_1.length(), n)
   assert_eq(par_lines_4.length(), n)
   for i in 0..<n {
-    assert_true((par_lines_auto[i].width - serial_lines[i].width).abs() < 1.0e-9)
-    assert_true((par_lines_auto[i].ascent - serial_lines[i].ascent).abs() < 1.0e-9)
+    assert_true(
+      (par_lines_auto[i].width - serial_lines[i].width).abs() < 1.0e-9,
+    )
+    assert_true(
+      (par_lines_auto[i].ascent - serial_lines[i].ascent).abs() < 1.0e-9,
+    )
     assert_true((par_lines_1[i].width - serial_lines[i].width).abs() < 1.0e-9)
     assert_true((par_lines_4[i].width - serial_lines[i].width).abs() < 1.0e-9)
     assert_true(

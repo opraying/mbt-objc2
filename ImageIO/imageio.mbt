@@ -113,11 +113,19 @@ pub fn cg_image_encode_to_bytes(image : CGImage, uti : String) -> Bytes? {
 }
 
 ///|
-fn cf_dict_int(dict : @CoreFoundation.CFDictionary, key : @CoreFoundation.CFString) -> Int? {
+fn cf_dict_int(
+  dict : @CoreFoundation.CFDictionary,
+  key : @CoreFoundation.CFString,
+) -> Int32? {
   match @CoreFoundation.cf_dictionary_get(dict, key) {
     Some(v) =>
-      if @CoreFoundation.cf_get_type_id(v) == @CoreFoundation.cf_number_get_type_id() {
-        Some(@CoreFoundation.cf_number_get_i64(@CoreFoundation.CFNumber::from_cftype(v)).to_int())
+      if @CoreFoundation.cf_get_type_id(v) ==
+        @CoreFoundation.cf_number_get_type_id() {
+        Some(
+          @CoreFoundation.cf_number_get_i64(
+            @CoreFoundation.CFNumber::from_cftype(v),
+          ).to_int(),
+        )
       } else {
         None
       }
@@ -126,11 +134,19 @@ fn cf_dict_int(dict : @CoreFoundation.CFDictionary, key : @CoreFoundation.CFStri
 }
 
 ///|
-fn cf_dict_f64(dict : @CoreFoundation.CFDictionary, key : @CoreFoundation.CFString) -> Double? {
+fn cf_dict_f64(
+  dict : @CoreFoundation.CFDictionary,
+  key : @CoreFoundation.CFString,
+) -> Double? {
   match @CoreFoundation.cf_dictionary_get(dict, key) {
     Some(v) =>
-      if @CoreFoundation.cf_get_type_id(v) == @CoreFoundation.cf_number_get_type_id() {
-        Some(@CoreFoundation.cf_number_get_f64(@CoreFoundation.CFNumber::from_cftype(v)))
+      if @CoreFoundation.cf_get_type_id(v) ==
+        @CoreFoundation.cf_number_get_type_id() {
+        Some(
+          @CoreFoundation.cf_number_get_f64(
+            @CoreFoundation.CFNumber::from_cftype(v),
+          ),
+        )
       } else {
         None
       }
@@ -145,7 +161,8 @@ fn cf_dict_subdict(
 ) -> @CoreFoundation.CFDictionary? {
   match @CoreFoundation.cf_dictionary_get(dict, key) {
     Some(v) =>
-      if @CoreFoundation.cf_get_type_id(v) == @CoreFoundation.cf_dictionary_get_type_id() {
+      if @CoreFoundation.cf_get_type_id(v) ==
+        @CoreFoundation.cf_dictionary_get_type_id() {
         Some(@CoreFoundation.CFDictionary::from_cftype(v))
       } else {
         None
@@ -156,7 +173,10 @@ fn cf_dict_subdict(
 
 ///|
 /// Read the EXIF/TIFF image orientation (`1..8`, defaulting to `1`) at `index`.
-pub fn cg_image_source_orientation_at(src : CGImageSource, index : UInt64) -> Int {
+pub fn cg_image_source_orientation_at(
+  src : CGImageSource,
+  index : UInt64,
+) -> Int32 {
   let props = match cg_image_source_properties_at(src, index) {
     Some(p) => p
     None => return 1
@@ -166,7 +186,11 @@ pub fn cg_image_source_orientation_at(src : CGImageSource, index : UInt64) -> In
     None => 0
   }
   if ori == 0 {
-    match (k_cg_image_property_tiff_dictionary(), k_cg_image_property_tiff_orientation()) {
+    match
+      (
+        k_cg_image_property_tiff_dictionary(),
+        k_cg_image_property_tiff_orientation(),
+      ) {
       (Some(tiff_key), Some(ori_key)) =>
         match cf_dict_subdict(props.raw(), tiff_key) {
           Some(tiff) => ori = cf_dict_int(tiff, ori_key).unwrap_or(1)
@@ -208,9 +232,9 @@ pub fn cg_image_source_oriented_dimensions_at(
 pub fn cg_image_source_create_thumbnail(
   src : CGImageSource,
   index : UInt64,
-  max_pixel_size : Int,
-  transform? : Bool = true,
-  cache_immediately? : Bool = true,
+  max_pixel_size : Int32,
+  transform~ : Bool = true,
+  cache_immediately~ : Bool = true,
 ) -> CFRetained[CGImage]? {
   if max_pixel_size <= 0 {
     return None
@@ -242,7 +266,8 @@ pub fn cg_image_source_create_thumbnail(
     (k_max, max_num.as_cftype()),
   ]
   match @CoreFoundation.cf_dictionary_from_pairs(pairs) {
-    Some(opts) => cg_image_source_create_thumbnail_at_index(src, index, Some(opts.raw()))
+    Some(opts) =>
+      cg_image_source_create_thumbnail_at_index(src, index, Some(opts.raw()))
     None => None
   }
 }
@@ -253,10 +278,10 @@ pub fn cg_image_source_create_thumbnail(
 /// at most `max_side` (no upscaling).
 pub fn cg_image_source_decode_rgba(
   bytes : Bytes,
-  max_side? : Int = 0,
-  premultiplied? : Bool = false,
-  srgb? : Bool = true,
-) -> (Int, Int, Bytes)? {
+  max_side~ : Int32 = 0,
+  premultiplied~ : Bool = false,
+  srgb~ : Bool = true,
+) -> (Int32, Int32, Bytes)? {
   if bytes.length() == 0 {
     return None
   }
@@ -267,7 +292,8 @@ pub fn cg_image_source_decode_rgba(
   if cg_image_source_get_count(src.raw()) == 0UL {
     return None
   }
-  let (nat_w, nat_h) = match cg_image_source_pixel_dimensions_at(src.raw(), 0UL) {
+  let (nat_w, nat_h) = match
+    cg_image_source_pixel_dimensions_at(src.raw(), 0UL) {
     Some((w, h)) => (w.to_int(), h.to_int())
     None => (0, 0)
   }
@@ -302,7 +328,10 @@ pub fn cg_image_source_decode_rgba(
 ///|
 /// Read animated frame delay in milliseconds at `index` for GIF, APNG, or WebP
 /// sources (defaulting to `100` ms when absent or non-positive).
-pub fn cg_image_source_frame_delay_ms_at(src : CGImageSource, index : UInt64) -> Int {
+pub fn cg_image_source_frame_delay_ms_at(
+  src : CGImageSource,
+  index : UInt64,
+) -> Int32 {
   let props = match cg_image_source_properties_at(src, index) {
     Some(p) => p
     None => return 100
@@ -345,7 +374,9 @@ pub fn cg_image_source_frame_delay_ms_at(src : CGImageSource, index : UInt64) ->
   if delay < 0.0 {
     read_pair(
       @CoreFoundation.cfstring_from_string("{WebP}").map(fn(s) { s.raw() }),
-      @CoreFoundation.cfstring_from_string("UnclampedDelayTime").map(fn(s) { s.raw() }),
+      @CoreFoundation.cfstring_from_string("UnclampedDelayTime").map(fn(s) {
+        s.raw()
+      }),
       @CoreFoundation.cfstring_from_string("DelayTime").map(fn(s) { s.raw() }),
     )
   }

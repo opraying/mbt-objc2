@@ -26,21 +26,37 @@ priv struct BlockSlot {
 }
 
 ///|
-fn block_obj_slot(ty : TypeIr, names : Map[String, Bool], config : TranslationConfig) -> BlockSlot {
+fn block_obj_slot(
+  ty : TypeIr,
+  names : Map[String, Bool],
+  config : TranslationConfig,
+) -> BlockSlot {
   let nonnull = ty.spelling.contains("_Nonnull")
   if is_nserror_block_arg(ty) {
     let t = "@Objc2Runtime.CocoaError"
     return if nonnull {
-      { slot: "id", pub_ty: t, conv: fn(v) { "\{t}::from_object(\{v}).unwrap()" } }
+      {
+        slot: "id",
+        pub_ty: t,
+        conv: fn(v) { "\{t}::from_object(\{v}).unwrap()" },
+      }
     } else {
-      { slot: "id", pub_ty: "\{t}?", conv: fn(v) { "\{t}::from_object(\{v})" } }
+      {
+        slot: "id",
+        pub_ty: "\{t}?",
+        conv: fn(v) { "\{t}::from_object(\{v})" },
+      }
     }
   }
   match named_objc_class(ty, "", names, None) {
     Some(c) => {
       let qc = config.qualify(c)
       if nonnull {
-        { slot: "id", pub_ty: qc, conv: fn(v) { "\{qc}::from_object(\{v}.unwrap())" } }
+        {
+          slot: "id",
+          pub_ty: qc,
+          conv: fn(v) { "\{qc}::from_object(\{v}.unwrap())" },
+        }
       } else {
         {
           slot: "id",
@@ -51,9 +67,9 @@ fn block_obj_slot(ty : TypeIr, names : Map[String, Bool], config : TranslationCo
     }
     None =>
       if nonnull {
-        { slot: "id", pub_ty: "Object", conv: fn(v) { "\{v}.unwrap()" } }
+        { slot: "id", pub_ty: "Object", conv: fn(v) { "\{v}.unwrap()" }, }
       } else {
-        { slot: "id", pub_ty: "Object?", conv: fn(v) { v } }
+        { slot: "id", pub_ty: "Object?", conv: fn(v) { v }, }
       }
   }
 }
@@ -84,7 +100,7 @@ fn block_slot(
     return Some(block_obj_slot(ty, names, config))
   }
   if is_bool_block_arg(ty) {
-    return Some({ slot: "bool", pub_ty: "Bool", conv: id })
+    return Some({ slot: "bool", pub_ty: "Bool", conv: id, })
   }
   // Enum newtype / option set spelling (emit_typed_scalar.mbt).
   match typed_block_slot(ty) {
@@ -97,7 +113,7 @@ fn block_slot(
     None => ()
   }
   match k {
-    "q" | "l" => Some({ slot: "i64", pub_ty: "Int64", conv: id })
+    "q" | "l" => Some({ slot: "i64", pub_ty: "Int64", conv: id, })
     // `block_u64` / `block_id_idx_stop` hand over `UInt64`; `Int64` lanes
     // of the other builders are reinterpreted.
     "Q" | "L" =>
@@ -106,23 +122,29 @@ fn block_slot(
         pub_ty: "UInt64",
         conv: fn(v) { "\{v}.reinterpret_as_uint64()" },
       })
-    "i" => Some({ slot: "i32", pub_ty: "Int", conv: id })
-    "I" => Some({ slot: "u32", pub_ty: "UInt", conv: id })
-    "d" => Some({ slot: "f64", pub_ty: "Double", conv: id })
-    "^B" | "^c" => Some({ slot: "stop", pub_ty: "", conv: id })
+    "i" => Some({ slot: "i32", pub_ty: "Int", conv: id, })
+    "I" => Some({ slot: "u32", pub_ty: "UInt", conv: id, })
+    "d" => Some({ slot: "f64", pub_ty: "Double", conv: id, })
+    "^B" | "^c" => Some({ slot: "stop", pub_ty: "", conv: id, })
     // `NSError **`: the closure raises `CocoaError` (generated builders).
     "^@" if ty.spelling.contains("NSError") =>
-      Some({ slot: "err", pub_ty: "", conv: id })
+      Some({ slot: "err", pub_ty: "", conv: id, })
     // Narrow scalars ride an `Int` (or `Double`) lane in generated builders.
-    "f" => Some({ slot: "f32", pub_ty: "Double", conv: id })
-    "C" => Some({ slot: "u8", pub_ty: "Byte", conv: fn(v) { "\{v}.to_byte()" } })
-    "c" => Some({ slot: "i8", pub_ty: "Int", conv: id })
-    "S" => Some({ slot: "u16", pub_ty: "UInt16", conv: fn(v) { "\{v}.to_uint16()" } })
-    "s" => Some({ slot: "i16", pub_ty: "Int", conv: id })
+    "f" => Some({ slot: "f32", pub_ty: "Double", conv: id, })
+    "C" =>
+      Some({ slot: "u8", pub_ty: "Byte", conv: fn(v) { "\{v}.to_byte()" }, })
+    "c" => Some({ slot: "i8", pub_ty: "Int", conv: id, })
+    "S" =>
+      Some({
+        slot: "u16",
+        pub_ty: "UInt16",
+        conv: fn(v) { "\{v}.to_uint16()" },
+      })
+    "s" => Some({ slot: "i16", pub_ty: "Int", conv: id, })
     // `const char *`: the UTF-8 bytes (copied); other `char *` buffers are
     // raw pointers (`block_ptr_slot`).
     "*" if is_true_cstring_type(ty) =>
-      Some({ slot: "cstr", pub_ty: "Bytes", conv: id })
+      Some({ slot: "cstr", pub_ty: "Bytes", conv: id, })
     _ => block_ptr_slot(ty)
   }
 }
@@ -228,9 +250,15 @@ fn block_builder_name(key : String, ret : String) -> String? {
 ///|
 fn has_main_block_builder(name : String) -> Bool {
   match name {
-    "void" | "bool" | "i64" | "id" | "id_id" | "id_id_id" | "bool_id" | "id_bool" |
-    "i64_id" =>
-      true
+    "void"
+    | "bool"
+    | "i64"
+    | "id"
+    | "id_id"
+    | "id_id_id"
+    | "bool_id"
+    | "id_bool"
+    | "i64_id" => true
     _ => false
   }
 }
@@ -274,7 +302,7 @@ fn typed_block_ret(
         None => None
       }
     "@" => {
-      let ty : TypeIr = { encode: "@", spelling: ret_sp, nullability: None }
+      let ty : TypeIr = { encode: "@", spelling: ret_sp, nullability: None, }
       if is_nserror_block_arg(ty) {
         return None
       }
@@ -309,7 +337,8 @@ fn block_closure_plan(
     None => return None
     Some(x) => x
   }
-  let (ret_lane, ret_ty, slots, stop) = match block_lanes(encode, names, config) {
+  let (ret_lane, ret_ty, slots, stop) = match
+    block_lanes(encode, names, config) {
     None => return None
     Some(x) => x
   }
@@ -464,8 +493,10 @@ fn is_scoped_temp_resource_completion(selector : String) -> Bool {
 /// Block parameter `i` of `meth` that runs on the main queue: a completion
 /// handler on a method without a `queue` parameter (and without a temporary
 /// file whose lifetime ends when the Block returns).
-fn method_block_completion(meth : MethodIr, i : Int, a : ArgIr) -> Bool {
-  let has_queue = meth.args.iter().any(fn(x) { x.name.to_lower().contains("queue") })
+fn method_block_completion(meth : MethodIr, i : Int32, a : ArgIr) -> Bool {
+  let has_queue = meth.args
+    .iter()
+    .any(fn(x) { x.name.to_lower().contains("queue") })
   !has_queue &&
   !is_scoped_temp_resource_completion(meth.selector) &&
   is_completion_block_arg(meth.selector, i, a)
@@ -473,7 +504,11 @@ fn method_block_completion(meth : MethodIr, i : Int, a : ArgIr) -> Bool {
 
 ///|
 /// Completion-handler Block parameter (the async-companion name rules).
-fn is_completion_block_arg(selector : String, index : Int, arg : ArgIr) -> Bool {
+fn is_completion_block_arg(
+  selector : String,
+  index : Int32,
+  arg : ArgIr,
+) -> Bool {
   let pieces = selector.split(":").map(fn(s) { s.to_owned() }).collect()
   let lp = if index < pieces.length() { pieces[index].to_lower() } else { "" }
   let an = arg.name.to_lower()
@@ -599,7 +634,15 @@ fn typed_block_forms(
       }
       let (bty, completion) = blocks[bi]
       bi = bi + 1
-      match block_closure_plan(bty.encode, bty.spelling, pname, completion, names, config) {
+      match
+        block_closure_plan(
+          bty.encode,
+          bty.spelling,
+          pname,
+          completion,
+          names,
+          config,
+        ) {
         Some((cty, expr)) => {
           new_params.push("\{pname} : \{cty}")
           call_args.push(expr)
@@ -619,8 +662,7 @@ fn typed_block_forms(
     return None
   }
   let raw = match name.rev_find("::") {
-    Some(p) =>
-      "\{name[:p + 2]}\{uniquify_ident("\{name[p + 2:]}_raw", taken)}"
+    Some(p) => "\{name[:p + 2]}\{uniquify_ident("\{name[p + 2:]}_raw", taken)}"
     None => uniquify_ident("\{name}_raw", taken)
   }
   lines[at] = "\{line[:fn_at]}\{raw}\{line[open:]}"
@@ -701,6 +743,7 @@ fn fn_block_forms(
     }
   }
 }
+
 ///|
 /// `(decl, forwarded expression)` for each parameter of a method's raw form,
 /// with Block parameters that have a builder turned into typed closures

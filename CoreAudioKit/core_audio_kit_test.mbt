@@ -53,13 +53,13 @@ test "AUAudioUnitViewConfiguration NSSecureCoding round-trip" {
     host_has_controller=true,
   )
   let data = @Foundation.NSKeyedArchiver::archived_data_with_root_object_requiring_secure_coding(
-      cfg.as_nsobject(),
-      true,
-    )
+    cfg.as_nsobject(),
+    true,
+  )
   let obj = @Foundation.NSKeyedUnarchiver::unarchived_object_of_class(
-      @CoreAudioKit.AUAudioUnitViewConfiguration::class(),
-      from_data=data,
-    )
+    @CoreAudioKit.AUAudioUnitViewConfiguration::class(),
+    from_data=data,
+  )
   let back : @CoreAudioKit.AUAudioUnitViewConfiguration = need(
     @Objc2Runtime.cast(obj),
     "cast",
@@ -93,7 +93,16 @@ test "AUGenericViewController and AUViewController on main thread" {
 
 ///|
 test "CoreAudioKit display flags" {
-  assert_eq(@CoreAudioKit.AUGenericViewDisplayFlags::view_title_display_flag().bits(), 1L)
-  assert_eq(@CoreAudioKit.AUGenericViewDisplayFlags::view_properties_display_flag().bits(), 2L)
-  assert_eq(@CoreAudioKit.AUGenericViewDisplayFlags::view_parameters_display_flag().bits(), 4L)
+  assert_eq(
+    @CoreAudioKit.AUGenericViewDisplayFlags::view_title_display_flag().bits(),
+    1L,
+  )
+  assert_eq(
+    @CoreAudioKit.AUGenericViewDisplayFlags::view_properties_display_flag().bits(),
+    2L,
+  )
+  assert_eq(
+    @CoreAudioKit.AUGenericViewDisplayFlags::view_parameters_display_flag().bits(),
+    4L,
+  )
 }

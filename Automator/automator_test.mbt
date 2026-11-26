@@ -40,29 +40,36 @@ test "AMWorkflow new has no actions, file URL, or input" {
       for_variable_with_name=@Foundation.NSString::of("NoSuchVariable"),
     ),
   )
-  assert_true(
-    wf.value_for_variable_with_name("NoSuchVariable")
-    is None,
-  )
+  assert_true(wf.value_for_variable_with_name("NoSuchVariable") is None)
 }
 
 ///|
 test "AMWorkflow writeToURL:error: then initWithContentsOfURL:error:" {
   let url = temp_url("objc2-automator-roundtrip.workflow")
   let fm = @Foundation.NSFileManager::default()
-  fm.remove_item_at_url(url) catch { _ => () }
+  fm.remove_item_at_url(url) catch {
+    _ => ()
+  }
   let wf = @Automator.AMWorkflow::new()
   wf.write_to_url(url)
   let back = @Automator.AMWorkflow::alloc().init_with_contents_of_url(url)
   let file = need(back.file_url(), "fileURL")
-  assert_true(need(file.path_str(), "path").has_suffix("objc2-automator-roundtrip.workflow"))
+  assert_true(
+    need(file.path_str(), "path").has_suffix(
+      "objc2-automator-roundtrip.workflow",
+    ),
+  )
   assert_eq(back.actions().len(), 0)
-  fm.remove_item_at_url(url) catch { _ => () }
+  fm.remove_item_at_url(url) catch {
+    _ => ()
+  }
 }
 
 ///|
 test "AMWorkflow initWithContentsOfURL:error: fails for a missing file" {
-  let url = temp_url("objc2-automator-missing-\{@Foundation.NSUUID::random().to_string()}.workflow")
+  let url = temp_url(
+    "objc2-automator-missing-\{@Foundation.NSUUID::random().to_string()}.workflow",
+  )
   try
     ignore(@Automator.AMWorkflow::alloc().init_with_contents_of_url(url))
   catch {

@@ -30,16 +30,11 @@ fn apple_doc_url(name : String) -> String? {
 
 ///|
 fn ascii_lower(s : String) -> String {
-  let chars = s.to_array()
-  let mut i = 0
-  while i < chars.length() {
-    let c = chars[i]
-    if c >= 'A' && c <= 'Z' {
-      chars[i] = (c.to_int() + 32).unsafe_to_char()
-    }
-    i = i + 1
+  let buf = StringBuilder()
+  for c in s {
+    buf.write_char(c.to_ascii_lowercase())
   }
-  String::from_array(chars)
+  buf.to_string()
 }
 
 ///|
@@ -57,7 +52,7 @@ fn write_package_readme(pkg : String) -> Unit {
 
 ///|
 /// Refresh every framework package's README from its `translation-config.toml`.
-pub fn write_package_readmes() -> Int {
+pub fn write_package_readmes() -> Int32 {
   let mut n = 0
   for path in list_translation_configs() {
     write_package_readme(package_dir(path))
@@ -65,6 +60,7 @@ pub fn write_package_readmes() -> Int {
   }
   n
 }
+
 ///|
 /// The marker line and everything after it in `old` (`""` without one).
 fn readme_hand_section(old : String) -> String {

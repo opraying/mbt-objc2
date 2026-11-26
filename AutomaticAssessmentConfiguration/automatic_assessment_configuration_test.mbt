@@ -31,7 +31,9 @@ test "AEAssessmentConfiguration autocorrect mode, flags, user account type" {
     @AutomaticAssessmentConfiguration.AEAutocorrectModePunctuation,
   )
   assert_eq(cfg.autocorrect_mode(), 3UL)
-  cfg.set_autocorrect_mode(@AutomaticAssessmentConfiguration.AEAutocorrectModeNone)
+  cfg.set_autocorrect_mode(
+    @AutomaticAssessmentConfiguration.AEAutocorrectModeNone,
+  )
   assert_eq(cfg.autocorrect_mode(), 0UL)
 
   cfg.set_allows_predictive_keyboard(true)
@@ -53,9 +55,9 @@ test "AEAssessmentConfiguration autocorrect mode, flags, user account type" {
 ///|
 test "AEAssessmentApplication and per-application participant configuration" {
   let app = @AutomaticAssessmentConfiguration.AEAssessmentApplication::alloc().init_with_bundle_identifier_team_identifier(
-      @Foundation.NSString::of("com.example.exam"),
-      team_identifier=@Foundation.NSString::of("ABCDE12345"),
-    )
+    @Foundation.NSString::of("com.example.exam"),
+    team_identifier=@Foundation.NSString::of("ABCDE12345"),
+  )
   assert_eq(app.bundle_identifier(), "com.example.exam")
   assert_eq(need(app.team_identifier(), "teamIdentifier"), "ABCDE12345")
   app.set_requires_signature_validation(false)
@@ -84,13 +86,10 @@ test "AEAssessmentApplication and per-application participant configuration" {
 test "AEAssessmentBinaryExecutable URL and team identifier" {
   let url = @Foundation.NSURL::file_url_with_path("/usr/bin/true")
   let exe = @AutomaticAssessmentConfiguration.AEAssessmentBinaryExecutable::alloc().init_with_binary_executable_url_team_identifier(
-      url,
-      team_identifier=@Foundation.NSString::of("TEAM000001"),
-    )
-  assert_eq(
-    need(exe.binary_executable_url().path(), "path"),
-    "/usr/bin/true",
+    url,
+    team_identifier=@Foundation.NSString::of("TEAM000001"),
   )
+  assert_eq(need(exe.binary_executable_url().path(), "path"), "/usr/bin/true")
   assert_eq(need(exe.team_identifier(), "teamIdentifier"), "TEAM000001")
   let bc = @AutomaticAssessmentConfiguration.AEAssessmentBinaryExecutableConfiguration::new()
   bc.set_allows_network_access(true)
@@ -103,7 +102,10 @@ test "AE enum values and error domain" {
   assert_eq(@AutomaticAssessmentConfiguration.AEAutocorrectModeSpelling, 1UL)
   assert_eq(@AutomaticAssessmentConfiguration.AEAutocorrectModePunctuation, 2UL)
   assert_eq(@AutomaticAssessmentConfiguration.AEAssessmentErrorUnknown, 1L)
-  assert_eq(@AutomaticAssessmentConfiguration.AEAssessmentErrorUnsupportedPlatform, 2L)
+  assert_eq(
+    @AutomaticAssessmentConfiguration.AEAssessmentErrorUnsupportedPlatform,
+    2L,
+  )
   assert_eq(@AutomaticAssessmentConfiguration.AEUserAccountTypeGuest, 2L)
   assert_eq(
     need(
@@ -113,6 +115,7 @@ test "AE enum values and error domain" {
     "AEAssessmentErrorDomain",
   )
   assert_true(
-    @AutomaticAssessmentConfiguration.AEAssessmentSession::static_class() is Some(_),
+    @AutomaticAssessmentConfiguration.AEAssessmentSession::static_class()
+    is Some(_),
   )
 }

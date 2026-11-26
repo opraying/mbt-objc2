@@ -23,9 +23,9 @@ pub fn SystemTrayItem::new(
   title? : String,
   sf_symbol? : String,
   icon? : NSImage,
-  template? : Bool = true,
+  template~ : Bool = true,
   tooltip? : String,
-  length? : Double = NSVariableStatusItemLength,
+  length~ : Double = NSVariableStatusItemLength,
 ) -> SystemTrayItem {
   let bar = NSStatusBar::system_status_bar()
   let item = bar.status_item_with_length(length)
@@ -110,9 +110,7 @@ pub fn SystemTrayItem::set_tooltip(
       .as_nsview()
       .set_tool_tip(tooltip.map(fn(t) { @Foundation.NSString::of(t) }))
     None =>
-      self.item.set_tool_tip(
-        tooltip.map(fn(t) { @Foundation.NSString::of(t) }),
-      )
+      self.item.set_tool_tip(tooltip.map(fn(t) { @Foundation.NSString::of(t) }))
   }
 }
 
@@ -125,7 +123,7 @@ pub fn SystemTrayItem::set_sf_symbol(
   self : SystemTrayItem,
   symbol_name : String,
   accessibility_description? : String,
-  template? : Bool = true,
+  template~ : Bool = true,
 ) -> Bool {
   if self.removed {
     return false
@@ -153,7 +151,7 @@ pub fn SystemTrayItem::set_sf_symbol(
 pub fn SystemTrayItem::set_icon(
   self : SystemTrayItem,
   image : NSImage?,
-  template? : Bool = true,
+  template~ : Bool = true,
 ) -> Unit {
   if self.removed {
     return
@@ -179,11 +177,11 @@ pub fn SystemTrayItem::set_icon(
 /// `point_size` (default `18.0` pt) with optional template rendering.
 pub fn SystemTrayItem::set_icon_rgba8(
   self : SystemTrayItem,
-  width : Int,
-  height : Int,
+  width : Int32,
+  height : Int32,
   rgba : Bytes,
-  point_size? : Double = 18.0,
-  template? : Bool = true,
+  point_size~ : Double = 18.0,
+  template~ : Bool = true,
 ) -> Bool {
   if self.removed || point_size <= 0.0 {
     return false
@@ -223,10 +221,7 @@ pub fn SystemTrayItem::ensure_menu(self : SystemTrayItem) -> NSMenu {
 ///|
 /// Attach an explicit `NSMenu` (or detach with `None`). Detaching clears any
 /// internally tracked `add_menu_item` subscriptions.
-pub fn SystemTrayItem::set_menu(
-  self : SystemTrayItem,
-  menu : NSMenu?,
-) -> Unit {
+pub fn SystemTrayItem::set_menu(self : SystemTrayItem, menu : NSMenu?) -> Unit {
   if menu is None {
     for sub in self.menu_subs {
       sub.cancel()
@@ -261,9 +256,9 @@ pub fn SystemTrayItem::add_menu_item(
   self : SystemTrayItem,
   title : String,
   on_click : (NSMenuItem) -> Unit,
-  enabled? : Bool = true,
-  key_equivalent? : String = "",
-  checked? : Bool = false,
+  enabled~ : Bool = true,
+  key_equivalent~ : String = "",
+  checked~ : Bool = false,
 ) -> NSMenuItem {
   let menu = self.ensure_menu()
   let item = NSMenuItem::alloc().init_with_title(

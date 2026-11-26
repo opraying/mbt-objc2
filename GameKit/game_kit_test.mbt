@@ -99,9 +99,13 @@ test "GKScore value and context round-trip" {
 
 ///|
 test "GKPlayer anonymous guest player" {
-  let guest = @GameKit.GKPlayer::anonymous_guest_player_with_identifier(ns("guest-1"))
+  let guest = @GameKit.GKPlayer::anonymous_guest_player_with_identifier(
+    ns("guest-1"),
+  )
   assert_eq(guest.guest_identifier(), Some("guest-1"))
-  let other = @GameKit.GKPlayer::anonymous_guest_player_with_identifier(ns("guest-2"))
+  let other = @GameKit.GKPlayer::anonymous_guest_player_with_identifier(
+    ns("guest-2"),
+  )
   assert_eq(other.guest_identifier(), Some("guest-2"))
   // A guest is never a friend and has a non-empty display name.
   assert_false(guest.is_friend())

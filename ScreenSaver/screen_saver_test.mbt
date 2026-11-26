@@ -29,9 +29,13 @@ test "ScreenSaverDefaults for module" {
     ),
     "ScreenSaverDefaults",
   )
-  let desc = need(defs.as_nsuserdefaults().as_nsobject().description(), "description")
+  let desc = need(
+    defs.as_nsuserdefaults().as_nsobject().description(),
+    "description",
+  )
   assert_true(desc.length() > 0)
 }
+
 ///|
 test "ScreenSaverDefaults write, read, remove" {
   let defs = need(

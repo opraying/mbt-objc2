@@ -49,8 +49,8 @@ pub fn NSNotificationCenter::on_notification(
 ) -> @Objc2Runtime.Subscription {
   let token = self.add_observer_for_name(
     Some(NSString::of(name)),
-    object=object,
-    queue=queue,
+    object~,
+    queue~,
     using_block=handler,
   )
   @Objc2Runtime.Subscription::new(fn() { self.remove_observer(token) })

@@ -94,7 +94,7 @@ pub fn UIView::remove_all_subviews(self : UIView) -> Unit {
 pub fn UIView::set_corner_radius(
   self : UIView,
   radius : Double,
-  clips_to_bounds? : Bool = true,
+  clips_to_bounds~ : Bool = true,
 ) -> Unit {
   guard is_uikit_available() else { return () }
   self.layer().set_corner_radius(radius)
@@ -122,7 +122,7 @@ pub fn UIView::set_border_rgba(
   g : Double,
   b : Double,
   a : Double,
-  width? : Double = 1.0,
+  width~ : Double = 1.0,
 ) -> Unit {
   guard is_uikit_available() else { return () }
   let layer = self.layer()

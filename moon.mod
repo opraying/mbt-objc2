@@ -18,6 +18,7 @@ keywords = [ "objc", "objective-c", "moonbit", "macos" ]
 preferred_target = "native"
 
 // Records compatibility. Does not select the default (`preferred_target` does).
+
 supported_targets = "native"
 
 description = "libobjc runtime + generated ObjC facades for MoonBit"

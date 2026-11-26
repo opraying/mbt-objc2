@@ -15,10 +15,7 @@ fn[T] need(value : T?, what : String) -> T {
 }
 
 ///|
-fn profile(
-  ssid : Bytes,
-  security : Int64,
-) -> @CoreWLAN.CWMutableNetworkProfile {
+fn profile(ssid : Bytes, security : Int64) -> @CoreWLAN.CWMutableNetworkProfile {
   let p = @CoreWLAN.CWMutableNetworkProfile::network_profile()
   p.set_ssid_data(Some(@Foundation.NSData::from_bytes(ssid)))
   p.set_security(security)
@@ -42,13 +39,15 @@ test "CWMutableNetworkProfile ssidData, security, copy, equality" {
   assert_eq(need(p.ssid_data(), "ssidData").to_bytes(), b"MoonNet")
   assert_eq(p.security(), @CoreWLAN.kCWSecurityWPA3Personal)
   let immutable = @CoreWLAN.CWNetworkProfile::network_profile_with_network_profile(
-      p.as_cwnetworkprofile(),
-    )
+    p.as_cwnetworkprofile(),
+  )
   assert_eq(need(immutable.ssid(), "ssid"), "MoonNet")
   assert_eq(immutable.security(), 11L)
   assert_true(immutable.is_equal_to_network_profile(p.as_cwnetworkprofile()))
   let other = profile(b"OtherNet", @CoreWLAN.kCWSecurityNone)
-  assert_false(immutable.is_equal_to_network_profile(other.as_cwnetworkprofile()))
+  assert_false(
+    immutable.is_equal_to_network_profile(other.as_cwnetworkprofile()),
+  )
 }
 
 ///|
@@ -66,7 +65,10 @@ test "CWMutableConfiguration flags and network profiles" {
   let a = profile(b"Alpha", @CoreWLAN.kCWSecurityWPA3Personal)
   let b = profile(b"Beta", @CoreWLAN.kCWSecurityNone)
   cfg.set_network_profiles(
-    @Foundation.NSOrderedSetOf::from_array([a.as_cwnetworkprofile(), b.as_cwnetworkprofile()]),
+    @Foundation.NSOrderedSetOf::from_array([
+      a.as_cwnetworkprofile(),
+      b.as_cwnetworkprofile(),
+    ]),
   )
   let profiles = cfg.network_profiles()
   assert_eq(profiles.count(), 2UL)
@@ -75,8 +77,8 @@ test "CWMutableConfiguration flags and network profiles" {
   assert_eq(first.security(), @CoreWLAN.kCWSecurityWPA3Personal)
 
   let copy = @CoreWLAN.CWConfiguration::configuration_with_configuration(
-      cfg.as_cwconfiguration(),
-    )
+    cfg.as_cwconfiguration(),
+  )
   assert_true(copy.is_equal_to_configuration(cfg.as_cwconfiguration()))
   assert_true(copy.require_administrator_for_association())
   cfg.set_remember_joined_networks(true)
@@ -92,5 +94,8 @@ test "CoreWLAN enum values and constants" {
   assert_eq(@CoreWLAN.kCWInterfaceModeHostAP, 3L)
   assert_eq(@CoreWLAN.kCWInvalidParameterErr, -3900L)
   assert_eq(@CoreWLAN.CWEventTypeLinkQualityDidChange, 6L)
-  assert_eq(need(@CoreWLAN.cw_error_domain(), "CWErrorDomain"), "com.apple.coreWLAN.error")
+  assert_eq(
+    need(@CoreWLAN.cw_error_domain(), "CWErrorDomain"),
+    "com.apple.coreWLAN.error",
+  )
 }

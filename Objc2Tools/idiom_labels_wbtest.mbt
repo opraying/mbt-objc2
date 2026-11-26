@@ -16,9 +16,10 @@ test "labelled form: base from the first selector piece, deprecated long name" {
     #|pub fn W::make(self : W) -> W? {
     #|  W::init_with_rect_style_defer(self, 1, 2, true)
     #|}
-  let out = with_selectors([("W::init_with_rect_style_defer", "initWithRect:style:defer:")], fn() {
-    add_labelled_forms(src, "")
-  })
+  let out = with_selectors(
+    [("W::init_with_rect_style_defer", "initWithRect:style:defer:")],
+    fn() { add_labelled_forms(src, "") },
+  )
   inspect(
     out,
     content=(
@@ -83,8 +84,11 @@ test "labelled form: never takes a hand-written name" {
     #|pub fn W::init_with_rect_style(self : W, rect : Int, style : Int) -> W? {
     #|  x
     #|}
-  let out = with_selectors([("W::init_with_rect_style", "initWithRect:style:")], fn() {
-    add_labelled_forms(src, "pub fn W::init_with_rect(self : W) -> W {")
-  })
+  let out = with_selectors(
+    [("W::init_with_rect_style", "initWithRect:style:")],
+    fn() {
+      add_labelled_forms(src, "pub fn W::init_with_rect(self : W) -> W {")
+    },
+  )
   inspect(out == src, content="true")
 }

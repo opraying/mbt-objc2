@@ -127,7 +127,9 @@ fn doc_link_path(key : String) -> String? {
   let cls = rest[:sp].to_owned()
   let sel = rest[sp + 2:].to_owned()
   let candidates : Array[String] = []
-  if sel.has_prefix("set") && sel.has_suffix(":") && sel.length() > 4 &&
+  if sel.has_prefix("set") &&
+    sel.has_suffix(":") &&
+    sel.length() > 4 &&
     !sel[:sel.length() - 1].contains(":") {
     candidates.push(lower_first(sel[3:sel.length() - 1].to_owned()))
   } else if !sel.contains(":") {
@@ -178,7 +180,6 @@ fn method_doc_link_path(
   path
 }
 
-
 ///|
 fn with_link(text : String?, path : String?) -> String? {
   match path {
@@ -195,7 +196,11 @@ fn with_link(text : String?, path : String?) -> String? {
 
 ///|
 /// Header doc text for `key` plus its Apple documentation link.
-fn docs_and_link(on : Bool, docs : Map[String, String], key : String) -> String? {
+fn docs_and_link(
+  on : Bool,
+  docs : Map[String, String],
+  key : String,
+) -> String? {
   if !on {
     return docs.get(key)
   }

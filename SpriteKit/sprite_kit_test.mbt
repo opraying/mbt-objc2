@@ -72,6 +72,9 @@ test "SKSpriteNode size and SKAction sequence duration" {
 
   let move_act = @SpriteKit.SKAction::move_by_x(10.0, y=20.0, duration=0.5)
   let wait_act = @SpriteKit.SKAction::wait_for_duration(0.25)
-  let seq = need(@SpriteKit.SKAction::seq([move_act, wait_act]), "SKAction::seq")
+  let seq = need(
+    @SpriteKit.SKAction::seq([move_act, wait_act]),
+    "SKAction::seq",
+  )
   assert_eq(seq.duration(), 0.75)
 }

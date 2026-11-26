@@ -15,7 +15,6 @@ fn[T] need(value : T?, what : String) -> T {
   }
 }
 
-
 ///|
 /// The out-of-process picker is not offered on tvOS (the classes answer
 /// nil there).
@@ -26,6 +25,7 @@ fn picker_available() -> Bool {
   }
   true
 }
+
 ///|
 /// macOS and iOS ship every class these tests use; tvOS, watchOS and
 /// visionOS lack some. There a missing class skips the test.
@@ -52,7 +52,9 @@ test "PHPickerFilter images" {
     Some(s) => assert_true(s.length() > 0)
   }
   cfg.set_filter(Some(filter))
-  assert_true(need(cfg.filter(), "filter").as_nsobject().is_equal(filter.as_nsobject()))
+  assert_true(
+    need(cfg.filter(), "filter").as_nsobject().is_equal(filter.as_nsobject()),
+  )
 }
 
 ///|
@@ -62,9 +64,9 @@ test "PHPickerFilter composition and equality" {
   let videos = @PhotosUI.PHPickerFilter::videos_filter()
   let live = @PhotosUI.PHPickerFilter::live_photos_filter()
   assert_true(
-    images.as_nsobject().is_equal(
-      @PhotosUI.PHPickerFilter::images_filter().as_nsobject(),
-    ),
+    images
+    .as_nsobject()
+    .is_equal(@PhotosUI.PHPickerFilter::images_filter().as_nsobject()),
   )
   assert_false(images.as_nsobject().is_equal(videos.as_nsobject()))
   let any = @PhotosUI.PHPickerFilter::any_filter_matching_subfilters(
@@ -111,9 +113,9 @@ test "PHPickerConfiguration property and copy round-trip" {
   assert_eq(copied.selection(), @PhotosUI.PHPickerConfigurationSelectionOrdered)
   assert_eq(copied.preselected_asset_identifiers().len(), 1)
   assert_true(
-    need(copied.filter(), "filter").as_nsobject().is_equal(
-      @PhotosUI.PHPickerFilter::videos_filter().as_nsobject(),
-    ),
+    need(copied.filter(), "filter")
+    .as_nsobject()
+    .is_equal(@PhotosUI.PHPickerFilter::videos_filter().as_nsobject()),
   )
 }
 
@@ -131,11 +133,16 @@ test "PHPickerConfiguration mode, capabilities, and metadata options" {
     @PhotosUI.PHPickerCapabilities::staging_area()
   cfg.set_disabled_capabilities(caps)
   assert_eq(cfg.disabled_capabilities().bits(), 3L)
-  if cfg.as_nsobject().responds_to_selector(
-      @Objc2Runtime.sel_register(b"setMetadataOptions:"),
-    ) {
-    cfg.set_metadata_options(@PhotosUI.PHPickerMetadataOptions::remove_location())
-    assert_eq(cfg.metadata_options(), @PhotosUI.PHPickerMetadataOptions::remove_location())
+  if cfg
+    .as_nsobject()
+    .responds_to_selector(@Objc2Runtime.sel_register(b"setMetadataOptions:")) {
+    cfg.set_metadata_options(
+      @PhotosUI.PHPickerMetadataOptions::remove_location(),
+    )
+    assert_eq(
+      cfg.metadata_options(),
+      @PhotosUI.PHPickerMetadataOptions::remove_location(),
+    )
   }
 }
 
@@ -170,7 +177,10 @@ test "PHLivePhotoView muted and content mode round-trip" {
 ///|
 test "PhotosUI constants match headers" {
   assert_eq(@PhotosUI.PHPickerConfigurationSelectionContinuousAndOrdered, 3L)
-  assert_eq(@PhotosUI.PHPickerCapabilities::sensitivity_analysis_intervention().bits(), 16L)
+  assert_eq(
+    @PhotosUI.PHPickerCapabilities::sensitivity_analysis_intervention().bits(),
+    16L,
+  )
   assert_eq(@PhotosUI.PHPickerMetadataOptions::remove_captions().bits(), 2L)
   assert_eq(@PhotosUI.PHLivePhotoViewPlaybackStyleHint, 2L)
   assert_eq(@PhotosUI.PHProjectCreationSourceProjectExtension, 26L)

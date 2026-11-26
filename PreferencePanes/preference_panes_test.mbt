@@ -72,9 +72,16 @@ test "NSPreferencePane main view and key views round-trip" {
   p.set_first_key_view(Some(first))
   p.set_last_key_view(Some(last))
   assert_true(need(p.main_view(), "mainView").as_object() == main.as_object())
-  assert_true(need(p.initial_key_view(), "initialKeyView").as_object() == first.as_object())
-  assert_true(need(p.first_key_view(), "firstKeyView").as_object() == first.as_object())
-  assert_true(need(p.last_key_view(), "lastKeyView").as_object() == last.as_object())
+  assert_true(
+    need(p.initial_key_view(), "initialKeyView").as_object() ==
+    first.as_object(),
+  )
+  assert_true(
+    need(p.first_key_view(), "firstKeyView").as_object() == first.as_object(),
+  )
+  assert_true(
+    need(p.last_key_view(), "lastKeyView").as_object() == last.as_object(),
+  )
   p.set_last_key_view(None)
   assert_true(p.last_key_view() is None)
 }

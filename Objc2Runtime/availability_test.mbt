@@ -7,7 +7,9 @@ test "require_os: floor met is a no-op; above the running OS raises is_unavailab
   // The running version itself is enough.
   @Objc2Runtime.require_os("Probe::now", v, v, v, v, v, v)
   let raised = try {
-    @Objc2Runtime.require_os("Probe::future", 990000, 990000, 990000, 990000, 990000, 990000)
+    @Objc2Runtime.require_os(
+      "Probe::future", 990000, 990000, 990000, 990000, 990000, 990000,
+    )
     None
   } catch {
     e => Some(e)
@@ -31,7 +33,11 @@ test "with_timeout: a completion that never fires raises is_timeout and cancels 
   // The operation a generated companion started: an NSProgress it would
   // `cancel_with`.
   let cls = @Objc2Runtime.class_get(b"NSProgress")
-  let progress = @Objc2Runtime.msg_send_id(cls, @Objc2Runtime.sel_register(b"new"), @Objc2Runtime.New).unwrap()
+  let progress = @Objc2Runtime.msg_send_id(
+    cls,
+    @Objc2Runtime.sel_register(b"new"),
+    @Objc2Runtime.New,
+  ).unwrap()
   let result : Ref[String] = Ref("")
   @Objc2Runtime.run_async(() => {
     let never = @Objc2Runtime.AsyncBox::new()
@@ -39,7 +45,11 @@ test "with_timeout: a completion that never fires raises is_timeout and cancels 
     never.cancel_with(progress)
     let r = @Objc2Runtime.with_timeout(30, () => never.wait_id_error()) catch {
       e => {
-        result.val = if e.is_timeout() { "timeout: \{e.message()}" } else { "other: \{e}" }
+        result.val = if e.is_timeout() {
+          "timeout: \{e.message()}"
+        } else {
+          "other: \{e}"
+        }
         None
       }
     }
@@ -52,10 +62,17 @@ test "with_timeout: a completion that never fires raises is_timeout and cancels 
     let granted = @Objc2Runtime.with_timeout(1000, () => ok.wait_bool_error()) catch {
       _ => false
     }
-    assert_true(granted) catch { _ => abort("granted") }
+    assert_true(granted) catch {
+      _ => abort("granted")
+    }
   })
   assert_eq(result.val, "timeout: Timed out after 30 ms")
-  assert_true(@Objc2Runtime.msg_send_bool(progress, @Objc2Runtime.sel_register(b"isCancelled")))
+  assert_true(
+    @Objc2Runtime.msg_send_bool(
+      progress,
+      @Objc2Runtime.sel_register(b"isCancelled"),
+    ),
+  )
 }
 
 ///|
@@ -63,20 +80,26 @@ test "AsyncStream capacity: drop oldest / drop newest, pending and dropped count
   @Objc2Runtime.run_async(() => {
     let oldest = @Objc2Runtime.AsyncStream::new(capacity=2)
     let push = oldest.block_i64()
-    for i in 1..=5 {
+    for i in 1..<=5 {
       @Objc2Runtime.block_call_i64(push, i.to_int64())
     }
-    assert_eq(oldest.pending(), 2) catch { _ => abort("pending") }
-    assert_eq(oldest.dropped(), 3L) catch { _ => abort("dropped") }
+    assert_eq(oldest.pending(), 2) catch {
+      _ => abort("pending")
+    }
+    assert_eq(oldest.dropped(), 3L) catch {
+      _ => abort("dropped")
+    }
     oldest.close()
     let got : Array[Int64] = []
     while oldest.next_i64() is Some(v) {
       got.push(v)
     }
-    assert_eq(got, [4L, 5L]) catch { _ => abort("drop oldest keeps the newest") }
+    assert_eq(got, [4L, 5L]) catch {
+      _ => abort("drop oldest keeps the newest")
+    }
     let newest = @Objc2Runtime.AsyncStream::new(capacity=2, drop_newest=true)
     let push2 = newest.block_i64()
-    for i in 1..=5 {
+    for i in 1..<=5 {
       @Objc2Runtime.block_call_i64(push2, i.to_int64())
     }
     newest.close()
@@ -84,16 +107,28 @@ test "AsyncStream capacity: drop oldest / drop newest, pending and dropped count
     while newest.next_i64() is Some(v) {
       got2.push(v)
     }
-    assert_eq(got2, [1L, 2L]) catch { _ => abort("drop newest keeps the oldest") }
-    assert_eq(newest.dropped(), 3L) catch { _ => abort("dropped newest") }
+    assert_eq(got2, [1L, 2L]) catch {
+      _ => abort("drop newest keeps the oldest")
+    }
+    assert_eq(newest.dropped(), 3L) catch {
+      _ => abort("dropped newest")
+    }
     // Unbounded default: nothing dropped; a timed-out next leaves items.
     let open = @Objc2Runtime.AsyncStream::new()
     let r = @Objc2Runtime.with_timeout_ms(20, () => open.next_i64())
-    assert_true(r is None) catch { _ => abort("idle next times out") }
+    assert_true(r is None) catch {
+      _ => abort("idle next times out")
+    }
     @Objc2Runtime.block_call_i64(open.block_i64(), 7L)
-    assert_eq(open.pending(), 1) catch { _ => abort("pending after timeout") }
-    assert_eq(open.next_i64(), Some(7L)) catch { _ => abort("item kept") }
-    assert_eq(open.dropped(), 0L) catch { _ => abort("unbounded drops nothing") }
+    assert_eq(open.pending(), 1) catch {
+      _ => abort("pending after timeout")
+    }
+    assert_eq(open.next_i64(), Some(7L)) catch {
+      _ => abort("item kept")
+    }
+    assert_eq(open.dropped(), 0L) catch {
+      _ => abort("unbounded drops nothing")
+    }
   })
 }
 
@@ -118,10 +153,14 @@ test "O6/O8/O9: CocoaError::is_cancelled, Subscription, dispatch_main, async sco
     @Objc2Runtime.object_or_none(None),
     @Objc2Runtime.Other,
   )
-  assert_true(@Objc2Runtime.CocoaError::from_object(url_cancel).unwrap().is_cancelled())
+  assert_true(
+    @Objc2Runtime.CocoaError::from_object(url_cancel).unwrap().is_cancelled(),
+  )
 
   let cancelled = Ref(0)
-  let sub = @Objc2Runtime.Subscription::new(fn() { cancelled.val = cancelled.val + 1 })
+  let sub = @Objc2Runtime.Subscription::new(fn() {
+    cancelled.val = cancelled.val + 1
+  })
   assert_true(sub.is_active())
   sub.cancel()
   sub.cancel()
@@ -132,7 +171,9 @@ test "O6/O8/O9: CocoaError::is_cancelled, Subscription, dispatch_main, async sco
     .with_methods(fn(m) { m.add_bool("ok", fn(_me) { true }) })
     .instance()
     .unwrap()
-  assert_true(@Objc2Runtime.msg_send_bool(flag_obj, @Objc2Runtime.sel_register(b"ok")))
+  assert_true(
+    @Objc2Runtime.msg_send_bool(flag_obj, @Objc2Runtime.sel_register(b"ok")),
+  )
 
   let hits = Ref(0)
   let blk = @Objc2Runtime.block_void(fn() { hits.val = hits.val + 1 }).unwrap()
@@ -149,7 +190,7 @@ test "O6/O8/O9: CocoaError::is_cancelled, Subscription, dispatch_main, async sco
   assert_true(ran.val)
 
   @Objc2Runtime.run_async_with_runloop(async fn() {
-    let q : @Objc2Runtime.AsyncQueue[Int] = @Objc2Runtime.AsyncQueue::unbounded()
+    let q : @Objc2Runtime.AsyncQueue[Int32] = @Objc2Runtime.AsyncQueue::unbounded()
     q.put(42)
     let got = Ref(0)
     @Objc2Runtime.with_async_scope(async fn(scope) {

@@ -1,63 +1,63 @@
 ///|
 /// IOReturn codes from `src/error.rs` (`IOReturn` constants are toml-skipped
 /// in favour of these). Do not re-express `iokit_common_err!`.
-pub const IO_RETURN_SUCCESS : Int = 0
+pub const IO_RETURN_SUCCESS : Int32 = 0
 
 ///|
 /// `kIOReturnError` = `sys_iokit | sub_iokit_common | 0x2bc`.
-pub const IO_RETURN_ERROR : Int = -536870212
+pub const IO_RETURN_ERROR : Int32 = -536870212
 
 ///|
 /// Core `IOReturn` constants (`IOKit/IOReturn.h`).
-pub const K_IO_RETURN_SUCCESS : Int = 0
+pub const K_IO_RETURN_SUCCESS : Int32 = 0
 
 ///|
-pub const K_IO_RETURN_ERROR : Int = -536870212
+pub const K_IO_RETURN_ERROR : Int32 = -536870212
 
 ///|
-pub const K_IO_RETURN_NO_MEMORY : Int = -536870211
+pub const K_IO_RETURN_NO_MEMORY : Int32 = -536870211
 
 ///|
-pub const K_IO_RETURN_NO_RESOURCES : Int = -536870210
+pub const K_IO_RETURN_NO_RESOURCES : Int32 = -536870210
 
 ///|
-pub const K_IO_RETURN_IPC_ERROR : Int = -536870209
+pub const K_IO_RETURN_IPC_ERROR : Int32 = -536870209
 
 ///|
-pub const K_IO_RETURN_NO_DEVICE : Int = -536870208
+pub const K_IO_RETURN_NO_DEVICE : Int32 = -536870208
 
 ///|
-pub const K_IO_RETURN_NOT_PRIVILEGED : Int = -536870207
+pub const K_IO_RETURN_NOT_PRIVILEGED : Int32 = -536870207
 
 ///|
-pub const K_IO_RETURN_BAD_ARGUMENT : Int = -536870206
+pub const K_IO_RETURN_BAD_ARGUMENT : Int32 = -536870206
 
 ///|
-pub const K_IO_RETURN_UNSUPPORTED : Int = -536870201
+pub const K_IO_RETURN_UNSUPPORTED : Int32 = -536870201
 
 ///|
-pub const K_IO_RETURN_NOT_OPEN : Int = -536870195
+pub const K_IO_RETURN_NOT_OPEN : Int32 = -536870195
 
 ///|
-pub const K_IO_RETURN_BUSY : Int = -536870187
+pub const K_IO_RETURN_BUSY : Int32 = -536870187
 
 ///|
-pub const K_IO_RETURN_TIMEOUT : Int = -536870186
+pub const K_IO_RETURN_TIMEOUT : Int32 = -536870186
 
 ///|
-pub const K_IO_RETURN_NOT_READY : Int = -536870184
+pub const K_IO_RETURN_NOT_READY : Int32 = -536870184
 
 ///|
-pub const K_IO_RETURN_ABORTED : Int = -536870165
+pub const K_IO_RETURN_ABORTED : Int32 = -536870165
 
 ///|
-pub const K_IO_RETURN_NOT_FOUND : Int = -536870160
+pub const K_IO_RETURN_NOT_FOUND : Int32 = -536870160
 
 ///|
-pub const K_IO_RETURN_INVALID : Int = -536870911
+pub const K_IO_RETURN_INVALID : Int32 = -536870911
 
 ///|
-extern "C" fn objc2_iokit_main_port_default() -> UInt = "objc2_iokit_main_port_default"
+extern "C" fn objc2_iokit_main_port_default() -> UInt32 = "objc2_iokit_main_port_default"
 
 ///|
 #borrow(name)
@@ -68,23 +68,23 @@ extern "C" fn objc2_iokit_service_matching(
 ///|
 #borrow(matching)
 extern "C" fn objc2_iokit_service_get_matching_service(
-  master_port : UInt,
+  master_port : UInt32,
   matching : @CoreFoundation.CFMutableDictionary,
-) -> UInt = "objc2_iokit_service_get_matching_service"
+) -> UInt32 = "objc2_iokit_service_get_matching_service"
 
 ///|
 #borrow(key)
 extern "C" fn objc2_iokit_registry_entry_cf_property(
-  entry : UInt,
+  entry : UInt32,
   key : @CoreFoundation.CFString,
 ) -> CFType = "objc2_iokit_registry_entry_cf_property"
 
 ///|
-extern "C" fn objc2_iokit_object_release(obj : UInt) -> Int = "objc2_iokit_object_release"
+extern "C" fn objc2_iokit_object_release(obj : UInt32) -> Int32 = "objc2_iokit_object_release"
 
 ///|
 /// Default IOKit master/main port (`kIOMainPortDefault`, 0 on non-macOS).
-pub fn io_main_port_default() -> UInt {
+pub fn io_main_port_default() -> UInt32 {
   objc2_iokit_main_port_default()
 }
 
@@ -104,9 +104,9 @@ pub fn io_service_matching_dict(
 /// retaining `matching` internally so callers never lose ownership of their
 /// dictionary. Returns `0U` (`MACH_PORT_NULL`) on non-macOS or no match.
 pub fn io_service_get_matching_service(
-  master_port : UInt,
+  master_port : UInt32,
   matching : @CoreFoundation.CFMutableDictionary,
-) -> UInt {
+) -> UInt32 {
   objc2_iokit_service_get_matching_service(master_port, matching)
 }
 
@@ -114,7 +114,7 @@ pub fn io_service_get_matching_service(
 /// Read a `CFType` property from an IORegistry entry
 /// (`IORegistryEntryCreateCFProperty`), managed by `CFRetained`.
 pub fn io_registry_entry_cf_property(
-  entry : UInt,
+  entry : UInt32,
   key : String,
 ) -> @Objc2Runtime.CFRetained[CFType]? {
   match @CoreFoundation.cfstring_from_string(key) {
@@ -130,6 +130,6 @@ pub fn io_registry_entry_cf_property(
 
 ///|
 /// Release an IOKit `io_object_t` handle (`IOObjectRelease`), returning raw `IOReturn`.
-pub fn io_object_release_code(obj : UInt) -> Int {
+pub fn io_object_release_code(obj : UInt32) -> Int32 {
   objc2_iokit_object_release(obj)
 }

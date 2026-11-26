@@ -3,13 +3,18 @@
 
 ///|
 test "url: from_string" {
-  let url = need(@CoreFoundation.cf_url_from_string("https://example.com/xyz"), "url")
+  let url = need(
+    @CoreFoundation.cf_url_from_string("https://example.com/xyz"),
+    "url",
+  )
   assert_eq(port_file_path(url.raw()), Some(b"/xyz"))
   assert_eq(@CoreFoundation.cf_url_string(url.raw()), "https://example.com/xyz")
   // Invalid.
   assert_true(@CoreFoundation.cf_url_from_string("\u{0}") is None)
   // Also invalid.
-  assert_true(@CoreFoundation.cf_url_from_string("http://example.com/%a") is None)
+  assert_true(
+    @CoreFoundation.cf_url_from_string("http://example.com/%a") is None,
+  )
   // Though from_str_unchecked (CFURLCreateWithBytes) succeeds.
   let url = need(port_url_unchecked(b"http://example.com/%a"), "unchecked")
   assert_eq(@CoreFoundation.cf_url_string(url.raw()), "http://example.com/%25a")

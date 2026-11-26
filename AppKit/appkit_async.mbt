@@ -57,18 +57,14 @@ pub fn NSTextField::label_on_main(
 
 ///|
 /// Construct an `NSButton` on the main thread.
-pub fn NSButton::new_on_main(
-  mtm : @Objc2Runtime.MainThreadMarker,
-) -> NSButton {
+pub fn NSButton::new_on_main(mtm : @Objc2Runtime.MainThreadMarker) -> NSButton {
   ignore(mtm)
   NSButton::new()
 }
 
 ///|
 /// Construct an `NSAlert` on the main thread.
-pub fn NSAlert::new_on_main(
-  mtm : @Objc2Runtime.MainThreadMarker,
-) -> NSAlert {
+pub fn NSAlert::new_on_main(mtm : @Objc2Runtime.MainThreadMarker) -> NSAlert {
   ignore(mtm)
   NSAlert::new()
 }

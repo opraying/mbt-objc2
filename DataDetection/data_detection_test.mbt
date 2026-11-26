@@ -36,7 +36,10 @@ fn detect(patterns : Array[@Foundation.NSString]) -> @Foundation.NSDictionary {
         assert_true(
           pb.set_string(
             @Foundation.NSString::of(sample),
-            for_type=need(@AppKit.ns_pasteboard_type_string(), "NSPasteboardTypeString"),
+            for_type=need(
+              @AppKit.ns_pasteboard_type_string(),
+              "NSPasteboardTypeString",
+            ),
           ),
         ) catch {
           _ => abort("set_string_for_type")
@@ -75,19 +78,24 @@ fn has_pasteboard() -> Bool {
     return true
   }
   guard @UIKit.UIPasteboard::static_class() is Some(_) else { return false }
-  @UIKit.UIDevice::current_device().user_interface_idiom() != @UIKit.UIUserInterfaceIdiomTV
+  @UIKit.UIDevice::current_device().user_interface_idiom() !=
+  @UIKit.UIUserInterfaceIdiomTV
 }
 
 ///|
 fn pattern(mac : String?, ios : String?) -> @Foundation.NSString {
   match @AppKit.NSPasteboard::static_class() {
-    Some(_) => @Foundation.NSString::of(need(mac, "NSPasteboardDetectionPattern"))
+    Some(_) =>
+      @Foundation.NSString::of(need(mac, "NSPasteboardDetectionPattern"))
     None => @Foundation.NSString::of(need(ios, "UIPasteboardDetectionPattern"))
   }
 }
 
 ///|
-fn matches(dict : @Foundation.NSDictionary, key : @Foundation.NSString) -> Array[@Objc2Runtime.Object] {
+fn matches(
+  dict : @Foundation.NSDictionary,
+  key : @Foundation.NSString,
+) -> Array[@Objc2Runtime.Object] {
   let arr = @Foundation.NSArray::from_object(
     need(dict.get(key.as_nsobject()), "no value for \{key.to_string()}").as_object(),
   )
@@ -125,11 +133,11 @@ test "pasteboard detection vends DDMatchLink, DDMatchPhoneNumber, DDMatchEmailAd
     ),
   )
   let url = link.url()
-  assert_eq(need(url.absolute_string(), "absoluteString"), "https://example.com/moonbit")
   assert_eq(
-    link.as_ddmatch().matched_string(),
+    need(url.absolute_string(), "absoluteString"),
     "https://example.com/moonbit",
   )
+  assert_eq(link.as_ddmatch().matched_string(), "https://example.com/moonbit")
 
   let phones = matches(dict, phone_p)
   assert_true(phones.length() >= 1)
@@ -137,9 +145,7 @@ test "pasteboard detection vends DDMatchLink, DDMatchPhoneNumber, DDMatchEmailAd
   let number = phone.phone_number()
   assert_true(number.contains("408"))
   assert_true(number.contains("555"))
-  assert_true(
-    phone.as_ddmatch().matched_string().contains("555-0123"),
-  )
+  assert_true(phone.as_ddmatch().matched_string().contains("555-0123"))
 
   let emails = matches(dict, email_p)
   assert_true(emails.length() >= 1)
@@ -169,8 +175,14 @@ test "DDMatch subclasses are registered under DDMatch" {
     ("DDMatchLink", @DataDetection.DDMatchLink::static_class()),
     ("DDMatchPhoneNumber", @DataDetection.DDMatchPhoneNumber::static_class()),
     ("DDMatchEmailAddress", @DataDetection.DDMatchEmailAddress::static_class()),
-    ("DDMatchPostalAddress", @DataDetection.DDMatchPostalAddress::static_class()),
-    ("DDMatchCalendarEvent", @DataDetection.DDMatchCalendarEvent::static_class()),
+    (
+      "DDMatchPostalAddress",
+      @DataDetection.DDMatchPostalAddress::static_class(),
+    ),
+    (
+      "DDMatchCalendarEvent",
+      @DataDetection.DDMatchCalendarEvent::static_class(),
+    ),
     (
       "DDMatchShipmentTrackingNumber",
       @DataDetection.DDMatchShipmentTrackingNumber::static_class(),

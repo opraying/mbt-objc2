@@ -12,7 +12,7 @@ test "NSURLSessionDataDelegate hook: typed completion handler, background-thread
       _session,
       _task,
       _response,
-      complete
+      complete,
     ) {
       seen_main.push(@Objc2Runtime.is_main_thread())
       complete(@Foundation.NSURLSessionResponseDisposition::allow())
@@ -21,7 +21,7 @@ test "NSURLSessionDataDelegate hook: typed completion handler, background-thread
       _me,
       _session,
       _task,
-      data
+      data,
     ) {
       seen_main.push(data.length() == 3UL)
     })
@@ -34,12 +34,11 @@ test "NSURLSessionDataDelegate hook: typed completion handler, background-thread
   let response = @Foundation.NSURLResponse::new()
   let got : Array[@Foundation.NSURLSessionResponseDisposition] = []
   // 1. Main thread, through the generated caller.
-  delegate.url_session_data_task_did_receive_response(
-    session,
-    task,
-    response,
-    fn(d) { got.push(d) },
-  )
+  delegate.url_session_data_task_did_receive_response(session, task, response, fn(
+    d,
+  ) {
+    got.push(d)
+  })
   delegate.url_session_data_task_did_receive_data(
     session,
     task,

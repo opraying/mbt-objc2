@@ -25,7 +25,7 @@ pub extend CursorStyle with Eq::{equal, not_equal}
 pub extend CursorStyle with @debug.Debug::{to_repr}
 
 ///|
-pub impl Show for CursorStyle with output(self, logger) {
+pub impl Show for CursorStyle with fn output(self, logger) {
   let name = match self {
     Arrow => "Arrow"
     PointingHand => "PointingHand"
@@ -145,7 +145,7 @@ pub fn NSView::clear_cursor(self : NSView) -> Unit {
 }
 
 ///|
-let cached_invisible_cursor : Ref[NSCursor?] = { val: None }
+let cached_invisible_cursor : Ref[NSCursor?] = { val: None, }
 
 ///|
 /// A 1×1 transparent `NSCursor` (`NSCursor::invisible()`), cached per process.
@@ -242,7 +242,7 @@ pub fn NSEvent::on_local_events(
   match NSEvent::add_local_monitor_for_events_matching_mask(mask, handler~) {
     None => @Objc2Runtime.Subscription::empty()
     Some(tok) => {
-      let slot : Ref[@Foundation.NSObject?] = { val: Some(tok) }
+      let slot : Ref[@Foundation.NSObject?] = { val: Some(tok), }
       @Objc2Runtime.Subscription::with_active(
         fn() {
           match slot.val {
@@ -353,8 +353,8 @@ pub fn NSView::on_mouse_tracking(
   )
   self.add_tracking_area(area)
   let weak_view = @Objc2Runtime.WeakRef::new(self)
-  let owner_slot : Ref[@Foundation.NSObject?] = { val: Some(owner_obj) }
-  let area_slot : Ref[NSTrackingArea?] = { val: Some(area) }
+  let owner_slot : Ref[@Foundation.NSObject?] = { val: Some(owner_obj), }
+  let area_slot : Ref[NSTrackingArea?] = { val: Some(area), }
   @Objc2Runtime.Subscription::with_active(
     fn() {
       if active.val {

@@ -21,7 +21,9 @@ test "CMBlockBuffer empty create" {
   assert_true(@CoreMedia.cm_block_buffer_is_empty(buf.raw()))
   assert_eq(@CoreMedia.cm_block_buffer_get_data_length(buf.raw()), 0UL)
   assert_eq(
-    @CoreFoundation.cf_get_type_id(@CoreMedia.cmblockbuffer_as_cftype(buf.raw())),
+    @CoreFoundation.cf_get_type_id(
+      @CoreMedia.cmblockbuffer_as_cftype(buf.raw()),
+    ),
     @CoreMedia.cm_block_buffer_get_type_id(),
   )
 }
@@ -47,6 +49,7 @@ test "CMTime make get seconds compare" {
 test "CMSampleBuffer type id" {
   assert_true(@CoreMedia.cm_sample_buffer_get_type_id() > 0UL)
 }
+
 ///|
 /// `CMTag` fields spelled with an enum group are typed in the tuple.
 test "CMTag tuple fields use the enum newtypes" {

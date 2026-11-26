@@ -28,9 +28,10 @@ test "HKActivityRingView activitySummary round-trip (iOS)" {
   let ring = @HealthKitUI.HKActivityRingView::new_on_main(mtm)
   assert_true(ring.as_uiview().as_nsobject().is_kind_of_class(cls))
   assert_true(
-    ring.as_uiview().as_nsobject().is_kind_of_class(
-      need(@UIKit.UIView::static_class(), "UIView class"),
-    ),
+    ring
+    .as_uiview()
+    .as_nsobject()
+    .is_kind_of_class(need(@UIKit.UIView::static_class(), "UIView class")),
   )
   assert_true(ring.activity_summary() is None)
 

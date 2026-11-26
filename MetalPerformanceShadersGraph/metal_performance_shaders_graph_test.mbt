@@ -49,7 +49,7 @@ fn f32_bytes(xs : Array[Float]) -> Bytes {
 fn bytes_f32(b : Bytes) -> Array[Float] {
   let out = []
   for i in 0..<(b.length() / 4) {
-    let mut u : UInt = 0
+    let mut u : UInt32 = 0
     for k in 0..<4 {
       u = u | (b[i * 4 + k].to_uint() << (8 * k))
     }
@@ -64,9 +64,14 @@ fn shape(dims : Array[Int64]) -> @Foundation.NSObject {
 }
 
 ///|
-fn read_f32(data : @MetalPerformanceShadersGraph.MPSGraphTensorData, n : Int) -> Array[Float] {
+fn read_f32(
+  data : @MetalPerformanceShadersGraph.MPSGraphTensorData,
+  n : Int32,
+) -> Array[Float] {
   let nd = data.mpsndarray()
-  assert_eq(nd.number_of_dimensions(), 1UL) catch { _ => abort("rank") }
+  assert_eq(nd.number_of_dimensions(), 1UL) catch {
+    _ => abort("rank")
+  }
   let buf = Bytes::make(n * 4, b'\x00')
   // One dense stride per dimension (NSInteger).
   let stride = Bytes::from_array([b'\x04', 0, 0, 0, 0, 0, 0, 0])
@@ -82,8 +87,8 @@ test "MPSGraph new and device" {
     return
   }
   let gdev = @MetalPerformanceShadersGraph.MPSGraphDevice::device_with_mtl_device(
-      @Metal.MTLDevice::from_object(system_ns_device().as_object()),
-    )
+    @Metal.MTLDevice::from_object(system_ns_device().as_object()),
+  )
   match gdev.metal_device() {
     None => abort("metalDevice")
     Some(d) => assert_true(d.as_object() == system_ns_device().as_object())
@@ -95,12 +100,14 @@ test "MPSGraph placeholder + constant, multiply, reduce, run" {
   let f32 = @MetalPerformanceShaders.MPSDataTypeFloat32
   let graph = @MetalPerformanceShadersGraph.MPSGraph::new()
   let a = graph.placeholder_with_shape_data_type(
-      Some(shape([4L])),
-      f32,
-      name=@Foundation.NSString::of("a"),
-    )
+    Some(shape([4L])),
+    f32,
+    name=@Foundation.NSString::of("a"),
+  )
   assert_eq(a.data_type(), f32)
-  let a_shape = @Foundation.NSArray::from_object(need(a.shape(), "shape").as_object())
+  let a_shape = @Foundation.NSArray::from_object(
+    need(a.shape(), "shape").as_object(),
+  )
   assert_eq(a_shape.len(), 1L)
   let ten = graph.constant_with_scalar_shape(10.0, shape([4L]), data_type=f32)
   let two = graph.constant_with_scalar(2.0, data_type=f32)
@@ -113,21 +120,23 @@ test "MPSGraph placeholder + constant, multiply, reduce, run" {
   }
 
   let gdev = @MetalPerformanceShadersGraph.MPSGraphDevice::device_with_mtl_device(
-      @Metal.MTLDevice::from_object(system_ns_device().as_object()),
-    )
+    @Metal.MTLDevice::from_object(system_ns_device().as_object()),
+  )
   let input = @MetalPerformanceShadersGraph.MPSGraphTensorData::alloc().init_with_device(
-      gdev,
-      data=@Foundation.NSData::from_bytes(f32_bytes([1.0, 2.0, 3.0, 4.0])),
-      shape=shape([4L]),
-      data_type=f32,
-    )
+    gdev,
+    data=@Foundation.NSData::from_bytes(f32_bytes([1.0, 2.0, 3.0, 4.0])),
+    shape=shape([4L]),
+    data_type=f32,
+  )
   assert_eq(input.data_type(), f32)
   let feeds = @Foundation.NSDictionary::of_pairs([(a, input)])
   let results = @Foundation.NSDictionary::from_object(
-    graph.run_with_feeds(
-        feeds.as_nsobject(),
-        target_tensors=@Foundation.NSArrayOf::from_array([prod, total]),
-      ).as_object(),
+    graph
+    .run_with_feeds(
+      feeds.as_nsobject(),
+      target_tensors=@Foundation.NSArrayOf::from_array([prod, total]),
+    )
+    .as_object(),
   )
   assert_eq(results.len(), 2L)
   let prod_data = @MetalPerformanceShadersGraph.MPSGraphTensorData::from_object(

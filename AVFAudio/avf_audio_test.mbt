@@ -132,9 +132,9 @@ test "AVAudioEngine offline attach, connect, and detach AVAudioPlayerNode" {
     format=fmt,
   )
   let points = engine.output_connection_points_for_node(
-      player.as_avaudionode(),
-      output_bus=0UL,
-    )
+    player.as_avaudionode(),
+    output_bus=0UL,
+  )
   assert_eq(points.count(), 1UL)
 
   engine.detach_node(player.as_avaudionode())

@@ -41,13 +41,22 @@ test "ICDeviceBrowser browsedDeviceTypeMask round-trip without browsing" {
 ///|
 test "ImageCaptureCore string constants" {
   let s = fn(o : String?, what : String) { need(o, what) }
-  assert_eq(s(@ImageCaptureCore.ic_transport_type_usb(), "USB"), "ICTransportTypeUSB")
+  assert_eq(
+    s(@ImageCaptureCore.ic_transport_type_usb(), "USB"),
+    "ICTransportTypeUSB",
+  )
   assert_eq(
     s(@ImageCaptureCore.ic_transport_type_mass_storage(), "MassStorage"),
     "ICTransportTypeMassStorage",
   )
-  assert_eq(s(@ImageCaptureCore.ic_error_domain(), "ICErrorDomain"), "com.apple.ImageCaptureCore")
-  assert_eq(s(@ImageCaptureCore.ic_delete_successful(), "ICDeleteSuccessful"), "ICDeleteSuccessful")
+  assert_eq(
+    s(@ImageCaptureCore.ic_error_domain(), "ICErrorDomain"),
+    "com.apple.ImageCaptureCore",
+  )
+  assert_eq(
+    s(@ImageCaptureCore.ic_delete_successful(), "ICDeleteSuccessful"),
+    "ICDeleteSuccessful",
+  )
   assert_eq(s(@ImageCaptureCore.ic_overwrite(), "ICOverwrite"), "ICOverwrite")
 }
 

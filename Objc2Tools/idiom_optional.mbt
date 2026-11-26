@@ -47,7 +47,10 @@ fn optional_param(p : String) -> (String, String, Bool)? {
 ///|
 /// Splits the argument list of a call whose `(` is at `chars[open]`:
 /// `(args, index of the closing paren)`, or `None` if unbalanced on the line.
-fn split_call_args(chars : Array[Char], open : Int) -> (Array[String], Int)? {
+fn split_call_args(
+  chars : Array[Char],
+  open : Int32,
+) -> (Array[String], Int32)? {
   let n = chars.length()
   let args : Array[String] = []
   let cur = StringBuilder()
@@ -109,7 +112,7 @@ fn split_call_args(chars : Array[Char], open : Int) -> (Array[String], Int)? {
 /// `name?=arg` / `name=arg`.
 pub fn rewrite_trailing_optionals(text : String) -> String {
   // name → (arity, first optional index, [(label, nullable)])
-  let sigs : Map[String, (Int, Int, Array[(String, Bool)])] = Map([])
+  let sigs : Map[String, (Int32, Int32, Array[(String, Bool)])] = Map([])
   let out_lines : Array[String] = []
   for raw in text.split("\n") {
     let line = raw.to_owned()
@@ -149,7 +152,8 @@ pub fn rewrite_trailing_optionals(text : String) -> String {
       out_lines.push(line)
       continue
     }
-    let non_self = n - (if n > 0 && h.params[0].has_prefix("self : ") { 1 } else { 0 })
+    let non_self = n -
+      (if n > 0 && h.params[0].has_prefix("self : ") { 1 } else { 0 })
     if non_self == 1 && opts.length() == 1 {
       let (pname, _, nullable) = opts[0]
       // A lone option set is the point of the call (`attrs.is_valid(attr)`).
@@ -165,7 +169,9 @@ pub fn rewrite_trailing_optionals(text : String) -> String {
       } else {
         m
       }
-      if base.has_prefix("set_") || base == pname || base.has_suffix("_\{pname}") {
+      if base.has_prefix("set_") ||
+        base == pname ||
+        base.has_suffix("_\{pname}") {
         out_lines.push(line)
         continue
       }
@@ -211,15 +217,16 @@ pub fn rewrite_trailing_optionals(text : String) -> String {
     buf.write_string(tok)
     i = k
     // Skip the definition itself (`fn Type::m(`).
-    let is_def = i - tok.length() >= 1 && {
-      let start = i - tok.length()
-      let mut b = start - 1
-      while b >= 0 && chars[b] == ' ' {
-        b = b - 1
-      }
-      (b >= 1 && chars[b] == 'n' && chars[b - 1] == 'f') ||
-      (b >= 0 && chars[b] == ']')
-    }
+    let is_def = i - tok.length() >= 1 &&
+      ({
+        let start = i - tok.length()
+        let mut b = start - 1
+        while b >= 0 && chars[b] == ' ' {
+          b = b - 1
+        }
+        (b >= 1 && chars[b] == 'n' && chars[b - 1] == 'f') ||
+        (b >= 0 && chars[b] == ']')
+      })
     if is_def || k >= len || chars[k] != '(' {
       continue
     }
@@ -240,7 +247,13 @@ pub fn rewrite_trailing_optionals(text : String) -> String {
         new_args.push(args[a])
       } else {
         let (label, nullable) = labels[a - first]
-        new_args.push(if nullable { "\{label}?=\{args[a]}" } else { "\{label}=\{args[a]}" })
+        new_args.push(
+          if nullable {
+            "\{label}?=\{args[a]}"
+          } else {
+            "\{label}=\{args[a]}"
+          },
+        )
       }
     }
     buf.write_string("(\{new_args.join(", ")})")

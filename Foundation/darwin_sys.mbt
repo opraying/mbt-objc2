@@ -9,7 +9,7 @@
 #borrow(name_cstr, ok)
 extern "C" fn objc2_foundation_sysctl_string(
   name_cstr : Bytes,
-  ok : FixedArray[Int],
+  ok : FixedArray[Int32],
 ) -> Bytes = "objc2_foundation_sysctl_string"
 
 ///|
@@ -17,21 +17,21 @@ extern "C" fn objc2_foundation_sysctl_string(
 extern "C" fn objc2_foundation_sysctl_int64(
   name_cstr : Bytes,
   out_val : FixedArray[Int64],
-) -> Int = "objc2_foundation_sysctl_int64"
+) -> Int32 = "objc2_foundation_sysctl_int64"
 
 ///|
 #borrow(ok)
-extern "C" fn objc2_foundation_host_uuid(ok : FixedArray[Int]) -> Bytes = "objc2_foundation_host_uuid"
+extern "C" fn objc2_foundation_host_uuid(ok : FixedArray[Int32]) -> Bytes = "objc2_foundation_host_uuid"
 
 ///|
 #borrow(ok)
-extern "C" fn objc2_foundation_executable_path(ok : FixedArray[Int]) -> Bytes = "objc2_foundation_executable_path"
+extern "C" fn objc2_foundation_executable_path(ok : FixedArray[Int32]) -> Bytes = "objc2_foundation_executable_path"
 
 ///|
 #borrow(out_bytes)
 extern "C" fn objc2_foundation_process_memory_rss_bytes(
   out_bytes : FixedArray[UInt64],
-) -> Int = "objc2_foundation_process_memory_rss_bytes"
+) -> Int32 = "objc2_foundation_process_memory_rss_bytes"
 
 ///|
 extern "C" fn objc2_foundation_monotonic_nanos() -> UInt64 = "objc2_foundation_monotonic_nanos"
@@ -41,7 +41,7 @@ extern "C" fn objc2_foundation_monotonic_nanos() -> UInt64 = "objc2_foundation_m
 extern "C" fn objc2_foundation_atomic_swap_files(
   path_a_cstr : Bytes,
   path_b_cstr : Bytes,
-) -> Int = "objc2_foundation_atomic_swap_files"
+) -> Int32 = "objc2_foundation_atomic_swap_files"
 
 ///|
 #borrow(out_user, out_system, out_idle, out_nice)
@@ -50,13 +50,13 @@ extern "C" fn objc2_foundation_host_cpu_ticks(
   out_system : FixedArray[UInt64],
   out_idle : FixedArray[UInt64],
   out_nice : FixedArray[UInt64],
-) -> Int = "objc2_foundation_host_cpu_ticks"
+) -> Int32 = "objc2_foundation_host_cpu_ticks"
 
 ///|
 #borrow(out_nanos)
 extern "C" fn objc2_foundation_process_cpu_time_nanos(
   out_nanos : FixedArray[UInt64],
-) -> Int = "objc2_foundation_process_cpu_time_nanos"
+) -> Int32 = "objc2_foundation_process_cpu_time_nanos"
 
 ///|
 fn utf8_bytes_to_string(bytes : Bytes) -> String? {

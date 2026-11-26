@@ -25,16 +25,20 @@ test "DDDevicePickerViewController class lookup" {
           @Objc2Runtime.class_get(b"UIViewController"),
         ),
       )
-      assert_true(@DeviceDiscoveryUI.DDDevicePickerViewController::class() == cls)
+      assert_true(
+        @DeviceDiscoveryUI.DDDevicePickerViewController::class() == cls,
+      )
     }
   }
 }
+
 ///|
 fn on_tvos() -> Bool {
   match @DeviceDiscoveryUI.DDDevicePickerViewController::static_class() {
     None => false
     Some(_) =>
-      @UIKit.UIDevice::current_device().user_interface_idiom() == @UIKit.UIUserInterfaceIdiomTV
+      @UIKit.UIDevice::current_device().user_interface_idiom() ==
+      @UIKit.UIUserInterfaceIdiomTV
   }
 }
 
@@ -42,7 +46,9 @@ fn on_tvos() -> Bool {
 test "DDDevicePickerViewController support query and construction (tvOS)" {
   guard on_tvos() else { return }
   let mtm = @Objc2Runtime.MainThreadMarker::assert_main()
-  let desc = @Network.nw_browse_descriptor_create_application_service("MoonService")
+  let desc = @Network.nw_browse_descriptor_create_application_service(
+    "MoonService",
+  )
   let params = @Network.nw_parameters_create_application_service()
   let supported = @DeviceDiscoveryUI.DDDevicePickerViewController::is_supported_for_browse_descriptor(
     desc,

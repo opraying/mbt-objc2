@@ -36,7 +36,8 @@ fn ptr_slot_is_table(a : ArgIr) -> Bool {
     return false
   }
   let lower = a.name.to_lower()
-  lower == "data" || lower == "argv" ||
+  lower == "data" ||
+  lower == "argv" ||
   (lower.length() > 2 && lower.has_suffix("s") && !lower.has_suffix("ss"))
 }
 

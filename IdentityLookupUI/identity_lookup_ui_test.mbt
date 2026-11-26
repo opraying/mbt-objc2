@@ -19,7 +19,8 @@ fn[T] need(value : T?, what : String) -> T {
 ///|
 /// `NSAppleScript` is a macOS-only Foundation class.
 fn on_macos() -> Bool {
-  @Objc2Runtime.adopt_class(@Objc2Runtime.class_get(b"NSAppleScript")) is Some(_)
+  @Objc2Runtime.adopt_class(@Objc2Runtime.class_get(b"NSAppleScript"))
+  is Some(_)
 }
 
 ///|
@@ -39,7 +40,9 @@ test "IdentityLookupUI class presence matches the platform" {
 test "ILClassificationUIExtensionViewController outside an extension (iOS)" {
   guard !on_macos() else { return }
   let mtm = need(@Objc2Runtime.MainThreadMarker::obtain(), "main thread")
-  let vc = @IdentityLookupUI.ILClassificationUIExtensionViewController::new_on_main(mtm)
+  let vc = @IdentityLookupUI.ILClassificationUIExtensionViewController::new_on_main(
+    mtm,
+  )
   assert_true(vc.extension_context() is None)
   let ui : @UIKit.UIViewController = vc.as_uiviewcontroller()
   assert_true(

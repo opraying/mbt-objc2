@@ -24,7 +24,7 @@ pub extend MTLOrigin with @debug.Debug::{to_repr}
 pub extend MTLOrigin with Show::{output, to_string}
 
 ///|
-impl Show for MTLOrigin with output(self, logger) {
+impl Show for MTLOrigin with fn output(self, logger) {
   logger.write_string("MTLOrigin { ")
   logger.write_string("x: ")
   logger.write_string(self.x.to_string())
@@ -38,7 +38,7 @@ impl Show for MTLOrigin with output(self, logger) {
 ///|
 /// `MTLOriginMake`.
 pub fn MTLOrigin::new(x : UInt64, y : UInt64, z : UInt64) -> MTLOrigin {
-  { x, y, z }
+  { x, y, z, }
 }
 
 ///|
@@ -63,7 +63,7 @@ pub extend MTLSize with @debug.Debug::{to_repr}
 pub extend MTLSize with Show::{output, to_string}
 
 ///|
-impl Show for MTLSize with output(self, logger) {
+impl Show for MTLSize with fn output(self, logger) {
   logger.write_string("MTLSize { ")
   logger.write_string("width: ")
   logger.write_string(self.width.to_string())
@@ -77,7 +77,7 @@ impl Show for MTLSize with output(self, logger) {
 ///|
 /// `MTLSizeMake`.
 pub fn MTLSize::new(width : UInt64, height : UInt64, depth : UInt64) -> MTLSize {
-  { width, height, depth }
+  { width, height, depth, }
 }
 
 ///|
@@ -101,7 +101,7 @@ pub extend MTLRegion with @debug.Debug::{to_repr}
 pub extend MTLRegion with Show::{output, to_string}
 
 ///|
-impl Show for MTLRegion with output(self, logger) {
+impl Show for MTLRegion with fn output(self, logger) {
   logger.write_string("MTLRegion { ")
   logger.write_string("origin: ")
   logger.write_string(self.origin.to_string())
@@ -112,14 +112,19 @@ impl Show for MTLRegion with output(self, logger) {
 
 ///|
 /// `MTLRegionMake2D`.
-pub fn MTLRegion::new_2d(x : UInt64, y : UInt64, width : UInt64, height : UInt64) -> MTLRegion {
-  { origin: { x, y, z: 0UL }, size: { width, height, depth: 1UL } }
+pub fn MTLRegion::new_2d(
+  x : UInt64,
+  y : UInt64,
+  width : UInt64,
+  height : UInt64,
+) -> MTLRegion {
+  { origin: { x, y, z: 0UL, }, size: { width, height, depth: 1UL, }, }
 }
 
 ///|
 /// `MTLRegionMake3D`.
 pub fn MTLRegion::new_3d(origin : MTLOrigin, size : MTLSize) -> MTLRegion {
-  { origin, size }
+  { origin, size, }
 }
 
 ///|
@@ -139,7 +144,7 @@ pub fn MTLClearColor::new(
   blue : Double,
   alpha : Double,
 ) -> MTLClearColor {
-  { red, green, blue, alpha }
+  { red, green, blue, alpha, }
 }
 
 ///|
@@ -153,7 +158,7 @@ pub fn MTLClearColor::to_tuple(
 pub fn MTLClearColor::from_tuple(
   t : (Double, Double, Double, Double),
 ) -> MTLClearColor {
-  { red: t.0, green: t.1, blue: t.2, alpha: t.3 }
+  { red: t.0, green: t.1, blue: t.2, alpha: t.3, }
 }
 
 ///|
@@ -166,7 +171,7 @@ pub extend MTLClearColor with Default::{default}
 pub extend MTLClearColor with @debug.Debug::{to_repr}
 
 ///|
-pub impl Show for MTLClearColor with output(self, logger) {
+pub impl Show for MTLClearColor with fn output(self, logger) {
   logger.write_string("MTLClearColor { ")
   logger.write_string("red: ")
   logger.write_string(self.red.to_string())
@@ -203,7 +208,7 @@ pub fn MTLViewport::new(
   znear : Double,
   zfar : Double,
 ) -> MTLViewport {
-  { origin_x, origin_y, width, height, znear, zfar }
+  { origin_x, origin_y, width, height, znear, zfar, }
 }
 
 ///|
@@ -237,7 +242,7 @@ pub extend MTLViewport with Default::{default}
 pub extend MTLViewport with @debug.Debug::{to_repr}
 
 ///|
-pub impl Show for MTLViewport with output(self, logger) {
+pub impl Show for MTLViewport with fn output(self, logger) {
   logger.write_string("MTLViewport { ")
   logger.write_string("origin_x: ")
   logger.write_string(self.origin_x.to_string())
@@ -274,7 +279,7 @@ pub fn MTLScissorRect::new(
   width : UInt64,
   height : UInt64,
 ) -> MTLScissorRect {
-  { x, y, width, height }
+  { x, y, width, height, }
 }
 
 ///|
@@ -288,7 +293,7 @@ pub fn MTLScissorRect::to_tuple(
 pub fn MTLScissorRect::from_tuple(
   t : (UInt64, UInt64, UInt64, UInt64),
 ) -> MTLScissorRect {
-  { x: t.0, y: t.1, width: t.2, height: t.3 }
+  { x: t.0, y: t.1, width: t.2, height: t.3, }
 }
 
 ///|
@@ -301,7 +306,7 @@ pub extend MTLScissorRect with Default::{default}
 pub extend MTLScissorRect with @debug.Debug::{to_repr}
 
 ///|
-pub impl Show for MTLScissorRect with output(self, logger) {
+pub impl Show for MTLScissorRect with fn output(self, logger) {
   logger.write_string("MTLScissorRect { ")
   logger.write_string("x: ")
   logger.write_string(self.x.to_string())

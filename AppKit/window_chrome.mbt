@@ -71,8 +71,8 @@ pub fn NSWindow::perform_drag_with_current_event(self : NSWindow) -> Bool {
 /// with a clear background color. Returns `None` if `window` has no `content_view`.
 pub fn install_vibrancy_view(
   window : NSWindow,
-  material? : Int = NSVisualEffectMaterialUnderWindowBackground.to_int(),
-  blending_mode? : Int = NSVisualEffectBlendingModeBehindWindow.to_int(),
+  material~ : Int32 = NSVisualEffectMaterialUnderWindowBackground.to_int(),
+  blending_mode~ : Int32 = NSVisualEffectBlendingModeBehindWindow.to_int(),
 ) -> NSVisualEffectView? {
   let content = match window.content_view() {
     Some(v) => v

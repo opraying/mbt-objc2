@@ -7,7 +7,7 @@
 // port-status: accepted
 
 ///|
-fn fourcc(s : String) -> UInt {
+fn fourcc(s : String) -> UInt32 {
   let mut v = 0U
   for c in s {
     v = (v << 8) | c.to_int().reinterpret_as_uint()
@@ -37,25 +37,54 @@ test "AudioFormatFlags canonical macOS" {
 
 ///|
 test "handwritten cover agrees with generated header constants" {
-  assert_eq(@CoreAudioTypes.AUDIO_FORMAT_FLAG_IS_FLOAT, @CoreAudioTypes.kAudioFormatFlagIsFloat)
-  assert_eq(@CoreAudioTypes.AUDIO_FORMAT_FLAG_IS_BIG_ENDIAN, @CoreAudioTypes.kAudioFormatFlagIsBigEndian)
-  assert_eq(@CoreAudioTypes.AUDIO_FORMAT_FLAG_IS_SIGNED_INTEGER, @CoreAudioTypes.kAudioFormatFlagIsSignedInteger)
-  assert_eq(@CoreAudioTypes.AUDIO_FORMAT_FLAG_IS_PACKED, @CoreAudioTypes.kAudioFormatFlagIsPacked)
-  assert_eq(@CoreAudioTypes.AUDIO_FORMAT_FLAG_IS_ALIGNED_HIGH, @CoreAudioTypes.kAudioFormatFlagIsAlignedHigh)
-  assert_eq(@CoreAudioTypes.AUDIO_FORMAT_FLAG_IS_NON_INTERLEAVED, @CoreAudioTypes.kAudioFormatFlagIsNonInterleaved)
-  assert_eq(@CoreAudioTypes.AUDIO_FORMAT_FLAGS_NATIVE_ENDIAN, @CoreAudioTypes.kAudioFormatFlagsNativeEndian)
+  assert_eq(
+    @CoreAudioTypes.AUDIO_FORMAT_FLAG_IS_FLOAT,
+    @CoreAudioTypes.kAudioFormatFlagIsFloat,
+  )
+  assert_eq(
+    @CoreAudioTypes.AUDIO_FORMAT_FLAG_IS_BIG_ENDIAN,
+    @CoreAudioTypes.kAudioFormatFlagIsBigEndian,
+  )
+  assert_eq(
+    @CoreAudioTypes.AUDIO_FORMAT_FLAG_IS_SIGNED_INTEGER,
+    @CoreAudioTypes.kAudioFormatFlagIsSignedInteger,
+  )
+  assert_eq(
+    @CoreAudioTypes.AUDIO_FORMAT_FLAG_IS_PACKED,
+    @CoreAudioTypes.kAudioFormatFlagIsPacked,
+  )
+  assert_eq(
+    @CoreAudioTypes.AUDIO_FORMAT_FLAG_IS_ALIGNED_HIGH,
+    @CoreAudioTypes.kAudioFormatFlagIsAlignedHigh,
+  )
+  assert_eq(
+    @CoreAudioTypes.AUDIO_FORMAT_FLAG_IS_NON_INTERLEAVED,
+    @CoreAudioTypes.kAudioFormatFlagIsNonInterleaved,
+  )
+  assert_eq(
+    @CoreAudioTypes.AUDIO_FORMAT_FLAGS_NATIVE_ENDIAN,
+    @CoreAudioTypes.kAudioFormatFlagsNativeEndian,
+  )
   assert_eq(
     @CoreAudioTypes.LINEAR_PCM_FORMAT_FLAGS_SAMPLE_FRACTION_SHIFT,
     @CoreAudioTypes.kLinearPCMFormatFlagsSampleFractionShift,
   )
-  assert_eq(@CoreAudioTypes.AUDIO_FORMAT_LINEAR_PCM, @CoreAudioTypes.kAudioFormatLinearPCM)
+  assert_eq(
+    @CoreAudioTypes.AUDIO_FORMAT_LINEAR_PCM,
+    @CoreAudioTypes.kAudioFormatLinearPCM,
+  )
   // LinearPCM flags alias the AudioFormat flags.
-  assert_eq(@CoreAudioTypes.kLinearPCMFormatFlagIsFloat, @CoreAudioTypes.kAudioFormatFlagIsFloat)
-  assert_eq(@CoreAudioTypes.kLinearPCMFormatFlagIsNonMixable, @CoreAudioTypes.kAudioFormatFlagIsNonMixable)
+  assert_eq(
+    @CoreAudioTypes.kLinearPCMFormatFlagIsFloat, @CoreAudioTypes.kAudioFormatFlagIsFloat,
+  )
+  assert_eq(
+    @CoreAudioTypes.kLinearPCMFormatFlagIsNonMixable, @CoreAudioTypes.kAudioFormatFlagIsNonMixable,
+  )
   // kLinearPCMFormatFlagsSampleFractionMask == 0x3F << shift.
   assert_eq(
     @CoreAudioTypes.kLinearPCMFormatFlagsSampleFractionMask,
-    0x3FU << @CoreAudioTypes.kLinearPCMFormatFlagsSampleFractionShift.reinterpret_as_int(),
+    0x3FU <<
+    @CoreAudioTypes.kLinearPCMFormatFlagsSampleFractionShift.reinterpret_as_int(),
   )
   assert_eq(
     @CoreAudioTypes.kAudioFormatFlagsNativeFloatPacked,
@@ -93,10 +122,8 @@ test "AudioTimeStamp flags and AudioChannelLayoutTag encoding" {
   assert_eq(@CoreAudioTypes.kAudioChannelLabel_Left, 1U)
   assert_eq(@CoreAudioTypes.kAudioChannelLabel_Right, 2U)
   assert_eq(
-    (
-      @CoreAudioTypes.AudioChannelBitmap::bit_left() |
-      @CoreAudioTypes.AudioChannelBitmap::bit_right()
-    ).bits(),
+    (@CoreAudioTypes.AudioChannelBitmap::bit_left() |
+    @CoreAudioTypes.AudioChannelBitmap::bit_right()).bits(),
     3L,
   )
 }

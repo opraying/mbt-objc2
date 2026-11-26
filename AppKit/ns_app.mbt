@@ -17,11 +17,11 @@ pub fn NSWindow::buffered_rect(
 ) -> NSWindow {
   let raw = NSWindow::alloc()
   let win = raw.init_with_content_rect(
-      content_rect,
-      style_mask~,
-      backing=NSBackingStoreBuffered,
-      defer_=true,
-    )
+    content_rect,
+    style_mask~,
+    backing=NSBackingStoreBuffered,
+    defer_=true,
+  )
   win.set_released_when_closed(false)
   win
 }
@@ -43,14 +43,17 @@ pub fn NSView::with_frame(frame : @CoreFoundation.CGRect) -> NSView {
 }
 
 ///|
-fn ensure_app_delegate_class(methods : @Objc2Runtime.Methods) -> @Objc2Runtime.Class? {
+fn ensure_app_delegate_class(
+  methods : @Objc2Runtime.Methods,
+) -> @Objc2Runtime.Class? {
   let name = @Objc2Runtime.cstring(
     "Obc2AppDelegate_\{@Objc2Runtime.image_id()}",
   )
   match @Objc2Runtime.adopt_class(@Objc2Runtime.class_get(name)) {
     Some(existing) => Some(existing)
     None => {
-      let sup = match @Objc2Runtime.adopt_class(@Objc2Runtime.class_get(b"NSObject")) {
+      let sup = match
+        @Objc2Runtime.adopt_class(@Objc2Runtime.class_get(b"NSObject")) {
         Some(c) => c
         None => return None
       }
@@ -74,9 +77,11 @@ fn ensure_app_delegate_class(methods : @Objc2Runtime.Methods) -> @Objc2Runtime.C
 ///|
 /// Build a MoonBit-closure-backed `NSApplicationDelegate` object.
 pub fn app_delegate(
-  on_did_finish_launching? : (@Foundation.NSNotification?) -> Unit = fn(_) { () },
-  on_will_terminate? : (@Foundation.NSNotification?) -> Unit = fn(_) { () },
-  should_terminate_after_last_window_closed? : (NSApplication) -> Bool = fn(_) {
+  on_did_finish_launching~ : (@Foundation.NSNotification?) -> Unit = fn(_) {
+    ()
+  },
+  on_will_terminate~ : (@Foundation.NSNotification?) -> Unit = fn(_) { () },
+  should_terminate_after_last_window_closed~ : (NSApplication) -> Bool = fn(_) {
     false
   },
 ) -> @Foundation.NSObject? {
@@ -85,45 +90,48 @@ pub fn app_delegate(
     None => return None
   }
   let methods = @Objc2Runtime.Methods::new()
-  let methods = match methods.add_protocol_void_id(
-    proto,
-    "applicationDidFinishLaunching:",
-    fn(_me, arg) {
+  let methods = match
+    methods.add_protocol_void_id(proto, "applicationDidFinishLaunching:", fn(
+      _me,
+      arg,
+    ) {
       let note = match arg {
         Some(o) => Some(@Foundation.NSNotification::from_object(o))
         None => None
       }
       on_did_finish_launching(note)
-    },
-  ) {
+    }) {
     Ok(m) => m
     Err(_) => return None
   }
-  let methods = match methods.add_protocol_void_id(
-    proto,
-    "applicationWillTerminate:",
-    fn(_me, arg) {
+  let methods = match
+    methods.add_protocol_void_id(proto, "applicationWillTerminate:", fn(
+      _me,
+      arg,
+    ) {
       let note = match arg {
         Some(o) => Some(@Foundation.NSNotification::from_object(o))
         None => None
       }
       on_will_terminate(note)
-    },
-  ) {
+    }) {
     Ok(m) => m
     Err(_) => return None
   }
-  let methods = match methods.add_protocol_bool_id(
-    proto,
-    "applicationShouldTerminateAfterLastWindowClosed:",
-    fn(_me, arg) {
-      match arg {
-        Some(o) =>
-          should_terminate_after_last_window_closed(NSApplication::from_object(o))
-        None => false
-      }
-    },
-  ) {
+  let methods = match
+    methods.add_protocol_bool_id(
+      proto,
+      "applicationShouldTerminateAfterLastWindowClosed:",
+      fn(_me, arg) {
+        match arg {
+          Some(o) =>
+            should_terminate_after_last_window_closed(
+              NSApplication::from_object(o),
+            )
+          None => false
+        }
+      },
+    ) {
     Ok(m) => m
     Err(_) => return None
   }
@@ -169,7 +177,6 @@ pub fn pump_main_run_loop_once() -> Unit {
     @Foundation.NSDate::date_with_time_interval_since1970(0.0),
   )
 }
-
 
 ///|
 /// `[NSImage imageNamed:]` from a MoonBit `String`.
@@ -290,7 +297,7 @@ pub const NS_TEXT_ALIGNMENT_NATURAL : Int64 = 4L
 ///|
 /// Convert MoonBit `args` to a NUL-terminated C `argv` array and call
 /// `NSApplicationMain(argc, argv)`. Never returns during normal GUI runs.
-pub fn run_application_main(args? : Array[String] = ["app"]) -> Int {
+pub fn run_application_main(args~ : Array[String] = ["app"]) -> Int32 {
   @Objc2Runtime.with_c_argv(args, fn(argc, argv) {
     ns_application_main(argc, argv)
   })
@@ -337,7 +344,11 @@ pub fn NSApplication::is_dark_mode(self : NSApplication) -> Bool {
 ///|
 /// `true` when `NSWindow.effectiveAppearance.name` indicates a Dark appearance.
 pub fn NSWindow::is_dark_mode(self : NSWindow) -> Bool {
-  self.as_nsappearancecustomization().effective_appearance().name().contains("Dark")
+  self
+  .as_nsappearancecustomization()
+  .effective_appearance()
+  .name()
+  .contains("Dark")
 }
 
 ///|
@@ -377,7 +388,7 @@ pub fn NSApplication::on_appearance_change(
         options=opts,
         context=ctx,
       )
-      let obs_slot : Ref[@Foundation.NSObject?] = { val: Some(observer) }
+      let obs_slot : Ref[@Foundation.NSObject?] = { val: Some(observer), }
       @Objc2Runtime.Subscription::new(fn() {
         match obs_slot.val {
           Some(obs) => {
@@ -387,9 +398,7 @@ pub fn NSApplication::on_appearance_change(
                 app
                 .as_nsobject()
                 .remove_observer_for_key_path_context(
-                  obs,
-                  "effectiveAppearance",
-                  ctx,
+                  obs, "effectiveAppearance", ctx,
                 )
               None => ()
             }
@@ -475,7 +484,8 @@ pub fn NSView::on_display_frame(
     )
     .action("onDisplayLink:", fn(_me, sender) {
       let ts_ms = match sender {
-        Some(obj) => @QuartzCore.CADisplayLink::from_object(obj).timestamp() * 1000.0
+        Some(obj) =>
+          @QuartzCore.CADisplayLink::from_object(obj).timestamp() * 1000.0
         None => 0.0
       }
       handler(ts_ms)
@@ -491,8 +501,11 @@ pub fn NSView::on_display_frame(
       let mode = @Foundation.NSRunLoop::common_modes().unwrap_or(
         @Foundation.NSString::of("kCFRunLoopCommonModes"),
       )
-      link.add_to_run_loop(@Foundation.NSRunLoop::main_run_loop(), for_mode=mode)
-      let link_slot : Ref[@QuartzCore.CADisplayLink?] = { val: Some(link) }
+      link.add_to_run_loop(
+        @Foundation.NSRunLoop::main_run_loop(),
+        for_mode=mode,
+      )
+      let link_slot : Ref[@QuartzCore.CADisplayLink?] = { val: Some(link), }
       @Objc2Runtime.Subscription::new(fn() {
         match link_slot.val {
           Some(l) => {

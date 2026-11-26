@@ -3,6 +3,7 @@
 /// URL-backed persistent stores, and KVC attribute access on NSManagedObject.
 
 ///|
+
 ///|
 /// Create an `NSAttributeDescription` configured with `name`, `attribute_type`,
 /// and `optional` flag.
@@ -39,9 +40,9 @@ pub fn NSPersistentStoreCoordinator::add_persistent_store(
 ) -> NSPersistentStore raise @Objc2Runtime.CocoaError {
   self.add_persistent_store_with_type(
     store_type,
-    configuration?=configuration,
-    url?=url,
-    options?=options,
+    configuration?,
+    url?,
+    options?,
   )
 }
 
@@ -106,7 +107,10 @@ pub fn NSManagedObject::set_i64(
   key : String,
   val : Int64,
 ) -> Unit {
-        self.set_value(Some(@Foundation.NSNumber::new_i64(val).as_nsobject()), for_key=key)
+  self.set_value(
+    Some(@Foundation.NSNumber::new_i64(val).as_nsobject()),
+    for_key=key,
+  )
 }
 
 ///|

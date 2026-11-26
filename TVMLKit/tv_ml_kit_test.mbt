@@ -50,13 +50,17 @@ test "TVMLKit enum values match the SDK headers" {
 test "TVApplicationControllerContext round-trip" {
   guard on_tvos() else { return }
   let ctx = @TVMLKit.TVApplicationControllerContext::new()
-  let js = need(@Foundation.NSURL::url_with_string(ns("https://example.com/app.js")), "url")
+  let js = need(
+    @Foundation.NSURL::url_with_string(ns("https://example.com/app.js")),
+    "url",
+  )
   ctx.set_java_script_application_url(js)
   ctx.set_storage_identifier(Some(ns("moon.storage")))
   ctx.set_supports_picture_in_picture_playback(true)
-  let opts = @Foundation.NSDictionary::from_objects([ns("BASEURL").as_nsobject()], [
-      ns("https://example.com/").as_nsobject(),
-    ])
+  let opts = @Foundation.NSDictionary::from_objects(
+    [ns("BASEURL").as_nsobject()],
+    [ns("https://example.com/").as_nsobject()],
+  )
   ctx.set_launch_options(opts)
   assert_eq(
     need(ctx.java_script_application_url().absolute_string(), "abs"),
@@ -67,7 +71,9 @@ test "TVApplicationControllerContext round-trip" {
   let back = ctx.launch_options()
   assert_eq(back.len(), 1)
   assert_eq(
-    @Foundation.NSString::from_object(need(back.get(ns("BASEURL")), "BASEURL").as_object()).to_string(),
+    @Foundation.NSString::from_object(
+      need(back.get(ns("BASEURL")), "BASEURL").as_object(),
+    ).to_string(),
     "https://example.com/",
   )
 }
@@ -75,20 +81,23 @@ test "TVApplicationControllerContext round-trip" {
 ///|
 test "TVPlaybackCustomEventUserInfo properties and return flag" {
   guard on_tvos() else { return }
-  let props = @Foundation.NSDictionary::from_objects([ns("chapter").as_nsobject()], [
-      ns("intro").as_nsobject(),
-    ])
+  let props = @Foundation.NSDictionary::from_objects(
+    [ns("chapter").as_nsobject()],
+    [ns("intro").as_nsobject()],
+  )
   let info = @TVMLKit.TVPlaybackCustomEventUserInfo::alloc().init_with_properties(
-      Some(props),
-      expects_return_value=true,
-    )
+    Some(props),
+    expects_return_value=true,
+  )
   assert_true(info.expects_return_value())
   info.set_expects_return_value(false)
   assert_false(info.expects_return_value())
   assert_true(info.return_value() is None)
   let got = need(info.as_tvplaybackeventmarshaling().properties(), "properties")
   assert_eq(
-    @Foundation.NSString::from_object(need(got.get(ns("chapter")), "chapter").as_object()).to_string(),
+    @Foundation.NSString::from_object(
+      need(got.get(ns("chapter")), "chapter").as_object(),
+    ).to_string(),
     "intro",
   )
 }

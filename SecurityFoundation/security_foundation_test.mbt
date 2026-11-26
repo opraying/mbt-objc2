@@ -30,7 +30,10 @@ test "SFAuthorization new" {
 
 ///|
 test "SFAuthorization class factory and AuthorizationRef" {
-  let obj = need(@SecurityFoundation.SFAuthorization::authorization(), "+authorization")
+  let obj = need(
+    @SecurityFoundation.SFAuthorization::authorization(),
+    "+authorization",
+  )
   let auth = @SecurityFoundation.SFAuthorization::from_object(obj.as_object())
   assert_true(
     obj.is_kind_of_class(
@@ -48,6 +51,7 @@ test "permit an allow-class right without UI" {
   assert_eq(auth.permit_with_right(b"system.burn\x00", flags=extend_rights), 0)
   auth.invalidate_credentials()
 }
+
 ///|
 test "obtainWithRight:flags:error: succeeds for an allow-class right" {
   // Returns YES and also writes an NSOSStatusErrorDomain code 0 NSError; the

@@ -27,7 +27,7 @@ fn type_split(ty : TypeIr, config : TranslationConfig) -> SplitStruct? {
           Some(sp) => {
             let sp = if sp.type_name.has_prefix("anon") &&
               anon_struct_typedef(last_c_ident(ty.spelling)) {
-              { ..sp, type_name: last_c_ident(ty.spelling) }
+              { ..sp, type_name: last_c_ident(ty.spelling), }
             } else {
               sp
             }
@@ -70,26 +70,17 @@ fn simd_split(spelling : String) -> SplitStruct? {
     "simd_char3" | "vector_char3" => Some(simd_vec("simd_char3", 3, "char"))
     "simd_char4" | "vector_char4" => Some(simd_vec("simd_char4", 4, "char"))
     "simd_char8" | "vector_char8" => Some(simd_vec("simd_char8", 8, "char"))
-    "simd_char16" | "vector_char16" =>
-      Some(simd_vec("simd_char16", 16, "char"))
-    "simd_uchar2" | "vector_uchar2" =>
-      Some(simd_vec("simd_uchar2", 2, "uchar"))
-    "simd_uchar3" | "vector_uchar3" =>
-      Some(simd_vec("simd_uchar3", 3, "uchar"))
-    "simd_uchar4" | "vector_uchar4" =>
-      Some(simd_vec("simd_uchar4", 4, "uchar"))
-    "simd_uchar8" | "vector_uchar8" =>
-      Some(simd_vec("simd_uchar8", 8, "uchar"))
+    "simd_char16" | "vector_char16" => Some(simd_vec("simd_char16", 16, "char"))
+    "simd_uchar2" | "vector_uchar2" => Some(simd_vec("simd_uchar2", 2, "uchar"))
+    "simd_uchar3" | "vector_uchar3" => Some(simd_vec("simd_uchar3", 3, "uchar"))
+    "simd_uchar4" | "vector_uchar4" => Some(simd_vec("simd_uchar4", 4, "uchar"))
+    "simd_uchar8" | "vector_uchar8" => Some(simd_vec("simd_uchar8", 8, "uchar"))
     "simd_uchar16" | "vector_uchar16" =>
       Some(simd_vec("simd_uchar16", 16, "uchar"))
-    "simd_short2" | "vector_short2" =>
-      Some(simd_vec("simd_short2", 2, "short"))
-    "simd_short3" | "vector_short3" =>
-      Some(simd_vec("simd_short3", 3, "short"))
-    "simd_short4" | "vector_short4" =>
-      Some(simd_vec("simd_short4", 4, "short"))
-    "simd_short8" | "vector_short8" =>
-      Some(simd_vec("simd_short8", 8, "short"))
+    "simd_short2" | "vector_short2" => Some(simd_vec("simd_short2", 2, "short"))
+    "simd_short3" | "vector_short3" => Some(simd_vec("simd_short3", 3, "short"))
+    "simd_short4" | "vector_short4" => Some(simd_vec("simd_short4", 4, "short"))
+    "simd_short8" | "vector_short8" => Some(simd_vec("simd_short8", 8, "short"))
     "simd_short16" | "vector_short16" =>
       Some(simd_vec("simd_short16", 16, "short"))
     "simd_ushort2" | "vector_ushort2" =>
@@ -112,26 +103,20 @@ fn simd_split(spelling : String) -> SplitStruct? {
     "simd_uint3" | "vector_uint3" => Some(simd_vec("simd_uint3", 3, "uint"))
     "simd_uint4" | "vector_uint4" => Some(simd_vec("simd_uint4", 4, "uint"))
     "simd_uint8" | "vector_uint8" => Some(simd_vec("simd_uint8", 8, "uint"))
-    "simd_uint16" | "vector_uint16" =>
-      Some(simd_vec("simd_uint16", 16, "uint"))
+    "simd_uint16" | "vector_uint16" => Some(simd_vec("simd_uint16", 16, "uint"))
     "simd_long2" | "vector_long2" => Some(simd_vec("simd_long2", 2, "long"))
     "simd_long3" | "vector_long3" => Some(simd_vec("simd_long3", 3, "long"))
     "simd_long4" | "vector_long4" => Some(simd_vec("simd_long4", 4, "long"))
     "simd_long8" | "vector_long8" => Some(simd_vec("simd_long8", 8, "long"))
-    "simd_ulong2" | "vector_ulong2" =>
-      Some(simd_vec("simd_ulong2", 2, "ulong"))
-    "simd_ulong3" | "vector_ulong3" =>
-      Some(simd_vec("simd_ulong3", 3, "ulong"))
-    "simd_ulong4" | "vector_ulong4" =>
-      Some(simd_vec("simd_ulong4", 4, "ulong"))
-    "simd_ulong8" | "vector_ulong8" =>
-      Some(simd_vec("simd_ulong8", 8, "ulong"))
+    "simd_ulong2" | "vector_ulong2" => Some(simd_vec("simd_ulong2", 2, "ulong"))
+    "simd_ulong3" | "vector_ulong3" => Some(simd_vec("simd_ulong3", 3, "ulong"))
+    "simd_ulong4" | "vector_ulong4" => Some(simd_vec("simd_ulong4", 4, "ulong"))
+    "simd_ulong8" | "vector_ulong8" => Some(simd_vec("simd_ulong8", 8, "ulong"))
     "simd_half2" | "vector_half2" => Some(simd_vec("simd_half2", 2, "half"))
     "simd_half3" | "vector_half3" => Some(simd_vec("simd_half3", 3, "half"))
     "simd_half4" | "vector_half4" => Some(simd_vec("simd_half4", 4, "half"))
     "simd_half8" | "vector_half8" => Some(simd_vec("simd_half8", 8, "half"))
-    "simd_half16" | "vector_half16" =>
-      Some(simd_vec("simd_half16", 16, "half"))
+    "simd_half16" | "vector_half16" => Some(simd_vec("simd_half16", 16, "half"))
     "simd_packed_float2" | "packed_float2" =>
       Some(simd_vec("simd_packed_float2", 2, "float"))
     "simd_packed_float4" | "packed_float4" =>
@@ -141,77 +126,61 @@ fn simd_split(spelling : String) -> SplitStruct? {
     "simd_packed_half4" | "packed_half4" =>
       Some(simd_vec("simd_packed_half4", 4, "half"))
     "MTLPackedFloat3" =>
-      Some(
-        {
-          type_name: "MTLPackedFloat3",
-          fields: float_fields(["x", "y", "z"]),
-          pack_c_ty: None,
-                record_decl: "",
-        },
-      )
+      Some({
+        type_name: "MTLPackedFloat3",
+        fields: float_fields(["x", "y", "z"]),
+        pack_c_ty: None,
+        record_decl: "",
+      })
     "GLKVector2" | "_GLKVector2" =>
-      Some(
-        {
-          type_name: "GLKVector2",
-          fields: float_fields(["x", "y"]),
-          pack_c_ty: None,
-                record_decl: "",
-        },
-      )
+      Some({
+        type_name: "GLKVector2",
+        fields: float_fields(["x", "y"]),
+        pack_c_ty: None,
+        record_decl: "",
+      })
     "GLKVector3" | "_GLKVector3" =>
-      Some(
-        {
-          type_name: "GLKVector3",
-          fields: float_fields(["x", "y", "z"]),
-          pack_c_ty: None,
-                record_decl: "",
-        },
-      )
+      Some({
+        type_name: "GLKVector3",
+        fields: float_fields(["x", "y", "z"]),
+        pack_c_ty: None,
+        record_decl: "",
+      })
     "GLKVector4" | "_GLKVector4" =>
-      Some(
-        {
-          type_name: "GLKVector4",
-          fields: float_fields(["x", "y", "z", "w"]),
-          pack_c_ty: None,
-                record_decl: "",
-        },
-      )
+      Some({
+        type_name: "GLKVector4",
+        fields: float_fields(["x", "y", "z", "w"]),
+        pack_c_ty: None,
+        record_decl: "",
+      })
     "GLKQuaternion" | "_GLKQuaternion" =>
-      Some(
-        {
-          type_name: "GLKQuaternion",
-          fields: float_fields(["x", "y", "z", "w"]),
-          pack_c_ty: None,
-                record_decl: "",
-        },
-      )
+      Some({
+        type_name: "GLKQuaternion",
+        fields: float_fields(["x", "y", "z", "w"]),
+        pack_c_ty: None,
+        record_decl: "",
+      })
     "GLKMatrix2" | "_GLKMatrix2" =>
-      Some(
-        {
-          type_name: "GLKMatrix2",
-          fields: float_fields(numbered_fields(4, false)),
-          pack_c_ty: None,
-                record_decl: "",
-        },
-      )
+      Some({
+        type_name: "GLKMatrix2",
+        fields: float_fields(numbered_fields(4, false)),
+        pack_c_ty: None,
+        record_decl: "",
+      })
     "GLKMatrix3" | "_GLKMatrix3" =>
-      Some(
-        {
-          type_name: "GLKMatrix3",
-          fields: float_fields(numbered_fields(9, false)),
-          pack_c_ty: None,
-                record_decl: "",
-        },
-      )
+      Some({
+        type_name: "GLKMatrix3",
+        fields: float_fields(numbered_fields(9, false)),
+        pack_c_ty: None,
+        record_decl: "",
+      })
     "GLKMatrix4" | "_GLKMatrix4" =>
-      Some(
-        {
-          type_name: "GLKMatrix4",
-          fields: float_fields(numbered_fields(16, false)),
-          pack_c_ty: None,
-                record_decl: "",
-        },
-      )
+      Some({
+        type_name: "GLKMatrix4",
+        fields: float_fields(numbered_fields(16, false)),
+        pack_c_ty: None,
+        record_decl: "",
+      })
     "simd_quatf" => Some(simd_quat("simd_quatf", "float"))
     "simd_quatd" => Some(simd_quat("simd_quatd", "double"))
     "simd_quath" => Some(simd_quat("simd_quath", "half"))
@@ -296,12 +265,14 @@ fn last_c_ident(s : String) -> String {
 
 ///|
 fn is_c_ident_char(c : Char) -> Bool {
-  c == '_' || (c >= '0' && c <= '9') || (c >= 'A' && c <= 'Z') ||
+  c == '_' ||
+  (c >= '0' && c <= '9') ||
+  (c >= 'A' && c <= 'Z') ||
   (c >= 'a' && c <= 'z')
 }
 
 ///|
-fn simd_axis(i : Int) -> String {
+fn simd_axis(i : Int32) -> String {
   match i {
     0 => "x"
     1 => "y"
@@ -311,7 +282,7 @@ fn simd_axis(i : Int) -> String {
 }
 
 ///|
-fn simd_lane_name(i : Int, n : Int) -> String {
+fn simd_lane_name(i : Int32, n : Int32) -> String {
   if n <= 4 {
     simd_axis(i)
   } else {
@@ -354,26 +325,28 @@ fn simd_elem(elem : String) -> (String, String, String, String) {
 }
 
 ///|
-fn simd_vec(c_ty : String, n : Int, elem : String) -> SplitStruct {
+fn simd_vec(c_ty : String, n : Int32, elem : String) -> SplitStruct {
   let conv = simd_elem(elem)
   let fields : Array[SplitField] = []
   let mut i = 0
   while i < n {
     let lane = simd_lane_name(i, n)
-    fields.push(
-      {
-        name: lane,
-        c_ty: conv.0,
-        mbt_ty: conv.1,
-        access: lane,
-        to_c: conv.2,
-        from_c: conv.3,
-        pub_ty: if elem == "ulong" { "UInt64" } else { "" },
+    fields.push({
+      name: lane,
+      c_ty: conv.0,
+      mbt_ty: conv.1,
+      access: lane,
+      to_c: conv.2,
+      from_c: conv.3,
+      pub_ty: if elem == "ulong" {
+        "UInt64"
+      } else {
+        ""
       },
-    )
+    })
     i = i + 1
   }
-  { type_name: c_ty, fields, pack_c_ty: Some(c_ty), record_decl: "" }
+  { type_name: c_ty, fields, pack_c_ty: Some(c_ty), record_decl: "", }
 }
 
 ///|
@@ -383,24 +356,31 @@ fn simd_quat(c_ty : String, elem : String) -> SplitStruct {
   let mut i = 0
   while i < 4 {
     let axis = simd_axis(i)
-    fields.push(
-      {
-        name: axis,
-        c_ty: conv.0,
-        mbt_ty: conv.1,
-        access: "vector.\{axis}",
-        to_c: conv.2,
-        from_c: conv.3,
-        pub_ty: if elem == "ulong" { "UInt64" } else { "" },
+    fields.push({
+      name: axis,
+      c_ty: conv.0,
+      mbt_ty: conv.1,
+      access: "vector.\{axis}",
+      to_c: conv.2,
+      from_c: conv.3,
+      pub_ty: if elem == "ulong" {
+        "UInt64"
+      } else {
+        ""
       },
-    )
+    })
     i = i + 1
   }
-  { type_name: c_ty, fields, pack_c_ty: Some(c_ty), record_decl: "" }
+  { type_name: c_ty, fields, pack_c_ty: Some(c_ty), record_decl: "", }
 }
 
 ///|
-fn simd_mat(c_ty : String, cols : Int, rows : Int, elem : String) -> SplitStruct {
+fn simd_mat(
+  c_ty : String,
+  cols : Int32,
+  rows : Int32,
+  elem : String,
+) -> SplitStruct {
   let conv = simd_elem(elem)
   let fields : Array[SplitField] = []
   let mut c = 0
@@ -409,20 +389,22 @@ fn simd_mat(c_ty : String, cols : Int, rows : Int, elem : String) -> SplitStruct
     while r < rows {
       let axis = simd_axis(r)
       let name = "c\{c}\{axis}"
-      fields.push(
-        {
-          name,
-          c_ty: conv.0,
-          mbt_ty: conv.1,
-          access: "columns[\{c}].\{axis}",
-          to_c: conv.2,
-          from_c: conv.3,
-          pub_ty: if elem == "ulong" { "UInt64" } else { "" },
+      fields.push({
+        name,
+        c_ty: conv.0,
+        mbt_ty: conv.1,
+        access: "columns[\{c}].\{axis}",
+        to_c: conv.2,
+        from_c: conv.3,
+        pub_ty: if elem == "ulong" {
+          "UInt64"
+        } else {
+          ""
         },
-      )
+      })
       r = r + 1
     }
     c = c + 1
   }
-  { type_name: c_ty, fields, pack_c_ty: Some(c_ty), record_decl: "" }
+  { type_name: c_ty, fields, pack_c_ty: Some(c_ty), record_decl: "", }
 }

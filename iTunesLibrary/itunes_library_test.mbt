@@ -41,12 +41,24 @@ test "ITLibMediaItem property keys" {
   guard @iTunesLibrary.ITLibAlbum::static_class() is Some(_) else { return }
   let s = fn(o : String?, what : String) { need(o, what) }
   assert_eq(
-    s(@iTunesLibrary.it_lib_media_entity_property_persistent_id(), "PersistentID"),
+    s(
+      @iTunesLibrary.it_lib_media_entity_property_persistent_id(),
+      "PersistentID",
+    ),
     "PersistentID",
   )
-  assert_eq(s(@iTunesLibrary.it_lib_media_item_property_album_title(), "AlbumTitle"), "AlbumTitle")
-  assert_eq(s(@iTunesLibrary.it_lib_media_item_property_artist_name(), "Artist"), "Artist")
-  assert_eq(s(@iTunesLibrary.it_lib_media_item_property_video_is_hd(), "VideoIsHD"), "VideoIsHD")
+  assert_eq(
+    s(@iTunesLibrary.it_lib_media_item_property_album_title(), "AlbumTitle"),
+    "AlbumTitle",
+  )
+  assert_eq(
+    s(@iTunesLibrary.it_lib_media_item_property_artist_name(), "Artist"),
+    "Artist",
+  )
+  assert_eq(
+    s(@iTunesLibrary.it_lib_media_item_property_video_is_hd(), "VideoIsHD"),
+    "VideoIsHD",
+  )
 }
 
 ///|
@@ -81,6 +93,7 @@ test "iTunesLibrary class hierarchy and selector metadata" {
     ),
   )
 }
+
 ///|
 /// Full round-trip once Media & Apple Music access works; otherwise skip.
 test "ITLibrary library round-trip (needs Media & Apple Music access)" {
@@ -116,14 +129,19 @@ test "ITLibrary library round-trip (needs Media & Apple Music access)" {
   }
   assert_true(primary)
   if items.len() > 0 {
-    let item = @iTunesLibrary.ITLibMediaItem::from_object(need(items.get(0), "item").as_object())
+    let item = @iTunesLibrary.ITLibMediaItem::from_object(
+      need(items.get(0), "item").as_object(),
+    )
     let entity = item.as_itlibmediaentity()
     let pid = entity.persistent_id()
     // valueForProperty: agrees with the typed getter.
     let via_kvc = need(
       entity.value_for_property(
         @Foundation.NSString::of(
-          need(@iTunesLibrary.it_lib_media_entity_property_persistent_id(), "PersistentID"),
+          need(
+            @iTunesLibrary.it_lib_media_entity_property_persistent_id(),
+            "PersistentID",
+          ),
         ),
       ),
       "valueForProperty",

@@ -1,8 +1,12 @@
 ///|
 fn same_width_int(a : String, b : String) -> Bool {
   match (a, b) {
-    ("q", "Q") | ("Q", "q") | ("l", "L") | ("L", "l") | ("i", "I") | ("I", "i") =>
-      true
+    ("q", "Q")
+    | ("Q", "q")
+    | ("l", "L")
+    | ("L", "l")
+    | ("i", "I")
+    | ("I", "i") => true
     _ => false
   }
 }
@@ -24,9 +28,9 @@ fn collapse_scalar_unions(enc : String) -> String {
         let start = j + 1
         let mut k = start
         while k < chars.length() &&
-          chars[k] != ')' &&
-          chars[k] != '(' &&
-          chars[k] != '{' {
+              chars[k] != ')' &&
+              chars[k] != '(' &&
+              chars[k] != '{' {
           k = k + 1
         }
         if k < chars.length() && chars[k] == ')' && k > start {
@@ -57,7 +61,9 @@ fn collapse_scalar_unions(enc : String) -> String {
 fn widen_block_encode(a : String, b : String) -> String? {
   let pa = a.split("\t").map(fn(v) { v.to_owned() }).collect()
   let pb = b.split("\t").map(fn(v) { v.to_owned() }).collect()
-  if pa.length() != pb.length() || pa.length() < 2 || pa[0] != pb[0] ||
+  if pa.length() != pb.length() ||
+    pa.length() < 2 ||
+    pa[0] != pb[0] ||
     pa[1] != pb[1] {
     return None
   }

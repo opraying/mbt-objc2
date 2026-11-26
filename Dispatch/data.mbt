@@ -55,17 +55,17 @@ extern "C" fn objc2_dispatch_data_subrange_ffi(
 pub struct DispatchData(@Objc2Runtime.Object)
 
 ///|
-pub impl @Objc2Runtime.ObjCObject for DispatchData with as_object(self) {
+pub impl @Objc2Runtime.ObjCObject for DispatchData with fn as_object(self) {
   self.0
 }
 
 ///|
-pub impl @Objc2Runtime.ObjCObject for DispatchData with from_object(obj) {
+pub impl @Objc2Runtime.ObjCObject for DispatchData with fn from_object(obj) {
   DispatchData(obj)
 }
 
 ///|
-pub impl @Objc2Runtime.ObjCObject for DispatchData with static_class() {
+pub impl @Objc2Runtime.ObjCObject for DispatchData with fn static_class() {
   @Objc2Runtime.adopt_class(@Objc2Runtime.class_get(b"OS_dispatch_data"))
 }
 
@@ -78,28 +78,28 @@ pub extend DispatchData with @Objc2Runtime.ObjCObject::{
 }
 
 ///|
-pub impl Eq for DispatchData with equal(self, other) {
+pub impl Eq for DispatchData with fn equal(self, other) {
   @Objc2Runtime.object_is_equal(self.0, other.0)
 }
 
 ///|
-pub extend DispatchData with Eq::{ equal, not_equal }
+pub extend DispatchData with Eq::{equal, not_equal}
 
 ///|
-pub impl Hash for DispatchData with hash_combine(self, hasher) {
+pub impl Hash for DispatchData with fn hash_combine(self, hasher) {
   hasher.combine_int(@Objc2Runtime.object_hash(self.0))
 }
 
 ///|
-pub extend DispatchData with Hash::{ hash_combine, hash }
+pub extend DispatchData with Hash::{hash_combine, hash}
 
 ///|
-pub impl Show for DispatchData with output(self, logger) {
+pub impl Show for DispatchData with fn output(self, logger) {
   logger.write_string(@Objc2Runtime.object_description_string(self.0))
 }
 
 ///|
-pub extend DispatchData with Show::{ output, to_string }
+pub extend DispatchData with Show::{output, to_string}
 
 ///|
 /// Adopt a `dispatch_data_t` wrapper; `None` for NULL. Generated
@@ -169,7 +169,8 @@ pub fn DispatchData::concat(
   self : DispatchData,
   other : DispatchData,
 ) -> DispatchData {
-  match @Objc2Runtime.adopt_object(objc2_dispatch_data_concat_ffi(self.0, other.0)) {
+  match
+    @Objc2Runtime.adopt_object(objc2_dispatch_data_concat_ffi(self.0, other.0)) {
     Some(obj) => DispatchData(obj)
     None => abort("dispatch_data_create_concat returned nil")
   }

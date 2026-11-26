@@ -64,12 +64,16 @@ test "ParavirtualizedGraphics constants" {
   // Apple's PCI vendor id and the PG device id.
   assert_eq(@ParavirtualizedGraphics.PG_PCI_VENDOR_ID, 0x106BL)
   assert_eq(@ParavirtualizedGraphics.PG_PCI_DEVICE_ID, 0xEEEEL)
-  assert_eq(@ParavirtualizedGraphics.PGResumeErrorCodeInvalidDisplayPortCount, 5UL)
+  assert_eq(
+    @ParavirtualizedGraphics.PGResumeErrorCodeInvalidDisplayPortCount,
+    5UL,
+  )
   assert_eq(
     need(@ParavirtualizedGraphics.pg_resume_error_domain(), "domain"),
     "PGResumeErrorDomain",
   )
 }
+
 ///|
 test "PGDeviceDescriptor raiseInterrupt u32 Block" {
   let desc = @ParavirtualizedGraphics.PGDeviceDescriptor::new()

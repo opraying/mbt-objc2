@@ -4,26 +4,26 @@
 
 ///|
 /// `'RGBA'` FourCC for `kIOSurfacePixelFormat` (`0x52474241`).
-pub const IO_SURFACE_PIXEL_FORMAT_RGBA : UInt = 0x52474241U
+pub const IO_SURFACE_PIXEL_FORMAT_RGBA : UInt32 = 0x52474241U
 
 ///|
 extern "C" fn objc2_iosurface_create_pixel(
-  width : Int,
-  height : Int,
-  pixel_format : UInt,
+  width : Int32,
+  height : Int32,
+  pixel_format : UInt32,
 ) -> IOSurface = "objc2_iosurface_create_pixel"
 
 ///|
 #borrow(bytes)
 extern "C" fn objc2_iosurface_upload_pixels(
   surf : IOSurface,
-  width : Int,
-  height : Int,
+  width : Int32,
+  height : Int32,
   bytes : Bytes,
-  offset : Int,
-  bytes_per_row : Int,
-  dst_x : Int,
-  dst_y : Int,
+  offset : Int32,
+  bytes_per_row : Int32,
+  dst_x : Int32,
+  dst_y : Int32,
   swizzle_rb : Bool,
 ) -> Bool = "objc2_iosurface_upload_pixels"
 
@@ -37,8 +37,8 @@ extern "C" fn objc2_iosurface_read_pixels(
 /// Create a 32-bpp `'BGRA'` (`IO_SURFACE_PIXEL_FORMAT_BGRA`) `IOSurface`
 /// aligned for GPU/Metal/CoreVideo interop.
 pub fn iosurface_create_bgra8(
-  width : Int,
-  height : Int,
+  width : Int32,
+  height : Int32,
 ) -> @Objc2Runtime.CFRetained[IOSurface]? {
   @Objc2Runtime.CFRetained::adopt(
     objc2_iosurface_create_pixel(width, height, IO_SURFACE_PIXEL_FORMAT_BGRA),
@@ -48,8 +48,8 @@ pub fn iosurface_create_bgra8(
 ///|
 /// Create a 32-bpp `'RGBA'` (`IO_SURFACE_PIXEL_FORMAT_RGBA`) `IOSurface`.
 pub fn iosurface_create_rgba8(
-  width : Int,
-  height : Int,
+  width : Int32,
+  height : Int32,
 ) -> @Objc2Runtime.CFRetained[IOSurface]? {
   @Objc2Runtime.CFRetained::adopt(
     objc2_iosurface_create_pixel(width, height, IO_SURFACE_PIXEL_FORMAT_RGBA),
@@ -59,8 +59,8 @@ pub fn iosurface_create_rgba8(
 ///|
 /// Create a 32-bpp `'BGRA'` `IOSurface` (`IOSurface::create_bgra8`).
 pub fn IOSurface::create_bgra8(
-  width : Int,
-  height : Int,
+  width : Int32,
+  height : Int32,
 ) -> @Objc2Runtime.CFRetained[IOSurface]? {
   iosurface_create_bgra8(width, height)
 }
@@ -68,8 +68,8 @@ pub fn IOSurface::create_bgra8(
 ///|
 /// Create a 32-bpp `'RGBA'` `IOSurface` (`IOSurface::create_rgba8`).
 pub fn IOSurface::create_rgba8(
-  width : Int,
-  height : Int,
+  width : Int32,
+  height : Int32,
 ) -> @Objc2Runtime.CFRetained[IOSurface]? {
   iosurface_create_rgba8(width, height)
 }
@@ -79,14 +79,14 @@ pub fn IOSurface::create_rgba8(
 /// swizzling `R<->B` when converting RGBA8 <-> BGRA8).
 pub fn IOSurface::upload_pixels(
   self : IOSurface,
-  width : Int,
-  height : Int,
+  width : Int32,
+  height : Int32,
   bytes : Bytes,
-  offset? : Int = 0,
-  bytes_per_row? : Int,
-  dst_x? : Int = 0,
-  dst_y? : Int = 0,
-  swizzle_rb? : Bool = false,
+  offset~ : Int32 = 0,
+  bytes_per_row? : Int32,
+  dst_x~ : Int32 = 0,
+  dst_y~ : Int32 = 0,
+  swizzle_rb~ : Bool = false,
 ) -> Bool {
   let bpr = match bytes_per_row {
     Some(v) => v
@@ -102,8 +102,8 @@ pub fn IOSurface::upload_pixels(
 /// Set `swizzle_rb=true` to convert `'BGRA'` surface bytes to `RGBA8`.
 pub fn IOSurface::read_pixels(
   self : IOSurface,
-  swizzle_rb? : Bool = false,
-) -> (Int, Int, Bytes)? {
+  swizzle_rb~ : Bool = false,
+) -> (Int32, Int32, Bytes)? {
   let w = self.width().to_int()
   let h = self.height().to_int()
   if w <= 0 || h <= 0 {
@@ -122,8 +122,8 @@ pub fn IOSurface::read_pixels(
 /// completes early). Returns `None` if locking fails.
 pub fn[T] IOSurface::with_locked_bytes(
   self : IOSurface,
-  read_only? : Bool = false,
-  f : (@Objc2Runtime.Ptr, Int, Int, Int) -> T,
+  read_only~ : Bool = false,
+  f : (@Objc2Runtime.Ptr, Int32, Int32, Int32) -> T,
 ) -> T? {
   let opts = if read_only {
     IOSurfaceLockOptions::read_only()

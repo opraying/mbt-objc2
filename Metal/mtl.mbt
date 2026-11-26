@@ -8,9 +8,13 @@
 /// - Skip: slice traits, capture protocol casts, MTLPackedFloat3 union,
 ///   MTLResourceID encode, rasterization_rate, private, texture swizzle
 ///   (generated types not emitted yet).
-pub using @Objc2Runtime { type Object, type NullableObject, type Class, type Sel }
-pub using @CoreFoundation { type CFType }
-pub using @Foundation { type NSArray, type NSObject }
+pub using @Objc2Runtime {type Object, type NullableObject, type Class, type Sel}
+
+///|
+pub using @CoreFoundation {type CFType}
+
+///|
+pub using @Foundation {type NSArray, type NSObject}
 
 ///|
 /// `MTLCopyAllDevices`, typed (objc2 `device.rs`). `None` where the call

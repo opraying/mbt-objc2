@@ -9,9 +9,13 @@
 ///|
 test "CompositorServices enum constants match the SDK headers" {
   assert_eq(@CompositorServices.cp_axis_direction_convention_right_up_back, 0)
-  assert_eq(@CompositorServices.cp_axis_direction_convention_right_up_forward, 1)
+  assert_eq(
+    @CompositorServices.cp_axis_direction_convention_right_up_forward, 1,
+  )
   assert_eq(@CompositorServices.cp_axis_direction_convention_right_down_back, 2)
-  assert_eq(@CompositorServices.cp_axis_direction_convention_right_down_forward, 3)
+  assert_eq(
+    @CompositorServices.cp_axis_direction_convention_right_down_forward, 3,
+  )
   assert_eq(@CompositorServices.cp_layer_renderer_state_paused, 1U)
   assert_eq(@CompositorServices.cp_layer_renderer_state_running, 2U)
   assert_eq(@CompositorServices.cp_layer_renderer_state_invalidated, 3U)

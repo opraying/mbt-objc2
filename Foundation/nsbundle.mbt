@@ -54,9 +54,9 @@ pub fn NSBundle::path_for_resource_string(
   of_type? : String,
 ) -> String? {
   self
-    .path_for_resource_of_type(
-      name=NSString::of(name),
-      ext?=of_type.map(NSString::of),
-    )
-    .map(fn(s) { s.to_string() })
+  .path_for_resource_of_type(
+    name=NSString::of(name),
+    ext?=of_type.map(NSString::of),
+  )
+  .map(fn(s) { s.to_string() })
 }

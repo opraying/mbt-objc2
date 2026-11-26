@@ -36,7 +36,10 @@ test "HKUnit algebra and HKQuantity unit conversions & compare" {
   let s = @HealthKit.HKUnit::second_unit()
   let m_per_s = m.unit_divided_by_unit(s)
   let parsed_mps = @HealthKit.HKUnit::unit_from_string("m/s")
-  let speed = @HealthKit.HKQuantity::quantity_with_unit(m_per_s, double_value=10.0)
+  let speed = @HealthKit.HKQuantity::quantity_with_unit(
+    m_per_s,
+    double_value=10.0,
+  )
   assert_true(speed.is_compatible_with_unit(parsed_mps))
   assert_eq(speed.double_value_for_unit(parsed_mps), 10.0)
 }
@@ -55,25 +58,27 @@ test "HKQuantityType, HKQuantitySample, and AppleWalkingSteadiness bounds" {
   assert_true(qtype.is_compatible_with_unit(pct))
 
   let qty = @HealthKit.HKQuantity::quantity_with_unit(pct, double_value=0.75)
-  let start = @Foundation.NSDate::date_with_time_interval_since1970(1700000000.0)
+  let start = @Foundation.NSDate::date_with_time_interval_since1970(
+    1700000000.0,
+  )
   let end = @Foundation.NSDate::date_with_time_interval_since1970(1700000060.0)
   let sample = @HealthKit.HKQuantitySample::quantity_sample_with_type(
-      qtype,
-      quantity=qty,
-      start_date=start,
-      end_date=end,
-    )
+    qtype,
+    quantity=qty,
+    start_date=start,
+    end_date=end,
+  )
   assert_eq(sample.count(), 1L)
   let got_qty = sample.quantity()
   assert_eq(got_qty.double_value_for_unit(pct), 0.75)
 
   // HKAppleWalkingSteadinessMinimum/MaximumQuantityForClassification(1 = OK)
   let min_q = @HealthKit.hk_apple_walking_steadiness_minimum_quantity_for_classification(
-        1L,
-      )
+    1L,
+  )
   let max_q = @HealthKit.hk_apple_walking_steadiness_maximum_quantity_for_classification(
-        1L,
-      )
+    1L,
+  )
   assert_true(min_q.is_compatible_with_unit(pct))
   assert_true(max_q.is_compatible_with_unit(pct))
   assert_true(min_q.double_value_for_unit(pct) >= 0.0)
@@ -85,8 +90,8 @@ test "HKQuantityType, HKQuantitySample, and AppleWalkingSteadiness bounds" {
 ///|
 test "HKFHIRVersion and HKAudiogramSensitivityPoint round-trips and error paths" {
   let v = @HealthKit.HKFHIRVersion::version_from_version_string(
-      @Foundation.NSString::of("4.0.1"),
-    )
+    @Foundation.NSString::of("4.0.1"),
+  )
   assert_eq(v.major_version(), 4L)
   assert_eq(v.minor_version(), 0L)
   assert_eq(v.patch_version(), 1L)
@@ -117,14 +122,11 @@ test "HKFHIRVersion and HKAudiogramSensitivityPoint round-trips and error paths"
   let left = @HealthKit.HKQuantity::quantity_with_unit(dbhl, double_value=15.0)
   let right = @HealthKit.HKQuantity::quantity_with_unit(dbhl, double_value=20.0)
   let pt = @HealthKit.HKAudiogramSensitivityPoint::sensitivity_point_with_frequency_left_ear_sensitivity(
-      freq,
-      left_ear_sensitivity=left,
-      right_ear_sensitivity=right,
-    )
-  assert_eq(
-    pt.frequency().double_value_for_unit(hz),
-    1000.0,
+    freq,
+    left_ear_sensitivity=left,
+    right_ear_sensitivity=right,
   )
+  assert_eq(pt.frequency().double_value_for_unit(hz), 1000.0)
   assert_eq(
     need(pt.left_ear_sensitivity(), "pt.left").double_value_for_unit(dbhl),
     15.0,

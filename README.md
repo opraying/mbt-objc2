@@ -164,7 +164,7 @@ See [API_CONSISTENCY.md](https://github.com/opraying/mbt-platforms/blob/main/API
 - [habits](examples/habits) — compile-checked reference snippets for §3 platform habits.
 - [showcase](examples/showcase) — macOS window with AppKit controls and a Metal shader view.
 - [menubar](examples/menubar) — macOS menu-bar utility using AppKit, IOKit, Dispatch, and UserNotifications.
-- [sdk-consumer](examples/sdk-consumer) — minimal workspace consumer app importing `opraying/objc2`.
+- [sdk-consumer](examples/sdk-consumer) — minimal in-repo example importing Foundation, CoreFoundation, and Objc2Runtime.
 
 ## Documentation
 

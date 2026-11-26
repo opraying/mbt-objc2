@@ -8,7 +8,7 @@
 // port-status: accepted
 
 ///|
-fn le32(values : Array[Int]) -> Bytes {
+fn le32(values : Array[Int32]) -> Bytes {
   let out : Array[Byte] = []
   for v in values {
     out.push((v & 0xFF).to_byte())
@@ -20,7 +20,7 @@ fn le32(values : Array[Int]) -> Bytes {
 }
 
 ///|
-fn read32(b : Bytes, i : Int) -> Int {
+fn read32(b : Bytes, i : Int32) -> Int32 {
   b[i * 4].to_int() |
   (b[i * 4 + 1].to_int() << 8) |
   (b[i * 4 + 2].to_int() << 16) |
@@ -35,17 +35,23 @@ fn[T : AsPtr] is_null(h : T) -> Bool {
 ///|
 /// CGL handles are named opaques (`CGLContextObj`, …), not `CFType`.
 trait AsPtr {
-  as_ptr(Self) -> @Objc2Runtime.Ptr
+  fn as_ptr(Self) -> @Objc2Runtime.Ptr
 }
 
 ///|
-impl AsPtr for @OpenGL.CGLContextObj with as_ptr(self) { self.as_ptr() }
+impl AsPtr for @OpenGL.CGLContextObj with fn as_ptr(self) {
+  self.as_ptr()
+}
 
 ///|
-impl AsPtr for @OpenGL.CGLPixelFormatObj with as_ptr(self) { self.as_ptr() }
+impl AsPtr for @OpenGL.CGLPixelFormatObj with fn as_ptr(self) {
+  self.as_ptr()
+}
 
 ///|
-impl AsPtr for @OpenGL.CGLRendererInfoObj with as_ptr(self) { self.as_ptr() }
+impl AsPtr for @OpenGL.CGLRendererInfoObj with fn as_ptr(self) {
+  self.as_ptr()
+}
 
 ///|
 fn utf8(b : Bytes) -> String {
@@ -72,9 +78,14 @@ test "CGLGetVersion and CGLErrorString" {
   let minor = Bytes::make(4, b'\x00')
   @OpenGL.cgl_get_version(major, minor)
   assert_true(read32(major, 0) >= 1)
-  assert_eq(utf8(@OpenGL.cgl_error_string(@OpenGL.kCGLNoError.reinterpret_as_int())), "no error")
   assert_eq(
-    utf8(@OpenGL.cgl_error_string(@OpenGL.kCGLBadAttribute.reinterpret_as_int())),
+    utf8(@OpenGL.cgl_error_string(@OpenGL.kCGLNoError.reinterpret_as_int())),
+    "no error",
+  )
+  assert_eq(
+    utf8(
+      @OpenGL.cgl_error_string(@OpenGL.kCGLBadAttribute.reinterpret_as_int()),
+    ),
     "invalid pixel format attribute",
   )
 }
@@ -100,14 +111,24 @@ test "CGLQueryRendererInfo describes every renderer" {
   assert_true(n >= 1)
   for i in 0..<n {
     let id = Ref(0)
-    @OpenGL.cgl_describe_renderer(info, i, @OpenGL.kCGLRPRendererID.reinterpret_as_int(), Some(id))
+    @OpenGL.cgl_describe_renderer(
+      info,
+      i,
+      @OpenGL.kCGLRPRendererID.reinterpret_as_int(),
+      Some(id),
+    )
     // Renderer IDs carry a vendor in the 0x00FF0000 bits.
     assert_true((id.val & 0x00FF0000) != 0)
   }
   // Out-of-range renderer index is a CGL error, not a crash.
   let junk = Ref(0)
   assert_true(
-    @OpenGL.cgl_describe_renderer_status(info, n + 5, @OpenGL.kCGLRPRendererID.reinterpret_as_int(), Some(junk)) !=
+    @OpenGL.cgl_describe_renderer_status(
+      info,
+      n + 5,
+      @OpenGL.kCGLRPRendererID.reinterpret_as_int(),
+      Some(junk),
+    ) !=
     0,
   )
   @OpenGL.cgl_destroy_renderer_info(info)
@@ -131,10 +152,20 @@ test "pixel format -> context lifecycle and parameter round-trip" {
   assert_false(is_null(pix))
   assert_true(npix.val >= 1)
   let color = Ref(0)
-  @OpenGL.cgl_describe_pixel_format(pix, 0, @OpenGL.kCGLPFAColorSize.reinterpret_as_int(), color)
+  @OpenGL.cgl_describe_pixel_format(
+    pix,
+    0,
+    @OpenGL.kCGLPFAColorSize.reinterpret_as_int(),
+    color,
+  )
   assert_true(color.val >= 24)
   let depth = Ref(0)
-  @OpenGL.cgl_describe_pixel_format(pix, 0, @OpenGL.kCGLPFADepthSize.reinterpret_as_int(), depth)
+  @OpenGL.cgl_describe_pixel_format(
+    pix,
+    0,
+    @OpenGL.kCGLPFADepthSize.reinterpret_as_int(),
+    depth,
+  )
   assert_true(depth.val >= 16)
 
   let ctx = @OpenGL.cgl_create_context(
@@ -151,10 +182,7 @@ test "pixel format -> context lifecycle and parameter round-trip" {
 
   @OpenGL.cgl_set_current_context(Some(ctx))
   let cur = @OpenGL.cgl_get_current_context()
-  assert_eq(
-    cur == ctx,
-    true,
-  )
+  assert_eq(cur == ctx, true)
   let swap = @OpenGL.kCGLCPSwapInterval.reinterpret_as_int()
   @OpenGL.cgl_set_parameter(ctx, swap, le32([1]))
   let got = Bytes::make(4, b'\xFF')

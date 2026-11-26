@@ -132,8 +132,8 @@ test "nw_path_monitor offline creation and interface filter" {
   )
 
   let wifi_monitor = @Network.nw_path_monitor_for_interface(
-      @Network.nw_interface_type_wifi.reinterpret_as_int(),
-    )
+    @Network.nw_interface_type_wifi.reinterpret_as_int(),
+  )
   ignore(wifi_monitor)
 }
 
@@ -165,17 +165,15 @@ test "NWAsyncListener::tcp_loopback and 4 concurrent NWAsyncConnection::connect_
 
     let port = match listener.start_async() {
       Ok(p) => p
-      Err(code) => abort("NWAsyncListener::start_async failed with code \{code}")
+      Err(code) =>
+        abort("NWAsyncListener::start_async failed with code \{code}")
     }
     assert_true(port > 0)
     assert_eq(listener.port(), port)
 
     let payloads : Array[Bytes] = [b"ping-0", b"ping-1", b"ping-2", b"ping-3"]
     let expected : Array[Bytes] = [
-      b"pong:ping-0",
-      b"pong:ping-1",
-      b"pong:ping-2",
-      b"pong:ping-3",
+      b"pong:ping-0", b"pong:ping-1", b"pong:ping-2", b"pong:ping-3",
     ]
 
     let tasks : Array[async () -> Bytes] = []
@@ -184,7 +182,10 @@ test "NWAsyncListener::tcp_loopback and 4 concurrent NWAsyncConnection::connect_
     tasks.push(() => {
       let peers : Array[@Network.NWAsyncConnection] = []
       while peers.length() < 4 {
-        let peer = need(listener.accept_async(), "NWAsyncListener::accept_async")
+        let peer = need(
+          listener.accept_async(),
+          "NWAsyncListener::accept_async",
+        )
         peers.push(peer)
       }
       let echo_tasks : Array[async () -> Unit] = []
@@ -318,6 +319,7 @@ test "NWAsyncListener::udp_loopback and NWAsyncConnection::connect_udp datagram 
     listener.cancel()
   })
 }
+
 ///|
 test "typed NWEndpoint / NWParameters / NWConnection handles offline" {
   let ep = @Network.NWEndpoint::host("example.com", "443")
@@ -339,7 +341,10 @@ test "typed NWEndpoint / NWParameters / NWConnection handles offline" {
   assert_eq(@Network.nw_endpoint_get_port(ep.as_object()), 443)
   let monitor = @Network.NWPathMonitor::new()
   monitor.cancel()
-  assert_eq(@Network.nw_data_to_bytes(@Network.nw_data_of_bytes(b"abc")), b"abc")
+  assert_eq(
+    @Network.nw_data_to_bytes(@Network.nw_data_of_bytes(b"abc")),
+    b"abc",
+  )
   assert_eq(@Network.nw_data_to_bytes(@Network.nw_data_of_bytes(b"")), b"")
 }
 
@@ -380,7 +385,9 @@ test "typed NWListener / NWConnection: send and receive with main-queue callback
     conn.receive(1, 1024, fn(content, ctx, is_complete, err) {
       ignore(ctx)
       ignore(is_complete)
-      assert_true(err is None) catch { _ => abort("receive error") }
+      assert_true(err is None) catch {
+        _ => abort("receive error")
+      }
       match content {
         Some(d) => received.val = @Network.nw_data_to_bytes(d)
         None => ()

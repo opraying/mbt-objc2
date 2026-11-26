@@ -6,69 +6,74 @@
 /// Skip: `thread_safety.rs` Send/Sync, `pdf_context.rs` opaque types.
 
 ///|
-pub const CG_ERROR_SUCCESS : Int = 0
+pub const CG_ERROR_SUCCESS : Int32 = 0
 
 ///|
-pub const CG_ERROR_FAILURE : Int = 1000
+pub const CG_ERROR_FAILURE : Int32 = 1000
 
 ///|
-pub const CG_ERROR_ILLEGAL_ARGUMENT : Int = 1001
+pub const CG_ERROR_ILLEGAL_ARGUMENT : Int32 = 1001
 
 ///|
-pub const CG_ERROR_INVALID_CONNECTION : Int = 1002
+pub const CG_ERROR_INVALID_CONNECTION : Int32 = 1002
 
 ///|
-pub const CG_ERROR_INVALID_CONTEXT : Int = 1003
+pub const CG_ERROR_INVALID_CONTEXT : Int32 = 1003
 
 ///|
-pub const CG_ERROR_CANNOT_COMPLETE : Int = 1004
+pub const CG_ERROR_CANNOT_COMPLETE : Int32 = 1004
 
 ///|
-pub const CG_ERROR_NOT_IMPLEMENTED : Int = 1006
+pub const CG_ERROR_NOT_IMPLEMENTED : Int32 = 1006
 
 ///|
-pub const CG_ERROR_RANGE_CHECK : Int = 1007
+pub const CG_ERROR_RANGE_CHECK : Int32 = 1007
 
 ///|
-pub const CG_ERROR_TYPE_CHECK : Int = 1008
+pub const CG_ERROR_TYPE_CHECK : Int32 = 1008
 
 ///|
-pub const CG_ERROR_INVALID_OPERATION : Int = 1010
+pub const CG_ERROR_INVALID_OPERATION : Int32 = 1010
 
 ///|
-pub const CG_ERROR_NONE_AVAILABLE : Int = 1011
+pub const CG_ERROR_NONE_AVAILABLE : Int32 = 1011
 
 ///|
 /// `kCGImageAlphaNoneSkipFirst`.
-pub const CG_IMAGE_ALPHA_NONE_SKIP_FIRST : UInt = 6U
+pub const CG_IMAGE_ALPHA_NONE_SKIP_FIRST : UInt32 = 6U
 
 ///|
 /// `kCGImageByteOrder32Little` / `kCGBitmapByteOrder32Little`.
-pub const CG_BITMAP_BYTE_ORDER_32_LITTLE : UInt = 8192U
+pub const CG_BITMAP_BYTE_ORDER_32_LITTLE : UInt32 = 8192U
 
 ///|
 /// `kCGBitmapByteOrder32Host` on little-endian (all current Macs).
-pub const CG_BITMAP_BYTE_ORDER_32_HOST : UInt = 8192U
+pub const CG_BITMAP_BYTE_ORDER_32_HOST : UInt32 = 8192U
 
 ///|
 /// `kCGBitmapFloatComponents`.
-pub const CG_BITMAP_FLOAT_COMPONENTS : UInt = 256U
+pub const CG_BITMAP_FLOAT_COMPONENTS : UInt32 = 256U
 
 ///|
 /// `CGBitmapInfoMake` analogue: OR of the four CGImage* fields.
-pub fn cg_bitmap_info_new(alpha : UInt, component : UInt, byte_order : UInt, pixel_format : UInt) -> UInt {
+pub fn cg_bitmap_info_new(
+  alpha : UInt32,
+  component : UInt32,
+  byte_order : UInt32,
+  pixel_format : UInt32,
+) -> UInt32 {
   alpha | component | byte_order | pixel_format
 }
 
 ///|
-pub const CG_NUM_RESERVED_WINDOW_LEVELS : Int = 16
+pub const CG_NUM_RESERVED_WINDOW_LEVELS : Int32 = 16
 
 ///|
-pub const CG_NUM_RESERVED_BASE_WINDOW_LEVELS : Int = 5
+pub const CG_NUM_RESERVED_BASE_WINDOW_LEVELS : Int32 = 5
 
 ///|
 /// `kCGImageAlphaPremultipliedLast` (RGBA8).
-pub const CG_IMAGE_ALPHA_PREMULTIPLIED_LAST : UInt = 1U
+pub const CG_IMAGE_ALPHA_PREMULTIPLIED_LAST : UInt32 = 1U
 
 ///|
 /// GC-managed `CFRetained[CGColorSpace]` (`CGColorSpaceCreateDeviceRGB`).
@@ -114,17 +119,15 @@ pub fn cg_path_with_rect(rect : CGRect) -> @Objc2Runtime.CFRetained[CGPath]? {
 ///|
 /// Offscreen 8-bpc RGBA premultiplied `CGBitmapContext` managed by MoonBit GC.
 pub fn cg_bitmap_context_rgba8(
-  width : Int,
-  height : Int,
+  width : Int32,
+  height : Int32,
 ) -> @Objc2Runtime.CFRetained[CGContext]? {
   let space = match cg_color_space_device_rgb() {
     Some(s) => s
     None => return None
   }
   let info : @Objc2Runtime.Bitflags[CGBitmapInfo] = @Objc2Runtime.Bitflags::new(
-    (
-      CG_IMAGE_ALPHA_PREMULTIPLIED_LAST | CG_BITMAP_BYTE_ORDER_32_HOST
-    ).to_int64(),
+    (CG_IMAGE_ALPHA_PREMULTIPLIED_LAST | CG_BITMAP_BYTE_ORDER_32_HOST).to_int64(),
   )
   space.with_raw(fn(raw_space) {
     cg_bitmap_context_create(
@@ -186,11 +189,11 @@ pub fn CGDataProvider::with_bytes(
 /// `CFData` copy of `bytes`. Returns `None` if dimensions, stride, or byte
 /// length are invalid.
 pub fn CGImage::create_rgba8(
-  width : Int,
-  height : Int,
+  width : Int32,
+  height : Int32,
   bytes : Bytes,
-  bytes_per_row? : Int,
-  premultiplied? : Bool = true,
+  bytes_per_row? : Int32,
+  premultiplied~ : Bool = true,
 ) -> @Objc2Runtime.CFRetained[CGImage]? {
   if width <= 0 || height <= 0 {
     return None
@@ -241,7 +244,7 @@ pub fn CGImage::create_rgba8(
 
 ///|
 priv struct CGSeqCallbacksBox {
-  get_bytes : (FixedArray[Byte]) -> Int
+  get_bytes : (FixedArray[Byte]) -> Int32
   skip_forward : ((Int64) -> Int64)?
   rewind : (() -> Unit)?
 }
@@ -270,11 +273,11 @@ extern "C" fn objc2_cg_data_provider_sequential(
 /// (`CGDataProviderCreateSequential`). The C release callback frees the
 /// closure box automatically when CoreGraphics releases the provider.
 pub fn cg_data_provider_sequential(
-  get_bytes~ : (FixedArray[Byte]) -> Int,
+  get_bytes~ : (FixedArray[Byte]) -> Int32,
   skip_forward? : (Int64) -> Int64,
   rewind? : () -> Unit,
 ) -> @Objc2Runtime.CFRetained[CGDataProvider]? {
-  let box : CGSeqCallbacksBox = { get_bytes, skip_forward, rewind }
+  let box : CGSeqCallbacksBox = { get_bytes, skip_forward, rewind, }
   let dp = objc2_cg_data_provider_sequential(
     box,
     fn(b, dst, count) {
@@ -332,7 +335,9 @@ extern "C" fn objc2_cg_event_tap_create_with_handler(
   options : Int32,
   events_of_interest : Int64,
   box : CGEventTapBox,
-  invoke : FuncRef[(CGEventTapBox, CGEventTapProxy, UInt, CGEvent) -> @Objc2Runtime.Ptr],
+  invoke : FuncRef[
+    (CGEventTapBox, CGEventTapProxy, UInt32, CGEvent) -> @Objc2Runtime.Ptr,
+  ],
 ) -> NullableObject = "objc2_cg_event_tap_create_with_handler"
 
 ///|
@@ -357,7 +362,10 @@ pub fn cg_event_tap_create_with_handler(
   options : CGEventTapOptions,
   events_of_interest : UInt64,
   handler : (CGEventTapProxy, CGEventType, CGEvent) -> CGEvent?,
-) -> (@Objc2Runtime.CFRetained[@CoreFoundation.CFMachPort], @Objc2Runtime.Subscription)? {
+) -> (
+  @Objc2Runtime.CFRetained[@CoreFoundation.CFMachPort],
+  @Objc2Runtime.Subscription,
+)? {
   let box : CGEventTapBox = { handler, }
   let raw_handle = objc2_cg_event_tap_create_with_handler(
     @Objc2Runtime.enum_to_i32(tap),
@@ -394,8 +402,8 @@ pub fn cg_event_tap_create_with_handler(
 #borrow(image)
 extern "C" fn objc2_cg_image_to_rgba_bytes(
   image : CGImage,
-  target_w : Int,
-  target_h : Int,
+  target_w : Int32,
+  target_h : Int32,
   premultiplied : Bool,
   use_srgb : Bool,
 ) -> Bytes = "objc2_cg_image_to_rgba_bytes"
@@ -408,9 +416,9 @@ extern "C" fn objc2_cg_image_to_rgba_bytes(
 /// Defaults to straight alpha (`premultiplied = false`) in sRGB (`srgb = true`).
 pub fn CGImage::to_rgba_bytes(
   self : CGImage,
-  premultiplied? : Bool = false,
-  srgb? : Bool = true,
-) -> (Int, Int, Bytes)? {
+  premultiplied~ : Bool = false,
+  srgb~ : Bool = true,
+) -> (Int32, Int32, Bytes)? {
   let w = cg_image_get_width(Some(self)).to_int()
   let h = cg_image_get_height(Some(self)).to_int()
   if w <= 0 || h <= 0 {
@@ -428,10 +436,10 @@ pub fn CGImage::to_rgba_bytes(
 /// explicit `(width, height)` dimensions.
 pub fn CGImage::to_rgba_bytes_sized(
   self : CGImage,
-  width : Int,
-  height : Int,
-  premultiplied? : Bool = false,
-  srgb? : Bool = true,
+  width : Int32,
+  height : Int32,
+  premultiplied~ : Bool = false,
+  srgb~ : Bool = true,
 ) -> Bytes? {
   if width <= 0 || height <= 0 {
     return None
@@ -444,4 +452,3 @@ pub fn CGImage::to_rgba_bytes_sized(
   }
   Some(bytes)
 }
-

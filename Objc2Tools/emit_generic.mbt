@@ -17,11 +17,15 @@
 fn generic_collection_args(spelling : String) -> (String, Array[String])? {
   let s = clean_objc_spelling(spelling)
   let base = match
-    ["NSArray", "NSDictionary", "NSSet", "NSMutableArray", "NSMutableDictionary", "NSMutableSet", "NSOrderedSet"].search_by(
-      fn(b) { s.has_prefix(b + "<") },
-    ) {
+    [
+      "NSArray", "NSDictionary", "NSSet", "NSMutableArray", "NSMutableDictionary",
+      "NSMutableSet", "NSOrderedSet",
+    ].search_by(fn(b) { s.has_prefix(b + "<") }) {
     Some(i) =>
-      ["NSArray", "NSDictionary", "NSSet", "NSMutableArray", "NSMutableDictionary", "NSMutableSet", "NSOrderedSet"][i]
+      [
+        "NSArray", "NSDictionary", "NSSet", "NSMutableArray", "NSMutableDictionary",
+        "NSMutableSet", "NSOrderedSet",
+      ][i]
     None => return None
   }
   let open = base.length() + 1
@@ -91,8 +95,11 @@ fn generic_element_name(part : String) -> String? {
       return None
     }
     match proto {
-      "NSObject" | "NSCopying" | "NSMutableCopying" | "NSCoding" | "NSSecureCoding" =>
-        return Some("id")
+      "NSObject"
+      | "NSCopying"
+      | "NSMutableCopying"
+      | "NSCoding"
+      | "NSSecureCoding" => return Some("id")
       _ => return Some(proto)
     }
   }
@@ -156,14 +163,20 @@ fn generic_coll(
       // `id` / `id<NSCopying>` elements: the root class on returns
       // (`get_as` recovers the real type); arguments stay untyped.
       match config.root_class_name() {
-        Some(r) if root_fallback && names.contains(r) => qs.push(config.qualify(r))
+        Some(r) if root_fallback && names.contains(r) =>
+          qs.push(config.qualify(r))
         _ => return None
       }
     } else if names.contains(e) {
       qs.push(config.qualify(e))
     } else if root_fallback && !ty.spelling.contains("id<") {
       match config.root_class_name() {
-        Some(r) => if names.contains(r) { qs.push(config.qualify(r)) } else { return None }
+        Some(r) =>
+          if names.contains(r) {
+            qs.push(config.qualify(r))
+          } else {
+            return None
+          }
         None => return None
       }
     } else {
@@ -183,7 +196,7 @@ fn generic_coll(
 ///|
 /// Index of the parameter list of the first `pub fn` / `pub async fn` in
 /// `ms`: (open paren, matching close paren).
-fn generic_sig_parens(ms : String) -> (Int, Int)? {
+fn generic_sig_parens(ms : String) -> (Int32, Int32)? {
   let at = match ms.find("pub ") {
     Some(k) => k
     None => return None
@@ -329,8 +342,7 @@ fn wrap_generic_return(ms : String, coll : GenericColl) -> String? {
     .join("\n")
   let (new_sig, new_body) = if nonnull {
     let s = if sig.has_suffix(ret_nonnull) {
-      sig[:sig.length() - ret_nonnull.length()].to_owned() +
-      "-> \{coll.typed}"
+      sig[:sig.length() - ret_nonnull.length()].to_owned() + "-> \{coll.typed}"
     } else {
       sig.replace(old=ret_nonnull + " raise ", new="-> \{coll.typed} raise ")
     }
@@ -344,7 +356,9 @@ fn wrap_generic_return(ms : String, coll : GenericColl) -> String? {
       "  let objc2_untyped : \{coll.untyped}? = {\n\{indented}  }\n  objc2_untyped.map(fn(a) { \{coll.wrap}(a) })\n",
     )
   }
-  Some(ms[:at].to_owned() + new_sig + " {\n" + new_body + ms[body_end:].to_owned())
+  Some(
+    ms[:at].to_owned() + new_sig + " {\n" + new_body + ms[body_end:].to_owned(),
+  )
 }
 
 ///|
@@ -365,7 +379,12 @@ fn rewrite_generic_returns(
       Some(coll) => {
         let cls_suffix = meth.class_method &&
           has_instance_selector(cls.methods, meth.selector)
-        let name = public_method_name(config, cls.name, meth.selector, cls_suffix)
+        let name = public_method_name(
+          config,
+          cls.name,
+          meth.selector,
+          cls_suffix,
+        )
         by_name.set(name, coll)
       }
     }

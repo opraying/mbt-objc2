@@ -4,7 +4,10 @@
 ///|
 test "uuid: nil" {
   let nil1 = need(@Foundation.NSUUID::nil(), "nil")
-  let nil2 = need(@Foundation.NSUUID::from_bytes(Bytes::make(16, b'\x00')), "zeros")
+  let nil2 = need(
+    @Foundation.NSUUID::from_bytes(Bytes::make(16, b'\x00')),
+    "zeros",
+  )
   assert_true(nil1 == nil2)
 }
 

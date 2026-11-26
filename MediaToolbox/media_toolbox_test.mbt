@@ -18,8 +18,10 @@ fn[T] need(value : T?, what : String) -> T {
 }
 
 ///|
-fn fourcc(s : Bytes) -> UInt {
-  (s[0].to_uint() << 24) | (s[1].to_uint() << 16) | (s[2].to_uint() << 8) |
+fn fourcc(s : Bytes) -> UInt32 {
+  (s[0].to_uint() << 24) |
+  (s[1].to_uint() << 16) |
+  (s[2].to_uint() << 8) |
   s[3].to_uint()
 }
 
@@ -40,11 +42,13 @@ test "localized name for video media type" {
   assert_true(@MediaToolbox.mt_audio_processing_tap_get_type_id() > 0UL)
   let name = take_string(
     @MediaToolbox.mt_copy_localized_name_for_media_type(video),
-    "MTCopyLocalizedNameForMediaType")
+    "MTCopyLocalizedNameForMediaType",
+  )
   assert_true(name.length() > 0)
   let sound = take_string(
     @MediaToolbox.mt_copy_localized_name_for_media_type(fourcc(b"soun")),
-    "MTCopyLocalizedNameForMediaType soun")
+    "MTCopyLocalizedNameForMediaType soun",
+  )
   assert_true(sound.length() > 0)
   assert_true(sound != name)
 }
@@ -57,7 +61,8 @@ test "localized names for subtypes and unknown codes" {
         fourcc(b"vide"),
         fourcc(b"avc1"),
       ),
-      "vide/avc1"),
+      "vide/avc1",
+    ),
     "H.264",
   )
   let aac = take_string(
@@ -65,13 +70,15 @@ test "localized names for subtypes and unknown codes" {
       fourcc(b"soun"),
       fourcc(b"aac "),
     ),
-    "soun/aac")
+    "soun/aac",
+  )
   assert_true(aac.contains("AAC"))
   // Unknown codes fall back to the four-char code itself.
   assert_eq(
     take_string(
       @MediaToolbox.mt_copy_localized_name_for_media_type(fourcc(b"zzzz")),
-      "zzzz"),
+      "zzzz",
+    ),
     "zzzz",
   )
 }

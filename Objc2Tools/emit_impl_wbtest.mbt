@@ -1,6 +1,6 @@
 ///|
 fn impl_ty(spelling : String, encode : String) -> TypeIr {
-  { spelling, encode, nullability: None }
+  { spelling, encode, nullability: None, }
 }
 
 ///|
@@ -11,8 +11,8 @@ test "impl_short_name drops the sender piece and handler suffix" {
     selector: "tableView:numberOfRowsInSection:",
     return_ty: impl_ty("NSInteger", "q"),
     args: [
-      { name: "tableView", ty: table },
-      { name: "section", ty: impl_ty("NSInteger", "q") },
+      { name: "tableView", ty: table, },
+      { name: "section", ty: impl_ty("NSInteger", "q"), },
     ],
   }
   inspect(
@@ -25,9 +25,12 @@ test "impl_short_name drops the sender piece and handler suffix" {
     selector: "webView:decidePolicyForNavigationAction:decisionHandler:",
     return_ty: impl_ty("void", "v"),
     args: [
-      { name: "webView", ty: web },
-      { name: "navigationAction", ty: impl_ty("WKNavigationAction *", "@") },
-      { name: "decisionHandler", ty: impl_ty("void (^)(WKNavigationActionPolicy)", "@?") },
+      { name: "webView", ty: web, },
+      { name: "navigationAction", ty: impl_ty("WKNavigationAction *", "@"), },
+      {
+        name: "decisionHandler",
+        ty: impl_ty("void (^)(WKNavigationActionPolicy)", "@?"),
+      },
     ],
   }
   inspect(
@@ -41,9 +44,12 @@ test "impl_short_name drops the sender piece and handler suffix" {
     class_method: false,
     selector: "windowWillClose:",
     return_ty: impl_ty("void", "v"),
-    args: [{ name: "notification", ty: impl_ty("NSNotification *", "@") }],
+    args: [{ name: "notification", ty: impl_ty("NSNotification *", "@"), }],
   }
-  inspect(impl_short_name(close, "window_will_close"), content="window_will_close")
+  inspect(
+    impl_short_name(close, "window_will_close"),
+    content="window_will_close",
+  )
 }
 
 ///|
@@ -59,7 +65,12 @@ test "hook names: fewest selector pieces no other hook of the owner shares" {
   let task = impl_ty("MyTask * _Nonnull", "@")
   let q = impl_ty("NSInteger", "q")
   let m = fn(sel : String, args : Array[ArgIr]) -> MethodIr {
-    { class_method: false, selector: sel, return_ty: impl_ty("void", "v"), args }
+    {
+      class_method: false,
+      selector: sel,
+      return_ty: impl_ty("void", "v"),
+      args,
+    }
   }
   let ir : HeaderIr = {
     classes: [
@@ -69,24 +80,24 @@ test "hook names: fewest selector pieces no other hook of the owner shares" {
         framework: "",
         methods: [
           m("session:task:didSendBodyData:totalBytesSent:", [
-            { name: "session", ty: sess },
-            { name: "task", ty: task },
-            { name: "sent", ty: q },
-            { name: "total", ty: q },
+            { name: "session", ty: sess, },
+            { name: "task", ty: task, },
+            { name: "sent", ty: q, },
+            { name: "total", ty: q, },
           ]),
           m("session:task:didCompleteWithError:", [
-            { name: "session", ty: sess },
-            { name: "task", ty: task },
-            { name: "error", ty: impl_ty("NSError *", "@") },
+            { name: "session", ty: sess, },
+            { name: "task", ty: task, },
+            { name: "error", ty: impl_ty("NSError *", "@"), },
           ]),
           m("drawPatches:start:", [
-            { name: "n", ty: q },
-            { name: "start", ty: q },
+            { name: "n", ty: q, },
+            { name: "start", ty: q, },
           ]),
           m("drawPatches:start:count:", [
-            { name: "n", ty: q },
-            { name: "start", ty: q },
-            { name: "count", ty: q },
+            { name: "n", ty: q, },
+            { name: "start", ty: q, },
+            { name: "count", ty: q, },
           ]),
         ],
       },
@@ -97,11 +108,23 @@ test "hook names: fewest selector pieces no other hook of the owner shares" {
   }
   let out = emit(ir, "sess.generated.m").unwrap().mbt
   // `task` is shared, the next piece is not.
-  inspect(out.contains("MySessionDelegate::on_task_did_send_body_data("), content="true")
-  inspect(out.contains("MySessionDelegate::on_task_did_complete_with_error("), content="true")
+  inspect(
+    out.contains("MySessionDelegate::on_task_did_send_body_data("),
+    content="true",
+  )
+  inspect(
+    out.contains("MySessionDelegate::on_task_did_complete_with_error("),
+    content="true",
+  )
   // Every prefix of the shorter selector is shared: both keep full names.
-  inspect(out.contains("MySessionDelegate::on_draw_patches_start("), content="true")
-  inspect(out.contains("MySessionDelegate::on_draw_patches_start_count("), content="true")
+  inspect(
+    out.contains("MySessionDelegate::on_draw_patches_start("),
+    content="true",
+  )
+  inspect(
+    out.contains("MySessionDelegate::on_draw_patches_start_count("),
+    content="true",
+  )
   inspect(out.contains("MySessionDelegate::on_draw_patches("), content="false")
 }
 
@@ -124,8 +147,8 @@ test "invocation hooks support CGContextRef / Ptr args and NSRange / CGRect / Pt
             selector: "drawLayer:inContext:",
             return_ty: impl_ty("void", "v"),
             args: [
-              { name: "layer", ty: layer_ty },
-              { name: "ctx", ty: ctx_ty },
+              { name: "layer", ty: layer_ty, },
+              { name: "ctx", ty: ctx_ty, },
             ],
           },
           {
@@ -138,13 +161,13 @@ test "invocation hooks support CGContextRef / Ptr args and NSRange / CGRect / Pt
             class_method: false,
             selector: "markedRangeForInput:",
             return_ty: range_ty,
-            args: [{ name: "r", ty: range_ty }],
+            args: [{ name: "r", ty: range_ty, }],
           },
           {
             class_method: false,
             selector: "handleContextPtr:",
             return_ty: ptr_ty,
-            args: [{ name: "ctx", ty: ptr_ty }],
+            args: [{ name: "ctx", ty: ptr_ty, }],
           },
         ],
       },
@@ -154,13 +177,43 @@ test "invocation hooks support CGContextRef / Ptr args and NSRange / CGRect / Pt
     docs: Map([]),
   }
   let out = emit(ir, "layer.generated.m").unwrap().mbt
-  inspect(out.contains("MyLayerDelegate::on_draw_layer(decl : @Objc2Runtime.ClassDecl, f : (MyLayerDelegate, Object, @Objc2Runtime.CGContext) -> Unit)"), content="true")
+  inspect(
+    out.contains(
+      "MyLayerDelegate::on_draw_layer(decl : @Objc2Runtime.ClassDecl, f : (MyLayerDelegate, Object, @Objc2Runtime.CGContext) -> Unit)",
+    ),
+    content="true",
+  )
   inspect(out.contains("inv.arg_ptr(1)"), content="true")
-  inspect(out.contains("MyLayerDelegate::on_document_visible_rect(decl : @Objc2Runtime.ClassDecl, f : (MyLayerDelegate) -> @CoreFoundation.CGRect)"), content="true")
-  inspect(out.contains("inv.set_return_doubles([r.origin.x, r.origin.y, r.size.width, r.size.height])"), content="true")
-  inspect(out.contains("MyLayerDelegate::on_marked_range_for_input(decl : @Objc2Runtime.ClassDecl, f : (MyLayerDelegate, @Foundation.NSRange) -> @Foundation.NSRange)"), content="true")
+  inspect(
+    out.contains(
+      "MyLayerDelegate::on_document_visible_rect(decl : @Objc2Runtime.ClassDecl, f : (MyLayerDelegate) -> @CoreFoundation.CGRect)",
+    ),
+    content="true",
+  )
+  inspect(
+    out.contains(
+      "inv.set_return_doubles([r.origin.x, r.origin.y, r.size.width, r.size.height])",
+    ),
+    content="true",
+  )
+  inspect(
+    out.contains(
+      "MyLayerDelegate::on_marked_range_for_input(decl : @Objc2Runtime.ClassDecl, f : (MyLayerDelegate, @Foundation.NSRange) -> @Foundation.NSRange)",
+    ),
+    content="true",
+  )
   inspect(out.contains("inv.arg_u64s(0, 2)"), content="true")
-  inspect(out.contains("inv.set_return_u64s([r.location.reinterpret_as_int64(), r.length.reinterpret_as_int64()])"), content="true")
-  inspect(out.contains("MyLayerDelegate::on_handle_context_ptr(decl : @Objc2Runtime.ClassDecl, f : (MyLayerDelegate, @Objc2Runtime.Ptr) -> @Objc2Runtime.Ptr)"), content="true")
+  inspect(
+    out.contains(
+      "inv.set_return_u64s([r.location.reinterpret_as_int64(), r.length.reinterpret_as_int64()])",
+    ),
+    content="true",
+  )
+  inspect(
+    out.contains(
+      "MyLayerDelegate::on_handle_context_ptr(decl : @Objc2Runtime.ClassDecl, f : (MyLayerDelegate, @Objc2Runtime.Ptr) -> @Objc2Runtime.Ptr)",
+    ),
+    content="true",
+  )
   inspect(out.contains("inv.set_return_ptr(r)"), content="true")
 }

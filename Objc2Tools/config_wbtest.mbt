@@ -12,10 +12,10 @@ test "Tiny.h + toml skip foo: golden has no foo" {
   let out = emit_with_config(ir, "tiny.generated.c", cfg).unwrap()
   inspect(out.c.contains("objc2_Tiny_foo"), content="false")
   inspect(out.mbt.contains("tiny_foo"), content="false")
-  let golden_c = read_utf8_file("Objc2Tools/testdata/tiny.skip-foo.generated.c")
-    .unwrap()
-  let golden_mbt = read_utf8_file("Objc2Tools/testdata/tiny.skip-foo.generated.mbt")
-    .unwrap()
+  let golden_c = read_utf8_file("Objc2Tools/testdata/tiny.skip-foo.generated.c").unwrap()
+  let golden_mbt = read_utf8_file(
+    "Objc2Tools/testdata/tiny.skip-foo.generated.mbt",
+  ).unwrap()
   assert_true(out.c == golden_c)
   assert_true(out.mbt == golden_mbt)
 }
@@ -64,8 +64,7 @@ test "force return nullability nonnull emits Object" {
   let ir = parse_header("Tiny.h", TINY_H).unwrap()
   let cfg = parse_config(
     "class.Tiny.methods.new.return.nullability = \"nonnull\"\n",
-  )
-    .unwrap()
+  ).unwrap()
   let applied = cfg.apply(ir)
   inspect(
     applied.class("Tiny").unwrap().methods[1].return_ty.nullability.unwrap(),
@@ -89,10 +88,7 @@ test "unsafe true still emits (objc2 unsafe is not a skip)" {
 
 ///|
 test "protocol method skip uses the same key as class methods" {
-  let cfg = parse_config(
-    "protocol.PDEPanel.methods.panelView.skipped = true\n",
-  )
-    .unwrap()
+  let cfg = parse_config("protocol.PDEPanel.methods.panelView.skipped = true\n").unwrap()
   inspect(cfg.should_emit("PDEPanel", "panelView"), content="false")
   inspect(cfg.should_emit("PDEPanel", "panelName"), content="true")
 }
@@ -124,8 +120,7 @@ test "class skip drops the class" {
 test "root_class and struct field names parse" {
   let cfg = parse_config(
     "root_class = \"NSObject\"\nstruct.CGSize.fields = [\"width\", \"height\"]\n",
-  )
-    .unwrap()
+  ).unwrap()
   inspect(cfg.root_class_name().unwrap(), content="NSObject")
   inspect(cfg.struct_fields.get("CGSize").unwrap()[0], content="width")
   inspect(cfg.struct_fields.get("CGSize").unwrap()[1], content="height")
@@ -135,8 +130,7 @@ test "root_class and struct field names parse" {
 test "framework unit metadata parse" {
   let cfg = parse_config(
     "framework = \"Foundation\"\nimport = \"<Foundation/Foundation.h>\"\nstub = \"foundation.generated\"\n",
-  )
-    .unwrap()
+  ).unwrap()
   inspect(cfg.unit.get("framework").unwrap(), content="Foundation")
   inspect(cfg.unit.get("import").unwrap(), content="<Foundation/Foundation.h>")
   inspect(cfg.unit.get("stub").unwrap(), content="foundation.generated")
@@ -146,8 +140,7 @@ test "framework unit metadata parse" {
 test "objc2 required-crates and crate map to our package dirs" {
   let cfg = parse_config(
     "crate = \"objc2-metal\"\nrequired-crates = [\"objc2\", \"objc2-foundation\"]\n",
-  )
-    .unwrap()
+  ).unwrap()
   inspect(cfg.unit.get("crate").unwrap(), content="objc2-metal")
   inspect(crate_package("objc2"), content="Objc2Runtime")
   inspect(crate_package("objc2-foundation"), content="Foundation")
@@ -193,7 +186,7 @@ test "framework unit skips classes from another .framework" {
     functions: [],
     constants: [],
     docs: Map([]),
-}
+  }
   let cfg = parse_config("framework = \"Foundation\"\n").unwrap()
   let applied = cfg.apply(ir)
   inspect(applied.class("NSString").unwrap().name, content="NSString")
@@ -230,7 +223,7 @@ test "sdk-scoped unit drops libc functions with no .framework" {
     ],
     constants: [],
     docs: Map([]),
-}
+  }
   let cfg = parse_config("framework = \"CoreFoundation\"\n").unwrap()
   let applied = cfg.apply(ir)
   inspect(applied.function("CFRetain").unwrap().name, content="CFRetain")
@@ -248,8 +241,7 @@ test "copied objc2 foundation translation-config.toml parses" {
 ///|
 test "empty config emit matches B2 Tiny goldens" {
   let ir = parse_header("Tiny.h", TINY_H).unwrap()
-  let out = emit_with_config(ir, "tiny.generated.c", TranslationConfig::empty())
-    .unwrap()
+  let out = emit_with_config(ir, "tiny.generated.c", TranslationConfig::empty()).unwrap()
   let plain = emit(ir, "tiny.generated.c").unwrap()
   assert_true(out.c == plain.c)
   assert_true(out.mbt == plain.mbt)
@@ -277,7 +269,9 @@ test "O4: generated class emits T::cast" {
   let ir = parse_header("Tiny.h", TINY_H).unwrap()
   let out = emit(ir, "tiny.generated.c").unwrap()
   inspect(
-    out.mbt.contains("pub fn[S : @Objc2Runtime.ObjCObject] Tiny::cast(x : S) -> Tiny? {"),
+    out.mbt.contains(
+      "pub fn[S : @Objc2Runtime.ObjCObject] Tiny::cast(x : S) -> Tiny? {",
+    ),
     content="true",
   )
 }

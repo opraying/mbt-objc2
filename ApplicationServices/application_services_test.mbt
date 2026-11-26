@@ -18,8 +18,10 @@ fn[T] need(value : T?, what : String) -> T {
 }
 
 ///|
-fn le_u32(b : Bytes) -> Int {
-  b[0].to_int() | (b[1].to_int() << 8) | (b[2].to_int() << 16) |
+fn le_u32(b : Bytes) -> Int32 {
+  b[0].to_int() |
+  (b[1].to_int() << 8) |
+  (b[2].to_int() << 16) |
   (b[3].to_int() << 24)
 }
 
@@ -31,7 +33,9 @@ test "HIShape empty create copy" {
   )
   assert_true(@ApplicationServices.hi_shape_is_empty(empty.raw()))
   assert_eq(
-    @CoreFoundation.cf_get_type_id(@ApplicationServices.hishape_as_cftype(empty.raw())),
+    @CoreFoundation.cf_get_type_id(
+      @ApplicationServices.hishape_as_cftype(empty.raw()),
+    ),
     @ApplicationServices.hi_shape_get_type_id(),
   )
   let copy = need(
@@ -49,7 +53,9 @@ test "HIShape empty create copy" {
 ///|
 test "PMPrintSettings copies, page range, collate, job name" {
   let settings = need(
-    @ApplicationServices.adopt_pmprintsettings(@ApplicationServices.pm_create_print_settings()),
+    @ApplicationServices.adopt_pmprintsettings(
+      @ApplicationServices.pm_create_print_settings(),
+    ),
     "PMCreatePrintSettings",
   )
   @ApplicationServices.pm_set_copies(settings, 3, false)
@@ -76,13 +82,14 @@ test "PMPrintSettings copies, page range, collate, job name" {
 ///|
 test "PMPrintSettings data representation round-trip" {
   let settings = need(
-    @ApplicationServices.adopt_pmprintsettings(@ApplicationServices.pm_create_print_settings()),
+    @ApplicationServices.adopt_pmprintsettings(
+      @ApplicationServices.pm_create_print_settings(),
+    ),
     "PMCreatePrintSettings",
   )
   @ApplicationServices.pm_set_copies(settings, 7, false)
   @ApplicationServices.pm_set_duplex(
-    settings,
-    @ApplicationServices.kPMDuplexNoTumble,
+    settings, @ApplicationServices.kPMDuplexNoTumble,
   )
   let data = need(
     @ApplicationServices.pm_print_settings_create_data_representation(
@@ -94,7 +101,9 @@ test "PMPrintSettings data representation round-trip" {
   assert_true(@CoreFoundation.cf_data_length(data.raw()) > 0L)
   let back = need(
     @ApplicationServices.adopt_pmprintsettings(
-      @ApplicationServices.pm_print_settings_create_with_data_representation(data.raw()),
+      @ApplicationServices.pm_print_settings_create_with_data_representation(
+        data.raw(),
+      ),
     ),
     "PMPrintSettingsCreateWithDataRepresentation",
   )
@@ -111,7 +120,9 @@ test "PMPrintSettings data representation round-trip" {
 ///|
 test "PMPageFormat scale and orientation" {
   let format = need(
-    @ApplicationServices.adopt_pmpageformat(@ApplicationServices.pm_create_page_format()),
+    @ApplicationServices.adopt_pmpageformat(
+      @ApplicationServices.pm_create_page_format(),
+    ),
     "PMCreatePageFormat",
   )
   @ApplicationServices.pm_set_scale(format, 150.0)

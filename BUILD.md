@@ -124,7 +124,7 @@ moon run examples/sdk-consumer --target native
 ./scripts/test-sdk-consumer.sh
 ```
 
-See `examples/sdk-consumer/`. `moon.work` resolves the local module (new `moon.mod` path deps are deprecated).
+See `examples/sdk-consumer/`. It is a package in this module. `./scripts/test-sdk-consumer.sh` unpacks the tarball into a temporary `moon.work` and builds a separate consumer there.
 
 Linking is **not** a per-framework download. `scripts/prebuild.py` adds `-framework` flags only for the import closure of the executable. Verified: a binary that imports Foundation + CoreFoundation links those two frameworks and `libobjc`, not AppKit/UIKit.
 

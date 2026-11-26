@@ -12,12 +12,7 @@ pub fn detect_language(text : String) -> String? {
       @Foundation.NSString::of(text),
     ) {
     None => None
-    Some(tag) =>
-      if tag == "" || tag == "und" {
-        None
-      } else {
-        Some(tag)
-      }
+    Some(tag) => if tag == "" || tag == "und" { None } else { Some(tag) }
   }
 }
 
@@ -26,7 +21,7 @@ pub fn detect_language(text : String) -> String? {
 /// (`-[NLLanguageRecognizer languageHypothesesWithMaximum:]`).
 pub fn language_hypotheses(
   text : String,
-  max_count? : Int = 4,
+  max_count~ : Int32 = 4,
 ) -> Array[(String, Double)] {
   let out : Array[(String, Double)] = []
   let rec = NLLanguageRecognizer::new()

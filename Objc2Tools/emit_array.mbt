@@ -11,18 +11,16 @@ fn is_id_array_in(ty : TypeIr) -> Bool {
 ///|
 /// An integer `count` / `cnt` right after an id array is the array length
 /// (`initWithObjects:count:`, `useHeaps:count:`): filled in, not a parameter.
-fn is_count_after_array(args : Array[ArgIr], i : Int) -> Bool {
+fn is_count_after_array(args : Array[ArgIr], i : Int32) -> Bool {
   if i == 0 || !is_id_array_in(args[i - 1].ty) {
     return false
   }
   let a = args[i]
   (a.name == "count" || a.name == "cnt") &&
-  (
-    match encode_key(a.ty.encode) {
-      "q" | "Q" | "l" | "L" | "i" | "I" => true
-      _ => false
-    }
-  )
+  (match encode_key(a.ty.encode) {
+    "q" | "Q" | "l" | "L" | "i" | "I" => true
+    _ => false
+  })
 }
 
 ///|

@@ -31,22 +31,22 @@ test "TKBERTLVRecord encoding, nested records, and sequenceOfRecordsFromData rou
     "record_from_data",
   )
   assert_eq(decoded1.as_tktlvrecord().tag(), 0x5F20UL)
-  assert_eq(
-    decoded1.as_tktlvrecord().value().to_bytes(),
-    b"MoonBitTLV",
-  )
+  assert_eq(decoded1.as_tktlvrecord().value().to_bytes(), b"MoonBitTLV")
 
   // Nested BER-TLV container (tag 0x70)
   let rec2_alloc = @CryptoTokenKit.TKBERTLVRecord::alloc()
   let rec2 = rec2_alloc.init_with_tag_value(
-      0x84UL,
-      @Foundation.NSData::from_bytes(b"\xA0\x00\x00\x03\x08"),
-    )
+    0x84UL,
+    @Foundation.NSData::from_bytes(b"\xA0\x00\x00\x03\x08"),
+  )
   let container_alloc = @CryptoTokenKit.TKBERTLVRecord::alloc()
   let container = container_alloc.init_with_tag_records(
-      0x70UL,
-      @Foundation.NSArrayOf::from_array([rec1.as_tktlvrecord(), rec2.as_tktlvrecord()]),
-    )
+    0x70UL,
+    @Foundation.NSArrayOf::from_array([
+      rec1.as_tktlvrecord(),
+      rec2.as_tktlvrecord(),
+    ]),
+  )
   assert_eq(container.as_tktlvrecord().tag(), 0x70UL)
   let inner_bytes = container.as_tktlvrecord().value()
   let seq = need(
@@ -96,10 +96,7 @@ test "TKSmartCardPINFormat, TKTokenSmartCardPINAuthOperation, and TKTokenWatcher
   auth.set_pin(Some(@Foundation.NSString::of("123456")))
   assert_eq(auth.pin_byte_offset(), 5L)
   assert_eq(need(auth.pin(), "auth.pin"), "123456")
-  assert_eq(
-    auth.pin_format().min_pin_length(),
-    4L,
-  )
+  assert_eq(auth.pin_format().min_pin_length(), 4L)
 
   let watcher = @CryptoTokenKit.TKTokenWatcher::new()
   let ids = watcher.token_ids()

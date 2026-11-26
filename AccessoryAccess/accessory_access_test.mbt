@@ -30,7 +30,10 @@ test "AAUSBAccessoryManager sharedManager is a singleton" {
 test "AAUSBAccessoryMatchingCriteria validates IOKit matching dictionaries" {
   let vid = @Foundation.NSNumber::new_i64(0x05acL)
   let device = @Foundation.NSDictionary::of_pairs([
-    (@Foundation.NSString::of("IOProviderClass"), @Foundation.NSString::of("IOUSBHostDevice").as_nsobject()),
+    (
+      @Foundation.NSString::of("IOProviderClass"),
+      @Foundation.NSString::of("IOUSBHostDevice").as_nsobject(),
+    ),
     (@Foundation.NSString::of("idVendor"), vid.as_nsobject()),
   ])
   let crit = need(
@@ -49,13 +52,20 @@ test "AAUSBAccessoryMatchingCriteria validates IOKit matching dictionaries" {
     (@Foundation.NSString::of("idVendor"), vid),
   ])
   assert_true(
-    @AccessoryAccess.AAUSBAccessoryMatchingCriteria::alloc()
-    .init_with_device_matching_dictionary(no_provider)
+    @AccessoryAccess.AAUSBAccessoryMatchingCriteria::alloc().init_with_device_matching_dictionary(
+      no_provider,
+    )
     is None,
   )
   let iface = @Foundation.NSDictionary::of_pairs([
-    (@Foundation.NSString::of("IOProviderClass"), @Foundation.NSString::of("IOUSBHostInterface").as_nsobject()),
-    (@Foundation.NSString::of("bInterfaceClass"), @Foundation.NSNumber::new_i64(3L).as_nsobject()),
+    (
+      @Foundation.NSString::of("IOProviderClass"),
+      @Foundation.NSString::of("IOUSBHostInterface").as_nsobject(),
+    ),
+    (
+      @Foundation.NSString::of("bInterfaceClass"),
+      @Foundation.NSNumber::new_i64(3L).as_nsobject(),
+    ),
   ])
   let any = need(
     @AccessoryAccess.AAUSBAccessoryMatchingCriteria::alloc().init_with_device_matching_dictionary_interface_matching_dictionaries(
@@ -97,9 +107,9 @@ test "AAErrorDomain and enum values match AAError.h" {
     1L,
   )
   let err = @Foundation.NSError::new(
-      @AccessoryAccess.AAErrorCodeAccessoryNotAccessible,
-      need(@AccessoryAccess.aa_error_domain(), "domain"),
-    )
+    @AccessoryAccess.AAErrorCodeAccessoryNotAccessible,
+    need(@AccessoryAccess.aa_error_domain(), "domain"),
+  )
   assert_eq(err.domain_str(), "AAErrorDomain")
   assert_eq(err.code(), 3L)
 }

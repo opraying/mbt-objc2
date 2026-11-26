@@ -49,9 +49,18 @@ test "OSSystemExtensionRequest factories keep the identifier" {
   guard macos_only() else { return }
   let q = main_dispatch_queue()
   let id = @Foundation.NSString::of("com.example.objc2.extension")
-  let act = @SystemExtensions.OSSystemExtensionRequest::activation_request_for_extension(id, queue=q)
-  let deact = @SystemExtensions.OSSystemExtensionRequest::deactivation_request_for_extension(id, queue=q)
-  let props = @SystemExtensions.OSSystemExtensionRequest::properties_request_for_extension(id, queue=q)
+  let act = @SystemExtensions.OSSystemExtensionRequest::activation_request_for_extension(
+    id,
+    queue=q,
+  )
+  let deact = @SystemExtensions.OSSystemExtensionRequest::deactivation_request_for_extension(
+    id,
+    queue=q,
+  )
+  let props = @SystemExtensions.OSSystemExtensionRequest::properties_request_for_extension(
+    id,
+    queue=q,
+  )
   for r in [act, deact, props] {
     assert_eq(r.identifier(), "com.example.objc2.extension")
     assert_true(r.delegate() is None)
@@ -63,25 +72,25 @@ test "OSSystemExtensionRequest factories keep the identifier" {
 test "OSSystemExtensionsWorkspace for an app without extensions" {
   guard macos_only() else { return }
   let ws = @SystemExtensions.OSSystemExtensionsWorkspace::shared_workspace()
-        try
-      ws.system_extensions_for_application_with_bundle_id(
-        @Foundation.NSString::of("com.example.objc2.no-such-app"),
+  try
+    ws.system_extensions_for_application_with_bundle_id(
+      @Foundation.NSString::of("com.example.objc2.no-such-app"),
+    )
+  catch {
+    @Objc2Runtime.Failed(_) as e => {
+      // API_UNAVAILABLE(macos): the selector answers nil without writing
+      // an error, which the NSError convention reports as missingError.
+      let d = e.domain()
+      assert_true(
+        d ==
+        need(@SystemExtensions.os_system_extension_error_domain(), "domain") ||
+        d == "__objc2.missingError",
       )
-    catch {
-      @Objc2Runtime.Failed(_) as e => {
-        // API_UNAVAILABLE(macos): the selector answers nil without writing
-        // an error, which the NSError convention reports as missingError.
-        let d = e.domain()
-        assert_true(
-          d ==
-          need(@SystemExtensions.os_system_extension_error_domain(), "domain") ||
-          d == "__objc2.missingError",
-        )
-      }
-      e => fail("unexpected \{e}")
-    } noraise {
-      set => assert_eq(set.len(), 0)
     }
+    e => fail("unexpected \{e}")
+  } noraise {
+    set => assert_eq(set.len(), 0)
+  }
 }
 
 ///|
@@ -93,7 +102,10 @@ test "error domain and codes" {
   )
   assert_eq(@SystemExtensions.OSSystemExtensionErrorExtensionNotFound, 4L)
   assert_eq(@SystemExtensions.OSSystemExtensionErrorAuthorizationRequired, 13L)
-  assert_eq(@SystemExtensions.OSSystemExtensionRequestWillCompleteAfterReboot, 1L)
+  assert_eq(
+    @SystemExtensions.OSSystemExtensionRequestWillCompleteAfterReboot,
+    1L,
+  )
   assert_eq(
     need(@SystemExtensions.os_bundle_usage_description_key(), "key"),
     "OSBundleUsageDescription",

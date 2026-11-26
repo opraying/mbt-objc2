@@ -8,15 +8,13 @@
 // port-status: accepted
 
 ///|
-fn fourcc(s : String) -> UInt {
+fn fourcc(s : String) -> UInt32 {
   let mut v = 0U
   for c in s {
     v = (v << 8) | c.to_int().reinterpret_as_uint()
   }
   v
 }
-
-
 
 ///|
 test "host time nanos round-trip" {
@@ -51,9 +49,18 @@ test "AudioHardware FourCC constants match AudioHardwareBase.h" {
   assert_eq(@CoreAudio.kAudioDeviceClassID, fourcc("adev"))
   assert_eq(@CoreAudio.kAudioDevicePropertyNominalSampleRate, fourcc("nsrt"))
   assert_eq(@CoreAudio.kAudioHardwarePropertyDevices, fourcc("dev#"))
-  assert_eq(@CoreAudio.kAudioHardwarePropertyDefaultOutputDevice, fourcc("dOut"))
-  assert_eq(@CoreAudio.kAudioHardwareUnknownPropertyError, fourcc("who?").reinterpret_as_int())
-  assert_eq(@CoreAudio.kAudioHardwareBadObjectError, fourcc("!obj").reinterpret_as_int())
+  assert_eq(
+    @CoreAudio.kAudioHardwarePropertyDefaultOutputDevice,
+    fourcc("dOut"),
+  )
+  assert_eq(
+    @CoreAudio.kAudioHardwareUnknownPropertyError,
+    fourcc("who?").reinterpret_as_int(),
+  )
+  assert_eq(
+    @CoreAudio.kAudioHardwareBadObjectError,
+    fourcc("!obj").reinterpret_as_int(),
+  )
 }
 
 ///|
@@ -73,18 +80,12 @@ test "AudioHardwareGetPropertyInfo(kAudioHardwarePropertyDevices) size is a list
 test "AudioDeviceGetPropertyInfo on kAudioObjectUnknown fails" {
   // A failing OSStatus raises StatusError; the _status form keeps the code.
   let (status, _size, _writable) = @CoreAudio.audio_device_get_property_info_status(
-    @CoreAudio.kAudioObjectUnknown,
-    0U,
-    false,
-    @CoreAudio.kAudioDevicePropertyNominalSampleRate,
+    @CoreAudio.kAudioObjectUnknown, 0U, false, @CoreAudio.kAudioDevicePropertyNominalSampleRate,
   )
   assert_true(status != @CoreAudio.kAudioHardwareNoError)
   let raised = try {
     @CoreAudio.audio_device_get_property_info(
-      @CoreAudio.kAudioObjectUnknown,
-      0U,
-      false,
-      @CoreAudio.kAudioDevicePropertyNominalSampleRate,
+      @CoreAudio.kAudioObjectUnknown, 0U, false, @CoreAudio.kAudioDevicePropertyNominalSampleRate,
     )
     |> ignore
     None
@@ -94,7 +95,10 @@ test "AudioDeviceGetPropertyInfo on kAudioObjectUnknown fails" {
   match raised {
     Some(@Objc2Runtime.StatusError(@Objc2Runtime.OSStatus, c)) => {
       assert_eq(c, status)
-      inspect(raised.unwrap().to_string().has_prefix("OSStatus \{status}"), content="true")
+      inspect(
+        raised.unwrap().to_string().has_prefix("OSStatus \{status}"),
+        content="true",
+      )
     }
     _ => abort("expected StatusError")
   }

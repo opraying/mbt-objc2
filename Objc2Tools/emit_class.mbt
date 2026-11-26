@@ -124,7 +124,11 @@ fn method_ident(selector : String, cls_suffix : Bool) -> String {
 }
 
 ///|
-fn stub_ident(class_name : String, selector : String, cls_suffix : Bool) -> String {
+fn stub_ident(
+  class_name : String,
+  selector : String,
+  cls_suffix : Bool,
+) -> String {
   let name = mbt_fn_name(class_name, selector)
   if cls_suffix {
     "\{name}_cls"
@@ -252,8 +256,10 @@ fn named_objc_class(
           let p = p.trim().to_owned()
           // Value-like Foundation protocols (`id<NSCopying>` dictionary keys)
           // keep the root class: every class adopts them.
-          let generic = p == "NSObject" || p == "NSCopying" ||
-            p == "NSMutableCopying" || p == "NSCoding" ||
+          let generic = p == "NSObject" ||
+            p == "NSCopying" ||
+            p == "NSMutableCopying" ||
+            p == "NSCoding" ||
             p == "NSSecureCoding"
           if !generic && names.contains(p) {
             return Some(p)
@@ -291,12 +297,7 @@ fn public_return_type(ffi_ret : String, class_ret : String?) -> String {
       } else {
         ffi_ret
       }
-    None =>
-      if ffi_ret == "NullableObject" {
-        "Object?"
-      } else {
-        ffi_ret
-      }
+    None => if ffi_ret == "NullableObject" { "Object?" } else { ffi_ret }
   }
 }
 
@@ -305,7 +306,7 @@ fn wrap_return(
   call : String,
   ffi_ret : String,
   class_ret : String?,
-  what? : String = "object",
+  what~ : String = "object",
 ) -> String {
   // A non-null (`Object`) result still crosses C as `NullableObject`
   // (`ffi_extern_ret`); nil aborts with "<what> returned nil".
@@ -357,8 +358,8 @@ fn emitted_ancestor_names(
       Some(s) => {
         out.push(s)
         match ir.class(s) {
-          None => { cur = None }
-          Some(c) => { cur = nearest_emitted_super(c, names, ir) }
+          None => cur = None
+          Some(c) => cur = nearest_emitted_super(c, names, ir)
         }
       }
     }
@@ -461,8 +462,11 @@ fn class_protocol_upcasts(
         match conforms.get(c.name) {
           Some(ps) =>
             for p in ps {
-              if p != cls.name && p != "NSObject" && names.contains(p) &&
-                !ancestors.contains(p) && !out.contains(p) {
+              if p != cls.name &&
+                p != "NSObject" &&
+                names.contains(p) &&
+                !ancestors.contains(p) &&
+                !out.contains(p) {
                 out.push(p)
               }
             }
@@ -524,7 +528,8 @@ fn emit_class_type(
   let extras = extra_upcast_names(cls, names, raw_ir, ancestors)
   for x in extras {
     let lower = x.to_lower()
-    if used_meth.contains("as_\{lower}") && !used_meth.contains("@upcast:\{lower}") {
+    if used_meth.contains("as_\{lower}") &&
+      !used_meth.contains("@upcast:\{lower}") {
       continue
     }
     let qx = config.qualify(x)
@@ -543,7 +548,9 @@ fn emit_class_type(
     }
     used_meth.set(m, true)
     let qp = config.qualify(p)
-    buf.write_string("pub fn \{cls.name}::\{m}(self : \{cls.name}) -> \{qp} {\n")
+    buf.write_string(
+      "pub fn \{cls.name}::\{m}(self : \{cls.name}) -> \{qp} {\n",
+    )
     buf.write_string("  \{qp}::from_object(self.as_object())\n")
     buf.write_string("}\n\n")
   }
@@ -611,17 +618,23 @@ fn emit_class_type(
   )
   buf.write_string("}\n\n")
   if !used_meth.contains("hash_combine") && !used_meth.contains("hash") {
-    buf.write_string("pub extend \{cls.name} with Hash::{hash_combine, hash}\n\n")
+    buf.write_string(
+      "pub extend \{cls.name} with Hash::{hash_combine, hash}\n\n",
+    )
   } else if !used_meth.contains("hash_combine") {
     buf.write_string("pub extend \{cls.name} with Hash::{hash_combine}\n\n")
   }
-  buf.write_string("pub impl Show for \{cls.name} with output(self, logger) {\n")
+  buf.write_string(
+    "pub impl Show for \{cls.name} with output(self, logger) {\n",
+  )
   buf.write_string(
     "  logger.write_string(@Objc2Runtime.object_description_string(self.as_object()))\n",
   )
   buf.write_string("}\n")
   if !used_meth.contains("output") && !used_meth.contains("to_string") {
-    buf.write_string("\npub extend \{cls.name} with Show::{output, to_string}\n")
+    buf.write_string(
+      "\npub extend \{cls.name} with Show::{output, to_string}\n",
+    )
   } else if !used_meth.contains("to_string") {
     buf.write_string("\npub extend \{cls.name} with Show::{to_string}\n")
   } else if !used_meth.contains("output") {

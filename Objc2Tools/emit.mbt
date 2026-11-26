@@ -141,19 +141,25 @@ const C_FN_PRELUDE : String =
 let runtime_c_decls : Array[(String, String)] = [
   ("objc2_unwrap", "void *objc2_unwrap(void *p);"),
   ("objc2_unwrap_init", "void *objc2_unwrap_init(void *p);"),
-  ("objc2_wrap_returned", "void *objc2_wrap_returned(void *result, int32_t family);"),
+  (
+    "objc2_wrap_returned", "void *objc2_wrap_returned(void *result, int32_t family);",
+  ),
   ("objc2_wrap_block_returned", "void *objc2_wrap_block_returned(void *block);"),
   ("objc2_cstr_to_bytes", "void *objc2_cstr_to_bytes(const char *utf8);"),
   ("objc2_cstr_to_bytes_free", "void *objc2_cstr_to_bytes_free(char *utf8);"),
   ("objc2_bytes_or_null", "void *objc2_bytes_or_null(void *b);"),
-  ("objc2_stash_nserror_failed", "void objc2_stash_nserror_failed(void *error, int32_t failed);"),
+  (
+    "objc2_stash_nserror_failed", "void objc2_stash_nserror_failed(void *error, int32_t failed);",
+  ),
   ("objc2_catch_store", "void objc2_catch_store(void *e);"),
   ("objc2_stash_out_id", "void objc2_stash_out_id(int32_t idx, void *obj);"),
   ("objc2_set_lane_f64", "void objc2_set_lane_f64(int32_t idx, double v);"),
   ("objc2_set_lane_i64", "void objc2_set_lane_i64(int32_t idx, int64_t v);"),
   ("objc2_gil_release", "int32_t objc2_gil_release(void);"),
   ("objc2_gil_restore_ptr", "void objc2_gil_restore_ptr(int32_t *token);"),
-  ("objc2_weak_symbol", "void *objc2_weak_symbol(void **cache, const char *name, void *fallback);"),
+  (
+    "objc2_weak_symbol", "void *objc2_weak_symbol(void **cache, const char *name, void *fallback);",
+  ),
   ("objc2_cferror_slot", "void **objc2_cferror_slot(void);"),
 ]
 
@@ -242,14 +248,15 @@ pub fn HeaderIr::emit(
 }
 
 ///|
+
 ///|
-let active_cf_opaques : Ref[Map[String, Bool]] = { val: Map([]) }
+let active_cf_opaques : Ref[Map[String, Bool]] = { val: Map([]), }
 
 ///|
 /// `Type::method` → Objective-C selector for every emitted method of the
 /// unit being translated (read by `add_labelled_forms`; the rename passes
 /// keep it in step). Cleared by `reset_method_selectors`.
-let active_method_selectors : Ref[Map[String, String]] = { val: Map([]) }
+let active_method_selectors : Ref[Map[String, String]] = { val: Map([]), }
 
 ///|
 pub fn reset_method_selectors() -> Unit {
@@ -260,7 +267,7 @@ pub fn reset_method_selectors() -> Unit {
 ///|
 /// C functions of the unit being translated by name (read by
 /// `add_object_handles`); every emitted slice adds to it.
-let active_fn_irs : Ref[Map[String, FnIr]] = { val: Map([]) }
+let active_fn_irs : Ref[Map[String, FnIr]] = { val: Map([]), }
 
 ///|
 pub fn HeaderIr::emit_with_config(
@@ -290,7 +297,7 @@ pub fn HeaderIr::emit_with_config(
       None => normal_classes.push(c)
     }
   }
-  let ir = { ..applied, classes: normal_classes }
+  let ir = { ..applied, classes: normal_classes, }
   let names = class_names_with_methods(ir.classes)
   for k, _ in config.external_class {
     names.set(k, true)
@@ -316,11 +323,20 @@ pub fn HeaderIr::emit_with_config(
     }
     if !config.is_external(owner) || names_has_type(ir, owner) {
       cat_skips.push(
-        skip_comment(c.name, "*", "category on a class this package cannot name"),
+        skip_comment(
+          c.name,
+          "*",
+          "category on a class this package cannot name",
+        ),
       )
       continue
     }
-    ordered.push({ name: owner, super_name: None, framework: c.framework, methods: c.methods })
+    ordered.push({
+      name: owner,
+      super_name: None,
+      framework: c.framework,
+      methods: c.methods,
+    })
     doc_names.push(c.name)
     cat_info.push((owner, fw))
   }
@@ -392,22 +408,28 @@ pub fn HeaderIr::emit_with_config(
         has_instance_selector(cls.methods, meth.selector)
       let stub = stub_ident(cls.name, meth.selector, cls_suffix)
       let meth_name = uniquify_ident(
-        public_method_name(
-          config,
-          cls.name,
-          meth.selector,
-          cls_suffix,
-        ),
+        public_method_name(config, cls.name, meth.selector, cls_suffix),
         used_meth,
       )
-      active_method_selectors.val.set("\{cls.name}::\{meth_name}", meth.selector)
+      active_method_selectors.val.set(
+        "\{cls.name}::\{meth_name}",
+        meth.selector,
+      )
       impl_pending.push((meth, meth_name))
       // Platform-variant methods (see union.mbt) need a C stub so each
       // platform's `.m` branch can carry its own ABI under one signature.
-      let forced_c = config.long_tail.contains(item_key(cls.name, meth.selector))
-      match (if forced_c || !config.emit_mbt { None } else { meth_split_struct(meth, config) }) {
+      let forced_c = config.long_tail.contains(
+        item_key(cls.name, meth.selector),
+      )
+      match
+        (if forced_c || !config.emit_mbt {
+          None
+        } else {
+          meth_split_struct(meth, config)
+        }) {
         Some(sp) =>
-          match emit_mbt_struct_tramp(cls.name, meth, meth_name, sp, used_meth) {
+          match
+            emit_mbt_struct_tramp(cls.name, meth, meth_name, sp, used_meth) {
             Some(ms) => {
               nmethods = nmethods + 1
               chunks.push(with_doc(guard_chunk(ms, meth_req), meth_doc))
@@ -416,19 +438,21 @@ pub fn HeaderIr::emit_with_config(
             None => ()
           }
         None =>
-          match (if forced_c || !config.emit_mbt { None } else { send_of(meth) }) {
+          match
+            (if forced_c || !config.emit_mbt { None } else { send_of(meth) }) {
             None => ()
             Some(tramp) => {
               let send_params : Array[String] = []
-              match emit_mbt_send(
-                cls.name,
-                meth,
-                meth_name,
-                tramp,
-                names,
-                config,
-                send_params,
-              ) {
+              match
+                emit_mbt_send(
+                  cls.name,
+                  meth,
+                  meth_name,
+                  tramp,
+                  names,
+                  config,
+                  send_params,
+                ) {
                 Err(e) => {
                   skips.push("\{cls.name} \{meth.selector}: \{e}")
                   c_fns.push(skip_comment(cls.name, meth.selector, e))
@@ -441,7 +465,13 @@ pub fn HeaderIr::emit_with_config(
                     need_ptr = true
                   }
                   let ms = guard_chunk(
-                    rewrite_generic_args(ms, meth.args, send_params, config, names),
+                    rewrite_generic_args(
+                      ms,
+                      meth.args,
+                      send_params,
+                      config,
+                      names,
+                    ),
                     meth_req,
                   )
                   let call_name = push_method_block_forms(
@@ -484,10 +514,7 @@ pub fn HeaderIr::emit_with_config(
             None =>
               match type_split(meth.return_ty, config) {
                 None => ()
-                Some(sp) =>
-                  if note_split(extras, sp) {
-                    need_simd = true
-                  }
+                Some(sp) => if note_split(extras, sp) { need_simd = true }
               }
             Some(sp) => {
               if note_split(extras, sp) {
@@ -516,17 +543,18 @@ pub fn HeaderIr::emit_with_config(
           c_fns.push(s)
           if config.emit_mbt {
             let fn_params : Array[String] = []
-            match emit_mbt_fn(
-              cls.name,
-              meth,
-              stub,
-              meth_name,
-              cls_suffix,
-              names,
-              config,
-              used_meth,
-              fn_params,
-            ) {
+            match
+              emit_mbt_fn(
+                cls.name,
+                meth,
+                stub,
+                meth_name,
+                cls_suffix,
+                names,
+                config,
+                used_meth,
+                fn_params,
+              ) {
               Err(e) => {
                 skips.push("\{cls.name} \{meth.selector}: \{e}")
                 // C already pushed; keep generating.
@@ -562,7 +590,8 @@ pub fn HeaderIr::emit_with_config(
     }
     if config.emit_mbt {
       for rec in sync_recs {
-        match emit_mbt_async_companion(cls, rec, self, names, config, used_meth) {
+        match
+          emit_mbt_async_companion(cls, rec, self, names, config, used_meth) {
           None => ()
           Some(async_ms) => {
             let req = avail_req(
@@ -572,7 +601,11 @@ pub fn HeaderIr::emit_with_config(
             )
             let async_summary = join_doc(
               self.docs.get(
-                doc_key_method(doc_cls, rec.meth.class_method, rec.meth.selector),
+                doc_key_method(
+                  doc_cls,
+                  rec.meth.class_method,
+                  rec.meth.selector,
+                ),
               ),
               match req {
                 Some(r) => r.doc()
@@ -593,12 +626,7 @@ pub fn HeaderIr::emit_with_config(
             } else {
               async_summary
             }
-            chunks.push(
-              with_doc(
-                guard_chunk(async_ms, req),
-                async_doc,
-              ),
-            )
+            chunks.push(with_doc(guard_chunk(async_ms, req), async_doc))
           }
         }
       }
@@ -714,12 +742,18 @@ pub fn HeaderIr::emit_with_config(
     for c in ir.constants {
       let cs = emit_mbt_const(c, taken_fn)
       if !cs.is_empty() {
-        mbt_fns.push(with_doc(cs, docs_and_link(config.doc_links, self.docs, doc_key_const(c.name))))
+        mbt_fns.push(
+          with_doc(
+            cs,
+            docs_and_link(config.doc_links, self.docs, doc_key_const(c.name)),
+          ),
+        )
       }
     }
   }
   for f in snake_symbols_last(ir.functions) {
-    if f.name.has_prefix("@typedef:") || f.name.has_prefix("@conforms:") ||
+    if f.name.has_prefix("@typedef:") ||
+      f.name.has_prefix("@conforms:") ||
       f.name.has_prefix("@opaque:") {
       continue
     }
@@ -728,7 +762,16 @@ pub fn HeaderIr::emit_with_config(
         match emit_mbt_symbol_const(f, emitted_names, config, taken_fn) {
           None => ()
           Some(ms) =>
-            mbt_fns.push(with_doc(ms, docs_and_link(config.doc_links, self.docs, doc_key_const(f.name[5:].to_owned()))))
+            mbt_fns.push(
+              with_doc(
+                ms,
+                docs_and_link(
+                  config.doc_links,
+                  self.docs,
+                  doc_key_const(f.name[5:].to_owned()),
+                ),
+              ),
+            )
         }
       }
       continue
@@ -779,7 +822,8 @@ pub fn HeaderIr::emit_with_config(
         }
         if fn_binds_directly(f, config) {
           if config.emit_mbt {
-            match emit_mbt_free_fn(f, config, taken_fn, emitted_names, cf_opaques) {
+            match
+              emit_mbt_free_fn(f, config, taken_fn, emitted_names, cf_opaques) {
               Err(e) => {
                 skips.push("\{f.name}: \{e}")
                 c_fns.push(skip_comment(f.name, "", e))
@@ -787,29 +831,30 @@ pub fn HeaderIr::emit_with_config(
               Ok(ms) => {
                 let is_weak = config.weak_fns.contains(f.name)
                 let fn_req = fn_avail_req(self.docs, f)
-                for ch in guard_status_forms(
-                  apply_error_model(
-                    fn_block_forms(
-                      rewrite_generic_fn(ms, f, config, emitted_names),
-                      fn_avail_doc(config.doc_links, self.docs, f),
+                for
+                  ch in guard_status_forms(
+                    apply_error_model(
+                      fn_block_forms(
+                        rewrite_generic_fn(ms, f, config, emitted_names),
+                        fn_avail_doc(config.doc_links, self.docs, f),
+                        f,
+                        emitted_names,
+                        config,
+                        taken_fn,
+                      ),
                       f,
-                      emitted_names,
-                      config,
                       taken_fn,
-                    ),
-                    f,
-                    taken_fn,
-                  ).map(fn(c) {
-                    let g = guard_chunk(c, fn_req)
-                    if is_weak {
-                      guard_weak_symbol(g, f.name)
-                    } else {
-                      g
-                    }
-                  }),
-                  fn_req,
-                  weak=is_weak,
-                ) {
+                    ).map(fn(c) {
+                      let g = guard_chunk(c, fn_req)
+                      if is_weak {
+                        guard_weak_symbol(g, f.name)
+                      } else {
+                        g
+                      }
+                    }),
+                    fn_req,
+                    weak=is_weak,
+                  ) {
                   mbt_fns.push(ch)
                 }
               }
@@ -825,8 +870,7 @@ pub fn HeaderIr::emit_with_config(
               if is_true_cstring_type(f.return_ty) &&
                 c_fn_id_family(f.name) is Copy {
                 push_unique(
-                  extras,
-                  "void *objc2_cstr_to_bytes_free(char *utf8);",
+                  extras, "void *objc2_cstr_to_bytes_free(char *utf8);",
                 )
               }
               if config.weak_fns.contains(f.name) {
@@ -839,34 +883,38 @@ pub fn HeaderIr::emit_with_config(
               }
               c_fns.push(cs)
               if config.emit_mbt {
-                match emit_mbt_free_fn(f, config, taken_fn, emitted_names, cf_opaques) {
+                match
+                  emit_mbt_free_fn(
+                    f, config, taken_fn, emitted_names, cf_opaques,
+                  ) {
                   Err(e) => skips.push("\{f.name}: \{e}")
                   Ok(ms) => {
                     let is_weak = config.weak_fns.contains(f.name)
                     let fn_req = fn_avail_req(self.docs, f)
-                    for ch in guard_status_forms(
-                      apply_error_model(
-                        fn_block_forms(
-                          rewrite_generic_fn(ms, f, config, emitted_names),
-                          fn_avail_doc(config.doc_links, self.docs, f),
+                    for
+                      ch in guard_status_forms(
+                        apply_error_model(
+                          fn_block_forms(
+                            rewrite_generic_fn(ms, f, config, emitted_names),
+                            fn_avail_doc(config.doc_links, self.docs, f),
+                            f,
+                            emitted_names,
+                            config,
+                            taken_fn,
+                          ),
                           f,
-                          emitted_names,
-                          config,
                           taken_fn,
-                        ),
-                        f,
-                        taken_fn,
-                      ).map(fn(c) {
-                        let g = guard_chunk(c, fn_req)
-                        if is_weak {
-                          guard_weak_symbol(g, f.name)
-                        } else {
-                          g
-                        }
-                      }),
-                      fn_req,
-                      weak=is_weak,
-                    ) {
+                        ).map(fn(c) {
+                          let g = guard_chunk(c, fn_req)
+                          if is_weak {
+                            guard_weak_symbol(g, f.name)
+                          } else {
+                            g
+                          }
+                        }),
+                        fn_req,
+                        weak=is_weak,
+                      ) {
                       mbt_fns.push(ch)
                     }
                   }
@@ -895,11 +943,7 @@ pub fn HeaderIr::emit_with_config(
   for s in c_fns {
     c_parts.push(s)
   }
-  let base_head = if need_objc {
-    C_PRELUDE
-  } else {
-    C_FN_PRELUDE
-  }
+  let base_head = if need_objc { C_PRELUDE } else { C_FN_PRELUDE }
   let c_head = if need_simd {
     "\{base_head}#include <simd/simd.h>\n\n"
   } else {
@@ -929,7 +973,7 @@ pub fn HeaderIr::emit_with_config(
     c: c_text,
     mbt: mbt_text,
     native_stub: native_stub_snippet(stub_filename),
-    skips: skips,
+    skips,
   })
 }
 
@@ -1000,7 +1044,11 @@ fn c_symbol(class_name : String, selector : String) -> String {
 }
 
 ///|
-fn c_symbol_ex(class_name : String, selector : String, cls_suffix : Bool) -> String {
+fn c_symbol_ex(
+  class_name : String,
+  selector : String,
+  cls_suffix : Bool,
+) -> String {
   let base = "objc2_\{class_name}_\{selector_ident(selector)}"
   if cls_suffix {
     "\{base}_cls"
@@ -1065,8 +1113,21 @@ fn is_scalar_ptr_ptr_return(encode : String) -> Bool {
 ///|
 fn is_scalar_ptr_encode(encode : String) -> Bool {
   match encode_key(encode) {
-    "^" | "^v" | "^i" | "^I" | "^s" | "^S" | "^q" | "^Q" | "^l" | "^L" | "^f" |
-    "^d" | "^B" | "^c" | "^C" => true
+    "^"
+    | "^v"
+    | "^i"
+    | "^I"
+    | "^s"
+    | "^S"
+    | "^q"
+    | "^Q"
+    | "^l"
+    | "^L"
+    | "^f"
+    | "^d"
+    | "^B"
+    | "^c"
+    | "^C" => true
     _ => false
   }
 }
@@ -1106,6 +1167,7 @@ fn is_bool_encode(encode : String) -> Bool {
 }
 
 ///|
+
 ///|
 /// Pointer-to-pointer (`NSError **`, `CVMetalTextureCacheRef *`,
 /// `CFErrorRef *`). The slot stays on the C stack; MoonBit never sees
@@ -1139,17 +1201,23 @@ fn is_const_spelling(s : String) -> Bool {
 /// Stripped like last-arg `NSError **`; the function still returns its
 /// real result. Slot is passed as NULL.
 fn is_error_like_name(name : String) -> Bool {
-  name == "error" || name == "outError" || name == "exception" ||
-  name.contains("error") || name.contains("Error") ||
-  name.contains("exception") || name.contains("Exception")
+  name == "error" ||
+  name == "outError" ||
+  name == "exception" ||
+  name.contains("error") ||
+  name.contains("Error") ||
+  name.contains("exception") ||
+  name.contains("Exception")
 }
 
 ///|
 fn is_error_like_out(a : ArgIr) -> Bool {
   is_out_param(a.ty) &&
   (
-    is_error_like_name(a.name) || a.ty.spelling.contains("NSError") ||
-    a.ty.spelling.contains("CFError") || a.ty.spelling.contains("ErrorRef")
+    is_error_like_name(a.name) ||
+    a.ty.spelling.contains("NSError") ||
+    a.ty.spelling.contains("CFError") ||
+    a.ty.spelling.contains("ErrorRef")
   )
 }
 
@@ -1158,8 +1226,11 @@ fn is_error_like_out(a : ArgIr) -> Bool {
 /// (`description`, `actualLanguage`, `nameServerAddress`). Passed NULL;
 /// the C return stays the MoonBit result.
 fn is_optional_extra_name(name : String) -> Bool {
-  name == "description" || name == "details" || name == "actualLanguage" ||
-  name == "nameServerAddress" || name.has_suffix("Description") ||
+  name == "description" ||
+  name == "details" ||
+  name == "actualLanguage" ||
+  name == "nameServerAddress" ||
+  name.has_suffix("Description") ||
   name.has_suffix("Details")
 }
 
@@ -1203,11 +1274,7 @@ fn out_pointee_ty(ty : TypeIr) -> TypeIr {
     sp = sp.replace_all(old=q, new="")
   }
   sp = strip_one_ptr_spelling(sp.trim().to_owned())
-  {
-    spelling: sp.trim().to_owned(),
-    encode: encode,
-    nullability: ty.nullability,
-  }
+  { spelling: sp.trim().to_owned(), encode, nullability: ty.nullability, }
 }
 
 ///|
@@ -1228,7 +1295,7 @@ fn is_error_arg(a : ArgIr) -> Bool {
 }
 
 ///|
-fn error_out_index(meth : MethodIr) -> Int? {
+fn error_out_index(meth : MethodIr) -> Int32? {
   let mut i = 0
   for a in meth.args {
     if is_error_arg(a) {
@@ -1253,7 +1320,7 @@ fn is_id_out_arg(a : ArgIr) -> Bool {
 }
 
 ///|
-fn count_id_out_args(meth : MethodIr) -> Int {
+fn count_id_out_args(meth : MethodIr) -> Int32 {
   let mut n = 0
   for a in meth.args {
     if is_id_out_arg(a) {
@@ -1274,8 +1341,10 @@ fn is_status_encode(encode : String) -> Bool {
 /// optional out (`actualLanguage`, leftover `errorString` that was not
 /// classified as error-like): pass NULL, keep the real return.
 fn is_primary_result_return(ty : TypeIr) -> Bool {
-  is_id_encode(ty.encode) || is_cf_ref_type(ty) ||
-  is_opaque_ptr_encode(ty.encode) || is_ptr_encode(ty.encode) ||
+  is_id_encode(ty.encode) ||
+  is_cf_ref_type(ty) ||
+  is_opaque_ptr_encode(ty.encode) ||
+  is_ptr_encode(ty.encode) ||
   encode_key(ty.encode) == "*"
 }
 
@@ -1284,7 +1353,8 @@ fn c_send_arg_type(encode : String) -> Result[String, String] {
   if raw_ptr_c_send_ty(encode) is Some(t) {
     return Ok(t)
   }
-  if is_opaque_ptr_encode(encode) || is_block_encode(encode) ||
+  if is_opaque_ptr_encode(encode) ||
+    is_block_encode(encode) ||
     is_scalar_ptr_encode(encode) {
     return Ok("void *")
   }
@@ -1305,8 +1375,10 @@ fn c_send_ret_type(encode : String) -> Result[String, String] {
   if is_fn_ptr_encode(encode) {
     return Ok("void *")
   }
-  if is_opaque_ptr_encode(encode) || is_block_encode(encode) ||
-    is_scalar_ptr_encode(encode) || is_scalar_ptr_ptr_return(encode) {
+  if is_opaque_ptr_encode(encode) ||
+    is_block_encode(encode) ||
+    is_scalar_ptr_encode(encode) ||
+    is_scalar_ptr_ptr_return(encode) {
     return Ok("void *")
   }
   match encode_key(encode) {
@@ -1458,6 +1530,7 @@ fn is_empty_opaque_ptr_encode(encode : String) -> Bool {
 }
 
 ///|
+
 ///|
 /// Encode tags that are CF-style opaques (`^{__CVBuffer=}`,
 /// `^{opaqueCMSampleBuffer=}`). Bare `^{CGRect=}` is an incomplete
@@ -1482,7 +1555,8 @@ fn named_opaque_bare(ty : TypeIr) -> String? {
   if k != "^v" && k != "^" && is_scalar_ptr_encode(ty.encode) {
     return None
   }
-  let from_spelling = match map_opaque_bare(opaque_name_from_spelling(ty.spelling)) {
+  let from_spelling = match
+    map_opaque_bare(opaque_name_from_spelling(ty.spelling)) {
     None => None
     Some(n) => if n.length() >= 3 { Some(n) } else { None }
   }
@@ -1518,7 +1592,11 @@ fn typedef_opaque_name(spelling : String) -> String? {
     }
   }
   let name = if s.contains("_") {
-    let base = if s.has_suffix("_t") { s[:s.length() - 2].to_owned() } else { s }
+    let base = if s.has_suffix("_t") {
+      s[:s.length() - 2].to_owned()
+    } else {
+      s
+    }
     let buf = StringBuilder()
     let mut up = true
     for c in base {
@@ -1547,7 +1625,9 @@ fn typedef_opaque_name(spelling : String) -> String? {
 /// an ObjC method: `CFType`, like C functions (not a bare `Ptr`).
 fn is_cf_family_ptr(ty : TypeIr) -> Bool {
   let s = clean_objc_spelling(ty.spelling)
-  is_opaque_ptr_encode(ty.encode) && s.has_prefix("CF") && s.has_suffix("Ref") &&
+  is_opaque_ptr_encode(ty.encode) &&
+  s.has_prefix("CF") &&
+  s.has_suffix("Ref") &&
   s.to_array().iter().all(is_ident_cont)
 }
 
@@ -1585,9 +1665,20 @@ fn is_opaque_type_name(name : String) -> Bool {
     }
   }
   match name {
-    "Object" | "Ptr" | "Block" | "Class" | "Sel" | "NullableObject" |
-    "NSError" | "Exception" | "CFType" | "CFRetained" | "Out" | "ClassHost" |
-    "RetainFamily" | "CocoaError" => false
+    "Object"
+    | "Ptr"
+    | "Block"
+    | "Class"
+    | "Sel"
+    | "NullableObject"
+    | "NSError"
+    | "Exception"
+    | "CFType"
+    | "CFRetained"
+    | "Out"
+    | "ClassHost"
+    | "RetainFamily"
+    | "CocoaError" => false
     _ => true
   }
 }
@@ -1666,10 +1757,7 @@ fn opaque_tag_base(ty : TypeIr) -> String? {
       if !tag.has_prefix("__") && !tag.has_prefix("opaque") {
         return None
       }
-      let mut t = tag
-      while t.has_prefix("_") {
-        t = t[1:].to_owned()
-      }
+      let mut t = tag.trim_start(chars="_").to_owned()
       // `__OpaqueAuthorizationEngine` names `AuthorizationEngine`.
       if t.has_prefix("Opaque") && t.length() > 6 {
         t = t[6:].to_owned()
@@ -1686,7 +1774,8 @@ fn opaque_tag_base(ty : TypeIr) -> String? {
 fn note_opaque_name(n : String, into : Map[String, Bool]) -> Unit {
   // `CF…` types are CFRelease-able CF objects even without a public
   // `GetTypeID` (`CFNetDiagnosticRef`).
-  if into.get("@cf:\{n}") == Some(true) || (n.has_prefix("CF") && n.length() > 2) {
+  if into.get("@cf:\{n}") == Some(true) ||
+    (n.has_prefix("CF") && n.length() > 2) {
     into.set(n, true)
   } else if !into.contains(n) {
     into.set(n, false)
@@ -1769,7 +1858,8 @@ fn note_named_opaques(ir : HeaderIr, into : Map[String, Bool]) -> Unit {
       note_opaque_ty(f.return_ty, into)
       continue
     }
-    if f.name.has_suffix("GetTypeID") && f.args.length() == 0 &&
+    if f.name.has_suffix("GetTypeID") &&
+      f.args.length() == 0 &&
       f.name.length() > 9 {
       let stem = strip_opaque_prefix(f.name[:f.name.length() - 9].to_owned())
       if is_opaque_type_name(stem) {
@@ -1898,7 +1988,8 @@ fn emit_opaques_for(
   let head = buf.to_string()
   buf.reset()
   for name in sorted_opaque_names(names) {
-    if name.has_prefix("@") || is_handwritten_opaque(name) ||
+    if name.has_prefix("@") ||
+      is_handwritten_opaque(name) ||
       opaque_pkg(name) != pkg {
       continue
     }
@@ -1970,21 +2061,19 @@ fn emit_opaques_for(
     buf.write_string("  objc2_\{lower}_from_ptr(p)\n")
     buf.write_string("}\n\n")
     for base in upcasts {
-      {
-        let base_lower = opaque_ident(base).to_lower()
-        let qbase = opaque_ref(base, pkg)
-        buf.write_string("///|\n")
-        buf.write_string("#borrow(p)\n")
-        buf.write_string(
-          "extern \"C\" fn objc2_\{lower}_to_\{base_lower}(p : \{ident}) -> \{qbase} = \"objc2_assume_object\"\n\n",
-        )
-        buf.write_string("///|\n")
-        buf.write_string(
-          "pub fn \{ident}::as_\{base_lower}(self : \{ident}) -> \{qbase} {\n",
-        )
-        buf.write_string("  objc2_\{lower}_to_\{base_lower}(self)\n")
-        buf.write_string("}\n\n")
-      }
+      let base_lower = opaque_ident(base).to_lower()
+      let qbase = opaque_ref(base, pkg)
+      buf.write_string("///|\n")
+      buf.write_string("#borrow(p)\n")
+      buf.write_string(
+        "extern \"C\" fn objc2_\{lower}_to_\{base_lower}(p : \{ident}) -> \{qbase} = \"objc2_assume_object\"\n\n",
+      )
+      buf.write_string("///|\n")
+      buf.write_string(
+        "pub fn \{ident}::as_\{base_lower}(self : \{ident}) -> \{qbase} {\n",
+      )
+      buf.write_string("  objc2_\{lower}_to_\{base_lower}(self)\n")
+      buf.write_string("}\n\n")
     }
     if is_cf {
       buf.write_string("///|\n")
@@ -2004,7 +2093,9 @@ fn emit_opaques_for(
       buf.write_string("  objc2_\{lower}_to_cftype(self)\n")
       buf.write_string("}\n\n")
       buf.write_string("///|\n")
-      buf.write_string("pub fn \{ident}::from_cftype(cf : \{rt}CFType) -> \{ident} {\n")
+      buf.write_string(
+        "pub fn \{ident}::from_cftype(cf : \{rt}CFType) -> \{ident} {\n",
+      )
       buf.write_string("  objc2_\{lower}_from_cftype(cf)\n")
       buf.write_string("}\n\n")
       // Checked downcast: own `<T>GetTypeID`, or the immutable base's for
@@ -2021,7 +2112,9 @@ fn emit_opaques_for(
           buf.write_string(
             "/// `Some` when `cf` really is a \{ident} (`\{owner}GetTypeID`).\n",
           )
-          buf.write_string("pub fn \{ident}::try_from_cftype(cf : \{rt}CFType) -> \{ident}? {\n")
+          buf.write_string(
+            "pub fn \{ident}::try_from_cftype(cf : \{rt}CFType) -> \{ident}? {\n",
+          )
           buf.write_string(
             "  if \{rt}cf_is_type(cf, b\"\{owner}GetTypeID\") {\n    Some(objc2_\{lower}_from_cftype(cf))\n  } else {\n    None\n  }\n",
           )
@@ -2035,9 +2128,7 @@ fn emit_opaques_for(
       )
       buf.write_string("  objc2_\{lower}_to_cftype(self)\n")
       buf.write_string("}\n\n")
-      buf.write_string(
-        "///|\n",
-      )
+      buf.write_string("///|\n")
       buf.write_string(
         "pub impl \{rt}IsCFType for \{ident} with from_cftype(cf) {\n",
       )
@@ -2127,8 +2218,10 @@ fn mbt_return_type(ty : TypeIr) -> Result[String, String] {
         Ok("Bytes")
       }
     _ =>
-      if is_scalar_ptr_encode(ty.encode) || is_opaque_ptr_encode(ty.encode) ||
-        is_scalar_ptr_ptr_return(ty.encode) || is_fn_ptr_encode(ty.encode) {
+      if is_scalar_ptr_encode(ty.encode) ||
+        is_opaque_ptr_encode(ty.encode) ||
+        is_scalar_ptr_ptr_return(ty.encode) ||
+        is_fn_ptr_encode(ty.encode) {
         Ok("@Objc2Runtime.Ptr")
       } else {
         Err("unsupported return encode \{ty.encode}")
@@ -2184,11 +2277,7 @@ fn bits_to_ffi(name : String, ffi_ty : String) -> String {
 
 ///|
 fn ffi_to_bits(expr : String, ffi_ty : String) -> String {
-  let widened = if ffi_ty == "Int64" {
-    expr
-  } else {
-    "(\{expr}).to_int64()"
-  }
+  let widened = if ffi_ty == "Int64" { expr } else { "(\{expr}).to_int64()" }
   "@Objc2Runtime.Bitflags::from_bits(\{widened})"
 }
 
@@ -2204,7 +2293,10 @@ let option_groups : Ref[Map[String, String]] = Ref(Map([]))
 let option_methods : Ref[Map[String, Bool]] = Ref(Map([]))
 
 ///|
-fn set_option_groups(constants : Array[ConstIr], config : TranslationConfig) -> Unit {
+fn set_option_groups(
+  constants : Array[ConstIr],
+  config : TranslationConfig,
+) -> Unit {
   let groups = external_option_groups(config)
   for c in constants {
     if is_options_const(c) {
@@ -2234,9 +2326,8 @@ fn options_method_name(c : ConstIr) -> String {
   let group = c.group
   let rest = options_case_rest(raw, group)
   let mut snake = camel_to_snake(if rest == "" { raw } else { rest })
-  while snake.has_prefix("_") {
-    snake = snake[1:].to_owned()
-  }
+    .trim_start(chars="_")
+    .to_owned()
   let chars = snake.to_array()
   if chars.length() == 0 || chars[0] < 'a' || chars[0] > 'z' {
     snake = camel_to_snake(raw)
@@ -2298,9 +2389,7 @@ fn camel_words(s : String) -> Array[String] {
 fn options_case_rest(raw : String, group : String) -> String {
   let mut words = camel_words(raw)
   let gw = camel_words(group)
-  if words.length() > 1 &&
-    words[0] == "k" &&
-    (gw.length() == 0 || gw[0] != "k") {
+  if words.length() > 1 && words[0] == "k" && (gw.length() == 0 || gw[0] != "k") {
     words = words[1:].to_owned()
   }
   let mut n = 0
@@ -2332,13 +2421,14 @@ fn options_type_name(ty : TypeIr) -> String? {
 }
 
 ///|
-fn scalar_pub_arg(ty : TypeIr, name : String, ffi_ty : String) -> (String, String) {
+fn scalar_pub_arg(
+  ty : TypeIr,
+  name : String,
+  ffi_ty : String,
+) -> (String, String) {
   if ffi_ty == "Sel" && ty.nullability == Some("nullable") {
     // `SEL _Nullable` (`-[NSMenuItem setAction:]`): `None` is the NULL SEL.
-    return (
-      "\{name} : Sel?",
-      "\{name}.unwrap_or(@Objc2Runtime.Sel::null())",
-    )
+    return ("\{name} : Sel?", "\{name}.unwrap_or(@Objc2Runtime.Sel::null())")
   }
   match options_type_name(ty) {
     Some(group) =>
@@ -2395,14 +2485,16 @@ fn mbt_arg_type(ty : TypeIr) -> Result[String, String] {
 
 ///|
 fn is_borrowable(mbt_ty : String) -> Bool {
-  mbt_ty == "Object" || mbt_ty == "Object?" || mbt_ty == "NullableObject" ||
+  mbt_ty == "Object" ||
+  mbt_ty == "Object?" ||
+  mbt_ty == "NullableObject" ||
   mbt_ty == "Bytes" ||
-  mbt_ty == "Class" || mbt_ty == "Sel" ||
-  mbt_ty == "CFType" || mbt_ty == "CFType?" ||
+  mbt_ty == "Class" ||
+  mbt_ty == "Sel" ||
+  mbt_ty == "CFType" ||
+  mbt_ty == "CFType?" ||
   mbt_ty == "Block" ||
-  (
-    mbt_ty.has_prefix("@Objc2Runtime.") && mbt_ty != "@Objc2Runtime.Ptr"
-  ) ||
+  (mbt_ty.has_prefix("@Objc2Runtime.") && mbt_ty != "@Objc2Runtime.Ptr") ||
   qualified_opaque(mbt_ty) is Some(_)
 }
 
@@ -2417,7 +2509,7 @@ fn is_ident_cont(c : Char) -> Bool {
 }
 
 ///|
-fn arg_ident(arg : ArgIr, index : Int) -> String {
+fn arg_ident(arg : ArgIr, index : Int32) -> String {
   let name = arg.name
   if name.is_empty() {
     return "a\{index}"
@@ -2449,17 +2541,80 @@ fn arg_ident(arg : ArgIr, index : Int) -> String {
 /// MoonBit keywords cannot be parameter / method names (`type`, `test`).
 fn is_mbt_reserved(name : String) -> Bool {
   match name {
-    "alias" | "and" | "as" | "async" | "atomic" | "await" | "break" | "catch" |
-    "const" | "constructor" | "continue" | "declare" | "defer" | "derive" |
-    "else" | "enum" | "enumview" | "export" | "extend" | "extern" | "false" | "final" |
-    "fn" | "for" | "fnalias" | "guard" | "if" | "impl" | "import" | "in" |
-    "include" | "is" | "let" | "local" | "loop" | "match" | "member" |
-    "method" | "module" | "move" | "mut" | "noraise" | "not" | "opaque" | "or" |
-    "priv" | "pub" | "raise" | "ref" | "resume" | "return" | "sizeof" | "static" |
-    "struct" | "suberror" | "test" | "throw" | "trait" | "traitalias" |
-    "true" | "try" | "type" | "typealias" | "typeof" | "use" | "using" |
-    "where" | "while" | "with" | "yield" | "inherit" | "override" | "super" |
-    "volatile" => true
+    "alias"
+    | "and"
+    | "as"
+    | "async"
+    | "atomic"
+    | "await"
+    | "break"
+    | "catch"
+    | "const"
+    | "constructor"
+    | "continue"
+    | "declare"
+    | "defer"
+    | "derive"
+    | "else"
+    | "enum"
+    | "enumview"
+    | "export"
+    | "extend"
+    | "extern"
+    | "false"
+    | "final"
+    | "fn"
+    | "for"
+    | "fnalias"
+    | "guard"
+    | "if"
+    | "impl"
+    | "import"
+    | "in"
+    | "include"
+    | "is"
+    | "let"
+    | "local"
+    | "loop"
+    | "match"
+    | "member"
+    | "method"
+    | "module"
+    | "move"
+    | "mut"
+    | "noraise"
+    | "not"
+    | "opaque"
+    | "or"
+    | "priv"
+    | "pub"
+    | "raise"
+    | "ref"
+    | "resume"
+    | "return"
+    | "sizeof"
+    | "static"
+    | "struct"
+    | "suberror"
+    | "test"
+    | "throw"
+    | "trait"
+    | "traitalias"
+    | "true"
+    | "try"
+    | "type"
+    | "typealias"
+    | "typeof"
+    | "use"
+    | "using"
+    | "where"
+    | "while"
+    | "with"
+    | "yield"
+    | "inherit"
+    | "override"
+    | "super"
+    | "volatile" => true
     _ => false
   }
 }
@@ -2493,7 +2648,11 @@ fn uniquify_ident(base : String, taken : Map[String, Bool]) -> String {
 }
 
 ///|
-fn take_ident(base : String, index : Int, taken : Map[String, Bool]) -> String {
+fn take_ident(
+  base : String,
+  index : Int32,
+  taken : Map[String, Bool],
+) -> String {
   let mut name = base
   if taken.contains(name) {
     name = "\{base}_\{index}"
@@ -2508,7 +2667,7 @@ fn take_ident(base : String, index : Int, taken : Map[String, Bool]) -> String {
 ///|
 fn arg_ident_taken(
   arg : ArgIr,
-  index : Int,
+  index : Int32,
   taken : Map[String, Bool],
 ) -> String {
   take_ident(arg_ident(arg, index), index, taken)
@@ -2570,12 +2729,10 @@ fn is_true_cstring_type(ty : TypeIr) -> Bool {
 /// result is spelled as a CF-style `…Ref` (or `CFTypeRef` / `CFPropertyListRef`).
 /// Carbon `New…UPP`, `Handle` and `Ptr` results are not CF objects and stay raw.
 fn is_owned_cf_create_copy_ty(fn_name : String, ty : TypeIr) -> Bool {
-  if !(
-      fn_name.contains("Create") ||
-      fn_name.contains("Copy") ||
-      fn_name.contains("_create") ||
-      fn_name.contains("_copy")
-    ) {
+  if !(fn_name.contains("Create") ||
+    fn_name.contains("Copy") ||
+    fn_name.contains("_create") ||
+    fn_name.contains("_copy")) {
     return false
   }
   let mut sp = ty.spelling
@@ -2603,8 +2760,12 @@ fn is_known_cf_opaque_mbt(
     Some(i) => mbt_ty[i + 1:].to_owned()
     None => mbt_ty
   }
-  if ident.is_empty() || ident.contains("[") || ident.contains("?") ||
-    ident == "Ptr" || ident == "Object" || ident == "NullableObject" {
+  if ident.is_empty() ||
+    ident.contains("[") ||
+    ident.contains("?") ||
+    ident == "Ptr" ||
+    ident == "Object" ||
+    ident == "NullableObject" {
     return false
   }
   let raw = opaque_raw(ident)
@@ -2613,7 +2774,8 @@ fn is_known_cf_opaque_mbt(
   if raw.has_prefix("CF") && raw.length() > 2 {
     return true
   }
-  if cf_opaques.get(raw) == Some(true) || cf_opaques.get("@cf:\{raw}") == Some(true) {
+  if cf_opaques.get(raw) == Some(true) ||
+    cf_opaques.get("@cf:\{raw}") == Some(true) {
     return true
   }
   match mutable_base_name(raw) {
@@ -2634,6 +2796,7 @@ fn is_known_cf_opaque_mbt(
 }
 
 ///|
+
 ///|
 fn has_ref_spelling(spelling : String) -> Bool {
   if spelling.contains("*") || spelling.contains("[") {
@@ -2735,7 +2898,9 @@ fn is_kvo_context_arg(selector : String, a : ArgIr) -> Bool {
 /// handle. `^v` (`void *`, `CFTypeRef`) is excluded: those carry CF objects.
 fn is_typed_scalar_ptr_arg(ty : TypeIr) -> Bool {
   let k = encode_key(ty.encode)
-  k != "^" && k != "^v" && is_scalar_ptr_encode(ty.encode) &&
+  k != "^" &&
+  k != "^v" &&
+  is_scalar_ptr_encode(ty.encode) &&
   !ty.spelling.has_suffix("Ref")
 }
 
@@ -2771,7 +2936,10 @@ fn is_out_slot_return(encode : String) -> Bool {
 /// bytes consumed, `CFURLEnumeratorResult`).
 fn uses_data_out_slot(f : FnIr, outs : Array[ArgIr]) -> Bool {
   outs.length() == 1 &&
-  (is_out_slot_return(f.return_ty.encode) || is_wide_int_encode(f.return_ty.encode))
+  (
+    is_out_slot_return(f.return_ty.encode) ||
+    is_wide_int_encode(f.return_ty.encode)
+  )
 }
 
 ///|
@@ -2954,9 +3122,12 @@ fn c_fn_symbol(name : String) -> String {
 fn c_fn_id_family(name : String) -> RetainFamily {
   if name.contains("Copy") || name.contains("_copy") || name.has_prefix("copy_") {
     Copy
-  } else if name.contains("Create") || name.contains("New") ||
-    name.contains("_create") || name.contains("_new") ||
-    name.has_prefix("create_") || name.has_prefix("new_") {
+  } else if name.contains("Create") ||
+    name.contains("New") ||
+    name.contains("_create") ||
+    name.contains("_new") ||
+    name.has_prefix("create_") ||
+    name.has_prefix("new_") {
     New
   } else {
     Other
@@ -2978,7 +3149,8 @@ fn camel_to_snake(name : String) -> String {
       let prev_lower = prev >= 'a' && prev <= 'z'
       let prev_digit = prev >= '0' && prev <= '9'
       let prev_upper = prev >= 'A' && prev <= 'Z'
-      let next_lower = i + 1 < chars.length() && chars[i + 1] >= 'a' &&
+      let next_lower = i + 1 < chars.length() &&
+        chars[i + 1] >= 'a' &&
         chars[i + 1] <= 'z'
       // Plural acronym: `URLs` / `IDs` end in a lone `s` (then the end or
       // a new word), which belongs to the acronym: `urls`, not `ur_ls`.
@@ -3111,7 +3283,11 @@ fn apple_call_args_keeping_outs(
   for a in f.args {
     let is_in = !is_stripped_out(a) && !is_out_param(a.ty)
     let sp_here = if has_out {
-      if is_in { struct_ptr_arg(ins, j, config) } else { None }
+      if is_in {
+        struct_ptr_arg(ins, j, config)
+      } else {
+        None
+      }
     } else {
       struct_ptr_arg(f.args, i, config)
     }
@@ -3165,7 +3341,10 @@ fn apple_call_args_keeping_outs(
 }
 
 ///|
-fn c_params_of(args : Array[ArgIr], config : TranslationConfig) -> Result[String, String] {
+fn c_params_of(
+  args : Array[ArgIr],
+  config : TranslationConfig,
+) -> Result[String, String] {
   if args.length() == 0 {
     return Ok("void")
   }
@@ -3180,8 +3359,12 @@ fn c_params_of(args : Array[ArgIr], config : TranslationConfig) -> Result[String
   }
 }
 
+///|
 /// Apple declaration: out-params are `void **` (slot address).
-fn c_apple_params(f : FnIr, config : TranslationConfig) -> Result[String, String] {
+fn c_apple_params(
+  f : FnIr,
+  config : TranslationConfig,
+) -> Result[String, String] {
   if f.args.length() == 0 {
     return Ok("void")
   }
@@ -3221,7 +3404,10 @@ fn c_apple_params(f : FnIr, config : TranslationConfig) -> Result[String, String
 }
 
 ///|
-fn c_fn_prototype(f : FnIr, config : TranslationConfig) -> Result[String, String] {
+fn c_fn_prototype(
+  f : FnIr,
+  config : TranslationConfig,
+) -> Result[String, String] {
   match c_fn_ret_params(f, config) {
     Err(e) => Err(e)
     Ok((c_ret, params)) => {
@@ -3240,7 +3426,10 @@ fn c_fn_prototype(f : FnIr, config : TranslationConfig) -> Result[String, String
 /// typed fallback returning zero / NULL / void, so every wrapper shape
 /// (out-slots, lanes, `objc2_wrap_returned`) degrades to its "nothing"
 /// result instead of crashing.
-fn c_fn_weak_decl(f : FnIr, config : TranslationConfig) -> Result[String, String] {
+fn c_fn_weak_decl(
+  f : FnIr,
+  config : TranslationConfig,
+) -> Result[String, String] {
   let (c_ret, params) = match c_fn_ret_params(f, config) {
     Err(e) => return Err(e)
     Ok(x) => x
@@ -3254,7 +3443,9 @@ fn c_fn_weak_decl(f : FnIr, config : TranslationConfig) -> Result[String, String
     "{ \{c_ret} objc2_z; __builtin_memset(&objc2_z, 0, sizeof(objc2_z)); return objc2_z; }"
   }
   let buf = StringBuilder()
-  buf.write_string("/* \{f.name}: not on every platform; resolved at run time. */\n")
+  buf.write_string(
+    "/* \{f.name}: not on every platform; resolved at run time. */\n",
+  )
   buf.write_string("static \{c_ret}\{ty_space}\{na}(\{params}) \{body}\n")
   buf.write_string("static void *\{cache};\n")
   buf.write_string(
@@ -3289,7 +3480,10 @@ fn c_fn_ret_params(
 }
 
 ///|
-fn emit_c_free_fn(f : FnIr, config : TranslationConfig) -> Result[String, String] {
+fn emit_c_free_fn(
+  f : FnIr,
+  config : TranslationConfig,
+) -> Result[String, String] {
   match emit_c_free_fn_inner(f, config) {
     Ok(c) if fn_releases_gil(f.name) => Ok(release_gil_in_stubs(c))
     other => other
@@ -3325,7 +3519,8 @@ fn emit_c_free_fn_inner(
     let mut j = 0
     for a in ins {
       match struct_ptr_arg(ins, j, config) {
-        Some(spa) => sp_lanes.write_string(sp_c_lanes(spa, arg_ident(a, j), lanes))
+        Some(spa) =>
+          sp_lanes.write_string(sp_c_lanes(spa, arg_ident(a, j), lanes))
         None => ()
       }
       j = j + 1
@@ -3348,9 +3543,13 @@ fn emit_c_free_fn_inner(
   if outs.length() > 1 {
     return Ok(emit_c_multi_out(f, ins, params, config, sp_lanes~))
   }
-  let use_slot_status = outs.length() == 1 && is_out_slot_return(f.return_ty.encode)
-  let use_slot_ignore = outs.length() == 1 && is_wide_int_encode(f.return_ty.encode)
-  if outs.length() == 1 && !use_slot_status && !use_slot_ignore &&
+  let use_slot_status = outs.length() == 1 &&
+    is_out_slot_return(f.return_ty.encode)
+  let use_slot_ignore = outs.length() == 1 &&
+    is_wide_int_encode(f.return_ty.encode)
+  if outs.length() == 1 &&
+    !use_slot_status &&
+    !use_slot_ignore &&
     !is_primary_result_return(f.return_ty) {
     return Err("out-param without status return on \{f.name}")
   }
@@ -3431,9 +3630,7 @@ fn emit_c_free_fn_inner(
           "\{field.c_ty} \{c_fn_symbol(f.name)}_\{field.name}(\{params}) {\n",
         )
         buf.write_string(packs)
-        buf.write_string(
-          "  return \{field.from_c}\{call}.\{field.access};\n",
-        )
+        buf.write_string("  return \{field.from_c}\{call}.\{field.access};\n")
         buf.write_string("}\n")
         i = i + 1
       }
@@ -3531,11 +3728,7 @@ fn emit_mbt_const(c : ConstIr, taken : Map[String, Bool]) -> String {
     return ""
   }
   let name = uniquify_ident(mbt_safe_ident(c.name), taken)
-  let kw = if first >= 'A' && first <= 'Z' {
-    "const"
-  } else {
-    "let"
-  }
+  let kw = if first >= 'A' && first <= 'Z' { "const" } else { "let" }
   if is_options_const(c) {
     let meth = options_method_name(c)
     return "pub fn \{c.group}::\{meth}() -> @Objc2Runtime.Bitflags[\{c.group}] {\n  @Objc2Runtime.Bitflags::new(\{c.value}L)\n}\n"
@@ -3596,13 +3789,44 @@ fn split_prefix_stem(name : String) -> (String, String)? {
 ///|
 fn is_generic_int_typedef(name : String) -> Bool {
   match name {
-    "NSInteger" | "NSUInteger" | "CFIndex" | "CGFloat" | "OSStatus" | "OSErr"
-    | "OSType" | "FourCharCode" | "UInt8" | "UInt16" | "UInt32" | "UInt64"
-    | "SInt8" | "SInt16" | "SInt32" | "SInt64" | "UniChar" | "UTF32Char"
-    | "UTF16Char" | "UTF8Char" | "Boolean" | "BOOL" | "ByteCount" | "ItemCount"
-    | "OptionBits" | "ResType" | "GLenum" | "GLint" | "GLuint" | "GLsizei"
-    | "GLbitfield" | "CVReturn" | "SecKeychainStatus" | "AudioDeviceID"
-    | "AudioObjectID" | "CFTypeID" | "CFHashCode" | "CFOptionFlags" => true
+    "NSInteger"
+    | "NSUInteger"
+    | "CFIndex"
+    | "CGFloat"
+    | "OSStatus"
+    | "OSErr"
+    | "OSType"
+    | "FourCharCode"
+    | "UInt8"
+    | "UInt16"
+    | "UInt32"
+    | "UInt64"
+    | "SInt8"
+    | "SInt16"
+    | "SInt32"
+    | "SInt64"
+    | "UniChar"
+    | "UTF32Char"
+    | "UTF16Char"
+    | "UTF8Char"
+    | "Boolean"
+    | "BOOL"
+    | "ByteCount"
+    | "ItemCount"
+    | "OptionBits"
+    | "ResType"
+    | "GLenum"
+    | "GLint"
+    | "GLuint"
+    | "GLsizei"
+    | "GLbitfield"
+    | "CVReturn"
+    | "SecKeychainStatus"
+    | "AudioDeviceID"
+    | "AudioObjectID"
+    | "CFTypeID"
+    | "CFHashCode"
+    | "CFOptionFlags" => true
     _ => false
   }
 }
@@ -3652,7 +3876,8 @@ fn anon_const_matches_typedef(const_name : String, td : String) -> Bool {
         const_name.has_prefix(prefix) &&
         const_name.has_suffix(stem) &&
         const_name.length() > td.length()
-      ) || (
+      ) ||
+      (
         const_name.has_prefix("k\{prefix}") &&
         const_name.has_suffix(stem) &&
         const_name.length() > td.length() + 1
@@ -3661,6 +3886,7 @@ fn anon_const_matches_typedef(const_name : String, td : String) -> Bool {
   }
 }
 
+///|
 fn is_named_enum_group(g : String) -> Bool {
   match g.to_array() {
     [first, .. rest] =>
@@ -3713,7 +3939,7 @@ fn infer_anon_enum_groups(
   if cands.length() == 0 {
     return ir
   }
-  let counts : Map[String, Int] = Map([])
+  let counts : Map[String, Int32] = Map([])
   let assigned : Array[String] = []
   for c in ir.constants {
     if is_named_enum_group(c.group) || c.options {
@@ -3754,16 +3980,19 @@ fn infer_anon_enum_groups(
   for i, c in ir.constants {
     let g = assigned[i]
     if !g.is_empty() && counts.get(g).unwrap_or(0) >= 2 {
-      new_consts.push({ ..c, group: g })
+      new_consts.push({ ..c, group: g, })
     } else {
       new_consts.push(c)
     }
   }
-  { ..ir, constants: new_consts }
+  { ..ir, constants: new_consts, }
 }
 
 ///|
-fn set_enum_groups(constants : Array[ConstIr], config : TranslationConfig) -> Unit {
+fn set_enum_groups(
+  constants : Array[ConstIr],
+  config : TranslationConfig,
+) -> Unit {
   let groups : Map[String, String] = Map([])
   for k, pkg in config.external_class {
     if !k.has_prefix(options_known_prefix) {
@@ -3857,7 +4086,12 @@ fn scalar_pub_ret(ty : TypeIr, ffi_ty : String) -> String? {
 
 ///|
 /// Signed FFI result `expr` → the public type `scalar_pub_ret` chose.
-fn scalar_from_ffi(expr : String, ty : TypeIr, ffi_ty : String, pub_ty : String) -> String {
+fn scalar_from_ffi(
+  expr : String,
+  ty : TypeIr,
+  ffi_ty : String,
+  pub_ty : String,
+) -> String {
   match enum_type_name(ty, ffi_ty) {
     Some((t, ffi)) => {
       let f = if ffi == "Int64" { "enum_from_i64" } else { "enum_from_i32" }
@@ -3896,17 +4130,22 @@ fn emit_enum_structs(constants : Array[ConstIr]) -> Array[String] {
     seen.set(c.group, true)
     let g = c.group
     // Case methods must not shadow the trait methods promoted below.
-    for m in [
-        "equal", "not_equal", "hash", "hash_combine", "compare", "op_lt", "op_le", "op_ge",
-        "op_gt", "to_repr", "output", "to_string", "to_raw", "from_raw",
+    for
+      m in [
+        "equal", "not_equal", "hash", "hash_combine", "compare", "op_lt", "op_le",
+        "op_ge", "op_gt", "to_repr", "output", "to_string", "to_raw", "from_raw",
       ] {
       option_methods.val.set("\{g}\t\{m}", true)
     }
     let inner = enum_inner_ty(c.encode).unwrap()
     let (to_raw, from_raw) = match inner {
-      "UInt64" => ("self.0.reinterpret_as_int64()", "raw.reinterpret_as_uint64()")
+      "UInt64" =>
+        ("self.0.reinterpret_as_int64()", "raw.reinterpret_as_uint64()")
       "Int" => ("self.0.to_int64()", "raw.to_int()")
-      "UInt" => ("self.0.reinterpret_as_int().to_int64()", "raw.to_int().reinterpret_as_uint()")
+      "UInt" =>
+        (
+          "self.0.reinterpret_as_int().to_int64()", "raw.to_int().reinterpret_as_uint()",
+        )
       "UInt16" => ("self.0.to_int().to_int64()", "raw.to_int().to_uint16()")
       _ => ("self.0", "raw")
     }
@@ -3974,7 +4213,9 @@ fn is_string_cstring_arg(a : ArgIr, all : Array[ArgIr]) -> Bool {
   is_true_cstring_type(a.ty) &&
   (a.ty.encode.has_prefix("r") || is_const_spelling(a.ty.spelling)) &&
   a.ty.nullability != Some("nullable") &&
-  !all.iter().any(fn(x) {
+  !all
+  .iter()
+  .any(fn(x) {
     x.name.to_lower().contains("encoding") ||
     x.ty.spelling.contains("StringEncoding")
   }) &&
@@ -3982,10 +4223,13 @@ fn is_string_cstring_arg(a : ArgIr, all : Array[ArgIr]) -> Bool {
   !(match all.search_by(fn(x) { x.name == a.name }) {
     Some(k) =>
       k + 1 < all.length() &&
-      (is_count_like_arg(all[k + 1]) || {
-        let n = all[k + 1].name.to_lower()
-        n.contains("len") || n.contains("size")
-      })
+      (
+        is_count_like_arg(all[k + 1]) ||
+        ({
+          let n = all[k + 1].name.to_lower()
+          n.contains("len") || n.contains("size")
+        })
+      )
     None => false
   })
 }
@@ -4110,8 +4354,8 @@ fn fn_mbt_plan(
   fn_name : String,
   ins : Array[ArgIr],
   config : TranslationConfig,
-  names? : Map[String, Bool] = Map([]),
-  lane_base? : Int = 0,
+  names~ : Map[String, Bool] = Map([]),
+  lane_base~ : Int32 = 0,
 ) -> Result[FnMbtPlan, String] {
   let ffi_params : Array[String] = []
   let pub_params : Array[String] = []
@@ -4182,12 +4426,21 @@ fn fn_mbt_plan(
     }
     match type_split(a.ty, config) {
       Some(sp) => {
-        split_arg_mbt(sp, name, Map([]), Some(ffi_params), pub_params, call_args)
+        split_arg_mbt(
+          sp,
+          name,
+          Map([]),
+          Some(ffi_params),
+          pub_params,
+          call_args,
+        )
         wrap = true
       }
       None => {
-        let ty = if is_cf_ref_type(a.ty) || is_cstring_type(a.ty) ||
-          is_id_like_encode(a.ty.encode) || is_ptr_encode(a.ty.encode) {
+        let ty = if is_cf_ref_type(a.ty) ||
+          is_cstring_type(a.ty) ||
+          is_id_like_encode(a.ty.encode) ||
+          is_ptr_encode(a.ty.encode) {
           match fn_mbt_arg_type(a.ty) {
             Err(e) => return Err(e)
             Ok(t) => t
@@ -4248,8 +4501,14 @@ fn fn_mbt_plan(
           let nullable = a.ty.nullability == Some("nullable")
           // `NSObject<OS_nw_endpoint> *` (dispatch / Network objects) resolves
           // to the root class only: keep `Object` like their returns.
-          let cls = match named_objc_class(a.ty, "", names, config.root_class_name()) {
-            Some(c) => if config.root_class_name() == Some(c) { None } else { Some(c) }
+          let cls = match
+            named_objc_class(a.ty, "", names, config.root_class_name()) {
+            Some(c) =>
+              if config.root_class_name() == Some(c) {
+                None
+              } else {
+                Some(c)
+              }
             None => None
           }
           match cls {
@@ -4343,12 +4602,20 @@ fn emit_mbt_free_fn(
   match type_split(f.return_ty, config) {
     Some(sp) => {
       if plan.out_tys.length() != 0 && sp.fields.length() < 2 {
-        return Err("struct pointer out-param with one-field struct return on \{f.name}")
+        return Err(
+          "struct pointer out-param with one-field struct return on \{f.name}",
+        )
       }
       let buf = StringBuilder()
       let mut k = 0
       // With struct outs only the tuple form is published.
-      for field in (if plan.out_tys.length() == 0 && (split_has_field_accessors(sp) || sp.fields.length() < 2) { sp.fields } else { [] }) {
+      for
+        field in (if plan.out_tys.length() == 0 &&
+          (split_has_field_accessors(sp) || sp.fields.length() < 2) {
+          sp.fields
+        } else {
+          []
+        }) {
         let field_fn = uniquify_ident("\{snake}_\{field.name}", taken)
         if k > 0 {
           buf.write_string("\n")
@@ -4450,7 +4717,8 @@ fn emit_mbt_free_fn(
   // `NSString *NSStringFromGCPoint2(…)` / `Class NSClassFromString`: wrap a
   // returned object as its class, like methods.
   let class_ret = if (mbt_ret == "NullableObject" || mbt_ret == "Object") &&
-    outs.length() == 0 && plan.out_tys.length() == 0 {
+    outs.length() == 0 &&
+    plan.out_tys.length() == 0 {
     match named_objc_class(f.return_ty, "", names, None) {
       Some(c) => Some(config.qualify(c))
       None => None
@@ -4532,7 +4800,10 @@ fn emit_mbt_free_fn(
     uret is None &&
     (
       mbt_ret == "CFType" ||
-      (is_cf_family_ptr(f.return_ty) && is_known_cf_opaque_mbt(mbt_ret, cf_opaques))
+      (
+        is_cf_family_ptr(f.return_ty) &&
+        is_known_cf_opaque_mbt(mbt_ret, cf_opaques)
+      )
     ) &&
     is_cf_ref_type(f.return_ty) &&
     !f.return_ty.spelling.has_prefix("void") &&
@@ -4564,7 +4835,8 @@ fn emit_mbt_free_fn(
     )
     return Ok(buf.to_string())
   }
-  if plan.out_tys.length() != 0 && outs.length() != 0 &&
+  if plan.out_tys.length() != 0 &&
+    outs.length() != 0 &&
     !uses_data_out_slot(f, outs) {
     return Err("struct pointer out-param with a pointer out on \{f.name}")
   }
@@ -4723,8 +4995,12 @@ fn emit_c_fn(
       let name = arg_ident_taken(a, i, taken)
       let slot_var = "out_slot_\{out_idx}"
       param_parts.push("void *\{name}")
-      out_init_buf.write_string("  void *\{slot_var} = objc2_unwrap(\{name});\n")
-      out_stash_buf.write_string("  objc2_stash_out_id(\{out_idx}, \{slot_var});\n")
+      out_init_buf.write_string(
+        "  void *\{slot_var} = objc2_unwrap(\{name});\n",
+      )
+      out_stash_buf.write_string(
+        "  objc2_stash_out_id(\{out_idx}, \{slot_var});\n",
+      )
       send_tys.push("void **")
       send_args.push("&\{slot_var}")
       out_idx = out_idx + 1
@@ -4806,12 +5082,16 @@ fn emit_c_fn(
         }
         match c_send_arg_type(a.ty.encode) {
           Err(e) =>
-            return Err("unsupported args on \{class_name} \{meth.selector}: \{e}")
+            return Err(
+              "unsupported args on \{class_name} \{meth.selector}: \{e}",
+            )
           Ok(t) => send_tys.push(t)
         }
         match c_send_arg_expr(a, name) {
           Err(e) =>
-            return Err("unsupported args on \{class_name} \{meth.selector}: \{e}")
+            return Err(
+              "unsupported args on \{class_name} \{meth.selector}: \{e}",
+            )
           Ok(x) => send_args.push(x)
         }
       }
@@ -4819,7 +5099,9 @@ fn emit_c_fn(
     i = i + 1
   }
   if !sp_lanes.fits() {
-    return Err("too many struct out-param lanes on \{class_name} \{meth.selector}")
+    return Err(
+      "too many struct out-param lanes on \{class_name} \{meth.selector}",
+    )
   }
   let params = if param_parts.length() == 0 {
     "void"
@@ -4831,7 +5113,9 @@ fn emit_c_fn(
     Some(sp) => {
       // `id *` outs: `_pack` only (MoonBit publishes the tuple form).
       if n_id_outs > 0 && sp.fields.length() < 2 {
-        return Err("struct return with id * out-param on \{class_name} \{meth.selector}")
+        return Err(
+          "struct return with id * out-param on \{class_name} \{meth.selector}",
+        )
       }
       return Ok(
         emit_c_struct_ret(
@@ -4891,7 +5175,9 @@ fn emit_c_fn(
         buf.write_string("  OBJC2_END_CATCH_RET(0)\n")
       } else if encode == "@" {
         if out_stashes.is_empty() {
-          buf.write_string("  return objc2_wrap_returned(\{invoke}, \{family});\n")
+          buf.write_string(
+            "  return objc2_wrap_returned(\{invoke}, \{family});\n",
+          )
         } else {
           buf.write_string("  void *r = \{invoke};\n")
           buf.write_string(out_stashes)
@@ -4939,7 +5225,9 @@ fn emit_c_fn(
       if encode == "v" {
         buf.write_string("  \{invoke};\n")
         buf.write_string(out_stashes)
-        buf.write_string("  objc2_stash_nserror_failed(slot, slot != 0 ? 1 : 0);\n")
+        buf.write_string(
+          "  objc2_stash_nserror_failed(slot, slot != 0 ? 1 : 0);\n",
+        )
         buf.write_string("  OBJC2_END_CATCH_ERR_VOID\n")
       } else if is_block_encode(meth.return_ty.encode) {
         buf.write_string("  void *r = \{invoke};\n")
@@ -4976,15 +5264,26 @@ fn emit_c_fn(
       } else if is_bool_encode(encode) {
         buf.write_string("  \{send_ret} r = \{invoke};\n")
         buf.write_string(out_stashes)
-        buf.write_string("  objc2_stash_nserror_failed(r ? 0 : slot, r ? 0 : 1);\n")
+        buf.write_string(
+          "  objc2_stash_nserror_failed(r ? 0 : slot, r ? 0 : 1);\n",
+        )
         buf.write_string("  return r ? 1 : 0;\n")
         buf.write_string("  OBJC2_END_CATCH_ERR_RET(0)\n")
-      } else if encode == "q" || encode == "Q" || encode == "l" || encode == "L" ||
-        encode == "i" || encode == "I" || encode == "s" || encode == "S" ||
-        encode == "d" || encode == "f" {
+      } else if encode == "q" ||
+        encode == "Q" ||
+        encode == "l" ||
+        encode == "L" ||
+        encode == "i" ||
+        encode == "I" ||
+        encode == "s" ||
+        encode == "S" ||
+        encode == "d" ||
+        encode == "f" {
         buf.write_string("  \{send_ret} r = \{invoke};\n")
         buf.write_string(out_stashes)
-        buf.write_string("  objc2_stash_nserror_failed(slot, slot != 0 ? 1 : 0);\n")
+        buf.write_string(
+          "  objc2_stash_nserror_failed(slot, slot != 0 ? 1 : 0);\n",
+        )
         if encode == "f" {
           buf.write_string("  return (double)r;\n")
         } else {
@@ -5042,15 +5341,7 @@ fn emit_mbt_fn(
       match type_split(meth.return_ty, config) {
         Some(sp) =>
           return emit_mbt_struct_ret(
-            class_name,
-            meth,
-            stub,
-            meth_name,
-            cls_suffix,
-            sp,
-            names,
-            config,
-            used_meth,
+            class_name, meth, stub, meth_name, cls_suffix, sp, names, config, used_meth,
           )
         None => ()
       }
@@ -5059,12 +5350,13 @@ fn emit_mbt_fn(
     Err(e) => return Err(e)
     Ok(t) => t
   }
-  let class_ret = match named_objc_class(
-    meth.return_ty,
-    class_name,
-    names,
-    config.root_class_name(),
-  ) {
+  let class_ret = match
+    named_objc_class(
+      meth.return_ty,
+      class_name,
+      names,
+      config.root_class_name(),
+    ) {
     None => None
     Some(c) => Some(config.qualify(c))
   }
@@ -5133,13 +5425,17 @@ fn emit_mbt_fn(
   let mut i = 0
   let mut last_array = ""
   let mut last_sa = ""
-  let sa_names : Map[Int, String] = Map([])
+  let sa_names : Map[Int32, String] = Map([])
   let sp_lanes = LaneAlloc::new()
   let sp_out_tys : Array[String] = []
   let sp_out_exprs : Array[String] = []
   for a in meth.args {
     match err_i {
-      Some(n) => if i == n { i = i + 1; continue }
+      Some(n) =>
+        if i == n {
+          i = i + 1
+          continue
+        }
       None => ()
     }
     if struct_array_arg(meth.args, i, config) is Some(sa) {
@@ -5162,7 +5458,10 @@ fn emit_mbt_fn(
           pre_stmts.write_string(
             sa_group_guard(
               guarded.map(fn(k) {
-                (sa_names.get(k).unwrap_or(""), sa_is_optional(meth.args, k, config))
+                (
+                  sa_names.get(k).unwrap_or(""),
+                  sa_is_optional(meth.args, k, config),
+                )
               }),
               cname,
               unsigned_pub_ty(a.ty, t).unwrap_or(t),
@@ -5218,7 +5517,9 @@ fn emit_mbt_fn(
         }
         None => {
           meth_params.push("\{name} : ArrayView[Object]")
-          pre_stmts.write_string("  let \{fa} = FixedArray::from_array(\{name})\n")
+          pre_stmts.write_string(
+            "  let \{fa} = FixedArray::from_array(\{name})\n",
+          )
         }
       }
       call_args.push(fa)
@@ -5279,7 +5580,14 @@ fn emit_mbt_fn(
     match type_split(a.ty, config) {
       Some(sp) => {
         let base = arg_ident_taken(a, i, taken)
-        split_arg_mbt(sp, base, taken, Some(stub_params), meth_params, call_args)
+        split_arg_mbt(
+          sp,
+          base,
+          taken,
+          Some(stub_params),
+          meth_params,
+          call_args,
+        )
       }
       None => {
         let name = arg_ident_taken(a, i, taken)
@@ -5299,12 +5607,8 @@ fn emit_mbt_fn(
         if is_borrowable(ffi_ty) {
           stub_borrows.push(name)
         }
-        let class_arg = match named_objc_class(
-          a.ty,
-          class_name,
-          names,
-          config.root_class_name(),
-        ) {
+        let class_arg = match
+          named_objc_class(a.ty, class_name, names, config.root_class_name()) {
           None => None
           Some(c) => Some(config.qualify(c))
         }
@@ -5362,7 +5666,9 @@ fn emit_mbt_fn(
   let pre = pre_stmts.to_string()
   let post = post_stmts.to_string()
   if !sp_lanes.fits() {
-    return Err("too many struct out-param lanes on \{class_name} \{meth.selector}")
+    return Err(
+      "too many struct out-param lanes on \{class_name} \{meth.selector}",
+    )
   }
   let final_ret = if sp_out_tys.length() == 0 {
     pub_ret
@@ -5409,9 +5715,7 @@ fn emit_mbt_fn(
     } else if is_block_encode(meth.return_ty.encode) {
       buf.write_string("  let objc2_ret = @Objc2Runtime.adopt_block(\{call})\n")
     } else {
-      buf.write_string(
-        "  let objc2_ret = \{wrap_ret(call)}\n",
-      )
+      buf.write_string("  let objc2_ret = \{wrap_ret(call)}\n")
     }
     let names : Array[String] = []
     for k, e in sp_out_exprs {
@@ -5419,7 +5723,9 @@ fn emit_mbt_fn(
       names.push("objc2_so\{k}")
     }
     buf.write_string(post)
-    let (_, result) = compose_out_result(base_ty, "objc2_ret", sp_out_tys, names)
+    let (_, result) = compose_out_result(
+      base_ty, "objc2_ret", sp_out_tys, names,
+    )
     if has_error {
       buf.write_string("  @Objc2Runtime.check_nserror()\n")
       buf.write_string("  \{result}\n")
@@ -5432,9 +5738,7 @@ fn emit_mbt_fn(
     } else if is_block_encode(meth.return_ty.encode) {
       buf.write_string("  let value = @Objc2Runtime.adopt_block(\{call})\n")
     } else {
-      buf.write_string(
-        "  let value = \{wrap_ret(call)}\n",
-      )
+      buf.write_string("  let value = \{wrap_ret(call)}\n")
     }
     buf.write_string(post)
     buf.write_string("  @Objc2Runtime.check_nserror()\n")
@@ -5445,9 +5749,7 @@ fn emit_mbt_fn(
     if is_block_encode(meth.return_ty.encode) {
       buf.write_string("  let objc2_ret = @Objc2Runtime.adopt_block(\{call})\n")
     } else {
-      buf.write_string(
-        "  let objc2_ret = \{wrap_ret(call)}\n",
-      )
+      buf.write_string("  let objc2_ret = \{wrap_ret(call)}\n")
     }
     buf.write_string(post)
     buf.write_string("  objc2_ret\n")
@@ -5480,6 +5782,7 @@ fn join_parts(prelude : String, parts : Array[String]) -> String {
 fn native_stub_snippet(filename : String) -> String {
   "options(\n  \"native-stub\": [ \"\{filename}\" ],\n)\n"
 }
+
 ///|
 /// A class of this package's own IR with that name (then the owner is not
 /// foreign and a free-function category would clash with its methods).
@@ -5489,7 +5792,9 @@ fn names_has_type(ir : HeaderIr, name : String) -> Bool {
 
 ///|
 fn is_mbt_ident_char(c : Char) -> Bool {
-  (c >= 'a' && c <= 'z') || (c >= 'A' && c <= 'Z') || (c >= '0' && c <= '9') ||
+  (c >= 'a' && c <= 'z') ||
+  (c >= 'A' && c <= 'Z') ||
+  (c >= '0' && c <= '9') ||
   c == '_'
 }
 
@@ -5517,7 +5822,8 @@ fn replace_ident(s : String, word : String, with_ : String) -> String {
         hit = false
       }
     }
-    if hit && i + w.length() < chars.length() &&
+    if hit &&
+      i + w.length() < chars.length() &&
       is_mbt_ident_char(chars[i + w.length()]) {
       hit = false
     }
@@ -5543,7 +5849,7 @@ fn replace_ident(s : String, word : String, with_ : String) -> String {
 fn rewrite_foreign_category(
   chunks : Array[String],
   c_fns : Array[String],
-  c_start : Int,
+  c_start : Int32,
   owner : String,
   fw : String,
   qualified : String,
@@ -5562,7 +5868,10 @@ fn rewrite_foreign_category(
   for m, _ in used_meth {
     match m {
       "from_object" | "as_object" | "adopt" | "static_class" => ()
-      _ => if !m.has_prefix("as_") || chunks_define(chunks, owner, m) { meths.push(m) }
+      _ =>
+        if !m.has_prefix("as_") || chunks_define(chunks, owner, m) {
+          meths.push(m)
+        }
     }
   }
   let out : Array[String] = []

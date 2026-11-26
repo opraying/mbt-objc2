@@ -8,7 +8,7 @@
 
 ///|
 /// Longest doc kept, in lines (longer ones end with `…`).
-const DOC_MAX_LINES : Int = 40
+const DOC_MAX_LINES : Int32 = 40
 
 ///|
 fn doc_key_class(name : String) -> String {
@@ -16,7 +16,11 @@ fn doc_key_class(name : String) -> String {
 }
 
 ///|
-fn doc_key_method(cls : String, class_method : Bool, selector : String) -> String {
+fn doc_key_method(
+  cls : String,
+  class_method : Bool,
+  selector : String,
+) -> String {
   let sign = if class_method { "+" } else { "-" }
   "method:\{cls} \{sign}\{selector}"
 }
@@ -99,7 +103,9 @@ fn doc_strip_markers(line : Array[Char]) -> Array[Char] {
     lead = doc_rtrim_chars(lead[0:n].to_owned())
     cs = lead
   }
-  let prefixes = ["/**<", "/*!<", "///<", "//!<", "/**", "/*!", "/*", "///", "//!", "//"]
+  let prefixes = [
+    "/**<", "/*!<", "///<", "//!<", "/**", "/*!", "/*", "///", "//!", "//",
+  ]
   for p in prefixes {
     if doc_starts(lead, p) {
       return lead[p.length():].to_owned()
@@ -120,14 +126,45 @@ fn doc_strip_markers(line : Array[Char]) -> Array[Char] {
 /// availability: the whole line goes.
 fn doc_drop_tag(tag : String) -> Bool {
   match tag {
-    "function" | "method" | "class" | "protocol" | "category" | "enum" |
-    "constant" | "const" | "typedef" | "struct" | "define" | "defined" |
-    "header" | "group" | "name" | "functiongroup" | "var" | "property" |
-    "availability" | "updated" | "indexgroup" | "framework" | "ignore" |
-    "interface" | "superclass" | "classdesign" | "coclass" | "helper" |
-    "helps" | "instancesize" | "ownership" | "performance" | "security" |
-    "copyright" | "version" | "since" | "unsorted" | "related" | "namespace" =>
-      true
+    "function"
+    | "method"
+    | "class"
+    | "protocol"
+    | "category"
+    | "enum"
+    | "constant"
+    | "const"
+    | "typedef"
+    | "struct"
+    | "define"
+    | "defined"
+    | "header"
+    | "group"
+    | "name"
+    | "functiongroup"
+    | "var"
+    | "property"
+    | "availability"
+    | "updated"
+    | "indexgroup"
+    | "framework"
+    | "ignore"
+    | "interface"
+    | "superclass"
+    | "classdesign"
+    | "coclass"
+    | "helper"
+    | "helps"
+    | "instancesize"
+    | "ownership"
+    | "performance"
+    | "security"
+    | "copyright"
+    | "version"
+    | "since"
+    | "unsorted"
+    | "related"
+    | "namespace" => true
     _ => false
   }
 }
@@ -149,7 +186,16 @@ fn doc_split_tag(cs : Array[Char]) -> (String, String)? {
   // `\n` etc. inside prose is not a tag; only known Doxygen `\` tags.
   let tag = String::from_array(cs[1:i]).to_lower()
   if cs[0] == '\\' &&
-    !(tag is ("brief" | "param" | "return" | "returns" | "result" | "discussion" | "deprecated" | "note" | "see")) {
+    !(tag
+    is ("brief"
+    | "param"
+    | "return"
+    | "returns"
+    | "result"
+    | "discussion"
+    | "deprecated"
+    | "note"
+    | "see")) {
     return None
   }
   if i < cs.length() && !doc_is_space(cs[i]) && cs[i] != ':' {
@@ -229,14 +275,13 @@ pub fn clean_doc(raw : String) -> Array[String] {
       continue
     }
     match doc_split_tag(trimmed) {
-      None => {
+      None =>
         if in_param {
           lines.push("  " + String::from_array(trimmed))
         } else {
           params_open = false
           lines.push(String::from_array(body))
         }
-      }
       Some((tag, rest)) => {
         in_param = false
         match tag {
@@ -277,12 +322,24 @@ pub fn clean_doc(raw : String) -> Array[String] {
           "result" | "return" | "returns" => {
             params_open = false
             lines.push("")
-            lines.push(if rest.is_empty() { "Returns:" } else { "Returns: \{rest}" })
+            lines.push(
+              if rest.is_empty() {
+                "Returns:"
+              } else {
+                "Returns: \{rest}"
+              },
+            )
           }
           "deprecated" => {
             params_open = false
             lines.push("")
-            lines.push(if rest.is_empty() { "Deprecated." } else { "Deprecated: \{rest}" })
+            lines.push(
+              if rest.is_empty() {
+                "Deprecated."
+              } else {
+                "Deprecated: \{rest}"
+              },
+            )
           }
           _ =>
             if doc_drop_tag(tag) {
@@ -359,8 +416,10 @@ fn with_doc(chunk : String, text : String?) -> String {
     return chunk
   }
   while at > 0 &&
-        (lines[at - 1].has_prefix("#") ||
-        (lines[at - 1].has_prefix("///") && !lines[at - 1].has_prefix("///|"))) {
+        (
+          lines[at - 1].has_prefix("#") ||
+          (lines[at - 1].has_prefix("///") && !lines[at - 1].has_prefix("///|"))
+        ) {
     at = at - 1
   }
   let buf = StringBuilder()
@@ -443,7 +502,10 @@ fn docs_from_object(obj : Map[String, Json]) -> Map[String, String] {
 
 ///|
 /// `a`'s docs plus `b`'s keys `a` lacks (first slice wins).
-fn merge_docs(a : Map[String, String], b : Map[String, String]) -> Map[String, String] {
+fn merge_docs(
+  a : Map[String, String],
+  b : Map[String, String],
+) -> Map[String, String] {
   if b.is_empty() {
     return a
   }
@@ -454,10 +516,7 @@ fn merge_docs(a : Map[String, String], b : Map[String, String]) -> Map[String, S
   for k, v in b {
     match out.get(k) {
       None => out.set(k, v)
-      Some(old) =>
-        if k.has_prefix("avail:") {
-          out.set(k, merge_avail(old, v))
-        }
+      Some(old) => if k.has_prefix("avail:") { out.set(k, merge_avail(old, v)) }
     }
   }
   out

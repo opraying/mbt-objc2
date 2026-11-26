@@ -70,7 +70,9 @@ test "JSContext arrow function evaluation and JSVirtualMachine" {
 test "JSValue object properties, array indexing, and primitive checks" {
   let ctx = @JavaScriptCore.JSContext::new()
   let obj = need(
-    ctx.eval("({ name: 'objc2', active: true, ratio: 3.5, items: [10, 20, 30] })"),
+    ctx.eval(
+      "({ name: 'objc2', active: true, ratio: 3.5, items: [10, 20, 30] })",
+    ),
     "eval object literal",
   )
   assert_true(obj.is_object())

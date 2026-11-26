@@ -16,11 +16,11 @@ extern "C" fn objc2_object_as_nserror(o : Object) -> NSError = "objc2_clone_gc_h
 
 ///|
 #borrow(err)
-extern "C" fn objc2_stash_out_wrapped(idx : Int, err : NSError) = "objc2_stash_out_wrapped"
+extern "C" fn objc2_stash_out_wrapped(idx : Int32, err : NSError) = "objc2_stash_out_wrapped"
 
 ///|
 #borrow(exc)
-extern "C" fn objc2_stash_out_exception_error(idx : Int, exc : Exception) = "objc2_stash_out_exception_error"
+extern "C" fn objc2_stash_out_exception_error(idx : Int32, exc : Exception) = "objc2_stash_out_exception_error"
 
 ///|
 /// The error a typed Block closure with an `NSError **` parameter raised:
@@ -69,7 +69,9 @@ extern "C" fn objc2_nserror_failure_reason(err : NSError) -> NullableObject = "o
 
 ///|
 #borrow(err)
-extern "C" fn objc2_nserror_recovery_suggestion(err : NSError) -> NullableObject = "objc2_nserror_recovery_suggestion"
+extern "C" fn objc2_nserror_recovery_suggestion(
+  err : NSError,
+) -> NullableObject = "objc2_nserror_recovery_suggestion"
 
 ///|
 #borrow(err)
@@ -89,7 +91,10 @@ extern "C" fn objc2_exception_user_info(exc : Exception) -> NullableObject = "ob
 
 ///|
 #borrow(dict, key)
-extern "C" fn objc2_dict_string_for_key(dict : Object, key : Object) -> NullableObject = "objc2_dict_string_for_key"
+extern "C" fn objc2_dict_string_for_key(
+  dict : Object,
+  key : Object,
+) -> NullableObject = "objc2_dict_string_for_key"
 
 ///|
 #borrow(dict)

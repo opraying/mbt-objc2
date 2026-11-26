@@ -191,7 +191,9 @@ fn spine_priority(pkg : String) -> Int32 {
 /// Bottom-up waves like objc2 `required-crates`, prioritizing spine
 /// frameworks ahead of leaf kits once their dependencies are satisfied.
 /// Each inner array is a parallelizable wave.
-pub fn topo_sdk_waves(units : Array[TranslateUnit]) -> Array[Array[TranslateUnit]] {
+pub fn topo_sdk_waves(
+  units : Array[TranslateUnit],
+) -> Array[Array[TranslateUnit]] {
   let sdk_pkgs : Map[String, Bool] = Map([])
   let req_cache : Map[String, Array[String]] = Map([])
   for u in units {
@@ -464,8 +466,8 @@ pub fn render_target_moon_pkg(
   existing_moon_pkg : String,
   default_stub_m : String,
   imports : Array[String],
-  lib_refs? : Array[String] = [],
-  debug? : Bool = false,
+  lib_refs~ : Array[String] = [],
+  debug~ : Bool = false,
 ) -> String {
   let header_lines : Array[String] = []
   let mut native_stub_line = ""
@@ -494,7 +496,9 @@ pub fn render_target_moon_pkg(
         }
       } else {
         for b in block {
-          if !b.has_prefix("opraying/objc2/") && !b.has_prefix("objc2/") && !extra_imports.contains(b) {
+          if !b.has_prefix("opraying/objc2/") &&
+            !b.has_prefix("objc2/") &&
+            !extra_imports.contains(b) {
             extra_imports.push(b)
           }
         }
@@ -812,7 +816,7 @@ pub fn uikit_unsupported_stub_mbt() -> String {
       methods: [],
     },
   ]
-  let ir : HeaderIr = { classes, functions: [], constants: [], docs: Map([]) }
+  let ir : HeaderIr = { classes, functions: [], constants: [], docs: Map([]), }
   let names : Map[String, Bool] = Map([])
   names.set("NSObject", true)
   for c in classes {
@@ -826,7 +830,9 @@ pub fn uikit_unsupported_stub_mbt() -> String {
     if i > 0 {
       buf.write_char('\n')
     }
-    buf.write_string(emit_class_type(c, names, ir, ir, cfg, Map([]), conformance_map(ir)))
+    buf.write_string(
+      emit_class_type(c, names, ir, ir, cfg, Map([]), conformance_map(ir)),
+    )
     i = i + 1
   }
   buf.to_string()
@@ -870,6 +876,7 @@ pub fn translate_units() -> Array[TranslateUnit] {
   }
   units
 }
+
 ///|
 /// Generated `.mbt` names bare `CFType` for CF-style handles. Packages get
 /// it through `pub using` (CoreFoundation, or a handwritten `using.mbt`);

@@ -44,8 +44,10 @@ fn utf16(s : String) -> Bytes {
 }
 
 ///|
-fn le32(b : Bytes) -> Int {
-  b[0].to_int() | (b[1].to_int() << 8) | (b[2].to_int() << 16) |
+fn le32(b : Bytes) -> Int32 {
+  b[0].to_int() |
+  (b[1].to_int() << 8) |
+  (b[2].to_int() << 16) |
   (b[3].to_int() << 24)
 }
 
@@ -55,10 +57,10 @@ test "UTType png from filename extension" {
   let tag = cfstr("png")
   let uti = need(
     @CoreServices.ut_type_create_preferred_identifier_for_tag(
-        tag_class.raw(),
-        tag.raw(),
-        None,
-      ),
+      tag_class.raw(),
+      tag.raw(),
+      None,
+    ),
     "UTTypeCreatePreferredIdentifierForTag",
   )
   assert_eq(@CoreFoundation.cfstring_to_string(uti.raw()), "public.png")
@@ -84,31 +86,33 @@ test "UTType conformance, equality, and preferred tags" {
   assert_true(@CoreServices.ut_type_equal(png, png2.raw()))
   let mime = need(
     @CoreServices.ut_type_copy_preferred_tag_with_class(
-        jpeg,
-        need(@CoreServices.k_ut_tag_class_mime_type(), "kUTTagClassMIMEType"),
-      ),
+      jpeg,
+      need(@CoreServices.k_ut_tag_class_mime_type(), "kUTTagClassMIMEType"),
+    ),
     "UTTypeCopyPreferredTagWithClass",
   )
   assert_eq(@CoreFoundation.cfstring_to_string(mime.raw()), "image/jpeg")
   let ext = need(
     @CoreServices.ut_type_copy_preferred_tag_with_class(
-        png,
-        need(@CoreServices.k_ut_tag_class_filename_extension(), "ext class"),
-      ),
+      png,
+      need(@CoreServices.k_ut_tag_class_filename_extension(), "ext class"),
+    ),
     "preferred extension",
   )
   assert_eq(@CoreFoundation.cfstring_to_string(ext.raw()), "png")
   // Unknown extension -> dynamic type.
   let dyn_uti = need(
     @CoreServices.ut_type_create_preferred_identifier_for_tag(
-        need(@CoreServices.k_ut_tag_class_filename_extension(), "ext class"),
-        cfstr("objc2-no-such-ext").raw(),
-        None,
-      ),
+      need(@CoreServices.k_ut_tag_class_filename_extension(), "ext class"),
+      cfstr("objc2-no-such-ext").raw(),
+      None,
+    ),
     "dynamic UTI",
   )
   assert_true(@CoreServices.ut_type_is_dynamic(dyn_uti.raw()))
-  assert_true(@CoreFoundation.cfstring_to_string(dyn_uti.raw()).has_prefix("dyn."))
+  assert_true(
+    @CoreFoundation.cfstring_to_string(dyn_uti.raw()).has_prefix("dyn."),
+  )
 }
 
 ///|
@@ -139,12 +143,17 @@ test "FixMath: ratios, division, Frac, and double conversion" {
 test "TextEncoding create / decompose and internet names" {
   guard has_carbon_core() else { return }
   let utf8 = @CoreServices.create_text_encoding(
-    @CoreServices.kTextEncodingUnicodeDefault,
-    @CoreServices.kTextEncodingDefaultVariant,
+    @CoreServices.kTextEncodingUnicodeDefault, @CoreServices.kTextEncodingDefaultVariant,
     @CoreServices.kUnicodeUTF8Format,
   )
-  assert_eq(@CoreServices.get_text_encoding_base(utf8), @CoreServices.kTextEncodingUnicodeDefault)
-  assert_eq(@CoreServices.get_text_encoding_format(utf8), @CoreServices.kUnicodeUTF8Format)
+  assert_eq(
+    @CoreServices.get_text_encoding_base(utf8),
+    @CoreServices.kTextEncodingUnicodeDefault,
+  )
+  assert_eq(
+    @CoreServices.get_text_encoding_format(utf8),
+    @CoreServices.kUnicodeUTF8Format,
+  )
   // Str255 (Pascal) output buffer.
   let name = Bytes::make(256, b'\x00')
   @CoreServices.tec_get_text_encoding_internet_name(
@@ -161,7 +170,10 @@ test "TextEncoding create / decompose and internet names" {
   let pname = b"\x05UTF-8"
   let out = Ref(@CoreServices.TextEncoding(0U))
   @CoreServices.tec_get_text_encoding_from_internet_name(out, pname)
-  assert_eq(@CoreServices.get_text_encoding_base(out.val), @CoreServices.kTextEncodingUnicodeDefault)
+  assert_eq(
+    @CoreServices.get_text_encoding_base(out.val),
+    @CoreServices.kTextEncodingUnicodeDefault,
+  )
 }
 
 ///|

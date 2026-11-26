@@ -14,11 +14,14 @@ test "using Class" {
   let cls : @MediaSetup.Class = @Foundation.NSObject::class_cls()
   assert_true(@Foundation.NSObject::is_subclass_of_class(cls))
 }
+
 ///|
 test "MediaSetup classes are bound but absent off-device" {
   assert_true(@MediaSetup.MSSetupSession::static_class() is None)
   assert_true(@MediaSetup.MSServiceAccount::static_class() is None)
-  assert_true(@MediaSetup.MSAuthenticationPresentationContext::static_class() is None)
+  assert_true(
+    @MediaSetup.MSAuthenticationPresentationContext::static_class() is None,
+  )
   // Version symbols resolve to 0 / empty off-device when weak-linked.
   assert_eq(@MediaSetup.media_setup_version_number(), 0.0)
   assert_eq(@MediaSetup.media_setup_version_string().length(), 0)

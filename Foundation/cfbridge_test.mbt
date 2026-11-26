@@ -8,7 +8,9 @@ test "toll-free bridging: NSString <-> CFString, no copy" {
   let back = @Foundation.NSString::from_cf(cf.raw()).unwrap()
   assert_true(back == ns)
   // A NULL handle is None, not an abort.
-  assert_true(@Foundation.NSString::from_cf(@CoreFoundation.null_cfstring()) is None)
+  assert_true(
+    @Foundation.NSString::from_cf(@CoreFoundation.null_cfstring()) is None,
+  )
   // A CFString passes where an NSString parameter is expected (ToNSString).
   let cfs = @CoreFoundation.cfstring_from_string("abc").unwrap()
   let m = @Foundation.NSMutableString::of("x")

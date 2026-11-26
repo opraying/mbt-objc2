@@ -70,9 +70,9 @@ test "FSEventWatcher reports a file created in a watched directory" {
     }
   })
   watcher.flush_sync()
-  let hit = events.iter().find_first(fn(e) {
-    e.path.has_suffix("/fsevents-new-file.txt")
-  })
+  let hit = events
+    .iter()
+    .find_first(fn(e) { e.path.has_suffix("/fsevents-new-file.txt") })
   assert_true(hit is Some(_))
   let e = hit.unwrap()
   assert_true(e.has(@CoreServices.kFSEventStreamEventFlagItemIsFile))
@@ -93,6 +93,7 @@ test "FSEventWatcher reports a file created in a watched directory" {
     _ => ()
   }
 }
+
 ///|
 /// FSEvents exists only on macOS; elsewhere `FSEventWatcher::new` is `None`.
 fn fsevents_available() -> Bool {

@@ -18,9 +18,9 @@ fn[T] need(value : T?, what : String) -> T {
 ///|
 fn handle(type_ : Int64, value : String) -> @CallKit.CXHandle {
   @CallKit.CXHandle::alloc().init_with_type(
-      type_,
-      value=@Foundation.NSString::of(value),
-    )
+    type_,
+    value=@Foundation.NSString::of(value),
+  )
 }
 
 ///|
@@ -41,10 +41,7 @@ test "CXCallUpdate property round-trip" {
   let update = @CallKit.CXCallUpdate::new()
   assert_true(update.remote_handle() is None)
   update.set_remote_handle(Some(handle(@CallKit.CXHandleTypeGeneric, "alice")))
-  assert_eq(
-    need(update.remote_handle(), "remoteHandle").value(),
-    "alice",
-  )
+  assert_eq(need(update.remote_handle(), "remoteHandle").value(), "alice")
   update.set_localized_caller_name(Some(@Foundation.NSString::of("Alice")))
   assert_eq(need(update.localized_caller_name(), "name"), "Alice")
   update.set_has_video(true)
@@ -80,17 +77,11 @@ test "CXProviderConfiguration property round-trip" {
 test "CXStartCallAction and CXSetHeld / Muted / DTMF actions keep their call UUID" {
   let uuid = @Foundation.NSUUID::random()
   let start = @CallKit.CXStartCallAction::alloc().init_with_call_uuid(
-      uuid,
-      handle=handle(@CallKit.CXHandleTypeEmailAddress, "bob@example.com"),
-    )
-  assert_eq(
-    start.as_cxcallaction().call_uuid().to_str(),
-    uuid.to_str(),
+    uuid,
+    handle=handle(@CallKit.CXHandleTypeEmailAddress, "bob@example.com"),
   )
-  assert_eq(
-    start.handle().value(),
-    "bob@example.com",
-  )
+  assert_eq(start.as_cxcallaction().call_uuid().to_str(), uuid.to_str())
+  assert_eq(start.handle().value(), "bob@example.com")
   start.set_video(true)
   assert_true(start.is_video())
   start.set_contact_identifier(Some(@Foundation.NSString::of("contact-1")))
@@ -100,35 +91,36 @@ test "CXStartCallAction and CXSetHeld / Muted / DTMF actions keep their call UUI
   ignore(base.uuid())
 
   let held = @CallKit.CXSetHeldCallAction::alloc().init_with_call_uuid(
-      uuid,
-      on_hold=true,
-    )
+    uuid,
+    on_hold=true,
+  )
   assert_true(held.is_on_hold())
   held.set_on_hold(false)
   assert_false(held.is_on_hold())
 
   let muted = @CallKit.CXSetMutedCallAction::alloc().init_with_call_uuid(
-      uuid,
-      muted=true,
-    )
+    uuid,
+    muted=true,
+  )
   assert_true(muted.is_muted())
 
   let dtmf = @CallKit.CXPlayDTMFCallAction::alloc().init_with_call_uuid(
-      uuid,
-      digits=@Foundation.NSString::of("123#"),
-      type_=@CallKit.CXPlayDTMFCallActionTypeSoftPause,
-    )
+    uuid,
+    digits=@Foundation.NSString::of("123#"),
+    type_=@CallKit.CXPlayDTMFCallActionTypeSoftPause,
+  )
   assert_eq(dtmf.digits(), "123#")
   assert_eq(dtmf.type_(), @CallKit.CXPlayDTMFCallActionTypeSoftPause)
   dtmf.set_type(@CallKit.CXPlayDTMFCallActionTypeHardPause)
   assert_eq(dtmf.type_(), @CallKit.CXPlayDTMFCallActionTypeHardPause)
 
-  let group = @CallKit.CXSetGroupCallAction::alloc().init_with_call_uuid(
-      uuid,
-    )
+  let group = @CallKit.CXSetGroupCallAction::alloc().init_with_call_uuid(uuid)
   assert_true(group.call_uuid_to_group_with() is None)
   group.set_call_uuid_to_group_with(Some(uuid))
-  assert_eq(need(group.call_uuid_to_group_with(), "group").to_str(), uuid.to_str())
+  assert_eq(
+    need(group.call_uuid_to_group_with(), "group").to_str(),
+    uuid.to_str(),
+  )
 }
 
 ///|
@@ -137,15 +129,13 @@ test "CXTransaction collects actions" {
   let end = @CallKit.CXEndCallAction::alloc()
     .as_cxcallaction()
     .init_with_call_uuid(uuid)
-  let tx = @CallKit.CXTransaction::alloc().init_with_action(
-      end.as_cxaction(),
-    )
+  let tx = @CallKit.CXTransaction::alloc().init_with_action(end.as_cxaction())
   assert_eq(tx.actions().len(), 1)
   assert_false(tx.is_complete())
   let muted = @CallKit.CXSetMutedCallAction::alloc().init_with_call_uuid(
-      uuid,
-      muted=false,
-    )
+    uuid,
+    muted=false,
+  )
   tx.add_action(muted.as_cxaction())
   assert_eq(tx.actions().len(), 2)
   ignore(tx.uuid())
@@ -155,26 +145,23 @@ test "CXTransaction collects actions" {
 test "CXStartCallAction NSSecureCoding round-trip" {
   let uuid = @Foundation.NSUUID::random()
   let start = @CallKit.CXStartCallAction::alloc().init_with_call_uuid(
-      uuid,
-      handle=handle(@CallKit.CXHandleTypePhoneNumber, "+15555550123"),
-    )
+    uuid,
+    handle=handle(@CallKit.CXHandleTypePhoneNumber, "+15555550123"),
+  )
   start.set_video(true)
   let data = @Foundation.NSKeyedArchiver::archived_data_with_root_object_requiring_secure_coding(
-      start.as_nsobject(),
-      true,
-    )
+    start.as_nsobject(),
+    true,
+  )
   let obj = @Foundation.NSKeyedUnarchiver::unarchived_object_of_class(
-      @CallKit.CXStartCallAction::class(),
-      from_data=data,
-    )
+    @CallKit.CXStartCallAction::class(),
+    from_data=data,
+  )
   let back : @CallKit.CXStartCallAction = need(
     @Objc2Runtime.cast(obj),
     "cast CXStartCallAction",
   )
-  assert_eq(
-    back.as_cxcallaction().call_uuid().to_str(),
-    uuid.to_str(),
-  )
+  assert_eq(back.as_cxcallaction().call_uuid().to_str(), uuid.to_str())
   assert_true(back.is_video())
   let h = back.handle()
   assert_eq(h.type_(), @CallKit.CXHandleTypePhoneNumber)
@@ -183,7 +170,10 @@ test "CXStartCallAction NSSecureCoding round-trip" {
 
 ///|
 test "CallKit error domains and enum constants" {
-  assert_eq(need(@CallKit.cx_error_domain(), "CXErrorDomain"), "com.apple.CallKit.error")
+  assert_eq(
+    need(@CallKit.cx_error_domain(), "CXErrorDomain"),
+    "com.apple.CallKit.error",
+  )
   assert_eq(
     need(@CallKit.cx_error_domain_incoming_call(), "incoming"),
     "com.apple.CallKit.error.incomingcall",

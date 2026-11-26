@@ -16,7 +16,7 @@ pub(all) struct NSRange {
 ///|
 /// Range starting at `location` spanning `length` elements.
 pub fn NSRange::new(location : UInt64, length : UInt64) -> NSRange {
-  { location, length }
+  { location, length, }
 }
 
 ///|
@@ -35,7 +35,7 @@ pub extend NSRange with Default::{default}
 pub extend NSRange with @debug.Debug::{to_repr}
 
 ///|
-pub impl Show for NSRange with output(self, logger) {
+pub impl Show for NSRange with fn output(self, logger) {
   logger.write_string("NSRange { ")
   logger.write_string("location: ")
   logger.write_string(self.location.to_string())
@@ -71,8 +71,13 @@ pub(all) struct NSEdgeInsets {
 
 ///|
 /// Insets in `top, left, bottom, right` order (as `NSEdgeInsetsMake`).
-pub fn NSEdgeInsets::new(top : Double, left : Double, bottom : Double, right : Double) -> NSEdgeInsets {
-  { top, left, bottom, right }
+pub fn NSEdgeInsets::new(
+  top : Double,
+  left : Double,
+  bottom : Double,
+  right : Double,
+) -> NSEdgeInsets {
+  { top, left, bottom, right, }
 }
 
 ///|
@@ -85,7 +90,7 @@ pub extend NSEdgeInsets with Default::{default}
 pub extend NSEdgeInsets with @debug.Debug::{to_repr}
 
 ///|
-pub impl Show for NSEdgeInsets with output(self, logger) {
+pub impl Show for NSEdgeInsets with fn output(self, logger) {
   logger.write_string("NSEdgeInsets { ")
   logger.write_string("top: ")
   logger.write_string(self.top.to_string())
@@ -100,6 +105,7 @@ pub impl Show for NSEdgeInsets with output(self, logger) {
 
 ///|
 pub extend NSEdgeInsets with Show::{output, to_string}
+
 ///|
 /// `NSOperatingSystemVersion` (`NSProcessInfo::operating_system_version`).
 #derive(Eq, Debug, Default)
@@ -116,7 +122,7 @@ pub fn NSOperatingSystemVersion::new(
   minor_version : Int64,
   patch_version : Int64,
 ) -> NSOperatingSystemVersion {
-  { major_version, minor_version, patch_version }
+  { major_version, minor_version, patch_version, }
 }
 
 ///|
@@ -130,7 +136,7 @@ pub extend NSOperatingSystemVersion with @debug.Debug::{to_repr}
 
 ///|
 /// `major.minor.patch`.
-pub impl Show for NSOperatingSystemVersion with output(self, logger) {
+pub impl Show for NSOperatingSystemVersion with fn output(self, logger) {
   logger.write_string(self.major_version.to_string())
   logger.write_string(".")
   logger.write_string(self.minor_version.to_string())

@@ -22,13 +22,22 @@ test "DASession and DADissenter" {
     "DASessionCreate",
   )
   assert_eq(
-    @CoreFoundation.cf_get_type_id(@DiskArbitration.dasession_as_cftype(session.raw())),
+    @CoreFoundation.cf_get_type_id(
+      @DiskArbitration.dasession_as_cftype(session.raw()),
+    ),
     @DiskArbitration.da_session_get_type_id(),
   )
-  let reason = need(@CoreFoundation.cf_string_from_utf8(b"objc2-test"), "reason")
+  let reason = need(
+    @CoreFoundation.cf_string_from_utf8(b"objc2-test"),
+    "reason",
+  )
   let dissenter = need(
     @DiskArbitration.adopt_dadissenter(
-      @DiskArbitration.da_dissenter_create(@CoreFoundation.cf_null(), 0, Some(reason.raw())),
+      @DiskArbitration.da_dissenter_create(
+        @CoreFoundation.cf_null(),
+        0,
+        Some(reason.raw()),
+      ),
     ),
     "DADissenterCreate",
   )
@@ -37,8 +46,11 @@ test "DASession and DADissenter" {
   assert_eq(@CoreFoundation.cfstring_length(status_s), 10L)
   assert_eq(@CoreFoundation.cfstring_to_string(status_s), "objc2-test")
   // DADissenter is not an IsCFType opaque: release by hand.
-  @CoreFoundation.cf_release_now(@DiskArbitration.dadissenter_as_cftype(dissenter))
+  @CoreFoundation.cf_release_now(
+    @DiskArbitration.dadissenter_as_cftype(dissenter),
+  )
 }
+
 ///|
 fn bytes_str(b : Bytes) -> String {
   let sb = StringBuilder()
@@ -72,7 +84,10 @@ test "DADisk for root volume: BSD name, whole disk, description" {
     @DiskArbitration.da_session_create(@CoreFoundation.cf_null()),
     "DASessionCreate",
   )
-  let root = need(@CoreFoundation.cf_url_from_file_path(b"/", is_directory=true), "root url")
+  let root = need(
+    @CoreFoundation.cf_url_from_file_path(b"/", is_directory=true),
+    "root url",
+  )
   let disk = need(
     @DiskArbitration.da_disk_create_from_volume_path(
       @CoreFoundation.cf_null(),
@@ -116,13 +131,22 @@ test "DADisk for root volume: BSD name, whole disk, description" {
     @DiskArbitration.k_da_disk_description_volume_path_key(),
     "kDADiskDescriptionVolumePathKey",
   )
-  let path = need(@CoreFoundation.cf_dictionary_get(desc.raw(), path_key), "volume path")
-  assert_eq(@CoreFoundation.cf_url_string(@CoreFoundation.CFURL::from_cftype(path)), "file:///")
+  let path = need(
+    @CoreFoundation.cf_dictionary_get(desc.raw(), path_key),
+    "volume path",
+  )
+  assert_eq(
+    @CoreFoundation.cf_url_string(@CoreFoundation.CFURL::from_cftype(path)),
+    "file:///",
+  )
   let bsd_key = need(
     @DiskArbitration.k_da_disk_description_media_bsd_name_key(),
     "kDADiskDescriptionMediaBSDNameKey",
   )
-  let bsd_val = need(@CoreFoundation.cf_dictionary_get(desc.raw(), bsd_key), "bsd name")
+  let bsd_val = need(
+    @CoreFoundation.cf_dictionary_get(desc.raw(), bsd_key),
+    "bsd name",
+  )
   assert_eq(@Objc2Runtime.cfstring_to_string(bsd_val), bsd)
   whole.release()
   again.release()

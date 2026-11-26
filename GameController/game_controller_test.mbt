@@ -124,7 +124,10 @@ test "NSStringFromGCPoint2 and GCInput name constants" {
   let s = @GameController.ns_string_from_gc_point2((1.5, -2.0))
   assert_eq(s, "{1.5, -2}")
   assert_eq(need(@GameController.gc_input_button_a(), "A"), "Button A")
-  assert_eq(need(@GameController.gc_input_direction_pad(), "dpad"), "Direction Pad")
+  assert_eq(
+    need(@GameController.gc_input_direction_pad(), "dpad"),
+    "Direction Pad",
+  )
   assert_eq(
     need(@GameController.gc_product_category_dual_sense(), "DualSense"),
     "DualSense",

@@ -21,34 +21,31 @@ test "UIViewController::subclass viewDidLoad and UITableViewDataSource hooks" {
     |> @UIKit.UITableViewDataSource::on_number_of_rows_in_section(fn(
       _me,
       _table,
-      section
+      section,
     ) {
       section + 5L
     })
     |> @UIKit.UITableViewDataSource::on_number_of_sections_in_table_view(fn(
       _me,
-      _table
+      _table,
     ) {
       2L
     })
     |> @UIKit.UITableViewDataSource::on_title_for_header_in_section(fn(
       _me,
       _table,
-      section
+      section,
     ) {
       Some(@Foundation.NSString::of("S\{section}"))
     })
   let ds = @UIKit.UITableViewDataSource::from_object(source.instance().unwrap())
-  let table = @UIKit.UITableView::alloc()
-    
-    .init_with_frame(@CoreFoundation.CGRect::new(0.0, 0.0, 320.0, 480.0))
-    
+  let table = @UIKit.UITableView::alloc().init_with_frame(
+    @CoreFoundation.CGRect::new(0.0, 0.0, 320.0, 480.0),
+  )
+
   table.set_data_source(Some(ds))
   table.reload_data()
   assert_eq(table.number_of_sections(), 2L)
   assert_eq(table.number_of_rows_in_section(1L), 6L)
-  assert_eq(
-    ds.table_view_title_for_header_in_section(table, 0L),
-    Some("S0"),
-  )
+  assert_eq(ds.table_view_title_for_header_in_section(table, 0L), Some("S0"))
 }

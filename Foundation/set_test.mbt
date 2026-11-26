@@ -20,7 +20,9 @@ test "set: test_from_retained_slice" {
   // Equal (not identical) strings are members too.
   assert_true(set.contains_object(port_ns("two").as_nsobject()))
   let nums = [port_i32(1), port_i32(2), port_i32(3)]
-  let nset = @Foundation.NSSet::from_objects(nums.map(fn(n) { n.as_nsobject() }))
+  let nset = @Foundation.NSSet::from_objects(
+    nums.map(fn(n) { n.as_nsobject() }),
+  )
   for n in nums {
     assert_true(nset.contains_object(n.as_nsobject()))
   }
@@ -29,17 +31,17 @@ test "set: test_from_retained_slice" {
 
 ///|
 test "set: test_len" {
-  let set = @Foundation.NSSet::from_objects(
-      [
-        port_ns("one").as_nsobject(),
-        port_ns("two").as_nsobject(),
-        port_ns("two").as_nsobject(),
-      ],
-    )
+  let set = @Foundation.NSSet::from_objects([
+    port_ns("one").as_nsobject(),
+    port_ns("two").as_nsobject(),
+    port_ns("two").as_nsobject(),
+  ])
   assert_eq(set.len(), 2L)
-  let nums = @Foundation.NSSet::from_objects(
-      [port_i32(1).as_nsobject(), port_i32(2).as_nsobject(), port_i32(3).as_nsobject()],
-    )
+  let nums = @Foundation.NSSet::from_objects([
+    port_i32(1).as_nsobject(),
+    port_i32(2).as_nsobject(),
+    port_i32(3).as_nsobject(),
+  ])
   assert_eq(nums.len(), 3L)
 }
 
@@ -48,9 +50,11 @@ test "set: test_get" {
   let empty = @Foundation.NSSet::new()
   assert_true(empty.member_(port_ns("one").as_nsobject()) is None)
   let one = port_ns("one")
-  let set = @Foundation.NSSet::from_objects(
-      [one.as_nsobject(), port_ns("two").as_nsobject(), port_ns("two").as_nsobject()],
-    )
+  let set = @Foundation.NSSet::from_objects([
+    one.as_nsobject(),
+    port_ns("two").as_nsobject(),
+    port_ns("two").as_nsobject(),
+  ])
   assert_true(set.member_(port_ns("two").as_nsobject()) is Some(_))
   assert_true(set.member_(port_ns("three").as_nsobject()) is None)
   // test_get_return_lifetime: the result is the stored member, found by a
@@ -88,31 +92,39 @@ test "set: test_intersection" {
 
 ///|
 test "set: test_to_array" {
-  let set = @Foundation.NSSet::from_objects(
-      [port_i32(1).as_nsobject(), port_i32(2).as_nsobject(), port_i32(3).as_nsobject()],
-    )
+  let set = @Foundation.NSSet::from_objects([
+    port_i32(1).as_nsobject(),
+    port_i32(2).as_nsobject(),
+    port_i32(3).as_nsobject(),
+  ])
   let all = set.all_objects()
   assert_eq(all.len(), 3)
-  let seen : Array[Int] = []
-  all.each(fn(o) { seen.push(@Foundation.NSNumber::from_object(o.as_object()).as_i32()) })
+  let seen : Array[Int32] = []
+  all.each(fn(o) {
+    seen.push(@Foundation.NSNumber::from_object(o.as_object()).as_i32())
+  })
   seen.sort()
   assert_eq(seen, [1, 2, 3])
 }
 
 ///|
 test "set: test_iter and test_into_vec" {
-  let set = @Foundation.NSSet::from_objects(
-      [port_i32(1).as_nsobject(), port_i32(2).as_nsobject(), port_i32(3).as_nsobject()],
-    )
+  let set = @Foundation.NSSet::from_objects([
+    port_i32(1).as_nsobject(),
+    port_i32(2).as_nsobject(),
+    port_i32(3).as_nsobject(),
+  ])
   let typed : @Foundation.NSSetOf[@Foundation.NSNumber] = @Foundation.NSSetOf::from_nsset(
     set,
   )
   let items = typed.to_array()
   assert_eq(items.length(), 3)
   assert_true(items.iter().all(fn(n) { [1, 2, 3].contains(n.as_i32()) }))
-  let strs = @Foundation.NSSet::from_objects(
-      [port_ns("one").as_nsobject(), port_ns("two").as_nsobject(), port_ns("three").as_nsobject()],
-    )
+  let strs = @Foundation.NSSet::from_objects([
+    port_ns("one").as_nsobject(),
+    port_ns("two").as_nsobject(),
+    port_ns("three").as_nsobject(),
+  ])
   assert_eq(strs.len(), 3L)
   let v : Array[@Foundation.NSString] = @Foundation.NSSetOf::from_nsset(strs).to_array()
   assert_eq(v.length(), 3)
@@ -130,9 +142,11 @@ test "set: test_equality" {
 
 ///|
 test "set: test_copy" {
-  let set1 = @Foundation.NSSet::from_objects(
-      [port_ns("one").as_nsobject(), port_ns("two").as_nsobject(), port_ns("three").as_nsobject()],
-    )
+  let set1 = @Foundation.NSSet::from_objects([
+    port_ns("one").as_nsobject(),
+    port_ns("two").as_nsobject(),
+    port_ns("three").as_nsobject(),
+  ])
   let set2 = @Foundation.NSSet::from_object(
     need(set1.as_nsobject().copy(), "copy").as_object(),
   )
@@ -163,9 +177,11 @@ test "mutable_set: test_insert_number" {
 
 ///|
 test "mutable_set: test_remove" {
-  let set = @Foundation.NSMutableSet::from_objects(
-      [port_ns("one").as_nsobject(), port_ns("two").as_nsobject(), port_ns("three").as_nsobject()],
-    )
+  let set = @Foundation.NSMutableSet::from_objects([
+    port_ns("one").as_nsobject(),
+    port_ns("two").as_nsobject(),
+    port_ns("three").as_nsobject(),
+  ])
   assert_true(set.as_nsset().contains_object(port_ns("one").as_nsobject()))
   set.remove_object(port_ns("one").as_nsobject())
   assert_false(set.as_nsset().contains_object(port_ns("one").as_nsobject()))
@@ -176,9 +192,11 @@ test "mutable_set: test_remove" {
 
 ///|
 test "mutable_set: test_clear" {
-  let set = @Foundation.NSMutableSet::from_objects(
-      [port_ns("one").as_nsobject(), port_ns("two").as_nsobject(), port_ns("three").as_nsobject()],
-    )
+  let set = @Foundation.NSMutableSet::from_objects([
+    port_ns("one").as_nsobject(),
+    port_ns("two").as_nsobject(),
+    port_ns("three").as_nsobject(),
+  ])
   assert_eq(set.as_nsset().len(), 3L)
   set.remove_all_objects()
   assert_true(set.as_nsset().is_empty())
@@ -189,7 +207,9 @@ test "mutable_set: test_to_vec" {
   let strs = ["one", "two", "three"].map(fn(s) {
     @Foundation.NSMutableString::of(s)
   })
-  let set = @Foundation.NSMutableSet::from_objects(strs.map(fn(s) { s.as_nsobject() }))
+  let set = @Foundation.NSMutableSet::from_objects(
+    strs.map(fn(s) { s.as_nsobject() }),
+  )
   let vec = set.as_nsset().all_objects().to_array()
   for o in vec {
     @Foundation.NSMutableString::from_object(o.as_object()).append_string(
@@ -199,7 +219,11 @@ test "mutable_set: test_to_vec" {
   assert_eq(vec.length(), 3)
   let zero = port_ns("zero")
   assert_true(
-    vec.iter().all(fn(o) { @Foundation.NSString::from_object(o.as_object()).has_suffix(zero) }),
+    vec
+    .iter()
+    .all(fn(o) {
+      @Foundation.NSString::from_object(o.as_object()).has_suffix(zero)
+    }),
   )
   // The set holds the very same mutable strings.
   assert_eq(strs[0].to_string(), "one times zero is zero")
@@ -217,9 +241,11 @@ test "mutable_set: test_extend" {
 
 ///|
 test "mutable_set: test_mutable_copy" {
-  let set1 = @Foundation.NSSet::from_objects(
-      [port_ns("one").as_nsobject(), port_ns("two").as_nsobject(), port_ns("three").as_nsobject()],
-    )
+  let set1 = @Foundation.NSSet::from_objects([
+    port_ns("one").as_nsobject(),
+    port_ns("two").as_nsobject(),
+    port_ns("three").as_nsobject(),
+  ])
   let set2 = @Foundation.NSMutableSet::from_object(
     need(set1.as_nsobject().mutable_copy(), "mutableCopy").as_object(),
   )
@@ -239,10 +265,15 @@ test "NSSet from_objects" {
   let one = need(@Foundation.NSString::from_utf8(b"one"), "one")
   let two = need(@Foundation.NSString::from_utf8(b"two"), "two")
   let three = need(@Foundation.NSString::from_utf8(b"three"), "three")
-  let s1 = @Foundation.NSSet::from_objects([one.as_nsobject(), two.as_nsobject()])
-  let s2 = @Foundation.NSSet::from_objects(
-      [one.as_nsobject(), two.as_nsobject(), three.as_nsobject()],
-    )
+  let s1 = @Foundation.NSSet::from_objects([
+    one.as_nsobject(),
+    two.as_nsobject(),
+  ])
+  let s2 = @Foundation.NSSet::from_objects([
+    one.as_nsobject(),
+    two.as_nsobject(),
+    three.as_nsobject(),
+  ])
   assert_eq(s1.len(), 2L)
   assert_eq(s2.len(), 3L)
   assert_true(s1.contains_object(one.as_nsobject()))
@@ -252,13 +283,15 @@ test "NSSet from_objects" {
   let empty = @Foundation.NSSet::from_objects([])
   assert_true(empty.is_empty())
 }
+
 ///|
 test "NSSetOf: count, contains_object, any_object, member_, iter, each" {
   let set : @Foundation.NSSetOf[@Foundation.NSString] = @Foundation.NSSetOf::from_array([
-    port_ns("a"),
-    port_ns("b"),
-    port_ns("b"),
-  ])
+      port_ns("a"),
+      port_ns("b"),
+      port_ns("b"),
+    ],
+  )
   assert_eq(set.count(), 2UL)
   assert_eq(set.len(), 2)
   assert_true(set.contains_object(port_ns("a")))

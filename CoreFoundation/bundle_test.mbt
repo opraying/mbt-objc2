@@ -6,10 +6,12 @@ test "bundle: safari_executable_url" {
   let path = port_dir_url("/Applications/Safari.app")
   let bundle = need(
     @CoreFoundation.cf_bundle_create(@CoreFoundation.cf_null(), path.raw()),
-    "Safari not present")
+    "Safari not present",
+  )
   let exe = need(
     @CoreFoundation.cf_bundle_copy_executable_url(bundle.raw()),
-    "executable")
+    "executable",
+  )
   let abs = port_absolute(exe.raw())
   assert_eq(
     port_fs_path(abs.raw(), @CoreFoundation.kCFURLPOSIXPathStyle),
@@ -25,10 +27,12 @@ test "bundle: safari_private_frameworks_url" {
   let path = port_dir_url("/Applications/Safari.app")
   let bundle = need(
     @CoreFoundation.cf_bundle_create(@CoreFoundation.cf_null(), path.raw()),
-    "Safari not present")
+    "Safari not present",
+  )
   let fw = need(
     @CoreFoundation.cf_bundle_copy_private_frameworks_url(bundle.raw()),
-    "frameworks")
+    "frameworks",
+  )
   let abs = port_absolute(fw.raw())
   assert_eq(
     port_fs_path(abs.raw(), @CoreFoundation.kCFURLPOSIXPathStyle),
@@ -57,7 +61,8 @@ test "bundle: main" {
   assert_false(@Objc2Runtime.cftype_is_null(bundle))
   let exe = need(
     @CoreFoundation.cf_bundle_copy_executable_url(bundle),
-    "executable")
+    "executable",
+  )
   let exe_path = need(port_file_path(exe.raw()), "exe path")
   assert_eq(exe_path[0], b'/')
   let parent = need(
@@ -65,7 +70,8 @@ test "bundle: main" {
       @CoreFoundation.cf_null(),
       exe.raw(),
     ),
-    "parent")
+    "parent",
+  )
   let dir = need(@CoreFoundation.cf_bundle_copy_bundle_url(bundle), "dir")
   assert_eq(
     port_strip_slash(need(port_file_path(parent.raw()), "parent path")),

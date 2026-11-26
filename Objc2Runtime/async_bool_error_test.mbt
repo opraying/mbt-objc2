@@ -41,6 +41,7 @@ test "(BOOL, NSError *) completion returns the BOOL; only an error raises" {
     assert_true(raised)
   })
 }
+
 ///|
 test "block_i64_id and CocoaError::from_object (typed completion closures)" {
   let err = @Objc2Runtime.msg_send_id_id_i64_id_class(
@@ -71,6 +72,7 @@ test "block_i64_id and CocoaError::from_object (typed completion closures)" {
   @Objc2Runtime.block_call_i64_id(m, 5L, None)
   assert_eq(main_seen.val, 5L)
 }
+
 ///|
 test "cancelling an AsyncBox wait propagates the cancellation signal" {
   @Objc2Runtime.run_async(() => {
@@ -85,7 +87,7 @@ test "cancelling an AsyncBox wait propagates the cancellation signal" {
         cleaned.val = true
       }
       // A typed CocoaError catch must not observe cancellation.
-      try ignore(pending.wait_id_error()) catch {
+      ignore(pending.wait_id_error()) catch {
         _ => caught.val = true
       }
       after.val = true
@@ -98,7 +100,7 @@ test "cancelling an AsyncBox wait propagates the cancellation signal" {
     let pending2 = @Objc2Runtime.AsyncBox::new()
     let _blk2 = pending2.block_error()
     let r2 = @Objc2Runtime.with_timeout_ms(20, () => {
-      try pending2.wait_runloop_error() catch {
+      pending2.wait_runloop_error() catch {
         _ => caught.val = true
       }
       after.val = true

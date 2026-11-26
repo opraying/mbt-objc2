@@ -1,6 +1,10 @@
 ///|
 /// Generated per-package Block builders (`emit_block_gen.mbt`).
-fn blkgen_meth(selector : String, spelling : String, encode : String) -> MethodIr {
+fn blkgen_meth(
+  selector : String,
+  spelling : String,
+  encode : String,
+) -> MethodIr {
   {
     class_method: false,
     selector,
@@ -13,50 +17,51 @@ fn blkgen_meth(selector : String, spelling : String, encode : String) -> MethodI
 fn blkgen_ir() -> HeaderIr {
   {
     classes: [
-      { name: "NSObject", super_name: None, framework: "", methods: [] },
-      { name: "NSString", super_name: Some("NSObject"), framework: "", methods: [] },
+      { name: "NSObject", super_name: None, framework: "", methods: [], },
+      {
+        name: "NSString",
+        super_name: Some("NSObject"),
+        framework: "",
+        methods: [],
+      },
       {
         name: "Gen",
         super_name: Some("NSObject"),
         framework: "",
         methods: [
           blkgen_meth(
-            "loadUsingBlock:",
-            "void (^)(NSString * _Nullable, BOOL, NSError * _Nullable)",
+            "loadUsingBlock:", "void (^)(NSString * _Nullable, BOOL, NSError * _Nullable)",
             "@?\tv\t@\tNSString * _Nullable\tB\tBOOL\t@\tNSError * _Nullable",
           ),
           // Same shape again: one builder per package.
           blkgen_meth(
-            "readUsingBlock:",
-            "void (^)(NSString * _Nullable, BOOL, NSError * _Nullable)",
+            "readUsingBlock:", "void (^)(NSString * _Nullable, BOOL, NSError * _Nullable)",
             "@?\tv\t@\tNSString * _Nullable\tB\tBOOL\t@\tNSError * _Nullable",
           ),
           blkgen_meth(
-            "enumerateRangesUsingBlock:",
-            "void (^)(NSRange, BOOL *)",
-            "@?\tv\t{_NSRange=QQ}\tNSRange\t^B\tBOOL * _Nonnull",
-          ),
-          blkgen_meth("floatBlock:", "void (^)(float, uint8_t, unichar)", "@?\tv\tf\tfloat\tC\tuint8_t\tS\tunichar"),
-          blkgen_meth("countBlock:", "int (^)(id _Nonnull)", "@?\ti\t@\tid _Nonnull"),
-          blkgen_meth(
-            "imageBlock:",
-            "void (^)(CGImageRef _Nonnull, void * _Nullable)",
-            "@?\tv\t^{CGImage=}\tCGImageRef _Nonnull\t^v\tvoid * _Nullable",
+            "enumerateRangesUsingBlock:", "void (^)(NSRange, BOOL *)", "@?\tv\t{_NSRange=QQ}\tNSRange\t^B\tBOOL * _Nonnull",
           ),
           blkgen_meth(
-            "frameBlock:",
-            "CGRect (^)(id)",
-            "@?\t{CGRect={CGPoint=dd}{CGSize=dd}}\t@\tid",
+            "floatBlock:", "void (^)(float, uint8_t, unichar)", "@?\tv\tf\tfloat\tC\tuint8_t\tS\tunichar",
           ),
-          blkgen_meth("nestedBlock:", "void (^)(void (^)(void))", "@?\tv\t@?\tvoid (^)(void)"),
           blkgen_meth(
-            "indexOfObjectPassingTest:",
-            "BOOL (^)(id _Nonnull, NSUInteger, BOOL * _Nonnull)",
+            "countBlock:", "int (^)(id _Nonnull)", "@?\ti\t@\tid _Nonnull",
+          ),
+          blkgen_meth(
+            "imageBlock:", "void (^)(CGImageRef _Nonnull, void * _Nullable)", "@?\tv\t^{CGImage=}\tCGImageRef _Nonnull\t^v\tvoid * _Nullable",
+          ),
+          blkgen_meth(
+            "frameBlock:", "CGRect (^)(id)", "@?\t{CGRect={CGPoint=dd}{CGSize=dd}}\t@\tid",
+          ),
+          blkgen_meth(
+            "nestedBlock:", "void (^)(void (^)(void))", "@?\tv\t@?\tvoid (^)(void)",
+          ),
+          blkgen_meth(
+            "indexOfObjectPassingTest:", "BOOL (^)(id _Nonnull, NSUInteger, BOOL * _Nonnull)",
             "@?\tB\t@\tid _Nonnull\tQ\tNSUInteger\t^B\tBOOL * _Nonnull",
           ),
           blkgen_meth(
-            "namesBlock:",
-            "void (^)(const char * _Nonnull, double * _Nonnull)",
+            "namesBlock:", "void (^)(const char * _Nonnull, double * _Nonnull)",
             "@?\tv\tr*\tconst char * _Nonnull\t^d\tdouble * _Nonnull",
           ),
         ],
@@ -95,7 +100,10 @@ test "Block shapes without a runtime builder get a generated per-package builder
   )
   // Deduplicated: one definition per shape.
   inspect(
-    c.split("MOONBIT_FFI_EXPORT void *objc2_blkgen_blk_v_of_id_bool_id(").count() - 1,
+    c
+    .split("MOONBIT_FFI_EXPORT void *objc2_blkgen_blk_v_of_id_bool_id(")
+    .count() -
+    1,
     content="1",
   )
   inspect(mbt.split("fn objc2_blk_v_of_id_bool_id(").count() - 1, content="1")
@@ -138,7 +146,9 @@ test "Block shapes without a runtime builder get a generated per-package builder
     content="true",
   )
   inspect(
-    c.contains("if (objc2_r != 0 && objc2_stop != 0) {\n    *objc2_stop = 1;\n  }"),
+    c.contains(
+      "if (objc2_r != 0 && objc2_stop != 0) {\n    *objc2_stop = 1;\n  }",
+    ),
     content="true",
   )
   inspect(
@@ -160,7 +170,9 @@ test "Block shapes without a runtime builder get a generated per-package builder
   inspect(c.contains("\"v20@?0f8C12S16\", 0,"), content="true")
   // Scalar return (int).
   inspect(
-    mbt.contains("block : (Object) -> Int) -> Unit {\n  Gen::count_block_raw(self, objc2_blk_i32_of_id(fn(objc2_b0) { block(objc2_b0.unwrap()) }).unwrap())"),
+    mbt.contains(
+      "block : (Object) -> Int) -> Unit {\n  Gen::count_block_raw(self, objc2_blk_i32_of_id(fn(objc2_b0) { block(objc2_b0.unwrap()) }).unwrap())",
+    ),
     content="true",
   )
   inspect(c.contains("  return objc2_r;\n}"), content="true")
@@ -199,10 +211,18 @@ test "Block shapes without a runtime builder get a generated per-package builder
     ),
     content="true",
   )
-  inspect(c.contains("(objc2_cl, objc2_cstr_to_bytes(a0), a1);"), content="true")
+  inspect(
+    c.contains("(objc2_cl, objc2_cstr_to_bytes(a0), a1);"),
+    content="true",
+  )
   inspect(c.contains("\"v24@?0*8^v16\", 0,"), content="true")
   // Nested Blocks stay raw-only (struct returns: block_main_wbtest.mbt).
-  inspect(mbt.contains("pub fn Gen::nested_block(self : Gen, block : @Objc2Runtime.Block)"), content="true")
+  inspect(
+    mbt.contains(
+      "pub fn Gen::nested_block(self : Gen, block : @Objc2Runtime.Block)",
+    ),
+    content="true",
+  )
   inspect(mbt.contains("nested_block_raw"), content="false")
 }
 
@@ -210,16 +230,14 @@ test "Block shapes without a runtime builder get a generated per-package builder
 test "generated Block builders: id results and C-only emits" {
   let ir : HeaderIr = {
     classes: [
-      { name: "NSObject", super_name: None, framework: "", methods: [] },
+      { name: "NSObject", super_name: None, framework: "", methods: [], },
       {
         name: "Gen",
         super_name: Some("NSObject"),
         framework: "",
         methods: [
           blkgen_meth(
-            "mapBlock:",
-            "id _Nullable (^)(id _Nonnull, id _Nonnull)",
-            "@?\t@\t@\tid _Nonnull\t@\tid _Nonnull",
+            "mapBlock:", "id _Nullable (^)(id _Nonnull, id _Nonnull)", "@?\t@\t@\tid _Nonnull\t@\tid _Nonnull",
           ),
         ],
       },
@@ -236,15 +254,27 @@ test "generated Block builders: id results and C-only emits" {
     ),
     content="true",
   )
-  inspect(out.c.contains("void *objc2_app_kit_blk_id_of_id_id(void *call, void *closure)"), content="true")
   inspect(
-    out.mbt.contains("@Objc2Runtime.object_or_none(g(@Objc2Runtime.adopt_object(x0), @Objc2Runtime.adopt_object(x1)))"),
+    out.c.contains(
+      "void *objc2_app_kit_blk_id_of_id_id(void *call, void *closure)",
+    ),
+    content="true",
+  )
+  inspect(
+    out.mbt.contains(
+      "@Objc2Runtime.object_or_none(g(@Objc2Runtime.adopt_object(x0), @Objc2Runtime.adopt_object(x1)))",
+    ),
     content="true",
   )
   // A C-only (union alt slice) emit still defines the builder.
   let cfg = TranslationConfig::empty()
   cfg.emit_mbt = false
   let c_only = emit_with_config(ir, "app-kit.generated.m", cfg).unwrap()
-  inspect(c_only.c.contains("void *objc2_app_kit_blk_id_of_id_id(void *call, void *closure)"), content="true")
+  inspect(
+    c_only.c.contains(
+      "void *objc2_app_kit_blk_id_of_id_id(void *call, void *closure)",
+    ),
+    content="true",
+  )
   inspect(c_only.mbt, content="")
 }

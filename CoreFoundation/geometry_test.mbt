@@ -42,6 +42,11 @@ test "CGPoint CGSize CGRect" {
   assert_eq(sm, @CoreFoundation.CGSize::new(12.0, 18.0))
   let r_default = @CoreFoundation.CGRect::make(width=10.0, height=20.0)
   assert_eq(r_default, @CoreFoundation.CGRect::new(0.0, 0.0, 10.0, 20.0))
-  let r_full = @CoreFoundation.CGRect::make(x=3.0, y=4.0, width=10.0, height=20.0)
+  let r_full = @CoreFoundation.CGRect::make(
+    x=3.0,
+    y=4.0,
+    width=10.0,
+    height=20.0,
+  )
   assert_eq(r_full, @CoreFoundation.CGRect::new(3.0, 4.0, 10.0, 20.0))
 }

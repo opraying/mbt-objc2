@@ -31,9 +31,13 @@ test "ARAnchor initWithName:transform: round-trips name and simd_float4x4" {
   )
   assert_eq(need(anchor.name(), "name"), "table")
   let t = anchor.transform()
-  assert_eq(t, (
-    1.0, 0.0, 0.0, 0.0, 0.0, 1.0, 0.0, 0.0, 0.0, 0.0, 1.0, 0.0, 0.5, -1.25, 2.0, 1.0,
-  ))
+  assert_eq(
+    t,
+    (
+      1.0, 0.0, 0.0, 0.0, 0.0, 1.0, 0.0, 0.0, 0.0, 0.0, 1.0, 0.0, 0.5, -1.25, 2.0,
+      1.0,
+    ),
+  )
   assert_eq(t.0, 1.0)
   assert_eq(t.5, 1.0)
   assert_eq(t.10, 1.0)
@@ -63,9 +67,12 @@ test "ARAnchor initWithName:transform: round-trips name and simd_float4x4" {
   assert_eq(copied.transform().14, 2.0) // columns[3].z
 
   // Two fresh anchors get distinct identifiers.
-  let other = @ARKit.ARAnchor::alloc().init_with_transform((
-    1.0, 0.0, 0.0, 0.0, 0.0, 1.0, 0.0, 0.0, 0.0, 0.0, 1.0, 0.0, 0.0, 0.0, 0.0, 1.0,
-  ))
+  let other = @ARKit.ARAnchor::alloc().init_with_transform(
+    (
+      1.0, 0.0, 0.0, 0.0, 0.0, 1.0, 0.0, 0.0, 0.0, 0.0, 1.0, 0.0, 0.0, 0.0, 0.0,
+      1.0,
+    ),
+  )
   assert_true(other.name() is None)
   assert_true(other.identifier().to_str() != id.to_str())
 }
@@ -80,20 +87,17 @@ test "ARAnchor NSSecureCoding round-trip" {
     ),
   )
   let data = @Foundation.NSKeyedArchiver::archived_data_with_root_object_requiring_secure_coding(
-      anchor.as_nsobject(),
-      true,
-    )
+    anchor.as_nsobject(),
+    true,
+  )
   assert_true(data.length() > 0UL)
   let obj = @Foundation.NSKeyedUnarchiver::unarchived_object_of_class(
-      @ARKit.ARAnchor::class(),
-      from_data=data,
-    )
+    @ARKit.ARAnchor::class(),
+    from_data=data,
+  )
   let back : @ARKit.ARAnchor = need(@Objc2Runtime.cast(obj), "cast ARAnchor")
   assert_eq(need(back.name(), "name"), "lamp")
-  assert_eq(
-    back.identifier().to_str(),
-    anchor.identifier().to_str(),
-  )
+  assert_eq(back.identifier().to_str(), anchor.identifier().to_str())
   let t = back.transform()
   assert_eq(t.1, 1.0)
   assert_eq(t.4, -1.0)
@@ -139,7 +143,10 @@ test "ARWorldTrackingConfiguration property round-trip" {
 test "ARKit enum constants match ARKit headers" {
   assert_eq(@ARKit.ARTrackingStateNormal, 2L)
   assert_eq(@ARKit.ARTrackingStateReasonRelocalizing, 4L)
-  assert_eq(@ARKit.ARFrameSemantics::person_segmentation_with_depth().bits(), 3L)
+  assert_eq(
+    @ARKit.ARFrameSemantics::person_segmentation_with_depth().bits(),
+    3L,
+  )
   assert_eq(@ARKit.ARFrameSemantics::scene_depth().bits(), 8L)
   assert_eq(@ARKit.ARSceneReconstruction::mesh_with_classification().bits(), 3L)
   assert_eq(@ARKit.ARSessionRunOptions::reset_scene_reconstruction().bits(), 8L)

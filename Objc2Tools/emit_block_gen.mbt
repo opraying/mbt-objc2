@@ -34,7 +34,7 @@
 priv struct GenLane {
   c_ty : String
   sig : String
-  sig_size : Int
+  sig_size : Int32
   ffi : Array[(String, String, (String) -> String)]
   lane_ty : String
   from_ffi : (Array[String]) -> String
@@ -82,13 +82,13 @@ fn gen_block_key(ret_lane : String, key : String) -> String {
 }
 
 ///|
-fn gen_round4(n : Int) -> Int {
+fn gen_round4(n : Int32) -> Int32 {
   (n + 3) / 4 * 4
 }
 
 ///|
 /// Byte size of a by-value struct encode (`{CGRect=…}` → 32).
-fn gen_struct_size(encode : String) -> Int? {
+fn gen_struct_size(encode : String) -> Int32? {
   match @Objc2Encode.Encoding::parse(struct_layout_encode(encode_key(encode))) {
     Err(_) => None
     Ok(enc) =>
@@ -114,7 +114,7 @@ fn gen_lane_c_ty(mbt : String) -> String {
 fn gen_scalar_lane(
   c_ty : String,
   sig : String,
-  size : Int,
+  size : Int32,
   ffi_c : String,
   ffi_mbt : String,
 ) -> GenLane {
@@ -122,7 +122,13 @@ fn gen_scalar_lane(
     c_ty,
     sig,
     sig_size: size,
-    ffi: [(ffi_c, ffi_mbt, fn(a) { if ffi_c == c_ty { a } else { "(\{ffi_c})\{a}" } })],
+    ffi: [
+      (
+        ffi_c,
+        ffi_mbt,
+        fn(a) { if ffi_c == c_ty { a } else { "(\{ffi_c})\{a}" } },
+      ),
+    ],
     lane_ty: ffi_mbt,
     from_ffi: fn(v) { v[0] },
     hop: "",
@@ -213,7 +219,7 @@ fn gen_lane(slot : String, ty : TypeIr, config : TranslationConfig) -> GenLane? 
           Some(n) => n
         }
         let ffi : Array[(String, String, (String) -> String)] = sp.fields.map(fn(
-          f
+          f,
         ) {
           let lc = gen_lane_c_ty(f.mbt_ty)
           (lc, f.mbt_ty, fn(a) { "(\{lc})\{a}.\{f.access}" })
@@ -236,7 +242,11 @@ fn gen_lane(slot : String, ty : TypeIr, config : TranslationConfig) -> GenLane? 
               c_ty: "void *",
               // One key per lane type: `ptr` / `cf` cover several pointee
               // encodes, so their signature slot is the generic `^v`.
-              sig: if slot.has_prefix("o") { encode_key(ty.encode) } else { "^v" },
+              sig: if slot.has_prefix("o") {
+                encode_key(ty.encode)
+              } else {
+                "^v"
+              },
               sig_size: 8,
               ffi: [("void *", t, fn(a) { a })],
               lane_ty: t,
@@ -283,11 +293,11 @@ fn block_ptr_lane_ty(ty : TypeIr) -> String? {
   let bare : TypeIr = {
     ..ty,
     spelling: ty.spelling
-      .replace_all(old="_Nullable", new="")
-      .replace_all(old="_Nonnull", new="")
-      .replace_all(old="_Null_unspecified", new="")
-      .trim()
-      .to_owned(),
+    .replace_all(old="_Nullable", new="")
+    .replace_all(old="_Nonnull", new="")
+    .replace_all(old="_Null_unspecified", new="")
+    .trim()
+    .to_owned(),
   }
   if is_cf_family_ptr(bare) {
     Some("@Objc2Runtime.CFType")
@@ -311,7 +321,7 @@ fn block_ptr_slot(ty : TypeIr) -> BlockSlot? {
             None => "o\{t}"
           }
       }
-      Some({ slot, pub_ty: t, conv: fn(v) { v } })
+      Some({ slot, pub_ty: t, conv: fn(v) { v }, })
     }
   }
 }
@@ -331,7 +341,11 @@ fn block_struct_slot(ty : TypeIr, config : TranslationConfig) -> BlockSlot? {
       for c in sp.type_name {
         id.write_char(if is_ident_cont(c) { c } else { '_' })
       }
-      Some({ slot: "s\{id.to_string()}", pub_ty: split_value_ty(sp), conv: fn(v) { v } })
+      Some({
+        slot: "s\{id.to_string()}",
+        pub_ty: split_value_ty(sp),
+        conv: fn(v) { v },
+      })
     }
     _ => None
   }
@@ -374,7 +388,8 @@ fn gen_ret(lane : String, ty : TypeIr, config : TranslationConfig) -> GenRet? {
         c_ret: "(signed char)(objc2_r != 0)",
         split: None,
       })
-    "i64" => Some(gen_scalar_ret("int64_t", "q", "int64_t", "Int64", "Int64", same))
+    "i64" =>
+      Some(gen_scalar_ret("int64_t", "q", "int64_t", "Int64", "Int64", same))
     "u64" =>
       Some(
         gen_scalar_ret("uint64_t", "Q", "int64_t", "Int64", "UInt64", fn(e) {
@@ -382,9 +397,12 @@ fn gen_ret(lane : String, ty : TypeIr, config : TranslationConfig) -> GenRet? {
         }),
       )
     "i32" => Some(gen_scalar_ret("int32_t", "i", "int32_t", "Int", "Int", same))
-    "u32" => Some(gen_scalar_ret("uint32_t", "I", "uint32_t", "UInt", "UInt", same))
-    "f64" => Some(gen_scalar_ret("double", "d", "double", "Double", "Double", same))
-    "f32" => Some(gen_scalar_ret("float", "f", "double", "Double", "Double", same))
+    "u32" =>
+      Some(gen_scalar_ret("uint32_t", "I", "uint32_t", "UInt", "UInt", same))
+    "f64" =>
+      Some(gen_scalar_ret("double", "d", "double", "Double", "Double", same))
+    "f32" =>
+      Some(gen_scalar_ret("float", "f", "double", "Double", "Double", same))
     "ptr" =>
       Some(
         gen_scalar_ret(
@@ -416,7 +434,11 @@ fn gen_ret(lane : String, ty : TypeIr, config : TranslationConfig) -> GenRet? {
             Some(
               gen_scalar_ret(
                 "void *",
-                if lane.has_prefix("o") { encode_key(ty.encode) } else { "^v" },
+                if lane.has_prefix("o") {
+                  encode_key(ty.encode)
+                } else {
+                  "^v"
+                },
                 "void *",
                 t,
                 t,
@@ -469,7 +491,9 @@ fn gen_struct_ret_c(sp : SplitStruct) -> String {
       "objc2_lane_i64(\{k})"
     }
     let v = if f.mbt_ty == "Bool" { "(\{rd} != 0)" } else { rd }
-    buf.write_string("    objc2_sr.\{f.name} = (\{field_member_c_ty(f)})\{v};\n")
+    buf.write_string(
+      "    objc2_sr.\{f.name} = (\{field_member_c_ty(f)})\{v};\n",
+    )
   }
   buf.to_string()
 }
@@ -490,7 +514,11 @@ fn gen_scalar_ret(
     ffi_mbt,
     lane_ty,
     to_ffi,
-    c_ret: if c_ty == ffi_c { "objc2_r" } else { "(\{c_ty})objc2_r" },
+    c_ret: if c_ty == ffi_c {
+      "objc2_r"
+    } else {
+      "(\{c_ty})objc2_r"
+    },
     split: None,
   }
 }
@@ -517,7 +545,8 @@ fn gen_block_shape(
   if main && (ret_lane != "v" || stop) {
     return None
   }
-  let (ret_ty, arg_tys) = match (block_ret_ty(encode), parse_block_sig(encode)) {
+  let (ret_ty, arg_tys) = match
+    (block_ret_ty(encode), parse_block_sig(encode)) {
     (Some(r), Some((_, a))) => (r, a)
     _ => return None
   }
@@ -549,17 +578,31 @@ fn gen_block_shape(
     }
   }
   let k = gen_block_key(ret_lane, key)
-  Some({ key: if main { "main_\{k}" } else { k }, ret, args, stop, typedefs, main })
+  Some({
+    key: if main {
+      "main_\{k}"
+    } else {
+      k
+    },
+    ret,
+    args,
+    stop,
+    typedefs,
+    main,
+  })
 }
 
 ///|
 /// C string literal of a signature with `\u{1}` as `OBJC2_GEN_SIG_B`.
 fn gen_sig_literal(sig : String) -> String {
-  let parts = sig.split("\u{1}").map(fn(p) { c_string_literal(p.to_owned()) }).collect()
-  parts.join(" OBJC2_GEN_SIG_B ").replace_all(old="\"\" ", new="").replace_all(
-    old=" \"\"",
-    new="",
-  )
+  let parts = sig
+    .split("\u{1}")
+    .map(fn(p) { c_string_literal(p.to_owned()) })
+    .collect()
+  parts
+  .join(" OBJC2_GEN_SIG_B ")
+  .replace_all(old="\"\" ", new="")
+  .replace_all(old=" \"\"", new="")
 }
 
 ///|
@@ -632,7 +675,13 @@ fn gen_block_c(sh : GenShape, sym : String) -> String {
   let raises = gen_shape_raises(sh)
   for i, a in sh.args {
     if a.ffi.is_empty() {
-      params.push(if a.sig == "^@" { "void **objc2_err" } else { "signed char *objc2_stop" })
+      params.push(
+        if a.sig == "^@" {
+          "void **objc2_err"
+        } else {
+          "signed char *objc2_stop"
+        },
+      )
       continue
     }
     params.push("\{a.c_ty} a\{i}")
@@ -650,13 +699,13 @@ fn gen_block_c(sh : GenShape, sym : String) -> String {
   // `BOOL (^)(…, BOOL *stop)`: bit 0 is the result, bit 1 asks to stop.
   let stop_ref = sh.stop && sh.ret.c_ty != "void"
   let buf = StringBuilder()
-  buf.write_string(
-    "static \{sh.ret.c_ty} \{fname}(\{params.join(", ")}) {\n",
-  )
+  buf.write_string("static \{sh.ret.c_ty} \{fname}(\{params.join(", ")}) {\n")
   buf.write_string(
     "  int32_t objc2_gil_acq_ __attribute__((cleanup(objc2_gil_exit_ptr), unused)) = objc2_gil_enter();\n",
   )
-  buf.write_string("  struct objc2_gen_block *b = (struct objc2_gen_block *)objc2_blk;\n")
+  buf.write_string(
+    "  struct objc2_gen_block *b = (struct objc2_gen_block *)objc2_blk;\n",
+  )
   // Acquire load: the shared dispose helper clears `closure` atomically,
   // possibly on another thread (see `objc2_block_dispose_helper`).
   buf.write_string(
@@ -703,7 +752,9 @@ fn gen_block_c(sh : GenShape, sym : String) -> String {
       "  if ((objc2_r & 2) != 0 && objc2_stop != 0) {\n    *objc2_stop = 1;\n  }\n  return (signed char)((objc2_r & 1) != 0);\n",
     )
   } else if sh.stop {
-    buf.write_string("  if (objc2_r != 0 && objc2_stop != 0) {\n    *objc2_stop = 1;\n  }\n")
+    buf.write_string(
+      "  if (objc2_r != 0 && objc2_stop != 0) {\n    *objc2_stop = 1;\n  }\n",
+    )
   } else if sh.ret.c_ty != "void" {
     buf.write_string("  return \{sh.ret.c_ret};\n")
   }
@@ -748,7 +799,9 @@ fn gen_block_main_c(sh : GenShape, sym : String) -> String {
         drops.write_string("  objc2_hop_cf_release(k->\{v});\n")
       }
       "cstr" => {
-        packs.write_string("  k->\{v} = (const char *)objc2_hop_strdup(\{v});\n")
+        packs.write_string(
+          "  k->\{v} = (const char *)objc2_hop_strdup(\{v});\n",
+        )
         drops.write_string("  objc2_hop_free((void *)k->\{v});\n")
       }
       _ => packs.write_string("  k->\{v} = \{v};\n")
@@ -761,7 +814,9 @@ fn gen_block_main_c(sh : GenShape, sym : String) -> String {
   buf.write_string("struct \{sym}_pkt {\n\{members.to_string()}};\n\n")
   buf.write_string("static void \{sym}_run(void *objc2_blk, void *objc2_p) {\n")
   buf.write_string("  struct \{sym}_pkt *k = (struct \{sym}_pkt *)objc2_p;\n")
-  buf.write_string("  if (objc2_blk != 0) {\n    \{sym}_call(\{from_pkt.join(", ")});\n  }\n")
+  buf.write_string(
+    "  if (objc2_blk != 0) {\n    \{sym}_call(\{from_pkt.join(", ")});\n  }\n",
+  )
   buf.write_string(drops.to_string())
   buf.write_string("  objc2_hop_free(k);\n}\n\n")
   buf.write_string("static void \{sym}_invoke(\{params.join(", ")}) {\n")
@@ -830,7 +885,9 @@ fn gen_block_mbt(sh : GenShape, sym : String) -> String {
   let buf = StringBuilder()
   buf.write_string("#borrow(closure)\n")
   buf.write_string("extern \"C\" fn \{name}_ffi(\n")
-  buf.write_string("  invoke : FuncRef[(\{fr_params.join(", ")}) -> \{ffi_ret}],\n")
+  buf.write_string(
+    "  invoke : FuncRef[(\{fr_params.join(", ")}) -> \{ffi_ret}],\n",
+  )
   buf.write_string("  closure : \{closure_ty},\n")
   buf.write_string(") -> @Objc2Runtime.NullableObject = \"\{sym}\"\n\n")
   buf.write_string(
@@ -857,7 +914,11 @@ fn gen_shape_raises(sh : GenShape) -> Bool {
 ///|
 /// Return lane of a shape, from its key (`<ret>_of_<args>`).
 fn gen_ret_lane_of(sh : GenShape) -> String {
-  let k = if sh.key.has_prefix("main_") { sh.key[5:].to_owned() } else { sh.key }
+  let k = if sh.key.has_prefix("main_") {
+    sh.key[5:].to_owned()
+  } else {
+    sh.key
+  }
   match k.find("_of_") {
     Some(p) => k[:p].to_owned()
     None => k
@@ -886,7 +947,10 @@ fn gen_block_pkg_prefix(stub_filename : String) -> String {
 ///|
 /// Every generated-builder shape of the Block parameters in `ir`, in
 /// first-seen order, deduplicated by key.
-fn gen_block_shapes(ir : HeaderIr, config : TranslationConfig) -> Array[GenShape] {
+fn gen_block_shapes(
+  ir : HeaderIr,
+  config : TranslationConfig,
+) -> Array[GenShape] {
   let seen : Map[String, Bool] = Map([])
   let out : Array[GenShape] = []
   let visit = fn(ty : TypeIr, completion : Bool) {
@@ -976,6 +1040,7 @@ fn note_block_builders(
     }
   }
 }
+
 ///|
 /// Named opaques among a Block parameter's argument types
 /// (`void (^)(CMSampleBufferRef)`): the closure names them, so the opaque

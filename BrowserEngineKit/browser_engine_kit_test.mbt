@@ -42,7 +42,9 @@ fn bek_present() -> Bool {
 
 ///|
 test "BrowserEngineKit class presence" {
-  guard platform_has(["BEWebAppManifest","BEProcessCapability"]) else { return }
+  guard platform_has(["BEWebAppManifest", "BEProcessCapability"]) else {
+    return
+  }
   // Present on both macOS 26 and iOS 26.
   assert_true(@BrowserEngineKit.BEWebAppManifest::static_class() is Some(_))
   assert_true(@BrowserEngineKit.BEProcessCapability::static_class() is Some(_))
@@ -56,8 +58,8 @@ test "BrowserEngineKit class presence" {
 test "BETextSuggestion input text" {
   guard bek_present() else { return }
   let s = @BrowserEngineKit.BETextSuggestion::alloc().init_with_input_text(
-      @Foundation.NSString::of("hello"),
-    )
+    @Foundation.NSString::of("hello"),
+  )
   assert_eq(s.input_text(), "hello")
 }
 
@@ -88,18 +90,20 @@ test "BEWebAppManifest JSON data and URL round-trip" {
 test "BETextDocumentContext autocorrected ranges" {
   guard bek_present() else { return }
   let ctx = @BrowserEngineKit.BETextDocumentContext::alloc().init_with_selected_text(
-      Some(@Foundation.NSString::of("sel")),
-      context_before=Some(@Foundation.NSString::of("before ")),
-      context_after=Some(@Foundation.NSString::of(" after")),
-      marked_text=None,
-      selected_range_in_marked_text=@Foundation.NSRange::new(0UL, 0UL),
-    )
+    Some(@Foundation.NSString::of("sel")),
+    context_before=Some(@Foundation.NSString::of("before ")),
+    context_after=Some(@Foundation.NSString::of(" after")),
+    marked_text=None,
+    selected_range_in_marked_text=@Foundation.NSRange::new(0UL, 0UL),
+  )
   ctx.add_text_rect(
     @CoreFoundation.CGRect::new(0.0, 0.0, 10.0, 12.0),
     for_character_range=@Foundation.NSRange::new(0UL, 3UL),
   )
   ctx.set_autocorrected_ranges(
-    @Foundation.NSArrayOf::from_array([@Foundation.NSValue::value_with_range(@Foundation.NSRange::new(0UL, 3UL))]),
+    @Foundation.NSArrayOf::from_array([
+      @Foundation.NSValue::value_with_range(@Foundation.NSRange::new(0UL, 3UL)),
+    ]),
   )
   assert_eq(ctx.autocorrected_ranges().count(), 1UL)
 }
@@ -109,8 +113,14 @@ test "BEProcessCapability factories and enum constants" {
   assert_eq(@BrowserEngineKit.BEGestureTypeOneFingerTap, 1L)
   assert_eq(@BrowserEngineKit.BEGestureTypeForceTouch, 15L)
   assert_eq(@BrowserEngineKit.BESelectionTouchPhaseEndedNotMoving, 5L)
-  assert_eq(@BrowserEngineKit.BESelectionFlags::phrase_boundary_changed().bits(), 4L)
-  assert_eq(@BrowserEngineKit.BEAccessibilityContainerType::alert().bits(), 1024L)
+  assert_eq(
+    @BrowserEngineKit.BESelectionFlags::phrase_boundary_changed().bits(),
+    4L,
+  )
+  assert_eq(
+    @BrowserEngineKit.BEAccessibilityContainerType::alert().bits(),
+    1024L,
+  )
   guard platform_has(["BEProcessCapability"]) else { return }
   let bg = @BrowserEngineKit.BEProcessCapability::background()
   let fg = @BrowserEngineKit.BEProcessCapability::foreground()

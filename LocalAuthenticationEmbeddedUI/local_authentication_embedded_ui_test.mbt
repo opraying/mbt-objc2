@@ -27,7 +27,9 @@ fn macos_only() -> Bool {
 
 ///|
 fn same(a : @Objc2Runtime.Object, b : @Objc2Runtime.Object) -> Bool {
-  @Foundation.NSObject::from_object(a).is_equal(@Foundation.NSObject::from_object(b))
+  @Foundation.NSObject::from_object(a).is_equal(
+    @Foundation.NSObject::from_object(b),
+  )
 }
 
 ///|

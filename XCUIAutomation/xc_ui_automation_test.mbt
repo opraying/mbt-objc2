@@ -37,10 +37,22 @@ test "keyboard key and attribute name constants" {
   assert_eq(str(@XCUIAutomation.xcui_keyboard_key_escape(), "escape"), "\u{1b}")
   // NSF1FunctionKey and the private command-key code point.
   assert_eq(str(@XCUIAutomation.xcui_keyboard_key_f1(), "f1"), "\u{f704}")
-  assert_eq(str(@XCUIAutomation.xcui_keyboard_key_command(), "command"), "\u{f884}")
-  assert_eq(str(@XCUIAutomation.xcui_element_attribute_name_identifier(), "id"), "identifier")
-  assert_eq(str(@XCUIAutomation.xcui_element_attribute_name_label(), "label"), "label")
-  assert_eq(str(@XCUIAutomation.xcui_element_attribute_name_frame(), "frame"), "frame")
+  assert_eq(
+    str(@XCUIAutomation.xcui_keyboard_key_command(), "command"),
+    "\u{f884}",
+  )
+  assert_eq(
+    str(@XCUIAutomation.xcui_element_attribute_name_identifier(), "id"),
+    "identifier",
+  )
+  assert_eq(
+    str(@XCUIAutomation.xcui_element_attribute_name_label(), "label"),
+    "label",
+  )
+  assert_eq(
+    str(@XCUIAutomation.xcui_element_attribute_name_frame(), "frame"),
+    "frame",
+  )
   assert_eq(@XCUIAutomation.xcui_gesture_velocity_default(), -10.0)
 }
 
@@ -50,9 +62,15 @@ test "XCUIAutomation enum values" {
   assert_eq(@XCUIAutomation.XCUIElementTypeStaticText, 48UL)
   assert_eq(@XCUIAutomation.XCUIApplicationStateRunningForeground, 4UL)
   assert_eq(@XCUIAutomation.XCUIKeyModifierFlags::command().bits(), 16L)
-  assert_eq(@XCUIAutomation.XCUIKeyModifierFlags::alternate(), @XCUIAutomation.XCUIKeyModifierFlags::option())
+  assert_eq(
+    @XCUIAutomation.XCUIKeyModifierFlags::alternate(),
+    @XCUIAutomation.XCUIKeyModifierFlags::option(),
+  )
   assert_eq(@XCUIAutomation.XCUIAccessibilityAuditType::all().bits(), -1L)
-  assert_eq(@XCUIAutomation.XCUIAccessibilityAuditType::parent_child().bits(), (1L << 33))
+  assert_eq(
+    @XCUIAutomation.XCUIAccessibilityAuditType::parent_child().bits(),
+    1L << 33,
+  )
   assert_eq(@XCUIAutomation.XCUIProtectedResourceAppleEvents, 1073741830L)
   assert_eq(@XCUIAutomation.XCUIDeviceButtonCamera, 5L)
 }

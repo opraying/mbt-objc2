@@ -24,8 +24,8 @@ test "BGAppRefreshTaskRequest identifier and earliest begin date" {
   assert_eq(base.identifier(), "com.objc2.refresh")
   assert_true(base.earliest_begin_date() is None)
   let when = @Foundation.NSDate::date_with_time_interval_since_reference_date(
-      800000000.0,
-    )
+    800000000.0,
+  )
   base.set_earliest_begin_date(Some(when))
   let back = need(base.earliest_begin_date(), "earliestBeginDate")
   assert_eq(back.time_interval_since_reference_date(), 800000000.0)
@@ -46,10 +46,7 @@ test "BGProcessingTaskRequest network and power flags" {
   req.set_requires_external_power(false)
   assert_true(req.requires_network_connectivity())
   assert_false(req.requires_external_power())
-  assert_eq(
-    req.as_bgtaskrequest().identifier(),
-    "com.objc2.process",
-  )
+  assert_eq(req.as_bgtaskrequest().identifier(), "com.objc2.process")
 }
 
 ///|
@@ -61,10 +58,10 @@ test "BGContinuedProcessingTaskRequest title, strategy, resources" {
   }
   let alloc = @BackgroundTasks.BGContinuedProcessingTaskRequest::alloc()
   let req = alloc.init_with_identifier(
-      @Foundation.NSString::of("com.objc2.continued"),
-      title=@Foundation.NSString::of("Exporting"),
-      subtitle=@Foundation.NSString::of("0 of 10"),
-    )
+    @Foundation.NSString::of("com.objc2.continued"),
+    title=@Foundation.NSString::of("Exporting"),
+    subtitle=@Foundation.NSString::of("0 of 10"),
+  )
   assert_eq(req.title(), "Exporting")
   assert_eq(req.subtitle(), "0 of 10")
   req.set_subtitle("5 of 10")
@@ -93,7 +90,10 @@ test "BGTaskScheduler constants and error domain" {
     @BackgroundTasks.BGContinuedProcessingTaskRequestSubmissionStrategyFail,
     0L,
   )
-  assert_eq(@BackgroundTasks.BGContinuedProcessingTaskRequestResources::gpu().bits(), 1L)
+  assert_eq(
+    @BackgroundTasks.BGContinuedProcessingTaskRequestResources::gpu().bits(),
+    1L,
+  )
   let domain = need(
     @BackgroundTasks.bg_task_scheduler_error_domain(),
     "BGTaskSchedulerErrorDomain",

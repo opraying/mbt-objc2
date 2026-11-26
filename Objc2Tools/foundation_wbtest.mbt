@@ -10,8 +10,7 @@ fn foundation_cfg() -> TranslationConfig {
 
 ///|
 fn foundation_out() -> Emitted {
-  emit_with_config(foundation_ir(), "foundation.generated.c", foundation_cfg())
-    .unwrap()
+  emit_with_config(foundation_ir(), "foundation.generated.c", foundation_cfg()).unwrap()
 }
 
 ///|
@@ -22,7 +21,10 @@ test "Foundation sdk-stubs parse NSObject/NSString/NSData/NSArray" {
   inspect(ir.class("NSString").unwrap().methods.length(), content="14")
   inspect(ir.class("NSData").unwrap().methods.length(), content="3")
   inspect(ir.class("NSArray").unwrap().methods.length(), content="8")
-  inspect(ir.class("NSMutableArray").unwrap().super_name.unwrap(), content="NSArray")
+  inspect(
+    ir.class("NSMutableArray").unwrap().super_name.unwrap(),
+    content="NSArray",
+  )
   inspect(ir.class("NSDictionary").unwrap().methods.length(), content="4")
   inspect(ir.class("NSNumber").unwrap().super_name.unwrap(), content="NSValue")
   inspect(ir.class("NSNumber").unwrap().methods.length(), content="6")
@@ -30,9 +32,18 @@ test "Foundation sdk-stubs parse NSObject/NSString/NSData/NSArray" {
   inspect(ir.class("NSError").unwrap().methods.length(), content="4")
   inspect(ir.class("NSURL").unwrap().methods.length(), content="3")
   inspect(ir.class("NSDate").unwrap().methods.length(), content="2")
-  inspect(ir.class("NSMutableDictionary").unwrap().super_name.unwrap(), content="NSDictionary")
-  inspect(ir.class("NSMutableString").unwrap().super_name.unwrap(), content="NSString")
-  inspect(ir.class("NSMutableData").unwrap().super_name.unwrap(), content="NSData")
+  inspect(
+    ir.class("NSMutableDictionary").unwrap().super_name.unwrap(),
+    content="NSDictionary",
+  )
+  inspect(
+    ir.class("NSMutableString").unwrap().super_name.unwrap(),
+    content="NSString",
+  )
+  inspect(
+    ir.class("NSMutableData").unwrap().super_name.unwrap(),
+    content="NSData",
+  )
 }
 
 ///|
@@ -52,7 +63,10 @@ test "Foundation skiplist default emits stub selectors" {
   inspect(out.mbt.contains("msg_send_void_id"), content="true")
   inspect(out.mbt.contains("msg_send_id_id"), content="true")
   inspect(out.mbt.contains("msg_send_id_i64_class"), content="true")
-  inspect(out.c.contains("objc2_NSError_errorWithDomain_code_userInfo_"), content="false")
+  inspect(
+    out.c.contains("objc2_NSError_errorWithDomain_code_userInfo_"),
+    content="false",
+  )
   inspect(out.mbt.contains("msg_send_id_id_i64_id_class"), content="true")
   inspect(out.mbt.contains("msg_send_id_id_class"), content="true")
   inspect(out.mbt.contains("msg_send_id("), content="true")
@@ -121,8 +135,7 @@ test "Foundation generated C/.mbt/native-stub goldens" {
   match sdk_root() {
     None => inspect(true, content="true")
     Some(_) => {
-      let golden_mbt = read_utf8_file("Foundation/foundation.generated.mbt")
-        .unwrap()
+      let golden_mbt = read_utf8_file("Foundation/foundation.generated.mbt").unwrap()
       inspect(golden_mbt.contains("pub struct NSString"), content="true")
       inspect(golden_mbt.contains("fn NSString::length"), content="true")
       inspect(golden_mbt.contains("pub struct NSError"), content="true")
@@ -133,5 +146,8 @@ test "Foundation generated C/.mbt/native-stub goldens" {
 ///|
 test "foundation translation-config.toml lives next to moon.pkg" {
   inspect(foundation_cfg().unit.get("framework").unwrap(), content="Foundation")
-  inspect(foundation_cfg().unit.get("crate").unwrap(), content="objc2-foundation")
+  inspect(
+    foundation_cfg().unit.get("crate").unwrap(),
+    content="objc2-foundation",
+  )
 }

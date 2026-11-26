@@ -1,20 +1,12 @@
 ///|
 test "ir_cache_path is stable for same inputs" {
   let a = ir_cache_path(
-    "Foundation/Foundation.h",
-    "#import <Foundation/Foundation.h>\n",
-    "/SDKs/MacOSX27.2.sdk",
-    "arm64-apple-macos11.0",
-    false,
-    "-DFOO=1",
+    "Foundation/Foundation.h", "#import <Foundation/Foundation.h>\n", "/SDKs/MacOSX27.2.sdk",
+    "arm64-apple-macos11.0", false, "-DFOO=1",
   )
   let b = ir_cache_path(
-    "Foundation/Foundation.h",
-    "#import <Foundation/Foundation.h>\n",
-    "/SDKs/MacOSX27.2.sdk",
-    "arm64-apple-macos11.0",
-    false,
-    "-DFOO=1",
+    "Foundation/Foundation.h", "#import <Foundation/Foundation.h>\n", "/SDKs/MacOSX27.2.sdk",
+    "arm64-apple-macos11.0", false, "-DFOO=1",
   )
   inspect(a == b, content="true")
   inspect(a.has_prefix("_cache/clang-ir/vhir27/"), content="true")

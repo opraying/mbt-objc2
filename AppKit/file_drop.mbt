@@ -65,8 +65,7 @@ fn install_file_drop_view(
   }
   let decl = NSView::subclass(
       "Obc2AppKitFileDropView_\{@Objc2Runtime.image_id()}",
-    )
-    .conform("NSDraggingDestination")
+    ).conform("NSDraggingDestination")
     |> NSDraggingDestination::on_wants_periodic_dragging_updates(fn(_me) {
       false
     })
@@ -186,15 +185,15 @@ pub fn NSView::on_file_drop(
 /// callbacks (`on_entered`, `on_updated`, `on_exited`, `on_perform`, `on_ended`).
 pub fn NSView::on_file_drop_events(
   self : NSView,
-  on_entered? : (Array[String], @CoreFoundation.CGPoint) -> Bool = fn(_p, _pt) {
+  on_entered~ : (Array[String], @CoreFoundation.CGPoint) -> Bool = fn(_p, _pt) {
     true
   },
-  on_updated? : (Array[String], @CoreFoundation.CGPoint) -> Bool = fn(_p, _pt) {
+  on_updated~ : (Array[String], @CoreFoundation.CGPoint) -> Bool = fn(_p, _pt) {
     true
   },
-  on_exited? : () -> Unit = fn() { () },
+  on_exited~ : () -> Unit = fn() { () },
   on_perform~ : (Array[String], @CoreFoundation.CGPoint) -> Bool,
-  on_ended? : () -> Unit = fn() { () },
+  on_ended~ : () -> Unit = fn() { () },
 ) -> @Objc2Runtime.Subscription {
   install_file_drop_view(
     self, on_entered, on_updated, on_exited, on_perform, on_ended,
@@ -299,12 +298,11 @@ pub fn NSView::begin_file_drag(
   }
   let decl = @Objc2Runtime.ClassDecl::new(
       "Obc2AppKitFileDragSource_\{@Objc2Runtime.image_id()}",
-    )
-    .conform("NSDraggingSource")
+    ).conform("NSDraggingSource")
     |> NSDraggingSource::on_source_operation_mask_for_dragging_context(fn(
       _me,
       _session,
-      _ctx
+      _ctx,
     ) {
       NSDragOperation::copy()
     })

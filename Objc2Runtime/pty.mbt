@@ -18,13 +18,13 @@ pub(all) suberror PtyError {
 }
 
 ///|
-pub impl Show for PtyError with output(self, logger) {
+pub impl Show for PtyError with fn output(self, logger) {
   let PtyError(errno~, message~) = self
   logger.write_string("PtyError(errno=\{errno}, message=\{message})")
 }
 
 ///|
-pub extend PtyError with Show::{ output, to_string }
+pub extend PtyError with Show::{output, to_string}
 
 ///|
 extern "C" fn objc2_pty_last_errno_ffi() -> Int32 = "objc2_pty_last_errno"
@@ -93,7 +93,7 @@ pub fn PtyMaster::open() -> PtyMaster raise PtyError {
     raise last_pty_error()
   }
   let name = pty_utf8_to_string(objc2_pty_pts_name_ffi(fd))
-  { fd_val: fd, pts: name }
+  { fd_val: fd, pts: name, }
 }
 
 ///|
@@ -113,7 +113,7 @@ pub fn PtyMaster::pts_name(self : PtyMaster) -> String {
 pub fn PtyMaster::read(
   self : PtyMaster,
   buf : FixedArray[Byte],
-) -> Int raise PtyError {
+) -> Int32 raise PtyError {
   if self.fd_val < 0 {
     raise PtyError(errno=9, message="Bad file descriptor")
   }
@@ -129,7 +129,7 @@ pub fn PtyMaster::read(
 pub fn PtyMaster::write(
   self : PtyMaster,
   data : BytesView,
-) -> Int raise PtyError {
+) -> Int32 raise PtyError {
   if self.fd_val < 0 {
     raise PtyError(errno=9, message="Bad file descriptor")
   }
@@ -151,8 +151,8 @@ pub fn PtyMaster::write(
 /// Set the terminal window size (`TIOCSWINSZ`) on the PTY master.
 pub fn PtyMaster::set_winsize(
   self : PtyMaster,
-  cols~ : Int,
-  rows~ : Int,
+  cols~ : Int32,
+  rows~ : Int32,
 ) -> Unit raise PtyError {
   if self.fd_val < 0 {
     raise PtyError(errno=9, message="Bad file descriptor")

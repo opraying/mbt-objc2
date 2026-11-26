@@ -8,8 +8,9 @@ test "Generic collections NSArrayOf, NSMutableArrayOf, NSDictionaryOf, NSMutable
   let s2 = @Foundation.NSString::of("beta")
   let s3 = @Foundation.NSString::of("gamma")
   let arr : @Foundation.NSArrayOf[@Foundation.NSString] = @Foundation.NSArrayOf::from_array([
-    s1, s2, s3,
-  ])
+      s1, s2, s3,
+    ],
+  )
   assert_eq(arr.len(), 3)
   assert_true(!arr.is_empty())
   assert_eq(need(arr[0], "arr[0]").to_string(), "alpha")
@@ -20,8 +21,9 @@ test "Generic collections NSArrayOf, NSMutableArrayOf, NSDictionaryOf, NSMutable
   assert_true(arr.contains(s2))
 
   let mut_arr : @Foundation.NSMutableArrayOf[@Foundation.NSString] = @Foundation.NSMutableArrayOf::from_array([
-    s1, s2,
-  ])
+      s1, s2,
+    ],
+  )
   mut_arr.push(s3)
   mut_arr[1] = @Foundation.NSString::of("BETA")
   assert_eq(need(mut_arr[1], "mut_arr[1]").to_string(), "BETA")
@@ -55,8 +57,9 @@ test "Generic collections NSArrayOf, NSMutableArrayOf, NSDictionaryOf, NSMutable
 
   // 3. NSSetOf[NSString] & NSMutableSetOf[NSString]
   let set : @Foundation.NSSetOf[@Foundation.NSString] = @Foundation.NSSetOf::from_array([
-    s1, s2, s1,
-  ])
+      s1, s2, s1,
+    ],
+  )
   assert_eq(set.len(), 2)
   assert_true(set.contains(s1))
   assert_true(set.contains(s2))
@@ -85,8 +88,10 @@ test "NSDictionaryOf iter2/keys_iter/values_iter, NSOrderedSet::iter, NSEnumerat
   let k2 = @Foundation.NSString::of("beta")
   let v1 = @Foundation.NSNumber::number_with_integer(100L)
   let v2 = @Foundation.NSNumber::number_with_integer(200L)
-  let dict : @Foundation.NSDictionaryOf[@Foundation.NSString, @Foundation.NSNumber] =
-    @Foundation.NSDictionaryOf::from_pairs([(k1, v1), (k2, v2)])
+  let dict : @Foundation.NSDictionaryOf[
+    @Foundation.NSString,
+    @Foundation.NSNumber,
+  ] = @Foundation.NSDictionaryOf::from_pairs([(k1, v1), (k2, v2)])
 
   // Typed iter2
   let mut sum = 0L
@@ -165,7 +170,10 @@ test "typed collections: lazy iter(), op_get, mutable iter / iter2" {
   // NSMutableDictionaryOf: contains_key / iter2 / keys_iter / values_iter
   let one = @Foundation.NSNumber::number_with_integer(1L)
   let two = @Foundation.NSNumber::number_with_integer(2L)
-  let md : @Foundation.NSMutableDictionaryOf[@Foundation.NSString, @Foundation.NSNumber] = @Foundation.NSMutableDictionaryOf::new()
+  let md : @Foundation.NSMutableDictionaryOf[
+    @Foundation.NSString,
+    @Foundation.NSNumber,
+  ] = @Foundation.NSMutableDictionaryOf::new()
   md[a] = one
   md[b] = two
   assert_true(md.contains_key(a))
@@ -177,7 +185,10 @@ test "typed collections: lazy iter(), op_get, mutable iter / iter2" {
   }
   assert_eq(total, 3L)
   assert_eq(md.keys_iter().count(), 2)
-  assert_eq(md.values_iter().fold(init=0L, fn(acc, v) { acc + v.integer_value() }), 3L)
+  assert_eq(
+    md.values_iter().fold(init=0L, fn(acc, v) { acc + v.integer_value() }),
+    3L,
+  )
   // keys() is a snapshot: removing while looping over it is fine.
   for k in md.keys() {
     md.remove(k)
@@ -208,13 +219,21 @@ test "Foundation ArrayView constructors, mutable subscript/push, NSSet/NSIndexSe
   let pair_src = [(s0, s1), (s2, s3)]
   let d = @Foundation.NSDictionary::of_pairs(pair_src[1:2])
   assert_eq(d.len(), 1L)
-  assert_eq(d.get_str("two").map(fn(v : @Foundation.NSString) { v.to_string() }), Some("three"))
+  assert_eq(
+    d.get_str("two").map(fn(v : @Foundation.NSString) { v.to_string() }),
+    Some("three"),
+  )
 
   let mdict = @Foundation.NSMutableDictionary::dictionary()
   mdict[s0.as_nsobject()] = s1
   mdict.put_str("k", s2)
   assert_eq(mdict[s0.as_nsobject()].map(fn(o) { o.to_string() }), Some("one"))
-  assert_eq(mdict[@Foundation.NSString::of("k").as_nsobject()].map(fn(o) { o.to_string() }), Some("two"))
+  assert_eq(
+    mdict[@Foundation.NSString::of("k").as_nsobject()].map(fn(o) {
+      o.to_string()
+    }),
+    Some("two"),
+  )
 
   let set_items = [s0.as_nsobject(), s1.as_nsobject(), s2.as_nsobject()]
   let nsset = @Foundation.NSSet::from_objects(set_items[1:3])

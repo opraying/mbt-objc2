@@ -39,10 +39,7 @@ test "PtyMaster: open, pts_name, set_winsize, read/write across PTY pair, idempo
   let rbuf = FixedArray::make(64, b'\x00')
   let rn = master.read(rbuf)
   assert_eq(rn, 10)
-  assert_eq(
-    Bytes::makei(rn, fn(i) { rbuf[i] }),
-    b"ping-pty\r\n",
-  )
+  assert_eq(Bytes::makei(rn, fn(i) { rbuf[i] }), b"ping-pty\r\n")
 
   // Write from master -> read on slave (master echo/input).
   let mw = master.write(b"abhello\rxy"[2:8])
@@ -55,7 +52,7 @@ test "PtyMaster: open, pts_name, set_winsize, read/write across PTY pair, idempo
   master.close()
   assert_eq(master.fd(), -1)
   master.close()
-  let post_res : Result[Int, PtyError] = try Ok(master.write(b"x"[:])) catch {
+  let post_res : Result[Int32, PtyError] = Ok(master.write(b"x"[:])) catch {
     e => Err(e)
   }
   assert_true(post_res is Err(_))
@@ -67,7 +64,9 @@ test "runtime_utf8_to_string and pty_utf8_to_string decode non-ASCII and invalid
   assert_eq(runtime_utf8_to_string(b"NSObject"), "NSObject")
   // 2-byte, 3-byte CJK, and 4-byte emoji UTF-8 sequences
   assert_eq(
-    runtime_utf8_to_string(b"caf\xc3\xa9-\xe4\xb8\xad\xe6\x96\x87-\xf0\x9f\x98\x80"),
+    runtime_utf8_to_string(
+      b"caf\xc3\xa9-\xe4\xb8\xad\xe6\x96\x87-\xf0\x9f\x98\x80",
+    ),
     "caf\u{e9}-\u{4e2d}\u{6587}-\u{1F600}",
   )
   // Lossy replacement on invalid UTF-8

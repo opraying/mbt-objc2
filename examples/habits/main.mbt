@@ -17,7 +17,7 @@ fn habit_window() -> Unit {
 
 ///|
 /// §3.2 Fetch / HTTP GET (bytes).
-async fn fetch(url : String) -> Bytes raise {
+async fn fetch(url : String) -> Bytes {
   let session = @Foundation.NSURLSession::shared_session()
   let (data, _) = session.data_from_url_async(
     @Foundation.NSURL::parse(url).unwrap(),
@@ -38,7 +38,10 @@ fn habit_timeout(url : String) -> Unit {
 
 ///|
 /// §3.4 Handle a button click.
-fn habit_button(label : @AppKit.NSTextField, count : Ref[Int]) -> @Objc2Runtime.Subscription {
+fn habit_button(
+  label : @AppKit.NSTextField,
+  count : Ref[Int32],
+) -> @Objc2Runtime.Subscription {
   let button = @AppKit.NSButton::button_with_title("Increment")
   button.on_click(fn(_btn) {
     count.val += 1
@@ -73,7 +76,10 @@ fn main {
   ignore(habit_delegate)
   let s = @Foundation.NSString::of("habits")
   let obj = s.as_nsobject()
-  assert_eq(@Foundation.NSString::cast(obj).map(fn(x) { x.to_string() }), Some("habits"))
+  assert_eq(
+    @Foundation.NSString::cast(obj).map(fn(x) { x.to_string() }),
+    Some("habits"),
+  )
   println("habits: ok")
 }
 

@@ -10,7 +10,9 @@
 /// is a count), a by-value count next to them, `char` / `UInt8` pointees.
 fn inout_ref_kind(ty : TypeIr) -> (String, String)? {
   let e = ty.encode
-  if e.length() != 2 || !e.has_prefix("^") || ty.spelling.contains("const") ||
+  if e.length() != 2 ||
+    !e.has_prefix("^") ||
+    ty.spelling.contains("const") ||
     ty.spelling.contains("[") {
     return None
   }
@@ -25,15 +27,24 @@ fn inout_ref_kind(ty : TypeIr) -> (String, String)? {
     "f" => Some(("f32", "Double"))
     "B" => Some(("bool", "Bool"))
     // `Boolean *` (re-encoded `^C`); other `^C` are byte buffers.
-    "C" => if ty.spelling.contains("Boolean") { Some(("bool", "Bool")) } else { None }
+    "C" =>
+      if ty.spelling.contains("Boolean") {
+        Some(("bool", "Bool"))
+      } else {
+        None
+      }
     _ => None
   }
 }
 
 ///|
 fn is_count_word(lower : String) -> Bool {
-  lower.contains("count") || lower.contains("num") || lower.contains("size") ||
-  lower.contains("len") || lower.contains("capacity") || lower == "n"
+  lower.contains("count") ||
+  lower.contains("num") ||
+  lower.contains("size") ||
+  lower.contains("len") ||
+  lower.contains("capacity") ||
+  lower == "n"
 }
 
 ///|
@@ -45,7 +56,9 @@ fn is_count_name(lower : String) -> Bool {
       return true
     }
   }
-  lower.contains("num") && !lower.contains("array") && !lower.contains("ptr") &&
+  lower.contains("num") &&
+  !lower.contains("array") &&
+  !lower.contains("ptr") &&
   !lower.contains("enum")
 }
 
@@ -58,7 +71,7 @@ fn is_by_value_int(a : ArgIr) -> Bool {
 }
 
 ///|
-fn looks_like_array_ptr(args : Array[ArgIr], i : Int) -> Bool {
+fn looks_like_array_ptr(args : Array[ArgIr], i : Int32) -> Bool {
   let lower = args[i].name.to_lower()
   // `ioDataSize`, `ioNumPackets`, `outByteCount`: one count.
   // `UniChar *`: a UTF-16 buffer.
@@ -69,18 +82,22 @@ fn looks_like_array_ptr(args : Array[ArgIr], i : Int) -> Bool {
   if is_count_name(lower) {
     return false
   }
-  for w in [
-    "buf", "data", "bytes", "array", "list", "values", "samples", "points", "table",
-    "elements", "items", "vector", "matrix", "component", "pixel", "glyph", "rect",
-    "color", "string", "chars", "characters", "advances", "positions", "offsets",
-    "indices", "ranges", "lengths", "ptr", "str",
-  ] {
+  for
+    w in [
+      "buf", "data", "bytes", "array", "list", "values", "samples", "points", "table",
+      "elements", "items", "vector", "matrix", "component", "pixel", "glyph", "rect",
+      "color", "string", "chars", "characters", "advances", "positions", "offsets",
+      "indices", "ranges", "lengths", "ptr", "str",
+    ] {
     if lower.contains(w) {
       return true
     }
   }
-  if lower.length() > 2 && lower.has_suffix("s") &&
-    !lower.has_suffix("ss") && !lower.has_suffix("us") && !lower.has_suffix("is") &&
+  if lower.length() > 2 &&
+    lower.has_suffix("s") &&
+    !lower.has_suffix("ss") &&
+    !lower.has_suffix("us") &&
+    !lower.has_suffix("is") &&
     !lower.has_suffix("status") {
     return true
   }
@@ -91,7 +108,9 @@ fn looks_like_array_ptr(args : Array[ArgIr], i : Int) -> Bool {
     }
   }
   for j in [i - 1, i + 1] {
-    if j >= 0 && j < args.length() && is_by_value_int(args[j]) &&
+    if j >= 0 &&
+      j < args.length() &&
+      is_by_value_int(args[j]) &&
       is_count_word(args[j].name.to_lower()) {
       return true
     }
@@ -106,7 +125,7 @@ fn looks_like_array_ptr(args : Array[ArgIr], i : Int) -> Bool {
 /// `Ref[T]?`; ObjC methods have no `NULL` form and always get storage.
 fn inout_ref_param(
   args : Array[ArgIr],
-  i : Int,
+  i : Int32,
   name : String,
   c_fn : Bool,
 ) -> (String, String, String)? {
@@ -123,7 +142,11 @@ fn inout_ref_param(
         Some(r) => return Some(r)
         None => ()
       }
-      let (pt, kk) = if opt { ("Ref[\{t}]?", "opt_\{k}") } else { ("Ref[\{t}]", k) }
+      let (pt, kk) = if opt {
+        ("Ref[\{t}]?", "opt_\{k}")
+      } else {
+        ("Ref[\{t}]", k)
+      }
       let buf = "objc2_\{name}_buf"
       let pre = "  let \{buf} = @Objc2Runtime.ref_\{kk}_buf(\{name})\n  defer @Objc2Runtime.ref_\{kk}_back(\{buf}, \{name})\n"
       Some(("\{name} : \{pt}", buf, pre))

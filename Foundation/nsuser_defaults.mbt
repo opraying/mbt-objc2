@@ -11,7 +11,10 @@ pub fn NSUserDefaults::standard() -> NSUserDefaults {
 
 ///|
 /// Return the string associated with `key`, or `None` if absent or non-string.
-pub fn NSUserDefaults::get_string(self : NSUserDefaults, key : String) -> String? {
+pub fn NSUserDefaults::get_string(
+  self : NSUserDefaults,
+  key : String,
+) -> String? {
   self.string_for_key(key)
 }
 
@@ -52,10 +55,7 @@ pub fn NSUserDefaults::string_value_for_key(
 
 ///|
 /// Remove any value stored for `key` (`-[NSUserDefaults removeObjectForKey:]`).
-pub fn NSUserDefaults::remove_key(
-  self : NSUserDefaults,
-  key~ : String,
-) -> Unit {
+pub fn NSUserDefaults::remove_key(self : NSUserDefaults, key~ : String) -> Unit {
   self.remove_object_for_key(key)
 }
 

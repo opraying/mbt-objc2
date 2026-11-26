@@ -64,6 +64,7 @@ test "CAAnimation preferredFrameRateRange round-trip" {
   assert_true(anim.preferred_frame_rate_range().1 == 60.0)
   assert_true(anim.preferred_frame_rate_range().2 == 30.0)
 }
+
 ///|
 fn ns(s : String) -> @Foundation.NSString {
   @Foundation.NSString::of(s)
@@ -135,11 +136,17 @@ test "CALayer scalar properties incl. float opacity" {
   assert_eq(layer.position().y, -3.0)
   // Default anchor 0.5,0.5 -> frame origin = position - size/2.
   assert_eq(layer.anchor_point(), @CoreFoundation.CGPoint::new(0.5, 0.5))
-  assert_eq(layer.frame(), @CoreFoundation.CGRect::new(-39.5, -28.0, 100.0, 50.0))
+  assert_eq(
+    layer.frame(),
+    @CoreFoundation.CGRect::new(-39.5, -28.0, 100.0, 50.0),
+  )
   layer.set_anchor_point(@CoreFoundation.CGPoint::new(0.0, 1.0))
   assert_eq(layer.anchor_point().x, 0.0)
   assert_eq(layer.anchor_point().y, 1.0)
-  assert_eq(layer.frame(), @CoreFoundation.CGRect::new(10.5, -53.0, 100.0, 50.0))
+  assert_eq(
+    layer.frame(),
+    @CoreFoundation.CGRect::new(10.5, -53.0, 100.0, 50.0),
+  )
   layer.set_z_position(4.0)
   assert_eq(layer.z_position(), 4.0)
   layer.set_corner_radius(6.0)
@@ -290,10 +297,13 @@ test "CATransaction begin / disable actions / duration / commit" {
   assert_eq(@QuartzCore.CATransaction::animation_duration(), 0.75)
   let key = need(@QuartzCore.k_ca_transaction_animation_duration(), "key")
   let v = need(@QuartzCore.CATransaction::value_for_key(key), "value")
-  assert_eq(@Foundation.NSNumber::from_object(v.as_object()).double_value(), 0.75)
+  assert_eq(
+    @Foundation.NSNumber::from_object(v.as_object()).double_value(),
+    0.75,
+  )
   let f = @QuartzCore.CAMediaTimingFunction::function_with_name(
-      need(@QuartzCore.k_ca_media_timing_function_linear(), "linear"),
-    )
+    need(@QuartzCore.k_ca_media_timing_function_linear(), "linear"),
+  )
   @QuartzCore.CATransaction::set_animation_timing_function(Some(f))
   assert_true(
     need(@QuartzCore.CATransaction::animation_timing_function(), "fn") == f,
@@ -309,17 +319,27 @@ test "CATransaction begin / disable actions / duration / commit" {
 
 ///|
 test "CABasicAnimation key path, values, duration, add / remove" {
-  let anim = @QuartzCore.CABasicAnimation::animation_with_key_path(Some(ns("opacity")))
+  let anim = @QuartzCore.CABasicAnimation::animation_with_key_path(
+    Some(ns("opacity")),
+  )
   assert_eq(
     need(anim.as_capropertyanimation().key_path(), "keyPath"),
     "opacity",
   )
   assert_true(anim.from_value() is None)
-  anim.set_from_value(Some(@Foundation.NSNumber::number_with_double(0.0).as_nsobject()))
-  anim.set_to_value(Some(@Foundation.NSNumber::number_with_double(1.0).as_nsobject()))
-  let to = @Foundation.NSNumber::from_object(need(anim.to_value(), "toValue").as_object())
+  anim.set_from_value(
+    Some(@Foundation.NSNumber::number_with_double(0.0).as_nsobject()),
+  )
+  anim.set_to_value(
+    Some(@Foundation.NSNumber::number_with_double(1.0).as_nsobject()),
+  )
+  let to = @Foundation.NSNumber::from_object(
+    need(anim.to_value(), "toValue").as_object(),
+  )
   assert_eq(to.double_value(), 1.0)
-  let from = @Foundation.NSNumber::from_object(need(anim.from_value(), "fromValue").as_object())
+  let from = @Foundation.NSNumber::from_object(
+    need(anim.from_value(), "fromValue").as_object(),
+  )
   assert_eq(from.double_value(), 0.0)
   let timing = @QuartzCore.CAMediaTiming::from_object(anim.as_object())
   assert_eq(timing.duration(), 0.0)
@@ -338,18 +358,25 @@ test "CABasicAnimation key path, values, duration, add / remove" {
   let keys = need(layer.animation_keys(), "animationKeys")
   assert_eq(keys.count(), 1UL)
   assert_true(
-    @Foundation.NSString::from_object(need(keys.first_object(), "key").as_object()).is_equal_to_string(
-      ns("fade"),
-    ),
+    @Foundation.NSString::from_object(
+      need(keys.first_object(), "key").as_object(),
+    ).is_equal_to_string(ns("fade")),
   )
   // addAnimation:forKey: copies; the stored one keeps our settings.
   let stored = need(layer.animation_for_key(ns("fade")), "animationForKey")
   assert_false(stored == base)
-  assert_eq(@QuartzCore.CAMediaTiming::from_object(stored.as_object()).duration(), 2.0)
-  assert_false(stored.is_removed_on_completion())
-  let stored_basic = @QuartzCore.CABasicAnimation::from_object(stored.as_object())
   assert_eq(
-    @Foundation.NSNumber::from_object(need(stored_basic.to_value(), "to").as_object()).double_value(),
+    @QuartzCore.CAMediaTiming::from_object(stored.as_object()).duration(),
+    2.0,
+  )
+  assert_false(stored.is_removed_on_completion())
+  let stored_basic = @QuartzCore.CABasicAnimation::from_object(
+    stored.as_object(),
+  )
+  assert_eq(
+    @Foundation.NSNumber::from_object(
+      need(stored_basic.to_value(), "to").as_object(),
+    ).double_value(),
     1.0,
   )
   assert_true(layer.animation_for_key(ns("missing")) is None)
@@ -373,23 +400,25 @@ fn control_point(f : @QuartzCore.CAMediaTimingFunction, i : UInt64) -> Bytes {
 ///|
 test "CAMediaTimingFunction name and control points" {
   let ease_in = @QuartzCore.CAMediaTimingFunction::function_with_name(
-      need(@QuartzCore.k_ca_media_timing_function_ease_in(), "easeIn"),
-    )
+    need(@QuartzCore.k_ca_media_timing_function_ease_in(), "easeIn"),
+  )
   // easeIn is cubic-bezier(0.42, 0, 1, 1); points 0 and 3 are fixed.
   assert_eq(control_point(ease_in, 0UL), b"\x00\x00\x00\x00\x00\x00\x00\x00")
   assert_eq(control_point(ease_in, 2UL), b"\x00\x00\x80\x3F\x00\x00\x80\x3F")
   assert_eq(control_point(ease_in, 3UL), b"\x00\x00\x80\x3F\x00\x00\x80\x3F")
   // 0.42f = 0x3ED70A3D.
   assert_eq(control_point(ease_in, 1UL), b"\x3D\x0A\xD7\x3E\x00\x00\x00\x00")
-  let custom = @QuartzCore.CAMediaTimingFunction::function_with_control_points(0.42, 0.0, 1.0, 1.0)
+  let custom = @QuartzCore.CAMediaTimingFunction::function_with_control_points(
+    0.42, 0.0, 1.0, 1.0,
+  )
   assert_eq(control_point(custom, 1UL), control_point(ease_in, 1UL))
   let linear = @QuartzCore.CAMediaTimingFunction::function_with_name(
-      need(@QuartzCore.k_ca_media_timing_function_linear(), "linear"),
-    )
+    need(@QuartzCore.k_ca_media_timing_function_linear(), "linear"),
+  )
   assert_eq(control_point(linear, 1UL), b"\x00\x00\x00\x00\x00\x00\x00\x00")
   let inited = @QuartzCore.CAMediaTimingFunction::alloc().init_with_control_points(
-      0.25, 0.5, 0.75, 1.0,
-    )
+    0.25, 0.5, 0.75, 1.0,
+  )
   // 0.25f = 0x3E800000, 0.5f = 0x3F000000.
   assert_eq(control_point(inited, 1UL), b"\x00\x00\x80\x3E\x00\x00\x00\x3F")
   let anim = @QuartzCore.CAAnimation::new()

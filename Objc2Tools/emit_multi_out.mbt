@@ -36,7 +36,8 @@ fn multi_out_primary_ty(f : FnIr) -> String? {
   if is_out_slot_return(f.return_ty.encode) ||
     is_wide_int_encode(f.return_ty.encode) ||
     !is_primary_result_return(f.return_ty) ||
-    f.name.contains("Create") || f.name.contains("Copy") {
+    f.name.contains("Create") ||
+    f.name.contains("Copy") {
     return None
   }
   match fn_mbt_return_type(f.return_ty) {
@@ -48,7 +49,7 @@ fn multi_out_primary_ty(f : FnIr) -> String? {
 ///|
 /// First TLS lane free after the pointer outs of a multi-out C function
 /// (struct / scalar outs next to them start here); 0 otherwise.
-fn multi_out_lane_end(f : FnIr, outs : Array[ArgIr]) -> Int {
+fn multi_out_lane_end(f : FnIr, outs : Array[ArgIr]) -> Int32 {
   if outs.length() < 2 {
     0
   } else if multi_out_primary_ty(f) is Some(_) {
@@ -77,7 +78,7 @@ fn emit_c_multi_out(
   ins : Array[ArgIr],
   params : String,
   config : TranslationConfig,
-  sp_lanes? : String = "",
+  sp_lanes~ : String = "",
 ) -> String {
   let slots = out_slot_names(f)
   let call = "\{f.name}(\{join_comma(apple_call_args_keeping_outs(f, config, true))})"
@@ -93,7 +94,9 @@ fn emit_c_multi_out(
     buf.write_string("  void *objc2_ret = (void *)\{call};\n")
     buf.write_string(sp_lanes)
     for k, s in slots {
-      buf.write_string("  objc2_set_lane_i64(\{k + 1}, (int64_t)(intptr_t)\{s});\n")
+      buf.write_string(
+        "  objc2_set_lane_i64(\{k + 1}, (int64_t)(intptr_t)\{s});\n",
+      )
     }
     buf.write_string("  return objc2_ret;\n}\n")
     return buf.to_string()
@@ -200,13 +203,21 @@ fn emit_mbt_multi_out(
   buf.write_string(pre)
   buf.write_string("  let r0 = \{first_fn}(\{join_comma(arg_names)})\n")
   let parts = [
-    if adopt[0] { "@Objc2Runtime.CFRetained::adopt(r0)" } else { "r0" },
+    if adopt[0] {
+      "@Objc2Runtime.CFRetained::adopt(r0)"
+    } else {
+      "r0"
+    },
   ]
   k = 1
   while k < tys.length() {
     let expr = "\{lane_fns[k - 1]}(\{k})"
     parts.push(
-      if adopt[k] { "@Objc2Runtime.CFRetained::adopt(\{expr})" } else { expr },
+      if adopt[k] {
+        "@Objc2Runtime.CFRetained::adopt(\{expr})"
+      } else {
+        expr
+      },
     )
     k = k + 1
   }

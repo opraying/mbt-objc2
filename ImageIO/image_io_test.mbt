@@ -30,11 +30,7 @@ test "CGImageSource 1x1 PNG" {
   let src = need(@ImageIO.cg_image_source_from_data(data.raw()), "source")
   assert_eq(@ImageIO.cg_image_source_get_count(src.raw()), 1UL)
   let img = need(
-    @ImageIO.cg_image_source_create_image_at_index(
-      src.raw(),
-      0UL,
-      None,
-    ),
+    @ImageIO.cg_image_source_create_image_at_index(src.raw(), 0UL, None),
     "image",
   )
   assert_eq(@CoreGraphics.cg_image_get_width(Some(img.raw())), 1UL)
@@ -45,10 +41,7 @@ test "in-memory PNG decode properties and CGImageDestination PNG/TIFF round-trip
   // 1. Decode 1x1 PNG via CFRetained[CGImageSource]
   let cf_data = need(@CoreFoundation.cf_data_from_bytes(png_1x1()), "cf_data")
   let src = need(
-    @ImageIO.cg_image_source_create_with_data(
-      cf_data.raw(),
-      None,
-    ),
+    @ImageIO.cg_image_source_create_with_data(cf_data.raw(), None),
     "CGImageSource",
   )
   assert_eq(@ImageIO.cg_image_source_get_count(src.raw()), 1UL)
@@ -77,8 +70,18 @@ test "in-memory PNG decode properties and CGImageDestination PNG/TIFF round-trip
     @CoreFoundation.cf_dictionary_get(props.raw(), height_key),
     "pixelHeight value",
   )
-  assert_eq(@CoreFoundation.cf_number_get_i64(@CoreFoundation.CFNumber::from_cftype(w_cf)), 1L)
-  assert_eq(@CoreFoundation.cf_number_get_i64(@CoreFoundation.CFNumber::from_cftype(h_cf)), 1L)
+  assert_eq(
+    @CoreFoundation.cf_number_get_i64(
+      @CoreFoundation.CFNumber::from_cftype(w_cf),
+    ),
+    1L,
+  )
+  assert_eq(
+    @CoreFoundation.cf_number_get_i64(
+      @CoreFoundation.CFNumber::from_cftype(h_cf),
+    ),
+    1L,
+  )
 
   let (dim_w, dim_h) = need(
     @ImageIO.cg_image_source_pixel_dimensions_at(src.raw(), 0UL),
@@ -108,11 +111,7 @@ test "in-memory PNG decode properties and CGImageDestination PNG/TIFF round-trip
     ),
     "CGImageDestination",
   )
-  @ImageIO.cg_image_destination_add_image(
-    dest.raw(),
-    img.raw(),
-    None,
-  )
+  @ImageIO.cg_image_destination_add_image(dest.raw(), img.raw(), None)
   assert_true(@ImageIO.cg_image_destination_finalize(dest.raw()))
 
   let encoded_png = @CoreFoundation.cf_data_to_bytes(out_png_data.raw())

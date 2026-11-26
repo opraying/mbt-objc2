@@ -29,9 +29,9 @@ test "number: roundtrip" {
     2147483647L, 9223372036854775807L,
   ]
   for v in signed {
-    let v8 = (v.to_int() << 24) >> 24
+    let v8 = v.to_int() << 24 >> 24
     assert_eq(@Foundation.NSNumber::new_i8(v8).as_i8(), v8)
-    let v16 = (v.to_int() << 16) >> 16
+    let v16 = v.to_int() << 16 >> 16
     assert_eq(@Foundation.NSNumber::new_i16(v16).as_i16(), v16)
     let v32 = v.to_int()
     assert_eq(@Foundation.NSNumber::new_i32(v32).as_i32(), v32)
@@ -57,7 +57,17 @@ test "number: roundtrip" {
   for f in [0.0, -1.0, 1.0, 0.5, inf, -inf] {
     assert_true(@Foundation.NSNumber::new_f32(f).as_f32() == f)
   }
-  for f in [0.0, -1.0, 1.0, inf, -inf, 1.7976931348623157e308, -1.7976931348623157e308, 2.2250738585072014e-308] {
+  for
+    f in [
+      0.0,
+      -1.0,
+      1.0,
+      inf,
+      -inf,
+      1.7976931348623157e308,
+      -1.7976931348623157e308,
+      2.2250738585072014e-308,
+    ] {
     assert_true(@Foundation.NSNumber::new_f64(f).as_f64() == f)
   }
   let nan = 0.0 / 0.0
@@ -70,10 +80,7 @@ test "number: roundtrip" {
 ///|
 test "number: cast_between_types" {
   assert_eq(@Foundation.NSNumber::new_bool(true).as_i8(), 1)
-  assert_eq(
-    @Foundation.NSNumber::new_i32(2147483647).as_u32(),
-    2147483647U,
-  )
+  assert_eq(@Foundation.NSNumber::new_i32(2147483647).as_u32(), 2147483647U)
   assert_eq(@Foundation.NSNumber::new_f32(1.0).as_u32(), 1U)
 }
 
@@ -114,10 +121,7 @@ test "number: float_int_equality" {
 test "number: display_debug" {
   assert_eq(@Foundation.NSNumber::new_u8(171).to_str(), "171")
   assert_eq(@Foundation.NSNumber::new_i8(-12).to_str(), "-12")
-  assert_eq(
-    @Foundation.NSNumber::new_u32(0xDEADBEEFU).to_str(),
-    "3735928559",
-  )
+  assert_eq(@Foundation.NSNumber::new_u32(0xDEADBEEFU).to_str(), "3735928559")
   assert_eq(@Foundation.NSNumber::new_f32(1.1).to_str(), "1.1")
   assert_eq(@Foundation.NSNumber::new_f32(1.0).to_str(), "1")
   assert_eq(@Foundation.NSNumber::new_bool(true).to_str(), "1")
@@ -130,10 +134,10 @@ test "number: display_debug" {
 test "decimal_number: zero" {
   let zero = @Foundation.NSDecimalNumber::zero()
   let obj = @Foundation.NSDecimalNumber::decimal_number_with_mantissa(
-      0UL,
-      exponent=0,
-      is_negative=false,
-    )
+    0UL,
+    exponent=0,
+    is_negative=false,
+  )
   assert_true(zero == obj)
   let one = @Foundation.NSDecimalNumber::one()
   assert_true(zero != one)

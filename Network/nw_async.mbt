@@ -8,8 +8,8 @@
 
 ///|
 extern "C" fn objc2_nw_listener_create_loopback(
-  port : Int,
-  is_udp : Int,
+  port : Int32,
+  is_udp : Int32,
 ) -> NullableObject = "objc2_nw_listener_create_loopback"
 
 ///|
@@ -22,7 +22,7 @@ extern "C" fn objc2_nw_listener_start_async(
 
 ///|
 #borrow(listener)
-extern "C" fn objc2_nw_listener_get_port_u16(listener : Object) -> Int = "objc2_nw_listener_get_port_u16"
+extern "C" fn objc2_nw_listener_get_port_u16(listener : Object) -> Int32 = "objc2_nw_listener_get_port_u16"
 
 ///|
 #borrow(listener)
@@ -32,8 +32,8 @@ extern "C" fn objc2_nw_listener_cancel_sync(listener : Object) -> Unit = "objc2_
 #borrow(host)
 extern "C" fn objc2_nw_connection_create_endpoint(
   host : Bytes,
-  port : Int,
-  is_udp : Int,
+  port : Int32,
+  is_udp : Int32,
 ) -> NullableObject = "objc2_nw_connection_create_endpoint"
 
 ///|
@@ -48,8 +48,8 @@ extern "C" fn objc2_nw_connection_start_async(
 extern "C" fn objc2_nw_connection_send_async(
   conn : Object,
   data : Bytes,
-  is_complete : Int,
-  is_datagram : Int,
+  is_complete : Int32,
+  is_datagram : Int32,
   done_box : @Objc2Runtime.AsyncBox,
 ) -> Unit = "objc2_nw_connection_send_async"
 
@@ -57,9 +57,9 @@ extern "C" fn objc2_nw_connection_send_async(
 #borrow(conn, recv_box)
 extern "C" fn objc2_nw_connection_receive_async(
   conn : Object,
-  min_len : Int,
-  max_len : Int,
-  message_mode : Int,
+  min_len : Int32,
+  max_len : Int32,
+  message_mode : Int32,
   recv_box : @Objc2Runtime.AsyncBox,
 ) -> Unit = "objc2_nw_connection_receive_async"
 
@@ -69,15 +69,11 @@ extern "C" fn objc2_nw_connection_cancel_sync(conn : Object) -> Unit = "objc2_nw
 
 ///|
 #borrow(box)
-extern "C" fn objc2_nw_async_box_get_i0(
-  box : @Objc2Runtime.AsyncBox,
-) -> Int64 = "objc2_async_box_get_i0"
+extern "C" fn objc2_nw_async_box_get_i0(box : @Objc2Runtime.AsyncBox) -> Int64 = "objc2_async_box_get_i0"
 
 ///|
 #borrow(box)
-extern "C" fn objc2_nw_async_box_get_i1(
-  box : @Objc2Runtime.AsyncBox,
-) -> Int64 = "objc2_async_box_get_i1"
+extern "C" fn objc2_nw_async_box_get_i1(box : @Objc2Runtime.AsyncBox) -> Int64 = "objc2_async_box_get_i1"
 
 ///|
 #borrow(obj)
@@ -108,7 +104,7 @@ pub struct NWAsyncListener {
   priv accept_stream : @Objc2Runtime.AsyncStream
   priv is_datagram : Bool
   priv mut started : Bool
-  priv mut start_result : Result[Int, Int]?
+  priv mut start_result : Result[Int32, Int32]?
   priv mut cancelled : Bool
 }
 
@@ -116,7 +112,7 @@ pub struct NWAsyncListener {
 /// Create a plain TCP listener bound strictly to `127.0.0.1` (`lo0`).
 /// Passing `port = 0` (the default) lets the kernel assign an ephemeral port
 /// once `start_async()` reaches `nw_listener_state_ready`.
-pub fn NWAsyncListener::tcp_loopback(port? : Int = 0) -> NWAsyncListener? {
+pub fn NWAsyncListener::tcp_loopback(port~ : Int32 = 0) -> NWAsyncListener? {
   match @Objc2Runtime.adopt_object(objc2_nw_listener_create_loopback(port, 0)) {
     Some(raw) =>
       Some({
@@ -133,7 +129,7 @@ pub fn NWAsyncListener::tcp_loopback(port? : Int = 0) -> NWAsyncListener? {
 
 ///|
 /// Create a plain UDP listener bound strictly to `127.0.0.1` (`lo0`).
-pub fn NWAsyncListener::udp_loopback(port? : Int = 0) -> NWAsyncListener? {
+pub fn NWAsyncListener::udp_loopback(port~ : Int32 = 0) -> NWAsyncListener? {
   match @Objc2Runtime.adopt_object(objc2_nw_listener_create_loopback(port, 1)) {
     Some(raw) =>
       Some({
@@ -152,7 +148,7 @@ pub fn NWAsyncListener::udp_loopback(port? : Int = 0) -> NWAsyncListener? {
 /// Create an `NWAsyncListener` from custom `nw_parameters_t`.
 pub fn NWAsyncListener::from_parameters(
   parameters : Object,
-  is_datagram? : Bool = false,
+  is_datagram~ : Bool = false,
 ) -> NWAsyncListener? {
   match nw_listener_create(parameters).map(fn(o) { o.as_object() }) {
     Some(raw) =>
@@ -176,14 +172,16 @@ pub fn NWAsyncListener::as_object(self : NWAsyncListener) -> Object {
 
 ///|
 /// Bound local port (`0` before `nw_listener_state_ready` when created with `port = 0`).
-pub fn NWAsyncListener::port(self : NWAsyncListener) -> Int {
+pub fn NWAsyncListener::port(self : NWAsyncListener) -> Int32 {
   objc2_nw_listener_get_port_u16(self.raw)
 }
 
 ///|
 /// Start the listener on a serial GCD queue and suspend until it reaches
 /// `nw_listener_state_ready`, returning `Ok(bound_port)` or `Err(error_code)`.
-pub async fn NWAsyncListener::start_async(self : NWAsyncListener) -> Result[Int, Int] {
+pub async fn NWAsyncListener::start_async(
+  self : NWAsyncListener,
+) -> Result[Int32, Int32] {
   if self.started {
     return match self.start_result {
       Some(Ok(_)) => Ok(self.port())
@@ -210,7 +208,9 @@ pub async fn NWAsyncListener::start_async(self : NWAsyncListener) -> Result[Int,
 ///|
 /// Suspend until an inbound `NWAsyncConnection` is accepted, returning `None` once
 /// the listener is cancelled or failed and all queued connections are drained.
-pub async fn NWAsyncListener::accept_async(self : NWAsyncListener) -> NWAsyncConnection? {
+pub async fn NWAsyncListener::accept_async(
+  self : NWAsyncListener,
+) -> NWAsyncConnection? {
   if !self.started {
     match self.start_async() {
       Ok(_) => ()
@@ -249,13 +249,16 @@ pub struct NWAsyncConnection {
   priv raw : Object
   priv is_datagram : Bool
   priv mut started : Bool
-  priv mut start_result : Result[Unit, Int]?
+  priv mut start_result : Result[Unit, Int32]?
   priv mut cancelled : Bool
 }
 
 ///|
 /// Create an outbound plain TCP `NWAsyncConnection` targeting `host:port`.
-pub fn NWAsyncConnection::connect_tcp(host : String, port : Int) -> NWAsyncConnection? {
+pub fn NWAsyncConnection::connect_tcp(
+  host : String,
+  port : Int32,
+) -> NWAsyncConnection? {
   let host_utf8 = nw_string_to_utf8(host)
   match
     @Objc2Runtime.adopt_object(
@@ -275,7 +278,10 @@ pub fn NWAsyncConnection::connect_tcp(host : String, port : Int) -> NWAsyncConne
 
 ///|
 /// Create an outbound plain UDP `NWAsyncConnection` targeting `host:port`.
-pub fn NWAsyncConnection::connect_udp(host : String, port : Int) -> NWAsyncConnection? {
+pub fn NWAsyncConnection::connect_udp(
+  host : String,
+  port : Int32,
+) -> NWAsyncConnection? {
   let host_utf8 = nw_string_to_utf8(host)
   match
     @Objc2Runtime.adopt_object(
@@ -298,7 +304,7 @@ pub fn NWAsyncConnection::connect_udp(host : String, port : Int) -> NWAsyncConne
 pub fn NWAsyncConnection::from_endpoint(
   endpoint : Object,
   parameters : Object,
-  is_datagram? : Bool = false,
+  is_datagram~ : Bool = false,
 ) -> NWAsyncConnection? {
   let raw = nw_connection_create(endpoint, parameters).as_object()
   Some({
@@ -319,7 +325,9 @@ pub fn NWAsyncConnection::as_object(self : NWAsyncConnection) -> Object {
 ///|
 /// Start the connection on a serial GCD queue and suspend until it reaches
 /// `nw_connection_state_ready`, returning `Ok(())` or `Err(error_code)`.
-pub async fn NWAsyncConnection::start_async(self : NWAsyncConnection) -> Result[Unit, Int] {
+pub async fn NWAsyncConnection::start_async(
+  self : NWAsyncConnection,
+) -> Result[Unit, Int32] {
   if self.started {
     return match self.start_result {
       Some(res) => res
@@ -349,8 +357,8 @@ pub async fn NWAsyncConnection::start_async(self : NWAsyncConnection) -> Result[
 pub async fn NWAsyncConnection::send_async(
   self : NWAsyncConnection,
   data : Bytes,
-  is_complete? : Bool = false,
-) -> Result[Unit, Int] {
+  is_complete~ : Bool = false,
+) -> Result[Unit, Int32] {
   if !self.started {
     match self.start_async() {
       Ok(_) => ()
@@ -362,8 +370,16 @@ pub async fn NWAsyncConnection::send_async(
   objc2_nw_connection_send_async(
     self.raw,
     data,
-    if is_complete { 1 } else { 0 },
-    if self.is_datagram { 1 } else { 0 },
+    if is_complete {
+      1
+    } else {
+      0
+    },
+    if self.is_datagram {
+      1
+    } else {
+      0
+    },
     done_box,
   )
   let code = done_box.wait_i64().to_int()
@@ -377,10 +393,10 @@ pub async fn NWAsyncConnection::send_async(
 ///|
 async fn NWAsyncConnection::receive_internal_async(
   self : NWAsyncConnection,
-  min_len : Int,
-  max_len : Int,
-  message_mode : Int,
-) -> Result[(Bytes, Bool), Int] {
+  min_len : Int32,
+  max_len : Int32,
+  message_mode : Int32,
+) -> Result[(Bytes, Bool), Int32] {
   if !self.started {
     match self.start_async() {
       Ok(_) => ()
@@ -415,9 +431,9 @@ async fn NWAsyncConnection::receive_internal_async(
 /// `Ok((bytes, is_complete))` (`(b"", true)` on clean EOF) or `Err(error_code)`.
 pub async fn NWAsyncConnection::receive_async(
   self : NWAsyncConnection,
-  min_len? : Int = 1,
-  max_len? : Int = 65536,
-) -> Result[(Bytes, Bool), Int] {
+  min_len~ : Int32 = 1,
+  max_len~ : Int32 = 65536,
+) -> Result[(Bytes, Bool), Int32] {
   self.receive_internal_async(min_len, max_len, 0)
 }
 
@@ -427,7 +443,7 @@ pub async fn NWAsyncConnection::receive_async(
 /// or `Err(error_code)`.
 pub async fn NWAsyncConnection::receive_message_async(
   self : NWAsyncConnection,
-) -> Result[(Bytes, Bool), Int] {
+) -> Result[(Bytes, Bool), Int32] {
   self.receive_internal_async(1, 65536, 1)
 }
 
@@ -442,17 +458,17 @@ pub fn NWAsyncConnection::cancel(self : NWAsyncConnection) -> Unit {
 /// Error raised by `NWConnectionStream` I/O operations on non-zero
 /// `Network.framework` error codes.
 pub(all) suberror NWAsyncError {
-  NWAsyncError(code~ : Int)
+  NWAsyncError(code~ : Int32)
 }
 
 ///|
-pub impl Show for NWAsyncError with output(self, logger) {
+pub impl Show for NWAsyncError with fn output(self, logger) {
   let NWAsyncError(code~) = self
   logger.write_string("NWAsyncError(code=\{code})")
 }
 
 ///|
-pub extend NWAsyncError with Show::{ output, to_string }
+pub extend NWAsyncError with Show::{output, to_string}
 
 ///|
 /// Buffered `@io.BinaryReader` / `@io.BinaryWriter` adapter over an

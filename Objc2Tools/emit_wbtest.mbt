@@ -92,7 +92,7 @@ test "emit void 0-arg keeps a space after void" {
     functions: [],
     constants: [],
     docs: Map([]),
-}
+  }
   let out = emit(ir, "x.c").unwrap()
   inspect(out.c.contains("objc2_V_noop"), content="false")
   inspect(out.mbt.contains("msg_send_void"), content="true")
@@ -102,11 +102,17 @@ test "emit void 0-arg keeps a space after void" {
 ///|
 test "camel_to_snake for CF symbols" {
   inspect(camel_to_snake("CFRetain"), content="cf_retain")
-  inspect(camel_to_snake("openURLsWithApplicationAtURL"), content="open_urls_with_application_at_url")
+  inspect(
+    camel_to_snake("openURLsWithApplicationAtURL"),
+    content="open_urls_with_application_at_url",
+  )
   inspect(camel_to_snake("sourceTrackIDs"), content="source_track_ids")
   inspect(camel_to_snake("CPUsage"), content="cp_usage")
   inspect(camel_to_snake("URLIsPlayingVideo"), content="url_is_playing_video")
-  inspect(camel_to_snake("kCFURLIsDirectoryKey"), content="k_cfurl_is_directory_key")
+  inspect(
+    camel_to_snake("kCFURLIsDirectoryKey"),
+    content="k_cfurl_is_directory_key",
+  )
   inspect(camel_to_snake("CFRelease"), content="cf_release")
   inspect(camel_to_snake("CFStringGetLength"), content="cf_string_get_length")
   inspect(
@@ -137,7 +143,11 @@ test "NSObject class-method cluster uses shared trampolines" {
           {
             class_method: true,
             selector: "code",
-            return_ty: { spelling: "NSInteger", encode: "q", nullability: None, },
+            return_ty: {
+              spelling: "NSInteger",
+              encode: "q",
+              nullability: None,
+            },
             args: [],
           },
           {
@@ -293,7 +303,7 @@ test "NSObject class-method cluster uses shared trampolines" {
     functions: [],
     constants: [],
     docs: Map([]),
-}
+  }
   let out = emit(ir, "x.c").unwrap()
   inspect(out.c.contains("objc2_Host_"), content="false")
   inspect(out.c.contains("objc_msgSend"), content="false")
@@ -339,7 +349,7 @@ test "emit int arguments use shared trampolines" {
     functions: [],
     constants: [],
     docs: Map([]),
-}
+  }
   let out = emit(ir, "x.c").unwrap()
   inspect(out.c.contains("objc2_HasArg_bar_"), content="false")
   inspect(out.mbt.contains("msg_send_i32_i32"), content="true")
@@ -377,7 +387,7 @@ test "emit skips bitfield structs instead of failing" {
     functions: [],
     constants: [],
     docs: Map([]),
-}
+  }
   let out = emit(ir, "x.c").unwrap()
   inspect(out.c.contains("/* skip HasBits decimal:"), content="true")
   inspect(out.c.contains("objc2_HasBits_tag"), content="false")
@@ -410,12 +420,17 @@ test "NSRange getter splits to location and length Int64" {
     functions: [],
     constants: [],
     docs: Map([]),
-}
+  }
   let out = emit(ir, "x.c").unwrap()
   inspect(out.c.contains("/* skip HasRange rangeValue:"), content="false")
   inspect(out.c.contains("objc2_HasRange_rangeValue_location"), content="false")
   inspect(out.mbt.contains("msg_send_q2_tuple"), content="true")
-  inspect(out.mbt.contains("fn HasRange::range_value(self : HasRange) -> @Foundation.NSRange"), content="true")
+  inspect(
+    out.mbt.contains(
+      "fn HasRange::range_value(self : HasRange) -> @Foundation.NSRange",
+    ),
+    content="true",
+  )
 }
 
 ///|
@@ -430,7 +445,11 @@ test "CFRange arg flattens to location and length on C functions" {
         args: [
           {
             name: "theArray",
-            ty: { spelling: "CFArrayRef", encode: "^{__CFArray=}", nullability: None, },
+            ty: {
+              spelling: "CFArrayRef",
+              encode: "^{__CFArray=}",
+              nullability: None,
+            },
           },
           {
             name: "range",
@@ -445,7 +464,7 @@ test "CFRange arg flattens to location and length on C functions" {
     ],
     constants: [],
     docs: Map([]),
-}
+  }
   let out = emit(ir, "x.c").unwrap()
   inspect(out.c.contains("/* skip CFArrayGetCountOfValue:"), content="false")
   inspect(out.c.contains("range_location"), content="true")
@@ -493,7 +512,7 @@ test "CFRange return splits to location and length on C functions" {
     ],
     constants: [],
     docs: Map([]),
-}
+  }
   let out = emit(ir, "x.c").unwrap()
   inspect(out.c.contains("/* skip CFStringFind:"), content="false")
   inspect(out.c.contains("objc2_struct_CFRange"), content="true")
@@ -523,11 +542,7 @@ test "last-arg NSError ** emits Result and stashes the slot" {
               },
               {
                 name: "error",
-                ty: {
-                  spelling: "NSError **",
-                  encode: "^@",
-                  nullability: None,
-                },
+                ty: { spelling: "NSError **", encode: "^@", nullability: None, },
               },
             ],
           },
@@ -542,11 +557,7 @@ test "last-arg NSError ** emits Result and stashes the slot" {
               },
               {
                 name: "error",
-                ty: {
-                  spelling: "NSError **",
-                  encode: "^@",
-                  nullability: None,
-                },
+                ty: { spelling: "NSError **", encode: "^@", nullability: None, },
               },
             ],
           },
@@ -556,7 +567,7 @@ test "last-arg NSError ** emits Result and stashes the slot" {
     functions: [],
     constants: [],
     docs: Map([]),
-}
+  }
   let out = emit(ir, "x.c").unwrap()
   inspect(out.c.contains("/* skip HasError saveToURL:error:"), content="false")
   inspect(
@@ -643,11 +654,7 @@ test "Block args share the id trampoline and leftover NSError keys emit Result" 
               },
               {
                 name: "error",
-                ty: {
-                  spelling: "NSError **",
-                  encode: "^@",
-                  nullability: None,
-                },
+                ty: { spelling: "NSError **", encode: "^@", nullability: None, },
               },
             ],
           },
@@ -657,7 +664,7 @@ test "Block args share the id trampoline and leftover NSError keys emit Result" 
     functions: [],
     constants: [],
     docs: Map([]),
-}
+  }
   let out = emit(ir, "x.c").unwrap()
   inspect(out.c.contains("/* skip HasBlock performBlock:"), content="false")
   inspect(
@@ -714,7 +721,7 @@ test "Block return with extra args is long-tail C via wrap_block_returned" {
     functions: [],
     constants: [],
     docs: Map([]),
-}
+  }
   let out = emit(ir, "x.c").unwrap()
   inspect(out.c.contains("/* skip HasBlockRet handlerForKey:"), content="false")
   inspect(out.c.contains("objc2_wrap_block_returned"), content="true")
@@ -742,11 +749,7 @@ test "struct-return method with id arg borrows the FFI param" {
             args: [
               {
                 name: "searchString",
-                ty: {
-                  spelling: "NSString *",
-                  encode: "@",
-                  nullability: None,
-                },
+                ty: { spelling: "NSString *", encode: "@", nullability: None, },
               },
             ],
           },
@@ -756,7 +759,7 @@ test "struct-return method with id arg borrows the FFI param" {
     functions: [],
     constants: [],
     docs: Map([]),
-}
+  }
   let out = emit(ir, "x.c").unwrap()
   inspect(out.c.contains("/* skip"), content="false")
   inspect(out.mbt.contains("#borrow(obj, search_string)"), content="true")
@@ -815,17 +818,14 @@ test "struct typedef is unique when methods and C functions share NSRange" {
     ],
     constants: [],
     docs: Map([]),
-}
+  }
   let out = emit(ir, "x.c").unwrap()
   inspect(out.c.contains("/* skip"), content="false")
   inspect(out.c.contains("objc2_struct__NSRange"), content="true")
   inspect(out.c.contains("objc2_NSUnionRange_location"), content="true")
   inspect(out.c.contains("objc2_HasRange_rangeValue_location"), content="false")
   inspect(out.mbt.contains("msg_send_q2_tuple"), content="true")
-  inspect(
-    out.c.split("} objc2_struct__NSRange;").count(),
-    content="2",
-  )
+  inspect(out.c.split("} objc2_struct__NSRange;").count(), content="2")
 }
 
 ///|
@@ -851,7 +851,7 @@ test "CF Boolean encode C emits Bool" {
     ],
     constants: [],
     docs: Map([]),
-}
+  }
   let out = emit(ir, "x.c").unwrap()
   inspect(out.c.contains("/* skip CFEqual:"), content="false")
   inspect(out.mbt.contains("-> Bool"), content="true")
@@ -943,14 +943,18 @@ test "C function id / dispatch_queue_t args unwrap, do not bind Apple symbols" {
         args: [
           {
             name: "handler",
-            ty: { spelling: "dispatch_block_t", encode: "@?", nullability: None, },
+            ty: {
+              spelling: "dispatch_block_t",
+              encode: "@?",
+              nullability: None,
+            },
           },
         ],
       },
     ],
     constants: [],
     docs: Map([]),
-}
+  }
   let out = emit(ir, "x.c").unwrap()
   inspect(out.c.contains("/* skip"), content="false")
   inspect(out.c.contains("= \"CFReadStreamSetDispatchQueue\""), content="false")
@@ -960,9 +964,18 @@ test "C function id / dispatch_queue_t args unwrap, do not bind Apple symbols" {
   inspect(out.c.contains("objc2_unwrap(endpoint)"), content="true")
   inspect(out.c.contains("objc2_unwrap(parameters)"), content="true")
   inspect(out.c.contains("objc2_unwrap(handler)"), content="true")
-  inspect(out.c.contains("objc2_wrap_returned(nw_connection_create"), content="true")
-  inspect(out.mbt.contains("= \"objc2_CFReadStreamSetDispatchQueue\""), content="true")
-  inspect(out.mbt.contains("= \"CFReadStreamSetDispatchQueue\""), content="false")
+  inspect(
+    out.c.contains("objc2_wrap_returned(nw_connection_create"),
+    content="true",
+  )
+  inspect(
+    out.mbt.contains("= \"objc2_CFReadStreamSetDispatchQueue\""),
+    content="true",
+  )
+  inspect(
+    out.mbt.contains("= \"CFReadStreamSetDispatchQueue\""),
+    content="false",
+  )
   inspect(out.mbt.contains("q : Object"), content="true")
   // nullable `dispatch_queue_t`: `Object?` publicly, NULL for None
   inspect(out.mbt.contains("q : Object?"), content="true")
@@ -1014,7 +1027,7 @@ test "emit Class and Sel without unwrap" {
     functions: [],
     constants: [],
     docs: Map([]),
-}
+  }
   let out = emit(ir, "x.c").unwrap()
   inspect(out.c.contains("objc2_unwrap(a_class)"), content="false")
   inspect(out.c.contains("objc2_unwrap(aSelector)"), content="false")
@@ -1023,7 +1036,10 @@ test "emit Class and Sel without unwrap" {
   inspect(out.mbt.contains("msg_send_bool_cls"), content="true")
   inspect(out.mbt.contains("msg_send_bool_sel"), content="true")
   inspect(out.mbt.contains("msg_send_class"), content="true")
-  inspect(out.mbt.contains("fn HasClass::class(self : HasClass) -> Class"), content="true")
+  inspect(
+    out.mbt.contains("fn HasClass::class(self : HasClass) -> Class"),
+    content="true",
+  )
 }
 
 ///|
@@ -1051,12 +1067,17 @@ test "double structs split from @encode, not CGSize by name" {
     functions: [],
     constants: [],
     docs: Map([]),
-}
+  }
   let out = emit(ir, "x.c").unwrap()
   inspect(out.c.contains("objc2_send_struct_CGPoint"), content="false")
   inspect(out.c.contains("objc2_Layer_position_f0"), content="false")
   inspect(out.mbt.contains("msg_send_d2_tuple"), content="true")
-  inspect(out.mbt.contains("fn Layer::position(self : Layer) -> @CoreFoundation.CGPoint"), content="true")
+  inspect(
+    out.mbt.contains(
+      "fn Layer::position(self : Layer) -> @CoreFoundation.CGPoint",
+    ),
+    content="true",
+  )
   inspect(out.c.contains("objc2_CGSize"), content="false")
 }
 
@@ -1188,7 +1209,7 @@ test "mixed struct args pack into send_of trampolines" {
     functions: [],
     constants: [],
     docs: Map([]),
-}
+  }
   let out = emit(ir, "x.c").unwrap()
   inspect(out.c.contains("objc2_Host_"), content="false")
   inspect(out.c.contains("objc_msgSend"), content="false")
@@ -1229,7 +1250,7 @@ test "anonymous double structs get a C-safe type name" {
     functions: [],
     constants: [],
     docs: Map([]),
-}
+  }
   let out = emit(ir, "x.c").unwrap()
   inspect(out.c.contains("objc2_struct_?"), content="false")
   inspect(out.c.contains("objc2_struct_anon6d"), content="false")
@@ -1249,7 +1270,11 @@ test "super chain walks past classes with no methods" {
           {
             class_method: false,
             selector: "hash",
-            return_ty: { spelling: "NSUInteger", encode: "Q", nullability: None, },
+            return_ty: {
+              spelling: "NSUInteger",
+              encode: "Q",
+              nullability: None,
+            },
             args: [],
           },
         ],
@@ -1268,7 +1293,11 @@ test "super chain walks past classes with no methods" {
           {
             class_method: false,
             selector: "integerValue",
-            return_ty: { spelling: "NSInteger", encode: "q", nullability: None, },
+            return_ty: {
+              spelling: "NSInteger",
+              encode: "q",
+              nullability: None,
+            },
             args: [],
           },
         ],
@@ -1277,7 +1306,7 @@ test "super chain walks past classes with no methods" {
     functions: [],
     constants: [],
     docs: Map([]),
-}
+  }
   let out = emit(ir, "x.c").unwrap()
   inspect(out.mbt.contains("pub struct NSNumber(Object)"), content="true")
 }
@@ -1323,11 +1352,19 @@ test "reserved MoonBit words as args get a trailing underscore" {
             args: [
               {
                 name: "value",
-                ty: { spelling: "const void *", encode: "r^v", nullability: None, },
+                ty: {
+                  spelling: "const void *",
+                  encode: "r^v",
+                  nullability: None,
+                },
               },
               {
                 name: "type",
-                ty: { spelling: "const char *", encode: "r*", nullability: None, },
+                ty: {
+                  spelling: "const char *",
+                  encode: "r*",
+                  nullability: None,
+                },
               },
               {
                 name: "final",
@@ -1361,7 +1398,7 @@ test "reserved MoonBit words as args get a trailing underscore" {
     functions: [],
     constants: [],
     docs: Map([]),
-}
+  }
   let mbt = emit(ir, "x.c").unwrap().mbt
   inspect(mbt.contains("type : Bytes"), content="false")
   inspect(mbt.contains("type_ : Bytes"), content="true")
@@ -1409,7 +1446,7 @@ test "uppercase header arg names become snake_case MoonBit idents" {
     functions: [],
     constants: [],
     docs: Map([]),
-}
+  }
   let out = emit(ir, "x.c").unwrap()
   inspect(out.mbt.contains("url_string :"), content="true")
   inspect(out.mbt.contains("URLString"), content="false")
@@ -1427,7 +1464,11 @@ test "emitted super chain exposes as_ casts to each ancestor" {
           {
             class_method: false,
             selector: "hash",
-            return_ty: { spelling: "NSUInteger", encode: "Q", nullability: None, },
+            return_ty: {
+              spelling: "NSUInteger",
+              encode: "Q",
+              nullability: None,
+            },
             args: [],
           },
         ],
@@ -1453,7 +1494,11 @@ test "emitted super chain exposes as_ casts to each ancestor" {
           {
             class_method: false,
             selector: "integerValue",
-            return_ty: { spelling: "NSInteger", encode: "q", nullability: None, },
+            return_ty: {
+              spelling: "NSInteger",
+              encode: "q",
+              nullability: None,
+            },
             args: [],
           },
         ],
@@ -1462,7 +1507,7 @@ test "emitted super chain exposes as_ casts to each ancestor" {
     functions: [],
     constants: [],
     docs: Map([]),
-}
+  }
   let out = emit(ir, "x.c").unwrap()
   inspect(out.mbt.contains("pub struct NSNumber(Object)"), content="true")
   inspect(out.mbt.contains("fn NSNumber::as_nsvalue"), content="true")
@@ -1511,7 +1556,7 @@ test "nullable id arguments use shared trampolines" {
     functions: [],
     constants: [],
     docs: Map([]),
-}
+  }
   let out = emit(ir, "x.c").unwrap()
   inspect(out.c.contains("objc2_Host_"), content="false")
   inspect(out.c.contains("objc_msgSend"), content="false")
@@ -1548,7 +1593,7 @@ test "out-param C wrapper does not shadow a status argument" {
     ],
     constants: [],
     docs: Map([]),
-}
+  }
   let out = emit(ir, "x.c").unwrap()
   inspect(out.c.contains("int32_t os_status"), content="true")
   inspect(out.c.contains("if (os_status != 0)"), content="true")
@@ -1596,18 +1641,34 @@ test "colliding camelCase C names get uniquified MoonBit idents" {
     ],
     constants: [],
     docs: Map([]),
-}
+  }
   let out = emit(ir, "x.c").unwrap()
   inspect(out.mbt.contains("fn sec_identity_create("), content="true")
   inspect(out.mbt.contains("fn sec_identity_create_2("), content="true")
-  inspect(out.mbt.contains("pub extern \"C\" fn sec_identity_create_2"), content="false")
-  inspect(out.mbt.contains("@Objc2Runtime.adopt_object(objc2_ffi_sec_identity_create_2"), content="true")
+  inspect(
+    out.mbt.contains("pub extern \"C\" fn sec_identity_create_2"),
+    content="false",
+  )
+  inspect(
+    out.mbt.contains(
+      "@Objc2Runtime.adopt_object(objc2_ffi_sec_identity_create_2",
+    ),
+    content="true",
+  )
 }
 
 ///|
 test "NSZone* *_with_zone methods are skipped" {
-  let zone_ty : TypeIr = { spelling: "NSZone *", encode: "^{_NSZone=}", nullability: None }
-  let id_ty : TypeIr = { spelling: "instancetype", encode: "@", nullability: None }
+  let zone_ty : TypeIr = {
+    spelling: "NSZone *",
+    encode: "^{_NSZone=}",
+    nullability: None,
+  }
+  let id_ty : TypeIr = {
+    spelling: "instancetype",
+    encode: "@",
+    nullability: None,
+  }
   let ir : HeaderIr = {
     classes: [
       {
@@ -1619,20 +1680,19 @@ test "NSZone* *_with_zone methods are skipped" {
             class_method: true,
             selector: "allocWithZone:",
             return_ty: id_ty,
-            args: [{ name: "zone", ty: zone_ty }],
+            args: [{ name: "zone", ty: zone_ty, }],
           },
           {
             class_method: false,
             selector: "copyWithZone:",
-            return_ty: { spelling: "id", encode: "@", nullability: Some("nullable") },
-            args: [{ name: "zone", ty: zone_ty }],
+            return_ty: {
+              spelling: "id",
+              encode: "@",
+              nullability: Some("nullable"),
+            },
+            args: [{ name: "zone", ty: zone_ty, }],
           },
-          {
-            class_method: true,
-            selector: "new",
-            return_ty: id_ty,
-            args: [],
-          },
+          { class_method: true, selector: "new", return_ty: id_ty, args: [], },
         ],
       },
     ],
@@ -1677,7 +1737,7 @@ test "float encode uses f32 trampolines, Double FFI" {
     functions: [],
     constants: [],
     docs: Map([]),
-}
+  }
   let out = emit(ir, "x.c").unwrap()
   inspect(out.c.contains("/* skip"), content="false")
   inspect(out.c.contains("objc_msgSend"), content="false")
@@ -1715,11 +1775,7 @@ test "CGRect return with extra args splits fields" {
               },
               {
                 name: "styleMask",
-                ty: {
-                  spelling: "NSUInteger",
-                  encode: "Q",
-                  nullability: None,
-                },
+                ty: { spelling: "NSUInteger", encode: "Q", nullability: None, },
               },
             ],
           },
@@ -1729,10 +1785,15 @@ test "CGRect return with extra args splits fields" {
     functions: [],
     constants: [],
     docs: Map([]),
-}
+  }
   let out = emit(ir, "x.c").unwrap()
   inspect(out.c.contains("/* skip"), content="false")
-  inspect(out.mbt.contains("frame_rect_for_content_rect_style_mask(self : NSWindow, content : @CoreFoundation.CGRect, style_mask : UInt64) -> @CoreFoundation.CGRect"), content="true")
+  inspect(
+    out.mbt.contains(
+      "frame_rect_for_content_rect_style_mask(self : NSWindow, content : @CoreFoundation.CGRect, style_mask : UInt64) -> @CoreFoundation.CGRect",
+    ),
+    content="true",
+  )
   inspect(out.mbt.contains("style_mask : Int64"), content="true")
 }
 
@@ -1767,18 +1828,14 @@ test "CMTime mixed int struct splits fields and packs args" {
         args: [
           {
             name: "time",
-            ty: {
-              spelling: "CMTime",
-              encode: "{?=qiIq}",
-              nullability: None,
-            },
+            ty: { spelling: "CMTime", encode: "{?=qiIq}", nullability: None, },
           },
         ],
       },
     ],
     constants: [],
     docs: Map([]),
-}
+  }
   let out = emit(ir, "x.c").unwrap()
   inspect(out.c.contains("/* skip"), content="false")
   inspect(out.c.contains("objc2_struct_CMTime"), content="true")
@@ -1787,7 +1844,12 @@ test "CMTime mixed int struct splits fields and packs args" {
   inspect(out.c.contains("uint32_t flags"), content="true")
   inspect(out.c.contains("objc2_CMTimeMake_value"), content="true")
   inspect(out.c.contains("time.value = time_value"), content="true")
-  inspect(out.mbt.contains("pub fn cm_time_make(value : Int64, timescale : Int32) -> @CoreMedia.CMTime"), content="true")
+  inspect(
+    out.mbt.contains(
+      "pub fn cm_time_make(value : Int64, timescale : Int32) -> @CoreMedia.CMTime",
+    ),
+    content="true",
+  )
   inspect(out.mbt.contains("cm_time_make_timescale"), content="false")
   inspect(out.mbt.contains("time_value : Int64"), content="true")
   inspect(out.mbt.contains("time_timescale : Int32"), content="true")
@@ -1813,7 +1875,7 @@ test "homogeneous int32 struct packs instead of flattening args" {
     ],
     constants: [],
     docs: Map([]),
-}
+  }
   let out = emit(ir, "x.c").unwrap()
   inspect(out.c.contains("/* skip"), content="false")
   inspect(out.c.contains("objc2_struct_anon_ii"), content="true")
@@ -1889,7 +1951,7 @@ test "opaque CGColor pointer is named type not Ptr" {
     ],
     constants: [],
     docs: Map([]),
-}
+  }
   let out = emit(ir, "x.c").unwrap()
   inspect(out.c.contains("/* skip"), content="false")
   inspect(out.mbt.contains("@Objc2Runtime.Ptr"), content="false")
@@ -1916,7 +1978,7 @@ test "CMSampleBuffer names from opaque struct spelling" {
     ],
     constants: [],
     docs: Map([]),
-}
+  }
   let out = emit(ir, "x.c").unwrap()
   inspect(out.c.contains("/* skip"), content="false")
   inspect(out.mbt.contains("-> @Objc2Runtime.CMSampleBuffer"), content="true")
@@ -1934,7 +1996,11 @@ test "CMSampleBufferRef names from spelling when encode is CFType" {
           {
             class_method: false,
             selector: "initWithCMSampleBuffer:options:",
-            return_ty: { spelling: "id", encode: "@", nullability: Some("nullable"), },
+            return_ty: {
+              spelling: "id",
+              encode: "@",
+              nullability: Some("nullable"),
+            },
             args: [
               {
                 name: "sampleBuffer",
@@ -1967,7 +2033,7 @@ test "CMSampleBufferRef names from spelling when encode is CFType" {
     ],
     constants: [],
     docs: Map([]),
-}
+  }
   let out = emit(ir, "x.c").unwrap()
   inspect(out.c.contains("/* skip"), content="false")
   inspect(out.mbt.contains("@Objc2Runtime.CMSampleBuffer"), content="true")
@@ -2028,7 +2094,7 @@ test "out-param Create returns named opaque not CFType" {
     ],
     constants: [],
     docs: Map([]),
-}
+  }
   let out = emit(ir, "x.c").unwrap()
   inspect(out.c.contains("/* skip"), content="false")
   inspect(
@@ -2150,11 +2216,14 @@ test "opaque pointers are named, CFString included" {
     ],
     constants: [],
     docs: Map([]),
-}
+  }
   let out = emit(ir, "x.c").unwrap()
   inspect(out.c.contains("/* skip"), content="false")
   inspect(out.mbt.contains("@Objc2Runtime.CGContext"), content="true")
-  inspect(out.mbt.contains("buffer : @Objc2Runtime.CVPixelBuffer"), content="true")
+  inspect(
+    out.mbt.contains("buffer : @Objc2Runtime.CVPixelBuffer"),
+    content="true",
+  )
   inspect(out.mbt.contains("@Objc2Runtime.CVBuffer"), content="false")
   inspect(out.mbt.contains("-> @Objc2Runtime.CGFont"), content="true")
   inspect(out.mbt.contains("cv_pixel_buffer_create"), content="true")
@@ -2180,7 +2249,7 @@ test "opaque pointers are named, CFString included" {
     ],
     constants: [],
     docs: Map([]),
-}
+  }
   let out2 = emit(annotated, "x.c").unwrap()
   inspect(out2.mbt.contains("-> @Objc2Runtime.CVPixelBuffer"), content="true")
   // CoreFoundation's own types are named opaques too.
@@ -2235,14 +2304,23 @@ test "homogeneous float struct packs with Double FFI convert" {
   inspect(out.c.contains("(float)"), content="true")
   inspect(out.c.contains("(double)"), content="true")
   inspect(out.c.contains("objc2_CAFrameRateRangeMake_minimum"), content="true")
-  inspect(out.c.contains("range.minimum = (float)range_minimum"), content="true")
+  inspect(
+    out.c.contains("range.minimum = (float)range_minimum"),
+    content="true",
+  )
   inspect(out.c.contains("objc2_send_struct_CAFrameRateRange"), content="true")
   inspect(out.c.contains("objc2_struct_GCPoint2"), content="true")
   inspect(out.c.contains("float x"), content="true")
   // ≤16-field structs publish only the tuple form.
   inspect(out.mbt.contains("ca_frame_rate_range_make_minimum"), content="false")
-  inspect(out.mbt.contains("ca_frame_rate_range_is_equal_to_range"), content="true")
-  inspect(out.mbt.contains("preferred_frame_rate_range_minimum"), content="false")
+  inspect(
+    out.mbt.contains("ca_frame_rate_range_is_equal_to_range"),
+    content="true",
+  )
+  inspect(
+    out.mbt.contains("preferred_frame_rate_range_minimum"),
+    content="false",
+  )
   inspect(out.mbt.contains("minimum : Double"), content="true")
   inspect(out.mbt.contains("msg_send_d3"), content="false")
   inspect(out.mbt.contains("point_x"), content="false")
@@ -2288,7 +2366,12 @@ test "SIMD float3 getter/setter pack with simd.h" {
   inspect(out.mbt.contains("x : Double"), content="true")
   inspect(out.mbt.contains("simd_transform_c0x"), content="false")
   inspect(out.mbt.contains("simd_orientation_w"), content="false")
-  inspect(out.mbt.contains("simd_orientation(self : Host) -> (Double, Double, Double, Double)"), content="true")
+  inspect(
+    out.mbt.contains(
+      "simd_orientation(self : Host) -> (Double, Double, Double, Double)",
+    ),
+    content="true",
+  )
   inspect(out.mbt.contains("convert_to_node_x"), content="false")
   inspect(out.mbt.contains("convert_to_node("), content="true")
   inspect(out.mbt.contains("node : Object"), content="true")
@@ -2334,7 +2417,7 @@ test "const void ** is an input array, not an out-param" {
     ],
     constants: [],
     docs: Map([]),
-}
+  }
   let out = emit(ir, "x.c").unwrap()
   inspect(out.c.contains("/* skip"), content="false")
   inspect(out.mbt.contains("= \"CFArrayCreate\""), content="true")
@@ -2376,12 +2459,14 @@ test "CFErrorRef * is stripped; Create still returns" {
     ],
     constants: [],
     docs: Map([]),
-}
+  }
   let out = emit(ir, "x.c").unwrap()
   inspect(out.c.contains("/* skip"), content="false")
   // The CFErrorRef lands in a TLS slot and is raised as CocoaError.
   inspect(
-    out.c.contains("CFURLCreateBookmarkData(allocator, (void **)objc2_cferror_slot())"),
+    out.c.contains(
+      "CFURLCreateBookmarkData(allocator, (void **)objc2_cferror_slot())",
+    ),
     content="true",
   )
   inspect(out.mbt.contains("error :"), content="false")
@@ -2401,11 +2486,7 @@ test "void and BOOL plus data out-param return the slot" {
         args: [
           {
             name: "out",
-            ty: {
-              spelling: "CFTypeRef *",
-              encode: "^^v",
-              nullability: None,
-            },
+            ty: { spelling: "CFTypeRef *", encode: "^^v", nullability: None, },
           },
         ],
       },
@@ -2416,19 +2497,11 @@ test "void and BOOL plus data out-param return the slot" {
         args: [
           {
             name: "src",
-            ty: {
-              spelling: "CFTypeRef",
-              encode: "^v",
-              nullability: None,
-            },
+            ty: { spelling: "CFTypeRef", encode: "^v", nullability: None, },
           },
           {
             name: "out",
-            ty: {
-              spelling: "CFTypeRef *",
-              encode: "^^v",
-              nullability: None,
-            },
+            ty: { spelling: "CFTypeRef *", encode: "^^v", nullability: None, },
           },
         ],
       },
@@ -2439,11 +2512,7 @@ test "void and BOOL plus data out-param return the slot" {
         args: [
           {
             name: "out",
-            ty: {
-              spelling: "CFTypeRef *",
-              encode: "^^v",
-              nullability: None,
-            },
+            ty: { spelling: "CFTypeRef *", encode: "^^v", nullability: None, },
           },
           {
             name: "x",
@@ -2454,13 +2523,16 @@ test "void and BOOL plus data out-param return the slot" {
     ],
     constants: [],
     docs: Map([]),
-}
+  }
   let out = emit(ir, "x.c").unwrap()
   inspect(out.c.contains("/* skip"), content="false")
   inspect(out.c.contains("void *out = 0;"), content="true")
   inspect(out.c.contains("FillThing(&out);"), content="true")
   inspect(out.c.contains("if (!CopyThing(src, &out))"), content="true")
-  inspect(out.c.contains("int32_t os_status = MakeThingMid(&out, x);"), content="true")
+  inspect(
+    out.c.contains("int32_t os_status = MakeThingMid(&out, x);"),
+    content="true",
+  )
   inspect(out.mbt.contains("-> CFType"), content="true")
 }
 
@@ -2476,26 +2548,18 @@ test "multiple data out-params return a tuple" {
         args: [
           {
             name: "a",
-            ty: {
-              spelling: "CFTypeRef *",
-              encode: "^^v",
-              nullability: None,
-            },
+            ty: { spelling: "CFTypeRef *", encode: "^^v", nullability: None, },
           },
           {
             name: "b",
-            ty: {
-              spelling: "CFTypeRef *",
-              encode: "^^v",
-              nullability: None,
-            },
+            ty: { spelling: "CFTypeRef *", encode: "^^v", nullability: None, },
           },
         ],
       },
     ],
     constants: [],
     docs: Map([]),
-}
+  }
   let out = emit(ir, "x.c").unwrap()
   inspect(out.c.contains("/* skip TwoOuts"), content="false")
   inspect(out.c.contains("void *a = 0;"), content="true")
@@ -2514,10 +2578,42 @@ test "enum constants emit Int64 consts" {
     classes: [],
     functions: [],
     constants: [
-      { name: "kCFCompareLessThan", value: -1L, framework: "", encode: "", group: "", options: false, text: "" },
-      { name: "NSWindowStyleMaskTitled", value: 1L, framework: "", encode: "Q", group: "NSWindowStyleMask", options: true, text: "" },
-      { name: "NSEnumerationConcurrent", value: 1L, framework: "", encode: "Q", group: "NSEnumerationOptions", options: true, text: "" },
-      { name: "NSDataWritingAtomic", value: 1L, framework: "", encode: "Q", group: "NSDataWritingOptions", options: true, text: "" },
+      {
+        name: "kCFCompareLessThan",
+        value: -1L,
+        framework: "",
+        encode: "",
+        group: "",
+        options: false,
+        text: "",
+      },
+      {
+        name: "NSWindowStyleMaskTitled",
+        value: 1L,
+        framework: "",
+        encode: "Q",
+        group: "NSWindowStyleMask",
+        options: true,
+        text: "",
+      },
+      {
+        name: "NSEnumerationConcurrent",
+        value: 1L,
+        framework: "",
+        encode: "Q",
+        group: "NSEnumerationOptions",
+        options: true,
+        text: "",
+      },
+      {
+        name: "NSDataWritingAtomic",
+        value: 1L,
+        framework: "",
+        encode: "Q",
+        group: "NSDataWritingOptions",
+        options: true,
+        text: "",
+      },
     ],
     docs: Map([]),
   }
@@ -2526,10 +2622,7 @@ test "enum constants emit Int64 consts" {
     out.mbt.contains("pub let kCFCompareLessThan : Int64 = -1L"),
     content="true",
   )
-  inspect(
-    out.mbt.contains("pub enum NSWindowStyleMask {}"),
-    content="true",
-  )
+  inspect(out.mbt.contains("pub enum NSWindowStyleMask {}"), content="true")
   inspect(
     out.mbt.contains(
       "pub fn NSWindowStyleMask::titled() -> @Objc2Runtime.Bitflags[NSWindowStyleMask] {\n  @Objc2Runtime.Bitflags::new(1L)\n}",
@@ -2613,11 +2706,7 @@ test "OSErr plus data out-param returns the slot" {
         args: [
           {
             name: "alias",
-            ty: {
-              spelling: "AliasHandle *",
-              encode: "^^v",
-              nullability: None,
-            },
+            ty: { spelling: "AliasHandle *", encode: "^^v", nullability: None, },
           },
         ],
       },
@@ -2684,7 +2773,10 @@ test "optional T** with pointer return is passed NULL" {
     content="true",
   )
   inspect(out.mbt.contains("actualLanguage"), content="false")
-  inspect(out.mbt.contains("-> @Objc2Runtime.CFRetained[@Objc2Runtime.CFString]?"), content="true")
+  inspect(
+    out.mbt.contains("-> @Objc2Runtime.CFRetained[@Objc2Runtime.CFString]?"),
+    content="true",
+  )
 }
 
 ///|
@@ -2699,11 +2791,7 @@ test "AliasHandle is not an out-param" {
         args: [
           {
             name: "alias",
-            ty: {
-              spelling: "AliasHandle",
-              encode: "^^v",
-              nullability: None,
-            },
+            ty: { spelling: "AliasHandle", encode: "^^v", nullability: None, },
           },
         ],
       },
@@ -2787,13 +2875,22 @@ test "CFIndex plus data out-param returns the slot without 0-success" {
   }
   let out = emit(ir, "x.c").unwrap()
   inspect(out.c.contains("/* skip"), content="false")
-  inspect(out.c.contains("(void)CFFTPCreateParsedResourceListing"), content="true")
+  inspect(
+    out.c.contains("(void)CFFTPCreateParsedResourceListing"),
+    content="true",
+  )
   inspect(out.c.contains("os_status"), content="false")
   inspect(out.c.contains("&parsed"), content="true")
   inspect(out.c.contains("&url"), content="true")
-  inspect(out.c.contains("&url, (void **)objc2_cferror_slot())"), content="true")
+  inspect(
+    out.c.contains("&url, (void **)objc2_cferror_slot())"),
+    content="true",
+  )
   inspect(out.mbt.contains("error :"), content="false")
-  inspect(out.mbt.contains("cfftp_create_parsed_resource_listing"), content="true")
+  inspect(
+    out.mbt.contains("cfftp_create_parsed_resource_listing"),
+    content="true",
+  )
   inspect(out.mbt.contains("cfurl_enumerator_get_next_url"), content="true")
 }
 
@@ -2865,15 +2962,11 @@ test "typed scalar pointers map to Ptr returns and Bytes args" {
           {
             selector: "getCharacters:range:",
             class_method: false,
-            return_ty: { spelling: "void", encode: "v", nullability: None },
+            return_ty: { spelling: "void", encode: "v", nullability: None, },
             args: [
               {
                 name: "buffer",
-                ty: {
-                  spelling: "unichar *",
-                  encode: "^S",
-                  nullability: None,
-                },
+                ty: { spelling: "unichar *", encode: "^S", nullability: None, },
               },
               {
                 name: "range",
@@ -2888,11 +2981,11 @@ test "typed scalar pointers map to Ptr returns and Bytes args" {
           {
             selector: "methodForSelector:",
             class_method: false,
-            return_ty: { spelling: "IMP", encode: "^?", nullability: None },
+            return_ty: { spelling: "IMP", encode: "^?", nullability: None, },
             args: [
               {
                 name: "sel",
-                ty: { spelling: "SEL", encode: ":", nullability: None },
+                ty: { spelling: "SEL", encode: ":", nullability: None, },
               },
             ],
           },
@@ -2905,7 +2998,9 @@ test "typed scalar pointers map to Ptr returns and Bytes args" {
   }
   let out = emit(ir, "x.c").unwrap()
   inspect(
-    out.mbt.contains("pub fn BufHost::float_data(self : BufHost) -> @Objc2Runtime.Ptr"),
+    out.mbt.contains(
+      "pub fn BufHost::float_data(self : BufHost) -> @Objc2Runtime.Ptr",
+    ),
     content="true",
   )
   inspect(out.mbt.contains("@Objc2Runtime.msg_send_ptr"), content="true")
@@ -2918,7 +3013,9 @@ test "typed scalar pointers map to Ptr returns and Bytes args" {
   // `IMP` returns are raw pointers too (`emit_raw_ptr.mbt`).
   inspect(out.c.contains("/* skip BufHost methodForSelector:"), content="false")
   inspect(
-    out.mbt.contains("pub fn BufHost::method_for_selector(self : BufHost, sel : Sel) -> @Objc2Runtime.Ptr"),
+    out.mbt.contains(
+      "pub fn BufHost::method_for_selector(self : BufHost, sel : Sel) -> @Objc2Runtime.Ptr",
+    ),
     content="true",
   )
 }
@@ -2945,7 +3042,7 @@ test "short, bool, and mixed double+int structs pack in C" {
           {
             selector: "setPoint:",
             class_method: false,
-            return_ty: { spelling: "void", encode: "v", nullability: None },
+            return_ty: { spelling: "void", encode: "v", nullability: None, },
             args: [
               {
                 name: "pt",
@@ -2992,7 +3089,9 @@ test "short, bool, and mixed double+int structs pack in C" {
     content="true",
   )
   inspect(
-    out.mbt.contains("pub fn CaptionHost::flag_pair_f1(self : CaptionHost) -> Bool"),
+    out.mbt.contains(
+      "pub fn CaptionHost::flag_pair_f1(self : CaptionHost) -> Bool",
+    ),
     content="false",
   )
   inspect(
@@ -3026,7 +3125,7 @@ test "GLKVector4 union spelling flattens as 4-float struct" {
           {
             selector: "setPosition:",
             class_method: false,
-            return_ty: { spelling: "void", encode: "v", nullability: None },
+            return_ty: { spelling: "void", encode: "v", nullability: None, },
             args: [
               {
                 name: "position",
@@ -3041,7 +3140,7 @@ test "GLKVector4 union spelling flattens as 4-float struct" {
           {
             selector: "setPoints:count:",
             class_method: false,
-            return_ty: { spelling: "void", encode: "v", nullability: None },
+            return_ty: { spelling: "void", encode: "v", nullability: None, },
             args: [
               {
                 name: "points",
@@ -3053,7 +3152,7 @@ test "GLKVector4 union spelling flattens as 4-float struct" {
               },
               {
                 name: "count",
-                ty: { spelling: "NSUInteger", encode: "Q", nullability: None },
+                ty: { spelling: "NSUInteger", encode: "Q", nullability: None, },
               },
             ],
           },
@@ -3064,7 +3163,7 @@ test "GLKVector4 union spelling flattens as 4-float struct" {
       {
         name: "GLKQuaternionRotateVector3Array",
         framework: "GLKit",
-        return_ty: { spelling: "void", encode: "v", nullability: None },
+        return_ty: { spelling: "void", encode: "v", nullability: None, },
         args: [
           {
             name: "vectors",
@@ -3081,9 +3180,18 @@ test "GLKVector4 union spelling flattens as 4-float struct" {
     docs: Map([]),
   }
   let out = emit(ir, "x.c").unwrap()
-  inspect(out.c.contains("/* skip GLKEffectPropertyLight position"), content="false")
-  inspect(out.c.contains("/* skip GLKEffectPropertyLight setPosition:"), content="false")
-  inspect(out.c.contains("/* skip GLKEffectPropertyLight setPoints:count:"), content="false")
+  inspect(
+    out.c.contains("/* skip GLKEffectPropertyLight position"),
+    content="false",
+  )
+  inspect(
+    out.c.contains("/* skip GLKEffectPropertyLight setPosition:"),
+    content="false",
+  )
+  inspect(
+    out.c.contains("/* skip GLKEffectPropertyLight setPoints:count:"),
+    content="false",
+  )
   inspect(
     out.mbt.contains(
       "pub fn GLKEffectPropertyLight::set_points_count(self : GLKEffectPropertyLight, points : Bytes, count : UInt64) -> Unit",
@@ -3092,10 +3200,17 @@ test "GLKVector4 union spelling flattens as 4-float struct" {
   )
   inspect(out.mbt.contains("vectors_x"), content="false")
   inspect(
-    out.mbt.contains("glk_quaternion_rotate_vector3_array(vectors : @Objc2Runtime.Ptr)"),
+    out.mbt.contains(
+      "glk_quaternion_rotate_vector3_array(vectors : @Objc2Runtime.Ptr)",
+    ),
     content="true",
   )
-  inspect(out.c.contains("typedef struct {\n  float x;\n  float y;\n  float z;\n  float w;\n} objc2_struct_GLKVector4;"), content="true")
+  inspect(
+    out.c.contains(
+      "typedef struct {\n  float x;\n  float y;\n  float z;\n  float w;\n} objc2_struct_GLKVector4;",
+    ),
+    content="true",
+  )
   inspect(
     out.mbt.contains(
       "pub fn GLKEffectPropertyLight::set_position(self : GLKEffectPropertyLight, position : (Double, Double, Double, Double)) -> Unit",
@@ -3116,15 +3231,40 @@ test "long-tail C stubs wrap objc_msgSend in OBJC2_TRY and single-call struct tu
           {
             selector: "many:b:c:d:e:f:g:",
             class_method: false,
-            return_ty: { spelling: "NSInteger", encode: "q", nullability: None },
+            return_ty: {
+              spelling: "NSInteger",
+              encode: "q",
+              nullability: None,
+            },
             args: [
-              { name: "a", ty: { spelling: "NSInteger", encode: "q", nullability: None } },
-              { name: "b", ty: { spelling: "NSInteger", encode: "q", nullability: None } },
-              { name: "c", ty: { spelling: "NSInteger", encode: "q", nullability: None } },
-              { name: "d", ty: { spelling: "NSInteger", encode: "q", nullability: None } },
-              { name: "e", ty: { spelling: "NSInteger", encode: "q", nullability: None } },
-              { name: "f", ty: { spelling: "NSInteger", encode: "q", nullability: None } },
-              { name: "g", ty: { spelling: "NSInteger", encode: "q", nullability: None } },
+              {
+                name: "a",
+                ty: { spelling: "NSInteger", encode: "q", nullability: None, },
+              },
+              {
+                name: "b",
+                ty: { spelling: "NSInteger", encode: "q", nullability: None, },
+              },
+              {
+                name: "c",
+                ty: { spelling: "NSInteger", encode: "q", nullability: None, },
+              },
+              {
+                name: "d",
+                ty: { spelling: "NSInteger", encode: "q", nullability: None, },
+              },
+              {
+                name: "e",
+                ty: { spelling: "NSInteger", encode: "q", nullability: None, },
+              },
+              {
+                name: "f",
+                ty: { spelling: "NSInteger", encode: "q", nullability: None, },
+              },
+              {
+                name: "g",
+                ty: { spelling: "NSInteger", encode: "q", nullability: None, },
+              },
             ],
           },
           {
@@ -3146,7 +3286,10 @@ test "long-tail C stubs wrap objc_msgSend in OBJC2_TRY and single-call struct tu
               nullability: None,
             },
             args: [
-              { name: "other", ty: { spelling: "Box *", encode: "@", nullability: None } },
+              {
+                name: "other",
+                ty: { spelling: "Box *", encode: "@", nullability: None, },
+              },
             ],
           },
         ],
@@ -3162,8 +3305,14 @@ test "long-tail C stubs wrap objc_msgSend in OBJC2_TRY and single-call struct tu
           nullability: None,
         },
         args: [
-          { name: "value", ty: { spelling: "int64_t", encode: "q", nullability: None } },
-          { name: "timescale", ty: { spelling: "int32_t", encode: "i", nullability: None } },
+          {
+            name: "value",
+            ty: { spelling: "int64_t", encode: "q", nullability: None, },
+          },
+          {
+            name: "timescale",
+            ty: { spelling: "int32_t", encode: "i", nullability: None, },
+          },
         ],
       },
     ],
@@ -3174,9 +3323,7 @@ test "long-tail C stubs wrap objc_msgSend in OBJC2_TRY and single-call struct tu
   inspect(out.c.contains("= objc2_gil_release(); @try {"), content="true")
   inspect(out.c.contains("OBJC2_END_CATCH_RET(0)"), content="true")
   inspect(
-    out.mbt.contains(
-      "pub fn Box::frame(self : Box) -> @CoreFoundation.CGRect",
-    ),
+    out.mbt.contains("pub fn Box::frame(self : Box) -> @CoreFoundation.CGRect"),
     content="true",
   )
   inspect(out.mbt.contains("msg_send_d4_tuple"), content="true")
@@ -3213,13 +3360,21 @@ test "ObjCObject Eq Hash Show avoid collision with ObjC output and hash selector
           {
             selector: "output",
             class_method: false,
-            return_ty: { spelling: "NSInteger", encode: "q", nullability: None },
+            return_ty: {
+              spelling: "NSInteger",
+              encode: "q",
+              nullability: None,
+            },
             args: [],
           },
           {
             selector: "hash",
             class_method: false,
-            return_ty: { spelling: "NSUInteger", encode: "Q", nullability: None },
+            return_ty: {
+              spelling: "NSUInteger",
+              encode: "Q",
+              nullability: None,
+            },
             args: [],
           },
         ],
@@ -3235,10 +3390,15 @@ test "ObjCObject Eq Hash Show avoid collision with ObjC output and hash selector
     content="true",
   )
   inspect(
-    out.mbt.contains("pub extend StreamNode with @Objc2Runtime.ObjCObject::{tap}"),
+    out.mbt.contains(
+      "pub extend StreamNode with @Objc2Runtime.ObjCObject::{tap}",
+    ),
     content="true",
   )
-  inspect(out.mbt.contains("pub impl Show for StreamNode with output"), content="true")
+  inspect(
+    out.mbt.contains("pub impl Show for StreamNode with output"),
+    content="true",
+  )
   inspect(
     out.mbt.contains("pub extend StreamNode with Show::{output, to_string}"),
     content="false",
@@ -3265,7 +3425,7 @@ test "mid-arg NSError ** and single-slot ^@ Out[T] emit idiomatic signatures" {
           {
             selector: "getResourceValue:forKey:error:",
             class_method: false,
-            return_ty: { spelling: "BOOL", encode: "B", nullability: None },
+            return_ty: { spelling: "BOOL", encode: "B", nullability: None, },
             args: [
               {
                 name: "value",
@@ -3277,33 +3437,33 @@ test "mid-arg NSError ** and single-slot ^@ Out[T] emit idiomatic signatures" {
               },
               {
                 name: "key",
-                ty: { spelling: "FSItem *", encode: "@", nullability: None },
+                ty: { spelling: "FSItem *", encode: "@", nullability: None, },
               },
               {
                 name: "error",
-                ty: { spelling: "NSError **", encode: "^@", nullability: None },
+                ty: { spelling: "NSError **", encode: "^@", nullability: None, },
               },
             ],
           },
           {
             selector: "runWithError:flags:",
             class_method: false,
-            return_ty: { spelling: "BOOL", encode: "B", nullability: None },
+            return_ty: { spelling: "BOOL", encode: "B", nullability: None, },
             args: [
               {
                 name: "error",
-                ty: { spelling: "NSError **", encode: "^@", nullability: None },
+                ty: { spelling: "NSError **", encode: "^@", nullability: None, },
               },
               {
                 name: "flags",
-                ty: { spelling: "NSInteger", encode: "q", nullability: None },
+                ty: { spelling: "NSInteger", encode: "q", nullability: None, },
               },
             ],
           },
           {
             selector: "getObjects:count:",
             class_method: false,
-            return_ty: { spelling: "void", encode: "v", nullability: None },
+            return_ty: { spelling: "void", encode: "v", nullability: None, },
             args: [
               {
                 name: "objects",
@@ -3315,7 +3475,7 @@ test "mid-arg NSError ** and single-slot ^@ Out[T] emit idiomatic signatures" {
               },
               {
                 name: "count",
-                ty: { spelling: "NSUInteger", encode: "Q", nullability: None },
+                ty: { spelling: "NSUInteger", encode: "Q", nullability: None, },
               },
             ],
           },
@@ -3351,13 +3511,13 @@ test "GetTypeID marks genuine CF opaques IsCFType and Mutable upcasts while leav
       {
         name: "CTFontGetTypeID",
         framework: "CoreText",
-        return_ty: { spelling: "CFTypeID", encode: "Q", nullability: None },
+        return_ty: { spelling: "CFTypeID", encode: "Q", nullability: None, },
         args: [],
       },
       {
         name: "CTFontGetSize",
         framework: "CoreText",
-        return_ty: { spelling: "CGFloat", encode: "d", nullability: None },
+        return_ty: { spelling: "CGFloat", encode: "d", nullability: None, },
         args: [
           {
             name: "font",
@@ -3382,17 +3542,21 @@ test "GetTypeID marks genuine CF opaques IsCFType and Mutable upcasts while leav
       {
         name: "CGPathGetTypeID",
         framework: "CoreGraphics",
-        return_ty: { spelling: "CFTypeID", encode: "Q", nullability: None },
+        return_ty: { spelling: "CFTypeID", encode: "Q", nullability: None, },
         args: [],
       },
       {
         name: "CGPathIsEmpty",
         framework: "CoreGraphics",
-        return_ty: { spelling: "bool", encode: "B", nullability: None },
+        return_ty: { spelling: "bool", encode: "B", nullability: None, },
         args: [
           {
             name: "path",
-            ty: { spelling: "CGPathRef", encode: "^{CGPath=}", nullability: None },
+            ty: {
+              spelling: "CGPathRef",
+              encode: "^{CGPath=}",
+              nullability: None,
+            },
           },
         ],
       },
@@ -3409,7 +3573,7 @@ test "GetTypeID marks genuine CF opaques IsCFType and Mutable upcasts while leav
       {
         name: "PhantomThingGetTypeID",
         framework: "CoreServices",
-        return_ty: { spelling: "CFTypeID", encode: "Q", nullability: None },
+        return_ty: { spelling: "CFTypeID", encode: "Q", nullability: None, },
         args: [],
       },
     ],
@@ -3421,23 +3585,30 @@ test "GetTypeID marks genuine CF opaques IsCFType and Mutable upcasts while leav
   let catalog = emit_opaques_mbt(names)
   inspect(catalog.contains("pub impl IsCFType for CTFont"), content="true")
   inspect(catalog.contains("adopt_ctfont_retained"), content="true")
-  inspect(catalog.contains("pub impl IsCFType for CGMutablePath"), content="true")
   inspect(
-    catalog.contains("pub fn CGMutablePath::as_cgpath(self : CGMutablePath) -> CGPath"),
+    catalog.contains("pub impl IsCFType for CGMutablePath"),
+    content="true",
+  )
+  inspect(
+    catalog.contains(
+      "pub fn CGMutablePath::as_cgpath(self : CGMutablePath) -> CGPath",
+    ),
     content="true",
   )
   inspect(catalog.contains("pub type Icon"), content="true")
-  inspect(
-    catalog.contains("pub impl IsCFType for Icon"),
-    content="false",
-  )
+  inspect(catalog.contains("pub impl IsCFType for Icon"), content="false")
   inspect(catalog.contains("PhantomThing"), content="false")
   // Checked downcasts: own type ID, or the immutable base's for Mutable.
   inspect(
-    catalog.contains("pub fn CTFont::try_from_cftype(cf : CFType) -> CTFont? {\n  if cf_is_type(cf, b\"CTFontGetTypeID\")"),
+    catalog.contains(
+      "pub fn CTFont::try_from_cftype(cf : CFType) -> CTFont? {\n  if cf_is_type(cf, b\"CTFontGetTypeID\")",
+    ),
     content="true",
   )
-  inspect(catalog.contains("cf_is_type(cf, b\"CGPathGetTypeID\")"), content="true")
+  inspect(
+    catalog.contains("cf_is_type(cf, b\"CGPathGetTypeID\")"),
+    content="true",
+  )
   inspect(catalog.contains("Icon::try_from_cftype"), content="false")
 }
 
@@ -3457,10 +3628,7 @@ test "parse_header extracts exported @ d and CF extern constants via @sym:" {
     #|
   let ir = parse_header("Sym.h", hdr).unwrap()
   let out = emit(ir, "sym.generated.m").unwrap()
-  inspect(
-    out.mbt.contains("pub fn kurl_name_key() -> KStr?"),
-    content="true",
-  )
+  inspect(out.mbt.contains("pub fn kurl_name_key() -> KStr?"), content="true")
   inspect(
     out.mbt.contains("pub fn k_cf_demo_key() -> @Objc2Runtime.CFString?"),
     content="true",
@@ -3530,7 +3698,7 @@ test "ObjC methods returning CF opaques and raw pointers with NSError ** emit Re
             args: [
               {
                 name: "request",
-                ty: { spelling: "id", encode: "@", nullability: None },
+                ty: { spelling: "id", encode: "@", nullability: None, },
               },
               {
                 name: "outError",
@@ -3553,22 +3721,22 @@ test "ObjC methods returning CF opaques and raw pointers with NSError ** emit Re
             args: [
               {
                 name: "length",
-                ty: { spelling: "NSUInteger", encode: "Q", nullability: None },
+                ty: { spelling: "NSUInteger", encode: "Q", nullability: None, },
               },
               {
                 name: "error",
-                ty: { spelling: "NSError **", encode: "^@", nullability: None },
+                ty: { spelling: "NSError **", encode: "^@", nullability: None, },
               },
             ],
           },
           {
             selector: "badImpWithError:",
             class_method: false,
-            return_ty: { spelling: "IMP", encode: "^?", nullability: None },
+            return_ty: { spelling: "IMP", encode: "^?", nullability: None, },
             args: [
               {
                 name: "error",
-                ty: { spelling: "NSError **", encode: "^@", nullability: None },
+                ty: { spelling: "NSError **", encode: "^@", nullability: None, },
               },
             ],
           },
@@ -3632,7 +3800,7 @@ test "empty-encode SIMD vectors (MDLVoxelIndex, vector_uchar16, simd_long2) and 
           {
             selector: "setVoxelAtIndex:",
             class_method: false,
-            return_ty: { spelling: "void", encode: "v", nullability: None },
+            return_ty: { spelling: "void", encode: "v", nullability: None, },
             args: [
               {
                 name: "index",
@@ -3686,11 +3854,11 @@ test "empty-encode SIMD vectors (MDLVoxelIndex, vector_uchar16, simd_long2) and 
           {
             selector: "setSpan:",
             class_method: false,
-            return_ty: { spelling: "void", encode: "v", nullability: None },
+            return_ty: { spelling: "void", encode: "v", nullability: None, },
             args: [
               {
                 name: "span",
-                ty: { spelling: "simd_long2", encode: "", nullability: None },
+                ty: { spelling: "simd_long2", encode: "", nullability: None, },
               },
             ],
           },
@@ -3733,7 +3901,6 @@ test "empty-encode SIMD vectors (MDLVoxelIndex, vector_uchar16, simd_long2) and 
     content="true",
   )
 }
-
 
 ///|
 test "d6 and q3 struct arguments pack into C structs (>4 double HFA, >16B int)" {
@@ -3782,11 +3949,11 @@ test "snake_case OS_OBJECT retain family and C-string vs raw UInt8* free-fn retu
         args: [
           {
             name: "hostname",
-            ty: { spelling: "const char *", encode: "r*", nullability: None },
+            ty: { spelling: "const char *", encode: "r*", nullability: None, },
           },
           {
             name: "port",
-            ty: { spelling: "const char *", encode: "r*", nullability: None },
+            ty: { spelling: "const char *", encode: "r*", nullability: None, },
           },
         ],
       },
@@ -3801,7 +3968,7 @@ test "snake_case OS_OBJECT retain family and C-string vs raw UInt8* free-fn retu
         args: [
           {
             name: "endpoint",
-            ty: { spelling: "nw_endpoint_t", encode: "@", nullability: None },
+            ty: { spelling: "nw_endpoint_t", encode: "@", nullability: None, },
           },
         ],
       },
@@ -3816,7 +3983,7 @@ test "snake_case OS_OBJECT retain family and C-string vs raw UInt8* free-fn retu
         args: [
           {
             name: "endpoint",
-            ty: { spelling: "nw_endpoint_t", encode: "@", nullability: None },
+            ty: { spelling: "nw_endpoint_t", encode: "@", nullability: None, },
           },
         ],
       },
@@ -3831,7 +3998,7 @@ test "snake_case OS_OBJECT retain family and C-string vs raw UInt8* free-fn retu
         args: [
           {
             name: "status",
-            ty: { spelling: "int", encode: "i", nullability: None },
+            ty: { spelling: "int", encode: "i", nullability: None, },
           },
         ],
       },
@@ -3987,36 +4154,54 @@ test "MainThreadOnly trait impl and new_on_main / alloc_on_main emitted for main
     ),
     content="true",
   )
-  inspect(
-    out.mbt.contains("MainThreadOnly for PlainWorker"),
-    content="false",
-  )
+  inspect(out.mbt.contains("MainThreadOnly for PlainWorker"), content="false")
 }
 
 ///|
 test "options case names drop the words shared with the group" {
-  inspect(options_case_rest("NSWindowStyleMaskTitled", "NSWindowStyleMask"), content="Titled")
-  inspect(options_case_rest("kIOSurfaceLockReadOnly", "IOSurfaceLockOptions"), content="ReadOnly")
   inspect(
-    options_case_rest("PHASESpatialPipelineFlagEarlyReflections", "PHASESpatialPipelineFlags"),
+    options_case_rest("NSWindowStyleMaskTitled", "NSWindowStyleMask"),
+    content="Titled",
+  )
+  inspect(
+    options_case_rest("kIOSurfaceLockReadOnly", "IOSurfaceLockOptions"),
+    content="ReadOnly",
+  )
+  inspect(
+    options_case_rest(
+      "PHASESpatialPipelineFlagEarlyReflections", "PHASESpatialPipelineFlags",
+    ),
     content="EarlyReflections",
   )
   inspect(
-    options_case_rest("CKQuerySubscriptionOptionsFiresOnce", "CKQuerySubscriptionOptions"),
+    options_case_rest(
+      "CKQuerySubscriptionOptionsFiresOnce", "CKQuerySubscriptionOptions",
+    ),
     content="FiresOnce",
   )
-  inspect(options_case_rest("NSDataWritingAtomic", "NSDataWritingOptions"), content="Atomic")
   inspect(
-    options_case_rest("CBCharacteristicPropertyRead", "CBCharacteristicProperties"),
+    options_case_rest("NSDataWritingAtomic", "NSDataWritingOptions"),
+    content="Atomic",
+  )
+  inspect(
+    options_case_rest(
+      "CBCharacteristicPropertyRead", "CBCharacteristicProperties",
+    ),
     content="Read",
   )
-  inspect(camel_words("kIOSurfaceLock2D").join(" "), content="k IO Surface Lock2D")
+  inspect(
+    camel_words("kIOSurfaceLock2D").join(" "),
+    content="k IO Surface Lock2D",
+  )
 }
 
 ///|
 test "value structs are named by their SDK owner and local inside it" {
   inspect(value_struct_owners("CGRect").join(" "), content="CoreFoundation")
-  inspect(value_struct_owners("NSDirectionalEdgeInsets").join(" "), content="UIKit AppKit")
+  inspect(
+    value_struct_owners("NSDirectionalEdgeInsets").join(" "),
+    content="UIKit AppKit",
+  )
   let text = "fn f(r : @CoreFoundation.CGRect, i : @UIKit.NSDirectionalEdgeInsets, n : @Foundation.NSRange) -> Unit"
   inspect(
     localize_pkg_refs("AppKit", text),
@@ -4026,7 +4211,10 @@ test "value structs are named by their SDK owner and local inside it" {
     localize_pkg_refs("Foundation", text),
     content="fn f(r : @CoreFoundation.CGRect, i : @UIKit.NSDirectionalEdgeInsets, n : NSRange) -> Unit",
   )
-  inspect(localize_pkg_refs("Metal", "@MetalKit.MTKView @Metal.MTLSize"), content="@MetalKit.MTKView MTLSize")
+  inspect(
+    localize_pkg_refs("Metal", "@MetalKit.MTKView @Metal.MTLSize"),
+    content="@MetalKit.MTKView MTLSize",
+  )
 }
 
 ///|
@@ -4055,7 +4243,7 @@ test "dispatch_queue_t / dispatch_data_t are the Dispatch handles when nameable"
       {
         name: "conn_set_queue",
         framework: "Test",
-        return_ty: { spelling: "void", encode: "v", nullability: None },
+        return_ty: { spelling: "void", encode: "v", nullability: None, },
         args: [
           {
             name: "queue",
@@ -4085,7 +4273,9 @@ test "dispatch_queue_t / dispatch_data_t are the Dispatch handles when nameable"
   inspect(out.mbt.contains("queue : @Dispatch.DispatchQueue,"), content="true")
   inspect(out.mbt.contains("content : @Dispatch.DispatchData?"), content="true")
   inspect(
-    out.mbt.contains("pub fn Worker::underlying_queue(self : Worker) -> @Dispatch.DispatchQueue? {"),
+    out.mbt.contains(
+      "pub fn Worker::underlying_queue(self : Worker) -> @Dispatch.DispatchQueue? {",
+    ),
     content="true",
   )
   // Dispatch itself (and the runtime below it) cannot import Dispatch.
@@ -4106,23 +4296,75 @@ test "A1 tighter is_cf_ref_type: non-opaque structs, ^^, ^*, ^[, void * getters 
           {
             selector: "addObserver:forKeyPath:options:context:",
             class_method: false,
-            return_ty: { spelling: "void", encode: "v", nullability: None },
+            return_ty: { spelling: "void", encode: "v", nullability: None, },
             args: [
-              { name: "observer", ty: { spelling: "NSObject *", encode: "@", nullability: Some("nonnull") } },
-              { name: "keyPath", ty: { spelling: "NSString *", encode: "@", nullability: Some("nonnull") } },
-              { name: "options", ty: { spelling: "NSUInteger", encode: "Q", nullability: None } },
-              { name: "context", ty: { spelling: "void * _Nullable", encode: "^v", nullability: Some("nullable") } },
+              {
+                name: "observer",
+                ty: {
+                  spelling: "NSObject *",
+                  encode: "@",
+                  nullability: Some("nonnull"),
+                },
+              },
+              {
+                name: "keyPath",
+                ty: {
+                  spelling: "NSString *",
+                  encode: "@",
+                  nullability: Some("nonnull"),
+                },
+              },
+              {
+                name: "options",
+                ty: { spelling: "NSUInteger", encode: "Q", nullability: None, },
+              },
+              {
+                name: "context",
+                ty: {
+                  spelling: "void * _Nullable",
+                  encode: "^v",
+                  nullability: Some("nullable"),
+                },
+              },
             ],
           },
           {
             selector: "observeValueForKeyPath:ofObject:change:context:",
             class_method: false,
-            return_ty: { spelling: "void", encode: "v", nullability: None },
+            return_ty: { spelling: "void", encode: "v", nullability: None, },
             args: [
-              { name: "keyPath", ty: { spelling: "NSString * _Nullable", encode: "@", nullability: Some("nullable") } },
-              { name: "object", ty: { spelling: "id _Nullable", encode: "@", nullability: Some("nullable") } },
-              { name: "change", ty: { spelling: "NSDictionary * _Nullable", encode: "@", nullability: Some("nullable") } },
-              { name: "context", ty: { spelling: "void * _Nullable", encode: "^v", nullability: Some("nullable") } },
+              {
+                name: "keyPath",
+                ty: {
+                  spelling: "NSString * _Nullable",
+                  encode: "@",
+                  nullability: Some("nullable"),
+                },
+              },
+              {
+                name: "object",
+                ty: {
+                  spelling: "id _Nullable",
+                  encode: "@",
+                  nullability: Some("nullable"),
+                },
+              },
+              {
+                name: "change",
+                ty: {
+                  spelling: "NSDictionary * _Nullable",
+                  encode: "@",
+                  nullability: Some("nullable"),
+                },
+              },
+              {
+                name: "context",
+                ty: {
+                  spelling: "void * _Nullable",
+                  encode: "^v",
+                  nullability: Some("nullable"),
+                },
+              },
             ],
           },
         ],
@@ -4132,48 +4374,115 @@ test "A1 tighter is_cf_ref_type: non-opaque structs, ^^, ^*, ^[, void * getters 
       {
         name: "UIApplicationMain",
         framework: "UIKit",
-        return_ty: { spelling: "int", encode: "i", nullability: None },
+        return_ty: { spelling: "int", encode: "i", nullability: None, },
         args: [
-          { name: "argc", ty: { spelling: "int", encode: "i", nullability: None } },
-          { name: "argv", ty: { spelling: "char * _Nullable * _Nonnull", encode: "^*", nullability: Some("nonnull") } },
+          {
+            name: "argc",
+            ty: { spelling: "int", encode: "i", nullability: None, },
+          },
+          {
+            name: "argv",
+            ty: {
+              spelling: "char * _Nullable * _Nonnull",
+              encode: "^*",
+              nullability: Some("nonnull"),
+            },
+          },
         ],
       },
       {
         name: "CGBitmapContextGetData",
         framework: "CoreGraphics",
-        return_ty: { spelling: "void * _Nullable", encode: "^v", nullability: Some("nullable") },
-        args: [{ name: "ctx", ty: { spelling: "CGContextRef", encode: "^{CGContext=}", nullability: None } }],
+        return_ty: {
+          spelling: "void * _Nullable",
+          encode: "^v",
+          nullability: Some("nullable"),
+        },
+        args: [
+          {
+            name: "ctx",
+            ty: {
+              spelling: "CGContextRef",
+              encode: "^{CGContext=}",
+              nullability: None,
+            },
+          },
+        ],
       },
       {
         name: "CGColorGetComponents",
         framework: "CoreGraphics",
-        return_ty: { spelling: "const double * _Nullable", encode: "r^d", nullability: Some("nullable") },
-        args: [{ name: "color", ty: { spelling: "CGColorRef", encode: "^{CGColor=}", nullability: None } }],
+        return_ty: {
+          spelling: "const double * _Nullable",
+          encode: "r^d",
+          nullability: Some("nullable"),
+        },
+        args: [
+          {
+            name: "color",
+            ty: {
+              spelling: "CGColorRef",
+              encode: "^{CGColor=}",
+              nullability: None,
+            },
+          },
+        ],
       },
       {
         name: "CTParagraphStyleCreate",
         framework: "CoreText",
-        return_ty: { spelling: "CTParagraphStyleRef", encode: "^{__CTParagraphStyle=}", nullability: None },
+        return_ty: {
+          spelling: "CTParagraphStyleRef",
+          encode: "^{__CTParagraphStyle=}",
+          nullability: None,
+        },
         args: [
-          { name: "settings", ty: { spelling: "const CTParagraphStyleSetting *", encode: "r^{CTParagraphStyleSetting=IQ^v}", nullability: None } },
-          { name: "settingCount", ty: { spelling: "CFIndex", encode: "q", nullability: None } },
+          {
+            name: "settings",
+            ty: {
+              spelling: "const CTParagraphStyleSetting *",
+              encode: "r^{CTParagraphStyleSetting=IQ^v}",
+              nullability: None,
+            },
+          },
+          {
+            name: "settingCount",
+            ty: { spelling: "CFIndex", encode: "q", nullability: None, },
+          },
         ],
       },
       {
         name: "MatrixUpload",
         framework: "Test",
-        return_ty: { spelling: "void", encode: "v", nullability: None },
+        return_ty: { spelling: "void", encode: "v", nullability: None, },
         args: [
-          { name: "arr", ty: { spelling: "int (*)[4]", encode: "^[4i]", nullability: None } },
+          {
+            name: "arr",
+            ty: { spelling: "int (*)[4]", encode: "^[4i]", nullability: None, },
+          },
         ],
       },
       {
         name: "CFArrayGetValueAtIndex",
         framework: "CoreFoundation",
-        return_ty: { spelling: "const void *", encode: "r^v", nullability: None },
+        return_ty: {
+          spelling: "const void *",
+          encode: "r^v",
+          nullability: None,
+        },
         args: [
-          { name: "theArray", ty: { spelling: "CFArrayRef", encode: "^{__CFArray=}", nullability: None } },
-          { name: "idx", ty: { spelling: "CFIndex", encode: "q", nullability: None } },
+          {
+            name: "theArray",
+            ty: {
+              spelling: "CFArrayRef",
+              encode: "^{__CFArray=}",
+              nullability: None,
+            },
+          },
+          {
+            name: "idx",
+            ty: { spelling: "CFIndex", encode: "q", nullability: None, },
+          },
         ],
       },
     ],
@@ -4181,19 +4490,48 @@ test "A1 tighter is_cf_ref_type: non-opaque structs, ^^, ^*, ^[, void * getters 
     docs: Map([]),
   }
   let out = emit(ir, "a1.generated.m").unwrap()
-  let ui_line = out.mbt.split("\n").find_first(fn(l) { l.contains("ui_application_main(") }).unwrap().to_owned()
+  let ui_line = out.mbt
+    .split("\n")
+    .find_first(fn(l) { l.contains("ui_application_main(") })
+    .unwrap()
+    .to_owned()
   inspect(
     ui_line,
     content="pub extern \"C\" fn ui_application_main(argc : Int32, argv : @Objc2Runtime.Ptr) -> Int32 = \"objc2_UIApplicationMain\"",
   )
-  inspect(out.mbt.contains("cg_bitmap_context_get_data(ctx : @Objc2Runtime.CGContext) -> @Objc2Runtime.Ptr"), content="true")
-  inspect(out.mbt.contains("cg_color_get_components(color : @Objc2Runtime.CGColor) -> @Objc2Runtime.Ptr"), content="true")
+  inspect(
+    out.mbt.contains(
+      "cg_bitmap_context_get_data(ctx : @Objc2Runtime.CGContext) -> @Objc2Runtime.Ptr",
+    ),
+    content="true",
+  )
+  inspect(
+    out.mbt.contains(
+      "cg_color_get_components(color : @Objc2Runtime.CGColor) -> @Objc2Runtime.Ptr",
+    ),
+    content="true",
+  )
   inspect(out.mbt.contains("settings : @Objc2Runtime.Ptr"), content="true")
   inspect(out.mbt.contains("arr : @Objc2Runtime.Ptr"), content="true")
-  inspect(out.mbt.contains("cf_array_get_value_at_index(the_array : @Objc2Runtime.CFArray, idx : Int64) -> CFType"), content="true")
-  let add_line = out.mbt.split("\n").find_first(fn(l) { l.contains("pub fn NSObject::add_observer") }).unwrap().to_owned()
+  inspect(
+    out.mbt.contains(
+      "cf_array_get_value_at_index(the_array : @Objc2Runtime.CFArray, idx : Int64) -> CFType",
+    ),
+    content="true",
+  )
+  let add_line = out.mbt
+    .split("\n")
+    .find_first(fn(l) { l.contains("pub fn NSObject::add_observer") })
+    .unwrap()
+    .to_owned()
   inspect(add_line.contains("context : @Objc2Runtime.Ptr"), content="true")
-  let obs_line = out.mbt.split("\n").find_first(fn(l) { l.contains("pub fn NSObject::observe_value_for_key_path") }).unwrap().to_owned()
+  let obs_line = out.mbt
+    .split("\n")
+    .find_first(fn(l) {
+      l.contains("pub fn NSObject::observe_value_for_key_path")
+    })
+    .unwrap()
+    .to_owned()
   inspect(obs_line.contains("context : @Objc2Runtime.Ptr"), content="true")
   inspect(out.mbt.contains("[S : @Objc2Runtime.IsCFType]"), content="false")
 }

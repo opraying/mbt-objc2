@@ -72,7 +72,7 @@ pub fn ImpSig::label(self : ImpSig) -> String {
 
 ///|
 #borrow(types)
-extern "C" fn objc2_encoding_sig(types : Bytes) -> Int = "objc2_encoding_sig"
+extern "C" fn objc2_encoding_sig(types : Bytes) -> Int32 = "objc2_encoding_sig"
 
 ///|
 #borrow(proto, sel)
@@ -137,7 +137,7 @@ pub fn ImpSig::encoding(self : ImpSig) -> Bytes {
 
 ///|
 /// Inverse of the C `objc2_imp_tag` numbering (`None` for an unknown tag).
-pub fn ImpSig::from_tag(tag : Int) -> ImpSig? {
+pub fn ImpSig::from_tag(tag : Int32) -> ImpSig? {
   match tag {
     1 => Some(Void)
     2 => Some(VoidId)
@@ -493,7 +493,11 @@ pub fn Methods::add_void(
 ) -> Methods {
   {
     ..self,
-    v0: snoc(self.v0, { sel: sel_named(name), types: ImpSig::Void.encoding(), f }),
+    v0: snoc(self.v0, {
+      sel: sel_named(name),
+      types: ImpSig::Void.encoding(),
+      f,
+    }),
   }
 }
 
@@ -510,10 +514,7 @@ pub fn Methods::add_protocol_void(
   match self.protocol_types(proto, name, Void) {
     Err(e) => Err(e)
     Ok(types) =>
-      Ok({
-        ..self,
-        v0: snoc(self.v0, { sel: sel_named(name), types, f }),
-      })
+      Ok({ ..self, v0: snoc(self.v0, { sel: sel_named(name), types, f, }), })
   }
 }
 
@@ -528,10 +529,11 @@ pub fn Methods::add_void_id(
 ) -> Methods {
   {
     ..self,
-    v_id: snoc(
-      self.v_id,
-      { sel: sel_named(name), types: ImpSig::VoidId.encoding(), f },
-    ),
+    v_id: snoc(self.v_id, {
+      sel: sel_named(name),
+      types: ImpSig::VoidId.encoding(),
+      f,
+    }),
   }
 }
 
@@ -548,10 +550,7 @@ pub fn Methods::add_protocol_void_id(
   match self.protocol_types(proto, name, VoidId) {
     Err(e) => Err(e)
     Ok(types) =>
-      Ok({
-        ..self,
-        v_id: snoc(self.v_id, { sel: sel_named(name), types, f }),
-      })
+      Ok({ ..self, v_id: snoc(self.v_id, { sel: sel_named(name), types, f, }), })
   }
 }
 
@@ -566,10 +565,11 @@ pub fn Methods::add_void_id_id(
 ) -> Methods {
   {
     ..self,
-    v_id_id: snoc(
-      self.v_id_id,
-      { sel: sel_named(name), types: ImpSig::VoidIdId.encoding(), f },
-    ),
+    v_id_id: snoc(self.v_id_id, {
+      sel: sel_named(name),
+      types: ImpSig::VoidIdId.encoding(),
+      f,
+    }),
   }
 }
 
@@ -584,10 +584,11 @@ pub fn Methods::add_void_id_id_id(
 ) -> Methods {
   {
     ..self,
-    v_id_id_id: snoc(
-      self.v_id_id_id,
-      { sel: sel_named(name), types: ImpSig::VoidIdIdId.encoding(), f },
-    ),
+    v_id_id_id: snoc(self.v_id_id_id, {
+      sel: sel_named(name),
+      types: ImpSig::VoidIdIdId.encoding(),
+      f,
+    }),
   }
 }
 
@@ -602,10 +603,11 @@ pub fn Methods::add_void_id_i64(
 ) -> Methods {
   {
     ..self,
-    v_id_i64: snoc(
-      self.v_id_i64,
-      { sel: sel_named(name), types: ImpSig::VoidIdI64.encoding(), f },
-    ),
+    v_id_i64: snoc(self.v_id_i64, {
+      sel: sel_named(name),
+      types: ImpSig::VoidIdI64.encoding(),
+      f,
+    }),
   }
 }
 
@@ -620,10 +622,11 @@ pub fn Methods::add_void_id_id_i64(
 ) -> Methods {
   {
     ..self,
-    v_id_id_i64: snoc(
-      self.v_id_id_i64,
-      { sel: sel_named(name), types: ImpSig::VoidIdIdI64.encoding(), f },
-    ),
+    v_id_id_i64: snoc(self.v_id_id_i64, {
+      sel: sel_named(name),
+      types: ImpSig::VoidIdIdI64.encoding(),
+      f,
+    }),
   }
 }
 
@@ -638,10 +641,11 @@ pub fn Methods::add_void_id_id_id_i64(
 ) -> Methods {
   {
     ..self,
-    v_id_id_id_i64: snoc(
-      self.v_id_id_id_i64,
-      { sel: sel_named(name), types: ImpSig::VoidIdIdIdI64.encoding(), f },
-    ),
+    v_id_id_id_i64: snoc(self.v_id_id_id_i64, {
+      sel: sel_named(name),
+      types: ImpSig::VoidIdIdIdI64.encoding(),
+      f,
+    }),
   }
 }
 
@@ -656,10 +660,11 @@ pub fn Methods::add_void_id_f64(
 ) -> Methods {
   {
     ..self,
-    v_id_f64: snoc(
-      self.v_id_f64,
-      { sel: sel_named(name), types: ImpSig::VoidIdF64.encoding(), f },
-    ),
+    v_id_f64: snoc(self.v_id_f64, {
+      sel: sel_named(name),
+      types: ImpSig::VoidIdF64.encoding(),
+      f,
+    }),
   }
 }
 
@@ -674,10 +679,11 @@ pub fn Methods::add_void_rect(
 ) -> Methods {
   {
     ..self,
-    v_rect: snoc(
-      self.v_rect,
-      { sel: sel_named(name), types: ImpSig::VoidRect.encoding(), f },
-    ),
+    v_rect: snoc(self.v_rect, {
+      sel: sel_named(name),
+      types: ImpSig::VoidRect.encoding(),
+      f,
+    }),
   }
 }
 
@@ -692,10 +698,11 @@ pub fn Methods::add_void_id_rect(
 ) -> Methods {
   {
     ..self,
-    v_id_rect: snoc(
-      self.v_id_rect,
-      { sel: sel_named(name), types: ImpSig::VoidIdRect.encoding(), f },
-    ),
+    v_id_rect: snoc(self.v_id_rect, {
+      sel: sel_named(name),
+      types: ImpSig::VoidIdRect.encoding(),
+      f,
+    }),
   }
 }
 
@@ -710,7 +717,11 @@ pub fn Methods::add_bool(
 ) -> Methods {
   {
     ..self,
-    b0: snoc(self.b0, { sel: sel_named(name), types: ImpSig::Bool.encoding(), f }),
+    b0: snoc(self.b0, {
+      sel: sel_named(name),
+      types: ImpSig::Bool.encoding(),
+      f,
+    }),
   }
 }
 
@@ -725,10 +736,11 @@ pub fn Methods::add_bool_id(
 ) -> Methods {
   {
     ..self,
-    b_id: snoc(
-      self.b_id,
-      { sel: sel_named(name), types: ImpSig::BoolId.encoding(), f },
-    ),
+    b_id: snoc(self.b_id, {
+      sel: sel_named(name),
+      types: ImpSig::BoolId.encoding(),
+      f,
+    }),
   }
 }
 
@@ -745,10 +757,7 @@ pub fn Methods::add_protocol_bool_id(
   match self.protocol_types(proto, name, BoolId) {
     Err(e) => Err(e)
     Ok(types) =>
-      Ok({
-        ..self,
-        b_id: snoc(self.b_id, { sel: sel_named(name), types, f }),
-      })
+      Ok({ ..self, b_id: snoc(self.b_id, { sel: sel_named(name), types, f, }), })
   }
 }
 
@@ -763,10 +772,11 @@ pub fn Methods::add_bool_id_id(
 ) -> Methods {
   {
     ..self,
-    b_id_id: snoc(
-      self.b_id_id,
-      { sel: sel_named(name), types: ImpSig::BoolIdId.encoding(), f },
-    ),
+    b_id_id: snoc(self.b_id_id, {
+      sel: sel_named(name),
+      types: ImpSig::BoolIdId.encoding(),
+      f,
+    }),
   }
 }
 
@@ -781,7 +791,7 @@ pub fn Methods::add_id(
 ) -> Methods {
   {
     ..self,
-    i0: snoc(self.i0, { sel: sel_named(name), types: ImpSig::Id.encoding(), f }),
+    i0: snoc(self.i0, { sel: sel_named(name), types: ImpSig::Id.encoding(), f, }),
   }
 }
 
@@ -796,10 +806,11 @@ pub fn Methods::add_id_zone(
 ) -> Methods {
   {
     ..self,
-    i0: snoc(
-      self.i0,
-      { sel: sel_named(name), types: ImpSig::IdZone.encoding(), f },
-    ),
+    i0: snoc(self.i0, {
+      sel: sel_named(name),
+      types: ImpSig::IdZone.encoding(),
+      f,
+    }),
   }
 }
 
@@ -814,10 +825,11 @@ pub fn Methods::add_id_id(
 ) -> Methods {
   {
     ..self,
-    i_id: snoc(
-      self.i_id,
-      { sel: sel_named(name), types: ImpSig::IdId.encoding(), f },
-    ),
+    i_id: snoc(self.i_id, {
+      sel: sel_named(name),
+      types: ImpSig::IdId.encoding(),
+      f,
+    }),
   }
 }
 
@@ -832,10 +844,11 @@ pub fn Methods::add_id_id_id(
 ) -> Methods {
   {
     ..self,
-    i_id_id: snoc(
-      self.i_id_id,
-      { sel: sel_named(name), types: ImpSig::IdIdId.encoding(), f },
-    ),
+    i_id_id: snoc(self.i_id_id, {
+      sel: sel_named(name),
+      types: ImpSig::IdIdId.encoding(),
+      f,
+    }),
   }
 }
 
@@ -850,10 +863,11 @@ pub fn Methods::add_id_id_i64(
 ) -> Methods {
   {
     ..self,
-    i_id_i64: snoc(
-      self.i_id_i64,
-      { sel: sel_named(name), types: ImpSig::IdIdI64.encoding(), f },
-    ),
+    i_id_i64: snoc(self.i_id_i64, {
+      sel: sel_named(name),
+      types: ImpSig::IdIdI64.encoding(),
+      f,
+    }),
   }
 }
 
@@ -868,10 +882,11 @@ pub fn Methods::add_id_id_id_i64(
 ) -> Methods {
   {
     ..self,
-    i_id_id_i64: snoc(
-      self.i_id_id_i64,
-      { sel: sel_named(name), types: ImpSig::IdIdIdI64.encoding(), f },
-    ),
+    i_id_id_i64: snoc(self.i_id_id_i64, {
+      sel: sel_named(name),
+      types: ImpSig::IdIdIdI64.encoding(),
+      f,
+    }),
   }
 }
 
@@ -890,7 +905,7 @@ pub fn Methods::add_protocol_id_id_id_i64(
     Ok(types) =>
       Ok({
         ..self,
-        i_id_id_i64: snoc(self.i_id_id_i64, { sel: sel_named(name), types, f }),
+        i_id_id_i64: snoc(self.i_id_id_i64, { sel: sel_named(name), types, f, }),
       })
   }
 }
@@ -906,7 +921,11 @@ pub fn Methods::add_i64(
 ) -> Methods {
   {
     ..self,
-    n0: snoc(self.n0, { sel: sel_named(name), types: ImpSig::I64.encoding(), f }),
+    n0: snoc(self.n0, {
+      sel: sel_named(name),
+      types: ImpSig::I64.encoding(),
+      f,
+    }),
   }
 }
 
@@ -923,10 +942,7 @@ pub fn Methods::add_protocol_i64(
   match self.protocol_types(proto, name, I64) {
     Err(e) => Err(e)
     Ok(types) =>
-      Ok({
-        ..self,
-        n0: snoc(self.n0, { sel: sel_named(name), types, f }),
-      })
+      Ok({ ..self, n0: snoc(self.n0, { sel: sel_named(name), types, f, }), })
   }
 }
 
@@ -941,10 +957,11 @@ pub fn Methods::add_i64_id(
 ) -> Methods {
   {
     ..self,
-    n_id: snoc(
-      self.n_id,
-      { sel: sel_named(name), types: ImpSig::I64Id.encoding(), f },
-    ),
+    n_id: snoc(self.n_id, {
+      sel: sel_named(name),
+      types: ImpSig::I64Id.encoding(),
+      f,
+    }),
   }
 }
 
@@ -961,10 +978,7 @@ pub fn Methods::add_protocol_i64_id(
   match self.protocol_types(proto, name, I64Id) {
     Err(e) => Err(e)
     Ok(types) =>
-      Ok({
-        ..self,
-        n_id: snoc(self.n_id, { sel: sel_named(name), types, f }),
-      })
+      Ok({ ..self, n_id: snoc(self.n_id, { sel: sel_named(name), types, f, }), })
   }
 }
 
@@ -979,10 +993,11 @@ pub fn Methods::add_i64_id_i64(
 ) -> Methods {
   {
     ..self,
-    n_id_i64: snoc(
-      self.n_id_i64,
-      { sel: sel_named(name), types: ImpSig::I64IdI64.encoding(), f },
-    ),
+    n_id_i64: snoc(self.n_id_i64, {
+      sel: sel_named(name),
+      types: ImpSig::I64IdI64.encoding(),
+      f,
+    }),
   }
 }
 
@@ -997,10 +1012,11 @@ pub fn Methods::add_void_size(
 ) -> Methods {
   {
     ..self,
-    v_size: snoc(
-      self.v_size,
-      { sel: sel_named(name), types: ImpSig::VoidSize.encoding(), f },
-    ),
+    v_size: snoc(self.v_size, {
+      sel: sel_named(name),
+      types: ImpSig::VoidSize.encoding(),
+      f,
+    }),
   }
 }
 
@@ -1015,10 +1031,11 @@ pub fn Methods::add_void_id_size(
 ) -> Methods {
   {
     ..self,
-    v_id_size: snoc(
-      self.v_id_size,
-      { sel: sel_named(name), types: ImpSig::VoidIdSize.encoding(), f },
-    ),
+    v_id_size: snoc(self.v_id_size, {
+      sel: sel_named(name),
+      types: ImpSig::VoidIdSize.encoding(),
+      f,
+    }),
   }
 }
 
@@ -1037,7 +1054,7 @@ pub fn Methods::add_protocol_void_id_size(
     Ok(types) =>
       Ok({
         ..self,
-        v_id_size: snoc(self.v_id_size, { sel: sel_named(name), types, f }),
+        v_id_size: snoc(self.v_id_size, { sel: sel_named(name), types, f, }),
       })
   }
 }
@@ -1053,10 +1070,11 @@ pub fn Methods::add_f64_id_i64(
 ) -> Methods {
   {
     ..self,
-    d_id_i64: snoc(
-      self.d_id_i64,
-      { sel: sel_named(name), types: ImpSig::F64IdI64.encoding(), f },
-    ),
+    d_id_i64: snoc(self.d_id_i64, {
+      sel: sel_named(name),
+      types: ImpSig::F64IdI64.encoding(),
+      f,
+    }),
   }
 }
 
@@ -1081,34 +1099,88 @@ fn[T] install_slots(
 /// `register_class_pair`. `false` if any shape was rejected.
 pub fn Methods::install(self : Methods, cls : Class) -> Bool {
   let mut ok = true
-  if !install_slots(cls, self.v0, fn(s) { s.sel }, fn(s) { s.types }) { ok = false }
-  if !install_slots(cls, self.v_id, fn(s) { s.sel }, fn(s) { s.types }) { ok = false }
-  if !install_slots(cls, self.v_id_id, fn(s) { s.sel }, fn(s) { s.types }) { ok = false }
-  if !install_slots(cls, self.v_id_id_id, fn(s) { s.sel }, fn(s) { s.types }) { ok = false }
-  if !install_slots(cls, self.v_id_i64, fn(s) { s.sel }, fn(s) { s.types }) { ok = false }
-  if !install_slots(cls, self.v_id_id_i64, fn(s) { s.sel }, fn(s) { s.types }) { ok = false }
-  if !install_slots(cls, self.v_id_id_id_i64, fn(s) { s.sel }, fn(s) { s.types }) { ok = false }
-  if !install_slots(cls, self.v_id_f64, fn(s) { s.sel }, fn(s) { s.types }) { ok = false }
-  if !install_slots(cls, self.v_rect, fn(s) { s.sel }, fn(s) { s.types }) { ok = false }
-  if !install_slots(cls, self.v_id_rect, fn(s) { s.sel }, fn(s) { s.types }) { ok = false }
-  if !install_slots(cls, self.b0, fn(s) { s.sel }, fn(s) { s.types }) { ok = false }
-  if !install_slots(cls, self.b_id, fn(s) { s.sel }, fn(s) { s.types }) { ok = false }
-  if !install_slots(cls, self.b_id_id, fn(s) { s.sel }, fn(s) { s.types }) { ok = false }
-  if !install_slots(cls, self.i0, fn(s) { s.sel }, fn(s) { s.types }) { ok = false }
-  if !install_slots(cls, self.i_id, fn(s) { s.sel }, fn(s) { s.types }) { ok = false }
-  if !install_slots(cls, self.i_id_id, fn(s) { s.sel }, fn(s) { s.types }) { ok = false }
-  if !install_slots(cls, self.i_id_i64, fn(s) { s.sel }, fn(s) { s.types }) { ok = false }
-  if !install_slots(cls, self.i_id_id_i64, fn(s) { s.sel }, fn(s) { s.types }) { ok = false }
-  if !install_slots(cls, self.n0, fn(s) { s.sel }, fn(s) { s.types }) { ok = false }
-  if !install_slots(cls, self.n_id, fn(s) { s.sel }, fn(s) { s.types }) { ok = false }
-  if !install_slots(cls, self.n_id_i64, fn(s) { s.sel }, fn(s) { s.types }) { ok = false }
-  if !install_slots(cls, self.d_id_i64, fn(s) { s.sel }, fn(s) { s.types }) { ok = false }
-  if !install_slots(cls, self.v_size, fn(s) { s.sel }, fn(s) { s.types }) { ok = false }
-  if !install_slots(cls, self.v_id_size, fn(s) { s.sel }, fn(s) { s.types }) { ok = false }
+  if !install_slots(cls, self.v0, fn(s) { s.sel }, fn(s) { s.types }) {
+    ok = false
+  }
+  if !install_slots(cls, self.v_id, fn(s) { s.sel }, fn(s) { s.types }) {
+    ok = false
+  }
+  if !install_slots(cls, self.v_id_id, fn(s) { s.sel }, fn(s) { s.types }) {
+    ok = false
+  }
+  if !install_slots(cls, self.v_id_id_id, fn(s) { s.sel }, fn(s) { s.types }) {
+    ok = false
+  }
+  if !install_slots(cls, self.v_id_i64, fn(s) { s.sel }, fn(s) { s.types }) {
+    ok = false
+  }
+  if !install_slots(cls, self.v_id_id_i64, fn(s) { s.sel }, fn(s) { s.types }) {
+    ok = false
+  }
+  if !install_slots(cls, self.v_id_id_id_i64, fn(s) { s.sel }, fn(s) { s.types }) {
+    ok = false
+  }
+  if !install_slots(cls, self.v_id_f64, fn(s) { s.sel }, fn(s) { s.types }) {
+    ok = false
+  }
+  if !install_slots(cls, self.v_rect, fn(s) { s.sel }, fn(s) { s.types }) {
+    ok = false
+  }
+  if !install_slots(cls, self.v_id_rect, fn(s) { s.sel }, fn(s) { s.types }) {
+    ok = false
+  }
+  if !install_slots(cls, self.b0, fn(s) { s.sel }, fn(s) { s.types }) {
+    ok = false
+  }
+  if !install_slots(cls, self.b_id, fn(s) { s.sel }, fn(s) { s.types }) {
+    ok = false
+  }
+  if !install_slots(cls, self.b_id_id, fn(s) { s.sel }, fn(s) { s.types }) {
+    ok = false
+  }
+  if !install_slots(cls, self.i0, fn(s) { s.sel }, fn(s) { s.types }) {
+    ok = false
+  }
+  if !install_slots(cls, self.i_id, fn(s) { s.sel }, fn(s) { s.types }) {
+    ok = false
+  }
+  if !install_slots(cls, self.i_id_id, fn(s) { s.sel }, fn(s) { s.types }) {
+    ok = false
+  }
+  if !install_slots(cls, self.i_id_i64, fn(s) { s.sel }, fn(s) { s.types }) {
+    ok = false
+  }
+  if !install_slots(cls, self.i_id_id_i64, fn(s) { s.sel }, fn(s) { s.types }) {
+    ok = false
+  }
+  if !install_slots(cls, self.n0, fn(s) { s.sel }, fn(s) { s.types }) {
+    ok = false
+  }
+  if !install_slots(cls, self.n_id, fn(s) { s.sel }, fn(s) { s.types }) {
+    ok = false
+  }
+  if !install_slots(cls, self.n_id_i64, fn(s) { s.sel }, fn(s) { s.types }) {
+    ok = false
+  }
+  if !install_slots(cls, self.d_id_i64, fn(s) { s.sel }, fn(s) { s.types }) {
+    ok = false
+  }
+  if !install_slots(cls, self.v_size, fn(s) { s.sel }, fn(s) { s.types }) {
+    ok = false
+  }
+  if !install_slots(cls, self.v_id_size, fn(s) { s.sel }, fn(s) { s.types }) {
+    ok = false
+  }
   if !self.inv.is_empty() {
     // One -forwardInvocation: (void_id IMP) routes every invocation method;
     // it may already exist on a reused class.
-    ignore(class_add_method(cls, sel_named("forwardInvocation:"), ImpSig::VoidId.encoding()))
+    ignore(
+      class_add_method(
+        cls,
+        sel_named("forwardInvocation:"),
+        ImpSig::VoidId.encoding(),
+      ),
+    )
     for s in self.inv {
       // `false` when a reused class already has it.
       ignore(objc2_class_add_forwarded(cls, s.sel, s.types))
@@ -1137,7 +1209,7 @@ pub fn Methods::add_invocation(
   types : Bytes,
   f : (Object, Invocation) -> Unit,
 ) -> Methods {
-  { ..self, inv: snoc(self.inv, { sel: sel_named(name), types, f }) }
+  { ..self, inv: snoc(self.inv, { sel: sel_named(name), types, f, }), }
 }
 
 ///|
@@ -1164,7 +1236,10 @@ fn find_unit(items : Array[SlotUnit], sel : Sel) -> ((Object) -> Unit)? {
 }
 
 ///|
-fn find_void_id(items : Array[SlotVoidId], sel : Sel) -> ((Object, Object?) -> Unit)? {
+fn find_void_id(
+  items : Array[SlotVoidId],
+  sel : Sel,
+) -> ((Object, Object?) -> Unit)? {
   for item in items {
     if item.sel == sel {
       return Some(item.f)
@@ -1288,7 +1363,10 @@ fn find_bool(items : Array[SlotBool], sel : Sel) -> ((Object) -> Bool)? {
 }
 
 ///|
-fn find_bool_id(items : Array[SlotBoolId], sel : Sel) -> ((Object, Object?) -> Bool)? {
+fn find_bool_id(
+  items : Array[SlotBoolId],
+  sel : Sel,
+) -> ((Object, Object?) -> Bool)? {
   for item in items {
     if item.sel == sel {
       return Some(item.f)
@@ -1321,7 +1399,10 @@ fn find_id(items : Array[SlotId], sel : Sel) -> ((Object) -> Object?)? {
 }
 
 ///|
-fn find_id_id(items : Array[SlotIdId], sel : Sel) -> ((Object, Object?) -> Object?)? {
+fn find_id_id(
+  items : Array[SlotIdId],
+  sel : Sel,
+) -> ((Object, Object?) -> Object?)? {
   for item in items {
     if item.sel == sel {
       return Some(item.f)
@@ -1380,7 +1461,10 @@ fn find_i64(items : Array[SlotI64], sel : Sel) -> ((Object) -> Int64)? {
 }
 
 ///|
-fn find_i64_id(items : Array[SlotI64Id], sel : Sel) -> ((Object, Object?) -> Int64)? {
+fn find_i64_id(
+  items : Array[SlotI64Id],
+  sel : Sel,
+) -> ((Object, Object?) -> Int64)? {
   for item in items {
     if item.sel == sel {
       return Some(item.f)
@@ -1495,162 +1579,162 @@ pub fn Methods::host(self : Methods) -> ClassHost {
   let inv = self.inv
   let forward_sel = sel_named("forwardInvocation:")
   ClassHost::empty()
-    .on_void_self(fn(me, sel) {
-      match find_unit(v0, sel) {
-        Some(f) => f(me)
-        None => ()
-      }
-    })
-    .on_void_id(fn(me, sel, arg) {
-      match find_void_id(v_id, sel) {
-        Some(f) => f(me, arg)
-        None =>
-          if sel == forward_sel && !inv.is_empty() {
-            match arg {
-              Some(obj) => {
-                let invocation = Invocation::from_object(obj)
-                match find_invocation(inv, invocation.selector()) {
-                  Some(f) => f(me, invocation)
-                  // Not ours: the zeroed result stands (no exception
-                  // crosses MoonBit frames).
-                  None => ()
-                }
+  .on_void_self(fn(me, sel) {
+    match find_unit(v0, sel) {
+      Some(f) => f(me)
+      None => ()
+    }
+  })
+  .on_void_id(fn(me, sel, arg) {
+    match find_void_id(v_id, sel) {
+      Some(f) => f(me, arg)
+      None =>
+        if sel == forward_sel && !inv.is_empty() {
+          match arg {
+            Some(obj) => {
+              let invocation = Invocation::from_object(obj)
+              match find_invocation(inv, invocation.selector()) {
+                Some(f) => f(me, invocation)
+                // Not ours: the zeroed result stands (no exception
+                // crosses MoonBit frames).
+                None => ()
               }
-              None => ()
             }
+            None => ()
           }
-      }
-    })
-    .on_void_id_id(fn(me, sel, a, b) {
-      match find_void_id_id(v_id_id, sel) {
-        Some(f) => f(me, a, b)
-        None => ()
-      }
-    })
-    .on_void_id_id_id(fn(me, sel, a, b, c) {
-      match find_void_id_id_id(v_id_id_id, sel) {
-        Some(f) => f(me, a, b, c)
-        None => ()
-      }
-    })
-    .on_void_id_i64(fn(me, sel, arg, x) {
-      match find_void_id_i64(v_id_i64, sel) {
-        Some(f) => f(me, arg, x)
-        None => ()
-      }
-    })
-    .on_void_id_id_i64(fn(me, sel, a, b, x) {
-      match find_void_id_id_i64(v_id_id_i64, sel) {
-        Some(f) => f(me, a, b, x)
-        None => ()
-      }
-    })
-    .on_void_id_id_id_i64(fn(me, sel, a, b, c, x) {
-      match find_void_id_id_id_i64(v_id_id_id_i64, sel) {
-        Some(f) => f(me, a, b, c, x)
-        None => ()
-      }
-    })
-    .on_void_id_f64(fn(me, sel, arg, x) {
-      match find_void_id_f64(v_id_f64, sel) {
-        Some(f) => f(me, arg, x)
-        None => ()
-      }
-    })
-    .on_void_d4(fn(me, sel, a, b, c, d) {
-      match find_void_rect(v_rect, sel) {
-        Some(f) => f(me, a, b, c, d)
-        None => ()
-      }
-    })
-    .on_void_id_d4(fn(me, sel, arg, a, b, c, d) {
-      match find_void_id_rect(v_id_rect, sel) {
-        Some(f) => f(me, arg, a, b, c, d)
-        None => ()
-      }
-    })
-    .on_bool_self(fn(me, sel) {
-      match find_bool(b0, sel) {
-        Some(f) => f(me)
-        None => false
-      }
-    })
-    .on_bool_id(fn(me, sel, arg) {
-      match find_bool_id(b_id, sel) {
-        Some(f) => f(me, arg)
-        None => false
-      }
-    })
-    .on_bool_id_id(fn(me, sel, a, b) {
-      match find_bool_id_id(b_id_id, sel) {
-        Some(f) => f(me, a, b)
-        None => false
-      }
-    })
-    .on_id_self(fn(me, sel) {
-      match find_id(i0, sel) {
-        Some(f) => f(me)
-        None => None
-      }
-    })
-    .on_id_id(fn(me, sel, arg) {
-      match find_id_id(i_id, sel) {
-        Some(f) => f(me, arg)
-        None => None
-      }
-    })
-    .on_id_id_id(fn(me, sel, a, b) {
-      match find_id_id_id(i_id_id, sel) {
-        Some(f) => f(me, a, b)
-        None => None
-      }
-    })
-    .on_id_id_i64(fn(me, sel, arg, x) {
-      match find_id_id_i64(i_id_i64, sel) {
-        Some(f) => f(me, arg, x)
-        None => None
-      }
-    })
-    .on_id_id_id_i64(fn(me, sel, a, b, x) {
-      match find_id_id_id_i64(i_id_id_i64, sel) {
-        Some(f) => f(me, a, b, x)
-        None => None
-      }
-    })
-    .on_i64(fn(me, sel) {
-      match find_i64(n0, sel) {
-        Some(f) => f(me)
-        None => 0L
-      }
-    })
-    .on_i64_id(fn(me, sel, arg) {
-      match find_i64_id(n_id, sel) {
-        Some(f) => f(me, arg)
-        None => 0L
-      }
-    })
-    .on_i64_id_i64(fn(me, sel, arg, x) {
-      match find_i64_id_i64(n_id_i64, sel) {
-        Some(f) => f(me, arg, x)
-        None => 0L
-      }
-    })
-    .on_f64_id_i64(fn(me, sel, arg, x) {
-      match find_f64_id_i64(d_id_i64, sel) {
-        Some(f) => f(me, arg, x)
-        None => 0.0
-      }
-    })
-    .on_void_d2(fn(me, sel, a, b) {
-      match find_void_size(v_size, sel) {
-        Some(f) => f(me, a, b)
-        None => ()
-      }
-    })
-    .on_void_id_d2(fn(me, sel, arg, a, b) {
-      match find_void_id_size(v_id_size, sel) {
-        Some(f) => f(me, arg, a, b)
-        None => ()
-      }
-    })
+        }
+    }
+  })
+  .on_void_id_id(fn(me, sel, a, b) {
+    match find_void_id_id(v_id_id, sel) {
+      Some(f) => f(me, a, b)
+      None => ()
+    }
+  })
+  .on_void_id_id_id(fn(me, sel, a, b, c) {
+    match find_void_id_id_id(v_id_id_id, sel) {
+      Some(f) => f(me, a, b, c)
+      None => ()
+    }
+  })
+  .on_void_id_i64(fn(me, sel, arg, x) {
+    match find_void_id_i64(v_id_i64, sel) {
+      Some(f) => f(me, arg, x)
+      None => ()
+    }
+  })
+  .on_void_id_id_i64(fn(me, sel, a, b, x) {
+    match find_void_id_id_i64(v_id_id_i64, sel) {
+      Some(f) => f(me, a, b, x)
+      None => ()
+    }
+  })
+  .on_void_id_id_id_i64(fn(me, sel, a, b, c, x) {
+    match find_void_id_id_id_i64(v_id_id_id_i64, sel) {
+      Some(f) => f(me, a, b, c, x)
+      None => ()
+    }
+  })
+  .on_void_id_f64(fn(me, sel, arg, x) {
+    match find_void_id_f64(v_id_f64, sel) {
+      Some(f) => f(me, arg, x)
+      None => ()
+    }
+  })
+  .on_void_d4(fn(me, sel, a, b, c, d) {
+    match find_void_rect(v_rect, sel) {
+      Some(f) => f(me, a, b, c, d)
+      None => ()
+    }
+  })
+  .on_void_id_d4(fn(me, sel, arg, a, b, c, d) {
+    match find_void_id_rect(v_id_rect, sel) {
+      Some(f) => f(me, arg, a, b, c, d)
+      None => ()
+    }
+  })
+  .on_bool_self(fn(me, sel) {
+    match find_bool(b0, sel) {
+      Some(f) => f(me)
+      None => false
+    }
+  })
+  .on_bool_id(fn(me, sel, arg) {
+    match find_bool_id(b_id, sel) {
+      Some(f) => f(me, arg)
+      None => false
+    }
+  })
+  .on_bool_id_id(fn(me, sel, a, b) {
+    match find_bool_id_id(b_id_id, sel) {
+      Some(f) => f(me, a, b)
+      None => false
+    }
+  })
+  .on_id_self(fn(me, sel) {
+    match find_id(i0, sel) {
+      Some(f) => f(me)
+      None => None
+    }
+  })
+  .on_id_id(fn(me, sel, arg) {
+    match find_id_id(i_id, sel) {
+      Some(f) => f(me, arg)
+      None => None
+    }
+  })
+  .on_id_id_id(fn(me, sel, a, b) {
+    match find_id_id_id(i_id_id, sel) {
+      Some(f) => f(me, a, b)
+      None => None
+    }
+  })
+  .on_id_id_i64(fn(me, sel, arg, x) {
+    match find_id_id_i64(i_id_i64, sel) {
+      Some(f) => f(me, arg, x)
+      None => None
+    }
+  })
+  .on_id_id_id_i64(fn(me, sel, a, b, x) {
+    match find_id_id_id_i64(i_id_id_i64, sel) {
+      Some(f) => f(me, a, b, x)
+      None => None
+    }
+  })
+  .on_i64(fn(me, sel) {
+    match find_i64(n0, sel) {
+      Some(f) => f(me)
+      None => 0L
+    }
+  })
+  .on_i64_id(fn(me, sel, arg) {
+    match find_i64_id(n_id, sel) {
+      Some(f) => f(me, arg)
+      None => 0L
+    }
+  })
+  .on_i64_id_i64(fn(me, sel, arg, x) {
+    match find_i64_id_i64(n_id_i64, sel) {
+      Some(f) => f(me, arg, x)
+      None => 0L
+    }
+  })
+  .on_f64_id_i64(fn(me, sel, arg, x) {
+    match find_f64_id_i64(d_id_i64, sel) {
+      Some(f) => f(me, arg, x)
+      None => 0.0
+    }
+  })
+  .on_void_d2(fn(me, sel, a, b) {
+    match find_void_size(v_size, sel) {
+      Some(f) => f(me, a, b)
+      None => ()
+    }
+  })
+  .on_void_id_d2(fn(me, sel, arg, a, b) {
+    match find_void_id_size(v_id_size, sel) {
+      Some(f) => f(me, arg, a, b)
+      None => ()
+    }
+  })
 }

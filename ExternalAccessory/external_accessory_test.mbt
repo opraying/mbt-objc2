@@ -19,7 +19,8 @@ fn[T] need(value : T?, what : String) -> T {
 ///|
 /// `NSAppleScript` is a macOS-only Foundation class.
 fn on_macos() -> Bool {
-  @Objc2Runtime.adopt_class(@Objc2Runtime.class_get(b"NSAppleScript")) is Some(_)
+  @Objc2Runtime.adopt_class(@Objc2Runtime.class_get(b"NSAppleScript"))
+  is Some(_)
 }
 
 ///|
@@ -31,7 +32,9 @@ test "EAAccessoryManager connected accessories" {
   let arr = mgr.connected_accessories()
   // Any accessory that is listed must report itself connected.
   arr.each(fn(acc) {
-    assert_true(acc.is_connected()) catch { _ => abort("is_connected") }
+    assert_true(acc.is_connected()) catch {
+      _ => abort("is_connected")
+    }
   })
   mgr.unregister_for_local_notifications()
 }
@@ -50,10 +53,16 @@ test "ExternalAccessory constants" {
     "EAAccessoryDidConnectNotification",
   )
   assert_eq(
-    need(@ExternalAccessory.ea_accessory_did_disconnect_notification(), "disconnect"),
+    need(
+      @ExternalAccessory.ea_accessory_did_disconnect_notification(),
+      "disconnect",
+    ),
     "EAAccessoryDidDisconnectNotification",
   )
-  assert_eq(need(@ExternalAccessory.ea_accessory_key(), "key"), "EAAccessoryKey")
+  assert_eq(
+    need(@ExternalAccessory.ea_accessory_key(), "key"),
+    "EAAccessoryKey",
+  )
   assert_eq(
     need(
       @ExternalAccessory.ea_bluetooth_accessory_picker_error_domain(),
@@ -68,8 +77,14 @@ test "ExternalAccessory constants" {
   }
   assert_eq(@ExternalAccessory.EAConnectionIDNone, 0U)
   assert_eq(@ExternalAccessory.EABluetoothAccessoryPickerResultCancelled, 2L)
-  assert_eq(@ExternalAccessory.EAWiFiUnconfiguredAccessoryBrowserStateConfiguring, 3L)
-  assert_eq(@ExternalAccessory.EAWiFiUnconfiguredAccessoryProperties::supports_home_kit().bits(), 4L)
+  assert_eq(
+    @ExternalAccessory.EAWiFiUnconfiguredAccessoryBrowserStateConfiguring,
+    3L,
+  )
+  assert_eq(
+    @ExternalAccessory.EAWiFiUnconfiguredAccessoryProperties::supports_home_kit().bits(),
+    4L,
+  )
 }
 
 ///|
@@ -82,8 +97,14 @@ test "EAWiFiUnconfiguredAccessoryBrowser delegate without searching (iOS)" {
   }
   let alloc = @ExternalAccessory.EAWiFiUnconfiguredAccessoryBrowser::alloc()
   let delegate = @Foundation.NSObject::new()
-  let browser = alloc.init_with_delegate(delegate=@ExternalAccessory.EAWiFiUnconfiguredAccessoryBrowserDelegate::from_object(delegate.as_object()))
-  assert_true(need(browser.delegate(), "delegate").as_object() == delegate.as_object())
+  let browser = alloc.init_with_delegate(
+    delegate=@ExternalAccessory.EAWiFiUnconfiguredAccessoryBrowserDelegate::from_object(
+      delegate.as_object(),
+    ),
+  )
+  assert_true(
+    need(browser.delegate(), "delegate").as_object() == delegate.as_object(),
+  )
   browser.set_delegate(None)
   assert_true(browser.delegate() is None)
   let found = browser.unconfigured_accessories()

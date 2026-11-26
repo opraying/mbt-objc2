@@ -73,9 +73,7 @@ pub fn nonnull_object(p : NullableObject, what : String) -> Object {
 fn[T] nil_result_abort(what : String) -> T {
   match take_exception() {
     Some(exc) =>
-      abort(
-        "\{what} raised \{runtime_utf8_to_string(exception_message(exc))}",
-      )
+      abort("\{what} raised \{runtime_utf8_to_string(exception_message(exc))}")
     None => abort("\{what} returned nil")
   }
 }
@@ -216,7 +214,7 @@ pub extern "C" fn sel_name(sel : Sel) -> Bytes = "objc2_sel_name"
 pub extern "C" fn class_name(cls : Class) -> Bytes = "objc2_class_name"
 
 ///|
-pub impl Eq for Sel with equal(self, other) {
+pub impl Eq for Sel with fn equal(self, other) {
   objc2_sel_eq(self, other)
 }
 
@@ -224,7 +222,7 @@ pub impl Eq for Sel with equal(self, other) {
 pub extend Sel with Eq::{equal, not_equal}
 
 ///|
-pub impl Eq for Class with equal(self, other) {
+pub impl Eq for Class with fn equal(self, other) {
   objc2_class_eq(self, other)
 }
 
@@ -334,7 +332,7 @@ pub fn CocoaError::exception(self : CocoaError) -> Exception? {
 }
 
 ///|
-pub impl Show for CocoaError with output(self, logger) {
+pub impl Show for CocoaError with fn output(self, logger) {
   match self {
     Failed(_) => {
       logger.write_string(self.domain())
@@ -492,7 +490,7 @@ extern "C" fn objc2_ptr_write_bytes(dst : Ptr, src : Bytes) -> Unit = "objc2_ptr
 ///|
 /// Copy `len` bytes from an interior pointer into fresh MoonBit `Bytes`.
 /// Returns empty `Bytes` if `p` is NULL or `len <= 0`.
-pub fn ptr_read_bytes(p : Ptr, len : Int) -> Bytes {
+pub fn ptr_read_bytes(p : Ptr, len : Int32) -> Bytes {
   objc2_ptr_read_bytes(p, len)
 }
 
@@ -522,7 +520,7 @@ pub extern "C" fn ptr_addr(p : Ptr) -> Int64 = "objc2_ptr_addr"
 extern "C" fn objc2_ptr_eq(a : Ptr, b : Ptr) -> Bool = "objc2_ptr_eq"
 
 ///|
-pub impl Eq for Ptr with equal(self, other) {
+pub impl Eq for Ptr with fn equal(self, other) {
   objc2_ptr_eq(self, other)
 }
 
@@ -551,7 +549,7 @@ pub fn Ptr::is_null(self : Ptr) -> Bool {
 ///|
 /// Method form of `ptr_read_bytes`: copy `len` bytes out of `self`.
 /// Empty `Bytes` for NULL or `len <= 0`.
-pub fn Ptr::read_bytes(self : Ptr, len : Int) -> Bytes {
+pub fn Ptr::read_bytes(self : Ptr, len : Int32) -> Bytes {
   ptr_read_bytes(self, len)
 }
 
@@ -686,7 +684,7 @@ pub fn[C : IsCFType] cf_description(cf : C) -> String {
 pub extern "C" fn cf_raw_release(cf : CFType) -> Unit = "objc2_cf_raw_release"
 
 ///|
-pub impl Eq for CFType with equal(self, other) {
+pub impl Eq for CFType with fn equal(self, other) {
   cf_equal(self, other)
 }
 
@@ -699,17 +697,17 @@ pub extend CFType with Eq::{equal, not_equal}
 /// Plain C handles (`AudioComponent`, `Icon`, `MIDIClient`) do NOT
 /// implement `IsCFType` because `CFRelease` would crash on them.
 pub(open) trait IsCFType {
-  as_cftype(Self) -> CFType
-  from_cftype(CFType) -> Self
+  fn as_cftype(Self) -> CFType
+  fn from_cftype(CFType) -> Self
 }
 
 ///|
-pub impl IsCFType for CFType with as_cftype(self) {
+pub impl IsCFType for CFType with fn as_cftype(self) {
   self
 }
 
 ///|
-pub impl IsCFType for CFType with from_cftype(cf) {
+pub impl IsCFType for CFType with fn from_cftype(cf) {
   cf
 }
 
@@ -778,7 +776,7 @@ pub fn[T : IsCFType] CFRetained::adopt(raw : T) -> CFRetained[T]? {
   if objc2_cfbox_is_null(b) {
     None
   } else {
-    Some({ box: objc2_assume_cfbox(b), raw_ty: raw })
+    Some({ box: objc2_assume_cfbox(b), raw_ty: raw, })
   }
 }
 
@@ -790,7 +788,7 @@ pub fn[T : IsCFType] CFRetained::retain(raw : T) -> CFRetained[T]? {
   if objc2_cfbox_is_null(b) {
     None
   } else {
-    Some({ box: objc2_assume_cfbox(b), raw_ty: raw })
+    Some({ box: objc2_assume_cfbox(b), raw_ty: raw, })
   }
 }
 
@@ -830,7 +828,7 @@ pub fn[T] CFRetained::as_cftype(self : CFRetained[T]) -> CFType {
 pub fn[T, U : IsCFType] CFRetained::cast_unchecked(
   self : CFRetained[T],
 ) -> CFRetained[U] {
-  { box: self.box, raw_ty: U::from_cftype(objc2_cf_box_peek(self.box)) }
+  { box: self.box, raw_ty: U::from_cftype(objc2_cf_box_peek(self.box)), }
 }
 
 ///|
@@ -869,7 +867,7 @@ pub fn[T] CFRetained::is_released(self : CFRetained[T]) -> Bool {
 /// `CFEqual` on the two inner references (two released handles are equal).
 /// Reads the pointers with `objc2_cf_box_peek` + `keep_alive` rather than
 /// `as_cftype`, which would push a retain into the autorelease pool.
-pub impl[T] Eq for CFRetained[T] with equal(self, other) {
+pub impl[T] Eq for CFRetained[T] with fn equal(self, other) {
   let r = cf_equal(objc2_cf_box_peek(self.box), objc2_cf_box_peek(other.box))
   objc2_cf_box_keep_alive(self.box)
   objc2_cf_box_keep_alive(other.box)
@@ -882,7 +880,7 @@ pub extend CFRetained with Eq::{equal, not_equal}
 ///|
 /// `CFHash` of the inner reference, so `CFRetained[T]` works as a `Map` /
 /// `HashSet` key with `CFEqual` semantics.
-pub impl[T] Hash for CFRetained[T] with hash_combine(self, hasher) {
+pub impl[T] Hash for CFRetained[T] with fn hash_combine(self, hasher) {
   let h = cf_hash(objc2_cf_box_peek(self.box))
   objc2_cf_box_keep_alive(self.box)
   hasher.combine_uint64(h)
@@ -894,7 +892,7 @@ pub extend CFRetained with Hash::{hash_combine, hash}
 ///|
 /// `CFCopyDescription` of the inner reference (`"\{s}"`, `println`,
 /// `inspect`). A released handle prints `<released CFRetained>`.
-pub impl[T] Show for CFRetained[T] with output(self, logger) {
+pub impl[T] Show for CFRetained[T] with fn output(self, logger) {
   let p = objc2_cf_box_peek(self.box)
   let d = if cftype_is_null(p) {
     "<released CFRetained>"
@@ -1139,7 +1137,10 @@ pub extern "C" fn nsstring_length(obj : Object) -> Int32 = "objc2_nsstring_lengt
 
 ///|
 #borrow(receiver, sel)
-extern "C" fn objc2_try_msg_send_void(receiver : Object, sel : Sel) -> NullableObject = "objc2_try_msg_send_void"
+extern "C" fn objc2_try_msg_send_void(
+  receiver : Object,
+  sel : Sel,
+) -> NullableObject = "objc2_try_msg_send_void"
 
 ///|
 #borrow(receiver, sel)
@@ -1300,7 +1301,7 @@ extern "C" fn objc2_block_void(
 /// `void (^)(id)`. Nil argument is `None` (`NullableObject` across FFI).
 #borrow(closure)
 extern "C" fn objc2_block_id(
-  invoke : FuncRef[(((Object?) -> Unit), NullableObject) -> Unit],
+  invoke : FuncRef[((Object?) -> Unit, NullableObject) -> Unit],
   closure : (Object?) -> Unit,
 ) -> NullableObject = "objc2_block_id"
 
@@ -1308,7 +1309,9 @@ extern "C" fn objc2_block_id(
 /// `void (^)(id, id)`. Nil arguments are `None`.
 #borrow(closure)
 extern "C" fn objc2_block_id_id(
-  invoke : FuncRef[(((Object?, Object?) -> Unit), NullableObject, NullableObject) -> Unit],
+  invoke : FuncRef[
+    ((Object?, Object?) -> Unit, NullableObject, NullableObject) -> Unit,
+  ],
   closure : (Object?, Object?) -> Unit,
 ) -> NullableObject = "objc2_block_id_id"
 
@@ -1316,7 +1319,7 @@ extern "C" fn objc2_block_id_id(
 /// `void (^)(BOOL, id)`. Common Cocoa `(BOOL, NSError *)` completion signature.
 #borrow(closure)
 extern "C" fn objc2_block_bool_id(
-  invoke : FuncRef[(((Bool, Object?) -> Unit), Int32, NullableObject) -> Unit],
+  invoke : FuncRef[((Bool, Object?) -> Unit, Int32, NullableObject) -> Unit],
   closure : (Bool, Object?) -> Unit,
 ) -> NullableObject = "objc2_block_bool_id"
 
@@ -1376,7 +1379,7 @@ pub fn block_bool_id(f : (Bool, Object?) -> Unit) -> Block? {
 /// `(NSURLSessionAuthChallengeDisposition, NSURLCredential *)`.
 #borrow(closure)
 extern "C" fn objc2_block_i64_id(
-  invoke : FuncRef[(((Int64, Object?) -> Unit), Int64, NullableObject) -> Unit],
+  invoke : FuncRef[((Int64, Object?) -> Unit, Int64, NullableObject) -> Unit],
   closure : (Int64, Object?) -> Unit,
 ) -> NullableObject = "objc2_block_i64_id"
 
@@ -1392,7 +1395,7 @@ pub fn block_i64_id(f : (Int64, Object?) -> Unit) -> Block? {
 /// `void (^)(id, NSUInteger, BOOL *)`. Return `true` to stop.
 #borrow(closure)
 extern "C" fn objc2_block_id_idx_stop(
-  invoke : FuncRef[(((Object?, Int64) -> Bool), NullableObject, Int64) -> Int32],
+  invoke : FuncRef[((Object?, Int64) -> Bool, NullableObject, Int64) -> Int32],
   closure : (Object?, Int64) -> Bool,
 ) -> NullableObject = "objc2_block_id_idx_stop"
 
@@ -1420,7 +1423,7 @@ pub fn block_id_idx_stop(f : (Object?, UInt64) -> Bool) -> Block? {
 /// `void (^)(BOOL)`. Simple boolean completion callback.
 #borrow(closure)
 extern "C" fn objc2_block_bool(
-  invoke : FuncRef[(((Bool) -> Unit), Int32) -> Unit],
+  invoke : FuncRef[((Bool) -> Unit, Int32) -> Unit],
   closure : (Bool) -> Unit,
 ) -> NullableObject = "objc2_block_bool"
 
@@ -1436,7 +1439,7 @@ pub fn block_bool(f : (Bool) -> Unit) -> Block? {
 /// `void (^)(NSInteger)`. Integer status / index callback.
 #borrow(closure)
 extern "C" fn objc2_block_i64(
-  invoke : FuncRef[(((Int64) -> Unit), Int64) -> Unit],
+  invoke : FuncRef[((Int64) -> Unit, Int64) -> Unit],
   closure : (Int64) -> Unit,
 ) -> NullableObject = "objc2_block_i64"
 
@@ -1489,7 +1492,7 @@ pub fn block_id_id_id(f : (Object?, Object?, Object?) -> Unit) -> Block? {
 #borrow(closure)
 extern "C" fn objc2_block_comparator(
   invoke : FuncRef[
-    (((Object?, Object?) -> Int64), NullableObject, NullableObject) -> Int64,
+    ((Object?, Object?) -> Int64, NullableObject, NullableObject) -> Int64,
   ],
   closure : (Object?, Object?) -> Int64,
 ) -> NullableObject = "objc2_block_comparator"
@@ -1511,7 +1514,7 @@ pub fn block_comparator(f : (Object?, Object?) -> Int64) -> Block? {
 /// `BOOL (^)(id)`. Predicate Block returning `Bool`.
 #borrow(closure)
 extern "C" fn objc2_block_predicate(
-  invoke : FuncRef[(((Object?) -> Bool), NullableObject) -> Int32],
+  invoke : FuncRef[((Object?) -> Bool, NullableObject) -> Int32],
   closure : (Object?) -> Bool,
 ) -> NullableObject = "objc2_block_predicate"
 
@@ -1522,13 +1525,7 @@ extern "C" fn objc2_block_predicate(
 pub fn block_predicate(f : (Object?) -> Bool) -> Block? {
   adopt_block(
     objc2_block_predicate(
-      fn(g, x) {
-        if g(adopt_object(x)) {
-          (1 : Int32)
-        } else {
-          (0 : Int32)
-        }
-      },
+      fn(g, x) { if g(adopt_object(x)) { (1 : Int32) } else { (0 : Int32) } },
       f,
     ),
   )
@@ -1538,7 +1535,7 @@ pub fn block_predicate(f : (Object?) -> Bool) -> Block? {
 /// `void (^)(id, BOOL)`. Object + boolean flag completion callback.
 #borrow(closure)
 extern "C" fn objc2_block_id_bool(
-  invoke : FuncRef[(((Object?, Bool) -> Unit), NullableObject, Int32) -> Unit],
+  invoke : FuncRef[((Object?, Bool) -> Unit, NullableObject, Int32) -> Unit],
   closure : (Object?, Bool) -> Unit,
 ) -> NullableObject = "objc2_block_id_bool"
 
@@ -1561,7 +1558,7 @@ pub fn block_id_bool(f : (Object?, Bool) -> Unit) -> Block? {
 #borrow(closure)
 extern "C" fn objc2_block_id_id_stop(
   invoke : FuncRef[
-    (((Object?, Object?) -> Bool), NullableObject, NullableObject) -> Int32,
+    ((Object?, Object?) -> Bool, NullableObject, NullableObject) -> Int32,
   ],
   closure : (Object?, Object?) -> Bool,
 ) -> NullableObject = "objc2_block_id_id_stop"
@@ -1590,7 +1587,7 @@ pub fn block_id_id_stop(f : (Object?, Object?) -> Bool) -> Block? {
 /// `void (^)(double)`.
 #borrow(closure)
 extern "C" fn objc2_block_f64(
-  invoke : FuncRef[(((Double) -> Unit), Double) -> Unit],
+  invoke : FuncRef[((Double) -> Unit, Double) -> Unit],
   closure : (Double) -> Unit,
 ) -> NullableObject = "objc2_block_f64"
 
@@ -1606,15 +1603,15 @@ pub fn block_f64(f : (Double) -> Unit) -> Block? {
 /// `void (^)(int32_t)`.
 #borrow(closure)
 extern "C" fn objc2_block_i32(
-  invoke : FuncRef[(((Int) -> Unit), Int) -> Unit],
-  closure : (Int) -> Unit,
+  invoke : FuncRef[((Int32) -> Unit, Int32) -> Unit],
+  closure : (Int32) -> Unit,
 ) -> NullableObject = "objc2_block_i32"
 
 ///|
 /// Heap ObjC Block `void (^)(int)` that calls `f`. The closure is retained for
 /// the Block's lifetime and runs with the MoonBit lock held on whichever
 /// thread invokes the Block. `None` only if the Block cannot be allocated.
-pub fn block_i32(f : (Int) -> Unit) -> Block? {
+pub fn block_i32(f : (Int32) -> Unit) -> Block? {
   adopt_block(objc2_block_i32(fn(g, v) { g(v) }, f))
 }
 
@@ -1622,15 +1619,15 @@ pub fn block_i32(f : (Int) -> Unit) -> Block? {
 /// `void (^)(uint32_t)` (`PGDeviceDescriptor.raiseInterrupt`).
 #borrow(closure)
 extern "C" fn objc2_block_u32(
-  invoke : FuncRef[(((UInt) -> Unit), UInt) -> Unit],
-  closure : (UInt) -> Unit,
+  invoke : FuncRef[((UInt32) -> Unit, UInt32) -> Unit],
+  closure : (UInt32) -> Unit,
 ) -> NullableObject = "objc2_block_u32"
 
 ///|
 /// Heap ObjC Block `void (^)(uint32_t)` that calls `f`. The closure is retained for
 /// the Block's lifetime and runs with the MoonBit lock held on whichever
 /// thread invokes the Block. `None` only if the Block cannot be allocated.
-pub fn block_u32(f : (UInt) -> Unit) -> Block? {
+pub fn block_u32(f : (UInt32) -> Unit) -> Block? {
   adopt_block(objc2_block_u32(fn(g, v) { g(v) }, f))
 }
 
@@ -1638,7 +1635,7 @@ pub fn block_u32(f : (UInt) -> Unit) -> Block? {
 /// `void (^)(id, double)`.
 #borrow(closure)
 extern "C" fn objc2_block_id_f64(
-  invoke : FuncRef[(((Object?, Double) -> Unit), NullableObject, Double) -> Unit],
+  invoke : FuncRef[((Object?, Double) -> Unit, NullableObject, Double) -> Unit],
   closure : (Object?, Double) -> Unit,
 ) -> NullableObject = "objc2_block_id_f64"
 
@@ -1654,7 +1651,7 @@ pub fn block_id_f64(f : (Object?, Double) -> Unit) -> Block? {
 /// `id (^)(void)`. The Block returns `+0` (autoreleased) like clang Blocks.
 #borrow(closure)
 extern "C" fn objc2_block_ret_id(
-  invoke : FuncRef[((() -> Object?)) -> Object],
+  invoke : FuncRef[(() -> Object?) -> Object],
   closure : () -> Object?,
 ) -> NullableObject = "objc2_block_ret_id"
 
@@ -1670,7 +1667,7 @@ pub fn block_ret_id(f : () -> Object?) -> Block? {
 /// `id (^)(id)`.
 #borrow(closure)
 extern "C" fn objc2_block_id_ret_id(
-  invoke : FuncRef[(((Object?) -> Object?), NullableObject) -> Object],
+  invoke : FuncRef[((Object?) -> Object?, NullableObject) -> Object],
   closure : (Object?) -> Object?,
 ) -> NullableObject = "objc2_block_id_ret_id"
 
@@ -1689,7 +1686,7 @@ pub fn block_id_ret_id(f : (Object?) -> Object?) -> Block? {
 /// `NSString *(^)(double)`).
 #borrow(closure)
 extern "C" fn objc2_block_f64_ret_id(
-  invoke : FuncRef[(((Double) -> Object?), Double) -> Object],
+  invoke : FuncRef[((Double) -> Object?, Double) -> Object],
   closure : (Double) -> Object?,
 ) -> NullableObject = "objc2_block_f64_ret_id"
 
@@ -1705,7 +1702,7 @@ pub fn block_f64_ret_id(f : (Double) -> Object?) -> Block? {
 /// `id (^)(NSInteger)`.
 #borrow(closure)
 extern "C" fn objc2_block_i64_ret_id(
-  invoke : FuncRef[(((Int64) -> Object?), Int64) -> Object],
+  invoke : FuncRef[((Int64) -> Object?, Int64) -> Object],
   closure : (Int64) -> Object?,
 ) -> NullableObject = "objc2_block_i64_ret_id"
 
@@ -1721,7 +1718,7 @@ pub fn block_i64_ret_id(f : (Int64) -> Object?) -> Block? {
 /// `BOOL (^)(void)`.
 #borrow(closure)
 extern "C" fn objc2_block_ret_bool(
-  invoke : FuncRef[((() -> Bool)) -> Int],
+  invoke : FuncRef[(() -> Bool) -> Int32],
   closure : () -> Bool,
 ) -> NullableObject = "objc2_block_ret_bool"
 
@@ -1737,7 +1734,7 @@ pub fn block_ret_bool(f : () -> Bool) -> Block? {
 /// `NSInteger (^)(void)`.
 #borrow(closure)
 extern "C" fn objc2_block_ret_i64(
-  invoke : FuncRef[((() -> Int64)) -> Int64],
+  invoke : FuncRef[(() -> Int64) -> Int64],
   closure : () -> Int64,
 ) -> NullableObject = "objc2_block_ret_i64"
 
@@ -1753,7 +1750,7 @@ pub fn block_ret_i64(f : () -> Int64) -> Block? {
 /// `NSInteger (^)(id)`.
 #borrow(closure)
 extern "C" fn objc2_block_id_ret_i64(
-  invoke : FuncRef[(((Object?) -> Int64), NullableObject) -> Int64],
+  invoke : FuncRef[((Object?) -> Int64, NullableObject) -> Int64],
   closure : (Object?) -> Int64,
 ) -> NullableObject = "objc2_block_id_ret_i64"
 
@@ -1769,7 +1766,7 @@ pub fn block_id_ret_i64(f : (Object?) -> Int64) -> Block? {
 /// `double (^)(void)`.
 #borrow(closure)
 extern "C" fn objc2_block_ret_f64(
-  invoke : FuncRef[((() -> Double)) -> Double],
+  invoke : FuncRef[(() -> Double) -> Double],
   closure : () -> Double,
 ) -> NullableObject = "objc2_block_ret_f64"
 
@@ -1785,7 +1782,7 @@ pub fn block_ret_f64(f : () -> Double) -> Block? {
 /// `double (^)(id)`.
 #borrow(closure)
 extern "C" fn objc2_block_id_ret_f64(
-  invoke : FuncRef[(((Object?) -> Double), NullableObject) -> Double],
+  invoke : FuncRef[((Object?) -> Double, NullableObject) -> Double],
   closure : (Object?) -> Double,
 ) -> NullableObject = "objc2_block_id_ret_f64"
 
@@ -1801,7 +1798,7 @@ pub fn block_id_ret_f64(f : (Object?) -> Double) -> Block? {
 /// `double (^)(double)`.
 #borrow(closure)
 extern "C" fn objc2_block_f64_ret_f64(
-  invoke : FuncRef[(((Double) -> Double), Double) -> Double],
+  invoke : FuncRef[((Double) -> Double, Double) -> Double],
   closure : (Double) -> Double,
 ) -> NullableObject = "objc2_block_f64_ret_f64"
 
@@ -1827,12 +1824,12 @@ pub fn block_signature(block : Block) -> Bytes {
 
 ///|
 #borrow(block)
-extern "C" fn objc2_block_signature_nargs(block : Block) -> Int = "objc2_block_signature_nargs"
+extern "C" fn objc2_block_signature_nargs(block : Block) -> Int32 = "objc2_block_signature_nargs"
 
 ///|
 /// `[NSMethodSignature signatureWithObjCTypes:_Block_signature(b)].numberOfArguments`
 /// (the Block itself counts as argument 0); `-1` without a signature.
-pub fn block_signature_nargs(block : Block) -> Int {
+pub fn block_signature_nargs(block : Block) -> Int32 {
   objc2_block_signature_nargs(block)
 }
 
@@ -1849,29 +1846,33 @@ pub fn block_call_f64(block : Block, v : Double) -> Unit {
 
 ///|
 #borrow(block)
-extern "C" fn objc2_block_call_i32(block : Block, v : Int) -> Unit = "objc2_block_call_i32"
+extern "C" fn objc2_block_call_i32(block : Block, v : Int32) -> Unit = "objc2_block_call_i32"
 
 ///|
 /// Invoke `block` as `void (^)(int)` from MoonBit and return its result
 /// (calling a Block handed to MoonBit by an API, or testing one built here).
-pub fn block_call_i32(block : Block, v : Int) -> Unit {
+pub fn block_call_i32(block : Block, v : Int32) -> Unit {
   objc2_block_call_i32(block, v)
 }
 
 ///|
 #borrow(block)
-extern "C" fn objc2_block_call_u32(block : Block, v : UInt) -> Unit = "objc2_block_call_u32"
+extern "C" fn objc2_block_call_u32(block : Block, v : UInt32) -> Unit = "objc2_block_call_u32"
 
 ///|
 /// Invoke `block` as `void (^)(uint32_t)` from MoonBit and return its result
 /// (calling a Block handed to MoonBit by an API, or testing one built here).
-pub fn block_call_u32(block : Block, v : UInt) -> Unit {
+pub fn block_call_u32(block : Block, v : UInt32) -> Unit {
   objc2_block_call_u32(block, v)
 }
 
 ///|
 #borrow(block, arg)
-extern "C" fn objc2_block_call_id_f64(block : Block, arg : Object, v : Double) -> Unit = "objc2_block_call_id_f64"
+extern "C" fn objc2_block_call_id_f64(
+  block : Block,
+  arg : Object,
+  v : Double,
+) -> Unit = "objc2_block_call_id_f64"
 
 ///|
 /// Invoke `block` as `void (^)(id, double)` from MoonBit and return its result
@@ -1893,7 +1894,10 @@ pub fn block_call_ret_id(block : Block) -> Object? {
 
 ///|
 #borrow(block, arg)
-extern "C" fn objc2_block_call_id_ret_id(block : Block, arg : Object) -> NullableObject = "objc2_block_call_id_ret_id"
+extern "C" fn objc2_block_call_id_ret_id(
+  block : Block,
+  arg : Object,
+) -> NullableObject = "objc2_block_call_id_ret_id"
 
 ///|
 /// Invoke `block` as `id (^)(id)` from MoonBit and return its result
@@ -1904,7 +1908,10 @@ pub fn block_call_id_ret_id(block : Block, arg : Object?) -> Object? {
 
 ///|
 #borrow(block)
-extern "C" fn objc2_block_call_f64_ret_id(block : Block, v : Double) -> NullableObject = "objc2_block_call_f64_ret_id"
+extern "C" fn objc2_block_call_f64_ret_id(
+  block : Block,
+  v : Double,
+) -> NullableObject = "objc2_block_call_f64_ret_id"
 
 ///|
 /// Invoke `block` as `id (^)(double)` from MoonBit and return its result
@@ -1915,7 +1922,10 @@ pub fn block_call_f64_ret_id(block : Block, v : Double) -> Object? {
 
 ///|
 #borrow(block)
-extern "C" fn objc2_block_call_i64_ret_id(block : Block, v : Int64) -> NullableObject = "objc2_block_call_i64_ret_id"
+extern "C" fn objc2_block_call_i64_ret_id(
+  block : Block,
+  v : Int64,
+) -> NullableObject = "objc2_block_call_i64_ret_id"
 
 ///|
 /// Invoke `block` as `id (^)(NSInteger)` from MoonBit and return its result
@@ -1926,7 +1936,7 @@ pub fn block_call_i64_ret_id(block : Block, v : Int64) -> Object? {
 
 ///|
 #borrow(block)
-extern "C" fn objc2_block_call_ret_bool(block : Block) -> Int = "objc2_block_call_ret_bool"
+extern "C" fn objc2_block_call_ret_bool(block : Block) -> Int32 = "objc2_block_call_ret_bool"
 
 ///|
 /// Invoke `block` as `BOOL (^)(void)` from MoonBit and return its result
@@ -1970,7 +1980,10 @@ pub fn block_call_ret_f64(block : Block) -> Double {
 
 ///|
 #borrow(block, arg)
-extern "C" fn objc2_block_call_id_ret_f64(block : Block, arg : Object) -> Double = "objc2_block_call_id_ret_f64"
+extern "C" fn objc2_block_call_id_ret_f64(
+  block : Block,
+  arg : Object,
+) -> Double = "objc2_block_call_id_ret_f64"
 
 ///|
 /// Invoke `block` as `double (^)(id)` from MoonBit and return its result
@@ -1992,14 +2005,24 @@ pub fn block_call_f64_ret_f64(block : Block, v : Double) -> Double {
 
 ///|
 #borrow(err)
-extern "C" fn objc2_stash_nserror_failed_object(err : Object, failed : Int) -> Unit = "objc2_stash_nserror_failed_object"
+extern "C" fn objc2_stash_nserror_failed_object(
+  err : Object,
+  failed : Int32,
+) -> Unit = "objc2_stash_nserror_failed_object"
 
 ///|
 /// Cocoa `NSError **` convention for handwritten sends: the return value
 /// decides (`failed`); `err` is kept only on failure (a missing error on
 /// failure becomes `__objc2.missingError`). Read back with `take_nserror`.
 pub fn stash_nserror_failed(err : Object?, failed : Bool) -> Unit {
-  objc2_stash_nserror_failed_object(object_or_none(err), if failed { 1 } else { 0 })
+  objc2_stash_nserror_failed_object(
+    object_or_none(err),
+    if failed {
+      1
+    } else {
+      0
+    },
+  )
 }
 
 ///|
@@ -2012,14 +2035,14 @@ pub fn clear_exception() -> Unit {
 }
 
 ///|
-extern "C" fn objc2_last_status() -> Int = "objc2_last_status"
+extern "C" fn objc2_last_status() -> Int32 = "objc2_last_status"
 
 ///|
 /// errno-style status of the last generated C function whose status return
 /// (`OSStatus`, `CGLError`, …) was folded into an out-param result
 /// (`cgl_choose_pixel_format` → `CGLPixelFormatObj`). `0` on success; the
 /// result is NULL/None when this is non-zero.
-pub fn last_status() -> Int {
+pub fn last_status() -> Int32 {
   objc2_last_status()
 }
 
@@ -2138,7 +2161,11 @@ pub fn block_call_id_id(block : Block, a : Object?, b : Object?) -> Unit {
 pub fn block_call_bool_id(block : Block, ok : Bool, err : Object?) -> Unit {
   objc2_block_call_bool_id(
     block,
-    if ok { (1 : Int32) } else { (0 : Int32) },
+    if ok {
+      (1 : Int32)
+    } else {
+      (0 : Int32)
+    },
     object_or_none(err),
   )
 }
@@ -2187,11 +2214,7 @@ pub fn block_call_id_id_id(
 
 ///|
 /// Invoke an `NSComparisonResult (^)(id, id)` Block from MoonBit.
-pub fn block_call_comparator(
-  block : Block,
-  a : Object?,
-  b : Object?,
-) -> Int64 {
+pub fn block_call_comparator(block : Block, a : Object?, b : Object?) -> Int64 {
   objc2_block_call_comparator(block, object_or_none(a), object_or_none(b))
 }
 
@@ -2207,7 +2230,11 @@ pub fn block_call_id_bool(block : Block, arg : Object?, flag : Bool) -> Unit {
   objc2_block_call_id_bool(
     block,
     object_or_none(arg),
-    if flag { (1 : Int32) } else { (0 : Int32) },
+    if flag {
+      (1 : Int32)
+    } else {
+      (0 : Int32)
+    },
   )
 }
 
@@ -2227,7 +2254,7 @@ pub type Protocol
 extern "C" fn objc2_protocol_eq(a : Protocol, b : Protocol) -> Bool = "objc2_ptr_eq"
 
 ///|
-pub impl Eq for Protocol with equal(self, other) {
+pub impl Eq for Protocol with fn equal(self, other) {
   objc2_protocol_eq(self, other)
 }
 
@@ -2779,7 +2806,9 @@ pub fn msg_send_super_void_d4_id(
   d3 : Double,
   arg : Object,
 ) -> Unit {
-  objc2_msg_send_super_void_d4_id(receiver, superclass, sel, d0, d1, d2, d3, arg)
+  objc2_msg_send_super_void_d4_id(
+    receiver, superclass, sel, d0, d1, d2, d3, arg,
+  )
 }
 
 ///|
@@ -2790,7 +2819,9 @@ pub fn msg_send_super_id_id(
   arg : Object,
   family : RetainFamily,
 ) -> Object? {
-  adopt_object(objc2_msg_send_super_id_id(receiver, superclass, sel, arg, family))
+  adopt_object(
+    objc2_msg_send_super_id_id(receiver, superclass, sel, arg, family),
+  )
 }
 
 ///|
@@ -2850,7 +2881,9 @@ pub fn msg_send_super_id_d2_id(
   family : RetainFamily,
 ) -> Object? {
   adopt_object(
-    objc2_msg_send_super_id_d2_id(receiver, superclass, sel, d0, d1, arg, family),
+    objc2_msg_send_super_id_d2_id(
+      receiver, superclass, sel, d0, d1, arg, family,
+    ),
   )
 }
 
@@ -3029,13 +3062,7 @@ pub fn msg_send_super_d4_d4_tuple(
   d3 : Double,
 ) -> (Double, Double, Double, Double) {
   let f0 = objc2_msg_send_super_d4_d4_pack(
-    receiver,
-    superclass,
-    sel,
-    d0,
-    d1,
-    d2,
-    d3,
+    receiver, superclass, sel, d0, d1, d2, d3,
   )
   (f0, lane_f64(1), lane_f64(2), lane_f64(3))
 }
@@ -3145,7 +3172,7 @@ pub fn ClassHost::on_void_self(
   self : ClassHost,
   f : (Object, Sel) -> Unit,
 ) -> ClassHost {
-  { ..self, handle_void_self: Some(f) }
+  { ..self, handle_void_self: Some(f), }
 }
 
 ///|
@@ -3155,7 +3182,7 @@ pub fn ClassHost::on_void_id(
   self : ClassHost,
   f : (Object, Sel, Object?) -> Unit,
 ) -> ClassHost {
-  { ..self, handle_void_id: f }
+  { ..self, handle_void_id: f, }
 }
 
 ///|
@@ -3165,7 +3192,7 @@ pub fn ClassHost::on_void_id_id(
   self : ClassHost,
   f : (Object, Sel, Object?, Object?) -> Unit,
 ) -> ClassHost {
-  { ..self, handle_void_id_id: f }
+  { ..self, handle_void_id_id: f, }
 }
 
 ///|
@@ -3175,7 +3202,7 @@ pub fn ClassHost::on_void_id_id_id(
   self : ClassHost,
   f : (Object, Sel, Object?, Object?, Object?) -> Unit,
 ) -> ClassHost {
-  { ..self, handle_void_id_id_id: f }
+  { ..self, handle_void_id_id_id: f, }
 }
 
 ///|
@@ -3185,7 +3212,7 @@ pub fn ClassHost::on_void_id_i64(
   self : ClassHost,
   f : (Object, Sel, Object?, Int64) -> Unit,
 ) -> ClassHost {
-  { ..self, handle_void_id_i64: f }
+  { ..self, handle_void_id_i64: f, }
 }
 
 ///|
@@ -3195,7 +3222,7 @@ pub fn ClassHost::on_void_id_id_i64(
   self : ClassHost,
   f : (Object, Sel, Object?, Object?, Int64) -> Unit,
 ) -> ClassHost {
-  { ..self, handle_void_id_id_i64: f }
+  { ..self, handle_void_id_id_i64: f, }
 }
 
 ///|
@@ -3205,7 +3232,7 @@ pub fn ClassHost::on_void_id_id_id_i64(
   self : ClassHost,
   f : (Object, Sel, Object?, Object?, Object?, Int64) -> Unit,
 ) -> ClassHost {
-  { ..self, handle_void_id_id_id_i64: f }
+  { ..self, handle_void_id_id_id_i64: f, }
 }
 
 ///|
@@ -3215,7 +3242,7 @@ pub fn ClassHost::on_void_id_f64(
   self : ClassHost,
   f : (Object, Sel, Object?, Double) -> Unit,
 ) -> ClassHost {
-  { ..self, handle_void_id_f64: f }
+  { ..self, handle_void_id_f64: f, }
 }
 
 ///|
@@ -3225,7 +3252,7 @@ pub fn ClassHost::on_void_d4(
   self : ClassHost,
   f : (Object, Sel, Double, Double, Double, Double) -> Unit,
 ) -> ClassHost {
-  { ..self, handle_void_d4: f }
+  { ..self, handle_void_d4: f, }
 }
 
 ///|
@@ -3235,7 +3262,7 @@ pub fn ClassHost::on_void_id_d4(
   self : ClassHost,
   f : (Object, Sel, Object?, Double, Double, Double, Double) -> Unit,
 ) -> ClassHost {
-  { ..self, handle_void_id_d4: f }
+  { ..self, handle_void_id_d4: f, }
 }
 
 ///|
@@ -3245,7 +3272,7 @@ pub fn ClassHost::on_void_d2(
   self : ClassHost,
   f : (Object, Sel, Double, Double) -> Unit,
 ) -> ClassHost {
-  { ..self, handle_void_d2: f }
+  { ..self, handle_void_d2: f, }
 }
 
 ///|
@@ -3255,7 +3282,7 @@ pub fn ClassHost::on_void_id_d2(
   self : ClassHost,
   f : (Object, Sel, Object?, Double, Double) -> Unit,
 ) -> ClassHost {
-  { ..self, handle_void_id_d2: f }
+  { ..self, handle_void_id_d2: f, }
 }
 
 ///|
@@ -3265,7 +3292,7 @@ pub fn ClassHost::on_id_self(
   self : ClassHost,
   f : (Object, Sel) -> Object?,
 ) -> ClassHost {
-  { ..self, handle_id_self: Some(f) }
+  { ..self, handle_id_self: Some(f), }
 }
 
 ///|
@@ -3275,7 +3302,7 @@ pub fn ClassHost::on_id_id(
   self : ClassHost,
   f : (Object, Sel, Object?) -> Object?,
 ) -> ClassHost {
-  { ..self, handle_id_id: f }
+  { ..self, handle_id_id: f, }
 }
 
 ///|
@@ -3285,7 +3312,7 @@ pub fn ClassHost::on_id_id_id(
   self : ClassHost,
   f : (Object, Sel, Object?, Object?) -> Object?,
 ) -> ClassHost {
-  { ..self, handle_id_id_id: f }
+  { ..self, handle_id_id_id: f, }
 }
 
 ///|
@@ -3295,7 +3322,7 @@ pub fn ClassHost::on_id_id_i64(
   self : ClassHost,
   f : (Object, Sel, Object?, Int64) -> Object?,
 ) -> ClassHost {
-  { ..self, handle_id_id_i64: f }
+  { ..self, handle_id_id_i64: f, }
 }
 
 ///|
@@ -3305,7 +3332,7 @@ pub fn ClassHost::on_id_id_id_i64(
   self : ClassHost,
   f : (Object, Sel, Object?, Object?, Int64) -> Object?,
 ) -> ClassHost {
-  { ..self, handle_id_id_id_i64: f }
+  { ..self, handle_id_id_id_i64: f, }
 }
 
 ///|
@@ -3315,7 +3342,7 @@ pub fn ClassHost::on_bool_self(
   self : ClassHost,
   f : (Object, Sel) -> Bool,
 ) -> ClassHost {
-  { ..self, handle_bool_self: Some(f) }
+  { ..self, handle_bool_self: Some(f), }
 }
 
 ///|
@@ -3325,7 +3352,7 @@ pub fn ClassHost::on_bool_id(
   self : ClassHost,
   f : (Object, Sel, Object?) -> Bool,
 ) -> ClassHost {
-  { ..self, handle_bool_id: f }
+  { ..self, handle_bool_id: f, }
 }
 
 ///|
@@ -3335,7 +3362,7 @@ pub fn ClassHost::on_bool_id_id(
   self : ClassHost,
   f : (Object, Sel, Object?, Object?) -> Bool,
 ) -> ClassHost {
-  { ..self, handle_bool_id_id: f }
+  { ..self, handle_bool_id_id: f, }
 }
 
 ///|
@@ -3345,7 +3372,7 @@ pub fn ClassHost::on_i64(
   self : ClassHost,
   f : (Object, Sel) -> Int64,
 ) -> ClassHost {
-  { ..self, handle_i64: f }
+  { ..self, handle_i64: f, }
 }
 
 ///|
@@ -3355,7 +3382,7 @@ pub fn ClassHost::on_i64_id(
   self : ClassHost,
   f : (Object, Sel, Object?) -> Int64,
 ) -> ClassHost {
-  { ..self, handle_i64_id: f }
+  { ..self, handle_i64_id: f, }
 }
 
 ///|
@@ -3365,7 +3392,7 @@ pub fn ClassHost::on_i64_id_i64(
   self : ClassHost,
   f : (Object, Sel, Object?, Int64) -> Int64,
 ) -> ClassHost {
-  { ..self, handle_i64_id_i64: f }
+  { ..self, handle_i64_id_i64: f, }
 }
 
 ///|
@@ -3375,7 +3402,7 @@ pub fn ClassHost::on_f64_id_i64(
   self : ClassHost,
   f : (Object, Sel, Object?, Int64) -> Double,
 ) -> ClassHost {
-  { ..self, handle_f64_id_i64: f }
+  { ..self, handle_f64_id_i64: f, }
 }
 
 ///|
@@ -3671,7 +3698,9 @@ fn objc2_mbt_imp_f64_id_i64(
 extern "C" fn objc2_class_bind_imps_ext(
   v : FuncRef[(ClassHost, Object, Sel) -> Unit],
   v_id : FuncRef[(ClassHost, Object, Sel, NullableObject) -> Unit],
-  v_id_id : FuncRef[(ClassHost, Object, Sel, NullableObject, NullableObject) -> Unit],
+  v_id_id : FuncRef[
+    (ClassHost, Object, Sel, NullableObject, NullableObject) -> Unit,
+  ],
   i : FuncRef[(ClassHost, Object, Sel) -> Object],
   i_id : FuncRef[(ClassHost, Object, Sel, NullableObject) -> Object],
   b : FuncRef[(ClassHost, Object, Sel) -> Bool],
@@ -3765,9 +3794,7 @@ fn bind_class_imps() -> Unit {
       objc2_mbt_imp_void_id_d4(host, me, sel, arg, a, b, c, d)
     },
     fn(host, me, sel, a, b) { objc2_mbt_imp_id_id_id(host, me, sel, a, b) },
-    fn(host, me, sel, arg, x) {
-      objc2_mbt_imp_id_id_i64(host, me, sel, arg, x)
-    },
+    fn(host, me, sel, arg, x) { objc2_mbt_imp_id_id_i64(host, me, sel, arg, x) },
     fn(host, me, sel, a, b, x) {
       objc2_mbt_imp_id_id_id_i64(host, me, sel, a, b, x)
     },
@@ -3876,30 +3903,30 @@ pub fn class_new(cls : Class, host : ClassHost) -> Object? {
 /// Open trait implemented by `Object` and every generated ObjC class /
 /// protocol wrapper across all 195 Apple packages.
 pub(open) trait ObjCObject {
-  as_object(Self) -> Object
-  from_object(Object) -> Self
-  static_class() -> Class?
-  tap(Self, (Self) -> Unit) -> Self = _
+  fn as_object(Self) -> Object
+  fn from_object(Object) -> Self
+  fn static_class() -> Class?
+  fn tap(Self, (Self) -> Unit) -> Self = _
 }
 
 ///|
-impl ObjCObject with tap(self, f) {
+impl ObjCObject with fn tap(self, f) {
   f(self)
   self
 }
 
 ///|
-pub impl ObjCObject for Object with as_object(self) {
+pub impl ObjCObject for Object with fn as_object(self) {
   self
 }
 
 ///|
-pub impl ObjCObject for Object with from_object(obj) {
+pub impl ObjCObject for Object with fn from_object(obj) {
   obj
 }
 
 ///|
-pub impl ObjCObject for Object with static_class() {
+pub impl ObjCObject for Object with fn static_class() {
   None
 }
 
@@ -3935,7 +3962,7 @@ pub extern "C" fn object_is_equal(a : Object, b : Object) -> Bool = "objc2_objec
 ///|
 /// `[a hash]` folded to `Int`. Backs `Hash` for every generated class.
 #borrow(a)
-pub extern "C" fn object_hash(a : Object) -> Int = "objc2_object_hash"
+pub extern "C" fn object_hash(a : Object) -> Int32 = "objc2_object_hash"
 
 ///|
 /// `[a description]` as a MoonBit `String`. Backs `Show` for every
@@ -3965,7 +3992,7 @@ pub fn[From : ObjCObject, To : ObjCObject] cast(x : From) -> To? {
 }
 
 ///|
-pub impl Eq for Object with equal(self, other) {
+pub impl Eq for Object with fn equal(self, other) {
   object_is_equal(self, other)
 }
 
@@ -3973,7 +4000,7 @@ pub impl Eq for Object with equal(self, other) {
 pub extend Object with Eq::{equal, not_equal}
 
 ///|
-pub impl Hash for Object with hash_combine(self, hasher) {
+pub impl Hash for Object with fn hash_combine(self, hasher) {
   hasher.combine_int(object_hash(self))
 }
 
@@ -3981,7 +4008,7 @@ pub impl Hash for Object with hash_combine(self, hasher) {
 pub extend Object with Hash::{hash_combine, hash}
 
 ///|
-pub impl Show for Object with output(self, logger) {
+pub impl Show for Object with fn output(self, logger) {
   logger.write_string(object_description_string(self))
 }
 
@@ -3989,7 +4016,7 @@ pub impl Show for Object with output(self, logger) {
 pub extend Object with Show::{output, to_string}
 
 ///|
-pub impl Eq for NSError with equal(self, other) {
+pub impl Eq for NSError with fn equal(self, other) {
   object_is_equal(self.as_object(), other.as_object())
 }
 
@@ -3997,7 +4024,7 @@ pub impl Eq for NSError with equal(self, other) {
 pub extend NSError with Eq::{equal, not_equal}
 
 ///|
-pub impl Show for NSError with output(self, logger) {
+pub impl Show for NSError with fn output(self, logger) {
   logger.write_string(object_description_string(self.as_object()))
 }
 
@@ -4005,7 +4032,7 @@ pub impl Show for NSError with output(self, logger) {
 pub extend NSError with Show::{output, to_string}
 
 ///|
-pub impl Eq for Exception with equal(self, other) {
+pub impl Eq for Exception with fn equal(self, other) {
   object_is_equal(self.as_object(), other.as_object())
 }
 
@@ -4013,7 +4040,7 @@ pub impl Eq for Exception with equal(self, other) {
 pub extend Exception with Eq::{equal, not_equal}
 
 ///|
-pub impl Show for Exception with output(self, logger) {
+pub impl Show for Exception with fn output(self, logger) {
   logger.write_string(object_description_string(self.as_object()))
 }
 
@@ -4056,13 +4083,13 @@ pub(all) struct Out[T] {
 ///|
 /// Empty out-slot (`*out = nil` going in).
 pub fn[T] Out::new() -> Out[T] {
-  { val: None }
+  { val: None, }
 }
 
 ///|
 /// Out-slot pre-filled with `v` (for `inout` `id *` parameters).
 pub fn[T] Out::with_value(v : T) -> Out[T] {
-  { val: Some(v) }
+  { val: Some(v), }
 }
 
 ///|
@@ -4100,7 +4127,7 @@ pub extern "C" fn symbol_f64(name : Bytes) -> Double = "objc2_symbol_f64"
 /// Integer `extern const` variable read at its width; `kind` is the
 /// @encode char code (`'i'`, `'I'`, `'s'`, `'S'`, `'q'`, …). 0 if missing.
 #borrow(name)
-pub extern "C" fn symbol_int(name : Bytes, kind : Int) -> Int64 = "objc2_symbol_int"
+pub extern "C" fn symbol_int(name : Bytes, kind : Int32) -> Int64 = "objc2_symbol_int"
 
 ///|
 /// `extern const float` variable widened to `Double`. 0 if missing.
@@ -4129,10 +4156,10 @@ pub(all) enum TargetOs {
 }
 
 ///|
-extern "C" fn objc2_target_os() -> Int = "objc2_target_os"
+extern "C" fn objc2_target_os() -> Int32 = "objc2_target_os"
 
 ///|
-extern "C" fn objc2_target_simulator() -> Int = "objc2_target_simulator"
+extern "C" fn objc2_target_simulator() -> Int32 = "objc2_target_simulator"
 
 ///|
 /// Compile-time platform (`TARGET_OS_*`) of the running binary.
@@ -4154,27 +4181,30 @@ pub fn target_simulator() -> Bool {
 }
 
 ///|
-extern "C" fn objc2_os_version() -> Int = "objc2_os_version"
+extern "C" fn objc2_os_version() -> Int32 = "objc2_os_version"
 
 ///|
 extern "C" fn objc2_os_below(
-  macos : Int,
-  ios : Int,
-  tvos : Int,
-  watchos : Int,
-  visionos : Int,
-  maccatalyst : Int,
-) -> Int = "objc2_os_below"
+  macos : Int32,
+  ios : Int32,
+  tvos : Int32,
+  watchos : Int32,
+  visionos : Int32,
+  maccatalyst : Int32,
+) -> Int32 = "objc2_os_below"
 
 ///|
 #borrow(api)
-extern "C" fn objc2_os_unavailable_error(api : String, need : Int) -> NullableObject = "objc2_os_unavailable_error"
+extern "C" fn objc2_os_unavailable_error(
+  api : String,
+  need : Int32,
+) -> NullableObject = "objc2_os_unavailable_error"
 
 ///|
 /// The running OS version packed as `major * 10000 + minor * 100 + patch`
 /// (`150401` is 15.4.1), read once. Mac Catalyst reports the
 /// iOS-equivalent version (macOS 14 runs Mac Catalyst 17).
-pub fn os_version() -> Int {
+pub fn os_version() -> Int32 {
   objc2_os_version()
 }
 
@@ -4190,12 +4220,12 @@ pub fn os_version() -> Int {
 /// hit. Cost: one C call (a select and a cached compare).
 pub fn require_os(
   api : String,
-  macos : Int,
-  ios : Int,
-  tvos : Int,
-  watchos : Int,
-  visionos : Int,
-  maccatalyst : Int,
+  macos : Int32,
+  ios : Int32,
+  tvos : Int32,
+  watchos : Int32,
+  visionos : Int32,
+  maccatalyst : Int32,
 ) -> Unit raise CocoaError {
   let need = objc2_os_below(macos, ios, tvos, watchos, visionos, maccatalyst)
   if need != 0 {
@@ -4207,12 +4237,12 @@ pub fn require_os(
 /// Returns `true` when the running OS meets the platform version requirement
 /// (`0` = at or below floor, `< 0` = unsupported on this platform).
 pub fn os_available(
-  macos : Int,
-  ios : Int,
-  tvos : Int,
-  watchos : Int,
-  visionos : Int,
-  maccatalyst : Int,
+  macos : Int32,
+  ios : Int32,
+  tvos : Int32,
+  watchos : Int32,
+  visionos : Int32,
+  maccatalyst : Int32,
 ) -> Bool {
   objc2_os_below(macos, ios, tvos, watchos, visionos, maccatalyst) == 0
 }
@@ -4297,7 +4327,7 @@ pub struct Bitflags[T] {
 
 ///|
 /// `T` is a phantom tag, so equality does not require `T : Eq`.
-pub impl[T] Eq for Bitflags[T] with equal(self, other) {
+pub impl[T] Eq for Bitflags[T] with fn equal(self, other) {
   self.val == other.val
 }
 
@@ -4305,7 +4335,7 @@ pub impl[T] Eq for Bitflags[T] with equal(self, other) {
 pub extend Bitflags with Eq::{not_equal, equal}
 
 ///|
-pub impl[T] Hash for Bitflags[T] with hash_combine(self, hasher) {
+pub impl[T] Hash for Bitflags[T] with fn hash_combine(self, hasher) {
   hasher.combine(self.val)
 }
 
@@ -4313,7 +4343,7 @@ pub impl[T] Hash for Bitflags[T] with hash_combine(self, hasher) {
 pub extend Bitflags with Hash::{hash, hash_combine}
 
 ///|
-pub impl[T] @moonbitlang/core/debug.Debug for Bitflags[T] with to_repr(self) {
+pub impl[T] @moonbitlang/core/debug.Debug for Bitflags[T] with fn to_repr(self) {
   @moonbitlang/core/debug.Repr::integer(self.val.to_string())
 }
 
@@ -4321,7 +4351,7 @@ pub impl[T] @moonbitlang/core/debug.Debug for Bitflags[T] with to_repr(self) {
 pub extend Bitflags with @moonbitlang/core/debug.Debug::{to_repr}
 
 ///|
-pub impl[T] Show for Bitflags[T] with output(self, logger) {
+pub impl[T] Show for Bitflags[T] with fn output(self, logger) {
   logger.write_string("Bitflags(")
   logger.write_string(self.val.to_string())
   logger.write_string(")")
@@ -4332,8 +4362,8 @@ pub extend Bitflags with Show::{to_string, output}
 
 ///|
 /// The empty bitmask, so structs with an option-set field can derive `Default`.
-pub impl[T] Default for Bitflags[T] with default() {
-  { val: 0L }
+pub impl[T] Default for Bitflags[T] with fn default() {
+  { val: 0L, }
 }
 
 ///|
@@ -4342,19 +4372,19 @@ pub extend Bitflags with Default::{default}
 ///|
 /// Wrap a raw `Int64` bitmask into `Bitflags[T]`.
 pub fn[T] Bitflags::new(bits : Int64) -> Bitflags[T] {
-  { val: bits }
+  { val: bits, }
 }
 
 ///|
 /// Wrap a raw `Int64` bitmask into `Bitflags[T]`.
 pub fn[T] Bitflags::from_bits(bits : Int64) -> Bitflags[T] {
-  { val: bits }
+  { val: bits, }
 }
 
 ///|
 /// The empty bitmask (`0L`).
 pub fn[T] Bitflags::empty() -> Bitflags[T] {
-  { val: 0L }
+  { val: 0L, }
 }
 
 ///|
@@ -4393,13 +4423,16 @@ pub fn[T] Bitflags::insert(
   self : Bitflags[T],
   other : Bitflags[T],
 ) -> Bitflags[T] {
-  { val: self.val | other.val }
+  { val: self.val | other.val, }
 }
 
 ///|
 /// Return a new `Bitflags[T]` with raw `mask` bits unioned in.
-pub fn[T] Bitflags::insert_bits(self : Bitflags[T], mask : Int64) -> Bitflags[T] {
-  { val: self.val | mask }
+pub fn[T] Bitflags::insert_bits(
+  self : Bitflags[T],
+  mask : Int64,
+) -> Bitflags[T] {
+  { val: self.val | mask, }
 }
 
 ///|
@@ -4408,7 +4441,7 @@ pub fn[T] Bitflags::remove(
   self : Bitflags[T],
   other : Bitflags[T],
 ) -> Bitflags[T] {
-  { val: self.val & other.val.lnot() }
+  { val: self.val & other.val.lnot(), }
 }
 
 ///|
@@ -4422,8 +4455,11 @@ pub fn[T] Bitflags::without(
 
 ///|
 /// Return a new `Bitflags[T]` with raw `mask` bits cleared.
-pub fn[T] Bitflags::remove_bits(self : Bitflags[T], mask : Int64) -> Bitflags[T] {
-  { val: self.val & mask.lnot() }
+pub fn[T] Bitflags::remove_bits(
+  self : Bitflags[T],
+  mask : Int64,
+) -> Bitflags[T] {
+  { val: self.val & mask.lnot(), }
 }
 
 ///|
@@ -4432,7 +4468,7 @@ pub fn[T] Bitflags::toggle(
   self : Bitflags[T],
   other : Bitflags[T],
 ) -> Bitflags[T] {
-  { val: self.val ^ other.val }
+  { val: self.val ^ other.val, }
 }
 
 ///|
@@ -4442,37 +4478,37 @@ pub fn[T] Bitflags::from_array(flags : Array[Int64]) -> Bitflags[T] {
   for f in flags {
     acc = acc | f
   }
-  { val: acc }
+  { val: acc, }
 }
 
 ///|
-pub impl[T] BitOr for Bitflags[T] with lor(
+pub impl[T] BitOr for Bitflags[T] with fn lor(
   self : Bitflags[T],
   other : Bitflags[T],
 ) -> Bitflags[T] {
-  { val: self.val | other.val }
+  { val: self.val | other.val, }
 }
 
 ///|
 pub extend Bitflags with BitOr::{lor}
 
 ///|
-pub impl[T] BitAnd for Bitflags[T] with land(
+pub impl[T] BitAnd for Bitflags[T] with fn land(
   self : Bitflags[T],
   other : Bitflags[T],
 ) -> Bitflags[T] {
-  { val: self.val & other.val }
+  { val: self.val & other.val, }
 }
 
 ///|
 pub extend Bitflags with BitAnd::{land}
 
 ///|
-pub impl[T] BitXOr for Bitflags[T] with lxor(
+pub impl[T] BitXOr for Bitflags[T] with fn lxor(
   self : Bitflags[T],
   other : Bitflags[T],
 ) -> Bitflags[T] {
-  { val: self.val ^ other.val }
+  { val: self.val ^ other.val, }
 }
 
 ///|
@@ -4480,15 +4516,16 @@ pub extend Bitflags with BitXOr::{lxor}
 
 ///|
 /// Set difference (`self & ~other`).
-pub impl[T] Sub for Bitflags[T] with sub(
+pub impl[T] Sub for Bitflags[T] with fn sub(
   self : Bitflags[T],
   other : Bitflags[T],
 ) -> Bitflags[T] {
-  { val: self.val & other.val.lnot() }
+  { val: self.val & other.val.lnot(), }
 }
 
 ///|
 pub extend Bitflags with Sub::{sub}
+
 ///|
 /// UTF-8 bytes of `s` plus a terminating NUL, for `const char *` C
 /// arguments (generated C-function wrappers take `String`).

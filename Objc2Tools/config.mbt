@@ -338,7 +338,8 @@ pub fn TranslationConfig::apply(
   }
   let functions : Array[FnIr] = []
   for f in ir.functions {
-    if self.belongs(f.framework, sdk_scoped) && self.should_emit_function(f.name) {
+    if self.belongs(f.framework, sdk_scoped) &&
+      self.should_emit_function(f.name) {
       functions.push(normalize_void_ptr_args(f))
     }
   }
@@ -352,7 +353,7 @@ pub fn TranslationConfig::apply(
       constants.push(c)
     }
   }
-  { classes, functions, constants, docs: ir.docs }
+  { classes, functions, constants, docs: ir.docs, }
 }
 
 ///|
@@ -452,23 +453,43 @@ fn normalize_void_ptr_args(f : FnIr) -> FnIr {
       return a
     }
     let lower = a.name.to_lower()
-    let data_like = lower.contains("data") || lower.contains("buf") ||
-      lower.contains("byte") || lower == "dst" || lower == "src" ||
-      lower.has_prefix("dst") || lower.has_prefix("src") ||
-      lower.contains("baseaddr") || lower.contains("bitmap") ||
+    let data_like = lower.contains("data") ||
+      lower.contains("buf") ||
+      lower.contains("byte") ||
+      lower == "dst" ||
+      lower == "src" ||
+      lower.has_prefix("dst") ||
+      lower.has_prefix("src") ||
+      lower.contains("baseaddr") ||
+      lower.contains("bitmap") ||
       lower.contains("pixels")
-    let cf_out = sp == "void *" && f.name.contains("Copy") &&
-      (a.name.has_suffix("Out") || (a.name.has_prefix("out") && a.name.length() > 3))
+    let cf_out = sp == "void *" &&
+      f.name.contains("Copy") &&
+      (
+        a.name.has_suffix("Out") ||
+        (a.name.has_prefix("out") && a.name.length() > 3)
+      )
     if data_like {
       changed = true
       let enc = if sp.has_prefix("const") { "r^C" } else { "^C" }
-      let spelling = if sp.has_prefix("const") { "const UInt8 *" } else { "UInt8 *" }
-      { name: a.name, ty: { spelling, encode: enc, nullability: a.ty.nullability } }
+      let spelling = if sp.has_prefix("const") {
+        "const UInt8 *"
+      } else {
+        "UInt8 *"
+      }
+      {
+        name: a.name,
+        ty: { spelling, encode: enc, nullability: a.ty.nullability, },
+      }
     } else if cf_out {
       changed = true
       {
         name: a.name,
-        ty: { spelling: "CFTypeRef *", encode: "^^v", nullability: a.ty.nullability },
+        ty: {
+          spelling: "CFTypeRef *",
+          encode: "^^v",
+          nullability: a.ty.nullability,
+        },
       }
     } else {
       a
@@ -486,7 +507,11 @@ fn normalize_void_ptr_args(f : FnIr) -> FnIr {
           changed = true
           args[i] = {
             name: a.name,
-            ty: { spelling: "UInt8 *", encode: "^C", nullability: a.ty.nullability },
+            ty: {
+              spelling: "UInt8 *",
+              encode: "^C",
+              nullability: a.ty.nullability,
+            },
           }
         }
       }
@@ -605,8 +630,11 @@ fn TranslationConfig::enrich_method(
   let family = retain_family(meth.selector)
   let return_ty = if encode_key(return_ty.encode) == "@" &&
     return_ty.spelling.trim() == "id" &&
-    ((!meth.class_method && family is Init) || (meth.class_method && family is New)) {
-    { ..return_ty, spelling: "instancetype" }
+    (
+      (!meth.class_method && family is Init) ||
+      (meth.class_method && family is New)
+    ) {
+    { ..return_ty, spelling: "instancetype", }
   } else {
     return_ty
   }
@@ -615,9 +643,11 @@ fn TranslationConfig::enrich_method(
   // `init?`) or a toml `return.nullability` pin wins.
   let return_ty = if encode_key(return_ty.encode) == "@" &&
     return_ty.nullability is None &&
-    ((!meth.class_method && family is Init) ||
-    (meth.class_method && (family is New || family is Alloc))) {
-    { ..return_ty, nullability: Some("nonnull") }
+    (
+      (!meth.class_method && family is Init) ||
+      (meth.class_method && (family is New || family is Alloc))
+    ) {
+    { ..return_ty, nullability: Some("nonnull"), }
   } else {
     return_ty
   }
@@ -638,7 +668,8 @@ fn TranslationConfig::enrich_method(
 fn override_nullability(ty : TypeIr, n : String?) -> TypeIr {
   match n {
     None => ty
-    Some(s) => { spelling: ty.spelling, encode: ty.encode, nullability: Some(s), }
+    Some(s) =>
+      { spelling: ty.spelling, encode: ty.encode, nullability: Some(s), }
   }
 }
 
@@ -839,8 +870,7 @@ fn parse_string_array(s : String) -> Result[Array[String], String] {
   if chars[chars.length() - 1] != ']' {
     return Err("unterminated array")
   }
-  let inner = String::from_array(chars[1:chars.length() - 1]).trim()
-    .to_owned()
+  let inner = String::from_array(chars[1:chars.length() - 1]).trim().to_owned()
   let out : Array[String] = []
   if inner.is_empty() {
     return Ok(out)
@@ -1143,7 +1173,9 @@ fn apply_method_key(
         }
       _ => Err("unsupported method key \{segs[4]}")
     }
-  } else if segs.length() == 6 && segs[4] == "return" && segs[5] == "nullability" {
+  } else if segs.length() == 6 &&
+    segs[4] == "return" &&
+    segs[5] == "nullability" {
     match value {
       Str(s) =>
         match check_nullability(s) {
@@ -1233,14 +1265,22 @@ fn TranslationConfig::root_class_name(self : TranslationConfig) -> String? {
 
 ///|
 fn is_unit_key(s : String) -> Bool {
-  s == "framework" || s == "import" || s == "stub" || s == "clang_file" ||
+  s == "framework" ||
+  s == "import" ||
+  s == "stub" ||
+  s == "clang_file" ||
   s == "crate"
 }
 
 ///|
 fn is_platform_key(s : String) -> Bool {
-  s == "macos" || s == "ios" || s == "tvos" || s == "watchos" ||
-  s == "visionos" || s == "maccatalyst" || s == "gnustep"
+  s == "macos" ||
+  s == "ios" ||
+  s == "tvos" ||
+  s == "watchos" ||
+  s == "visionos" ||
+  s == "maccatalyst" ||
+  s == "gnustep"
 }
 
 ///|
@@ -1387,7 +1427,12 @@ fn inherit_protocol_class_methods(
         None => break
         Some(n) => {
           match conforms.get(n) {
-            Some(ps) => for p in ps { if !protos.contains(p) { protos.push(p) } }
+            Some(ps) =>
+              for p in ps {
+                if !protos.contains(p) {
+                  protos.push(p)
+                }
+              }
             None => ()
           }
           cur = match ir.class(n) {
@@ -1401,7 +1446,12 @@ fn inherit_protocol_class_methods(
     let mut i = 0
     while i < protos.length() && i < 256 {
       match conforms.get(protos[i]) {
-        Some(ps) => for p in ps { if !protos.contains(p) { protos.push(p) } }
+        Some(ps) =>
+          for p in ps {
+            if !protos.contains(p) {
+              protos.push(p)
+            }
+          }
         None => ()
       }
       i = i + 1
@@ -1475,10 +1525,13 @@ fn inherit_root_class_methods(
                 // `TVTopShelfItem`), typed as the subclass.
                 let inherited_init = !meth.class_method &&
                   is_init_family_selector(meth.selector) &&
-                  spelling_is_instancetype(clean_objc_spelling(meth.return_ty.spelling))
+                  spelling_is_instancetype(
+                    clean_objc_spelling(meth.return_ty.spelling),
+                  )
                 if (meth.class_method || inherited_init) &&
                   !is_ir_marker(meth.selector) &&
-                  !(raw is Some(rc) && class_has_selector(rc, "!\{meth.selector}")) &&
+                  !(raw is Some(rc) &&
+                  class_has_selector(rc, "!\{meth.selector}")) &&
                   encode_key(meth.return_ty.encode) != "^?" &&
                   !is_nszone_method(meth) &&
                   !class_has_selector(cls, meth.selector) &&
@@ -1497,7 +1550,10 @@ fn inherit_root_class_methods(
 ///|
 /// True when clang tagged at least one entity with a `.framework` path
 /// (real SDK). Testdata / sdk-stubs have empty framework on every item.
-fn TranslationConfig::sdk_scoped(self : TranslationConfig, ir : HeaderIr) -> Bool {
+fn TranslationConfig::sdk_scoped(
+  self : TranslationConfig,
+  ir : HeaderIr,
+) -> Bool {
   match self.unit.get("framework") {
     None => false
     Some(_) => {
@@ -1545,12 +1601,18 @@ fn TranslationConfig::emit_objc_classes(self : TranslationConfig) -> Bool {
 }
 
 ///|
-pub fn TranslationConfig::is_external(self : TranslationConfig, name : String) -> Bool {
+pub fn TranslationConfig::is_external(
+  self : TranslationConfig,
+  name : String,
+) -> Bool {
   self.external_class.contains(name)
 }
 
 ///|
-pub fn TranslationConfig::qualify(self : TranslationConfig, name : String) -> String {
+pub fn TranslationConfig::qualify(
+  self : TranslationConfig,
+  name : String,
+) -> String {
   match self.external_class.get(name) {
     None => name
     Some(pkg) => "@\{pkg}.\{name}"
@@ -1567,7 +1629,9 @@ pub fn TranslationConfig::add_external(
 }
 
 ///|
-pub fn TranslationConfig::required_packages(self : TranslationConfig) -> Array[String] {
+pub fn TranslationConfig::required_packages(
+  self : TranslationConfig,
+) -> Array[String] {
   let out : Array[String] = []
   for c in self.required_crates {
     out.push(crate_package(c))
@@ -1607,7 +1671,9 @@ pub fn TranslationConfig::note_cargo_toml(
 
 ///|
 /// `required-crates` plus `Cargo.toml` crates, as package names.
-pub fn TranslationConfig::dep_packages(self : TranslationConfig) -> Array[String] {
+pub fn TranslationConfig::dep_packages(
+  self : TranslationConfig,
+) -> Array[String] {
   let out : Array[String] = []
   for c in self.required_crates {
     let p = crate_package(c)
@@ -1649,7 +1715,10 @@ pub fn toml_external_packages(
           Some(pc) => pc.toml_external.values().any(fn(x) { x == pkg })
           None => false
         }
-        if p != pkg && pkg_configs.contains(p) && !out.contains(p) && !back &&
+        if p != pkg &&
+          pkg_configs.contains(p) &&
+          !out.contains(p) &&
+          !back &&
           !dep_closure(p, pkg_configs).contains(pkg) {
           out.push(p)
         }

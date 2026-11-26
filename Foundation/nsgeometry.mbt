@@ -4,8 +4,9 @@
 /// Geometry (objc2 `geometry.rs`): `NSPoint`/`NSSize`/`NSRect` are
 /// aliases of the CoreFoundation CG types. Re-export those.
 
+///|
 /// Re-export of the CoreGraphics geometry structs (`NSPoint` / `NSSize` / `NSRect` are the same types).
-pub using @CoreFoundation { type CGPoint, type CGSize, type CGRect }
+pub using @CoreFoundation {type CGPoint, type CGSize, type CGRect}
 
 ///|
 /// `NSRectEdge` minimum-x edge (`NSMinXEdge`).

@@ -1,7 +1,7 @@
 ///|
 test "object handles: distinct types, receiver methods, typed closures" {
   let obj = fn(s : String, n : String?) -> TypeIr {
-    { spelling: s, encode: "@", nullability: n }
+    { spelling: s, encode: "@", nullability: n, }
   }
   active_fn_irs.val = Map::from_array([
     (
@@ -10,7 +10,7 @@ test "object handles: distinct types, receiver methods, typed closures" {
         name: "nw_thing_create",
         framework: "Network",
         return_ty: obj("NSObject<OS_nw_thing> *", Some("nullable")),
-        args: [{ name: "peer", ty: obj("NSObject<OS_nw_peer> *", None) }],
+        args: [{ name: "peer", ty: obj("NSObject<OS_nw_peer> *", None), }],
       },
     ),
     (
@@ -18,9 +18,9 @@ test "object handles: distinct types, receiver methods, typed closures" {
       {
         name: "nw_thing_send",
         framework: "Network",
-        return_ty: { spelling: "void", encode: "v", nullability: None },
+        return_ty: { spelling: "void", encode: "v", nullability: None, },
         args: [
-          { name: "thing", ty: obj("nw_thing_t", None) },
+          { name: "thing", ty: obj("nw_thing_t", None), },
           {
             name: "completion",
             ty: {
@@ -38,7 +38,7 @@ test "object handles: distinct types, receiver methods, typed closures" {
         name: "nw_thing_get_peer",
         framework: "Network",
         return_ty: obj("nw_peer_t", Some("nullable")),
-        args: [{ name: "thing", ty: obj("nw_thing_t", None) }],
+        args: [{ name: "thing", ty: obj("nw_thing_t", None), }],
       },
     ),
   ])
@@ -66,29 +66,32 @@ test "object handles: distinct types, receiver methods, typed closures" {
     .filter(fn(l) { l.has_prefix("pub ") || l.has_prefix("  ") })
     .map(fn(l) { l.to_owned() })
     .to_array()
-  inspect(lines.join("\n"), content=(
-    #|pub struct NWPeer(Object)
-    #|pub fn NWPeer::as_object(self : NWPeer) -> Object {
-    #|  self.0
-    #|pub fn NWPeer::from_object(obj : Object) -> NWPeer {
-    #|  NWPeer(obj)
-    #|pub struct NWError(Object)
-    #|pub fn NWError::as_object(self : NWError) -> Object {
-    #|  self.0
-    #|pub fn NWError::from_object(obj : Object) -> NWError {
-    #|  NWError(obj)
-    #|pub struct NWThing(Object)
-    #|pub fn NWThing::as_object(self : NWThing) -> Object {
-    #|  self.0
-    #|pub fn NWThing::from_object(obj : Object) -> NWThing {
-    #|  NWThing(obj)
-    #|pub fn NWThing::new(peer : NWPeer) -> NWThing? {
-    #|  nw_thing_create(peer.0).map(fn(o) { NWThing(o.as_object()) })
-    #|pub fn NWThing::send(self : NWThing, completion : (NWError?) -> Unit) -> Unit {
-    #|  nw_thing_send(self.0, fn(a0) { completion(a0.map(fn(x) { NWError(x) })) })
-    #|pub fn NWThing::peer(self : NWThing) -> NWPeer? {
-    #|  nw_thing_get_peer(self.0).map(fn(o) { NWPeer(o) })
-  ))
+  inspect(
+    lines.join("\n"),
+    content=(
+      #|pub struct NWPeer(Object)
+      #|pub fn NWPeer::as_object(self : NWPeer) -> Object {
+      #|  self.0
+      #|pub fn NWPeer::from_object(obj : Object) -> NWPeer {
+      #|  NWPeer(obj)
+      #|pub struct NWError(Object)
+      #|pub fn NWError::as_object(self : NWError) -> Object {
+      #|  self.0
+      #|pub fn NWError::from_object(obj : Object) -> NWError {
+      #|  NWError(obj)
+      #|pub struct NWThing(Object)
+      #|pub fn NWThing::as_object(self : NWThing) -> Object {
+      #|  self.0
+      #|pub fn NWThing::from_object(obj : Object) -> NWThing {
+      #|  NWThing(obj)
+      #|pub fn NWThing::new(peer : NWPeer) -> NWThing? {
+      #|  nw_thing_create(peer.0).map(fn(o) { NWThing(o.as_object()) })
+      #|pub fn NWThing::send(self : NWThing, completion : (NWError?) -> Unit) -> Unit {
+      #|  nw_thing_send(self.0, fn(a0) { completion(a0.map(fn(x) { NWError(x) })) })
+      #|pub fn NWThing::peer(self : NWThing) -> NWPeer? {
+      #|  nw_thing_get_peer(self.0).map(fn(o) { NWPeer(o) })
+    ),
+  )
 }
 
 ///|
@@ -99,11 +102,11 @@ test "object handles: never shadow a handwritten type" {
       {
         name: "nw_thing_get_port",
         framework: "Network",
-        return_ty: { spelling: "uint16_t", encode: "S", nullability: None },
+        return_ty: { spelling: "uint16_t", encode: "S", nullability: None, },
         args: [
           {
             name: "thing",
-            ty: { spelling: "nw_thing_t", encode: "@", nullability: None },
+            ty: { spelling: "nw_thing_t", encode: "@", nullability: None, },
           },
         ],
       },

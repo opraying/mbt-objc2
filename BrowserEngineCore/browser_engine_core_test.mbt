@@ -34,8 +34,8 @@ test "BEAudioSession wraps AVAudioSession (iOS; absent on macOS)" {
       assert_true(@BrowserEngineCore.BEAudioSession::class() == cls)
       let av = @AVFAudio.AVAudioSession::shared_instance()
       let session = @BrowserEngineCore.BEAudioSession::alloc().init_with_audio_session(
-          av,
-        )
+        av,
+      )
       assert_true(session.as_nsobject().is_kind_of_class(cls))
       // availableOutputs is an NSArray of AVAudioSessionPortDescription.
       let outputs = need(session.available_outputs(), "availableOutputs")
@@ -46,7 +46,9 @@ test "BEAudioSession wraps AVAudioSession (iOS; absent on macOS)" {
       session.set_preferred_output(None) catch {
         @Objc2Runtime.Failed(_) as e if @Objc2Runtime.target_simulator() &&
           e.domain() == "__objc2.missingError" => {
-          println("skip: BEAudioSession preferred output not settable in the Simulator")
+          println(
+            "skip: BEAudioSession preferred output not settable in the Simulator",
+          )
           return
         }
         e => raise e

@@ -14,9 +14,7 @@ extern "C" fn objc2_av_status_of_value_for_key_error(
 ///|
 /// Wrap a `CMTime` (`{value, timescale, flags, epoch}`, `@encode` = `{?=qiIq}`)
 /// into an `@Foundation.NSValue`.
-pub fn ns_value_with_cm_time(
-  time : @CoreMedia.CMTime,
-) -> @Foundation.NSValue? {
+pub fn ns_value_with_cm_time(time : @CoreMedia.CMTime) -> @Foundation.NSValue? {
   let raw : Array[Byte] = Array(capacity=24)
   let u_val = time.value.reinterpret_as_uint64()
   for i in 0..<8 {
@@ -34,10 +32,12 @@ pub fn ns_value_with_cm_time(
   for i in 0..<8 {
     raw.push(((u_epoch >> (i * 8)) & 0xFFUL).to_byte())
   }
-  Some(@Foundation.NSValue::value_with_bytes(
-    Bytes::from_array(raw),
-    obj_c_type="{?=qiIq}",
-  ))
+  Some(
+    @Foundation.NSValue::value_with_bytes(
+      Bytes::from_array(raw),
+      obj_c_type="{?=qiIq}",
+    ),
+  )
 }
 
 ///|
@@ -81,11 +81,7 @@ pub async fn AVAsset::load_values_for_keys_async(
     keys.map(k => @Foundation.NSString::of(k)),
   )
   let box = @Objc2Runtime.AsyncBox::new()
-  defer {
-    if !box.is_ready() {
-      self.cancel_loading()
-    }
-  }
+  defer (if !box.is_ready() { self.cancel_loading() })
   AVAsynchronousKeyValueLoading::from_object(self.as_object()).load_values_asynchronously_for_keys_raw(
     key_array,
     box.block_void(),
@@ -119,6 +115,8 @@ pub async fn AVAssetImageGenerator::generate_cg_image_async(
     box.block_av_cgimage(),
   )
   let (cf, value, timescale) = box.wait_cf_i64_i32_error()
-  let image = @Objc2Runtime.CFRetained::adopt(@CoreGraphics.CGImage::from_cftype(cf)).unwrap()
+  let image = @Objc2Runtime.CFRetained::adopt(
+    @CoreGraphics.CGImage::from_cftype(cf),
+  ).unwrap()
   (image, @CoreMedia.CMTime::new(value, timescale))
 }

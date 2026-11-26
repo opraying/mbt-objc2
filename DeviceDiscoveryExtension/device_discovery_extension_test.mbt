@@ -15,7 +15,6 @@ fn[T] need(value : T?, what : String) -> T {
   }
 }
 
-
 ///|
 fn ns(s : String) -> @Foundation.NSString {
   @Foundation.NSString::of(s)
@@ -25,11 +24,11 @@ fn ns(s : String) -> @Foundation.NSString {
 fn new_device() -> @DeviceDiscoveryExtension.DDDevice {
   let alloc = @DeviceDiscoveryExtension.DDDevice::alloc()
   alloc.init_with_display_name(
-      ns("Living Room TV"),
-      category=@DeviceDiscoveryExtension.DDDeviceCategoryTV,
-      protocol_type=need(@UniformTypeIdentifiers.ut_type_data(), "UTTypeData"),
-      identifier=ns("dev-0001"),
-    )
+    ns("Living Room TV"),
+    category=@DeviceDiscoveryExtension.DDDeviceCategoryTV,
+    protocol_type=need(@UniformTypeIdentifiers.ut_type_data(), "UTTypeData"),
+    identifier=ns("dev-0001"),
+  )
 }
 
 ///|
@@ -53,7 +52,10 @@ test "DD constants match the headers" {
     "DIAL",
   )
   assert_eq(
-    need(@DeviceDiscoveryExtension.dd_device_protocol_string_invalid(), "Invalid"),
+    need(
+      @DeviceDiscoveryExtension.dd_device_protocol_string_invalid(),
+      "Invalid",
+    ),
     "Invalid",
   )
   assert_eq(
@@ -65,8 +67,14 @@ test "DD constants match the headers" {
   assert_eq(@DeviceDiscoveryExtension.DDErrorCodeUnknown, 350000L)
   assert_eq(@DeviceDiscoveryExtension.DDErrorCodeMissingEntitlement, 350005L)
   assert_eq(@DeviceDiscoveryExtension.DDEventTypeDeviceFound, 40L)
-  assert_eq(@DeviceDiscoveryExtension.DDDeviceSupports::bluetooth_hid().bits(), 8L)
-  assert_eq(@DeviceDiscoveryExtension.DDDeviceWiFiAwareServiceRolePublisher, 20L)
+  assert_eq(
+    @DeviceDiscoveryExtension.DDDeviceSupports::bluetooth_hid().bits(),
+    8L,
+  )
+  assert_eq(
+    @DeviceDiscoveryExtension.DDDeviceWiFiAwareServiceRolePublisher,
+    20L,
+  )
 }
 
 ///|
@@ -75,16 +83,15 @@ test "DDDevice designated init and property round-trips" {
   assert_eq(d.display_name(), "Living Room TV")
   assert_eq(d.identifier(), "dev-0001")
   assert_eq(d.category(), @DeviceDiscoveryExtension.DDDeviceCategoryTV)
-  assert_eq(
-    d.protocol_type().identifier(),
-    "public.data",
-  )
+  assert_eq(d.protocol_type().identifier(), "public.data")
 
   d.set_display_name(ns("Bedroom TV"))
   d.set_category(@DeviceDiscoveryExtension.DDDeviceCategoryHiFiSpeaker)
   d.set_state(@DeviceDiscoveryExtension.DDDeviceStateActivated)
   d.set_protocol(@DeviceDiscoveryExtension.DDDeviceProtocolDIAL)
-  d.set_media_playback_state(@DeviceDiscoveryExtension.DDDeviceMediaPlaybackStatePlaying)
+  d.set_media_playback_state(
+    @DeviceDiscoveryExtension.DDDeviceMediaPlaybackStatePlaying,
+  )
   d.set_media_content_title(Some(ns("Nocturne")))
   d.set_media_content_subtitle(Some(ns("Op. 9 No. 2")))
   d.set_supports_grouping(true)
@@ -103,8 +110,13 @@ test "DDDevice designated init and property round-trips" {
   let bt = @Foundation.NSUUID::random()
   d.set_bluetooth_identifier(Some(bt))
   assert_eq(need(d.bluetooth_identifier(), "bt").to_str(), bt.to_str())
-  d.set_url(need(@Foundation.NSURL::parse("http://192.168.1.20:8008/apps"), "NSURL"))
-  assert_eq(need(d.url().absolute_str(), "abs"), "http://192.168.1.20:8008/apps")
+  d.set_url(
+    need(@Foundation.NSURL::parse("http://192.168.1.20:8008/apps"), "NSURL"),
+  )
+  assert_eq(
+    need(d.url().absolute_str(), "abs"),
+    "http://192.168.1.20:8008/apps",
+  )
   d.set_media_content_title(None)
   assert_true(d.media_content_title() is None)
 }
@@ -114,9 +126,9 @@ test "DDDeviceEvent wraps type and device" {
   let d = new_device()
   let alloc = @DeviceDiscoveryExtension.DDDeviceEvent::alloc()
   let ev = alloc.init_with_event_type(
-      @DeviceDiscoveryExtension.DDEventTypeDeviceChanged,
-      device=d,
-    )
+    @DeviceDiscoveryExtension.DDEventTypeDeviceChanged,
+    device=d,
+  )
   assert_eq(ev.event_type(), 42L)
   let back = ev.device()
   assert_eq(back.identifier(), "dev-0001")

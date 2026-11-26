@@ -19,13 +19,14 @@ test "SecCopyErrorMessageString param" {
   assert_true(@Security.sec_certificate_get_type_id() > 0UL)
   assert_true(@Security.sec_identity_get_type_id() > 0UL)
   assert_true(
-    @Security.sec_identity_get_type_id() != @Security.sec_certificate_get_type_id(),
+    @Security.sec_identity_get_type_id() !=
+    @Security.sec_certificate_get_type_id(),
   )
   let msg = need(
     @Security.sec_copy_error_message_string(
-        err_sec_param,
-        @Objc2Runtime.Ptr::null(),
-      ),
+      err_sec_param,
+      @Objc2Runtime.Ptr::null(),
+    ),
     "SecCopyErrorMessageString",
   )
   assert_true(@CoreFoundation.cfstring_length(msg.raw()) > 0L)
@@ -161,7 +162,9 @@ test "CommonCrypto sha256, sha512, and hmac_sha256 NIST / RFC 4231 vectors" {
     "b0344c61d8db38535ca8afceaf0bf12b881dc200c9833da726e9376c2e32cff7",
   )
   assert_eq(
-    bytes_to_hex(@Security.hmac_sha256(b"Jefe", b"what do ya want for nothing?")),
+    bytes_to_hex(
+      @Security.hmac_sha256(b"Jefe", b"what do ya want for nothing?"),
+    ),
     "5bdcc146bf60754e6a042426089575c75a003f089d2739839dec58b964ec3843",
   )
   assert_eq(
@@ -197,9 +200,7 @@ test "CommonCrypto sha256, sha512, and hmac_sha256 NIST / RFC 4231 vectors" {
     bytes_to_hex(@Security.pbkdf2_hmac_sha256(b"password", b"salt", 4096, 32)),
     "c5e478d59288c841aa530db6845c4c8d962893a001ce4e11a4963873aa98134a",
   )
-  let bad = try {
-    Ok(@Security.pbkdf2_hmac_sha256(b"password", b"salt", 0, 32))
-  } catch {
+  let bad = Ok(@Security.pbkdf2_hmac_sha256(b"password", b"salt", 0, 32)) catch {
     e => Err(e)
   }
   assert_true(bad is Err(_))
@@ -253,15 +254,9 @@ test "keychain_set, keychain_get, keychain_delete validation and roundtrip" {
   )
   let svc = "com.objc2.test.keychain.\{tag}"
   let acct = "user-\{tag}"
-  defer {
-    try ignore(@Security.keychain_delete(svc, acct)) catch { _ => () }
-  }
+  defer (ignore(@Security.keychain_delete(svc, acct)) catch { _ => () })
 
-  let initial = try {
-    Ok(@Security.keychain_get(svc, acct))
-  } catch {
-    e => Err(e)
-  }
+  let initial = Ok(@Security.keychain_get(svc, acct)) catch { e => Err(e) }
   match initial {
     Err(e) => assert_eq(e.domain(), "NSOSStatusErrorDomain")
     Ok(found) => {
@@ -288,12 +283,13 @@ test "keychain_set, keychain_get, keychain_delete validation and roundtrip" {
 }
 
 ///|
-fn hex_nibble(c : Int) -> Int {
-  if c >= '0'.to_int() && c <= '9'.to_int() {
+fn hex_nibble(c : Int32) -> Int32 {
+  let ch = c.unsafe_to_char()
+  if ch is ('0'..<='9') {
     c - '0'.to_int()
-  } else if c >= 'a'.to_int() && c <= 'f'.to_int() {
+  } else if ch is ('a'..<='f') {
     c - 'a'.to_int() + 10
-  } else if c >= 'A'.to_int() && c <= 'F'.to_int() {
+  } else if ch is ('A'..<='F') {
     c - 'A'.to_int() + 10
   } else {
     abort("invalid hex char")
@@ -313,7 +309,7 @@ fn hex_to_bytes(s : String) -> Bytes {
 }
 
 ///|
-fn flip_byte(b : Bytes, idx : Int, mask : Int) -> Bytes {
+fn flip_byte(b : Bytes, idx : Int32, mask : Int32) -> Bytes {
   let arr = FixedArray::make(b.length(), b'\x00')
   for i in 0..<b.length() {
     arr[i] = b[i]
@@ -431,46 +427,36 @@ test "aes_gcm_encrypt and aes_gcm_decrypt NIST SP 800-38D vectors and tamper rej
   assert_eq(@Security.aes_gcm_decrypt(k192, iv16, enc192, aad=b"hdr"), msg)
 
   // Tamper checks (ciphertext bit flip, tag bit flip, wrong AAD, short input)
-  let bad_ct = try {
-    Ok(@Security.aes_gcm_decrypt(k4, iv4, flip_byte(tc4, 0, 1), aad=aad4))
-  } catch {
+  let bad_ct = Ok(
+    @Security.aes_gcm_decrypt(k4, iv4, flip_byte(tc4, 0, 1), aad=aad4),
+  ) catch {
     e => Err(e)
   }
   assert_true(bad_ct is Err(_))
-  let bad_tag = try {
-    Ok(
-      @Security.aes_gcm_decrypt(
-        k4,
-        iv4,
-        flip_byte(tc4, tc4.length() - 1, 1),
-        aad=aad4,
-      ),
-    )
-  } catch {
+  let bad_tag = Ok(
+    @Security.aes_gcm_decrypt(
+      k4,
+      iv4,
+      flip_byte(tc4, tc4.length() - 1, 1),
+      aad=aad4,
+    ),
+  ) catch {
     e => Err(e)
   }
   assert_true(bad_tag is Err(_))
-  let bad_aad = try {
-    Ok(@Security.aes_gcm_decrypt(k4, iv4, tc4, aad=b"wrong"))
-  } catch {
+  let bad_aad = Ok(@Security.aes_gcm_decrypt(k4, iv4, tc4, aad=b"wrong")) catch {
     e => Err(e)
   }
   assert_true(bad_aad is Err(_))
-  let short_ct = try {
-    Ok(@Security.aes_gcm_decrypt(k4, iv4, b"short"))
-  } catch {
+  let short_ct = Ok(@Security.aes_gcm_decrypt(k4, iv4, b"short")) catch {
     e => Err(e)
   }
   assert_true(short_ct is Err(_))
-  let bad_key = try {
-    Ok(@Security.aes_gcm_encrypt(b"short", iv12, b"hi"))
-  } catch {
+  let bad_key = Ok(@Security.aes_gcm_encrypt(b"short", iv12, b"hi")) catch {
     e => Err(e)
   }
   assert_true(bad_key is Err(_))
-  let empty_iv = try {
-    Ok(@Security.aes_gcm_encrypt(k128, b"", b"hi"))
-  } catch {
+  let empty_iv = Ok(@Security.aes_gcm_encrypt(k128, b"", b"hi")) catch {
     e => Err(e)
   }
   assert_true(empty_iv is Err(_))

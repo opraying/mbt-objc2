@@ -20,7 +20,7 @@ fn[T] need(value : T?, what : String) -> T {
 ///|
 /// Signature of `seconds` of 48 kHz mono silence.
 fn silence_signature(
-  seconds : Int,
+  seconds : Int32,
 ) -> @ShazamKit.SHSignature raise @Objc2Runtime.CocoaError {
   let format = need(
     @AVFAudio.AVAudioFormat::alloc().init_standard_format_with_sample_rate_channels(
@@ -45,21 +45,27 @@ fn silence_signature(
 ///|
 fn media_item(title : String, artist : String) -> @ShazamKit.SHMediaItem {
   @ShazamKit.SHMediaItem::media_item_with_properties(
-      @Foundation.NSDictionary::of_pairs([
-        (
-          @Foundation.NSString::of(need(@ShazamKit.sh_media_item_title(), "title key")),
-          @Foundation.NSString::of(title),
+    @Foundation.NSDictionary::of_pairs([
+      (
+        @Foundation.NSString::of(
+          need(@ShazamKit.sh_media_item_title(), "title key"),
         ),
-        (
-          @Foundation.NSString::of(need(@ShazamKit.sh_media_item_artist(), "artist key")),
-          @Foundation.NSString::of(artist),
+        @Foundation.NSString::of(title),
+      ),
+      (
+        @Foundation.NSString::of(
+          need(@ShazamKit.sh_media_item_artist(), "artist key"),
         ),
-        (
-          @Foundation.NSString::of(need(@ShazamKit.sh_media_item_isrc(), "isrc key")),
-          @Foundation.NSString::of("USRC17607839"),
+        @Foundation.NSString::of(artist),
+      ),
+      (
+        @Foundation.NSString::of(
+          need(@ShazamKit.sh_media_item_isrc(), "isrc key"),
         ),
-      ]),
-    )
+        @Foundation.NSString::of("USRC17607839"),
+      ),
+    ]),
+  )
 }
 
 ///|
@@ -70,7 +76,8 @@ test "SHSignature and SHSession" {
   let cat = session.catalog()
   assert_true(cat.minimum_query_signature_duration() > 0.0)
   assert_true(
-    cat.maximum_query_signature_duration() >= cat.minimum_query_signature_duration(),
+    cat.maximum_query_signature_duration() >=
+    cat.minimum_query_signature_duration(),
   )
 }
 
@@ -117,16 +124,20 @@ test "SHCustomCatalog add, data round-trip, write and reload" {
   let sig = silence_signature(4)
   catalog.add_reference_signature(
     sig,
-    representing_media_items=@Foundation.NSArrayOf::from_array([media_item("Moon Song", "The Bits")]),
+    representing_media_items=@Foundation.NSArrayOf::from_array([
+      media_item("Moon Song", "The Bits"),
+    ]),
   )
   let data = catalog.data_representation()
   assert_true(data.len() > 0L)
-  let copy = @ShazamKit.SHCustomCatalog::alloc().init_with_data_representation(data)
+  let copy = @ShazamKit.SHCustomCatalog::alloc().init_with_data_representation(
+    data,
+  )
   assert_true(copy.data_representation().len() > 0L)
 
   let url = @Foundation.NSURL::file_url_with_path(
-      @Foundation.NSString::of("/tmp/objc2-shazamkit-test.shazamcatalog"),
-    )
+    @Foundation.NSString::of("/tmp/objc2-shazamkit-test.shazamcatalog"),
+  )
   catalog.write_to_url(url)
   let reloaded = @ShazamKit.SHCustomCatalog::new()
   reloaded.add_custom_catalog_from_url(url)
@@ -142,5 +153,8 @@ test "SHRange and error codes" {
   assert_eq(@ShazamKit.SHErrorCodeSignatureDurationInvalid, 201L)
   assert_eq(@ShazamKit.SHErrorCodeCustomCatalogInvalidURL, 301L)
   assert_eq(@ShazamKit.SHErrorCodeMediaItemFetchFailed, 600L)
-  assert_eq(need(@ShazamKit.sh_error_domain(), "SHErrorDomain"), "com.apple.ShazamKit")
+  assert_eq(
+    need(@ShazamKit.sh_error_domain(), "SHErrorDomain"),
+    "com.apple.ShazamKit",
+  )
 }

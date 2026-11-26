@@ -6,7 +6,11 @@ fn ext_sel(s : String) -> @Objc2Runtime.Sel {
 ///|
 fn mut_data_buffer(size : Int64) -> (@Objc2Runtime.Object, @Objc2Runtime.Ptr) {
   let cls = @Objc2Runtime.class_get(b"NSMutableData")
-  let alloc_obj = @Objc2Runtime.msg_send_id(cls, ext_sel("alloc"), @Objc2Runtime.Alloc).unwrap()
+  let alloc_obj = @Objc2Runtime.msg_send_id(
+    cls,
+    ext_sel("alloc"),
+    @Objc2Runtime.Alloc,
+  ).unwrap()
   let obj = @Objc2Runtime.msg_send_id_u64(
     alloc_obj,
     ext_sel("initWithLength:"),
@@ -73,15 +77,25 @@ test "Ptr: typed accessors, unaligned offsets, copy_from, fill, NULL safety" {
 test "with_c_argv: builds NUL-terminated char** and frees on exit" {
   let seen : Array[String] = []
   let argc_out = @Objc2Runtime.with_c_argv(["prog", "--flag"], fn(argc, argv) {
-    assert_eq(argc, 2) catch { _ => abort("argc") }
-    assert_false(argv.is_null()) catch { _ => abort("argv non-null") }
+    assert_eq(argc, 2) catch {
+      _ => abort("argc")
+    }
+    assert_false(argv.is_null()) catch {
+      _ => abort("argv non-null")
+    }
     let p0 = argv.read_ptr(0L)
     let p1 = argv.read_ptr(1L)
     let p2 = argv.read_ptr(2L)
-    assert_true(p2.is_null()) catch { _ => abort("argv terminator") }
+    assert_true(p2.is_null()) catch {
+      _ => abort("argv terminator")
+    }
     seen.push(p0.read_bytes(4).to_unchecked_string())
-    assert_eq(p0.read_bytes(5), b"prog\x00") catch { _ => abort("argv0") }
-    assert_eq(p1.read_bytes(7), b"--flag\x00") catch { _ => abort("argv1") }
+    assert_eq(p0.read_bytes(5), b"prog\x00") catch {
+      _ => abort("argv0")
+    }
+    assert_eq(p1.read_bytes(7), b"--flag\x00") catch {
+      _ => abort("argv1")
+    }
     argc
   })
   assert_eq(argc_out, 2)
@@ -90,11 +104,14 @@ test "with_c_argv: builds NUL-terminated char** and frees on exit" {
 
 ///|
 test "WeakRef: returns Some while retained, None once target deallocs" {
-  let weak_box : Ref[@Objc2Runtime.WeakRef[@Objc2Runtime.Object]?] = { val: None }
-  let decl = @Objc2Runtime.ClassDecl::new("Obc2TestWeakTarget")
-    .with_methods(fn(m) {
-      m.add_i64("ping", fn(_me) { 77L })
-    })
+  let weak_box : Ref[@Objc2Runtime.WeakRef[@Objc2Runtime.Object]?] = {
+    val: None,
+  }
+  let decl = @Objc2Runtime.ClassDecl::new("Obc2TestWeakTarget").with_methods(fn(
+    m,
+  ) {
+    m.add_i64("ping", fn(_me) { 77L })
+  })
   let make_drop = fn() raise {
     let obj = decl.instance().unwrap()
     let w = @Objc2Runtime.WeakRef::new(obj)
@@ -117,7 +134,9 @@ test "AssociatedObjects: Retain keeps alive until cleared/removed; Assign and Co
   ).unwrap()
   let key1 = @Objc2Runtime.Ptr::from_addr(0x10101L)
   let key2 = @Objc2Runtime.Ptr::from_addr(0x20202L)
-  let weak_val : Ref[@Objc2Runtime.WeakRef[@Objc2Runtime.Object]?] = { val: None }
+  let weak_val : Ref[@Objc2Runtime.WeakRef[@Objc2Runtime.Object]?] = {
+    val: None,
+  }
 
   let attach = fn() {
     let val = @Objc2Runtime.ClassDecl::new("Obc2TestAssocVal")
@@ -177,16 +196,19 @@ test "dlopen / dlsym / dlclose / load_framework" {
   assert_true(@Objc2Runtime.dlsym(h, "strlen") is Some(_))
   assert_true(@Objc2Runtime.dlsym(h, "nonexistent_symbol_xyz_123") is None)
   assert_true(@Objc2Runtime.dlclose(h))
-  assert_true(@Objc2Runtime.dlsym(@Objc2Runtime.Ptr::null(), "getpid") is Some(_))
+  assert_true(
+    @Objc2Runtime.dlsym(@Objc2Runtime.Ptr::null(), "getpid") is Some(_),
+  )
 }
 
 ///|
 test "ClassDecl: super dispatch with args and struct returns (d2, d4, q2)" {
   // Base MoonBit class exposing methods with various signatures & struct returns.
   let log : Array[String] = []
-  let base_decl_ref : Ref[@Objc2Runtime.ClassDecl?] = { val: None }
-  let base_decl = @Objc2Runtime.ClassDecl::new("Obc2SuperTestBase")
-    .with_methods(fn(m) {
+  let base_decl_ref : Ref[@Objc2Runtime.ClassDecl?] = { val: None, }
+  let base_decl = @Objc2Runtime.ClassDecl::new("Obc2SuperTestBase").with_methods(fn(
+      m,
+    ) {
       let m = m
         .add_void("ping", fn(_me) { log.push("base:ping") })
         .add_void_id("voidId:", fn(_me, a) {
@@ -267,59 +289,57 @@ test "ClassDecl: super dispatch with args and struct returns (d2, d4, q2)" {
         })
       let _ = base_decl_ref.val
       m
-    })
+    },
+  )
   let base_cls = base_decl.register().unwrap()
   base_decl_ref.val = Some(base_decl)
 
-  let sub_ref : Ref[@Objc2Runtime.ClassDecl?] = { val: None }
+  let sub_ref : Ref[@Objc2Runtime.ClassDecl?] = { val: None, }
   let get_sub = fn() { sub_ref.val.unwrap() }
   let sub_decl = @Objc2Runtime.ClassDecl::new(
-      "Obc2SuperTestSub",
-      superclass=base_cls,
-    )
-    .with_methods(fn(m) {
-      m
-        .add_void_id("voidId:", fn(me, a) {
-          log.push("sub:voidId")
-          get_sub().call_super_void_id(me, "voidId:", a)
-        })
-        .add_bool_id("boolId:", fn(me, a) {
-          !get_sub().call_super_bool_id(me, "boolId:", a)
-        })
-        .add_i64_id("i64Id:", fn(me, a) {
-          get_sub().call_super_i64_id(me, "i64Id:", a) + 100L
-        })
-        .add_id_id("idId:", fn(me, a) {
-          get_sub().call_super_id_id(me, "idId:", a)
-        })
-        .add_invocation("f64Id:", b"d@:@", fn(me, inv) {
-          let v = get_sub().call_super_f64_id(me, "f64Id:", inv.arg_object(0))
-          inv.set_return_double(v * 2.0)
-        })
-        .add_invocation("d2Val", b"{CGSize=dd}@:", fn(me, inv) {
-          let (w, h) = get_sub().call_super_d2(me, "d2Val")
-          inv.set_return_doubles([w + 1.0, h + 1.0])
-        })
-        .add_invocation("d4Val", b"{CGRect={CGPoint=dd}{CGSize=dd}}@:", fn(
-          me,
-          inv,
-        ) {
-          let (x, y, w, h) = get_sub().call_super_d4(me, "d4Val")
-          inv.set_return_doubles([x + 1.0, y, w, h])
-        })
-        .add_invocation("q2Val", b"{_NSRange=QQ}@:", fn(me, inv) {
-          let (loc, len) = get_sub().call_super_q2(me, "q2Val")
-          inv.set_return_u64s([loc + 1L, len + 2L])
-        })
-        .add_invocation("q2Id:", b"{_NSRange=QQ}@:@", fn(me, inv) {
-          let (loc, len) = get_sub().call_super_q2_id(
-            me,
-            "q2Id:",
-            inv.arg_object(0),
-          )
-          inv.set_return_u64s([loc + 100L, len])
-        })
+    "Obc2SuperTestSub",
+    superclass=base_cls,
+  ).with_methods(fn(m) {
+    m
+    .add_void_id("voidId:", fn(me, a) {
+      log.push("sub:voidId")
+      get_sub().call_super_void_id(me, "voidId:", a)
     })
+    .add_bool_id("boolId:", fn(me, a) {
+      !get_sub().call_super_bool_id(me, "boolId:", a)
+    })
+    .add_i64_id("i64Id:", fn(me, a) {
+      get_sub().call_super_i64_id(me, "i64Id:", a) + 100L
+    })
+    .add_id_id("idId:", fn(me, a) { get_sub().call_super_id_id(me, "idId:", a) })
+    .add_invocation("f64Id:", b"d@:@", fn(me, inv) {
+      let v = get_sub().call_super_f64_id(me, "f64Id:", inv.arg_object(0))
+      inv.set_return_double(v * 2.0)
+    })
+    .add_invocation("d2Val", b"{CGSize=dd}@:", fn(me, inv) {
+      let (w, h) = get_sub().call_super_d2(me, "d2Val")
+      inv.set_return_doubles([w + 1.0, h + 1.0])
+    })
+    .add_invocation("d4Val", b"{CGRect={CGPoint=dd}{CGSize=dd}}@:", fn(
+      me,
+      inv,
+    ) {
+      let (x, y, w, h) = get_sub().call_super_d4(me, "d4Val")
+      inv.set_return_doubles([x + 1.0, y, w, h])
+    })
+    .add_invocation("q2Val", b"{_NSRange=QQ}@:", fn(me, inv) {
+      let (loc, len) = get_sub().call_super_q2(me, "q2Val")
+      inv.set_return_u64s([loc + 1L, len + 2L])
+    })
+    .add_invocation("q2Id:", b"{_NSRange=QQ}@:@", fn(me, inv) {
+      let (loc, len) = get_sub().call_super_q2_id(
+        me,
+        "q2Id:",
+        inv.arg_object(0),
+      )
+      inv.set_return_u64s([loc + 100L, len])
+    })
+  })
   sub_ref.val = Some(sub_decl)
   let obj = sub_decl.instance().unwrap()
 
@@ -339,33 +359,42 @@ test "ClassDecl: super dispatch with args and struct returns (d2, d4, q2)" {
   ).unwrap()
   assert_eq(@Objc2Runtime.nsstring_to_string(id_r), "base:abc")
   assert_eq(@Objc2Runtime.msg_send_f64_id(obj, ext_sel("f64Id:"), s_arg), 7.0)
-  assert_eq(@Objc2Runtime.msg_send_d2_tuple(obj, ext_sel("d2Val")), (12.0, 23.0))
+  assert_eq(
+    @Objc2Runtime.msg_send_d2_tuple(obj, ext_sel("d2Val")),
+    (12.0, 23.0),
+  )
   assert_eq(
     @Objc2Runtime.msg_send_d4_tuple(obj, ext_sel("d4Val")),
     (2.0, 2.0, 30.0, 40.0),
   )
   assert_eq(@Objc2Runtime.msg_send_q2_tuple(obj, ext_sel("q2Val")), (8L, 21L))
-  assert_eq(
-    sub_decl.call_super_q2_id(obj, "q2Id:", Some(s_arg)),
-    (13L, 23L),
-  )
+  assert_eq(sub_decl.call_super_q2_id(obj, "q2Id:", Some(s_arg)), (13L, 23L))
   // Also test NSObject / NSIndexSet super on Foundation class!
   let idx_cls = @Objc2Runtime.class_get(b"NSIndexSet")
-  let idx_sub_ref : Ref[@Objc2Runtime.ClassDecl?] = { val: None }
+  let idx_sub_ref : Ref[@Objc2Runtime.ClassDecl?] = { val: None, }
   let idx_decl = @Objc2Runtime.ClassDecl::new(
-      "Obc2IndexSetSuperSub",
-      superclass=idx_cls,
-    )
-    .with_methods(fn(m) {
-      m.add_bool_id("isEqual:", fn(me, other) {
-        idx_sub_ref.val.unwrap().call_super_bool_id(me, "isEqual:", other)
-      })
+    "Obc2IndexSetSuperSub",
+    superclass=idx_cls,
+  ).with_methods(fn(m) {
+    m.add_bool_id("isEqual:", fn(me, other) {
+      idx_sub_ref.val.unwrap().call_super_bool_id(me, "isEqual:", other)
     })
+  })
   idx_sub_ref.val = Some(idx_decl)
-  let idx_obj = idx_decl.instance_with(fn(o) {
-    @Objc2Runtime.msg_send_id_q2(o, ext_sel("initWithIndexesInRange:"), 10L, 5L, @Objc2Runtime.Init)
-  }).unwrap()
-  assert_true(@Objc2Runtime.msg_send_bool_id(idx_obj, ext_sel("isEqual:"), idx_obj))
+  let idx_obj = idx_decl
+    .instance_with(fn(o) {
+      @Objc2Runtime.msg_send_id_q2(
+        o,
+        ext_sel("initWithIndexesInRange:"),
+        10L,
+        5L,
+        @Objc2Runtime.Init,
+      )
+    })
+    .unwrap()
+  assert_true(
+    @Objc2Runtime.msg_send_bool_id(idx_obj, ext_sel("isEqual:"), idx_obj),
+  )
   assert_true(idx_decl.call_super_bool_i64(idx_obj, "containsIndex:", 12L))
   assert_false(idx_decl.call_super_bool_i64(idx_obj, "containsIndex:", 2L))
 }
@@ -373,27 +402,34 @@ test "ClassDecl: super dispatch with args and struct returns (d2, d4, q2)" {
 ///|
 test "ClassDecl: attach before init, system register_default, and with_factory" {
   let seen_during_init : Array[Int64] = []
-  let d_before = @Objc2Runtime.ClassDecl::new("Obc2InitAttached")
-    .with_methods(fn(m) {
-      m
-        .add_i64("secretCode", fn(_me) { 4242L })
-        .add_id("init", fn(me) {
-          let code = @Objc2Runtime.msg_send_i64(me, ext_sel("secretCode"))
-          seen_during_init.push(code)
-          Some(me)
-        })
+  let d_before = @Objc2Runtime.ClassDecl::new("Obc2InitAttached").with_methods(fn(
+    m,
+  ) {
+    m
+    .add_i64("secretCode", fn(_me) { 4242L })
+    .add_id("init", fn(me) {
+      let code = @Objc2Runtime.msg_send_i64(me, ext_sel("secretCode"))
+      seen_during_init.push(code)
+      Some(me)
     })
+  })
   ignore(d_before.instance().unwrap())
   ignore(
-    d_before.instance_with(fn(o) {
+    d_before
+    .instance_with(fn(o) {
       @Objc2Runtime.msg_send_id_object(o, ext_sel("init"), @Objc2Runtime.Init)
-    }).unwrap(),
+    })
+    .unwrap(),
   )
   assert_eq(seen_during_init, [4242L, 4242L])
 
   // System `+alloc/-init` dispatch via register_default.
-  let def_decl = @Objc2Runtime.ClassDecl::new("Obc2SysDefaultCls")
-    .with_methods(fn(m) { m.add_i64("magic", fn(_me) { 8080L }) })
+  let def_decl = @Objc2Runtime.ClassDecl::new("Obc2SysDefaultCls").with_methods(fn(
+      m,
+    ) {
+      m.add_i64("magic", fn(_me) { 8080L })
+    },
+  )
   let def_cls = def_decl.register_default().unwrap()
   let sys_inst = @Objc2Runtime.msg_send_id(
     def_cls,
@@ -423,29 +459,30 @@ test "ClassDecl: attach before init, system register_default, and with_factory" 
 
 ///|
 test "Invocation: arg_ptr, arg_u64s, set_return_ptr, set_return_u64s, set_return_doubles" {
-  let seen_bytes : Ref[Bytes] = { val: b"" }
-  let seen_range : Ref[(Int64, Int64)] = { val: (0L, 0L) }
-  let cls_decl = @Objc2Runtime.ClassDecl::new("Obc2InvExtTest")
-    .with_methods(fn(m) {
-      m
-        .add_invocation("readPtr:", b"v@:^v", fn(_me, inv) {
-          let p = inv.arg_ptr(0)
-          seen_bytes.val = @Objc2Runtime.ptr_read_bytes(p, 5)
-        })
-        .add_invocation("ptrVal", b"^v@:", fn(_me, inv) {
-          inv.set_return_ptr(@Objc2Runtime.Ptr::from_addr(0x1008L))
-        })
-        .add_invocation("takeRange:", b"v@:{_NSRange=QQ}", fn(_me, inv) {
-          let r = inv.arg_u64s(0, 2)
-          seen_range.val = (r[0], r[1])
-        })
-        .add_invocation("rectVal", b"{CGRect={CGPoint=dd}{CGSize=dd}}@:", fn(
-          _me,
-          inv,
-        ) {
-          inv.set_return_doubles([1.5, 2.5, 3.5, 4.5])
-        })
+  let seen_bytes : Ref[Bytes] = { val: b"", }
+  let seen_range : Ref[(Int64, Int64)] = { val: (0L, 0L), }
+  let cls_decl = @Objc2Runtime.ClassDecl::new("Obc2InvExtTest").with_methods(fn(
+    m,
+  ) {
+    m
+    .add_invocation("readPtr:", b"v@:^v", fn(_me, inv) {
+      let p = inv.arg_ptr(0)
+      seen_bytes.val = @Objc2Runtime.ptr_read_bytes(p, 5)
     })
+    .add_invocation("ptrVal", b"^v@:", fn(_me, inv) {
+      inv.set_return_ptr(@Objc2Runtime.Ptr::from_addr(0x1008L))
+    })
+    .add_invocation("takeRange:", b"v@:{_NSRange=QQ}", fn(_me, inv) {
+      let r = inv.arg_u64s(0, 2)
+      seen_range.val = (r[0], r[1])
+    })
+    .add_invocation("rectVal", b"{CGRect={CGPoint=dd}{CGSize=dd}}@:", fn(
+      _me,
+      inv,
+    ) {
+      inv.set_return_doubles([1.5, 2.5, 3.5, 4.5])
+    })
+  })
   let obj = cls_decl.instance().unwrap()
   @Objc2Runtime.msg_send_void_ptr(obj, ext_sel("readPtr:"), b"hello")
   assert_eq(seen_bytes.val, b"hello")
@@ -543,7 +580,7 @@ test "object_set_class swaps ObjC isa and returns previous Class" {
 ///|
 fn attach_on_dealloc_scoped(
   cls : @Objc2Runtime.Class,
-  fired : Ref[Int],
+  fired : Ref[Int32],
 ) -> @Objc2Runtime.Subscription {
   let obj = @Objc2Runtime.msg_send_id(
     cls,
@@ -581,44 +618,51 @@ test "on_dealloc fires on target release and cancel() disarms cleanly" {
 
 ///|
 test "ClassDecl::call_super_d4_d4 dispatches CGRect -> CGRect super call" {
-  let base = @Objc2Runtime.ClassDecl::new("Obc2SuperD4D4Base")
-    .with_methods(fn(m) {
-      m.add_invocation(
-        "insetRect:",
-        b"{CGRect={CGPoint=dd}{CGSize=dd}}@:{CGRect={CGPoint=dd}{CGSize=dd}}",
-        fn(_me, inv) {
-          let r = inv.arg_doubles(0, 4)
-          inv.set_return_doubles([r[0] + 1.0, r[1] + 2.0, r[2] - 2.0, r[3] - 4.0])
-        },
-      )
-    })
+  let base = @Objc2Runtime.ClassDecl::new("Obc2SuperD4D4Base").with_methods(fn(
+    m,
+  ) {
+    m.add_invocation(
+      "insetRect:",
+      b"{CGRect={CGPoint=dd}{CGSize=dd}}@:{CGRect={CGPoint=dd}{CGSize=dd}}",
+      fn(_me, inv) {
+        let r = inv.arg_doubles(0, 4)
+        inv.set_return_doubles([r[0] + 1.0, r[1] + 2.0, r[2] - 2.0, r[3] - 4.0])
+      },
+    )
+  })
   let base_cls = base.register().unwrap()
-  let sub_ref : Ref[@Objc2Runtime.ClassDecl?] = { val: None }
-  let sub = @Objc2Runtime.ClassDecl::new("Obc2SuperD4D4Sub", superclass=base_cls)
-    .with_methods(fn(m) {
-      m.add_invocation(
-        "insetRect:",
-        b"{CGRect={CGPoint=dd}{CGSize=dd}}@:{CGRect={CGPoint=dd}{CGSize=dd}}",
-        fn(me, inv) {
-          let r = inv.arg_doubles(0, 4)
-          let (x, y, w, h) = sub_ref.val
-            .unwrap()
-            .call_super_d4_d4(me, "insetRect:", r[0], r[1], r[2], r[3])
-          inv.set_return_doubles([x * 10.0, y * 10.0, w * 10.0, h * 10.0])
-        },
-      ).add_invocation(
-        "runInsetTest",
-        b"{CGRect={CGPoint=dd}{CGSize=dd}}@:",
-        fn(me, inv) {
-          let (x, y, w, h) = sub_ref.val
-            .unwrap()
-            .call_super_d4_d4(me, "insetRect:", 5.0, 6.0, 20.0, 30.0)
-          inv.set_return_doubles([x * 10.0, y * 10.0, w * 10.0, h * 10.0])
-        },
-      )
+  let sub_ref : Ref[@Objc2Runtime.ClassDecl?] = { val: None, }
+  let sub = @Objc2Runtime.ClassDecl::new(
+    "Obc2SuperD4D4Sub",
+    superclass=base_cls,
+  ).with_methods(fn(m) {
+    m
+    .add_invocation(
+      "insetRect:",
+      b"{CGRect={CGPoint=dd}{CGSize=dd}}@:{CGRect={CGPoint=dd}{CGSize=dd}}",
+      fn(me, inv) {
+        let r = inv.arg_doubles(0, 4)
+        let (x, y, w, h) = sub_ref.val
+          .unwrap()
+          .call_super_d4_d4(me, "insetRect:", r[0], r[1], r[2], r[3])
+        inv.set_return_doubles([x * 10.0, y * 10.0, w * 10.0, h * 10.0])
+      },
+    )
+    .add_invocation("runInsetTest", b"{CGRect={CGPoint=dd}{CGSize=dd}}@:", fn(
+      me,
+      inv,
+    ) {
+      let (x, y, w, h) = sub_ref.val
+        .unwrap()
+        .call_super_d4_d4(me, "insetRect:", 5.0, 6.0, 20.0, 30.0)
+      inv.set_return_doubles([x * 10.0, y * 10.0, w * 10.0, h * 10.0])
     })
+  })
   sub_ref.val = Some(sub)
   let inst = sub.instance().unwrap()
-  let (x, y, w, h) = @Objc2Runtime.msg_send_d4_tuple(inst, ext_sel("runInsetTest"))
+  let (x, y, w, h) = @Objc2Runtime.msg_send_d4_tuple(
+    inst,
+    ext_sel("runInsetTest"),
+  )
   assert_eq((x, y, w, h), (60.0, 80.0, 180.0, 260.0))
 }

@@ -42,8 +42,8 @@ pub fn NSSavePanel::new_configured(
   prompt? : String,
   directory_url? : @Foundation.NSURL,
   default_name? : String,
-  extensions? : Array[String] = [],
-  can_create_directories? : Bool = true,
+  extensions~ : Array[String] = [],
+  can_create_directories~ : Bool = true,
 ) -> NSSavePanel? {
   let panel = match NSSavePanel::save_panel() {
     Some(p) => p
@@ -137,10 +137,10 @@ pub fn NSOpenPanel::new_configured(
   message? : String,
   prompt? : String,
   directory_url? : @Foundation.NSURL,
-  extensions? : Array[String] = [],
-  can_choose_files? : Bool = true,
-  can_choose_directories? : Bool = false,
-  allows_multiple_selection? : Bool = false,
+  extensions~ : Array[String] = [],
+  can_choose_files~ : Bool = true,
+  can_choose_directories~ : Bool = false,
+  allows_multiple_selection~ : Bool = false,
 ) -> NSOpenPanel? {
   let panel = match NSOpenPanel::open_panel() {
     Some(p) => p

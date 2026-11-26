@@ -196,7 +196,11 @@ fn parse_record(
   let fields : Array[Encoding] = []
   while i < chars.length() {
     if chars[i] == close {
-      let rec = if close == '}' { Struct(name, fields) } else { Union(name, fields) }
+      let rec = if close == '}' {
+        Struct(name, fields)
+      } else {
+        Union(name, fields)
+      }
       return Ok((rec, i + 1))
     }
     match parse_one(chars, i) {

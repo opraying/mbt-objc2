@@ -39,7 +39,10 @@ test "MessageUI enum values match the SDK headers" {
   assert_eq(@MessageUI.MessageComposeResultCancelled, 0L)
   assert_eq(@MessageUI.MessageComposeResultSent, 1L)
   assert_eq(@MessageUI.MessageComposeResultFailed, 2L)
-  assert_eq(@MessageUI.MFMailComposeControllerDeferredActionAddMissingRecipients, 2L)
+  assert_eq(
+    @MessageUI.MFMailComposeControllerDeferredActionAddMissingRecipients,
+    2L,
+  )
 }
 
 ///|
@@ -74,24 +77,23 @@ test "MFMailDraft initWithSubject:body:from:to:cc: round-trip" {
     return
   }
   let body = @Foundation.NSAttributedString::alloc().init_with_string(
-      @Foundation.NSString::of("Hello from MoonBit"),
-    )
+    @Foundation.NSString::of("Hello from MoonBit"),
+  )
   let draft = @MessageUI.MFMailDraft::alloc().init_with_subject(
-      @Foundation.NSString::of("Status"),
-      body=body,
-      from=@Foundation.NSString::of("ada@example.com"),
-      to=@Foundation.NSArrayOf::from_array([
-        @Foundation.NSString::of("grace@example.com"),
-        @Foundation.NSString::of("alan@example.com"),
-      ]),
-      cc=@Foundation.NSArrayOf::from_array([@Foundation.NSString::of("cc@example.com")]),
-    )
+    @Foundation.NSString::of("Status"),
+    body~,
+    from=@Foundation.NSString::of("ada@example.com"),
+    to=@Foundation.NSArrayOf::from_array([
+      @Foundation.NSString::of("grace@example.com"),
+      @Foundation.NSString::of("alan@example.com"),
+    ]),
+    cc=@Foundation.NSArrayOf::from_array([
+      @Foundation.NSString::of("cc@example.com"),
+    ]),
+  )
   assert_eq(draft.subject(), "Status")
   assert_eq(need(draft.from(), "from"), "ada@example.com")
-  assert_eq(
-    draft.body().string(),
-    "Hello from MoonBit",
-  )
+  assert_eq(draft.body().string(), "Hello from MoonBit")
   let to = draft.to()
   assert_eq(to.count(), 2UL)
   assert_eq(nsstr_at(to.as_nsarray(), 0UL), "grace@example.com")
@@ -125,7 +127,11 @@ test "MFMessageComposeViewController capability checks and properties (iOS)" {
   vc.set_body(Some(@Foundation.NSString::of("ping")))
   vc.set_subject(Some(@Foundation.NSString::of("hello")))
   vc.set_recipients(
-    Some(@Foundation.NSArrayOf::from_array([@Foundation.NSString::of("+15555550100")])),
+    Some(
+      @Foundation.NSArrayOf::from_array([
+        @Foundation.NSString::of("+15555550100"),
+      ]),
+    ),
   )
   assert_eq(need(vc.body(), "body"), "ping")
   let recipients = need(vc.recipients(), "recipients")

@@ -101,13 +101,14 @@ pub fn NSURL::file_size(self : NSURL) -> Int64? {
 /// for a non-sandboxed or unsupported URL (unless `read_only` was explicitly requested).
 pub fn NSURL::create_bookmark_data(
   self : NSURL,
-  security_scope? : Bool = true,
-  read_only? : Bool = false,
+  security_scope~ : Bool = true,
+  read_only~ : Bool = false,
 ) -> Bytes raise @Objc2Runtime.CocoaError {
   if security_scope {
     let mut opts = NSURLBookmarkCreationOptions::with_security_scope()
     if read_only {
-      opts = opts | NSURLBookmarkCreationOptions::security_scope_allow_only_read_access()
+      opts = opts |
+        NSURLBookmarkCreationOptions::security_scope_allow_only_read_access()
     }
     try self.bookmark_data_with_options(options=opts) catch {
       err =>
@@ -132,7 +133,7 @@ pub fn NSURL::create_bookmark_data(
 /// and falls back once to plain resolution options if needed.
 pub fn NSURL::resolve_bookmark_data(
   data : Bytes,
-  security_scope? : Bool = true,
+  security_scope~ : Bool = true,
 ) -> (NSURL, Bool)? raise @Objc2Runtime.CocoaError {
   if data.length() == 0 {
     return None
@@ -171,8 +172,6 @@ pub fn[T] NSURL::with_security_scoped_access(
   f : (NSURL) -> T raise?,
 ) -> T raise? {
   let started = self.start_accessing_security_scoped_resource()
-  defer (if started {
-    self.stop_accessing_security_scoped_resource()
-  })
+  defer (if started { self.stop_accessing_security_scoped_resource() })
   f(self)
 }

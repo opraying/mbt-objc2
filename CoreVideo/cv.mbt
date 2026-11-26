@@ -28,10 +28,10 @@ pub fn cv_return_is_success(code : Int32) -> Bool {
 }
 
 ///|
-pub using @Objc2Runtime { type Object, type NullableObject, type Class, type Sel }
+pub using @Objc2Runtime {type Object, type NullableObject, type Class, type Sel}
 
 ///|
-pub using @CoreFoundation { type CFType }
+pub using @CoreFoundation {type CFType}
 
 ///|
 pub extern "C" fn objc2_cv_default_metal_device() -> NullableObject = "objc2_cv_default_metal_device"
@@ -82,7 +82,9 @@ pub extern "C" fn objc2_cv_pixel_buffer_get_iosurface(pb : CFType) -> CFType = "
 ///|
 /// GC-managed `CVMetalTextureCache` (`CVMetalTextureCacheCreate`, default
 /// allocator / no attributes); `None` on failure.
-pub fn cv_cache_from_device(device : Object) -> @Objc2Runtime.CFRetained[CFType]? {
+pub fn cv_cache_from_device(
+  device : Object,
+) -> @Objc2Runtime.CFRetained[CFType]? {
   @Objc2Runtime.CFRetained::adopt(objc2_cv_cache_create(device))
 }
 
@@ -148,7 +150,10 @@ pub extern "C" fn objc2_cv_iosurface_height_of_plane(
 ///|
 /// Width/height of one IOSurface plane. `buffer` is this package's CFType
 /// (e.g. from `cv_pixel_buffer_iosurface`).
-pub fn cv_iosurface_plane_size(buffer : CFType, plane : Int64) -> (Int64, Int64) {
+pub fn cv_iosurface_plane_size(
+  buffer : CFType,
+  plane : Int64,
+) -> (Int64, Int64) {
   (
     objc2_cv_iosurface_width_of_plane(buffer, plane),
     objc2_cv_iosurface_height_of_plane(buffer, plane),

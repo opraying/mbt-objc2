@@ -105,130 +105,130 @@ extern "C" fn objc2_ptr_copy_bytes_from(
 ) -> Unit = "objc2_ptr_copy_bytes_from"
 
 ///|
-pub fn Ptr::read_u8(self : Ptr, offset? : Int64 = 0L) -> Byte {
+pub fn Ptr::read_u8(self : Ptr, offset~ : Int64 = 0L) -> Byte {
   objc2_ptr_read_u8(self, offset).to_byte()
 }
 
 ///|
-pub fn Ptr::read_i8(self : Ptr, offset? : Int64 = 0L) -> Int {
+pub fn Ptr::read_i8(self : Ptr, offset~ : Int64 = 0L) -> Int32 {
   objc2_ptr_read_i8(self, offset)
 }
 
 ///|
-pub fn Ptr::read_u16(self : Ptr, offset? : Int64 = 0L) -> UInt16 {
+pub fn Ptr::read_u16(self : Ptr, offset~ : Int64 = 0L) -> UInt16 {
   objc2_ptr_read_u16(self, offset).to_uint16()
 }
 
 ///|
-pub fn Ptr::read_i16(self : Ptr, offset? : Int64 = 0L) -> Int {
+pub fn Ptr::read_i16(self : Ptr, offset~ : Int64 = 0L) -> Int32 {
   objc2_ptr_read_i16(self, offset)
 }
 
 ///|
-pub fn Ptr::read_u32(self : Ptr, offset? : Int64 = 0L) -> UInt {
+pub fn Ptr::read_u32(self : Ptr, offset~ : Int64 = 0L) -> UInt32 {
   objc2_ptr_read_u32(self, offset).reinterpret_as_uint()
 }
 
 ///|
-pub fn Ptr::read_i32(self : Ptr, offset? : Int64 = 0L) -> Int {
+pub fn Ptr::read_i32(self : Ptr, offset~ : Int64 = 0L) -> Int32 {
   objc2_ptr_read_i32(self, offset)
 }
 
 ///|
-pub fn Ptr::read_u64(self : Ptr, offset? : Int64 = 0L) -> UInt64 {
+pub fn Ptr::read_u64(self : Ptr, offset~ : Int64 = 0L) -> UInt64 {
   objc2_ptr_read_u64(self, offset).reinterpret_as_uint64()
 }
 
 ///|
-pub fn Ptr::read_i64(self : Ptr, offset? : Int64 = 0L) -> Int64 {
+pub fn Ptr::read_i64(self : Ptr, offset~ : Int64 = 0L) -> Int64 {
   objc2_ptr_read_i64(self, offset)
 }
 
 ///|
-pub fn Ptr::read_f32(self : Ptr, offset? : Int64 = 0L) -> Float {
+pub fn Ptr::read_f32(self : Ptr, offset~ : Int64 = 0L) -> Float {
   Float::from_double(objc2_ptr_read_f32(self, offset))
 }
 
 ///|
-pub fn Ptr::read_f64(self : Ptr, offset? : Int64 = 0L) -> Double {
+pub fn Ptr::read_f64(self : Ptr, offset~ : Int64 = 0L) -> Double {
   objc2_ptr_read_f64(self, offset)
 }
 
 ///|
-pub fn Ptr::write_u8(self : Ptr, val : Byte, offset? : Int64 = 0L) -> Unit {
+pub fn Ptr::write_u8(self : Ptr, val : Byte, offset~ : Int64 = 0L) -> Unit {
   objc2_ptr_write_u8(self, offset, val.to_int())
 }
 
 ///|
-pub fn Ptr::write_i8(self : Ptr, val : Int, offset? : Int64 = 0L) -> Unit {
+pub fn Ptr::write_i8(self : Ptr, val : Int32, offset~ : Int64 = 0L) -> Unit {
   objc2_ptr_write_i8(self, offset, val)
 }
 
 ///|
-pub fn Ptr::write_u16(self : Ptr, val : UInt16, offset? : Int64 = 0L) -> Unit {
+pub fn Ptr::write_u16(self : Ptr, val : UInt16, offset~ : Int64 = 0L) -> Unit {
   objc2_ptr_write_u16(self, offset, val.to_int())
 }
 
 ///|
-pub fn Ptr::write_i16(self : Ptr, val : Int, offset? : Int64 = 0L) -> Unit {
+pub fn Ptr::write_i16(self : Ptr, val : Int32, offset~ : Int64 = 0L) -> Unit {
   objc2_ptr_write_i16(self, offset, val)
 }
 
 ///|
-pub fn Ptr::write_u32(self : Ptr, val : UInt, offset? : Int64 = 0L) -> Unit {
+pub fn Ptr::write_u32(self : Ptr, val : UInt32, offset~ : Int64 = 0L) -> Unit {
   objc2_ptr_write_u32(self, offset, val.reinterpret_as_int())
 }
 
 ///|
-pub fn Ptr::write_i32(self : Ptr, val : Int, offset? : Int64 = 0L) -> Unit {
+pub fn Ptr::write_i32(self : Ptr, val : Int32, offset~ : Int64 = 0L) -> Unit {
   objc2_ptr_write_i32(self, offset, val)
 }
 
 ///|
-pub fn Ptr::write_u64(self : Ptr, val : UInt64, offset? : Int64 = 0L) -> Unit {
+pub fn Ptr::write_u64(self : Ptr, val : UInt64, offset~ : Int64 = 0L) -> Unit {
   objc2_ptr_write_u64(self, offset, val.reinterpret_as_int64())
 }
 
 ///|
-pub fn Ptr::write_i64(self : Ptr, val : Int64, offset? : Int64 = 0L) -> Unit {
+pub fn Ptr::write_i64(self : Ptr, val : Int64, offset~ : Int64 = 0L) -> Unit {
   objc2_ptr_write_i64(self, offset, val)
 }
 
 ///|
-pub fn Ptr::write_f32(self : Ptr, val : Float, offset? : Int64 = 0L) -> Unit {
+pub fn Ptr::write_f32(self : Ptr, val : Float, offset~ : Int64 = 0L) -> Unit {
   objc2_ptr_write_f32(self, offset, val.to_double())
 }
 
 ///|
-pub fn Ptr::write_f64(self : Ptr, val : Double, offset? : Int64 = 0L) -> Unit {
+pub fn Ptr::write_f64(self : Ptr, val : Double, offset~ : Int64 = 0L) -> Unit {
   objc2_ptr_write_f64(self, offset, val)
 }
 
 ///|
 /// Copy `len` bytes from `src` to `self` (`memmove`, overlap-safe).
 /// No-op when `self` or `src` is NULL or `len <= 0`.
-pub fn Ptr::copy_from(self : Ptr, src : Ptr, len : Int) -> Unit {
+pub fn Ptr::copy_from(self : Ptr, src : Ptr, len : Int32) -> Unit {
   objc2_ptr_copy_from(self, src, len)
 }
 
 ///|
 /// Fill `len` bytes starting at `self` with `byte` (`memset`).
 /// No-op when `self` is NULL or `len <= 0`.
-pub fn Ptr::fill(self : Ptr, byte : Byte, len : Int) -> Unit {
+pub fn Ptr::fill(self : Ptr, byte : Byte, len : Int32) -> Unit {
   objc2_ptr_fill(self, byte.to_int(), len)
 }
 
 ///|
 /// Read an IEEE-754 binary16 float at `self + offset` and promote to `Float`.
 /// Returns `0.0` when `self` is NULL.
-pub fn Ptr::read_f16(self : Ptr, offset? : Int64 = 0L) -> Float {
+pub fn Ptr::read_f16(self : Ptr, offset~ : Int64 = 0L) -> Float {
   Float::from_double(objc2_ptr_read_f16(self, offset))
 }
 
 ///|
 /// Convert `val` to IEEE-754 binary16 (round-to-nearest-even) and write at `self + offset`.
 /// No-op when `self` is NULL.
-pub fn Ptr::write_f16(self : Ptr, val : Float, offset? : Int64 = 0L) -> Unit {
+pub fn Ptr::write_f16(self : Ptr, val : Float, offset~ : Int64 = 0L) -> Unit {
   objc2_ptr_write_f16(self, offset, val.to_double())
 }
 
@@ -238,8 +238,8 @@ pub fn Ptr::write_f16(self : Ptr, val : Float, offset? : Int64 = 0L) -> Unit {
 pub fn Ptr::copy_bytes_from(
   self : Ptr,
   src : Bytes,
-  len? : Int,
-  offset? : Int64 = 0L,
+  len? : Int32,
+  offset~ : Int64 = 0L,
 ) -> Unit {
   let n = match len {
     Some(l) => l
@@ -281,7 +281,7 @@ pub struct Subscription {
 ///|
 /// Create a subscription with the given `cancel` cleanup closure.
 pub fn Subscription::new(cancel : () -> Unit) -> Subscription {
-  { cancel_fn: cancel, active: Ref(true), active_fn: None }
+  { cancel_fn: cancel, active: Ref(true), active_fn: None, }
 }
 
 ///|
@@ -291,13 +291,13 @@ pub fn Subscription::with_active(
   cancel : () -> Unit,
   is_active : () -> Bool,
 ) -> Subscription {
-  { cancel_fn: cancel, active: Ref(true), active_fn: Some(is_active) }
+  { cancel_fn: cancel, active: Ref(true), active_fn: Some(is_active), }
 }
 
 ///|
 /// An already-inactive no-op subscription.
 pub fn Subscription::empty() -> Subscription {
-  { cancel_fn: fn() { () }, active: Ref(false), active_fn: None }
+  { cancel_fn: fn() { () }, active: Ref(false), active_fn: None, }
 }
 
 ///|
@@ -348,7 +348,7 @@ pub fn Subscription::is_active(self : Subscription) -> Bool {
 ///|
 /// Create a zeroing weak reference to `obj`.
 pub fn[T : ObjCObject] WeakRef::new(obj : T) -> WeakRef[T] {
-  { box: objc2_weak_new(obj.as_object()) }
+  { box: objc2_weak_new(obj.as_object()), }
 }
 
 ///|
@@ -504,14 +504,22 @@ pub fn load_framework(name : String) -> Bool {
 /// Dynamically open a shared library / framework dylib (`dlopen(..., RTLD_LAZY | RTLD_LOCAL)`).
 pub fn dlopen(path : String) -> Ptr? {
   let p = objc2_dlopen(cstring(path))
-  if p.is_null() { None } else { Some(p) }
+  if p.is_null() {
+    None
+  } else {
+    Some(p)
+  }
 }
 
 ///|
 /// Look up symbol `name` in `handle` (pass `Ptr::null()` for `RTLD_DEFAULT`).
 pub fn dlsym(handle : Ptr, name : String) -> Ptr? {
   let p = objc2_dlsym(handle, cstring(name))
-  if p.is_null() { None } else { Some(p) }
+  if p.is_null() {
+    None
+  } else {
+    Some(p)
+  }
 }
 
 ///|
@@ -534,7 +542,10 @@ extern "C" fn objc2_c_argv_free(argv : Ptr, count : Int32) -> Unit = "objc2_c_ar
 ///|
 /// Build a NUL-terminated `char *argv[]` table from `args`, pass `(argc, argv)`
 /// to `f`, and free the C allocation when `f` returns.
-pub fn[R] with_c_argv(args : Array[String], f : (Int, Ptr) -> R raise?) -> R raise? {
+pub fn[R] with_c_argv(
+  args : Array[String],
+  f : (Int32, Ptr) -> R raise?,
+) -> R raise? {
   let n = args.length()
   let cstrs = FixedArray::makei(n, fn(i) { cstring(args[i]) })
   let argv = objc2_c_argv_alloc(cstrs, n)
@@ -594,13 +605,13 @@ pub struct GilReleaseToken {
 ///|
 /// Construct an inactive `GilReleaseToken` (no-op on `restore()`).
 pub fn GilReleaseToken::none() -> GilReleaseToken {
-  { tok: 0 }
+  { tok: 0, }
 }
 
 ///|
 /// Release the MoonBit GIL and return a token whose `restore()` re-acquires it.
 pub fn GilReleaseToken::release() -> GilReleaseToken {
-  { tok: objc2_gil_release_ffi() }
+  { tok: objc2_gil_release_ffi(), }
 }
 
 ///|
@@ -639,7 +650,11 @@ extern "C" fn objc2_nsmutabledata_append_bytes_slice_ffi(
 ///|
 /// Allocate an `NSData` copying `bytes[offset ..< offset + len]` with no
 /// intermediate MoonBit `Bytes` allocation.
-pub fn nsdata_from_bytes_slice(bytes : Bytes, offset : Int, len : Int) -> Object {
+pub fn nsdata_from_bytes_slice(
+  bytes : Bytes,
+  offset : Int32,
+  len : Int32,
+) -> Object {
   match adopt_object(objc2_nsdata_from_bytes_slice_ffi(bytes, offset, len)) {
     Some(o) => o
     None => abort("NSData dataWithBytes:length: returned nil")
@@ -652,8 +667,8 @@ pub fn nsdata_from_bytes_slice(bytes : Bytes, offset : Int, len : Int) -> Object
 pub fn nsmutabledata_append_bytes_slice(
   target : Object,
   bytes : Bytes,
-  offset : Int,
-  len : Int,
+  offset : Int32,
+  len : Int32,
 ) -> Unit {
   objc2_nsmutabledata_append_bytes_slice_ffi(target, bytes, offset, len)
 }

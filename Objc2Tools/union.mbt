@@ -114,7 +114,10 @@ pub fn widen_type(
     // either way.
     let ka = encode_key(a.encode)
     let kb = encode_key(b.encode)
-    let both_ptr = ka.has_prefix("^") && kb.has_prefix("^") && ka != "^?" && kb != "^?"
+    let both_ptr = ka.has_prefix("^") &&
+      kb.has_prefix("^") &&
+      ka != "^?" &&
+      kb != "^?"
     let both_block = is_block_encode(a.encode) && is_block_encode(b.encode)
     // `SCNVector3 *` is `^{SCNVector3=ddd}` on macOS, `^{SCNVector3=fff}`
     // elsewhere: typed struct-pointer args marshal the pointee, so this is a
@@ -135,38 +138,41 @@ pub fn widen_type(
     }
     if (both_ptr || both_block) &&
       clean_objc_spelling(a.spelling) == clean_objc_spelling(b.spelling) {
-      return Some({ spelling: a.spelling, encode: a.encode, nullability })
+      return Some({ spelling: a.spelling, encode: a.encode, nullability, })
     }
     // Same Block shape whose object parameters differ only by class
     // (`NSImage *` / `UIImage *`): MoonBit sees one `Block` either way.
     if both_block {
       match widen_block_encode(a.encode, b.encode) {
-        Some(e) => return Some({ spelling: a.spelling, encode: e, nullability })
+        Some(e) =>
+          return Some({ spelling: a.spelling, encode: e, nullability, })
         None => ()
       }
     }
     // `NSUInteger` vs `NSInteger` enums (`NSLineBreakMode`,
     // `UIKeyModifierFlags`): same width, same MoonBit `Int64`.
     if same_width_int(ka, kb) {
-      return Some({ spelling: a.spelling, encode: a.encode, nullability })
+      return Some({ spelling: a.spelling, encode: a.encode, nullability, })
     }
     // `{MTLResourceID=Q}` vs `{MTLResourceID=(?=QQ)}`: a union of one
     // scalar type is that scalar.
     let na = collapse_scalar_unions(ka)
     if na == collapse_scalar_unions(kb) {
-      return Some({ spelling: a.spelling, encode: na, nullability })
+      return Some({ spelling: a.spelling, encode: na, nullability, })
     }
     return None
   }
   if encode_key(a.encode) != "@" || a.spelling == b.spelling {
-    return Some({ spelling: a.spelling, encode: a.encode, nullability })
+    return Some({ spelling: a.spelling, encode: a.encode, nullability, })
   }
   let ca = objc_spelling_ident(a.spelling)
   let cb = objc_spelling_ident(b.spelling)
   if ca == cb {
-    return Some({ spelling: a.spelling, encode: a.encode, nullability })
+    return Some({ spelling: a.spelling, encode: a.encode, nullability, })
   }
-  let spelling = if ca == "id" || cb == "id" || ca == "instancetype" ||
+  let spelling = if ca == "id" ||
+    cb == "id" ||
+    ca == "instancetype" ||
     cb == "instancetype" {
     "id"
   } else {
@@ -175,7 +181,7 @@ pub fn widen_type(
       None => "id"
     }
   }
-  Some({ spelling, encode: a.encode, nullability })
+  Some({ spelling, encode: a.encode, nullability, })
 }
 
 ///|
@@ -192,7 +198,7 @@ fn widen_args(
   for i, arg in a {
     match widen_type(arg.ty, supers_a, b[i].ty, supers_b) {
       None => return None
-      Some(ty) => out.push({ name: arg.name, ty })
+      Some(ty) => out.push({ name: arg.name, ty, })
     }
   }
   Some(out)
@@ -239,7 +245,7 @@ fn merge_two(
   own_framework : String,
   notes : Array[String],
   variants : Array[(String, MethodIr)]?,
-  fn_variants? : Array[FnIr]? = None,
+  fn_variants~ : Array[FnIr]? = None,
 ) -> HeaderIr {
   let supers_a = super_map(a)
   let supers_b = super_map(b)
@@ -353,14 +359,14 @@ fn merge_two(
               methods.push({
                 class_method: false,
                 selector: marker,
-                return_ty: { spelling: "void", encode: "v", nullability: None },
+                return_ty: { spelling: "void", encode: "v", nullability: None, },
                 args: [],
               })
             }
           }
           _ => ()
         }
-        classes.push({ name: ca.name, super_name, framework, methods })
+        classes.push({ name: ca.name, super_name, framework, methods, })
       }
     }
   }
@@ -396,11 +402,21 @@ fn merge_two(
           }
           match (ret, args) {
             (Some(return_ty), Some(args)) =>
-              functions.push({ name: fa.name, framework, return_ty, args })
+              functions.push({ name: fa.name, framework, return_ty, args, })
             _ if fn_variants is Some(fv) &&
               float_width_variant(
-                { class_method: false, selector: "", return_ty: fa.return_ty, args: fa.args },
-                { class_method: false, selector: "", return_ty: fb.return_ty, args: fb.args },
+                {
+                  class_method: false,
+                  selector: "",
+                  return_ty: fa.return_ty,
+                  args: fa.args,
+                },
+                {
+                  class_method: false,
+                  selector: "",
+                  return_ty: fb.return_ty,
+                  args: fb.args,
+                },
               ) => {
               functions.push(fa)
               fv.push(fb)
@@ -453,7 +469,7 @@ fn merge_two(
       constants.push(c)
     }
   }
-  { classes, functions, constants, docs: merge_docs(a.docs, b.docs) }
+  { classes, functions, constants, docs: merge_docs(a.docs, b.docs), }
 }
 
 ///|
@@ -469,7 +485,10 @@ pub fn merge_slices(
 ) -> (HeaderIr, Array[String]) {
   let notes : Array[String] = []
   if slices.length() == 0 {
-    return ({ classes: [], functions: [], constants: [], docs: Map([]) }, notes)
+    return (
+      { classes: [], functions: [], constants: [], docs: Map([]), },
+      notes,
+    )
   }
   let mut acc = slices[0].ir
   let mut label = slices[0].target.name()
@@ -499,7 +518,7 @@ pub fn partial_functions(
       total = total + 1
     }
   }
-  let count : Map[String, Int] = Map([])
+  let count : Map[String, Int32] = Map([])
   let order : Array[String] = []
   for s in slices {
     let seen : Map[String, Bool] = Map([])
@@ -543,7 +562,7 @@ fn float_width_type(a : TypeIr, b : TypeIr) -> Bool {
       }
     }
   }
-  diff || a == b || (ea == eb)
+  diff || a == b || ea == eb
 }
 
 ///|
@@ -596,7 +615,10 @@ pub struct UnionResult {
 }
 
 ///|
-pub fn merge_union(slices : Array[SliceIr], own_framework : String) -> UnionResult {
+pub fn merge_union(
+  slices : Array[SliceIr],
+  own_framework : String,
+) -> UnionResult {
   if slices.length() > 2 {
     // Platform variants are a macOS-vs-rest split (`CGFloat` is `double` in
     // AppKit's SceneKit, `float` on iOS / tvOS / visionOS): fold the other
@@ -607,18 +629,18 @@ pub fn merge_union(slices : Array[SliceIr], own_framework : String) -> UnionResu
     }
     let (rest, rest_notes) = merge_slices(rest_slices, own_framework)
     let un = merge_union(
-      [slices[0], { target: slices[1].target, ir: rest }],
+      [slices[0], { target: slices[1].target, ir: rest, }],
       own_framework,
     )
     let notes = rest_notes
     for n in un.notes {
       notes.push(n)
     }
-    return { ir: un.ir, alt: un.alt, long_tail: un.long_tail, notes }
+    return { ir: un.ir, alt: un.alt, long_tail: un.long_tail, notes, }
   }
   if slices.length() != 2 {
     let (ir, notes) = merge_slices(slices, own_framework)
-    return { ir, alt: ir, long_tail: [], notes }
+    return { ir, alt: ir, long_tail: [], notes, }
   }
   let notes : Array[String] = []
   let vs : Array[(String, MethodIr)] = []
@@ -634,7 +656,7 @@ pub fn merge_union(slices : Array[SliceIr], own_framework : String) -> UnionResu
     fn_variants=Some(fvs),
   )
   if vs.length() == 0 && fvs.length() == 0 {
-    return { ir, alt: ir, long_tail: [], notes }
+    return { ir, alt: ir, long_tail: [], notes, }
   }
   let by_class : Map[String, Map[String, MethodIr]] = Map([])
   let keys : Array[String] = []
@@ -690,10 +712,15 @@ pub fn merge_union(slices : Array[SliceIr], own_framework : String) -> UnionResu
     notes,
   }
 }
+
 ///|
 /// Wrap two platform builds of one `.generated.m` so each SDK compiles its
 /// own. Slice A is the first slice (`macos` by default).
-pub fn platform_branch_c(c_a : String, c_b : String, first : PlatformTarget) -> String {
+pub fn platform_branch_c(
+  c_a : String,
+  c_b : String,
+  first : PlatformTarget,
+) -> String {
   let cond = if first == MacOS { "TARGET_OS_OSX" } else { "!TARGET_OS_OSX" }
   "/* Generated by objc2 translator. Do not edit. */\n/* Platform-variant ABI (union.mbt): one MoonBit signature, per-platform C. */\n#include <TargetConditionals.h>\n#if \{cond}\n\{c_a}\n#else\n\{c_b}\n#endif\n"
 }
@@ -712,11 +739,7 @@ fn union_long_tail_same_mbt_types(un : UnionResult) -> Bool {
       let fa = find_fn(un.ir, name)
       let fb = find_fn(un.alt, name)
       match (fa, fb) {
-        (Some(a), Some(b)) => {
-          if !fn_mbt_type_eq(a, b) {
-            return false
-          }
-        }
+        (Some(a), Some(b)) => if !fn_mbt_type_eq(a, b) { return false }
         _ => return false
       }
     } else {
@@ -726,11 +749,7 @@ fn union_long_tail_same_mbt_types(un : UnionResult) -> Bool {
           let ma = find_method(un.ir, c.to_owned(), s.to_owned())
           let mb = find_method(un.alt, c.to_owned(), s.to_owned())
           match (ma, mb) {
-            (Some(a), Some(b)) => {
-              if !method_mbt_type_eq(a, b) {
-                return false
-              }
-            }
+            (Some(a), Some(b)) => if !method_mbt_type_eq(a, b) { return false }
             _ => return false
           }
         }
@@ -740,6 +759,7 @@ fn union_long_tail_same_mbt_types(un : UnionResult) -> Bool {
   true
 }
 
+///|
 fn find_fn(ir : HeaderIr, name : String) -> FnIr? {
   for f in ir.functions {
     if f.name == name {
@@ -749,6 +769,7 @@ fn find_fn(ir : HeaderIr, name : String) -> FnIr? {
   None
 }
 
+///|
 fn find_method(ir : HeaderIr, cls : String, sel : String) -> MethodIr? {
   for c in ir.classes {
     if c.name == cls {
@@ -762,11 +783,13 @@ fn find_method(ir : HeaderIr, cls : String, sel : String) -> MethodIr? {
   None
 }
 
+///|
 fn type_mbt_eq(a : TypeIr, b : TypeIr) -> Bool {
   // Same as union float-width rule: `CGFloat` d↔f is one MoonBit `Double`.
   float_width_type(a, b)
 }
 
+///|
 fn method_mbt_type_eq(a : MethodIr, b : MethodIr) -> Bool {
   if a.class_method != b.class_method {
     return false
@@ -787,6 +810,7 @@ fn method_mbt_type_eq(a : MethodIr, b : MethodIr) -> Bool {
   true
 }
 
+///|
 fn fn_mbt_type_eq(a : FnIr, b : FnIr) -> Bool {
   if !type_mbt_eq(a.return_ty, b.return_ty) {
     return false
@@ -909,10 +933,14 @@ pub fn emit_union(
       name: c.name,
       super_name: c.super_name,
       framework: c.framework,
-      methods: c.methods.filter(fn(m) { !keys.contains("\{c.name}.\{m.selector}") }),
+      methods: c.methods.filter(fn(m) {
+        !keys.contains("\{c.name}.\{m.selector}")
+      }),
     }
   })
-  let functions = un.ir.functions.filter(fn(f) { !keys.contains("@fn.\{f.name}") })
+  let functions = un.ir.functions.filter(fn(f) {
+    !keys.contains("@fn.\{f.name}")
+  })
   let ir : HeaderIr = {
     classes,
     functions,

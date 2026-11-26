@@ -46,9 +46,7 @@ pub fn CALayer::set_frame_rect(
 
 ///|
 /// Return `self.bounds()` as `(x, y, width, height)`.
-pub fn CALayer::bounds_rect(
-  self : CALayer,
-) -> (Double, Double, Double, Double) {
+pub fn CALayer::bounds_rect(self : CALayer) -> (Double, Double, Double, Double) {
   let b = self.bounds()
   (b.origin.x, b.origin.y, b.size.width, b.size.height)
 }
@@ -89,28 +87,18 @@ pub fn CALayer::set_size(
 /// Update `self.frame` origin `(x, y)` while preserving its current size.
 pub fn CALayer::set_origin(self : CALayer, x : Double, y : Double) -> Unit {
   let f = self.frame()
-  self.set_frame(
-    @CoreFoundation.CGRect::new(x, y, f.size.width, f.size.height),
-  )
+  self.set_frame(@CoreFoundation.CGRect::new(x, y, f.size.width, f.size.height))
 }
 
 ///|
 /// Set `self.position` from scalar `(x, y)`.
-pub fn CALayer::set_position_xy(
-  self : CALayer,
-  x : Double,
-  y : Double,
-) -> Unit {
+pub fn CALayer::set_position_xy(self : CALayer, x : Double, y : Double) -> Unit {
   self.set_position(@CoreFoundation.CGPoint::new(x, y))
 }
 
 ///|
 /// Set `self.anchorPoint` from scalar `(ax, ay)`.
-pub fn CALayer::set_anchor_xy(
-  self : CALayer,
-  ax : Double,
-  ay : Double,
-) -> Unit {
+pub fn CALayer::set_anchor_xy(self : CALayer, ax : Double, ay : Double) -> Unit {
   self.set_anchor_point(@CoreFoundation.CGPoint::new(ax, ay))
 }
 
@@ -124,8 +112,8 @@ pub fn CALayer::set_geometry(
   y : Double,
   width : Double,
   height : Double,
-  anchor_x? : Double = 0.0,
-  anchor_y? : Double = 0.0,
+  anchor_x~ : Double = 0.0,
+  anchor_y~ : Double = 0.0,
 ) -> Unit {
   self.set_anchor_point(@CoreFoundation.CGPoint::new(anchor_x, anchor_y))
   self.set_position(
@@ -157,7 +145,7 @@ pub fn CALayer::set_border_rgba(
   g : Double,
   b : Double,
   a : Double,
-  width? : Double = 1.0,
+  width~ : Double = 1.0,
 ) -> Unit {
   match @CoreGraphics.cg_color_srgb(r, g, b, a) {
     Some(c) => c.with_raw(fn(raw) { self.set_border_color(Some(raw)) })
@@ -170,14 +158,14 @@ pub fn CALayer::set_border_rgba(
 /// Configure drop-shadow color, opacity, offset, and blur radius on `self`.
 pub fn CALayer::set_shadow(
   self : CALayer,
-  r? : Double = 0.0,
-  g? : Double = 0.0,
-  b? : Double = 0.0,
-  a? : Double = 1.0,
-  opacity? : Double = 0.5,
-  offset_x? : Double = 0.0,
-  offset_y? : Double = -2.0,
-  radius? : Double = 4.0,
+  r~ : Double = 0.0,
+  g~ : Double = 0.0,
+  b~ : Double = 0.0,
+  a~ : Double = 1.0,
+  opacity~ : Double = 0.5,
+  offset_x~ : Double = 0.0,
+  offset_y~ : Double = -2.0,
+  radius~ : Double = 4.0,
 ) -> Unit {
   match @CoreGraphics.cg_color_srgb(r, g, b, a) {
     Some(c) => c.with_raw(fn(raw) { self.set_shadow_color(Some(raw)) })
@@ -209,11 +197,11 @@ pub fn CALayer::set_contents_cgimage(
 /// `CGImage::create_rgba8_zero_copy`. Returns `true` on success.
 pub fn CALayer::set_contents_rgba8(
   self : CALayer,
-  width : Int,
-  height : Int,
+  width : Int32,
+  height : Int32,
   bytes : Bytes,
-  premultiplied? : Bool = true,
-  srgb? : Bool = true,
+  premultiplied~ : Bool = true,
+  srgb~ : Bool = true,
 ) -> Bool {
   match
     @CoreGraphics.CGImage::create_rgba8_zero_copy(

@@ -1,6 +1,7 @@
 // Shared helpers for the black-box tests in this package.
 // One MoonBit test file per subject; this is not a separate test layer.
 // port-status: accepted
+
 ///|
 fn port_ns(s : String) -> @Foundation.NSString {
   @Foundation.NSString::of(s)
@@ -16,12 +17,12 @@ fn port_same(a : @Foundation.NSObject, b : @Foundation.NSObject) -> Bool {
 }
 
 ///|
-fn port_i32(n : Int) -> @Foundation.NSNumber {
+fn port_i32(n : Int32) -> @Foundation.NSNumber {
   @Foundation.NSNumber::new_i32(n)
 }
 
 ///|
-fn port_sample_array(len : Int) -> @Foundation.NSArray {
+fn port_sample_array(len : Int32) -> @Foundation.NSArray {
   let objs : Array[@Foundation.NSObject] = []
   for _ in 0..<len {
     objs.push(@Foundation.NSObject::new())
@@ -30,7 +31,7 @@ fn port_sample_array(len : Int) -> @Foundation.NSArray {
 }
 
 ///|
-fn port_sample_number_array(len : Int) -> @Foundation.NSArray {
+fn port_sample_number_array(len : Int32) -> @Foundation.NSArray {
   let objs : Array[@Foundation.NSObject] = []
   for i in 0..<len {
     objs.push(port_i32(i).as_nsobject())
@@ -56,22 +57,25 @@ fn port_str_of(o : @Foundation.NSObject?) -> String {
 
 ///|
 fn port_sample_dict(key : String) -> @Foundation.NSDictionary {
-  @Foundation.NSDictionary::from_objects(
-      [port_ns(key).as_nsobject()],
-      [@Foundation.NSObject::new()],
-    )
+  @Foundation.NSDictionary::from_objects([port_ns(key).as_nsobject()], [
+    @Foundation.NSObject::new(),
+  ])
 }
 
 ///|
 fn port_sample_mut_dict() -> @Foundation.NSMutableDictionary {
   @Foundation.NSMutableDictionary::dictionary_with_objects_for_keys_count(
-      [
-        @Foundation.NSObject::new(),
-        @Foundation.NSObject::new(),
-        @Foundation.NSObject::new(),
-      ],
-      [port_i32(1).as_nsobject(), port_i32(2).as_nsobject(), port_i32(3).as_nsobject()],
-    )
+    [
+      @Foundation.NSObject::new(),
+      @Foundation.NSObject::new(),
+      @Foundation.NSObject::new(),
+    ],
+    [
+      port_i32(1).as_nsobject(),
+      port_i32(2).as_nsobject(),
+      port_i32(3).as_nsobject(),
+    ],
+  )
 }
 
 ///|
@@ -86,9 +90,7 @@ fn port_mdata(bytes : Bytes) -> @Foundation.NSMutableData {
 
 ///|
 fn port_attr(s : String) -> @Foundation.NSAttributedString {
-  @Foundation.NSAttributedString::alloc().init_with_string(
-      port_ns(s),
-    )
+  @Foundation.NSAttributedString::alloc().init_with_string(port_ns(s))
 }
 
 ///|

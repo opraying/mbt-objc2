@@ -113,9 +113,15 @@ fn seed_existing_opaques(text : String, opaques : Map[String, Bool]) -> Unit {
                 Some(i) => b[i + 1:].to_owned()
                 None => b
               }
-              if !s.is_empty() && !b.is_empty() && b != "Ptr" &&
-                b != "CFType" && is_opaque_type_name(b) {
-                opaques.set(opaque_super_key(opaque_raw(s), opaque_raw(b)), true)
+              if !s.is_empty() &&
+                !b.is_empty() &&
+                b != "Ptr" &&
+                b != "CFType" &&
+                is_opaque_type_name(b) {
+                opaques.set(
+                  opaque_super_key(opaque_raw(s), opaque_raw(b)),
+                  true,
+                )
               }
             }
             _ => ()
@@ -243,20 +249,20 @@ fn with_device_fallback(
         slices
       } else {
         let out = slices.copy()
-        out.push({ target: IOS, sdk, triple: IOS.clang_target(host_arch()) })
+        out.push({ target: IOS, sdk, triple: IOS.clang_target(host_arch()), })
         out
       }
   }
 }
 
 ///|
-extern "C" fn objc2_fork() -> Int = "objc2_fork"
+extern "C" fn objc2_fork() -> Int32 = "objc2_fork"
 
 ///|
-extern "C" fn objc2_wait_any() -> Int = "objc2_wait_any"
+extern "C" fn objc2_wait_any() -> Int32 = "objc2_wait_any"
 
 ///|
-extern "C" fn objc2_exit_now(code : Int) -> Unit = "objc2_exit_now"
+extern "C" fn objc2_exit_now(code : Int32) -> Unit = "objc2_exit_now"
 
 ///|
 /// Named opaques of an emit-stamp-skipped unit, from the (cached) IR.
@@ -327,7 +333,7 @@ fn translate_sdk_unit(
   known : Map[String, String],
   opaques : Map[String, Bool],
   skip_moon_pkg : Bool,
-  wave_of : Map[String, Int],
+  wave_of : Map[String, Int32],
 ) -> Bool {
   reset_method_selectors()
   let pkg = pkg_of(u)
@@ -388,11 +394,16 @@ fn translate_sdk_unit(
         println("fail: \{u.c_out}: parse (\{s.target.name()}) \{e}")
         return false
       }
-      Ok(ir) => parsed.push({ target: s.target, ir })
+      Ok(ir) => parsed.push({ target: s.target, ir, })
     }
   }
   if parsed.length() == 0 {
-    let empty_ir : HeaderIr = { classes: [], functions: [], constants: [], docs: Map([]) }
+    let empty_ir : HeaderIr = {
+      classes: [],
+      functions: [],
+      constants: [],
+      docs: Map([]),
+    }
     let t_emit = @env.now()
     let out = match emit_with_config(empty_ir, u.stub, cfg) {
       Err(e) => {
@@ -481,7 +492,9 @@ fn translate_sdk_unit(
   let emit_dt = @env.now() - t_emit
   gen_phase_add_emit_ms(emit_dt)
   if emit_dt >= 200UL && gen_timing_enabled() {
-    println("timing emit_ms=\{emit_dt} pkg=\{pkg} mbt_bytes=\{out.mbt.length()} c_bytes=\{out.c.length()}")
+    println(
+      "timing emit_ms=\{emit_dt} pkg=\{pkg} mbt_bytes=\{out.mbt.length()} c_bytes=\{out.c.length()}",
+    )
   }
   for s in out.skips {
     println("warn: \{u.c_out}: \{s}")
@@ -699,9 +712,9 @@ pub fn parse_cli_slices(
     }
     i = i + 1
   }
-  let has_target = args.iter().any(fn(a) {
-    a == "--target" || a == "-t" || a.has_prefix("--target=")
-  })
+  let has_target = args
+    .iter()
+    .any(fn(a) { a == "--target" || a == "-t" || a.has_prefix("--target=") })
   if has_target {
     match parse_cli_target(args, None) {
       Err(e) => Err(e)
@@ -722,6 +735,7 @@ fn cli_flag(args : Array[String], name : String) -> Bool {
   false
 }
 
+///|
 fn cli_opt(args : Array[String], name : String) -> String? {
   let mut i = 1
   while i < args.length() {
@@ -737,7 +751,8 @@ fn cli_opt(args : Array[String], name : String) -> String? {
   None
 }
 
-fn parse_cli_jobs(args : Array[String]) -> Int {
+///|
+fn parse_cli_jobs(args : Array[String]) -> Int32 {
   let raw = match cli_opt(args, "--jobs") {
     Some(s) => Some(s)
     None => cli_opt(args, "-j")
@@ -753,7 +768,11 @@ fn parse_cli_jobs(args : Array[String]) -> Int {
           return 1
         }
       }
-      if v < 1 { 1 } else { v }
+      if v < 1 {
+        1
+      } else {
+        v
+      }
     }
   }
 }
@@ -810,7 +829,7 @@ fn main {
       Some(sdk) => {
         let triple = t.clang_target(host_arch())
         println("slice \{t.name()} triple=\{triple} SDK=\{sdk}")
-        slices.push({ target: t, sdk, triple })
+        slices.push({ target: t, sdk, triple, })
       }
     }
   }
@@ -837,7 +856,7 @@ fn main {
     }
   }
   let selected = only_closure(only, with_deps, pkg_configs)
-  let wave_of : Map[String, Int] = Map([])
+  let wave_of : Map[String, Int32] = Map([])
   for wi, wave in topo_pkg_waves() {
     for p in wave {
       wave_of.set(p, wi)
@@ -914,14 +933,8 @@ fn main {
       if todo.length() == 1 {
         let (u, cfg) = todo[0]
         if translate_sdk_unit(
-          u,
-          slices,
-          pkg_configs,
-          known,
-          opaques,
-          skip_moon_pkg,
-          wave_of,
-        ) {
+            u, slices, pkg_configs, known, opaques, skip_moon_pkg, wave_of,
+          ) {
           write_package_readme(pkg_of(u))
           emit_stamp_store(u, slices, cfg)
           ok = ok + 1
@@ -959,13 +972,7 @@ fn main {
           let pid = objc2_fork()
           if pid == 0 {
             let unit_ok = translate_sdk_unit(
-              u,
-              slices,
-              pkg_configs,
-              known,
-              opaques,
-              skip_moon_pkg,
-              wave_of,
+              u, slices, pkg_configs, known, opaques, skip_moon_pkg, wave_of,
             )
             if unit_ok {
               write_package_readme(pkg_of(u))
@@ -976,22 +983,14 @@ fn main {
             }
           } else if pid > 0 {
             active = active + 1
-          } else {
             // fork failed: fall back to inline
-            if translate_sdk_unit(
-              u,
-              slices,
-              pkg_configs,
-              known,
-              opaques,
-              skip_moon_pkg,
-              wave_of,
+          } else if translate_sdk_unit(
+              u, slices, pkg_configs, known, opaques, skip_moon_pkg, wave_of,
             ) {
-              write_package_readme(pkg_of(u))
-              emit_stamp_store(u, slices, cfg)
-            } else {
-              wave_fails = wave_fails + 1
-            }
+            write_package_readme(pkg_of(u))
+            emit_stamp_store(u, slices, cfg)
+          } else {
+            wave_fails = wave_fails + 1
           }
         }
         while active > 0 {
@@ -1023,73 +1022,67 @@ fn main {
       }
     }
   } else {
-  let mut known_loaded = known_file is Some(_)
-  for u in units {
-    if u.sdk && partial && !selected.contains(pkg_of(u)) {
-      reused = reused + 1
-      continue
-    }
-    if !u.sdk && partial {
-      continue
-    }
-    if u.sdk {
-      if slices.length() == 0 {
-        println("skip SDK generate \{u.header}: no SDK for \{label}")
-        skipped = skipped + 1
-      } else {
-        let cfg = match pkg_configs.get(pkg_of(u)) {
-          Some(c) => c
-          None => load_config(u.config)
-        }
-        if emit_stamp_try_skip(u, slices, cfg, known) {
-          let pkg = pkg_of(u)
-          if !file_exists_nonempty("\{pkg}/README.md") {
-            write_package_readme(pkg)
-          }
-          if !skip_opaques {
-            note_unit_opaques(u, slices, cfg, opaques)
-          }
-          if !skip_moon_pkg &&
-            (emitted_any || !file_exists_nonempty("\{pkg}/moon.pkg")) {
-            match read_utf8_file(u.mbt_out) {
-              Ok(text) =>
-                sync_pkg_moon_pkg(u, cfg, text, slices[0].target, pkg_configs)
-              Err(_) => ()
-            }
-          }
-          ok = ok + 1
+    let mut known_loaded = known_file is Some(_)
+    for u in units {
+      if u.sdk && partial && !selected.contains(pkg_of(u)) {
+        reused = reused + 1
+        continue
+      }
+      if !u.sdk && partial {
+        continue
+      }
+      if u.sdk {
+        if slices.length() == 0 {
+          println("skip SDK generate \{u.header}: no SDK for \{label}")
+          skipped = skipped + 1
         } else {
-          if partial && !known_loaded {
-            known_loaded = true
-            if file_exists_nonempty("_cache/known.tsv") {
-              load_known_file("_cache/known.tsv", known)
-            } else {
-              fill_known_from_generated(known)
-            }
+          let cfg = match pkg_configs.get(pkg_of(u)) {
+            Some(c) => c
+            None => load_config(u.config)
           }
-          if translate_sdk_unit(
-            u,
-            slices,
-            pkg_configs,
-            known,
-            opaques,
-            skip_moon_pkg,
-            wave_of,
-          ) {
-            emitted_any = true
-            write_package_readme(pkg_of(u))
-            emit_stamp_store(u, slices, cfg)
+          if emit_stamp_try_skip(u, slices, cfg, known) {
+            let pkg = pkg_of(u)
+            if !file_exists_nonempty("\{pkg}/README.md") {
+              write_package_readme(pkg)
+            }
+            if !skip_opaques {
+              note_unit_opaques(u, slices, cfg, opaques)
+            }
+            if !skip_moon_pkg &&
+              (emitted_any || !file_exists_nonempty("\{pkg}/moon.pkg")) {
+              match read_utf8_file(u.mbt_out) {
+                Ok(text) =>
+                  sync_pkg_moon_pkg(u, cfg, text, slices[0].target, pkg_configs)
+                Err(_) => ()
+              }
+            }
             ok = ok + 1
           } else {
-            failed = failed + 1
+            if partial && !known_loaded {
+              known_loaded = true
+              if file_exists_nonempty("_cache/known.tsv") {
+                load_known_file("_cache/known.tsv", known)
+              } else {
+                fill_known_from_generated(known)
+              }
+            }
+            if translate_sdk_unit(
+                u, slices, pkg_configs, known, opaques, skip_moon_pkg, wave_of,
+              ) {
+              emitted_any = true
+              write_package_readme(pkg_of(u))
+              emit_stamp_store(u, slices, cfg)
+              ok = ok + 1
+            } else {
+              failed = failed + 1
+            }
           }
         }
+      } else {
+        ignore(translate_fixture_unit(u, known, opaques))
+        ok = ok + 1
       }
-    } else {
-      ignore(translate_fixture_unit(u, known, opaques))
-      ok = ok + 1
     }
-  }
   }
   if slices.length() != 0 && !skip_opaques && !(partial && !emitted_any) {
     let written = write_opaque_files(opaques, pkg_configs)

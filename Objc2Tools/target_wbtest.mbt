@@ -239,7 +239,10 @@ test "scan_mbt_pkg_refs and platform-aware moon.pkg rewriting" {
   // Link flags are per-platform and come from scripts/prebuild.py
   // (link_configs), so the rendered moon.pkg is identical on every target.
   inspect(rendered_nw.contains("cc-link-flags"), content="false")
-  inspect(rendered_nw.contains("  \"opraying/objc2/CoreAudioTypes\",\n"), content="true")
+  inspect(
+    rendered_nw.contains("  \"opraying/objc2/CoreAudioTypes\",\n"),
+    content="true",
+  )
   let rendered_wk = render_target_moon_pkg(
     "WebKit", "", "web-kit.generated.m", ios_imports,
   )
@@ -350,6 +353,7 @@ test "iPhoneSimulator SDK parses UIColor when Xcode iOS SDK is installed" {
     }
   }
 }
+
 ///|
 test "render_target_moon_pkg keeps test-only imports" {
   let existing =

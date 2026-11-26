@@ -424,7 +424,6 @@ test "memory: Blocks run and disposed on worker threads release their closures" 
   assert_eq(mem_rc(marker), 1L)
 }
 
-
 ///|
 test "CFRetained Eq, Hash (Map key), and Show (CFCopyDescription)" {
   let a = @Objc2Runtime.cfstring_from_string("objc2-cf-trait").unwrap()
@@ -433,7 +432,7 @@ test "CFRetained Eq, Hash (Map key), and Show (CFCopyDescription)" {
   assert_true(a == b)
   assert_true(a != c)
   assert_eq(a.hash(), b.hash())
-  let m : Map[@Objc2Runtime.CFRetained[@Objc2Runtime.CFType], Int] = Map([])
+  let m : Map[@Objc2Runtime.CFRetained[@Objc2Runtime.CFType], Int32] = Map([])
   m.set(a, 42)
   assert_eq(m.get(b), Some(42))
   assert_eq(m.get(c), None)
@@ -462,16 +461,19 @@ test "StatusError: kind, code, Show with platform messages" {
   assert_true(e.message().length() > 0)
   assert_true(e.to_string().has_prefix("OSStatus -25300: "))
   // 'fmt?' (kAudioConverterErr_FormatNotSupported) spells a four-char code.
-  let f = @Objc2Runtime.StatusError(@Objc2Runtime.StatusKind::OSStatus, 0x666d743f)
+  let f = @Objc2Runtime.StatusError(
+    @Objc2Runtime.StatusKind::OSStatus,
+    0x666d743f,
+  )
   assert_true(f.to_string().contains("('fmt?')"))
   let k = @Objc2Runtime.StatusError(@Objc2Runtime.StatusKind::KernReturn, 4)
   assert_eq(k.message(), "(os/kern) invalid argument")
   let cv = @Objc2Runtime.StatusError(@Objc2Runtime.StatusKind::CVReturn, -6661)
   assert_eq(cv.to_string(), "CVReturn -6661: kCVReturnInvalidArgument")
   @Objc2Runtime.check_status(@Objc2Runtime.StatusKind::OSStatus, 0)
-  let r : Result[Unit, @Objc2Runtime.StatusError] = try
-    Ok(@Objc2Runtime.check_status(@Objc2Runtime.StatusKind::IOReturn, -536870206))
-  catch {
+  let r : Result[Unit, @Objc2Runtime.StatusError] = Ok(
+    @Objc2Runtime.check_status(@Objc2Runtime.StatusKind::IOReturn, -536870206),
+  ) catch {
     e => Err(e)
   }
   match r {
@@ -492,16 +494,14 @@ test "CFRetained::with_raw supports non-raising and raising closures with keep_a
   let plain = s.with_raw(fn(raw) { @Objc2Runtime.cfstring_to_string(raw) })
   assert_eq(plain, "hello-cf")
 
-  let ok_res : Result[String, CFWithRawTestError] = try
-    Ok(
-      s.with_raw(fn(raw) raise CFWithRawTestError {
-        if false {
-          raise Boom("never")
-        }
-        @Objc2Runtime.cfstring_to_string(raw)
-      }),
-    )
-  catch {
+  let ok_res : Result[String, CFWithRawTestError] = Ok(
+    s.with_raw(fn(raw) raise CFWithRawTestError {
+      if false {
+        raise Boom("never")
+      }
+      @Objc2Runtime.cfstring_to_string(raw)
+    }),
+  ) catch {
     e => Err(e)
   }
   assert_true(ok_res is Ok("hello-cf"))
@@ -509,15 +509,13 @@ test "CFRetained::with_raw supports non-raising and raising closures with keep_a
   let s2 = @Objc2Runtime.cfstring_from_string("with-raw-raise").unwrap()
   let seen_rc = Ref(0L)
   let seen_str = Ref("")
-  let err_res : Result[String, CFWithRawTestError] = try
-    Ok(
-      s2.with_raw(fn(raw) raise CFWithRawTestError {
-        seen_rc.val = @Objc2Runtime.cf_retain_count(raw)
-        seen_str.val = @Objc2Runtime.cfstring_to_string(raw)
-        raise Boom("cf-boom")
-      }),
-    )
-  catch {
+  let err_res : Result[String, CFWithRawTestError] = Ok(
+    s2.with_raw(fn(raw) raise CFWithRawTestError {
+      seen_rc.val = @Objc2Runtime.cf_retain_count(raw)
+      seen_str.val = @Objc2Runtime.cfstring_to_string(raw)
+      raise Boom("cf-boom")
+    }),
+  ) catch {
     e => Err(e)
   }
   assert_true(seen_rc.val >= 1L)

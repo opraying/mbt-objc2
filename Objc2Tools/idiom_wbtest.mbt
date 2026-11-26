@@ -125,20 +125,29 @@ test "rewrite_cftype_params: CFType and CF base types take any matching CF value
     #|}
   let out = rewrite_cftype_params(text)
   inspect(
-    out.contains("pub fn[S : @Objc2Runtime.IsCFType] cf_get_type_id(cf : S) -> UInt64 {\n  let cf = cf.as_cftype()"),
+    out.contains(
+      "pub fn[S : @Objc2Runtime.IsCFType] cf_get_type_id(cf : S) -> UInt64 {\n  let cf = cf.as_cftype()",
+    ),
     content="true",
   )
   // Externs become a private extern plus a generic wrapper carrying the docs.
   inspect(
-    out.contains("#borrow(the_string)\nextern \"C\" fn objc2_cfp_cf_string_get_length(the_string : @CoreFoundation.CFString) -> Int64 = \"CFStringGetLength\""),
+    out.contains(
+      "#borrow(the_string)\nextern \"C\" fn objc2_cfp_cf_string_get_length(the_string : @CoreFoundation.CFString) -> Int64 = \"CFStringGetLength\"",
+    ),
     content="true",
   )
   inspect(
-    out.contains("/// Length.\npub fn[S : @CoreFoundation.AsCFString] cf_string_get_length(the_string : S) -> Int64 {\n  let the_string = the_string.as_cfstring()\n  objc2_cfp_cf_string_get_length(the_string)\n}"),
+    out.contains(
+      "/// Length.\npub fn[S : @CoreFoundation.AsCFString] cf_string_get_length(the_string : S) -> Int64 {\n  let the_string = the_string.as_cfstring()\n  objc2_cfp_cf_string_get_length(the_string)\n}",
+    ),
     content="true",
   )
   // Optional and self parameters stay.
-  inspect(out.contains("pub fn f(x : CFType?, self : CFType) -> Unit {"), content="true")
+  inspect(
+    out.contains("pub fn f(x : CFType?, self : CFType) -> Unit {"),
+    content="true",
+  )
 }
 
 ///|
@@ -161,11 +170,30 @@ test "rewrite_nsstring_returns: bridges NSString returns to String unless skippe
     #|}
   let cfg = parse_config("[strings]\nskip = [\"NSData::fast_str\"]\n").unwrap()
   let out = rewrite_nsstring_returns(src, cfg)
-  inspect(out.contains("pub fn NSString::alloc() -> NSString {"), content="true")
-  inspect(out.contains("pub fn NSString::lowercase_string(self : NSString) -> String {"), content="true")
-  inspect(out.contains("pub fn NSWindow::title(self : NSWindow) -> String {"), content="true")
-  inspect(out.contains("pub fn NSURL::path(self : NSURL) -> String? {"), content="true")
-  inspect(out.contains("pub fn NSData::fast_str(self : NSData) -> @Foundation.NSString {"), content="true")
+  inspect(
+    out.contains("pub fn NSString::alloc() -> NSString {"),
+    content="true",
+  )
+  inspect(
+    out.contains(
+      "pub fn NSString::lowercase_string(self : NSString) -> String {",
+    ),
+    content="true",
+  )
+  inspect(
+    out.contains("pub fn NSWindow::title(self : NSWindow) -> String {"),
+    content="true",
+  )
+  inspect(
+    out.contains("pub fn NSURL::path(self : NSURL) -> String? {"),
+    content="true",
+  )
+  inspect(
+    out.contains(
+      "pub fn NSData::fast_str(self : NSData) -> @Foundation.NSString {",
+    ),
+    content="true",
+  )
 }
 
 ///|
@@ -211,7 +239,9 @@ test "rewrite_nsstring_returns: 0-arg NSString getters use msg_send_str fast pat
     content="true",
   )
   inspect(
-    out.contains("pub fn NSString::string_by_appending(self : NSString, s : NSString) -> String {\n  @Objc2Runtime.nsstring_to_string("),
+    out.contains(
+      "pub fn NSString::string_by_appending(self : NSString, s : NSString) -> String {\n  @Objc2Runtime.nsstring_to_string(",
+    ),
     content="true",
   )
 }

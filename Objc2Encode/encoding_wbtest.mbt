@@ -28,10 +28,9 @@ test "primitive encodings" {
 ///|
 test "round-trip fixtures" {
   let cases = [
-    "c", "s", "i", "l", "q", "C", "S", "I", "L", "Q", "f", "d", "B", "v", "*",
-    "@", "#", ":", "{example=@*i}", "[12c]", "{CGPoint=dd}",
-    "{CGRect={CGPoint=dd}{CGSize=dd}}", "[2{CGPoint=dd}]", "{Empty=}", "{?=i}",
-    "{NSObject=#}", "{_NSRange=QQ}",
+    "c", "s", "i", "l", "q", "C", "S", "I", "L", "Q", "f", "d", "B", "v", "*", "@",
+    "#", ":", "{example=@*i}", "[12c]", "{CGPoint=dd}", "{CGRect={CGPoint=dd}{CGSize=dd}}",
+    "[2{CGPoint=dd}]", "{Empty=}", "{?=i}", "{NSObject=#}", "{_NSRange=QQ}",
   ]
   for s in cases {
     assert_true(roundtrip(s) == s)
@@ -62,7 +61,9 @@ test "parse errors" {
     content="unknown encoding character !",
   )
   assert_true(Encoding::parse("^i") == Ok(Pointer(Int)))
-  assert_true(Encoding::parse("(?=QQ)") == Ok(Union("?", [ULongLong, ULongLong])))
+  assert_true(
+    Encoding::parse("(?=QQ)") == Ok(Union("?", [ULongLong, ULongLong])),
+  )
   inspect(
     Encoding::parse("(abc").unwrap_err(),
     content="expected struct to be closed",
@@ -89,6 +90,7 @@ test "parse errors" {
     content="got invalid identifier in struct",
   )
 }
+
 ///|
 test "objc2 Metal encodings (acceleration_structure_types::test_packed_float, types::encoding)" {
   // MTLPackedFloat4x3: nested union-of-struct inside an array inside a struct.

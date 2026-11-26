@@ -13,7 +13,7 @@ extern "C" fn objc2_sec_aes_gcm_encrypt(
   pt : Bytes,
   aad : Bytes,
   out : FixedArray[Byte],
-) -> Int = "objc2_sec_aes_gcm_encrypt"
+) -> Int32 = "objc2_sec_aes_gcm_encrypt"
 
 ///|
 #borrow(key, iv, ct_and_tag, aad, out)
@@ -23,7 +23,7 @@ extern "C" fn objc2_sec_aes_gcm_decrypt(
   ct_and_tag : Bytes,
   aad : Bytes,
   out : FixedArray[Byte],
-) -> Int = "objc2_sec_aes_gcm_decrypt"
+) -> Int32 = "objc2_sec_aes_gcm_decrypt"
 
 ///|
 /// Encrypt `plaintext` with AES-GCM under `key` (16, 24, or 32 bytes),
@@ -35,7 +35,7 @@ pub fn aes_gcm_encrypt(
   key : Bytes,
   iv : Bytes,
   plaintext : Bytes,
-  aad? : Bytes = b"",
+  aad~ : Bytes = b"",
 ) -> Bytes raise @Objc2Runtime.CocoaError {
   let klen = key.length()
   if (klen != 16 && klen != 24 && klen != 32) || iv.length() <= 0 {
@@ -59,7 +59,7 @@ pub fn aes_gcm_decrypt(
   key : Bytes,
   iv : Bytes,
   ciphertext_and_tag : Bytes,
-  aad? : Bytes = b"",
+  aad~ : Bytes = b"",
 ) -> Bytes raise @Objc2Runtime.CocoaError {
   let klen = key.length()
   if (klen != 16 && klen != 24 && klen != 32) || iv.length() <= 0 {

@@ -156,16 +156,10 @@ test "Sqlite3 open file persistence and open_readonly" {
   let sep = if tmp_dir.has_suffix("/") { "" } else { "/" }
   let path = "\{tmp_dir}\{sep}objc2_sqlite3_wave20_test.sqlite"
   let fm = @Foundation.NSFileManager::default_manager()
-  try {
-    fm.remove_item_at_path(path)
-  } catch {
+  fm.remove_item_at_path(path) catch {
     _ => ()
   }
-  defer (try {
-    fm.remove_item_at_path(path)
-  } catch {
-    _ => ()
-  })
+  defer (fm.remove_item_at_path(path) catch { _ => () })
 
   // Missing file fails under open_readonly
   let missing_ro = try {

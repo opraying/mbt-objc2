@@ -34,7 +34,10 @@ fn is_ident_char(c : Char) -> Bool {
 ///|
 /// Replaces every `Type::method` token of `text` that `renames` maps, in
 /// one scan (whole tokens only: `Type::m_raw` is not `Type::m`).
-pub fn rename_method_tokens(text : String, renames : Map[String, String]) -> String {
+pub fn rename_method_tokens(
+  text : String,
+  renames : Map[String, String],
+) -> String {
   if renames.is_empty() {
     return text
   }
@@ -59,7 +62,10 @@ pub fn rename_method_tokens(text : String, renames : Map[String, String]) -> Str
     while j < n && is_ident_char(chars[j]) {
       j = j + 1
     }
-    if j + 2 < n && chars[j] == ':' && chars[j + 1] == ':' && is_ident_char(chars[j + 2]) {
+    if j + 2 < n &&
+      chars[j] == ':' &&
+      chars[j + 1] == ':' &&
+      is_ident_char(chars[j + 2]) {
       let mut k = j + 2
       while k < n && is_ident_char(chars[k]) {
         k = k + 1
@@ -81,7 +87,7 @@ pub fn rename_method_tokens(text : String, renames : Map[String, String]) -> Str
 ///|
 /// Index of the closing `}` line of the top-level function whose header is
 /// `lines[start]`.
-fn fn_body_end(lines : Array[String], start : Int) -> Int? {
+fn fn_body_end(lines : Array[String], start : Int32) -> Int32? {
   for k in (start + 1)..<lines.length() {
     if lines[k] == "}" {
       return Some(k)
@@ -97,7 +103,7 @@ fn fn_body_end(lines : Array[String], start : Int) -> Int? {
 /// The function at `start` raises only because of its deployment-floor
 /// guard (`require_os`, availability.mbt), not an `NSError **`: neither the
 /// `null_result` convention nor the `_error` rename applies.
-fn guard_only_raise(lines : Array[String], start : Int, end : Int) -> Bool {
+fn guard_only_raise(lines : Array[String], start : Int32, end : Int32) -> Bool {
   let mut guarded = false
   for k in start..<end {
     let l = lines[k]
@@ -128,10 +134,13 @@ pub fn rewrite_error_methods(text : String, handwritten : String) -> String {
   if !text.contains("@Objc2Runtime.CocoaError") {
     return text
   }
-  let lines : Array[String] = text.split("\n").map(fn(s) { s.to_owned() }).to_array()
+  let lines : Array[String] = text
+    .split("\n")
+    .map(fn(s) { s.to_owned() })
+    .to_array()
   let converted : Map[String, Bool] = Map([])
   // Headers still `T? raise` with a body ending in a plain call.
-  let pending : Array[(Int, Int, String)] = []
+  let pending : Array[(Int32, Int32, String)] = []
   for i in 0..<lines.length() {
     let line = lines[i]
     if !line.has_prefix("pub fn") || !line.has_suffix(COCOA_RAISE_OPT) {
@@ -232,6 +241,7 @@ pub fn rewrite_error_methods(text : String, handwritten : String) -> String {
   }
   rename_method_tokens(lines.join("\n"), renames)
 }
+
 ///|
 /// `Type::open_url_configuration_completion_handler(url, cfg, handler)` →
 /// `Type::open_url_configuration(…)` (and its `_raw` Block form), matching

@@ -15,7 +15,7 @@ fn[T] need(value : T?, what : String) -> T {
 }
 
 ///|
-fn fourcc(s : String) -> UInt {
+fn fourcc(s : String) -> UInt32 {
   let mut v = 0U
   for c in s {
     v = (v << 8) | c.to_int().reinterpret_as_uint()
@@ -76,7 +76,10 @@ test "SCStreamConfiguration audio settings and HDR preset" {
     hdr.capture_dynamic_range(),
     @ScreenCaptureKit.SCCaptureDynamicRangeHDRLocalDisplay,
   )
-  assert_eq(cfg.capture_dynamic_range(), @ScreenCaptureKit.SCCaptureDynamicRangeSDR)
+  assert_eq(
+    cfg.capture_dynamic_range(),
+    @ScreenCaptureKit.SCCaptureDynamicRangeSDR,
+  )
 }
 
 ///|
@@ -87,7 +90,9 @@ test "SCContentSharingPickerConfiguration and SCScreenshotConfiguration" {
   picker.set_allowed_picker_modes(modes)
   assert_eq(picker.allowed_picker_modes().bits(), 17L)
   picker.set_excluded_bundle_ids(
-    @Foundation.NSArrayOf::from_array([@Foundation.NSString::of("com.example.secret")]),
+    @Foundation.NSArrayOf::from_array([
+      @Foundation.NSString::of("com.example.secret"),
+    ]),
   )
   assert_eq(picker.excluded_bundle_ids().count(), 1UL)
   picker.set_allows_changing_selected_content(false)
@@ -101,12 +106,17 @@ test "SCContentSharingPickerConfiguration and SCScreenshotConfiguration" {
       shot.set_height(200L)
       let shot_rect = @CoreFoundation.CGRect::new(0.0, 0.0, 320.0, 200.0)
       shot.set_source_rect(shot_rect)
-      shot.set_dynamic_range(@ScreenCaptureKit.SCScreenshotDynamicRangeSDRAndHDR)
+      shot.set_dynamic_range(
+        @ScreenCaptureKit.SCScreenshotDynamicRangeSDRAndHDR,
+      )
       assert_eq(shot.width(), 320L)
       assert_eq(shot.height(), 200L)
       assert_eq(shot.source_rect(), shot_rect)
       assert_eq(shot.dynamic_range(), 2L)
-      assert_true(@ScreenCaptureKit.SCScreenshotConfiguration::supported_content_types().count() > 0UL)
+      assert_true(
+        @ScreenCaptureKit.SCScreenshotConfiguration::supported_content_types().count() >
+        0UL,
+      )
     }
   }
 }
@@ -117,10 +127,15 @@ test "ScreenCaptureKit constants" {
     need(@ScreenCaptureKit.sc_stream_error_domain(), "SCStreamErrorDomain"),
     "com.apple.ScreenCaptureKit.SCStreamErrorDomain",
   )
-  assert_true(need(@ScreenCaptureKit.sc_stream_frame_info_status(), "status").length() > 0)
+  assert_true(
+    need(@ScreenCaptureKit.sc_stream_frame_info_status(), "status").length() > 0,
+  )
   assert_eq(@ScreenCaptureKit.SCStreamErrorUserDeclined, -3801L)
   assert_eq(@ScreenCaptureKit.SCStreamErrorMissingBackgroundMode, -3824L)
   assert_eq(@ScreenCaptureKit.SCStreamOutputTypeMicrophone, 2L)
   assert_eq(@ScreenCaptureKit.SCFrameStatusStopped, 5L)
-  assert_eq(@ScreenCaptureKit.SCContentSharingPickerMode::multiple_applications().bits(), 8L)
+  assert_eq(
+    @ScreenCaptureKit.SCContentSharingPickerMode::multiple_applications().bits(),
+    8L,
+  )
 }

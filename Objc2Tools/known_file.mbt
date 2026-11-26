@@ -6,7 +6,7 @@
 pub fn load_known_file(path : String, known : Map[String, String]) -> Unit {
   match read_utf8_file(path) {
     Err(_) => ()
-    Ok(text) => {
+    Ok(text) =>
       for line in text.split("\n") {
         let line = line.trim()
         if line.is_empty() {
@@ -23,7 +23,6 @@ pub fn load_known_file(path : String, known : Map[String, String]) -> Unit {
           }
         }
       }
-    }
   }
 }
 
@@ -62,20 +61,24 @@ pub fn fill_known_from_generated(known : Map[String, String]) -> Unit {
     let pkg = pkg_of(u)
     match read_utf8_file(u.mbt_out) {
       Err(_) => ()
-      Ok(text) => {
+      Ok(text) =>
         for name in generated_owned_classes(text) {
           known_add(known, name, pkg)
         }
-      }
     }
   }
 }
+
 ///|
 /// Record that `pkg` owns class `name`. A name owned by several packages
 /// (`NSLayoutConstraint` in AppKit and UIKit) keeps its first owner under
 /// `name` and every other owner under `name\tpkg`, so each unit can pick
 /// the owner in its own dependency closure (serial and `-j` agree).
-pub fn known_add(known : Map[String, String], name : String, pkg : String) -> Unit {
+pub fn known_add(
+  known : Map[String, String],
+  name : String,
+  pkg : String,
+) -> Unit {
   match known.get(name) {
     None => known.set(name, pkg)
     Some(p) if p == pkg => ()
@@ -101,7 +104,7 @@ pub fn known_owners_for(
   earlier : (String) -> Bool,
 ) -> Map[String, String] {
   let best : Map[String, String] = Map([])
-  let rank : Map[String, Int] = Map([])
+  let rank : Map[String, Int32] = Map([])
   for k, v in known {
     let r = if closure.contains(v) { 0 } else if earlier(v) { 1 } else { 2 }
     if r == 2 {

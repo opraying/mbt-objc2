@@ -19,7 +19,8 @@ fn[T] need(value : T?, what : String) -> T {
 ///|
 /// `NSAppleScript` is a macOS-only Foundation class.
 fn on_macos() -> Bool {
-  @Objc2Runtime.adopt_class(@Objc2Runtime.class_get(b"NSAppleScript")) is Some(_)
+  @Objc2Runtime.adopt_class(@Objc2Runtime.class_get(b"NSAppleScript"))
+  is Some(_)
 }
 
 ///|
@@ -38,7 +39,10 @@ test "SensitiveContentAnalysis constants" {
     @SensitiveContentAnalysis.SCSensitivityAnalysisPolicyDescriptiveInterventions,
     2L,
   )
-  assert_eq(@SensitiveContentAnalysis.SCVideoStreamAnalyzerStreamDirectionIncoming, 2L)
+  assert_eq(
+    @SensitiveContentAnalysis.SCVideoStreamAnalyzerStreamDirectionIncoming,
+    2L,
+  )
   assert_eq(
     need(
       @SensitiveContentAnalysis.sc_sensitive_content_type_sexually_explicit(),
@@ -80,7 +84,8 @@ test "analyzeImageFile on a missing file completes with an NSError" {
 ///|
 test "SCVideoStreamAnalyzer init fails without entitlement (iOS)" {
   guard !on_macos() else { return }
-  guard @SensitiveContentAnalysis.SCVideoStreamAnalyzer::static_class() is Some(_) else {
+  guard @SensitiveContentAnalysis.SCVideoStreamAnalyzer::static_class()
+    is Some(_) else {
     return
   }
   let alloc = @SensitiveContentAnalysis.SCVideoStreamAnalyzer::alloc()

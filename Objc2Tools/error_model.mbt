@@ -62,9 +62,9 @@ fn status_in_tls(f : FnIr, outs : Array[ArgIr]) -> Bool {
 /// One top-level function of a chunk.
 priv struct ChunkFn {
   /// Index of the header line.
-  start : Int
+  start : Int32
   /// Index of the last line (the header for an `extern`).
-  end : Int
+  end : Int32
   is_extern : Bool
   header : FnHeader
   ret : String
@@ -164,7 +164,7 @@ fn calls_ffi(lines : Array[String], cf : ChunkFn) -> Bool {
 }
 
 ///|
-fn doc_lines_before(lines : Array[String], start : Int) -> Array[String] {
+fn doc_lines_before(lines : Array[String], start : Int32) -> Array[String] {
   let out : Array[String] = []
   let mut k = start - 1
   while k >= 0 && lines[k].has_prefix("///") && lines[k] != "///|" {
@@ -196,7 +196,9 @@ fn ret_ty_expr(ret : String, call : String) -> String? {
 
 ///|
 fn is_typed_status_enum(ret : String) -> Bool {
-  ret == "CGError" || ret == "CGLError" || ret.has_suffix(".CGError") ||
+  ret == "CGError" ||
+  ret == "CGLError" ||
+  ret.has_suffix(".CGError") ||
   ret.has_suffix(".CGLError")
 }
 
@@ -233,7 +235,7 @@ fn apply_error_model(
   for ch in chunks {
     let lines = ch.split("\n").map(fn(s) { s.to_owned() }).collect()
     let fns = chunk_fns(lines)
-    let insert_after : Map[Int, String] = Map([])
+    let insert_after : Map[Int32, String] = Map([])
     for cf in fns {
       if !calls_ffi(lines, cf) || cf.ret.is_empty() {
         continue
@@ -386,7 +388,12 @@ fn apply_error_model(
 ///|
 /// The header line with function `from` renamed `to` (kept `pub` when
 /// `keep_pub`).
-fn rename_header(line : String, from : String, to : String, keep_pub : Bool) -> String {
+fn rename_header(
+  line : String,
+  from : String,
+  to : String,
+  keep_pub : Bool,
+) -> String {
   let pre_ext = "pub extern \"C\" fn \{from}("
   if line.has_prefix(pre_ext) {
     let rest = line[pre_ext.length():].to_owned()
@@ -448,13 +455,7 @@ fn raise_forwarders(
     if !line.has_suffix(arrow) {
       continue
     }
-    let ret = if unit {
-      "Unit"
-    } else if tuple != "" {
-      tuple
-    } else {
-      cf.ret
-    }
+    let ret = if unit { "Unit" } else if tuple != "" { tuple } else { cf.ret }
     lines[cf.start] = line[:line.length() - arrow.length()].to_owned() +
       " -> \{ret} raise \{err_ty} {"
     changed = true
@@ -465,6 +466,7 @@ fn raise_forwarders(
     ch
   }
 }
+
 ///|
 /// `line` calls `callee(` as a whole identifier (not `objc2_ffi_callee(`).
 fn calls_name(line : String, callee : String) -> Bool {
@@ -479,8 +481,11 @@ fn calls_name(line : String, callee : String) -> Bool {
           return true
         }
         let c = line[at - 1]
-        let ident = (c >= 'a' && c <= 'z') || (c >= 'A' && c <= 'Z') ||
-          (c >= '0' && c <= '9') || c == '_' || c == '.'
+        let ident = (c >= 'a' && c <= 'z') ||
+          (c >= 'A' && c <= 'Z') ||
+          (c >= '0' && c <= '9') ||
+          c == '_' ||
+          c == '.'
         if !ident {
           return true
         }
@@ -490,6 +495,7 @@ fn calls_name(line : String, callee : String) -> Bool {
   }
   false
 }
+
 ///|
 /// The element types after a leading `Int32` status of a tuple return type
 /// (`(Int32, UInt, UInt)` → `["UInt", "UInt"]`).

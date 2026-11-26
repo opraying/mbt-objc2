@@ -34,9 +34,7 @@ test "NSView::subclass overrides isFlipped / drawRect: / acceptsFirstResponder" 
   assert_eq(view.frame().size.width, 120.0)
   view.draw_rect(@CoreFoundation.CGRect::new(1.0, 2.0, 30.0, 40.0))
   assert_eq(drawn, [30.0, 80.0])
-  assert_true(
-    view.as_nsobject().is_kind_of_class(@AppKit.NSView::class()),
-  )
+  assert_true(view.as_nsobject().is_kind_of_class(@AppKit.NSView::class()))
   // A plain NSView keeps the inherited behaviour.
   let plain = @AppKit.NSView::with_frame(frame)
   assert_false(plain.is_flipped())
@@ -54,7 +52,7 @@ test "NSWindowDelegate / NSTableViewDataSource protocol hooks via generated call
     })
     |> @AppKit.NSTableViewDataSource::on_number_of_rows_in_table_view(fn(
       _me,
-      _table
+      _table,
     ) {
       7L
     })

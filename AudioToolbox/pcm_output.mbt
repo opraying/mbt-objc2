@@ -22,7 +22,7 @@ pub extend PcmOutputState with Eq::{equal, not_equal}
 pub extend PcmOutputState with @debug.Debug::{to_repr}
 
 ///|
-pub impl Show for PcmOutputState with output(self, logger) {
+pub impl Show for PcmOutputState with fn output(self, logger) {
   let name = match self {
     Idle => "Idle"
     Running => "Running"
@@ -58,24 +58,24 @@ extern "C" fn objc2_assume_pcm(h : NullableObject) -> RawPcmStream = "objc2_assu
 #borrow(out_status)
 extern "C" fn objc2_pcm_create_ffi(
   sample_rate : Double,
-  channels : Int,
-  frames_per_buffer : Int,
-  ring_capacity_frames : Int,
+  channels : Int32,
+  frames_per_buffer : Int32,
+  ring_capacity_frames : Int32,
   offline : Bool,
-  out_status : FixedArray[Int],
+  out_status : FixedArray[Int32],
 ) -> NullableObject = "objc2_pcm_create"
 
 ///|
 #borrow(raw)
-extern "C" fn objc2_pcm_start_ffi(raw : RawPcmStream) -> Int = "objc2_pcm_start"
+extern "C" fn objc2_pcm_start_ffi(raw : RawPcmStream) -> Int32 = "objc2_pcm_start"
 
 ///|
 #borrow(raw)
-extern "C" fn objc2_pcm_suspend_ffi(raw : RawPcmStream) -> Int = "objc2_pcm_suspend"
+extern "C" fn objc2_pcm_suspend_ffi(raw : RawPcmStream) -> Int32 = "objc2_pcm_suspend"
 
 ///|
 #borrow(raw)
-extern "C" fn objc2_pcm_resume_ffi(raw : RawPcmStream) -> Int = "objc2_pcm_resume"
+extern "C" fn objc2_pcm_resume_ffi(raw : RawPcmStream) -> Int32 = "objc2_pcm_resume"
 
 ///|
 #borrow(raw)
@@ -90,25 +90,25 @@ extern "C" fn objc2_pcm_clear_buffer_ffi(raw : RawPcmStream) -> Unit = "objc2_pc
 extern "C" fn objc2_pcm_push_f32_samples_ffi(
   raw : RawPcmStream,
   samples : FixedArray[Float],
-  frame_count : Int,
-) -> Int = "objc2_pcm_push_f32_samples"
+  frame_count : Int32,
+) -> Int32 = "objc2_pcm_push_f32_samples"
 
 ///|
 #borrow(raw, bytes)
 extern "C" fn objc2_pcm_push_f32_bytes_ffi(
   raw : RawPcmStream,
   bytes : Bytes,
-  offset : Int,
-  frame_count : Int,
-) -> Int = "objc2_pcm_push_f32_bytes"
+  offset : Int32,
+  frame_count : Int32,
+) -> Int32 = "objc2_pcm_push_f32_bytes"
 
 ///|
 #borrow(raw, out)
 extern "C" fn objc2_pcm_render_offline_f32_ffi(
   raw : RawPcmStream,
   out : FixedArray[Float],
-  frame_count : Int,
-) -> Int = "objc2_pcm_render_offline_f32"
+  frame_count : Int32,
+) -> Int32 = "objc2_pcm_render_offline_f32"
 
 ///|
 #borrow(raw)
@@ -116,19 +116,19 @@ extern "C" fn objc2_pcm_sample_rate_ffi(raw : RawPcmStream) -> Double = "objc2_p
 
 ///|
 #borrow(raw)
-extern "C" fn objc2_pcm_channels_ffi(raw : RawPcmStream) -> Int = "objc2_pcm_channels"
+extern "C" fn objc2_pcm_channels_ffi(raw : RawPcmStream) -> Int32 = "objc2_pcm_channels"
 
 ///|
 #borrow(raw)
-extern "C" fn objc2_pcm_frames_per_buffer_ffi(raw : RawPcmStream) -> Int = "objc2_pcm_frames_per_buffer"
+extern "C" fn objc2_pcm_frames_per_buffer_ffi(raw : RawPcmStream) -> Int32 = "objc2_pcm_frames_per_buffer"
 
 ///|
 #borrow(raw)
-extern "C" fn objc2_pcm_ring_capacity_frames_ffi(raw : RawPcmStream) -> Int = "objc2_pcm_ring_capacity_frames"
+extern "C" fn objc2_pcm_ring_capacity_frames_ffi(raw : RawPcmStream) -> Int32 = "objc2_pcm_ring_capacity_frames"
 
 ///|
 #borrow(raw)
-extern "C" fn objc2_pcm_buffered_frames_ffi(raw : RawPcmStream) -> Int = "objc2_pcm_buffered_frames"
+extern "C" fn objc2_pcm_buffered_frames_ffi(raw : RawPcmStream) -> Int32 = "objc2_pcm_buffered_frames"
 
 ///|
 #borrow(raw)
@@ -146,17 +146,17 @@ extern "C" fn objc2_pcm_output_latency_seconds_ffi(
 
 ///|
 #borrow(raw)
-extern "C" fn objc2_pcm_state_ffi(raw : RawPcmStream) -> Int = "objc2_pcm_state"
+extern "C" fn objc2_pcm_state_ffi(raw : RawPcmStream) -> Int32 = "objc2_pcm_state"
 
 ///|
 fn open_pcm_stream(
   sample_rate : Double,
-  channels : Int,
-  frames_per_buffer : Int,
-  ring_capacity_frames : Int,
+  channels : Int32,
+  frames_per_buffer : Int32,
+  ring_capacity_frames : Int32,
   offline : Bool,
 ) -> PcmOutputStream raise @Objc2Runtime.StatusError {
-  let out_status : FixedArray[Int] = [0]
+  let out_status : FixedArray[Int32] = [0]
   let raw = objc2_pcm_create_ffi(
     sample_rate, channels, frames_per_buffer, ring_capacity_frames, offline, out_status,
   )
@@ -165,7 +165,7 @@ fn open_pcm_stream(
     @Objc2Runtime.check_status(@Objc2Runtime.StatusKind::OSStatus, code)
     abort("unreachable")
   } else {
-    { raw: objc2_assume_pcm(raw) }
+    { raw: objc2_assume_pcm(raw), }
   }
 }
 
@@ -175,10 +175,10 @@ fn open_pcm_stream(
 /// `ring_capacity_frames` defaults to `0` (auto-sized power-of-two capacity of
 /// at least `max(frames_per_buffer * 8, 2048)` frames).
 pub fn PcmOutputStream::new(
-  sample_rate? : Double = 48000.0,
-  channels? : Int = 2,
-  frames_per_buffer? : Int = 256,
-  ring_capacity_frames? : Int = 0,
+  sample_rate~ : Double = 48000.0,
+  channels~ : Int32 = 2,
+  frames_per_buffer~ : Int32 = 256,
+  ring_capacity_frames~ : Int32 = 0,
 ) -> PcmOutputStream raise @Objc2Runtime.StatusError {
   open_pcm_stream(
     sample_rate, channels, frames_per_buffer, ring_capacity_frames, false,
@@ -190,10 +190,10 @@ pub fn PcmOutputStream::new(
 /// suitable for deterministic DSP testing or headless rendering via
 /// `render_offline_f32`.
 pub fn PcmOutputStream::new_offline(
-  sample_rate? : Double = 48000.0,
-  channels? : Int = 2,
-  frames_per_buffer? : Int = 256,
-  ring_capacity_frames? : Int = 0,
+  sample_rate~ : Double = 48000.0,
+  channels~ : Int32 = 2,
+  frames_per_buffer~ : Int32 = 256,
+  ring_capacity_frames~ : Int32 = 0,
 ) -> PcmOutputStream raise @Objc2Runtime.StatusError {
   open_pcm_stream(
     sample_rate, channels, frames_per_buffer, ring_capacity_frames, true,
@@ -247,8 +247,8 @@ pub fn PcmOutputStream::clear_buffer(self : PcmOutputStream) -> Unit {
 pub fn PcmOutputStream::push_f32_samples(
   self : PcmOutputStream,
   samples : FixedArray[Float],
-  frame_count? : Int,
-) -> Int {
+  frame_count? : Int32,
+) -> Int32 {
   let ch = self.channels()
   if ch <= 0 {
     return 0
@@ -270,9 +270,9 @@ pub fn PcmOutputStream::push_f32_samples(
 pub fn PcmOutputStream::push_f32_bytes(
   self : PcmOutputStream,
   bytes : Bytes,
-  offset? : Int = 0,
-  frame_count? : Int,
-) -> Int {
+  offset~ : Int32 = 0,
+  frame_count? : Int32,
+) -> Int32 {
   let ch = self.channels()
   if ch <= 0 || offset < 0 || offset >= bytes.length() {
     return 0
@@ -297,8 +297,8 @@ pub fn PcmOutputStream::push_f32_bytes(
 pub fn PcmOutputStream::render_offline_f32(
   self : PcmOutputStream,
   out : FixedArray[Float],
-  frame_count? : Int,
-) -> Int {
+  frame_count? : Int32,
+) -> Int32 {
   let ch = self.channels()
   if ch <= 0 {
     return 0
@@ -320,27 +320,27 @@ pub fn PcmOutputStream::sample_rate(self : PcmOutputStream) -> Double {
 }
 
 ///|
-pub fn PcmOutputStream::channels(self : PcmOutputStream) -> Int {
+pub fn PcmOutputStream::channels(self : PcmOutputStream) -> Int32 {
   objc2_pcm_channels_ffi(self.raw)
 }
 
 ///|
-pub fn PcmOutputStream::frames_per_buffer(self : PcmOutputStream) -> Int {
+pub fn PcmOutputStream::frames_per_buffer(self : PcmOutputStream) -> Int32 {
   objc2_pcm_frames_per_buffer_ffi(self.raw)
 }
 
 ///|
-pub fn PcmOutputStream::ring_capacity_frames(self : PcmOutputStream) -> Int {
+pub fn PcmOutputStream::ring_capacity_frames(self : PcmOutputStream) -> Int32 {
   objc2_pcm_ring_capacity_frames_ffi(self.raw)
 }
 
 ///|
-pub fn PcmOutputStream::buffered_frames(self : PcmOutputStream) -> Int {
+pub fn PcmOutputStream::buffered_frames(self : PcmOutputStream) -> Int32 {
   objc2_pcm_buffered_frames_ffi(self.raw)
 }
 
 ///|
-pub fn PcmOutputStream::available_write_frames(self : PcmOutputStream) -> Int {
+pub fn PcmOutputStream::available_write_frames(self : PcmOutputStream) -> Int32 {
   let cap = self.ring_capacity_frames()
   let used = self.buffered_frames()
   if cap > used {

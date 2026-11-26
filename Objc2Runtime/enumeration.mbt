@@ -24,7 +24,7 @@ extern "C" fn objc2_fast_enum_new(collection : Object) -> FastEnumerator = "objc
 
 ///|
 #borrow(e)
-extern "C" fn objc2_fast_enum_advance(e : FastEnumerator) -> Int = "objc2_fast_enum_advance"
+extern "C" fn objc2_fast_enum_advance(e : FastEnumerator) -> Int32 = "objc2_fast_enum_advance"
 
 ///|
 #borrow(e)
@@ -106,7 +106,7 @@ pub(all) enum RootImp {
 }
 
 ///|
-fn RootImp::code(self : RootImp) -> Int {
+fn RootImp::code(self : RootImp) -> Int32 {
   match self {
     ClassNew => 0
     DoesNotRecognizeSelector => 1
@@ -128,7 +128,7 @@ extern "C" fn objc2_root_class_allocate(name : Bytes) -> Class = "objc2_root_cla
 extern "C" fn objc2_root_class_add_stock(
   cls : Class,
   sel : Sel,
-  which : Int,
+  which : Int32,
 ) -> Bool = "objc2_root_class_add_stock"
 
 ///|

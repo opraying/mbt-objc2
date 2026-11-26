@@ -20,7 +20,7 @@ pub extend CTTextMetrics with Eq::{equal, not_equal}
 pub extend CTTextMetrics with @debug.Debug::{to_repr}
 
 ///|
-pub impl Show for CTTextMetrics with output(self, logger) {
+pub impl Show for CTTextMetrics with fn output(self, logger) {
   logger.write_string(
     "CTTextMetrics { width: \{self.width}, ascent: \{self.ascent}, descent: \{self.descent}, leading: \{self.leading}, trailing_whitespace: \{self.trailing_whitespace} }",
   )
@@ -45,8 +45,8 @@ pub(all) struct CTFrameMetrics {
   ascent : Double
   descent : Double
   leading : Double
-  line_count : Int
-  fit_utf16_len : Int
+  line_count : Int32
+  fit_utf16_len : Int32
 }
 
 ///|
@@ -56,7 +56,7 @@ pub extend CTFrameMetrics with Eq::{equal, not_equal}
 pub extend CTFrameMetrics with @debug.Debug::{to_repr}
 
 ///|
-pub impl Show for CTFrameMetrics with output(self, logger) {
+pub impl Show for CTFrameMetrics with fn output(self, logger) {
   logger.write_string(
     "CTFrameMetrics { width: \{self.width}, height: \{self.height}, ascent: \{self.ascent}, descent: \{self.descent}, leading: \{self.leading}, line_count: \{self.line_count}, fit_utf16_len: \{self.fit_utf16_len} }",
   )
@@ -71,16 +71,16 @@ extern "C" fn objc2_ct_measure_line_single(
   font : CTFont,
   text : String,
   out5 : FixedArray[Double],
-) -> Int = "objc2_ct_measure_line_single"
+) -> Int32 = "objc2_ct_measure_line_single"
 
 ///|
 #borrow(texts, out)
 extern "C" fn objc2_ct_measure_lines_batch(
   font : CTFont,
   texts : FixedArray[String],
-  count : Int,
+  count : Int32,
   out : FixedArray[Double],
-) -> Int = "objc2_ct_measure_lines_batch"
+) -> Int32 = "objc2_ct_measure_lines_batch"
 
 ///|
 #borrow(texts, max_widths, out)
@@ -88,21 +88,21 @@ extern "C" fn objc2_ct_measure_frames_batch(
   font : CTFont,
   texts : FixedArray[String],
   max_widths : FixedArray[Double],
-  count : Int,
+  count : Int32,
   max_height : Double,
-  max_lines : Int,
+  max_lines : Int32,
   out : FixedArray[Double],
-) -> Int = "objc2_ct_measure_frames_batch"
+) -> Int32 = "objc2_ct_measure_frames_batch"
 
 ///|
 #borrow(texts, out)
 extern "C" fn objc2_ct_measure_lines_parallel(
   font : CTFont,
   texts : FixedArray[String],
-  count : Int,
-  max_threads : Int,
+  count : Int32,
+  max_threads : Int32,
   out : FixedArray[Double],
-) -> Int = "objc2_ct_measure_lines_parallel"
+) -> Int32 = "objc2_ct_measure_lines_parallel"
 
 ///|
 #borrow(texts, max_widths, out)
@@ -110,12 +110,12 @@ extern "C" fn objc2_ct_measure_frames_parallel(
   font : CTFont,
   texts : FixedArray[String],
   max_widths : FixedArray[Double],
-  count : Int,
+  count : Int32,
   max_height : Double,
-  max_lines : Int,
-  max_threads : Int,
+  max_lines : Int32,
+  max_threads : Int32,
   out : FixedArray[Double],
-) -> Int = "objc2_ct_measure_frames_parallel"
+) -> Int32 = "objc2_ct_measure_frames_parallel"
 
 ///|
 /// Measure single-line CoreText typographic bounds (`width`, `ascent`,
@@ -152,13 +152,9 @@ pub fn ct_measure_lines_batch_into(
   font : CTFont,
   texts : FixedArray[String],
   out : FixedArray[Double],
-) -> Int {
+) -> Int32 {
   let max_by_out = out.length() / 5
-  let n = if texts.length() < max_by_out {
-    texts.length()
-  } else {
-    max_by_out
-  }
+  let n = if texts.length() < max_by_out { texts.length() } else { max_by_out }
   if n <= 0 {
     return 0
   }
@@ -201,8 +197,8 @@ pub fn ct_measure_frame(
   font : CTFont,
   text : String,
   max_width : Double,
-  max_height? : Double = 1.0e7,
-  max_lines? : Int = 0,
+  max_height~ : Double = 1.0e7,
+  max_lines~ : Int32 = 0,
 ) -> CTFrameMetrics {
   let texts : FixedArray[String] = [text]
   let widths : FixedArray[Double] = [max_width]
@@ -242,9 +238,9 @@ pub fn ct_measure_frames_batch_into(
   texts : FixedArray[String],
   max_widths : FixedArray[Double],
   max_height : Double,
-  max_lines : Int,
+  max_lines : Int32,
   out : FixedArray[Double],
-) -> Int {
+) -> Int32 {
   let mut n = texts.length()
   if max_widths.length() < n {
     n = max_widths.length()
@@ -268,8 +264,8 @@ pub fn ct_measure_frames_batch(
   font : CTFont,
   texts : Array[String],
   max_widths : Array[Double],
-  max_height? : Double = 1.0e7,
-  max_lines? : Int = 0,
+  max_height~ : Double = 1.0e7,
+  max_lines~ : Int32 = 0,
 ) -> Array[CTFrameMetrics] {
   let n = if texts.length() < max_widths.length() {
     texts.length()
@@ -311,14 +307,10 @@ pub fn ct_measure_lines_parallel_into(
   font : CTFont,
   texts : FixedArray[String],
   out : FixedArray[Double],
-  max_threads? : Int = 0,
-) -> Int {
+  max_threads~ : Int32 = 0,
+) -> Int32 {
   let max_by_out = out.length() / 5
-  let n = if texts.length() < max_by_out {
-    texts.length()
-  } else {
-    max_by_out
-  }
+  let n = if texts.length() < max_by_out { texts.length() } else { max_by_out }
   if n <= 0 {
     return 0
   }
@@ -331,7 +323,7 @@ pub fn ct_measure_lines_parallel_into(
 pub fn ct_measure_lines_parallel(
   font : CTFont,
   texts : Array[String],
-  max_threads? : Int = 0,
+  max_threads~ : Int32 = 0,
 ) -> Array[CTTextMetrics] {
   let n = texts.length()
   if n == 0 {
@@ -339,9 +331,7 @@ pub fn ct_measure_lines_parallel(
   }
   let arr = FixedArray::from_array(texts)
   let out : FixedArray[Double] = FixedArray::make(n * 5, 0.0)
-  let measured = objc2_ct_measure_lines_parallel(
-    font, arr, n, max_threads, out,
-  )
+  let measured = objc2_ct_measure_lines_parallel(font, arr, n, max_threads, out)
   let res : Array[CTTextMetrics] = Array(capacity=measured)
   for i in 0..<measured {
     let base = i * 5
@@ -365,10 +355,10 @@ pub fn ct_measure_frames_parallel_into(
   texts : FixedArray[String],
   max_widths : FixedArray[Double],
   max_height : Double,
-  max_lines : Int,
+  max_lines : Int32,
   out : FixedArray[Double],
-  max_threads? : Int = 0,
-) -> Int {
+  max_threads~ : Int32 = 0,
+) -> Int32 {
   let mut n = texts.length()
   if max_widths.length() < n {
     n = max_widths.length()
@@ -392,9 +382,9 @@ pub fn ct_measure_frames_parallel(
   font : CTFont,
   texts : Array[String],
   max_widths : Array[Double],
-  max_height? : Double = 1.0e7,
-  max_lines? : Int = 0,
-  max_threads? : Int = 0,
+  max_height~ : Double = 1.0e7,
+  max_lines~ : Int32 = 0,
+  max_threads~ : Int32 = 0,
 ) -> Array[CTFrameMetrics] {
   let n = if texts.length() < max_widths.length() {
     texts.length()

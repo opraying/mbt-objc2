@@ -86,14 +86,22 @@ test "CPListSection and CPListTemplate structure" {
   let a = @CarPlay.CPListItem::alloc().init_with_text(text=ns("A"))
   let b = @CarPlay.CPListItem::alloc().init_with_text(text=ns("B"))
   let section = @CarPlay.CPListSection::alloc().init_with_items_header(
-    @Foundation.NSArrayOf::from_array([a.as_cpselectablelistitem().as_cplisttemplateitem(), b.as_cpselectablelistitem().as_cplisttemplateitem()]),
+    @Foundation.NSArrayOf::from_array([
+      a.as_cpselectablelistitem().as_cplisttemplateitem(),
+      b.as_cpselectablelistitem().as_cplisttemplateitem(),
+    ]),
     header=ns("Header"),
     section_index_title=ns("H"),
   )
   assert_eq(need(section.header(), "header"), "Header")
   assert_eq(need(section.section_index_title(), "indexTitle"), "H")
   assert_eq(section.items().count(), 2UL)
-  assert_eq(section.index_of_item(@CarPlay.CPListTemplateItem::from_object(b.as_object())), 1UL)
+  assert_eq(
+    section.index_of_item(
+      @CarPlay.CPListTemplateItem::from_object(b.as_object()),
+    ),
+    1UL,
+  )
   let first : @CarPlay.CPListItem = need(
     @Objc2Runtime.cast(section.item_at_index(0UL)),
     "cast CPListItem",
@@ -107,7 +115,12 @@ test "CPListSection and CPListTemplate structure" {
   assert_eq(need(template.title(), "title"), "Library")
   assert_eq(template.section_count(), 1UL)
   assert_eq(template.item_count(), 2UL)
-  let path = need(template.index_path_for_item(@CarPlay.CPListTemplateItem::from_object(b.as_object())), "indexPath")
+  let path = need(
+    template.index_path_for_item(
+      @CarPlay.CPListTemplateItem::from_object(b.as_object()),
+    ),
+    "indexPath",
+  )
   assert_eq(path.length(), 2UL)
   assert_eq(path.index_at_position(0UL), 0UL)
   assert_eq(path.index_at_position(1UL), 1UL)
@@ -155,6 +168,7 @@ test "CPInformationItem, CPTextButton, CPBarButton, CPAlertAction" {
   assert_eq(action.style(), @CarPlay.CPAlertActionStyleDestructive)
   assert_true(action.handler() is Some(_))
 }
+
 ///|
 test "NSStringFromCPManeuverType / NSStringFromCPTrafficSide" {
   let m = @CarPlay.ns_string_from_cp_maneuver_type(@CarPlay.CPManeuverTypeUTurn)

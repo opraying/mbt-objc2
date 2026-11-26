@@ -43,8 +43,14 @@ test "SAEmergencyResponseManager delegate" {
   let mgr = @SafetyKit.SAEmergencyResponseManager::new()
   assert_true(mgr.delegate() is None)
   let delegate = @Foundation.NSObject::new()
-  mgr.set_delegate(Some(@SafetyKit.SAEmergencyResponseDelegate::from_object(delegate.as_object())))
-  assert_true(need(mgr.delegate(), "delegate back").as_object() == delegate.as_object())
+  mgr.set_delegate(
+    Some(
+      @SafetyKit.SAEmergencyResponseDelegate::from_object(delegate.as_object()),
+    ),
+  )
+  assert_true(
+    need(mgr.delegate(), "delegate back").as_object() == delegate.as_object(),
+  )
   mgr.set_delegate(None)
   assert_true(mgr.delegate() is None)
 }

@@ -29,7 +29,9 @@ test "CIVector count" {
 
 ///|
 test "CIImage solid color crop, CIFilter pipeline, and CIContext CGImage render" {
-  let color = @CoreImage.CIColor::color_with_red_green_blue_alpha(0.25, 0.5, 0.75, 1.0)
+  let color = @CoreImage.CIColor::color_with_red_green_blue_alpha(
+    0.25, 0.5, 0.75, 1.0,
+  )
   let infinite_img = @CoreImage.CIImage::image_with_color(color)
   let area = @CoreFoundation.CGRect::new(0.0, 0.0, 32.0, 24.0)
   let cropped = infinite_img.image_by_cropping_to_rect(area)
@@ -43,7 +45,10 @@ test "CIImage solid color crop, CIFilter pipeline, and CIContext CGImage render"
   let inverted = need(invert.output_image(), "inverted output_image")
   assert_eq(inverted.extent(), area)
 
-  let blur = need(@CoreImage.CIFilter::named("CIGaussianBlur"), "CIGaussianBlur")
+  let blur = need(
+    @CoreImage.CIFilter::named("CIGaussianBlur"),
+    "CIGaussianBlur",
+  )
   blur.set_input("inputImage", inverted)
   let radius = @Foundation.NSNumber::number_with_double(2.0)
   blur.set_input("inputRadius", radius)

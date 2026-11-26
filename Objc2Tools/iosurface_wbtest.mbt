@@ -10,15 +10,17 @@ fn iosurface_cfg() -> TranslationConfig {
 
 ///|
 fn iosurface_out() -> Emitted {
-  emit_with_config(iosurface_ir(), "iosurface.generated.c", iosurface_cfg())
-    .unwrap()
+  emit_with_config(iosurface_ir(), "iosurface.generated.c", iosurface_cfg()).unwrap()
 }
 
 ///|
 test "IOSurface sdk-stubs parse GetWidthOfPlane/GetHeightOfPlane" {
   let ir = iosurface_ir()
   inspect(ir.classes.length(), content="0")
-  inspect(ir.functions.filter(fn(f) { !f.name.has_prefix("@") }).length(), content="3")
+  inspect(
+    ir.functions.filter(fn(f) { !f.name.has_prefix("@") }).length(),
+    content="3",
+  )
   inspect(
     ir.function("IOSurfaceGetWidthOfPlane").unwrap().name,
     content="IOSurfaceGetWidthOfPlane",
@@ -95,8 +97,7 @@ test "IOSurface generated C/.mbt/native-stub goldens" {
   match sdk_root() {
     None => inspect(true, content="true")
     Some(_) => {
-      let golden_mbt = read_utf8_file("IOSurface/iosurface.generated.mbt")
-        .unwrap()
+      let golden_mbt = read_utf8_file("IOSurface/iosurface.generated.mbt").unwrap()
       inspect(
         golden_mbt.contains("fn io_surface_get_width_of_plane"),
         content="true",

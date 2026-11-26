@@ -36,7 +36,9 @@ test "exception: create_and_query" {
 test "exception: unwrap" {
   let exc = @Foundation.NSException::new(port_ns("abc"), port_ns("def"))
   ignore(@Objc2Runtime.take_exception())
-  ignore(exc.as_nsobject().perform_selector(@Objc2Runtime.sel_register(b"raise")))
+  ignore(
+    exc.as_nsobject().perform_selector(@Objc2Runtime.sel_register(b"raise")),
+  )
   let caught = need(@Objc2Runtime.take_exception(), "raised NSException")
   let msg = port_exc_text(caught)
   assert_true(msg.contains("abc"), msg~)

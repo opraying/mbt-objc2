@@ -19,10 +19,10 @@ pub(all) enum DispatchIOType {
 }
 
 ///|
-pub extend DispatchIOType with Eq::{ equal, not_equal }
+pub extend DispatchIOType with Eq::{equal, not_equal}
 
 ///|
-fn DispatchIOType::code(self : DispatchIOType) -> Int {
+fn DispatchIOType::code(self : DispatchIOType) -> Int32 {
   match self {
     Stream => 0
     Random => 1
@@ -36,8 +36,8 @@ pub struct DispatchIO(@Objc2Runtime.Object)
 ///|
 #borrow(queue, cleanup)
 extern "C" fn objc2_dispatch_io_create_ffi(
-  kind : Int,
-  fd : Int,
+  kind : Int32,
+  fd : Int32,
   queue : @Objc2Runtime.Object,
   cleanup : @Objc2Runtime.Block,
 ) -> @Objc2Runtime.NullableObject = "objc2_dispatch_io_create"
@@ -45,10 +45,10 @@ extern "C" fn objc2_dispatch_io_create_ffi(
 ///|
 #borrow(path, queue, cleanup)
 extern "C" fn objc2_dispatch_io_create_with_path_ffi(
-  kind : Int,
+  kind : Int32,
   path : Bytes,
-  oflag : Int,
-  mode : Int,
+  oflag : Int32,
+  mode : Int32,
   queue : @Objc2Runtime.Object,
   cleanup : @Objc2Runtime.Block,
 ) -> @Objc2Runtime.NullableObject = "objc2_dispatch_io_create_with_path"
@@ -77,14 +77,14 @@ extern "C" fn objc2_dispatch_io_write_ffi(
 #borrow(channel)
 extern "C" fn objc2_dispatch_io_close_ffi(
   channel : @Objc2Runtime.Object,
-  stop : Int,
+  stop : Int32,
 ) -> Unit = "objc2_dispatch_io_close"
 
 ///|
 #borrow(channel)
 extern "C" fn objc2_dispatch_io_set_water_ffi(
   channel : @Objc2Runtime.Object,
-  high : Int,
+  high : Int32,
   bytes : Int64,
 ) -> Unit = "objc2_dispatch_io_set_water"
 
@@ -92,12 +92,12 @@ extern "C" fn objc2_dispatch_io_set_water_ffi(
 #borrow(channel)
 extern "C" fn objc2_dispatch_io_get_descriptor_ffi(
   channel : @Objc2Runtime.Object,
-) -> Int = "objc2_dispatch_io_get_descriptor"
+) -> Int32 = "objc2_dispatch_io_get_descriptor"
 
 ///|
 #borrow(queue, handler)
 extern "C" fn objc2_dispatch_read_ffi(
-  fd : Int,
+  fd : Int32,
   length : Int64,
   queue : @Objc2Runtime.Object,
   handler : @Objc2Runtime.Block,
@@ -106,24 +106,24 @@ extern "C" fn objc2_dispatch_read_ffi(
 ///|
 #borrow(data, queue, handler)
 extern "C" fn objc2_dispatch_write_ffi(
-  fd : Int,
+  fd : Int32,
   data : @Objc2Runtime.Object,
   queue : @Objc2Runtime.Object,
   handler : @Objc2Runtime.Block,
 ) -> Unit = "objc2_dispatch_write"
 
 ///|
-pub impl @Objc2Runtime.ObjCObject for DispatchIO with as_object(self) {
+pub impl @Objc2Runtime.ObjCObject for DispatchIO with fn as_object(self) {
   self.0
 }
 
 ///|
-pub impl @Objc2Runtime.ObjCObject for DispatchIO with from_object(obj) {
+pub impl @Objc2Runtime.ObjCObject for DispatchIO with fn from_object(obj) {
   DispatchIO(obj)
 }
 
 ///|
-pub impl @Objc2Runtime.ObjCObject for DispatchIO with static_class() {
+pub impl @Objc2Runtime.ObjCObject for DispatchIO with fn static_class() {
   @Objc2Runtime.adopt_class(@Objc2Runtime.class_get(b"OS_dispatch_io"))
 }
 
@@ -136,28 +136,28 @@ pub extend DispatchIO with @Objc2Runtime.ObjCObject::{
 }
 
 ///|
-pub impl Eq for DispatchIO with equal(self, other) {
+pub impl Eq for DispatchIO with fn equal(self, other) {
   @Objc2Runtime.object_is_equal(self.0, other.0)
 }
 
 ///|
-pub extend DispatchIO with Eq::{ equal, not_equal }
+pub extend DispatchIO with Eq::{equal, not_equal}
 
 ///|
-pub impl Hash for DispatchIO with hash_combine(self, hasher) {
+pub impl Hash for DispatchIO with fn hash_combine(self, hasher) {
   hasher.combine_int(@Objc2Runtime.object_hash(self.0))
 }
 
 ///|
-pub extend DispatchIO with Hash::{ hash_combine, hash }
+pub extend DispatchIO with Hash::{hash_combine, hash}
 
 ///|
-pub impl Show for DispatchIO with output(self, logger) {
+pub impl Show for DispatchIO with fn output(self, logger) {
   logger.write_string(@Objc2Runtime.object_description_string(self.0))
 }
 
 ///|
-pub extend DispatchIO with Show::{ output, to_string }
+pub extend DispatchIO with Show::{output, to_string}
 
 ///|
 /// Adopt a `dispatch_io_t`; `None` for NULL.
@@ -166,7 +166,7 @@ pub fn DispatchIO::adopt(p : @Objc2Runtime.NullableObject) -> DispatchIO? {
 }
 
 ///|
-fn io_cleanup_block(cleanup : ((Int) -> Unit)?) -> @Objc2Runtime.Block {
+fn io_cleanup_block(cleanup : ((Int32) -> Unit)?) -> @Objc2Runtime.Block {
   let f = match cleanup {
     Some(f) => f
     None => fn(_e) { () }
@@ -181,7 +181,7 @@ fn io_cleanup_block(cleanup : ((Int) -> Unit)?) -> @Objc2Runtime.Block {
 /// `(done, data, errno)` handler as one Block: the C side packs
 /// `errno << 1 | done` into the `Int64` lane.
 fn io_handler_block(
-  handler : (Bool, DispatchData?, Int) -> Unit,
+  handler : (Bool, DispatchData?, Int32) -> Unit,
 ) -> @Objc2Runtime.Block {
   let block = @Objc2Runtime.block_i64_id(fn(packed, data) {
     let done = (packed & 1L) != 0L
@@ -204,10 +204,10 @@ fn io_handler_block(
 /// (after `close` and every pending operation); close `fd` there if you
 /// own it. `None` when libdispatch refuses (bad descriptor).
 pub fn DispatchIO::stream(
-  fd : Int,
+  fd : Int32,
   queue : DispatchQueue,
-  kind? : DispatchIOType = Stream,
-  cleanup? : (Int) -> Unit,
+  kind~ : DispatchIOType = Stream,
+  cleanup? : (Int32) -> Unit,
 ) -> DispatchIO? {
   DispatchIO::adopt(
     objc2_dispatch_io_create_ffi(
@@ -225,11 +225,11 @@ pub fn DispatchIO::stream(
 /// `close`. `path` must be absolute.
 pub fn DispatchIO::with_path(
   path : String,
-  oflag : Int,
+  oflag : Int32,
   queue : DispatchQueue,
-  mode? : Int = 0o644,
-  kind? : DispatchIOType = Random,
-  cleanup? : (Int) -> Unit,
+  mode~ : Int32 = 0o644,
+  kind~ : DispatchIOType = Random,
+  cleanup? : (Int32) -> Unit,
 ) -> DispatchIO? {
   DispatchIO::adopt(
     objc2_dispatch_io_create_with_path_ffi(
@@ -253,7 +253,7 @@ pub fn DispatchIO::read(
   offset : Int64,
   length : Int64,
   queue : DispatchQueue,
-  handler : (Bool, DispatchData?, Int) -> Unit,
+  handler : (Bool, DispatchData?, Int32) -> Unit,
 ) -> Unit {
   objc2_dispatch_io_read_ffi(
     self.0,
@@ -272,7 +272,7 @@ pub fn DispatchIO::write(
   offset : Int64,
   data : DispatchData,
   queue : DispatchQueue,
-  handler : (Bool, DispatchData?, Int) -> Unit,
+  handler : (Bool, DispatchData?, Int32) -> Unit,
 ) -> Unit {
   objc2_dispatch_io_write_ffi(
     self.0,
@@ -287,7 +287,7 @@ pub fn DispatchIO::write(
 /// Close the channel (`dispatch_io_close`). `stop = true`
 /// (`DISPATCH_IO_STOP`) cancels pending operations (their handlers get
 /// `ECANCELED`); otherwise they finish first.
-pub fn DispatchIO::close(self : DispatchIO, stop? : Bool = false) -> Unit {
+pub fn DispatchIO::close(self : DispatchIO, stop~ : Bool = false) -> Unit {
   objc2_dispatch_io_close_ffi(self.0, if stop { 1 } else { 0 })
 }
 
@@ -306,7 +306,7 @@ pub fn DispatchIO::set_low_water(self : DispatchIO, bytes : Int64) -> Unit {
 ///|
 /// The channel's file descriptor (`dispatch_io_get_descriptor`); `-1`
 /// before a `with_path` channel has opened its file or after it closed.
-pub fn DispatchIO::descriptor(self : DispatchIO) -> Int {
+pub fn DispatchIO::descriptor(self : DispatchIO) -> Int32 {
   objc2_dispatch_io_get_descriptor_ffi(self.0)
 }
 
@@ -314,10 +314,10 @@ pub fn DispatchIO::descriptor(self : DispatchIO) -> Int {
 /// One-shot read of up to `length` bytes from `fd` (`dispatch_read`;
 /// `-1`: to EOF). `handler(data, errno)` runs once on `queue`; `fd` stays open.
 pub fn dispatch_read(
-  fd : Int,
+  fd : Int32,
   length : Int64,
   queue : DispatchQueue,
-  handler : (DispatchData?, Int) -> Unit,
+  handler : (DispatchData?, Int32) -> Unit,
 ) -> Unit {
   let block = io_handler_block(fn(_done, data, err) { handler(data, err) })
   objc2_dispatch_read_ffi(fd, length, queue.as_object(), block)
@@ -327,10 +327,10 @@ pub fn dispatch_read(
 /// One-shot write of `data` to `fd` (`dispatch_write`). `handler(remaining,
 /// errno)` runs once on `queue`; `remaining` is `None` when all was written.
 pub fn dispatch_write(
-  fd : Int,
+  fd : Int32,
   data : DispatchData,
   queue : DispatchQueue,
-  handler : (DispatchData?, Int) -> Unit,
+  handler : (DispatchData?, Int32) -> Unit,
 ) -> Unit {
   let block = io_handler_block(fn(_done, data, err) { handler(data, err) })
   objc2_dispatch_write_ffi(fd, data.as_object(), queue.as_object(), block)

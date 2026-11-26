@@ -25,10 +25,7 @@ test "IOBluetoothSDPUUID uuid16 equality" {
   let dialup = need(@IOBluetooth.IOBluetoothSDPUUID::uuid16(0x1103), "1103")
   assert_true(serial.is_equal_to_uuid(same))
   assert_false(serial.is_equal_to_uuid(dialup))
-  assert_eq(
-    @IOBluetooth.kBluetoothSDPUUID16ServiceClassSerialPort,
-    0x1101U,
-  )
+  assert_eq(@IOBluetooth.kBluetoothSDPUUID16ServiceClassSerialPort, 0x1101U)
 }
 
 ///|
@@ -62,7 +59,10 @@ test "IOBluetoothSDPDataElement typed values" {
     ),
     "number element",
   )
-  assert_eq(num.get_type_descriptor().reinterpret_as_uint(), @IOBluetooth.kBluetoothSDPDataElementTypeUnsignedInt)
+  assert_eq(
+    num.get_type_descriptor().reinterpret_as_uint(),
+    @IOBluetooth.kBluetoothSDPDataElementTypeUnsignedInt,
+  )
   assert_eq(need(num.get_number_value(), "numberValue").as_i64(), 42L)
   assert_true(num.get_string_value() is None)
 
@@ -72,15 +72,23 @@ test "IOBluetoothSDPDataElement typed values" {
     ),
     "string element",
   )
-  assert_eq(str.get_type_descriptor().reinterpret_as_uint(), @IOBluetooth.kBluetoothSDPDataElementTypeString)
+  assert_eq(
+    str.get_type_descriptor().reinterpret_as_uint(),
+    @IOBluetooth.kBluetoothSDPDataElementTypeString,
+  )
   assert_eq(need(str.get_string_value(), "stringValue"), "Serial Port")
 
   let uuid = need(@IOBluetooth.IOBluetoothSDPUUID::uuid16(0x1101), "uuid")
   let uel = need(
-    @IOBluetooth.IOBluetoothSDPDataElement::with_element_value(uuid.as_nsdata().as_nsobject()),
+    @IOBluetooth.IOBluetoothSDPDataElement::with_element_value(
+      uuid.as_nsdata().as_nsobject(),
+    ),
     "uuid element",
   )
-  assert_eq(uel.get_type_descriptor().reinterpret_as_uint(), @IOBluetooth.kBluetoothSDPDataElementTypeUUID)
+  assert_eq(
+    uel.get_type_descriptor().reinterpret_as_uint(),
+    @IOBluetooth.kBluetoothSDPDataElementTypeUUID,
+  )
   assert_true(need(uel.get_uuid_value(), "uuidValue").is_equal_to_uuid(uuid))
 
   let seq = need(
@@ -95,14 +103,21 @@ test "IOBluetoothSDPDataElement typed values" {
   )
   assert_eq(need(seq.get_array_value(), "arrayValue").len(), 2L)
   assert_true(seq.contains_data_element(str))
-  assert_true(seq.contains_value(@Foundation.NSString::of("Serial Port").as_nsobject()))
-  assert_false(seq.contains_value(@Foundation.NSString::of("Other").as_nsobject()))
+  assert_true(
+    seq.contains_value(@Foundation.NSString::of("Serial Port").as_nsobject()),
+  )
+  assert_false(
+    seq.contains_value(@Foundation.NSString::of("Other").as_nsobject()),
+  )
 }
 
 ///|
 test "OBEX headers serialise to bytes and parse back" {
   let dict = need(@CoreFoundation.cf_mutable_dictionary(), "dict")
-  let name = need(@CoreFoundation.cf_string_from_utf8(ascii("photo.jpg")), "name")
+  let name = need(
+    @CoreFoundation.cf_string_from_utf8(ascii("photo.jpg")),
+    "name",
+  )
   assert_eq(@IOBluetooth.obex_add_name_header(name.raw(), dict.raw()), 0)
   assert_eq(@IOBluetooth.obex_add_count_header(3, dict.raw()), 0)
   assert_eq(@IOBluetooth.obex_add_length_header(1024, dict.raw()), 0)
@@ -115,28 +130,40 @@ test "OBEX headers serialise to bytes and parse back" {
   // (0x01) is length-prefixed null-terminated UTF-16BE: 3 + 2 * 10.
   assert_eq(bytes.length(), 5 + 5 + 3 + 20)
 
-  let parsed = @IOBluetooth.obex_get_headers(
-    bytes,
-    bytes.length().to_uint64(),
-  )
+  let parsed = @IOBluetooth.obex_get_headers(bytes, bytes.length().to_uint64())
   assert_false(@Objc2Runtime.cftype_is_null(parsed))
-  let key_name = need(@IOBluetooth.k_obex_header_id_key_name(), "kOBEXHeaderIDKeyName")
-  let key_count = need(@IOBluetooth.k_obex_header_id_key_count(), "kOBEXHeaderIDKeyCount")
-  let key_len = need(@IOBluetooth.k_obex_header_id_key_length(), "kOBEXHeaderIDKeyLength")
+  let key_name = need(
+    @IOBluetooth.k_obex_header_id_key_name(),
+    "kOBEXHeaderIDKeyName",
+  )
+  let key_count = need(
+    @IOBluetooth.k_obex_header_id_key_count(),
+    "kOBEXHeaderIDKeyCount",
+  )
+  let key_len = need(
+    @IOBluetooth.k_obex_header_id_key_length(),
+    "kOBEXHeaderIDKeyLength",
+  )
   assert_eq(
-    @Objc2Runtime.cfstring_to_string(need(@CoreFoundation.cf_dictionary_get(parsed, key_name), "name")),
+    @Objc2Runtime.cfstring_to_string(
+      need(@CoreFoundation.cf_dictionary_get(parsed, key_name), "name"),
+    ),
     "photo.jpg",
   )
   // 4-byte headers come back as host-order (little-endian) CFData.
   assert_eq(
     @CoreFoundation.cf_data_to_bytes(
-      @CoreFoundation.CFData::from_cftype(need(@CoreFoundation.cf_dictionary_get(parsed, key_count), "count")),
+      @CoreFoundation.CFData::from_cftype(
+        need(@CoreFoundation.cf_dictionary_get(parsed, key_count), "count"),
+      ),
     ),
     b"\x03\x00\x00\x00",
   )
   assert_eq(
     @CoreFoundation.cf_data_to_bytes(
-      @CoreFoundation.CFData::from_cftype(need(@CoreFoundation.cf_dictionary_get(parsed, key_len), "length")),
+      @CoreFoundation.CFData::from_cftype(
+        need(@CoreFoundation.cf_dictionary_get(parsed, key_len), "length"),
+      ),
     ),
     b"\x00\x04\x00\x00",
   )

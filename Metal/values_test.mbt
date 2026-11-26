@@ -43,8 +43,12 @@ test "OC-10: MTLClearColor, MTLViewport, MTLScissorRect structs" {
       ca.as_mtlrenderpassattachmentdescriptor().set_texture(Some(tex))
       let cmd = queue.command_buffer().unwrap()
       let enc = cmd.render_command_encoder_with_descriptor(rpd).unwrap()
-      enc.set_viewport_struct(@Metal.MTLViewport::new(0.0, 0.0, 64.0, 64.0, 0.0, 1.0))
-      enc.set_scissor_rect_struct(@Metal.MTLScissorRect::new(0UL, 0UL, 32UL, 32UL))
+      enc.set_viewport_struct(
+        @Metal.MTLViewport::new(0.0, 0.0, 64.0, 64.0, 0.0, 1.0),
+      )
+      enc.set_scissor_rect_struct(
+        @Metal.MTLScissorRect::new(0UL, 0UL, 32UL, 32UL),
+      )
       enc.as_mtlcommandencoder().end_encoding()
     }
   }

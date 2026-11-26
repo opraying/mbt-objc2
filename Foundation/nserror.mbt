@@ -6,7 +6,7 @@
 ///|
 /// `errorWithDomain:code:userInfo:` with an empty `userInfo`.
 pub fn[S : ToNSString] NSError::new(code : Int64, domain : S) -> NSError {
-  NSError::error_with_domain(domain, code=code)
+  NSError::error_with_domain(domain, code~)
 }
 
 ///|

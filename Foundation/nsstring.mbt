@@ -28,7 +28,9 @@ pub fn NSString::from_str(utf8 : Bytes) -> NSString? {
 ///|
 /// UTF-8 code units (`lengthOfBytesUsingEncoding:`). Not UTF-16 `length`.
 pub fn NSString::len(self : NSString) -> Int64 {
-  self.length_of_bytes_using_encoding(NSStringEncoding(NSUTF8StringEncoding)).reinterpret_as_int64()
+  self
+  .length_of_bytes_using_encoding(NSStringEncoding(NSUTF8StringEncoding))
+  .reinterpret_as_int64()
 }
 
 ///|
@@ -120,16 +122,16 @@ pub fn NSMutableString::to_str(self : NSMutableString) -> String {
 /// `NSMutableString` (no copy: the receiver sees the live mutable string,
 /// as in Objective-C). Implement it for your own string-like wrappers.
 pub(open) trait ToNSString {
-  to_nsstring(Self) -> NSString
+  fn to_nsstring(Self) -> NSString
 }
 
 ///|
-pub impl ToNSString for String with to_nsstring(self) {
+pub impl ToNSString for String with fn to_nsstring(self) {
   NSString::of(self)
 }
 
 ///|
-pub impl ToNSString for NSString with to_nsstring(self) {
+pub impl ToNSString for NSString with fn to_nsstring(self) {
   self
 }
 
@@ -137,7 +139,7 @@ pub impl ToNSString for NSString with to_nsstring(self) {
 pub extend NSString with ToNSString::{to_nsstring}
 
 ///|
-pub impl ToNSString for NSMutableString with to_nsstring(self) {
+pub impl ToNSString for NSMutableString with fn to_nsstring(self) {
   self.as_nsstring()
 }
 

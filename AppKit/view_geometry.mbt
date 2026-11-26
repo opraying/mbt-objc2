@@ -136,7 +136,7 @@ pub fn NSView::set_background_rgba(
 pub fn NSView::set_corner_radius(
   self : NSView,
   radius : Double,
-  masks_to_bounds? : Bool = true,
+  masks_to_bounds~ : Bool = true,
 ) -> Unit {
   match self.ensure_layer() {
     Some(layer) => {

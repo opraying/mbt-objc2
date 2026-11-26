@@ -79,12 +79,18 @@ test "single-call cg_rect_intersection and CGMutablePath triangle bounding box" 
 
 ///|
 test "CFRetained CGBitmapContext offscreen draw and CGImage snapshot" {
-  let srgb_name = need(@CoreGraphics.k_cg_color_space_srgb(), "kCGColorSpaceSRGB")
+  let srgb_name = need(
+    @CoreGraphics.k_cg_color_space_srgb(),
+    "kCGColorSpaceSRGB",
+  )
   assert_true(@CoreFoundation.cfstring_to_string(srgb_name).length() > 0)
 
   let ctx = need(@CoreGraphics.cg_bitmap_context_rgba8(32, 16), "bitmap ctx")
   let fill = need(@CoreGraphics.cg_color_srgb(0.2, 0.4, 0.8, 1.0), "srgb")
-  @CoreGraphics.cg_context_set_fill_color_with_color(Some(ctx.raw()), Some(fill.raw()))
+  @CoreGraphics.cg_context_set_fill_color_with_color(
+    Some(ctx.raw()),
+    Some(fill.raw()),
+  )
   @CoreGraphics.cg_context_fill_rect(
     Some(ctx.raw()),
     @CoreGraphics.CGRect::new(0.0, 0.0, 32.0, 16.0),
@@ -93,7 +99,6 @@ test "CFRetained CGBitmapContext offscreen draw and CGImage snapshot" {
   assert_eq(@CoreGraphics.cg_image_get_width(Some(img.raw())), 32UL)
   assert_eq(@CoreGraphics.cg_image_get_height(Some(img.raw())), 16UL)
 }
-
 
 ///|
 fn approx_eq(a : Double, b : Double, eps : Double) -> Bool {
@@ -111,12 +116,10 @@ test "CGAffineTransform identity, translation, rotation, and point/invert round-
 
   let moved = @CoreGraphics.cg_affine_transform_translate(ident, 15.0, -25.0)
   assert_false(@CoreGraphics.cg_affine_transform_is_identity(moved))
-  assert_eq(moved, { a: 1.0, b: 0.0, c: 0.0, d: 1.0, tx: 15.0, ty: -25.0 })
+  assert_eq(moved, { a: 1.0, b: 0.0, c: 0.0, d: 1.0, tx: 15.0, ty: -25.0, })
 
   let made = @CoreGraphics.cg_affine_transform_make_translation(15.0, -25.0)
-  assert_true(
-    @CoreGraphics.cg_affine_transform_equal_to_transform(moved, made),
-  )
+  assert_true(@CoreGraphics.cg_affine_transform_equal_to_transform(moved, made))
 
   let half_pi = 1.5707963267948966
   let rot = @CoreGraphics.cg_affine_transform_rotate(ident, half_pi)
@@ -163,7 +166,10 @@ test "CGContext save/restore GState, stroke line drawing, and image output" {
   assert_eq(full.size, @CoreGraphics.CGSize::new(64.0, 48.0))
 
   let stroke = need(@CoreGraphics.cg_color_srgb(0.9, 0.2, 0.1, 1.0), "stroke")
-  @CoreGraphics.cg_context_set_stroke_color_with_color(Some(ctx.raw()), Some(stroke.raw()))
+  @CoreGraphics.cg_context_set_stroke_color_with_color(
+    Some(ctx.raw()),
+    Some(stroke.raw()),
+  )
   @CoreGraphics.cg_context_set_line_width(Some(ctx.raw()), 2.5)
   @CoreGraphics.cg_context_begin_path(Some(ctx.raw()))
   assert_true(@CoreGraphics.cg_context_is_path_empty(Some(ctx.raw())))
@@ -267,7 +273,9 @@ test "CGPath arcs, curves, rounded rect, contains_point, and copy equality" {
     @CoreGraphics.cg_path_create_copy(Some(closed_curve)),
     "path copy",
   )
-  assert_true(@CoreGraphics.cg_path_equal_to_path(Some(closed_curve), Some(copy.raw())))
+  assert_true(
+    @CoreGraphics.cg_path_equal_to_path(Some(closed_curve), Some(copy.raw())),
+  )
 
   let rrect : @Objc2Runtime.CFRetained[@CoreGraphics.CGPath] = need(
     @CoreGraphics.cg_path_create_with_rounded_rect(
@@ -325,7 +333,10 @@ test "CGGradient linear gradient creation and bitmap rendering" {
     @CoreGraphics.CGPoint::new(32.0, 32.0),
     @Objc2Runtime.Bitflags::new(0L),
   )
-  let img = need(@CoreGraphics.cg_bitmap_to_image(ctx.raw()), "gradient snapshot")
+  let img = need(
+    @CoreGraphics.cg_bitmap_to_image(ctx.raw()),
+    "gradient snapshot",
+  )
   assert_eq(@CoreGraphics.cg_image_get_width(Some(img.raw())), 32UL)
   assert_eq(@CoreGraphics.cg_image_get_height(Some(img.raw())), 32UL)
 }
@@ -376,6 +387,7 @@ test "struct pointer args: CGPathAddRect transform vs NULL, CGRectDivide outs" {
   assert_eq(slice, @CoreGraphics.CGRect::new(0.0, 0.0, 30.0, 50.0))
   assert_eq(remainder, @CoreGraphics.CGRect::new(30.0, 0.0, 70.0, 50.0))
 }
+
 ///|
 test "struct array args: CGPathAddLines / CGPathAddRects take Arrays, count from length" {
   let p = need(@CoreGraphics.cg_path_mutable(), "lines")
@@ -413,11 +425,15 @@ test "checked CF downcasts: try_from_cftype compares CFGetTypeID" {
   assert_true(@CoreGraphics.CGColor::try_from_cftype(cf) is None)
   assert_true(@CoreGraphics.CGImage::try_from_cftype(cf) is None)
 }
+
 ///|
 test "scalar array args: CGColorCreate components, gradient component lists" {
   let space = need(@CoreGraphics.cg_color_space_device_rgb(), "rgb")
   let c = need(
-    @CoreGraphics.cg_color_create(Some(space.raw()), Some([0.25, 0.5, 0.75, 1.0])),
+    @CoreGraphics.cg_color_create(
+      Some(space.raw()),
+      Some([0.25, 0.5, 0.75, 1.0]),
+    ),
     "CGColorCreate",
   )
   assert_eq(@CoreGraphics.cg_color_get_number_of_components(Some(c.raw())), 4UL)
@@ -435,6 +451,7 @@ test "scalar array args: CGColorCreate components, gradient component lists" {
   )
   g.release()
 }
+
 ///|
 test "CoreGraphics defines its opaques (CGColor, CGContext) with their helpers" {
   let c : @CoreGraphics.CGColor = @CoreGraphics.null_cgcolor()
@@ -514,7 +531,10 @@ test "OC-08: cg_data_provider_from_bytes, cg_data_provider_sequential, cg_main_d
   // UAF-safe CFData-backed CGDataProvider.
   let payload = b"0123456789ABCDEF"
   let dp = need(@CoreGraphics.cg_data_provider_from_bytes(payload), "dp")
-  let copied = need(@CoreGraphics.cg_data_provider_copy_data(Some(dp.raw())), "copy_data")
+  let copied = need(
+    @CoreGraphics.cg_data_provider_copy_data(Some(dp.raw())),
+    "copy_data",
+  )
   assert_eq(@CoreFoundation.cf_data_to_bytes(copied.raw()), payload)
   dp.release()
 
@@ -588,8 +608,14 @@ test "OC-08: cg_data_provider_from_bytes, cg_data_provider_sequential, cg_main_d
 ///|
 test "CGDataProvider::with_bytes and CGImage::create_rgba8" {
   let payload = b"\x00\x11\x22\x33\x44\x55\x66\x77"
-  let dp = need(@CoreGraphics.CGDataProvider::with_bytes(payload), "dp with_bytes")
-  let copied = need(@CoreGraphics.cg_data_provider_copy_data(Some(dp.raw())), "dp copy")
+  let dp = need(
+    @CoreGraphics.CGDataProvider::with_bytes(payload),
+    "dp with_bytes",
+  )
+  let copied = need(
+    @CoreGraphics.cg_data_provider_copy_data(Some(dp.raw())),
+    "dp copy",
+  )
   assert_eq(@CoreFoundation.cf_data_to_bytes(copied.raw()), payload)
   dp.release()
 
@@ -623,7 +649,9 @@ test "CGDataProvider::with_bytes and CGImage::create_rgba8" {
   // Invalid dimensions / stride / truncated buffer safely return None.
   assert_true(@CoreGraphics.CGImage::create_rgba8(0, 2, rgba) is None)
   assert_true(@CoreGraphics.CGImage::create_rgba8(2, 2, b"\x00\x01") is None)
-  assert_true(@CoreGraphics.CGImage::create_rgba8(2, 2, rgba, bytes_per_row=4) is None)
+  assert_true(
+    @CoreGraphics.CGImage::create_rgba8(2, 2, rgba, bytes_per_row=4) is None,
+  )
 }
 
 ///|
@@ -654,7 +682,9 @@ test "CGImage::to_rgba_bytes straight, premultiplied, and sized extraction" {
 
   // Resized extraction
   let scaled = need(
-    img_straight.raw().to_rgba_bytes_sized(4, 2, premultiplied=false, srgb=false),
+    img_straight
+    .raw()
+    .to_rgba_bytes_sized(4, 2, premultiplied=false, srgb=false),
     "to_rgba_bytes_sized",
   )
   assert_eq(scaled.length(), 4 * 2 * 4)
@@ -687,11 +717,20 @@ test "CGImage::create_rgba8_zero_copy and CGBitmapContext upload_rgba8/read_rgba
   img.release()
 
   // Invalid dimensions / offset / truncated buffer return None
-  assert_true(@CoreGraphics.CGImage::create_rgba8_zero_copy(0, 2, padded) is None)
-  assert_true(@CoreGraphics.CGImage::create_rgba8_zero_copy(2, 2, padded, offset=-1) is None)
-  assert_true(@CoreGraphics.CGImage::create_rgba8_zero_copy(2, 2, padded, offset=4) is None)
   assert_true(
-    @CoreGraphics.CGImage::create_rgba8_zero_copy(2, 2, padded, bytes_per_row=4) is None,
+    @CoreGraphics.CGImage::create_rgba8_zero_copy(0, 2, padded) is None,
+  )
+  assert_true(
+    @CoreGraphics.CGImage::create_rgba8_zero_copy(2, 2, padded, offset=-1)
+    is None,
+  )
+  assert_true(
+    @CoreGraphics.CGImage::create_rgba8_zero_copy(2, 2, padded, offset=4)
+    is None,
+  )
+  assert_true(
+    @CoreGraphics.CGImage::create_rgba8_zero_copy(2, 2, padded, bytes_per_row=4)
+    is None,
   )
 
   // sRGB bitmap context upload_rgba8 (full + sub-rect) & read_rgba8
@@ -756,23 +795,18 @@ test "CGDrawBatch replays 2D draw commands and rasterizes pixels accurately" {
   batch.restore()
 
   batch.stroke_rect(2.0, 2.0, 4.0, 4.0, 1.0, 1.0, 1.0, 1.0, 1.0)
-  batch.stroke_rounded_rect(18.0, 2.0, 10.0, 10.0, 3.0, 3.0, 1.0, 1.0, 1.0, 0.0, 1.0)
+  batch.stroke_rounded_rect(
+    18.0, 2.0, 10.0, 10.0, 3.0, 3.0, 1.0, 1.0, 1.0, 0.0, 1.0,
+  )
   batch.draw_line(0.0, 18.0, 32.0, 18.0, 1.0, 1.0, 1.0, 1.0, 1.0)
   batch.fill_circle(24.0, 24.0, 4.0, 0.0, 1.0, 0.0, 1.0)
   batch.stroke_circle(24.0, 24.0, 5.0, 1.0, 1.0, 1.0, 1.0, 1.0)
 
   // Horizontal linear gradient in [0..16, 0..4]: black -> white
-  batch.fill_linear_gradient(
-    0.0,
-    0.0,
-    16.0,
-    4.0,
-    0.0,
-    0.0,
-    16.0,
-    0.0,
-    [(0.0, 0.0, 0.0, 0.0, 1.0), (1.0, 1.0, 1.0, 1.0, 1.0)],
-  )
+  batch.fill_linear_gradient(0.0, 0.0, 16.0, 4.0, 0.0, 0.0, 16.0, 0.0, [
+    (0.0, 0.0, 0.0, 0.0, 1.0),
+    (1.0, 1.0, 1.0, 1.0, 1.0),
+  ])
 
   // Inline blit 2x2 pure green RGBA8 at (18, 18, 2, 2)
   let green_2x2 = b"\x00\xFF\x00\xFF\x00\xFF\x00\xFF\x00\xFF\x00\xFF\x00\xFF\x00\xFF"
@@ -785,7 +819,7 @@ test "CGDrawBatch replays 2D draw commands and rasterizes pixels accurately" {
 
   // Note: CGBitmapContext origin (0,0) is bottom-left, so pixel row `y_img` = h - 1 - y_cg.
   let (_, _, px) = need(ctx.raw().read_rgba8(), "batch read_rgba8")
-  let px_at = fn(x : Int, y_cg : Int) -> (Int, Int, Int, Int) {
+  let px_at = fn(x : Int32, y_cg : Int32) -> (Int32, Int32, Int32, Int32) {
     let row = h - 1 - y_cg
     let i = (row * w + x) * 4
     (px[i].to_int(), px[i + 1].to_int(), px[i + 2].to_int(), px[i + 3].to_int())
@@ -871,18 +905,22 @@ test "CGContext::with_gstate restores CTM on return and error; CG::make builders
   let rect = @CoreGraphics.CGRect::make(width=sz.width, height=sz.height)
   assert_eq(pt.x, 2.0)
   assert_eq(rect.origin, @CoreGraphics.CGPoint::zero())
-  let ctm_inner = ctx.raw().with_gstate(fn() {
-    @CoreGraphics.cg_context_translate_ctm(Some(ctx.raw()), 14.0, 9.0)
-    @CoreGraphics.cg_context_get_ctm(Some(ctx.raw())).tx
-  })
+  let ctm_inner = ctx
+    .raw()
+    .with_gstate(fn() {
+      @CoreGraphics.cg_context_translate_ctm(Some(ctx.raw()), 14.0, 9.0)
+      @CoreGraphics.cg_context_get_ctm(Some(ctx.raw())).tx
+    })
   assert_eq(ctm_inner, 14.0)
   assert_eq(@CoreGraphics.cg_context_get_ctm(Some(ctx.raw())).tx, 0.0)
-  let err : Result[Unit, GStateBoom] = try
-    Ok(ctx.raw().with_gstate(fn() -> Unit raise GStateBoom {
+  let err : Result[Unit, GStateBoom] = Ok(
+    ctx
+    .raw()
+    .with_gstate(fn() -> Unit raise GStateBoom {
       @CoreGraphics.cg_context_translate_ctm(Some(ctx.raw()), 25.0, 30.0)
       raise GStateBoom
-    }))
-  catch {
+    }),
+  ) catch {
     e => Err(e)
   }
   assert_true(err is Err(GStateBoom))

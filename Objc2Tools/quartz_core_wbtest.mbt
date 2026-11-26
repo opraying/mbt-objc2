@@ -10,8 +10,7 @@ fn quartz_cfg() -> TranslationConfig {
 
 ///|
 fn quartz_out() -> Emitted {
-  emit_with_config(quartz_ir(), "quartz-core.generated.c", quartz_cfg())
-    .unwrap()
+  emit_with_config(quartz_ir(), "quartz-core.generated.c", quartz_cfg()).unwrap()
 }
 
 ///|
@@ -19,7 +18,10 @@ test "QuartzCore sdk-stubs parse CAMetalLayer" {
   let ir = quartz_ir()
   inspect(ir.class("NSObject").unwrap().methods.length(), content="0")
   inspect(ir.class("CALayer").unwrap().super_name.unwrap(), content="NSObject")
-  inspect(ir.class("CAMetalLayer").unwrap().super_name.unwrap(), content="CALayer")
+  inspect(
+    ir.class("CAMetalLayer").unwrap().super_name.unwrap(),
+    content="CALayer",
+  )
   inspect(ir.class("CAMetalLayer").unwrap().methods.length(), content="4")
 }
 
@@ -50,8 +52,14 @@ test "QuartzCore skiplist default emits stub selectors" {
   inspect(out.c.contains("objc2_CAMetalLayer_new"), content="false")
   inspect(out.mbt.contains("msg_send_id("), content="true")
   inspect(out.mbt.contains("@Objc2Runtime.New"), content="true")
-  inspect(out.c.contains("objc2_CAMetalLayer_drawableSize_width"), content="false")
-  inspect(out.c.contains("objc2_CAMetalLayer_setDrawableSize_"), content="false")
+  inspect(
+    out.c.contains("objc2_CAMetalLayer_drawableSize_width"),
+    content="false",
+  )
+  inspect(
+    out.c.contains("objc2_CAMetalLayer_setDrawableSize_"),
+    content="false",
+  )
   inspect(out.mbt.contains("fn CAMetalLayer::new"), content="true")
   inspect(out.mbt.contains("pub struct CAMetalLayer"), content="true")
   inspect(out.mbt.contains("msg_send_d2_tuple"), content="true")
@@ -74,8 +82,7 @@ test "QuartzCore generated C/.mbt/native-stub goldens" {
   match sdk_root() {
     None => inspect(true, content="true")
     Some(_) => {
-      let golden_mbt = read_utf8_file("QuartzCore/quartz-core.generated.mbt")
-        .unwrap()
+      let golden_mbt = read_utf8_file("QuartzCore/quartz-core.generated.mbt").unwrap()
       inspect(golden_mbt.contains("pub struct CAMetalLayer"), content="true")
       inspect(golden_mbt.contains("fn CAMetalLayer::new"), content="true")
       inspect(golden_mbt.contains("pub struct NSString"), content="false")

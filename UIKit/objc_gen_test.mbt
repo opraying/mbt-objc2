@@ -2,7 +2,7 @@
 /// @objc_class GenUIView : @UIKit.UIView
 struct GenUIView {
   can_focus : Bool
-  mut draw_calls : Int
+  mut draw_calls : Int32
 }
 
 ///|
@@ -50,24 +50,21 @@ test "gen-objc v2: UIKit UIView/UIViewController/UIResponder owner chains and pr
   }
   assert_true(view_cls is Some(_))
   assert_true(vc_cls is Some(_))
-  let v_state : GenUIView = { can_focus: true, draw_calls: 0 }
+  let v_state : GenUIView = { can_focus: true, draw_calls: 0, }
   let v = v_state.instantiate()
   assert_true(v.as_uiresponder().can_become_first_responder())
   v.draw_rect(@CoreFoundation.CGRect::make(width=10.0, height=10.0))
   assert_eq(v_state.draw_calls, 1)
-  let updated : GenUIView = { can_focus: false, draw_calls: 10 }
+  let updated : GenUIView = { can_focus: false, draw_calls: 10, }
   GenUIView::set_state(v.as_object(), updated)
   assert_eq(
     GenUIView::with_state(v.as_object(), fn(s) { s.draw_calls }),
     Some(10),
   )
 
-  let vc_state : GenUIVC = { loaded: false, rows: 7L }
+  let vc_state : GenUIVC = { loaded: false, rows: 7L, }
   let vc = vc_state.instantiate()
   vc.load_view_if_needed()
   assert_true(vc_state.loaded)
-  assert_eq(
-    GenUIVC::with_state(vc.as_object(), fn(s) { s.rows }),
-    Some(7L),
-  )
+  assert_eq(GenUIVC::with_state(vc.as_object(), fn(s) { s.rows }), Some(7L))
 }

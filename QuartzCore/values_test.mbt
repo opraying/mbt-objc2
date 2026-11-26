@@ -12,7 +12,10 @@ test "OC-10: CAFrameRateRange value struct" {
   assert_true(r.to_string().contains("CAFrameRateRange"))
   let anim = @QuartzCore.CAAnimation::new()
   anim.set_preferred_frame_rate_range(r.to_tuple())
-  assert_eq(@QuartzCore.CAFrameRateRange::from_tuple(anim.preferred_frame_rate_range()), r)
+  assert_eq(
+    @QuartzCore.CAFrameRateRange::from_tuple(anim.preferred_frame_rate_range()),
+    r,
+  )
   let _ : (@QuartzCore.CADisplayLink, @QuartzCore.CAFrameRateRange) -> Unit = fn(
     dl,
     range,

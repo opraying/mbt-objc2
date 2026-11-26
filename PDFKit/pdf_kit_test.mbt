@@ -25,7 +25,10 @@ test "PDFDocument page insertion, bounds, and NSData round-trip" {
   let doc = @PDFKit.PDFDocument::new()
   let page0 = @PDFKit.PDFPage::new()
   let page1 = @PDFKit.PDFPage::new()
-  page1.set_bounds(@CoreFoundation.CGRect::new(0.0, 0.0, 400.0, 300.0), for_box=0L)
+  page1.set_bounds(
+    @CoreFoundation.CGRect::new(0.0, 0.0, 400.0, 300.0),
+    for_box=0L,
+  )
   page1.set_rotation(90L)
 
   doc.insert_page(page0, at_index=0UL)
@@ -38,7 +41,10 @@ test "PDFDocument page insertion, bounds, and NSData round-trip" {
   assert_true(size0.width > 0.0)
   assert_true(size0.height > 0.0)
 
-  assert_eq(page1.bounds_for_box(0L), @CoreFoundation.CGRect::new(0.0, 0.0, 400.0, 300.0))
+  assert_eq(
+    page1.bounds_for_box(0L),
+    @CoreFoundation.CGRect::new(0.0, 0.0, 400.0, 300.0),
+  )
   assert_eq(page1.rotation(), 90L)
 
   let sel_alloc = @PDFKit.PDFSelection::alloc()
@@ -63,12 +69,16 @@ test "PDFDocument page insertion, bounds, and NSData round-trip" {
   let rpage0 = need(reloaded.page_at_index(0UL), "reloaded page 0")
   let rpage1 = need(reloaded.page_at_index(1UL), "reloaded page 1")
   assert_eq(rpage0.bounds_for_box(0L).size, size0)
-  assert_eq(rpage1.bounds_for_box(0L).size, @CoreFoundation.CGSize::new(400.0, 300.0))
+  assert_eq(
+    rpage1.bounds_for_box(0L).size,
+    @CoreFoundation.CGSize::new(400.0, 300.0),
+  )
   assert_eq(rpage1.rotation(), 90L)
 
   let reloaded2 = need(@PDFKit.PDFDocument::from_data(data), "from_data")
   assert_eq(reloaded2.page_count(), 2UL)
 }
+
 ///|
 /// One page, Helvetica 24pt "Hello PDFKit objc2" at (72, 700).
 fn hello_pdf() -> @PDFKit.PDFDocument {
@@ -107,11 +117,16 @@ fn hello_pdf() -> @PDFKit.PDFDocument {
     #|%%EOF
   let bytes = @Foundation.NSString::of(text).to_bytes()
   let data = @Foundation.NSData::from_bytes(bytes)
-  need(@PDFKit.PDFDocument::from_data(data), "PDFDocument from hand-written PDF")
+  need(
+    @PDFKit.PDFDocument::from_data(data),
+    "PDFDocument from hand-written PDF",
+  )
 }
 
 ///|
-fn case_insensitive() -> @Objc2Runtime.Bitflags[@Foundation.NSStringCompareOptions] {
+fn case_insensitive() -> @Objc2Runtime.Bitflags[
+  @Foundation.NSStringCompareOptions,
+] {
   @Foundation.NSStringCompareOptions::case_insensitive_search()
 }
 
@@ -137,7 +152,10 @@ test "PDFDocument text extraction, search, and selections" {
   assert_true(text.contains("Hello PDFKit objc2"))
 
   let page = need(doc.page_at_index(0UL), "page 0")
-  assert_eq(page.bounds_for_box(0L).size, @CoreFoundation.CGSize::new(612.0, 792.0))
+  assert_eq(
+    page.bounds_for_box(0L).size,
+    @CoreFoundation.CGSize::new(612.0, 792.0),
+  )
   assert_eq(page.number_of_characters(), 18UL)
   assert_eq(need(page.string(), "page.string"), "Hello PDFKit objc2")
   assert_true(need(page.document(), "page.document").page_count() == 1UL)
@@ -145,17 +163,31 @@ test "PDFDocument text extraction, search, and selections" {
   // NSCaseInsensitiveSearch = 1
   let hits = doc.find_string(ns("pdfkit"), with_options=case_insensitive())
   assert_eq(hits.len(), 1)
-  let hit = @PDFKit.PDFSelection::from_object(need(hits.get(0), "hit").as_object())
+  let hit = @PDFKit.PDFSelection::from_object(
+    need(hits.get(0), "hit").as_object(),
+  )
   assert_eq(need(hit.text(), "hit.string"), "PDFKit")
-  assert_eq(hit.range_at_index(0UL, on_page=page), @Foundation.NSRange::new(6UL, 6UL))
+  assert_eq(
+    hit.range_at_index(0UL, on_page=page),
+    @Foundation.NSRange::new(6UL, 6UL),
+  )
   let hit_bounds = hit.bounds_for_page(page)
   assert_true(hit_bounds.size.width > 0.0 && hit_bounds.size.height > 0.0)
   assert_true(hit_bounds.origin.y > 650.0 && hit_bounds.origin.y < 760.0)
-  assert_eq(doc.find_string(ns("absent"), with_options=case_insensitive()).len(), 0)
+  assert_eq(
+    doc.find_string(ns("absent"), with_options=case_insensitive()).len(),
+    0,
+  )
 
-  let range = need(page.selection_for_range(@Foundation.NSRange::new(13UL, 5UL)), "selectionForRange")
+  let range = need(
+    page.selection_for_range(@Foundation.NSRange::new(13UL, 5UL)),
+    "selectionForRange",
+  )
   assert_eq(need(range.text(), "range.string"), "objc2")
-  let all = need(doc.selection_for_entire_document(), "selectionForEntireDocument")
+  let all = need(
+    doc.selection_for_entire_document(),
+    "selectionForEntireDocument",
+  )
   assert_true(need(all.text(), "all.string").contains("Hello"))
   let next = need(
     doc.find_string_from_selection(ns("objc2"), with_options=case_insensitive()),
@@ -167,8 +199,14 @@ test "PDFDocument text extraction, search, and selections" {
 ///|
 test "PDFDocument attributes round-trip; serializer stamps Producer" {
   let doc = hello_pdf()
-  let title_key = need(@PDFKit.pdf_document_title_attribute(), "PDFDocumentTitleAttribute")
-  let author_key = need(@PDFKit.pdf_document_author_attribute(), "PDFDocumentAuthorAttribute")
+  let title_key = need(
+    @PDFKit.pdf_document_title_attribute(),
+    "PDFDocumentTitleAttribute",
+  )
+  let author_key = need(
+    @PDFKit.pdf_document_author_attribute(),
+    "PDFDocumentAuthorAttribute",
+  )
   let producer_key = need(
     @PDFKit.pdf_document_producer_attribute(),
     "PDFDocumentProducerAttribute",
@@ -202,7 +240,10 @@ test "PDFDocument attributes round-trip; serializer stamps Producer" {
 test "PDFAnnotation text note survives save and reload" {
   let doc = hello_pdf()
   let page = need(doc.page_at_index(0UL), "page 0")
-  let subtype = need(@PDFKit.pdf_annotation_subtype_text(), "PDFAnnotationSubtypeText")
+  let subtype = need(
+    @PDFKit.pdf_annotation_subtype_text(),
+    "PDFAnnotationSubtypeText",
+  )
   // The subtype constant carries the PDF name slash; -type does not.
   assert_eq(subtype, "/Text")
   let annot = @PDFKit.PDFAnnotation::alloc().init_with_bounds_for_type(
@@ -210,20 +251,30 @@ test "PDFAnnotation text note survives save and reload" {
     subtype,
   )
   annot.set_contents(Some(ns("Check the Bernoulli numbers")))
-  let contents_key = need(@PDFKit.pdf_annotation_key_contents(), "PDFAnnotationKeyContents")
+  let contents_key = need(
+    @PDFKit.pdf_annotation_key_contents(),
+    "PDFAnnotationKeyContents",
+  )
   assert_eq(
     @Foundation.NSString::from_object(
       need(annot.value_for_annotation_key(ns(contents_key)), "/Contents").as_object(),
     ).to_string(),
     "Check the Bernoulli numbers",
   )
-  assert_eq(annot.bounds(), @CoreFoundation.CGRect::new(100.0, 500.0, 24.0, 24.0))
+  assert_eq(
+    annot.bounds(),
+    @CoreFoundation.CGRect::new(100.0, 500.0, 24.0, 24.0),
+  )
   page.add_annotation(annot)
   let has_annot = fn() {
-    page.annotations()
-    .as_nsarray().to_objects()
+    page
+    .annotations()
+    .as_nsarray()
+    .to_objects()
     .iter()
-    .any(fn(o) { o.is_equal(@Foundation.NSObject::from_object(annot.as_object())) })
+    .any(fn(o) {
+      o.is_equal(@Foundation.NSObject::from_object(annot.as_object()))
+    })
   }
   assert_true(has_annot())
   assert_true(need(annot.page(), "annot.page").as_object() == page.as_object())
@@ -232,7 +283,8 @@ test "PDFAnnotation text note survives save and reload" {
   let annots = back_page.annotations()
   // The serializer may add a companion Popup annotation; pick the Text one.
   let texts = annots
-    .as_nsarray().to_objects()
+    .as_nsarray()
+    .to_objects()
     .map(fn(o) { @PDFKit.PDFAnnotation::from_object(o.as_object()) })
     .filter(fn(a) { a.type_() == Some("Text") })
   assert_eq(texts.length(), 1)
@@ -295,10 +347,12 @@ test "PDFBorder style, width, dash pattern" {
   border.set_style(1L)
   border.set_line_width(2.5)
   border.set_dash_pattern(
-    Some(@Foundation.NSArray::of([
-      @Foundation.NSNumber::new_f64(3.0),
-      @Foundation.NSNumber::new_f64(1.0),
-    ])),
+    Some(
+      @Foundation.NSArray::of([
+        @Foundation.NSNumber::new_f64(3.0),
+        @Foundation.NSNumber::new_f64(1.0),
+      ]),
+    ),
   )
   assert_eq(border.style(), 1L)
   assert_eq(border.line_width(), 2.5)

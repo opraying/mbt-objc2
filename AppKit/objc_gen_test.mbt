@@ -3,7 +3,7 @@
 struct GenTestDelegate {
   rows : Int64
   should_close : Bool
-  mut closed_count : Int
+  mut closed_count : Int32
 }
 
 ///|
@@ -35,7 +35,7 @@ fn GenTestDelegate::number_of_rows_in_table_view(
 struct GenCustomView {
   flipped : Bool
   accepts : Bool
-  mut draw_count : Int
+  mut draw_count : Int32
 }
 
 ///|
@@ -58,11 +58,22 @@ fn GenCustomView::draw_rect(
 
 ///|
 test "gen-objc: @objc_delegate dispatches protocols with isolated per-instance state" {
-  let d1_state : GenTestDelegate = { rows: 12L, should_close: false, closed_count: 0 }
-  let d2_state : GenTestDelegate = { rows: 99L, should_close: true, closed_count: 0 }
+  let d1_state : GenTestDelegate = {
+    rows: 12L,
+    should_close: false,
+    closed_count: 0,
+  }
+  let d2_state : GenTestDelegate = {
+    rows: 99L,
+    should_close: true,
+    closed_count: 0,
+  }
   let d1 = d1_state.into_objc()
   let d2 = d2_state.into_objc()
-  let cls = @Objc2Runtime.msg_send_class(d1, @Objc2Runtime.sel_register(b"class"))
+  let cls = @Objc2Runtime.msg_send_class(
+    d1,
+    @Objc2Runtime.sel_register(b"class"),
+  )
   if @Objc2Runtime.protocol_get(b"NSWindowDelegate") is Some(p) {
     assert_true(@Objc2Runtime.class_conforms_to_protocol(cls, p))
   }
@@ -101,8 +112,8 @@ test "gen-objc: @objc_delegate dispatches protocols with isolated per-instance s
 
 ///|
 test "gen-objc: @objc_class subclasses NSView with ancestor hooks and per-instance state" {
-  let s1 : GenCustomView = { flipped: true, accepts: false, draw_count: 0 }
-  let s2 : GenCustomView = { flipped: false, accepts: true, draw_count: 0 }
+  let s1 : GenCustomView = { flipped: true, accepts: false, draw_count: 0, }
+  let s2 : GenCustomView = { flipped: false, accepts: true, draw_count: 0, }
   let v1 = s1.instantiate()
   let v2 = s2.instantiate()
   assert_true(GenCustomView::from_objc(v1.as_object()) is Some(_))
@@ -128,7 +139,11 @@ test "gen-objc: @objc_class subclasses NSView with ancestor hooks and per-instan
     GenCustomView::with_state(v1.as_object(), fn(s) { s.draw_count }),
     Some(1),
   )
-  let replacement : GenCustomView = { flipped: false, accepts: true, draw_count: 50 }
+  let replacement : GenCustomView = {
+    flipped: false,
+    accepts: true,
+    draw_count: 50,
+  }
   GenCustomView::set_state(v1.as_object(), replacement)
   assert_false(v1.is_flipped())
   v1.draw_rect(@CoreFoundation.CGRect::make(width=5.0, height=5.0))
@@ -136,7 +151,11 @@ test "gen-objc: @objc_class subclasses NSView with ancestor hooks and per-instan
     GenCustomView::with_state(v1.as_object(), fn(s) { s.draw_count }),
     Some(51),
   )
-  GenTestDelegate::set_state(d1_state_check_unused(), { rows: 0L, should_close: false, closed_count: 0 })
+  GenTestDelegate::set_state(d1_state_check_unused(), {
+    rows: 0L,
+    should_close: false,
+    closed_count: 0,
+  })
 }
 
 ///|

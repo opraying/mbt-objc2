@@ -25,7 +25,7 @@ extern "C" fn objc2_fsevents_watcher_create_ffi(
   paths : @Objc2Runtime.Object,
   since : UInt64,
   latency : Double,
-  flags : UInt,
+  flags : UInt32,
   queue : @Objc2Runtime.Object,
   block : @Objc2Runtime.Block,
 ) -> @Objc2Runtime.NullableObject = "objc2_fsevents_watcher_create"
@@ -42,7 +42,9 @@ extern "C" fn objc2_fsevents_paths_add_ffi(
 
 ///|
 #borrow(w)
-extern "C" fn objc2_fsevents_watcher_start_ffi(w : @Objc2Runtime.Object) -> Int = "objc2_fsevents_watcher_start"
+extern "C" fn objc2_fsevents_watcher_start_ffi(
+  w : @Objc2Runtime.Object,
+) -> Int32 = "objc2_fsevents_watcher_start"
 
 ///|
 #borrow(w)
@@ -76,37 +78,39 @@ extern "C" fn objc2_fsevents_watcher_latest_event_id_ffi(
 #borrow(w)
 extern "C" fn objc2_fsevents_watcher_is_valid_ffi(
   w : @Objc2Runtime.Object,
-) -> Int = "objc2_fsevents_watcher_is_valid"
+) -> Int32 = "objc2_fsevents_watcher_is_valid"
 
 ///|
 #borrow(w)
 extern "C" fn objc2_fsevents_watcher_is_started_ffi(
   w : @Objc2Runtime.Object,
-) -> Int = "objc2_fsevents_watcher_is_started"
+) -> Int32 = "objc2_fsevents_watcher_is_started"
 
 ///|
 #borrow(batch)
-extern "C" fn objc2_fsevents_batch_count_ffi(batch : @Objc2Runtime.Object) -> Int = "objc2_fsevents_batch_count"
+extern "C" fn objc2_fsevents_batch_count_ffi(
+  batch : @Objc2Runtime.Object,
+) -> Int32 = "objc2_fsevents_batch_count"
 
 ///|
 #borrow(batch)
 extern "C" fn objc2_fsevents_batch_path_ffi(
   batch : @Objc2Runtime.Object,
-  i : Int,
+  i : Int32,
 ) -> String = "objc2_fsevents_batch_path"
 
 ///|
 #borrow(batch)
 extern "C" fn objc2_fsevents_batch_flags_ffi(
   batch : @Objc2Runtime.Object,
-  i : Int,
-) -> UInt = "objc2_fsevents_batch_flags"
+  i : Int32,
+) -> UInt32 = "objc2_fsevents_batch_flags"
 
 ///|
 #borrow(batch)
 extern "C" fn objc2_fsevents_batch_id_ffi(
   batch : @Objc2Runtime.Object,
-  i : Int,
+  i : Int32,
 ) -> UInt64 = "objc2_fsevents_batch_id"
 
 ///|
@@ -119,26 +123,26 @@ pub const FS_EVENT_STREAM_EVENT_ID_SINCE_NOW : UInt64 = 0xFFFFFFFFFFFFFFFFUL
 #derive(Eq)
 pub struct FSEvent {
   path : String
-  flags : UInt
+  flags : UInt32
   id : UInt64
 }
 
 ///|
-pub extend FSEvent with Eq::{ equal, not_equal }
+pub extend FSEvent with Eq::{equal, not_equal}
 
 ///|
-pub impl Show for FSEvent with output(self, logger) {
+pub impl Show for FSEvent with fn output(self, logger) {
   logger.write_string(
     "FSEvent { path: \{self.path.escape()}, flags: \{self.flags}, id: \{self.id} }",
   )
 }
 
 ///|
-pub extend FSEvent with Show::{ output, to_string }
+pub extend FSEvent with Show::{output, to_string}
 
 ///|
 /// `true` when every bit of `flag` is set in `self.flags`.
-pub fn FSEvent::has(self : FSEvent, flag : UInt) -> Bool {
+pub fn FSEvent::has(self : FSEvent, flag : UInt32) -> Bool {
   (self.flags & flag) == flag
 }
 
@@ -172,10 +176,10 @@ fn fsevents_decode_batch(batch : @Objc2Runtime.Object) -> Array[FSEvent] {
 pub fn FSEventWatcher::new(
   paths : Array[String],
   latency : Double,
-  flags : UInt,
+  flags : UInt32,
   queue : @Dispatch.DispatchQueue,
   handler : (Array[FSEvent]) -> Unit,
-  since? : UInt64 = FS_EVENT_STREAM_EVENT_ID_SINCE_NOW,
+  since~ : UInt64 = FS_EVENT_STREAM_EVENT_ID_SINCE_NOW,
 ) -> FSEventWatcher? {
   if paths.is_empty() {
     return None

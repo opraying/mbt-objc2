@@ -23,14 +23,26 @@ test "SLRequest class" {
 
 ///|
 test "service type constants match SLServiceTypes.h" {
-  assert_eq(need(@Social.sl_service_type_twitter(), "twitter"), "com.apple.social.twitter")
-  assert_eq(need(@Social.sl_service_type_facebook(), "facebook"), "com.apple.social.facebook")
-  assert_eq(need(@Social.sl_service_type_sina_weibo(), "weibo"), "com.apple.social.sinaweibo")
+  assert_eq(
+    need(@Social.sl_service_type_twitter(), "twitter"),
+    "com.apple.social.twitter",
+  )
+  assert_eq(
+    need(@Social.sl_service_type_facebook(), "facebook"),
+    "com.apple.social.facebook",
+  )
+  assert_eq(
+    need(@Social.sl_service_type_sina_weibo(), "weibo"),
+    "com.apple.social.sinaweibo",
+  )
   assert_eq(
     need(@Social.sl_service_type_tencent_weibo(), "tencent"),
     "com.apple.social.tencentweibo",
   )
-  assert_eq(need(@Social.sl_service_type_linked_in(), "linkedin"), "com.apple.social.linkedin")
+  assert_eq(
+    need(@Social.sl_service_type_linked_in(), "linkedin"),
+    "com.apple.social.linkedin",
+  )
   assert_eq(@Social.SLRequestMethodGET, 0L)
   assert_eq(@Social.SLRequestMethodPUT, 3L)
   assert_eq(@Social.SLComposeViewControllerResultDone, 1L)
@@ -38,14 +50,19 @@ test "service type constants match SLServiceTypes.h" {
 
 ///|
 test "SLRequest factory keeps method / URL / parameters when a service exists" {
-  let url = need(@Foundation.NSURL::parse("https://api.example.com/1.1/statuses"), "url")
+  let url = need(
+    @Foundation.NSURL::parse("https://api.example.com/1.1/statuses"),
+    "url",
+  )
   let key = @Foundation.NSString::of("status")
-  let params = @Foundation.NSDictionary::of_pairs([(key, @Foundation.NSString::of("hello"))])
+  let params = @Foundation.NSDictionary::of_pairs([
+    (key, @Foundation.NSString::of("hello")),
+  ])
   match
     @Social.SLRequest::request_for_service_type(
       need(@Social.sl_service_type_twitter(), "twitter"),
       request_method=@Social.SLRequestMethodPOST,
-      url=url,
+      url~,
       parameters=params,
     ) {
     // Retired service: no request object.

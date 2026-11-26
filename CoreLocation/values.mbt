@@ -20,7 +20,7 @@ pub extend CLLocationCoordinate2D with Default::{default}
 pub extend CLLocationCoordinate2D with @debug.Debug::{to_repr}
 
 ///|
-pub impl Show for CLLocationCoordinate2D with output(self, logger) {
+pub impl Show for CLLocationCoordinate2D with fn output(self, logger) {
   logger.write_string("CLLocationCoordinate2D { ")
   logger.write_string("latitude: ")
   logger.write_string(self.latitude.to_string())
@@ -33,8 +33,11 @@ pub impl Show for CLLocationCoordinate2D with output(self, logger) {
 pub extend CLLocationCoordinate2D with Show::{output, to_string}
 
 ///|
-pub fn CLLocationCoordinate2D::new(latitude : Double, longitude : Double) -> CLLocationCoordinate2D {
-  { latitude, longitude }
+pub fn CLLocationCoordinate2D::new(
+  latitude : Double,
+  longitude : Double,
+) -> CLLocationCoordinate2D {
+  { latitude, longitude, }
 }
 
 ///|

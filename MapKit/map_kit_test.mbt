@@ -95,9 +95,13 @@ test "MKMapRect union, intersection, inset, offset, containment" {
   assert_false(@MapKit.mk_map_rect_contains_point(unit, (15.0, 5.0)))
   assert_true(@MapKit.mk_map_rect_contains_rect(unit, (2.0, 2.0, 3.0, 3.0)))
   assert_true(@MapKit.mk_map_rect_intersects_rect(unit, (9.0, 9.0, 3.0, 3.0)))
-  assert_false(@MapKit.mk_map_rect_intersects_rect(unit, (11.0, 11.0, 3.0, 3.0)))
+  assert_false(
+    @MapKit.mk_map_rect_intersects_rect(unit, (11.0, 11.0, 3.0, 3.0)),
+  )
   assert_false(@MapKit.mk_map_rect_spans180th_meridian(unit))
-  assert_true(@MapKit.mk_map_rect_spans180th_meridian((world - 5.0, 0.0, 10.0, 10.0)))
+  assert_true(
+    @MapKit.mk_map_rect_spans180th_meridian((world - 5.0, 0.0, 10.0, 10.0)),
+  )
 }
 
 ///|
@@ -111,9 +115,9 @@ test "MKCoordinateRegion from distance and from map rect" {
   assert_true(near(dlat, 1.0, 0.02))
   assert_true(near(dlon, 1.0, 0.02))
   // The whole-world rect maps to a region centred on (0, 0) spanning 360 deg.
-  let (wlat, wlon, _, wdlon) = @MapKit.mk_coordinate_region_for_map_rect((
-    0.0, 0.0, world, world,
-  ))
+  let (wlat, wlon, _, wdlon) = @MapKit.mk_coordinate_region_for_map_rect(
+    (0.0, 0.0, world, world),
+  )
   assert_true(near(wlat, 0.0, 1.0e-6))
   assert_true(near(wlon, 0.0, 1.0e-6))
   assert_true(near(wdlon, 360.0, 1.0e-6))
@@ -138,9 +142,7 @@ test "MKCircle center, radius and bounding map rect" {
 ///|
 test "MKDistanceFormatter formats and parses metric distances" {
   let f = @MapKit.MKDistanceFormatter::new()
-  f.set_locale(
-    @Foundation.NSLocale::locale_with_locale_identifier("en_US"),
-  )
+  f.set_locale(@Foundation.NSLocale::locale_with_locale_identifier("en_US"))
   f.set_units(@MapKit.MKDistanceFormatterUnitsMetric)
   f.set_unit_style(@MapKit.MKDistanceFormatterUnitStyleAbbreviated)
   assert_eq(f.units(), @MapKit.MKDistanceFormatterUnitsMetric)
@@ -148,14 +150,14 @@ test "MKDistanceFormatter formats and parses metric distances" {
   assert_eq(f.string_from_distance(1500.0), "1.5 km")
   assert_eq(f.distance_from_string("2 km"), 2000.0)
   f.set_unit_style(@MapKit.MKDistanceFormatterUnitStyleFull)
-  assert_true(
-    f.string_from_distance(1500.0).contains("kilometers"),
-  )
+  assert_true(f.string_from_distance(1500.0).contains("kilometers"))
 }
 
 ///|
 test "MKMapItem from MKPlacemark with editable fields" {
-  let place = @MapKit.MKPlacemark::alloc().init_with_coordinate(coord(37.3349, -122.009))
+  let place = @MapKit.MKPlacemark::alloc().init_with_coordinate(
+    coord(37.3349, -122.009),
+  )
   let item = @MapKit.MKMapItem::alloc().init_with_placemark(place)
   assert_false(item.is_current_location())
   item.set_name(Some(@Foundation.NSString::of("Apple Park")))
@@ -170,10 +172,7 @@ test "MKMapItem from MKPlacemark with editable fields" {
   )
   let cafe = need(@MapKit.mk_point_of_interest_category_cafe(), "cafe")
   item.set_point_of_interest_category(Some(@Foundation.NSString::of(cafe)))
-  assert_eq(
-    need(item.point_of_interest_category(), "category"),
-    cafe,
-  )
+  assert_eq(need(item.point_of_interest_category(), "category"), cafe)
   ignore(item.placemark())
 }
 

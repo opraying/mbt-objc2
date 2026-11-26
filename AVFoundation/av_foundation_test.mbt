@@ -19,14 +19,12 @@ test "AVAssetImageGenerator copy_cg_image_at_time_actual_time_error surfaces NSE
   let opts = @Foundation.NSDictionary::new()
   let asset = @AVFoundation.AVURLAsset::url_asset_with_url(url, options=opts)
   let gen = @AVFoundation.AVAssetImageGenerator::asset_image_generator_with_asset(
-      asset.as_avasset(),
-    )
+    asset.as_avasset(),
+  )
   gen.set_applies_preferred_track_transform(true)
   assert_true(gen.applies_preferred_track_transform())
   try
-    gen.copy_cg_image_at_time_actual_time(
-      @CoreMedia.CMTime::new(0L, 600),
-    )
+    gen.copy_cg_image_at_time_actual_time(@CoreMedia.CMTime::new(0L, 600))
   catch {
     @Objc2Runtime.Failed(err) => {
       let ns_err = @Foundation.NSError::from_object(err.as_object())
@@ -50,9 +48,14 @@ test "AVAsset load_values_for_keys_async loads composition tracks and surfaces A
     assert_eq(tracks_status, @AVFoundation.AVKeyValueStatusLoaded)
     assert_true(tracks_err is None)
 
-    let url = @Foundation.NSURL::file_path("/nonexistent/objc2-missing-async-asset.mp4")
+    let url = @Foundation.NSURL::file_path(
+      "/nonexistent/objc2-missing-async-asset.mp4",
+    )
     let opts = @Foundation.NSDictionary::new()
-    let missing = @AVFoundation.AVURLAsset::url_asset_with_url(url, options=opts)
+    let missing = @AVFoundation.AVURLAsset::url_asset_with_url(
+      url,
+      options=opts,
+    )
     let missing_asset = missing.as_avasset()
     missing_asset.load_values_for_keys_async(["playable", "tracks"])
     let (playable_status, playable_err) = missing_asset.status_of_value_for_key_error(
@@ -72,12 +75,17 @@ test "AVAsset load_values_for_keys_async loads composition tracks and surfaces A
 ///|
 test "AVAssetImageGenerator generate_cg_image_async propagates background NSError via AsyncBox" {
   @Objc2Runtime.run_async(() => {
-    let url = @Foundation.NSURL::file_path("/nonexistent/objc2-missing-async-frame.mp4")
+    let url = @Foundation.NSURL::file_path(
+      "/nonexistent/objc2-missing-async-frame.mp4",
+    )
     let opts = @Foundation.NSDictionary::new()
-    let missing = @AVFoundation.AVURLAsset::url_asset_with_url(url, options=opts)
+    let missing = @AVFoundation.AVURLAsset::url_asset_with_url(
+      url,
+      options=opts,
+    )
     let gen = @AVFoundation.AVAssetImageGenerator::asset_image_generator_with_asset(
-        missing.as_avasset(),
-      )
+      missing.as_avasset(),
+    )
     try gen.generate_cg_image_async(@CoreMedia.CMTime::new(0L, 600)) catch {
       @Objc2Runtime.Failed(err) => {
         let ns_err = @Foundation.NSError::from_runtime(err)
@@ -91,11 +99,11 @@ test "AVAssetImageGenerator generate_cg_image_async propagates background NSErro
 
     let empty_comp = @AVFoundation.AVMutableComposition::composition()
     let empty_gen = @AVFoundation.AVAssetImageGenerator::asset_image_generator_with_asset(
-        empty_comp.as_avasset(),
-      )
-    try empty_gen.generate_cg_image_async(
-      @CoreMedia.CMTime::new(0L, 600),
-    ) catch {
+      empty_comp.as_avasset(),
+    )
+    try
+      empty_gen.generate_cg_image_async(@CoreMedia.CMTime::new(0L, 600))
+    catch {
       @Objc2Runtime.Failed(err) =>
         assert_true(@Foundation.NSError::from_runtime(err).code() != 0L)
       e => fail("unexpected \{e}")

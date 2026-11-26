@@ -24,7 +24,10 @@ test "DispatchQueue main, global QoS tiers, serial & concurrent labels, and ObjC
     @Dispatch.DispatchQoS::UserInteractive != @Dispatch.DispatchQoS::Background,
   )
 
-  let sq = @Dispatch.DispatchQueue::serial("com.objc2.serial", qos=UserInitiated)
+  let sq = @Dispatch.DispatchQueue::serial(
+    "com.objc2.serial",
+    qos=UserInitiated,
+  )
   let cq = @Dispatch.DispatchQueue::concurrent(
     "com.objc2.concurrent",
     qos=Utility,
@@ -57,7 +60,7 @@ test "DispatchQueue main, global QoS tiers, serial & concurrent labels, and ObjC
 
 ///|
 test "DispatchQueue serial strict FIFO ordering and barrier_async inside run_async" {
-  let fifo_log : Array[Int] = []
+  let fifo_log : Array[Int32] = []
   @Objc2Runtime.run_async(() => {
     let sq = @Dispatch.DispatchQueue::serial(
       "com.objc2.serial.fifo",
@@ -186,34 +189,38 @@ priv suberror DispatchTestBoom {
 
 ///|
 test "OC-12 DispatchQueue exec_sync, exec_sync_try, exec_barrier_sync, exec_async, submit_async, and DispatchGroup::notify" {
-  let sq = @Dispatch.DispatchQueue::serial("com.objc2.oc12.serial", qos=UserInitiated)
-  let cq = @Dispatch.DispatchQueue::concurrent("com.objc2.oc12.concurrent", qos=UserInitiated)
+  let sq = @Dispatch.DispatchQueue::serial(
+    "com.objc2.oc12.serial",
+    qos=UserInitiated,
+  )
+  let cq = @Dispatch.DispatchQueue::concurrent(
+    "com.objc2.oc12.concurrent",
+    qos=UserInitiated,
+  )
 
   // Typed sync return
   let sum = sq.exec_sync(fn() { 19 + 23 })
   assert_eq(sum, 42)
 
   // Typed sync with error propagation
-  let ok_fn : () -> Int raise DispatchTestBoom = fn() raise DispatchTestBoom {
+  let ok_fn : () -> Int32 raise DispatchTestBoom = fn() raise DispatchTestBoom {
     if false {
       raise DispatchTestBoom("unreachable")
     }
     99
   }
-  let ok_res : Result[Int, DispatchTestBoom] = try Ok(sq.exec_sync_try(ok_fn)) catch {
+  let ok_res : Result[Int32, DispatchTestBoom] = Ok(sq.exec_sync_try(ok_fn)) catch {
     e => Err(e)
   }
   match ok_res {
     Ok(v) => assert_eq(v, 99)
     Err(_) => abort("expected Ok(99)")
   }
-  let err_res : Result[Int, DispatchTestBoom] = try
-    Ok(
-      sq.exec_sync_try(fn() -> Int raise DispatchTestBoom {
-        raise DispatchTestBoom("boom")
-      }),
-    )
-  catch {
+  let err_res : Result[Int32, DispatchTestBoom] = Ok(
+    sq.exec_sync_try(fn() -> Int32 raise DispatchTestBoom {
+      raise DispatchTestBoom("boom")
+    }),
+  ) catch {
     e => Err(e)
   }
   match err_res {
@@ -222,7 +229,7 @@ test "OC-12 DispatchQueue exec_sync, exec_sync_try, exec_barrier_sync, exec_asyn
   }
 
   // Barrier sync on concurrent queue
-  let shared : Array[Int] = []
+  let shared : Array[Int32] = []
   let barrier_len = cq.exec_barrier_sync(fn() {
     shared.push(7)
     shared.length()
@@ -255,7 +262,10 @@ test "OC-12 DispatchQueue exec_sync, exec_sync_try, exec_barrier_sync, exec_asyn
 
 ///|
 test "Wave 22 DispatchQueue apply, apply_auto, map_batch, sync_main, exec_sync_global, exec_barrier_sync_try" {
-  let cq = @Dispatch.DispatchQueue::concurrent("com.objc2.wave22.apply", qos=UserInitiated)
+  let cq = @Dispatch.DispatchQueue::concurrent(
+    "com.objc2.wave22.apply",
+    qos=UserInitiated,
+  )
   let visited = FixedArray::make(32, 0)
   cq.apply(32, fn(i) { visited[i] = i * 3 + 1 })
   for i in 0..<32 {
@@ -263,10 +273,12 @@ test "Wave 22 DispatchQueue apply, apply_auto, map_batch, sync_main, exec_sync_g
   }
 
   let auto_sum = Ref(0)
-  @Dispatch.DispatchQueue::apply_auto(16, fn(i) { auto_sum.val = auto_sum.val + i })
+  @Dispatch.DispatchQueue::apply_auto(16, fn(i) {
+    auto_sum.val = auto_sum.val + i
+  })
   assert_eq(auto_sum.val, 120)
 
-  let inputs : Array[Int] = Array(capacity=64)
+  let inputs : Array[Int32] = Array(capacity=64)
   for i in 0..<64 {
     inputs.push(i)
   }
@@ -278,16 +290,14 @@ test "Wave 22 DispatchQueue apply, apply_auto, map_batch, sync_main, exec_sync_g
 
   // sync_main on main thread must not deadlock
   assert_eq(@Dispatch.DispatchQueue::sync_main(fn() { 123 }), 123)
-  let try_ok : Result[Int, DispatchTestBoom] = try
-    Ok(
-      @Dispatch.DispatchQueue::sync_main_try(fn() raise DispatchTestBoom {
-        if false {
-          raise DispatchTestBoom("nope")
-        }
-        456
-      }),
-    )
-  catch {
+  let try_ok : Result[Int32, DispatchTestBoom] = Ok(
+    @Dispatch.DispatchQueue::sync_main_try(fn() raise DispatchTestBoom {
+      if false {
+        raise DispatchTestBoom("nope")
+      }
+      456
+    }),
+  ) catch {
     e => Err(e)
   }
   assert_true(try_ok is Ok(456))
@@ -297,13 +307,11 @@ test "Wave 22 DispatchQueue apply, apply_auto, map_batch, sync_main, exec_sync_g
   })
   assert_eq(g_val, "global-ok")
 
-  let bar_err : Result[Int, DispatchTestBoom] = try
-    Ok(
-      cq.exec_barrier_sync_try(fn() -> Int raise DispatchTestBoom {
-        raise DispatchTestBoom("barrier-boom")
-      }),
-    )
-  catch {
+  let bar_err : Result[Int32, DispatchTestBoom] = Ok(
+    cq.exec_barrier_sync_try(fn() -> Int32 raise DispatchTestBoom {
+      raise DispatchTestBoom("barrier-boom")
+    }),
+  ) catch {
     e => Err(e)
   }
   match bar_err {
@@ -325,11 +333,11 @@ test "DispatchQueue::sync returns value and propagates raised errors" {
   let sq = @Dispatch.DispatchQueue::serial("objc2.sync.test")
   let sum = sq.sync(fn() { 10 + 32 })
   assert_eq(sum, 42)
-  let err_res : Result[Int, DispatchTestBoom] = try
-    Ok(sq.sync(fn() -> Int raise DispatchTestBoom {
+  let err_res : Result[Int32, DispatchTestBoom] = Ok(
+    sq.sync(fn() -> Int32 raise DispatchTestBoom {
       raise DispatchTestBoom("sync-err")
-    }))
-  catch {
+    }),
+  ) catch {
     e => Err(e)
   }
   match err_res {
@@ -340,16 +348,20 @@ test "DispatchQueue::sync returns value and propagates raised errors" {
 
 ///|
 test "DispatchQueue raise? polymorphism across exec_sync, exec_barrier_sync, sync_main, exec_sync_global, apply, apply_auto, and map_batch" {
-  let sq = @Dispatch.DispatchQueue::serial("com.objc2.raise.serial", qos=UserInitiated)
-  let cq = @Dispatch.DispatchQueue::concurrent("com.objc2.raise.concurrent", qos=UserInitiated)
+  let sq = @Dispatch.DispatchQueue::serial(
+    "com.objc2.raise.serial",
+    qos=UserInitiated,
+  )
+  let cq = @Dispatch.DispatchQueue::concurrent(
+    "com.objc2.raise.concurrent",
+    qos=UserInitiated,
+  )
 
-  let exec_err : Result[Int, DispatchTestBoom] = try
-    Ok(
-      sq.exec_sync(fn() -> Int raise DispatchTestBoom {
-        raise DispatchTestBoom("exec-sync-boom")
-      }),
-    )
-  catch {
+  let exec_err : Result[Int32, DispatchTestBoom] = Ok(
+    sq.exec_sync(fn() -> Int32 raise DispatchTestBoom {
+      raise DispatchTestBoom("exec-sync-boom")
+    }),
+  ) catch {
     e => Err(e)
   }
   match exec_err {
@@ -357,13 +369,11 @@ test "DispatchQueue raise? polymorphism across exec_sync, exec_barrier_sync, syn
     Ok(_) => fail("expected exec-sync-boom")
   }
 
-  let barrier_err : Result[Int, DispatchTestBoom] = try
-    Ok(
-      cq.exec_barrier_sync(fn() -> Int raise DispatchTestBoom {
-        raise DispatchTestBoom("barrier-sync-boom")
-      }),
-    )
-  catch {
+  let barrier_err : Result[Int32, DispatchTestBoom] = Ok(
+    cq.exec_barrier_sync(fn() -> Int32 raise DispatchTestBoom {
+      raise DispatchTestBoom("barrier-sync-boom")
+    }),
+  ) catch {
     e => Err(e)
   }
   match barrier_err {
@@ -371,13 +381,11 @@ test "DispatchQueue raise? polymorphism across exec_sync, exec_barrier_sync, syn
     Ok(_) => fail("expected barrier-sync-boom")
   }
 
-  let main_err : Result[Int, DispatchTestBoom] = try
-    Ok(
-      @Dispatch.DispatchQueue::sync_main(fn() -> Int raise DispatchTestBoom {
-        raise DispatchTestBoom("sync-main-boom")
-      }),
-    )
-  catch {
+  let main_err : Result[Int32, DispatchTestBoom] = Ok(
+    @Dispatch.DispatchQueue::sync_main(fn() -> Int32 raise DispatchTestBoom {
+      raise DispatchTestBoom("sync-main-boom")
+    }),
+  ) catch {
     e => Err(e)
   }
   match main_err {
@@ -388,13 +396,11 @@ test "DispatchQueue raise? polymorphism across exec_sync, exec_barrier_sync, syn
   // sync_main from a worker thread propagates raised error back across main queue hop
   @Objc2Runtime.run_async_with_runloop(() => {
     let hopped_err = cq.submit_async(fn() {
-      try
-        Ok(
-          @Dispatch.DispatchQueue::sync_main(fn() -> Int raise DispatchTestBoom {
-            raise DispatchTestBoom("worker-main-boom")
-          }),
-        )
-      catch {
+      Ok(
+        @Dispatch.DispatchQueue::sync_main(fn() -> Int32 raise DispatchTestBoom {
+          raise DispatchTestBoom("worker-main-boom")
+        }),
+      ) catch {
         e => Err(e)
       }
     })
@@ -404,16 +410,11 @@ test "DispatchQueue raise? polymorphism across exec_sync, exec_barrier_sync, syn
     }
   })
 
-  let global_err : Result[Int, DispatchTestBoom] = try
-    Ok(
-      @Dispatch.DispatchQueue::exec_sync_global(
-        qos=UserInitiated,
-        fn() -> Int raise DispatchTestBoom {
-          raise DispatchTestBoom("global-boom")
-        },
-      ),
-    )
-  catch {
+  let global_err : Result[Int32, DispatchTestBoom] = Ok(
+    @Dispatch.DispatchQueue::exec_sync_global(qos=UserInitiated, fn() -> Int32 raise DispatchTestBoom {
+      raise DispatchTestBoom("global-boom")
+    }),
+  ) catch {
     e => Err(e)
   }
   match global_err {
@@ -421,15 +422,13 @@ test "DispatchQueue raise? polymorphism across exec_sync, exec_barrier_sync, syn
     Ok(_) => fail("expected global-boom")
   }
 
-  let apply_err : Result[Unit, DispatchTestBoom] = try
-    Ok(
-      cq.apply(8, fn(i) raise DispatchTestBoom {
-        if i == 5 {
-          raise DispatchTestBoom("apply-boom")
-        }
-      }),
-    )
-  catch {
+  let apply_err : Result[Unit, DispatchTestBoom] = Ok(
+    cq.apply(8, fn(i) raise DispatchTestBoom {
+      if i == 5 {
+        raise DispatchTestBoom("apply-boom")
+      }
+    }),
+  ) catch {
     e => Err(e)
   }
   match apply_err {
@@ -437,15 +436,13 @@ test "DispatchQueue raise? polymorphism across exec_sync, exec_barrier_sync, syn
     Ok(_) => fail("expected apply-boom")
   }
 
-  let auto_err : Result[Unit, DispatchTestBoom] = try
-    Ok(
-      @Dispatch.DispatchQueue::apply_auto(8, fn(i) raise DispatchTestBoom {
-        if i == 3 {
-          raise DispatchTestBoom("auto-boom")
-        }
-      }),
-    )
-  catch {
+  let auto_err : Result[Unit, DispatchTestBoom] = Ok(
+    @Dispatch.DispatchQueue::apply_auto(8, fn(i) raise DispatchTestBoom {
+      if i == 3 {
+        raise DispatchTestBoom("auto-boom")
+      }
+    }),
+  ) catch {
     e => Err(e)
   }
   match auto_err {
@@ -453,7 +450,7 @@ test "DispatchQueue raise? polymorphism across exec_sync, exec_barrier_sync, syn
     Ok(_) => fail("expected auto-boom")
   }
 
-  let map_ok = cq.map_batch([1, 2, 3], fn(x) -> Int raise DispatchTestBoom {
+  let map_ok = cq.map_batch([1, 2, 3], fn(x) -> Int32 raise DispatchTestBoom {
     if false {
       raise DispatchTestBoom("never")
     }
@@ -461,16 +458,14 @@ test "DispatchQueue raise? polymorphism across exec_sync, exec_barrier_sync, syn
   })
   assert_eq(map_ok, [10, 20, 30])
 
-  let map_err : Result[Array[Int], DispatchTestBoom] = try
-    Ok(
-      cq.map_batch([1, 2, 3, 4], fn(x) -> Int raise DispatchTestBoom {
-        if x == 3 {
-          raise DispatchTestBoom("map-boom")
-        }
-        x * 10
-      }),
-    )
-  catch {
+  let map_err : Result[Array[Int32], DispatchTestBoom] = Ok(
+    cq.map_batch([1, 2, 3, 4], fn(x) -> Int32 raise DispatchTestBoom {
+      if x == 3 {
+        raise DispatchTestBoom("map-boom")
+      }
+      x * 10
+    }),
+  ) catch {
     e => Err(e)
   }
   match map_err {

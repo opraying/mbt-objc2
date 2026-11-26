@@ -58,7 +58,9 @@ test "CSSearchableItemAttributeSet, CSCustomAttributeKey, CSPerson, and CSSearch
   )
   let attr_alloc = @CoreSpotlight.CSSearchableItemAttributeSet::alloc()
   let attrs = attr_alloc.init_with_content_type(ut)
-  attrs.set_title(Some(@Foundation.NSString::of("MoonBit CoreSpotlight Document")))
+  attrs.set_title(
+    Some(@Foundation.NSString::of("MoonBit CoreSpotlight Document")),
+  )
   attrs.set_content_description(
     Some(@Foundation.NSString::of("Full-text searchable description")),
   )
@@ -109,24 +111,21 @@ test "CSSearchableItemAttributeSet, CSCustomAttributeKey, CSPerson, and CSSearch
   let person_alloc = @CoreSpotlight.CSPerson::alloc()
   let handle = @Foundation.NSString::of("ada@example.com")
   let person = person_alloc.init_with_display_name(
-      Some(@Foundation.NSString::of("Ada Lovelace")),
-      handles=@Foundation.NSArrayOf::from_array([handle]),
-      handle_identifier=@Foundation.NSString::of("emailAddresses"),
-    )
+    Some(@Foundation.NSString::of("Ada Lovelace")),
+    handles=@Foundation.NSArrayOf::from_array([handle]),
+    handle_identifier=@Foundation.NSString::of("emailAddresses"),
+  )
   assert_eq(need(person.display_name(), "person.display_name"), "Ada Lovelace")
   assert_eq(person.handles().count(), 1UL)
-  assert_eq(
-    person.handle_identifier(),
-    "emailAddresses",
-  )
+  assert_eq(person.handle_identifier(), "emailAddresses")
 
   // CSSearchableItem with domain & attributeSet
   let item_alloc = @CoreSpotlight.CSSearchableItem::alloc()
   let item = item_alloc.init_with_unique_identifier(
-      Some(@Foundation.NSString::of("objc2-item-1")),
-      domain_identifier=Some(@Foundation.NSString::of("org.moonbit.objc2")),
-      attribute_set=attrs,
-    )
+    Some(@Foundation.NSString::of("objc2-item-1")),
+    domain_identifier=Some(@Foundation.NSString::of("org.moonbit.objc2")),
+    attribute_set=attrs,
+  )
   assert_eq(item.unique_identifier(), "objc2-item-1")
   assert_eq(
     need(item.domain_identifier(), "domain_identifier"),

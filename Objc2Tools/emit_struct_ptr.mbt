@@ -36,24 +36,24 @@ priv struct StructPtrArg {
 /// `objc2_set_lane_i64`, 16 lanes each). C and MoonBit walk the args in the
 /// same order with a fresh allocator, so indices agree.
 priv struct LaneAlloc {
-  mut nf : Int
-  mut ni : Int
+  mut nf : Int32
+  mut ni : Int32
 }
 
 ///|
 fn LaneAlloc::new() -> LaneAlloc {
-  { nf: 0, ni: 0 }
+  { nf: 0, ni: 0, }
 }
 
 ///|
 /// Lanes after a struct return's own fields (`_pack` stores field `k` in
 /// lane `k`), so struct out-params can ride along with a struct return.
-fn LaneAlloc::starting(n : Int) -> LaneAlloc {
-  { nf: n, ni: n }
+fn LaneAlloc::starting(n : Int32) -> LaneAlloc {
+  { nf: n, ni: n, }
 }
 
 ///|
-fn LaneAlloc::take(self : LaneAlloc, f : SplitField) -> Int {
+fn LaneAlloc::take(self : LaneAlloc, f : SplitField) -> Int32 {
   if f.mbt_ty == "Double" {
     let i = self.nf
     self.nf = i + 1
@@ -79,8 +79,16 @@ fn struct_ptr_pointee_spelling(spelling : String) -> String {
     let w = cur.to_string()
     cur.reset()
     match w {
-      "" | "const" | "volatile" | "_Nullable" | "_Nonnull" | "__nullable" |
-      "__nonnull" | "_Null_unspecified" | "restrict" | "__restrict" => ()
+      ""
+      | "const"
+      | "volatile"
+      | "_Nullable"
+      | "_Nonnull"
+      | "__nullable"
+      | "__nonnull"
+      | "_Null_unspecified"
+      | "restrict"
+      | "__restrict" => ()
       _ => words.push(w)
     }
   }
@@ -116,14 +124,18 @@ fn is_count_like_arg(a : ArgIr) -> Bool {
     return false
   }
   let l = a.name.to_lower()
-  l == "count" || l.has_suffix("count") || l == "n" || l == "__n" ||
-  l == "cnt" || l.has_prefix("num")
+  l == "count" ||
+  l.has_suffix("count") ||
+  l == "n" ||
+  l == "__n" ||
+  l == "cnt" ||
+  l.has_prefix("num")
 }
 
 ///|
 /// Conservative: a false positive keeps the old untyped shape, a false
 /// negative would let C write a whole array into one struct.
-fn looks_like_struct_array(args : Array[ArgIr], i : Int) -> Bool {
+fn looks_like_struct_array(args : Array[ArgIr], i : Int32) -> Bool {
   let a = args[i]
   let name = a.name
   let lower = name.to_lower()
@@ -133,8 +145,10 @@ fn looks_like_struct_array(args : Array[ArgIr], i : Int) -> Bool {
   if a.ty.spelling.contains("[") || a.ty.spelling.contains("Array") {
     return true
   }
-  if lower.contains("buffer") || lower.contains("array") ||
-    lower.contains("list") || lower.contains("values") {
+  if lower.contains("buffer") ||
+    lower.contains("array") ||
+    lower.contains("list") ||
+    lower.contains("values") {
     return true
   }
   if lower.length() >= 3 && lower.has_suffix("s") && !lower.has_suffix("ss") {
@@ -147,7 +161,8 @@ fn looks_like_struct_array(args : Array[ArgIr], i : Int) -> Bool {
 /// `inDesc` / `ioRect`: Carbon direction prefixes on non-const pointers.
 fn has_dir_prefix(name : String, prefix : String) -> Bool {
   let chars = name.to_array()
-  name.has_prefix(prefix) && chars.length() > prefix.length() &&
+  name.has_prefix(prefix) &&
+  chars.length() > prefix.length() &&
   chars[prefix.length()].is_ascii_uppercase()
 }
 
@@ -156,11 +171,11 @@ fn has_dir_prefix(name : String, prefix : String) -> Bool {
 /// that does not flatten).
 fn struct_ptr_arg(
   args : Array[ArgIr],
-  i : Int,
+  i : Int32,
   config : TranslationConfig,
 ) -> StructPtrArg? {
   match scalar_out_split(args, i) {
-    Some(split) => return Some({ kind: SpOut, split })
+    Some(split) => return Some({ kind: SpOut, split, })
     None => ()
   }
   let a = args[i]
@@ -190,8 +205,10 @@ fn struct_ptr_arg(
     None => return None
     Some(sp) => sp
   }
-  if split.fields.length() == 0 || split.fields.length() > 16 ||
-    !split.record_decl.is_empty() || split_has_ptr_field(split) {
+  if split.fields.length() == 0 ||
+    split.fields.length() > 16 ||
+    !split.record_decl.is_empty() ||
+    split_has_ptr_field(split) {
     return None
   }
   let is_const = a.ty.encode.has_prefix("r^") ||
@@ -207,7 +224,7 @@ fn struct_ptr_arg(
   } else {
     SpOut
   }
-  Some({ kind, split })
+  Some({ kind, split, })
 }
 
 ///|
@@ -218,47 +235,78 @@ fn struct_ptr_arg(
 /// structs: a one-field struct local whose value comes back in the result
 /// tuple. Other scalar pointers (`UInt32 *ioDataSize`, buffers) stay
 /// `Bytes`.
-fn scalar_out_split(args : Array[ArgIr], i : Int) -> SplitStruct? {
+fn scalar_out_split(args : Array[ArgIr], i : Int32) -> SplitStruct? {
   let a = args[i]
   let k = a.ty.encode
-  if k.has_prefix("r") || is_const_spelling(a.ty.spelling) ||
-    a.ty.spelling.contains("[") || a.ty.spelling.has_suffix("Ref") {
+  if k.has_prefix("r") ||
+    is_const_spelling(a.ty.spelling) ||
+    a.ty.spelling.contains("[") ||
+    a.ty.spelling.has_suffix("Ref") {
     return None
   }
   let sp = a.ty.spelling
   let boolish = k == "^B" ||
-    ((k == "^c" || k == "^C") &&
-    (sp.has_prefix("BOOL") || sp.has_prefix("Boolean") || sp.has_prefix("bool")))
+    (
+      (k == "^c" || k == "^C") &&
+      (
+        sp.has_prefix("BOOL") ||
+        sp.has_prefix("Boolean") ||
+        sp.has_prefix("bool")
+      )
+    )
   // Index of the last argument that is not a stripped error out.
   let mut last = args.length() - 1
-  while last > 0 &&
-        (is_error_arg(args[last]) || is_error_like_out(args[last])) {
+  while last > 0 && (is_error_arg(args[last]) || is_error_like_out(args[last])) {
     last = last - 1
   }
   let lower = a.name.to_lower()
-  let named_out = has_dir_prefix(a.name, "out") && !lower.contains("data") &&
-    !lower.contains("buf") && !lower.contains("bytes") &&
+  let named_out = has_dir_prefix(a.name, "out") &&
+    !lower.contains("data") &&
+    !lower.contains("buf") &&
+    !lower.contains("bytes") &&
     !looks_like_struct_array(args, i)
-  let trailing_bool = boolish && i == last && !has_dir_prefix(a.name, "in") &&
-    !has_dir_prefix(a.name, "io") && !a.name.is_empty() &&
+  let trailing_bool = boolish &&
+    i == last &&
+    !has_dir_prefix(a.name, "in") &&
+    !has_dir_prefix(a.name, "io") &&
+    !a.name.is_empty() &&
     !looks_like_struct_array(args, i)
   // A trailing run of two or more plain scalar pointers is a set of results
   // (`EAGLGetVersion(unsigned *major, unsigned *minor)`,
   // `getRed:green:blue:alpha:`-style C APIs). Sizes / lengths / counts stay
   // `Bytes`: those are usually in/out (`size_t *size`).
-  let plain_out = fn(j : Int) {
+  let plain_out = fn(j : Int32) {
     let b = args[j]
     let bl = b.name.to_lower()
     let bk = b.ty.encode
-    !bk.has_prefix("r") && !is_const_spelling(b.ty.spelling) &&
-    !b.ty.spelling.contains("[") && !b.ty.spelling.has_suffix("Ref") &&
-    (bk == "^i" || bk == "^I" || bk == "^s" || bk == "^S" || bk == "^q" ||
-    bk == "^Q" || bk == "^d" || bk == "^f" || bk == "^B" || bk == "^l" ||
-    bk == "^L" || ((bk == "^c" || bk == "^C") && is_bool_spelling(b.ty.spelling))) &&
-    !b.name.is_empty() && !has_dir_prefix(b.name, "in") &&
-    !has_dir_prefix(b.name, "io") && !bl.contains("size") && !bl.contains("len") &&
-    !bl.contains("count") && !bl.contains("buf") && !bl.contains("data") &&
-    !bl.contains("bytes") && !looks_like_struct_array(args, j)
+    !bk.has_prefix("r") &&
+    !is_const_spelling(b.ty.spelling) &&
+    !b.ty.spelling.contains("[") &&
+    !b.ty.spelling.has_suffix("Ref") &&
+    (
+      bk == "^i" ||
+      bk == "^I" ||
+      bk == "^s" ||
+      bk == "^S" ||
+      bk == "^q" ||
+      bk == "^Q" ||
+      bk == "^d" ||
+      bk == "^f" ||
+      bk == "^B" ||
+      bk == "^l" ||
+      bk == "^L" ||
+      ((bk == "^c" || bk == "^C") && is_bool_spelling(b.ty.spelling))
+    ) &&
+    !b.name.is_empty() &&
+    !has_dir_prefix(b.name, "in") &&
+    !has_dir_prefix(b.name, "io") &&
+    !bl.contains("size") &&
+    !bl.contains("len") &&
+    !bl.contains("count") &&
+    !bl.contains("buf") &&
+    !bl.contains("data") &&
+    !bl.contains("bytes") &&
+    !looks_like_struct_array(args, j)
   }
   let mut run_start = last + 1
   while run_start > 0 && plain_out(run_start - 1) {
@@ -288,7 +336,15 @@ fn scalar_out_split(args : Array[ArgIr], i : Int) -> SplitStruct? {
   Some({
     type_name: "scalar_\{tag}",
     fields: [
-      { name: "value", c_ty, mbt_ty, access: "value", to_c, from_c: "", pub_ty: "" },
+      {
+        name: "value",
+        c_ty,
+        mbt_ty,
+        access: "value",
+        to_c,
+        from_c: "",
+        pub_ty: "",
+      },
     ],
     pack_c_ty: None,
     record_decl: "",
@@ -311,7 +367,10 @@ fn sp_is_out(sp : StructPtrArg) -> Bool {
 }
 
 ///|
-fn args_have_struct_out(args : Array[ArgIr], config : TranslationConfig) -> Bool {
+fn args_have_struct_out(
+  args : Array[ArgIr],
+  config : TranslationConfig,
+) -> Bool {
   for i in 0..<args.length() {
     match struct_ptr_arg(args, i, config) {
       Some(sp) => if sp_is_out(sp) { return true }
@@ -322,7 +381,10 @@ fn args_have_struct_out(args : Array[ArgIr], config : TranslationConfig) -> Bool
 }
 
 ///|
-fn args_have_struct_ptr(args : Array[ArgIr], config : TranslationConfig) -> Bool {
+fn args_have_struct_ptr(
+  args : Array[ArgIr],
+  config : TranslationConfig,
+) -> Bool {
   for i in 0..<args.length() {
     if struct_ptr_arg(args, i, config) is Some(_) {
       return true
@@ -542,6 +604,7 @@ fn compose_out_result(
     ("(\{join_comma(tys)})", "(\{join_comma(exprs)})")
   }
 }
+
 ///|
 /// Input C array followed by its element count: flattenable structs
 /// (`CGPathAddLines(path, m, const CGPoint *points, size_t count)`,
@@ -557,16 +620,16 @@ fn compose_out_result(
 /// rebuilds a heap `T[n]` freed on scope exit.
 priv struct StructArrayArg {
   split : SplitStruct
-  nd : Int
-  ni : Int
+  nd : Int32
+  ni : Int32
   /// Scalar element: `base[k] = …`, no struct typedef.
   scalar : Bool
   /// Index of the count argument, or -1.
-  count_index : Int
+  count_index : Int32
   /// Index of the first array sharing that count.
-  group_first : Int
+  group_first : Int32
   /// Number of arrays sharing the count.
-  group_size : Int
+  group_size : Int32
   /// `Array[T]?` (None → NULL): nullable arrays without a count or in a
   /// group.
   optional : Bool
@@ -594,7 +657,7 @@ fn scalar_array_leaf(k : String) -> (String, String)? {
 /// ignoring the count.
 fn input_array_elem(
   args : Array[ArgIr],
-  i : Int,
+  i : Int32,
   config : TranslationConfig,
 ) -> StructArrayArg? {
   if i < 0 || i >= args.length() {
@@ -602,14 +665,16 @@ fn input_array_elem(
   }
   let a = args[i]
   let k = encode_key(a.ty.encode)
-  let is_const = a.ty.encode.has_prefix("r^") || is_const_spelling(a.ty.spelling)
+  let is_const = a.ty.encode.has_prefix("r^") ||
+    is_const_spelling(a.ty.spelling)
   if !is_const || !k.has_prefix("^") || is_out_param(a.ty) {
     return None
   }
   if named_opaque_bare(a.ty) is Some(_) {
     return None
   }
-  if !a.ty.spelling.contains("*") && !a.ty.spelling.contains("[") &&
+  if !a.ty.spelling.contains("*") &&
+    !a.ty.spelling.contains("[") &&
     !a.ty.spelling.has_suffix("Array") {
     return None
   }
@@ -657,8 +722,10 @@ fn input_array_elem(
     None => return None
     Some(sp) => sp
   }
-  if split.fields.length() == 0 || split.fields.length() > 16 ||
-    !split.record_decl.is_empty() || split_has_ptr_field(split) {
+  if split.fields.length() == 0 ||
+    split.fields.length() > 16 ||
+    !split.record_decl.is_empty() ||
+    split_has_ptr_field(split) {
     return None
   }
   let mut nd = 0
@@ -686,7 +753,7 @@ fn input_array_elem(
 ///|
 fn struct_array_arg(
   args : Array[ArgIr],
-  i : Int,
+  i : Int32,
   config : TranslationConfig,
 ) -> StructArrayArg? {
   let el = match input_array_elem(args, i, config) {
@@ -696,7 +763,7 @@ fn struct_array_arg(
   // Group members other than the one right before the count must look like
   // arrays by name (`glyphs[]`, `components`): `const CGAffineTransform *m`
   // before `points, count` is a single struct.
-  let in_group = fn(k : Int) {
+  let in_group = fn(k : Int32) {
     input_array_elem(args, k, config) is Some(_) &&
     k + 1 < args.length() &&
     (is_count_like_arg(args[k + 1]) || looks_like_struct_array(args, k))
@@ -704,7 +771,7 @@ fn struct_array_arg(
   if !in_group(i) {
     // No count: only floating-point component lists (`const CGFloat *`).
     if el.scalar && el.nd == 1 {
-      return Some({ ..el, optional: el.nullable })
+      return Some({ ..el, optional: el.nullable, })
     }
     return None
   }
@@ -727,7 +794,7 @@ fn struct_array_arg(
   }
   // No count: only floating-point component lists (`const CGFloat *`).
   if el.scalar && el.nd == 1 {
-    return Some({ ..el, optional: args[i].ty.nullability == Some("nullable") })
+    return Some({ ..el, optional: args[i].ty.nullability == Some("nullable"), })
   }
   None
 }
@@ -736,7 +803,7 @@ fn struct_array_arg(
 /// The count right after a lone struct / scalar array: its length, filled in.
 fn is_struct_array_count(
   args : Array[ArgIr],
-  i : Int,
+  i : Int32,
   config : TranslationConfig,
 ) -> Bool {
   match struct_array_arg(args, i - 1, config) {
@@ -750,9 +817,9 @@ fn is_struct_array_count(
 /// the arrays it guards).
 fn group_count_arrays(
   args : Array[ArgIr],
-  i : Int,
+  i : Int32,
   config : TranslationConfig,
-) -> Array[Int] {
+) -> Array[Int32] {
   match struct_array_arg(args, i - 1, config) {
     Some(sa) =>
       if sa.count_index == i && sa.group_size > 1 {
@@ -765,7 +832,10 @@ fn group_count_arrays(
 }
 
 ///|
-fn args_have_struct_array(args : Array[ArgIr], config : TranslationConfig) -> Bool {
+fn args_have_struct_array(
+  args : Array[ArgIr],
+  config : TranslationConfig,
+) -> Bool {
   for i in 0..<args.length() {
     if struct_array_arg(args, i, config) is Some(_) {
       return true
@@ -808,7 +878,11 @@ fn sa_c_pre(sa : StructArrayArg, base : String) -> String {
       s
     }
     let cast = if f.to_c.is_empty() { "(\{f.c_ty})" } else { f.to_c }
-    let lhs = if sa.scalar { "\{base}[\{base}_k]" } else { "\{base}[\{base}_k].\{f.access}" }
+    let lhs = if sa.scalar {
+      "\{base}[\{base}_k]"
+    } else {
+      "\{base}[\{base}_k].\{f.access}"
+    }
     buf.write_string("    \{lhs} = \{cast}\{src};\n")
   }
   buf.write_string("  }\n")
@@ -883,7 +957,11 @@ fn sa_mbt_in(
       pre.write_string("    \{d}[objc2_k * \{sa.nd} + \{jd}] = objc2_e\{k}\n")
       jd = jd + 1
     } else {
-      let v = if f.mbt_ty == "Int32" { "objc2_e\{k}.to_int64()" } else { "objc2_e\{k}" }
+      let v = if f.mbt_ty == "Int32" {
+        "objc2_e\{k}.to_int64()"
+      } else {
+        "objc2_e\{k}"
+      }
       pre.write_string("    \{ii}[objc2_k * \{sa.ni} + \{ji}] = \{v}\n")
       ji = ji + 1
     }
@@ -892,9 +970,13 @@ fn sa_mbt_in(
   call_args.push(d)
   call_args.push(ii)
   if sa.optional {
-    call_args.push("(if \{base} is Some(_) { \{arr}.length().to_int64() } else { -1L })")
+    call_args.push(
+      "(if \{base} is Some(_) { \{arr}.length().to_int64() } else { -1L })",
+    )
   } else if sa.nullable {
-    call_args.push("(if \{base}.length() == 0 { -1L } else { \{base}.length().to_int64() })")
+    call_args.push(
+      "(if \{base}.length() == 0 { -1L } else { \{base}.length().to_int64() })",
+    )
   } else {
     call_args.push("\{base}.length().to_int64()")
   }
@@ -931,7 +1013,11 @@ fn sa_group_guard(
 }
 
 ///|
-fn sa_is_optional(args : Array[ArgIr], k : Int, config : TranslationConfig) -> Bool {
+fn sa_is_optional(
+  args : Array[ArgIr],
+  k : Int32,
+  config : TranslationConfig,
+) -> Bool {
   match struct_array_arg(args, k, config) {
     Some(sa) => sa.optional
     None => false

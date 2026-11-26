@@ -67,7 +67,10 @@ fn smoke_foundation() -> Unit {
 
 ///|
 fn smoke_cf() -> Unit {
-  let s = expect(@CoreFoundation.cfstring_from_string("hello, objc2"), "CFString")
+  let s = expect(
+    @CoreFoundation.cfstring_from_string("hello, objc2"),
+    "CFString",
+  )
   println("CFString length=\{@CoreFoundation.cfstring_length(s.raw())}")
 }
 
@@ -101,13 +104,14 @@ fn smoke_metal_cv() -> Unit {
             @CoreVideo.cv_pixel_buffer_32bgra(64, 64),
             "CVPixelBuffer",
           )
-          match @CoreVideo.cv_texture_from_image(
-            cache.raw(),
-            pb.raw(),
-            @Metal.MTL_PIXEL_FORMAT_BGRA8_UNORM,
-            64,
-            64,
-          ) {
+          match
+            @CoreVideo.cv_texture_from_image(
+              cache.raw(),
+              pb.raw(),
+              @Metal.MTL_PIXEL_FORMAT_BGRA8_UNORM,
+              64,
+              64,
+            ) {
             None => println("CVMetalTexture none")
             Some(cvtex) => {
               match @CoreVideo.cv_metal_texture(cvtex.raw()) {

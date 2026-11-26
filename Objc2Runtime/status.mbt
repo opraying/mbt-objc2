@@ -35,7 +35,7 @@ pub extend StatusKind with Hash::{hash, hash_combine}
 pub extend StatusKind with @debug.Debug::{to_repr}
 
 ///|
-pub impl Show for StatusKind with output(self, logger) {
+pub impl Show for StatusKind with fn output(self, logger) {
   logger.write_string(
     match self {
       OSStatus => "OSStatus"
@@ -58,7 +58,7 @@ pub extend StatusKind with Show::{output, to_string}
 /// the header names for `CVReturn` / `CGError` / `CGLError`).
 #derive(Eq)
 pub(all) suberror StatusError {
-  StatusError(StatusKind, Int)
+  StatusError(StatusKind, Int32)
 }
 
 ///|
@@ -66,7 +66,7 @@ pub extend StatusError with Eq::{equal, not_equal}
 
 ///|
 /// The status code.
-pub fn StatusError::code(self : StatusError) -> Int {
+pub fn StatusError::code(self : StatusError) -> Int32 {
   let StatusError(_, code) = self
   code
 }
@@ -86,7 +86,7 @@ pub fn StatusError::message(self : StatusError) -> String {
 }
 
 ///|
-pub impl Show for StatusError with output(self, logger) {
+pub impl Show for StatusError with fn output(self, logger) {
   let StatusError(kind, code) = self
   logger.write_string("\{kind} \{code}")
   let fourcc = fourcc_of(code)
@@ -105,7 +105,7 @@ pub extend StatusError with Show::{output, to_string}
 
 ///|
 /// Raises `StatusError(kind, code)` when `code` is non-zero.
-pub fn check_status(kind : StatusKind, code : Int) -> Unit raise StatusError {
+pub fn check_status(kind : StatusKind, code : Int32) -> Unit raise StatusError {
   if code != 0 {
     raise StatusError(kind, code)
   }
@@ -113,29 +113,29 @@ pub fn check_status(kind : StatusKind, code : Int) -> Unit raise StatusError {
 
 ///|
 #borrow(code)
-extern "C" fn objc2_sec_error_message(code : Int) -> String = "objc2_sec_error_message"
+extern "C" fn objc2_sec_error_message(code : Int32) -> String = "objc2_sec_error_message"
 
 ///|
-extern "C" fn objc2_mach_error_text(code : Int) -> String = "objc2_mach_error_text"
+extern "C" fn objc2_mach_error_text(code : Int32) -> String = "objc2_mach_error_text"
 
 ///|
 /// `'abcd'` four-character code spelled by `code` when all four bytes are
 /// printable ASCII (AudioToolbox / CoreMedia statuses such as `'fmt?'`),
 /// else `""`.
-fn fourcc_of(code : Int) -> String {
+fn fourcc_of(code : Int32) -> String {
   let buf = StringBuilder()
   for shift in [24, 16, 8, 0] {
     let b = (code >> shift) & 0xff
     if b < 0x20 || b > 0x7e {
       return ""
     }
-    buf.write_char(Int::unsafe_to_char(b))
+    buf.write_char(Int32::unsafe_to_char(b))
   }
   buf.to_string()
 }
 
 ///|
-fn status_message(kind : StatusKind, code : Int) -> String {
+fn status_message(kind : StatusKind, code : Int32) -> String {
   match kind {
     OSStatus => {
       let m = objc2_sec_error_message(code)
@@ -161,7 +161,7 @@ fn status_message(kind : StatusKind, code : Int) -> String {
 }
 
 ///|
-fn cv_return_name(code : Int) -> String {
+fn cv_return_name(code : Int32) -> String {
   match code {
     -6660 => "kCVReturnError"
     -6661 => "kCVReturnInvalidArgument"
@@ -185,7 +185,7 @@ fn cv_return_name(code : Int) -> String {
 }
 
 ///|
-fn cg_error_name(code : Int) -> String {
+fn cg_error_name(code : Int32) -> String {
   match code {
     1000 => "kCGErrorFailure"
     1001 => "kCGErrorIllegalArgument"
@@ -202,7 +202,7 @@ fn cg_error_name(code : Int) -> String {
 }
 
 ///|
-fn cgl_error_name(code : Int) -> String {
+fn cgl_error_name(code : Int32) -> String {
   match code {
     10000 => "kCGLBadAttribute"
     10001 => "kCGLBadProperty"

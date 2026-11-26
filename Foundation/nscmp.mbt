@@ -7,6 +7,9 @@
 
 ///|
 /// `-compare:` (kept as the objc2-style name).
-pub fn NSString::compare_to(self : NSString, other : NSString) -> NSComparisonResult {
+pub fn NSString::compare_to(
+  self : NSString,
+  other : NSString,
+) -> NSComparisonResult {
   self.compare(other)
 }

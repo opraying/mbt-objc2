@@ -21,9 +21,7 @@ fn ns(s : String) -> @Foundation.NSString {
 
 ///|
 fn peer(name : String) -> @MultipeerConnectivity.MCPeerID {
-  @MultipeerConnectivity.MCPeerID::alloc().init_with_display_name(
-    ns(name),
-  )
+  @MultipeerConnectivity.MCPeerID::alloc().init_with_display_name(ns(name))
 }
 
 ///|
@@ -67,7 +65,10 @@ test "MCSession configuration and sendData without connection" {
     encryption_preference=@MultipeerConnectivity.MCEncryptionRequired,
   )
   assert_eq(session.my_peer_id().display_name(), "Me")
-  assert_eq(session.encryption_preference(), @MultipeerConnectivity.MCEncryptionRequired)
+  assert_eq(
+    session.encryption_preference(),
+    @MultipeerConnectivity.MCEncryptionRequired,
+  )
   assert_eq(session.connected_peers().count(), 0UL)
   assert_true(session.security_identity() is None)
   let payload = @Foundation.NSData::from_bytes(b"hi")

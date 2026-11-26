@@ -7,7 +7,8 @@ fn smoke_requested() -> Bool {
       by_arg = true
     }
   }
-  let by_env = match info.environment().get(@Foundation.NSString::of("OBJC2_SMOKE")) {
+  let by_env = match
+    info.environment().get(@Foundation.NSString::of("OBJC2_SMOKE")) {
     Some(v) => v.to_string() == "1"
     None => false
   }
@@ -33,13 +34,19 @@ fn main {
         @CoreGraphics.CGRect::new(0.0, 0.0, 320.0, 160.0),
       )
       let label = @AppKit.NSTextField::label("Count: 0")
-      label.as_nsview().set_frame(@CoreGraphics.CGRect::new(24.0, 96.0, 272.0, 28.0))
+      label
+      .as_nsview()
+      .set_frame(@CoreGraphics.CGRect::new(24.0, 96.0, 272.0, 28.0))
       let button = @AppKit.NSButton::button_with_title("Increment")
-      button.as_nsview().set_frame(@CoreGraphics.CGRect::new(24.0, 44.0, 140.0, 32.0))
-      let sub = button.as_nscontrol().on_action(fn(_sender) {
-        count.val += 1
-        label.as_nscontrol().set_string_value("Count: \{count.val}")
-      })
+      button
+      .as_nsview()
+      .set_frame(@CoreGraphics.CGRect::new(24.0, 44.0, 140.0, 32.0))
+      let sub = button
+        .as_nscontrol()
+        .on_action(fn(_sender) {
+          count.val += 1
+          label.as_nscontrol().set_string_value("Count: \{count.val}")
+        })
       sub_ref.val = Some(sub)
       root.add_subview(label.as_nsview())
       root.add_subview(button.as_nsview())

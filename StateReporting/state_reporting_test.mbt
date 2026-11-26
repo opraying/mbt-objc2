@@ -20,9 +20,15 @@ test "SRStateReporter for domain" {
 
 ///|
 test "SRStateReporter is cached per domain" {
-  let a = @StateReporting.SRStateReporter::reporter_for_domain(ns("com.objc2.a"))
-  let again = @StateReporting.SRStateReporter::reporter_for_domain(ns("com.objc2.a"))
-  let c = @StateReporting.SRStateReporter::reporter_for_domain(ns("com.objc2.c"))
+  let a = @StateReporting.SRStateReporter::reporter_for_domain(
+    ns("com.objc2.a"),
+  )
+  let again = @StateReporting.SRStateReporter::reporter_for_domain(
+    ns("com.objc2.a"),
+  )
+  let c = @StateReporting.SRStateReporter::reporter_for_domain(
+    ns("com.objc2.c"),
+  )
   assert_true(a.as_object() == again.as_object())
   assert_true(a.as_object() != c.as_object())
   assert_eq(c.domain(), "com.objc2.c")
@@ -30,7 +36,9 @@ test "SRStateReporter is cached per domain" {
 
 ///|
 test "SRStateReporter reports do not raise" {
-  let r = @StateReporting.SRStateReporter::reporter_for_domain(ns("com.objc2.reports"))
+  let r = @StateReporting.SRStateReporter::reporter_for_domain(
+    ns("com.objc2.reports"),
+  )
   let stable = @Foundation.NSDictionaryOf::from_pairs([
     (ns("version"), ns("v1").as_nsobject()),
   ])

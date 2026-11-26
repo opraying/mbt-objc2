@@ -35,21 +35,25 @@ pub fn NSDictionary::keys_iter(self : NSDictionary) -> Iter[NSObject] {
 ///|
 /// objc2 `NSDictionary::objects`: fast enumeration of `-objectEnumerator`.
 pub fn NSDictionary::objects_iter(self : NSDictionary) -> Iter[NSObject] {
-        @Objc2Runtime.fast_enumerate(self.object_enumerator().as_object()).map(NSObject::from_object)
+  @Objc2Runtime.fast_enumerate(self.object_enumerator().as_object()).map(
+    NSObject::from_object,
+  )
 }
 
 ///|
 /// Iterate `(key, value)` pairs of an `NSDictionary` via `for k, v in dict.iter2()`.
 pub fn NSDictionary::iter2(self : NSDictionary) -> Iter2[NSObject, NSObject] {
   let keys = self.keys_iter()
-  Iter2(Iter(fn() {
-    for k in keys {
-      if self.get(k) is Some(v) {
-        return Some((k, v))
+  Iter2(
+    Iter(fn() {
+      for k in keys {
+        if self.get(k) is Some(v) {
+          return Some((k, v))
+        }
       }
-    }
-    None
-  }))
+      None
+    }),
+  )
 }
 
 ///|
@@ -174,21 +178,21 @@ pub fn[K, V] NSDictionaryOf::as_nsdictionary(
 }
 
 ///|
-pub impl[K, V] @Objc2Runtime.ObjCObject for NSDictionaryOf[K, V] with as_object(
+pub impl[K, V] @Objc2Runtime.ObjCObject for NSDictionaryOf[K, V] with fn as_object(
   self,
 ) {
   self.0.as_object()
 }
 
 ///|
-pub impl[K, V] @Objc2Runtime.ObjCObject for NSDictionaryOf[K, V] with from_object(
+pub impl[K, V] @Objc2Runtime.ObjCObject for NSDictionaryOf[K, V] with fn from_object(
   raw,
 ) {
   NSDictionaryOf(NSDictionary::from_object(raw))
 }
 
 ///|
-pub impl[K, V] @Objc2Runtime.ObjCObject for NSDictionaryOf[K, V] with static_class() {
+pub impl[K, V] @Objc2Runtime.ObjCObject for NSDictionaryOf[K, V] with fn static_class() {
   NSDictionary::static_class()
 }
 
@@ -201,7 +205,7 @@ pub extend NSDictionaryOf with @Objc2Runtime.ObjCObject::{
 }
 
 ///|
-pub impl[K, V] Eq for NSDictionaryOf[K, V] with equal(self, other) {
+pub impl[K, V] Eq for NSDictionaryOf[K, V] with fn equal(self, other) {
   self.0 == other.0
 }
 
@@ -209,7 +213,7 @@ pub impl[K, V] Eq for NSDictionaryOf[K, V] with equal(self, other) {
 pub extend NSDictionaryOf with Eq::{equal, not_equal}
 
 ///|
-pub impl[K, V] Hash for NSDictionaryOf[K, V] with hash_combine(self, hasher) {
+pub impl[K, V] Hash for NSDictionaryOf[K, V] with fn hash_combine(self, hasher) {
   self.0.hash_combine(hasher)
 }
 
@@ -217,7 +221,7 @@ pub impl[K, V] Hash for NSDictionaryOf[K, V] with hash_combine(self, hasher) {
 pub extend NSDictionaryOf with Hash::{hash_combine, hash}
 
 ///|
-pub impl[K, V] Show for NSDictionaryOf[K, V] with output(self, logger) {
+pub impl[K, V] Show for NSDictionaryOf[K, V] with fn output(self, logger) {
   self.0.output(logger)
 }
 
@@ -240,7 +244,7 @@ pub fn[K : @Objc2Runtime.ObjCObject, V : @Objc2Runtime.ObjCObject] NSDictionaryO
 
 ///|
 /// Number of key-value entries in the dictionary.
-pub fn[K, V] NSDictionaryOf::len(self : NSDictionaryOf[K, V]) -> Int {
+pub fn[K, V] NSDictionaryOf::len(self : NSDictionaryOf[K, V]) -> Int32 {
   self.0.len().to_int()
 }
 
@@ -341,21 +345,21 @@ pub fn[K, V] NSMutableDictionaryOf::as_nsdictionary_of(
 }
 
 ///|
-pub impl[K, V] @Objc2Runtime.ObjCObject for NSMutableDictionaryOf[K, V] with as_object(
+pub impl[K, V] @Objc2Runtime.ObjCObject for NSMutableDictionaryOf[K, V] with fn as_object(
   self,
 ) {
   self.0.as_object()
 }
 
 ///|
-pub impl[K, V] @Objc2Runtime.ObjCObject for NSMutableDictionaryOf[K, V] with from_object(
+pub impl[K, V] @Objc2Runtime.ObjCObject for NSMutableDictionaryOf[K, V] with fn from_object(
   raw,
 ) {
   NSMutableDictionaryOf(NSMutableDictionary::from_object(raw))
 }
 
 ///|
-pub impl[K, V] @Objc2Runtime.ObjCObject for NSMutableDictionaryOf[K, V] with static_class() {
+pub impl[K, V] @Objc2Runtime.ObjCObject for NSMutableDictionaryOf[K, V] with fn static_class() {
   NSMutableDictionary::static_class()
 }
 
@@ -368,7 +372,7 @@ pub extend NSMutableDictionaryOf with @Objc2Runtime.ObjCObject::{
 }
 
 ///|
-pub impl[K, V] Eq for NSMutableDictionaryOf[K, V] with equal(self, other) {
+pub impl[K, V] Eq for NSMutableDictionaryOf[K, V] with fn equal(self, other) {
   self.0 == other.0
 }
 
@@ -376,7 +380,7 @@ pub impl[K, V] Eq for NSMutableDictionaryOf[K, V] with equal(self, other) {
 pub extend NSMutableDictionaryOf with Eq::{equal, not_equal}
 
 ///|
-pub impl[K, V] Hash for NSMutableDictionaryOf[K, V] with hash_combine(
+pub impl[K, V] Hash for NSMutableDictionaryOf[K, V] with fn hash_combine(
   self,
   hasher,
 ) {
@@ -387,7 +391,7 @@ pub impl[K, V] Hash for NSMutableDictionaryOf[K, V] with hash_combine(
 pub extend NSMutableDictionaryOf with Hash::{hash_combine, hash}
 
 ///|
-pub impl[K, V] Show for NSMutableDictionaryOf[K, V] with output(self, logger) {
+pub impl[K, V] Show for NSMutableDictionaryOf[K, V] with fn output(self, logger) {
   self.0.output(logger)
 }
 
@@ -417,7 +421,7 @@ pub fn[K : @Objc2Runtime.ObjCObject, V : @Objc2Runtime.ObjCObject] NSMutableDict
 /// Number of entries (`count`).
 pub fn[K, V] NSMutableDictionaryOf::len(
   self : NSMutableDictionaryOf[K, V],
-) -> Int {
+) -> Int32 {
   self.0.as_nsdictionary().len().to_int()
 }
 
@@ -534,7 +538,9 @@ pub fn[K : @Objc2Runtime.ObjCObject, V] NSDictionaryOf::keys_iter(
 pub fn[K, V : @Objc2Runtime.ObjCObject] NSDictionaryOf::values_iter(
   self : NSDictionaryOf[K, V],
 ) -> Iter[V] {
-        @Objc2Runtime.fast_enumerate(self.0.object_enumerator().as_object()).map(V::from_object)
+  @Objc2Runtime.fast_enumerate(self.0.object_enumerator().as_object()).map(
+    V::from_object,
+  )
 }
 
 ///|
@@ -544,14 +550,16 @@ pub fn[K : @Objc2Runtime.ObjCObject, V : @Objc2Runtime.ObjCObject] NSDictionaryO
   self : NSDictionaryOf[K, V],
 ) -> Iter2[K, V] {
   let keys = self.keys_iter()
-  Iter2(Iter(fn() {
-    for k in keys {
-      if self.get(k) is Some(v) {
-        return Some((k, v))
+  Iter2(
+    Iter(fn() {
+      for k in keys {
+        if self.get(k) is Some(v) {
+          return Some((k, v))
+        }
       }
-    }
-    None
-  }))
+      None
+    }),
+  )
 }
 
 ///|
@@ -575,7 +583,8 @@ pub fn[K, V : @Objc2Runtime.ObjCObject] NSDictionaryOf::get_str(
   self : NSDictionaryOf[K, V],
   key : String,
 ) -> V? {
-  match self.0.object_for_key(NSObject::from_object(NSString::of(key).as_object())) {
+  match
+    self.0.object_for_key(NSObject::from_object(NSString::of(key).as_object())) {
     None => None
     Some(obj) => Some(V::from_object(obj.as_object()))
   }

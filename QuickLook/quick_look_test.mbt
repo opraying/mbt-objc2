@@ -32,7 +32,9 @@ test "QLThumbnail create from system plist" {
   assert_true(@QuickLook.ql_thumbnail_get_type_id() > 0UL)
   let url = need(
     @CoreFoundation.cf_url_from_file_path(
-      b"/System/Library/CoreServices/SystemVersion.plist", is_directory=false),
+      b"/System/Library/CoreServices/SystemVersion.plist",
+      is_directory=false,
+    ),
     "plist url",
   )
   let thumb = need(
@@ -45,7 +47,9 @@ test "QLThumbnail create from system plist" {
     "QLThumbnailCreate",
   )
   assert_eq(
-    @CoreFoundation.cf_get_type_id(@QuickLook.qlthumbnail_as_cftype(thumb.raw())),
+    @CoreFoundation.cf_get_type_id(
+      @QuickLook.qlthumbnail_as_cftype(thumb.raw()),
+    ),
     @QuickLook.ql_thumbnail_get_type_id(),
   )
   assert_true(@QuickLook.ql_thumbnail_get_maximum_size(thumb.raw()).width > 0.0)
@@ -60,14 +64,19 @@ test "QLThumbnail create from system plist" {
   )
   let s = @CoreFoundation.cfurl_get_string(copied.raw())
   assert_true(@CoreFoundation.cfstring_length(s) > 0L)
-  assert_true(@CoreFoundation.cfstring_to_string(s).has_suffix("SystemVersion.plist"))
+  assert_true(
+    @CoreFoundation.cfstring_to_string(s).has_suffix("SystemVersion.plist"),
+  )
 }
+
 ///|
 test "QLThumbnailImageCreate renders a PNG thumbnail" {
   guard has_qlthumbnail() else { return }
   let url = need(
     @CoreFoundation.cf_url_from_file_path(
-      b"/System/Library/CoreServices/Dock.app/Contents/Resources/url@2x.png", is_directory=false),
+      b"/System/Library/CoreServices/Dock.app/Contents/Resources/url@2x.png",
+      is_directory=false,
+    ),
     "png url",
   )
   let img = @QuickLook.ql_thumbnail_image_create(
@@ -79,7 +88,10 @@ test "QLThumbnailImageCreate renders a PNG thumbnail" {
   assert_true(img is Some(_))
   // A missing file yields no thumbnail.
   let missing = need(
-    @CoreFoundation.cf_url_from_file_path(b"/nonexistent/objc2-missing.png", is_directory=false),
+    @CoreFoundation.cf_url_from_file_path(
+      b"/nonexistent/objc2-missing.png",
+      is_directory=false,
+    ),
     "missing url",
   )
   assert_true(
@@ -95,7 +107,9 @@ test "QLThumbnailImageCreate renders a PNG thumbnail" {
 
 ///|
 test "QLPreviewReply and QLPreviewReplyAttachment value objects" {
-  let url = @Foundation.NSURL::from_file_path(@Foundation.NSString::of("/System/Library/CoreServices/SystemVersion.plist"))
+  let url = @Foundation.NSURL::from_file_path(
+    @Foundation.NSString::of("/System/Library/CoreServices/SystemVersion.plist"),
+  )
   let reply = @QuickLook.QLPreviewReply::alloc().init_with_file_url(url)
   reply.set_title("System Version")
   assert_eq(reply.title(), "System Version")
@@ -104,16 +118,15 @@ test "QLPreviewReply and QLPreviewReplyAttachment value objects" {
 
   let png = need(@UniformTypeIdentifiers.ut_type_png(), "UTTypePNG")
   let att = @QuickLook.QLPreviewReplyAttachment::alloc().init_with_data(
-      @Foundation.NSData::from_bytes(b"\x89PNG"),
-      content_type=png,
-    )
-  assert_eq(att.data().to_bytes(), b"\x89PNG")
-  assert_eq(
-    att.content_type().identifier(),
-    "public.png",
+    @Foundation.NSData::from_bytes(b"\x89PNG"),
+    content_type=png,
   )
+  assert_eq(att.data().to_bytes(), b"\x89PNG")
+  assert_eq(att.content_type().identifier(), "public.png")
   reply.set_attachments(
-    @Foundation.NSDictionaryOf::from_pairs([(@Foundation.NSString::of("img"), att)]),
+    @Foundation.NSDictionaryOf::from_pairs([
+      (@Foundation.NSString::of("img"), att),
+    ]),
   )
   assert_eq(reply.attachments().len(), 1)
 }

@@ -5,7 +5,7 @@
 
 ///|
 fn sem_ty(spelling : String, encode : String) -> TypeIr {
-  { spelling, encode, nullability: None }
+  { spelling, encode, nullability: None, }
 }
 
 ///|
@@ -131,9 +131,9 @@ test "BOOL + NSError ** long-tail: return value decides, slot only on failure" {
             class_method: false,
             return_ty: sem_ty("BOOL", "B"),
             args: [
-              { name: "right", ty: sem_ty("id", "@") },
-              { name: "error", ty: err_ty },
-              { name: "flags", ty: sem_ty("int", "i") },
+              { name: "right", ty: sem_ty("id", "@"), },
+              { name: "error", ty: err_ty, },
+              { name: "flags", ty: sem_ty("int", "i"), },
             ],
           },
         ],
@@ -171,13 +171,13 @@ test "foreign category emits free functions on the qualified owner" {
             class_method: false,
             return_ty: sem_ty("NSUserActivity *", "@"),
             args: [
-              { name: "a", ty: sem_ty("id", "@") },
-              { name: "b", ty: sem_ty("long", "q") },
-              { name: "c", ty: sem_ty("id", "@") },
-              { name: "d", ty: sem_ty("id", "@") },
-              { name: "e", ty: sem_ty("id", "@") },
-              { name: "f", ty: sem_ty("id", "@") },
-              { name: "g", ty: sem_ty("id", "@") },
+              { name: "a", ty: sem_ty("id", "@"), },
+              { name: "b", ty: sem_ty("long", "q"), },
+              { name: "c", ty: sem_ty("id", "@"), },
+              { name: "d", ty: sem_ty("id", "@"), },
+              { name: "e", ty: sem_ty("id", "@"), },
+              { name: "f", ty: sem_ty("id", "@"), },
+              { name: "g", ty: sem_ty("id", "@"), },
             ],
           },
         ],
@@ -215,17 +215,18 @@ test "foreign category emits free functions on the qualified owner" {
   inspect(out.mbt.contains("type NSUserActivity"), content="false")
   // Long-tail stub symbol carries the declaring framework.
   inspect(
-    out.c.contains("objc2_NSUserActivity_AppClip_copyStateWithName_count_extra_pad_more_last_seven_("),
+    out.c.contains(
+      "objc2_NSUserActivity_AppClip_copyStateWithName_count_extra_pad_more_last_seven_(",
+    ),
     content="true",
   )
   inspect(
-    out.mbt.contains("= \"objc2_NSUserActivity_AppClip_copyStateWithName_count_extra_pad_more_last_seven_\""),
+    out.mbt.contains(
+      "= \"objc2_NSUserActivity_AppClip_copyStateWithName_count_extra_pad_more_last_seven_\"",
+    ),
     content="true",
   )
-  inspect(
-    out.mbt.contains("-> @Foundation.NSUserActivity? {"),
-    content="true",
-  )
+  inspect(out.mbt.contains("-> @Foundation.NSUserActivity? {"), content="true")
 }
 
 ///|
@@ -237,7 +238,12 @@ test "foreign category on an unnamed class is a skip, not a type" {
         super_name: None,
         framework: "",
         methods: [
-          { selector: "kitThing", class_method: false, return_ty: sem_ty("id", "@"), args: [] },
+          {
+            selector: "kitThing",
+            class_method: false,
+            return_ty: sem_ty("id", "@"),
+            args: [],
+          },
         ],
       },
     ],
@@ -272,7 +278,12 @@ test "protocol class methods merge into conforming classes" {
         super_name: Some("NSObject"),
         framework: "",
         methods: [
-          { selector: "title", class_method: false, return_ty: sem_ty("id", "@"), args: [] },
+          {
+            selector: "title",
+            class_method: false,
+            return_ty: sem_ty("id", "@"),
+            args: [],
+          },
         ],
       },
       {
@@ -280,7 +291,12 @@ test "protocol class methods merge into conforming classes" {
         super_name: Some("Doc"),
         framework: "",
         methods: [
-          { selector: "page", class_method: false, return_ty: sem_ty("long", "q"), args: [] },
+          {
+            selector: "page",
+            class_method: false,
+            return_ty: sem_ty("long", "q"),
+            args: [],
+          },
         ],
       },
     ],
@@ -302,7 +318,10 @@ test "protocol class methods merge into conforming classes" {
     ),
     content="true",
   )
-  inspect(out.mbt.contains("pub fn SubDoc::supports_secure_coding() -> Bool {"), content="true")
+  inspect(
+    out.mbt.contains("pub fn SubDoc::supports_secure_coding() -> Bool {"),
+    content="true",
+  )
 }
 
 ///|
@@ -316,8 +335,18 @@ test "protocol class methods: unavailable markers are never inherited" {
         super_name: None,
         framework: "",
         methods: [
-          { selector: "arrowBase", class_method: true, return_ty: sem_ty("CGFloat", "d"), args: [] },
-          { selector: "!arrowHeight", class_method: true, return_ty: sem_ty("CGFloat", "d"), args: [] },
+          {
+            selector: "arrowBase",
+            class_method: true,
+            return_ty: sem_ty("CGFloat", "d"),
+            args: [],
+          },
+          {
+            selector: "!arrowHeight",
+            class_method: true,
+            return_ty: sem_ty("CGFloat", "d"),
+            args: [],
+          },
         ],
       },
       {
@@ -325,13 +354,28 @@ test "protocol class methods: unavailable markers are never inherited" {
         super_name: Some("NSObject"),
         framework: "",
         methods: [
-          { selector: "!arrowBase", class_method: true, return_ty: sem_ty("CGFloat", "d"), args: [] },
-          { selector: "tag", class_method: false, return_ty: sem_ty("long", "q"), args: [] },
+          {
+            selector: "!arrowBase",
+            class_method: true,
+            return_ty: sem_ty("CGFloat", "d"),
+            args: [],
+          },
+          {
+            selector: "tag",
+            class_method: false,
+            return_ty: sem_ty("long", "q"),
+            args: [],
+          },
         ],
       },
     ],
     functions: [
-      { name: "@conforms:Pop:Methods", framework: "", return_ty: sem_ty("Methods", "@"), args: [] },
+      {
+        name: "@conforms:Pop:Methods",
+        framework: "",
+        return_ty: sem_ty("Methods", "@"),
+        args: [],
+      },
     ],
     constants: [],
     docs: Map([]),
@@ -386,12 +430,15 @@ test "status return folded into an out slot is kept in last_status" {
         framework: "",
         return_ty: sem_ty("CGLError", "i"),
         args: [
-          { name: "attribs", ty: sem_ty("const CGLPixelFormatAttribute *", "r^i") },
+          {
+            name: "attribs",
+            ty: sem_ty("const CGLPixelFormatAttribute *", "r^i"),
+          },
           {
             name: "pix",
             ty: sem_ty("CGLPixelFormatObj *", "^^{_CGLPixelFormatObject}"),
           },
-          { name: "npix", ty: sem_ty("GLint *", "^i") },
+          { name: "npix", ty: sem_ty("GLint *", "^i"), },
         ],
       },
     ],
@@ -401,11 +448,17 @@ test "status return folded into an out slot is kept in last_status" {
   let out = emit(ir, "cgl.generated.c").unwrap()
   inspect(
     out.c.contains("  int32_t os_status = CGLChoosePixelFormat(") &&
-    out.c.contains("  objc2_set_last_status(os_status);\n  if (os_status != 0) {"),
+    out.c.contains(
+      "  objc2_set_last_status(os_status);\n  if (os_status != 0) {",
+    ),
     content="true",
   )
-  inspect(out.c.contains("void objc2_set_last_status(int32_t status);"), content="true")
+  inspect(
+    out.c.contains("void objc2_set_last_status(int32_t status);"),
+    content="true",
+  )
 }
+
 ///|
 test "clang: char-array constants and protocol class properties" {
   let h =
@@ -422,14 +475,21 @@ test "clang: char-array constants and protocol class properties" {
   let ir = parse_header("Doc.h", h).unwrap()
   let sym = ir.function("@sym:DocKitVersionString").unwrap()
   inspect(sym.return_ty.encode, content="[C]")
-  inspect(ir.function("@sym:DocKitName").unwrap().return_ty.encode, content="r*")
+  inspect(
+    ir.function("@sym:DocKitName").unwrap().return_ty.encode,
+    content="r*",
+  )
   let out = emit(ir, "doc.generated.m").unwrap()
-  inspect(out.mbt.contains("pub fn Doc::supports_secure_coding() -> "), content="true")
+  inspect(
+    out.mbt.contains("pub fn Doc::supports_secure_coding() -> "),
+    content="true",
+  )
   inspect(
     out.mbt.contains("@Objc2Runtime.symbol_cstr(b\"DocKitVersionString\")"),
     content="true",
   )
 }
+
 ///|
 test "class whose methods all skip still emits its type" {
   let ir : HeaderIr = {
@@ -453,5 +513,8 @@ test "class whose methods all skip still emits its type" {
     docs: Map([]),
   }
   let out = emit(ir, "fe.generated.m").unwrap()
-  inspect(out.mbt.contains("pub struct NSFastEnumeration(Object)"), content="true")
+  inspect(
+    out.mbt.contains("pub struct NSFastEnumeration(Object)"),
+    content="true",
+  )
 }

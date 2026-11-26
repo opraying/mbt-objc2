@@ -41,8 +41,14 @@ test "const struct pointer: flattened fields, Option when nullable" {
     ),
     content="true",
   )
-  inspect(out.c.contains("objc2_struct_CGRect rect;\n  rect.f0 = rect_f0;"), content="true")
-  inspect(out.c.contains("objc2_struct_CGAffineTransform m;\n  m.f0 = m_f0;"), content="true")
+  inspect(
+    out.c.contains("objc2_struct_CGRect rect;\n  rect.f0 = rect_f0;"),
+    content="true",
+  )
+  inspect(
+    out.c.contains("objc2_struct_CGAffineTransform m;\n  m.f0 = m_f0;"),
+    content="true",
+  )
   // Non-null: plain fields, no wrapper.
   inspect(
     out.mbt.contains(
@@ -62,9 +68,20 @@ test "non-const struct pointer: zeroed local, tuple result via TLS lanes" {
     ),
     content="true",
   )
-  inspect(out.mbt.contains("height: @Objc2Runtime.lane_f64(7) } } : @CoreFoundation.CGRect))"), content="true")
-  inspect(out.c.contains("__builtin_memset(&slice, 0, sizeof(slice));"), content="true")
-  inspect(out.c.contains("objc2_set_lane_f64(4, remainder.f0);"), content="true")
+  inspect(
+    out.mbt.contains(
+      "height: @Objc2Runtime.lane_f64(7) } } : @CoreFoundation.CGRect))",
+    ),
+    content="true",
+  )
+  inspect(
+    out.c.contains("__builtin_memset(&slice, 0, sizeof(slice));"),
+    content="true",
+  )
+  inspect(
+    out.c.contains("objc2_set_lane_f64(4, remainder.f0);"),
+    content="true",
+  )
   // Status return + out struct: `(Bool, (x, y, w, h))`.
   inspect(
     out.mbt.contains(
@@ -86,9 +103,15 @@ test "array-like struct pointers keep the untyped shape" {
   // plural name + count is a typed input array now (struct_array_wbtest.mbt)
   inspect(out.mbt.contains("points : CFType, count : Int64"), content="false")
   // `CGPoint buffer[]` (non-opaque struct pointer)
-  inspect(out.mbt.contains("range_length : Int64, buffer : @Objc2Runtime.Ptr)"), content="true")
+  inspect(
+    out.mbt.contains("range_length : Int64, buffer : @Objc2Runtime.Ptr)"),
+    content="true",
+  )
   // ObjC `drawRects:count:`: typed input array now
-  inspect(out.mbt.contains("rects : @Objc2Runtime.Ptr, count : Int64"), content="false")
+  inspect(
+    out.mbt.contains("rects : @Objc2Runtime.Ptr, count : Int64"),
+    content="false",
+  )
 }
 
 ///|
@@ -130,16 +153,26 @@ test "nullable CF arguments take an Option; allocators stay CFType" {
     ),
     content="true",
   )
-  inspect(out.mbt.contains("None => @Objc2Runtime.null_cfstring()"), content="true")
   inspect(
-    out.mbt.contains("pub fn cg_color_maybe(color : @Objc2Runtime.CGColor?) -> Unit {"),
+    out.mbt.contains("None => @Objc2Runtime.null_cfstring()"),
     content="true",
   )
   inspect(
-    out.mbt.contains("pub fn Host::set_color(self : Host, c : @Objc2Runtime.CGColor?) -> Unit {"),
+    out.mbt.contains(
+      "pub fn cg_color_maybe(color : @Objc2Runtime.CGColor?) -> Unit {",
+    ),
     content="true",
   )
-  inspect(out.mbt.contains("None => @Objc2Runtime.null_cgcolor()"), content="true")
+  inspect(
+    out.mbt.contains(
+      "pub fn Host::set_color(self : Host, c : @Objc2Runtime.CGColor?) -> Unit {",
+    ),
+    content="true",
+  )
+  inspect(
+    out.mbt.contains("None => @Objc2Runtime.null_cgcolor()"),
+    content="true",
+  )
   // Nonnull stays a direct extern bind.
   inspect(
     out.mbt.contains(
@@ -161,11 +194,15 @@ test "CF subtype upcasts from typedef chains and shared struct tags" {
     content="true",
   )
   inspect(
-    txt.contains("pub fn CVPixelBuffer::as_cvbuffer(self : CVPixelBuffer) -> CVBuffer {"),
+    txt.contains(
+      "pub fn CVPixelBuffer::as_cvbuffer(self : CVPixelBuffer) -> CVBuffer {",
+    ),
     content="true",
   )
   inspect(
-    txt.contains("pub fn CVImageBuffer::as_cvbuffer(self : CVImageBuffer) -> CVBuffer {"),
+    txt.contains(
+      "pub fn CVImageBuffer::as_cvbuffer(self : CVImageBuffer) -> CVBuffer {",
+    ),
     content="true",
   )
   inspect(txt.contains("CVBuffer::as_cvimagebuffer"), content="false")
@@ -173,12 +210,19 @@ test "CF subtype upcasts from typedef chains and shared struct tags" {
   // Seeding from an existing opaques file keeps the relation.
   let seeded : Map[String, Bool] = Map([])
   seed_existing_opaques(txt, seeded)
-  inspect(seeded.contains(opaque_super_key("CVPixelBuffer", "CVImageBuffer")), content="true")
+  inspect(
+    seeded.contains(opaque_super_key("CVPixelBuffer", "CVImageBuffer")),
+    content="true",
+  )
 }
+
 ///|
 test "protocol conformance emits as_<protocol> upcasts" {
   let ir = sp_ir()
-  inspect(ir.function("@conforms:Host:MediaTiming").unwrap().return_ty.spelling, content="MediaTiming")
+  inspect(
+    ir.function("@conforms:Host:MediaTiming").unwrap().return_ty.spelling,
+    content="MediaTiming",
+  )
   let out = sp_out()
   inspect(
     out.mbt.contains(

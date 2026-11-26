@@ -12,9 +12,10 @@ test "NSData write_to_file" {
   assert_true(data.write_to_file(tmp))
   let read_back = @Foundation.NSData::data_with_contents_of_file(tmp).unwrap()
   assert_eq(read_back.to_bytes(), payload)
-  try {
-    @Foundation.NSFileManager::default_manager().remove_item_at_path(tmp) |> ignore
-  } catch {
+  try
+    @Foundation.NSFileManager::default_manager().remove_item_at_path(tmp)
+    |> ignore
+  catch {
     _ => ()
   }
 }

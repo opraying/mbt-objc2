@@ -33,7 +33,6 @@ fn ascii(s : String, nul : Bool) -> Bytes {
   Bytes::from_array(a)
 }
 
-
 ///|
 fn cfs(s : String) -> @Objc2Runtime.CFRetained[@CoreFoundation.CFString] {
   need(@CoreFoundation.cf_string_from_utf8(ascii(s, false)), s)
@@ -48,7 +47,9 @@ fn u32_le(b : Bytes) -> Int64 {
 }
 
 ///|
-fn reach_name(name : String) -> @Objc2Runtime.CFRetained[@SystemConfiguration.SCNetworkReachability]? {
+fn reach_name(
+  name : String,
+) -> @Objc2Runtime.CFRetained[@SystemConfiguration.SCNetworkReachability]? {
   @SystemConfiguration.sc_network_reachability_create_with_name(
     @CoreFoundation.cf_null(),
     name,
@@ -62,9 +63,9 @@ fn is_macos() -> Bool {
   try {
     match
       @SystemConfiguration.sc_dynamic_store_copy_computer_name(
-          None,
-          None, // CFStringEncoding out
-        ) {
+        None,
+        None, // CFStringEncoding out
+      ) {
       None => false
       Some(_) => true
     }
@@ -80,9 +81,9 @@ test "SCDynamicStoreCopyComputerName" {
   assert_true(@SystemConfiguration.sc_dynamic_store_get_type_id() > 0UL)
   let name = need(
     @SystemConfiguration.sc_dynamic_store_copy_computer_name(
-        None,
-        None, // CFStringEncoding out
-      ),
+      None,
+      None, // CFStringEncoding out
+    ),
     "SCDynamicStoreCopyComputerName",
   )
   assert_true(@CoreFoundation.cfstring_length(name.raw()) > 0L)
@@ -90,7 +91,10 @@ test "SCDynamicStoreCopyComputerName" {
 
 ///|
 test "SCNetworkReachability create with name" {
-  let target = need(reach_name("localhost"), "SCNetworkReachabilityCreateWithName")
+  let target = need(
+    reach_name("localhost"),
+    "SCNetworkReachabilityCreateWithName",
+  )
   assert_eq(
     @CoreFoundation.cf_get_type_id(
       @SystemConfiguration.scnetworkreachability_as_cftype(target.raw()),
@@ -131,12 +135,8 @@ test "SCNetworkReachabilityGetFlags localhost is reachable" {
   )
   let f = u32_le(flags)
   assert_true(
-    (
-      f &
-      @SystemConfiguration.SCNetworkReachabilityFlags::reachable()
-        .bits()
-    ) !=
-      0L,
+    (f & @SystemConfiguration.SCNetworkReachabilityFlags::reachable().bits()) !=
+    0L,
   )
   target.release()
 }
@@ -154,24 +154,30 @@ test "SCDynamicStore local host name, IPv4 key" {
     "SCDynamicStoreCreate",
   )
   match
-    @SystemConfiguration.sc_dynamic_store_copy_local_host_name(Some(store.raw())) {
+    @SystemConfiguration.sc_dynamic_store_copy_local_host_name(
+      Some(store.raw()),
+    ) {
     None => ()
-    Some(host) => {
-      assert_true(@CoreFoundation.cfstring_length(host.raw()) > 0L)
-    }
+    Some(host) => assert_true(@CoreFoundation.cfstring_length(host.raw()) > 0L)
   }
   let key = need(
     @SystemConfiguration.sc_dynamic_store_key_create_network_global_entity(
-        @CoreFoundation.cf_null(),
-        need(@SystemConfiguration.k_sc_dynamic_store_domain_state(), "State:"),
-        need(@SystemConfiguration.k_sc_ent_net_i_pv4(), "IPv4"),
-      ),
+      @CoreFoundation.cf_null(),
+      need(@SystemConfiguration.k_sc_dynamic_store_domain_state(), "State:"),
+      need(@SystemConfiguration.k_sc_ent_net_i_pv4(), "IPv4"),
+    ),
     "SCDynamicStoreKeyCreateNetworkGlobalEntity",
   )
-  assert_eq(@CoreFoundation.cfstring_to_string(key.raw()), "State:/Network/Global/IPv4")
+  assert_eq(
+    @CoreFoundation.cfstring_to_string(key.raw()),
+    "State:/Network/Global/IPv4",
+  )
   // Value is absent when offline; only the call shape is checked.
   match
-    @SystemConfiguration.sc_dynamic_store_copy_value(Some(store.raw()), key.raw()) {
+    @SystemConfiguration.sc_dynamic_store_copy_value(
+      Some(store.raw()),
+      key.raw(),
+    ) {
     None => ()
     Some(_) => ()
   }
@@ -220,7 +226,10 @@ test "SCNetworkInterfaceCopyAll" {
   )
   let n = @CoreFoundation.cf_array_count(all.raw())
   assert_true(n > 0L)
-  let first = need(@CoreFoundation.cf_array_get_value(all.raw(), 0L), "interface 0")
+  let first = need(
+    @CoreFoundation.cf_array_get_value(all.raw(), 0L),
+    "interface 0",
+  )
   assert_eq(
     @CoreFoundation.cf_get_type_id(first),
     @SystemConfiguration.sc_network_interface_get_type_id(),
@@ -229,10 +238,17 @@ test "SCNetworkInterfaceCopyAll" {
 
 ///|
 test "SystemConfiguration constants" {
-  assert_eq(@SystemConfiguration.SCNetworkReachabilityFlags::reachable().bits(), 2L)
-  assert_eq(@SystemConfiguration.SCNetworkReachabilityFlags::is_local_address().bits(), 0x10000L)
+  assert_eq(
+    @SystemConfiguration.SCNetworkReachabilityFlags::reachable().bits(),
+    2L,
+  )
+  assert_eq(
+    @SystemConfiguration.SCNetworkReachabilityFlags::is_local_address().bits(),
+    0x10000L,
+  )
   assert_eq(@SystemConfiguration.kSCStatusReachabilityUnknown, 4001U)
 }
+
 ///|
 /// `SCDynamicStoreCopyConsoleUser` is API_UNAVAILABLE(ios). The binding is
 /// resolved at run time (Objc2Tools `weak_fns`), so this test links on

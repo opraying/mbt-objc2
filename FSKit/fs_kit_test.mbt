@@ -36,8 +36,8 @@ test "FSFileName from C string, bytes, NSString, and NSData" {
   assert_eq(need(from_bytes.string(), "string"), "abc")
 
   let from_data = @FSKit.FSFileName::name_with_data(
-      @Foundation.NSData::from_bytes(b"x.y"),
-    )
+    @Foundation.NSData::from_bytes(b"x.y"),
+  )
   assert_eq(need(from_data.string(), "string"), "x.y")
   assert_true(from_data == @FSKit.FSFileName::name_with_c_string("x.y"))
   assert_true(from_data != name)
@@ -74,7 +74,9 @@ test "FSItemAttributes setters mark attributes valid" {
   assert_false(attrs.is_valid(@FSKit.FSItemAttribute::size()))
 
   let req = @FSKit.FSItemGetAttributesRequest::new()
-  req.set_wanted_attributes(@FSKit.FSItemAttribute::size() | @FSKit.FSItemAttribute::mode())
+  req.set_wanted_attributes(
+    @FSKit.FSItemAttribute::size() | @FSKit.FSItemAttribute::mode(),
+  )
   assert_true(req.is_attribute_wanted(@FSKit.FSItemAttribute::size()))
   assert_true(req.is_attribute_wanted(@FSKit.FSItemAttribute::mode()))
   assert_false(req.is_attribute_wanted(@FSKit.FSItemAttribute::uid()))
@@ -84,8 +86,8 @@ test "FSItemAttributes setters mark attributes valid" {
 ///|
 test "FSStatFSResult initWithFileSystemTypeName: and counters" {
   let st = @FSKit.FSStatFSResult::alloc().init_with_file_system_type_name(
-      @Foundation.NSString::of("mbtfs"),
-    )
+    @Foundation.NSString::of("mbtfs"),
+  )
   assert_eq(st.file_system_type_name(), "mbtfs")
   st.set_block_size(4096L)
   st.set_io_size(65536L)
@@ -112,11 +114,14 @@ test "FSContainerStatus, FSEntityIdentifier, FSMetadataRange, capabilities" {
   let ready = @FSKit.FSContainerStatus::ready()
   assert_eq(ready.state(), @FSKit.FSContainerStateReady)
   assert_true(ready.status() is None)
-  assert_eq(@FSKit.FSContainerStatus::active().state(), @FSKit.FSContainerStateActive)
+  assert_eq(
+    @FSKit.FSContainerStatus::active().state(),
+    @FSKit.FSContainerStateActive,
+  )
   let err = @Foundation.NSError::new(
-      @FSKit.FSErrorResourceDamaged,
-      @Foundation.NSString::of("FSKitTestDomain"),
-    )
+    @FSKit.FSErrorResourceDamaged,
+    @Foundation.NSString::of("FSKitTestDomain"),
+  )
   let blocked = @FSKit.FSContainerStatus::blocked_with_status(err)
   assert_eq(blocked.state(), @FSKit.FSContainerStateBlocked)
   assert_eq(need(blocked.status(), "status").code(), 4502L)
@@ -126,19 +131,16 @@ test "FSContainerStatus, FSEntityIdentifier, FSMetadataRange, capabilities" {
     "NSUUID",
   )
   let ident = @FSKit.FSEntityIdentifier::alloc().init_with_uuid(uuid)
-  assert_eq(
-    ident.uuid().to_str(),
-    "E621E1F8-C36C-495A-93FC-0C247A3E6E5F",
-  )
+  assert_eq(ident.uuid().to_str(), "E621E1F8-C36C-495A-93FC-0C247A3E6E5F")
   assert_true(ident.qualifier() is None)
   ident.set_qualifier(Some(@Foundation.NSData::from_bytes(b"\x01\x02")))
   assert_eq(need(ident.qualifier(), "qualifier").to_bytes(), b"\x01\x02")
 
   let range = @FSKit.FSMetadataRange::range_with_offset(
-      8192L,
-      segment_length=4096UL,
-      segment_count=3UL,
-    )
+    8192L,
+    segment_length=4096UL,
+    segment_count=3UL,
+  )
   assert_eq(range.start_offset(), 8192L)
   assert_eq(range.segment_length(), 4096UL)
   assert_eq(range.segment_count(), 3UL)
@@ -157,12 +159,16 @@ test "FSKit enum values match the SDK headers" {
   assert_eq(@FSKit.FSItemIDInvalid, 0UL)
   assert_eq(@FSKit.FSItemIDParentOfRoot, 1UL)
   assert_eq(@FSKit.FSItemIDRootDirectory, 2UL)
-  assert_eq(@FSKit.FSItemAttribute::inhibit_kernel_offloaded_io().bits(), (1L << 17))
+  assert_eq(
+    @FSKit.FSItemAttribute::inhibit_kernel_offloaded_io().bits(),
+    1L << 17,
+  )
   assert_eq(@FSKit.FSItemTypeSocket, 7L)
   assert_eq(@FSKit.FSErrorModuleLoadFailed, 4500L)
   assert_eq(@FSKit.FSMatchResultUsable, 3L)
   assert_eq(@FSKit.FSAccessMask::take_ownership().bits(), 8192L)
 }
+
 ///|
 test "FSKitVersionString (version_string.rs)" {
   let v = @FSKit.fs_kit_version_string()

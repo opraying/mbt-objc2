@@ -22,7 +22,7 @@ priv struct FnHeader {
 }
 
 ///|
-fn chars_slice(chars : Array[Char], from : Int, to : Int) -> String {
+fn chars_slice(chars : Array[Char], from : Int32, to : Int32) -> String {
   let buf = StringBuilder()
   for i in from..<to {
     buf.write_char(chars[i])
@@ -107,7 +107,7 @@ fn parse_fn_header(line : String) -> FnHeader? {
   if !last.is_empty() {
     params.push(last)
   }
-  Some({ kw, tparams, name, params, tail: chars_slice(chars, i + 1, n) })
+  Some({ kw, tparams, name, params, tail: chars_slice(chars, i + 1, n), })
 }
 
 ///|
@@ -178,7 +178,11 @@ fn nsstring_header(line : String) -> String? {
         }
         bounds.push("\{tv} : \{tr}")
         params.push("\{name} : \{tv}")
-        let bind = if name.has_suffix("~") { name[:name.length() - 1].to_owned() } else { name }
+        let bind = if name.has_suffix("~") {
+          name[:name.length() - 1].to_owned()
+        } else {
+          name
+        }
         lets.push("  let \{bind} = \{bind}.to_nsstring()")
       }
       _ => params.push(p)
@@ -297,7 +301,10 @@ fn fast_nsstring_getter_body(
     let l3 = body_lines[idx + 3].trim().to_owned()
     let pfx = "match @Objc2Runtime.msg_send_id_object("
     let sfx = ") {"
-    if !l0.has_prefix(pfx) || !l0.has_suffix(sfx) || l1 != "None => None" || l3 != "}" {
+    if !l0.has_prefix(pfx) ||
+      !l0.has_suffix(sfx) ||
+      l1 != "None => None" ||
+      l3 != "}" {
       return None
     }
     if l2 != "Some(o) => Some(NSString::from_object(o))" &&
@@ -313,12 +320,12 @@ fn fast_nsstring_getter_body(
   }
   let l0 = body_lines[idx].trim().to_owned()
   let pfx = if l0.has_prefix(
-    "NSString::from_object(@Objc2Runtime.nonnull_result(@Objc2Runtime.msg_send_id_object(",
-  ) {
+      "NSString::from_object(@Objc2Runtime.nonnull_result(@Objc2Runtime.msg_send_id_object(",
+    ) {
     "NSString::from_object(@Objc2Runtime.nonnull_result(@Objc2Runtime.msg_send_id_object("
   } else if l0.has_prefix(
-    "@Foundation.NSString::from_object(@Objc2Runtime.nonnull_result(@Objc2Runtime.msg_send_id_object(",
-  ) {
+      "@Foundation.NSString::from_object(@Objc2Runtime.nonnull_result(@Objc2Runtime.msg_send_id_object(",
+    ) {
     "@Foundation.NSString::from_object(@Objc2Runtime.nonnull_result(@Objc2Runtime.msg_send_id_object("
   } else {
     return None
@@ -380,7 +387,10 @@ pub fn rewrite_nsstring_returns(
   if !config.strings_bridged || !text.contains("NSString") {
     return text
   }
-  let lines : Array[String] = text.split("\n").map(fn(s) { s.to_owned() }).to_array()
+  let lines : Array[String] = text
+    .split("\n")
+    .map(fn(s) { s.to_owned() })
+    .to_array()
   let converted : Map[String, Bool] = Map([])
   for line in lines {
     if !(line.has_prefix("pub fn") || line.has_prefix("pub async fn")) ||
@@ -433,7 +443,11 @@ pub fn rewrite_nsstring_returns(
     let is_dep_fwd = i > 0 && lines[i - 1].has_prefix("#deprecated(")
     let is_cf_fwd = i >= 2 && lines[i - 2].has_prefix("/// Method form of `")
     let raw_callee = "\{h.name}_raw("
-    let body_text = lines[i + 1:end].iter().map(fn(s) { s }).collect().join("\n")
+    let body_text = lines[i + 1:end]
+      .iter()
+      .map(fn(s) { s })
+      .collect()
+      .join("\n")
     let is_raw_fwd = converted.contains("\{h.name}_raw") &&
       body_text.contains(raw_callee)
     let is_cf_callee_fwd = if is_cf_fwd && end == i + 2 {
@@ -463,26 +477,22 @@ pub fn rewrite_nsstring_returns(
           "  (\{expr}).map(fn(objc2_s) { @Objc2Runtime.nsstring_to_string(objc2_s.as_object()) })",
         )
       } else {
-        out.push(
-          "  @Objc2Runtime.nsstring_to_string((\{expr}).as_object())",
-        )
+        out.push("  @Objc2Runtime.nsstring_to_string((\{expr}).as_object())")
       }
+    } else if is_opt {
+      out.push("  ({")
+      for k in (i + 1)..<end {
+        out.push("  \{lines[k]}")
+      }
+      out.push(
+        "  }).map(fn(objc2_s) { @Objc2Runtime.nsstring_to_string(objc2_s.as_object()) })",
+      )
     } else {
-      if is_opt {
-        out.push("  ({")
-        for k in (i + 1)..<end {
-          out.push("  \{lines[k]}")
-        }
-        out.push(
-          "  }).map(fn(objc2_s) { @Objc2Runtime.nsstring_to_string(objc2_s.as_object()) })",
-        )
-      } else {
-        out.push("  @Objc2Runtime.nsstring_to_string({")
-        for k in (i + 1)..<end {
-          out.push("  \{lines[k]}")
-        }
-        out.push("  }.as_object())")
+      out.push("  @Objc2Runtime.nsstring_to_string({")
+      for k in (i + 1)..<end {
+        out.push("  \{lines[k]}")
       }
+      out.push("  }.as_object())")
     }
     out.push("}")
     i = end + 1
@@ -522,7 +532,8 @@ pub fn rewrite_nsstring_params(text : String) -> String {
 /// Methods every named opaque already has (`opaques.generated.mbt`), or that
 /// `Eq` / `Hash` / `Show` give it.
 fn is_opaque_builtin_method(m : String) -> Bool {
-  m.has_prefix("as_") || m.has_prefix("from_") ||
+  m.has_prefix("as_") ||
+  m.has_prefix("from_") ||
   m.has_prefix("try_from_") ||
   m == "equal" ||
   m == "not_equal" ||
@@ -583,9 +594,9 @@ fn is_plain_ident(s : String) -> Bool {
   if !((c0 >= 'a' && c0 <= 'z') || c0 == '_') {
     return false
   }
-  chars.iter().all(fn(c) {
-    (c >= 'a' && c <= 'z') || (c >= '0' && c <= '9') || c == '_'
-  })
+  chars
+  .iter()
+  .all(fn(c) { (c >= 'a' && c <= 'z') || (c >= '0' && c <= '9') || c == '_' })
 }
 
 ///|
@@ -687,8 +698,8 @@ pub fn add_cf_receiver_methods(
       match split_param(p) {
         Some((n, _)) if is_plain_ident(n) => names.push(n)
         // `name~ : T` (labelled) forwards as `name~`.
-        Some((n, _)) if n.has_suffix("~") && is_plain_ident(n[:n.length() - 1].to_owned()) =>
-          names.push(n)
+        Some((n, _)) if n.has_suffix("~") &&
+          is_plain_ident(n[:n.length() - 1].to_owned()) => names.push(n)
         _ => ok = false
       }
     }
@@ -795,7 +806,11 @@ fn cftype_header(line : String) -> String? {
         let tv = fresh_tparam(taken)
         bounds.push("\{tv} : \{bound}")
         params.push("\{name} : \{tv}")
-        let bind = if name.has_suffix("~") { name[:name.length() - 1].to_owned() } else { name }
+        let bind = if name.has_suffix("~") {
+          name[:name.length() - 1].to_owned()
+        } else {
+          name
+        }
         lets.push("  let \{bind} = \{bind}.\{conv}()")
       }
       _ => params.push(p)
@@ -880,12 +895,14 @@ pub fn rewrite_cftype_params(text : String) -> String {
       None => out.push(line)
       Some((name, params, tail)) => {
         let ps = split_top_commas(params)
-        let has_cf = ps.iter().any(fn(p) {
-          match split_param(p) {
-            Some((n, ty)) => n != "self" && cf_param_bound(ty) is Some(_)
-            None => false
-          }
-        })
+        let has_cf = ps
+          .iter()
+          .any(fn(p) {
+            match split_param(p) {
+              Some((n, ty)) => n != "self" && cf_param_bound(ty) is Some(_)
+              None => false
+            }
+          })
         let ret = match tail.split_once(" = ") {
           Some((r, _)) => r.trim().to_owned()
           None => ""

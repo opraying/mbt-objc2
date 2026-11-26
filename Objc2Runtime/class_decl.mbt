@@ -4,7 +4,7 @@
 /// Generated packages add typed methods with `P::on_<method>` (protocols
 /// and subclassable classes), the selector and `@encode` taken from the SDK:
 ///
-/// ```moonbit
+/// ```moonbit nocheck
 /// let delegate = @Objc2Runtime.ClassDecl::new("MyWindowDelegate")
 ///   |> @AppKit.NSWindowDelegate::on_window_will_close(fn(_me, _note) { … })
 ///   |> @AppKit.NSWindowDelegate::on_window_should_close(fn(_me, _sender) { true })
@@ -92,7 +92,7 @@ pub fn ClassDecl::with_methods(
   self : ClassDecl,
   f : (Methods) -> Methods,
 ) -> ClassDecl {
-  { ..self, methods: f(self.methods) }
+  { ..self, methods: f(self.methods), }
 }
 
 ///|
@@ -105,7 +105,7 @@ pub fn ClassDecl::with_factory(
   self : ClassDecl,
   f : (Object) -> Methods,
 ) -> ClassDecl {
-  { ..self, factory: Some(f) }
+  { ..self, factory: Some(f), }
 }
 
 ///|
@@ -118,7 +118,7 @@ fn ClassDecl::install_class_hooks(self : ClassDecl, cls : Class) -> Unit {
   bind_class_imps()
   objc2_class_register_default(cls, self.methods.host(), 0)
   match self.factory {
-    Some(f) => objc2_class_set_factory(cls, { call: fn(o) { f(o).host() } })
+    Some(f) => objc2_class_set_factory(cls, { call: fn(o) { f(o).host() }, })
     None => ()
   }
 }
@@ -231,7 +231,11 @@ fn sel_retain_family(sel : String) -> RetainFamily {
 /// `[super sel]` for an override with no arguments and no result
 /// (`viewDidLoad`, `awakeFromNib`): `me` is the instance, `decl` its
 /// declaration.
-pub fn ClassDecl::call_super(self : ClassDecl, me : Object, sel : String) -> Unit {
+pub fn ClassDecl::call_super(
+  self : ClassDecl,
+  me : Object,
+  sel : String,
+) -> Unit {
   msg_send_super_void(me, self.superclass(), sel_register(cstring(sel)))
 }
 
@@ -807,7 +811,7 @@ extern "C" fn objc2_class_attach_host(obj : Object, host : ClassHost) -> Bool = 
 /// during initialization already dispatch to MoonBit (and re-attached if
 /// `init` returns a distinct replacement object).
 ///
-/// ```moonbit
+/// ```moonbit nocheck
 /// let view = @AppKit.NSView::subclass("MyView")
 ///   |> @AppKit.NSView::on_draw_rect(fn(me, dirty) { … })
 ///   |> @Objc2Runtime.ClassDecl::instance_with(fn(o) {

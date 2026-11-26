@@ -32,9 +32,9 @@ test "proxy: dummy" {
 test "measurement: create" {
   let grams = @Foundation.NSUnitMass::grams()
   let mass = @Foundation.NSMeasurement::alloc().init_with_double_value(
-      10.0,
-      unit=grams.as_nsunit(),
-    )
+    10.0,
+    unit=grams.as_nsunit(),
+  )
   assert_eq(mass.double_value(), 10.0)
   assert_true(mass.unit() == grams.as_nsunit())
 }
@@ -43,7 +43,7 @@ test "measurement: create" {
 test "process_info: encoding_operating_system_version" {
   let info = @Foundation.NSProcessInfo::process_info()
   let version = info.operating_system_version()
-  let { major_version: major, minor_version: minor, patch_version: patch } = version
+  let { major_version: major, minor_version: minor, patch_version: patch, } = version
   assert_true(major >= 10L)
   assert_true(minor >= 0L && patch >= 0L)
   assert_eq(info.operating_system_version().major_version, major)
@@ -113,7 +113,7 @@ test "ObjCObject universal Eq Hash Show and dynamic cast" {
   assert_true(a1 != b)
   assert_eq(a1.to_string(), "alpha")
 
-  let map : Map[@Foundation.NSString, Int] = Map([])
+  let map : Map[@Foundation.NSString, Int32] = Map([])
   map.set(a1, 99)
   assert_eq(map.get(a2), Some(99))
   assert_eq(map.get(b), None)
@@ -221,29 +221,39 @@ test "NSUserDefaults string bool round-trip and remove" {
 
 ///|
 test "NSJSONSerialization serialize and deserialize NSDictionary round-trip" {
-  let tags = @Foundation.NSArray::of(
-    [@Foundation.NSString::of("objc"), @Foundation.NSString::of("moonbit")],
+  let tags = @Foundation.NSArray::of([
+    @Foundation.NSString::of("objc"),
+    @Foundation.NSString::of("moonbit"),
+  ])
+  let dict = @Foundation.NSDictionary::of_pairs([
+    (
+      @Foundation.NSString::of("pkg"),
+      @Foundation.NSString::of("Foundation").as_nsobject(),
+    ),
+    (
+      @Foundation.NSString::of("version"),
+      @Foundation.NSNumber::new_i64(2L).as_nsobject(),
+    ),
+    (
+      @Foundation.NSString::of("stable"),
+      @Foundation.NSNumber::new_bool(true).as_nsobject(),
+    ),
+    (@Foundation.NSString::of("tags"), tags.as_nsobject()),
+  ])
+  assert_true(
+    @Foundation.NSJSONSerialization::is_valid_json_object(dict.as_nsobject()),
   )
-  let dict = @Foundation.NSDictionary::of_pairs(
-    [
-      (@Foundation.NSString::of("pkg"), @Foundation.NSString::of("Foundation").as_nsobject()),
-      (@Foundation.NSString::of("version"), @Foundation.NSNumber::new_i64(2L).as_nsobject()),
-      (@Foundation.NSString::of("stable"), @Foundation.NSNumber::new_bool(true).as_nsobject()),
-      (@Foundation.NSString::of("tags"), tags.as_nsobject()),
-    ],
-  )
-  assert_true(@Foundation.NSJSONSerialization::is_valid_json_object(dict.as_nsobject()))
 
   let json_data = @Foundation.NSJSONSerialization::data_with_json_object(
-     dict.as_nsobject(),
-     options=@Objc2Runtime.Bitflags::new(0L),
-   )
+    dict.as_nsobject(),
+    options=@Objc2Runtime.Bitflags::new(0L),
+  )
   assert_true(json_data.len() > 0L)
 
   let decoded_obj = @Foundation.NSJSONSerialization::json_object_with_data(
-     json_data,
-     options=@Objc2Runtime.Bitflags::new(0L),
-   )
+    json_data,
+    options=@Objc2Runtime.Bitflags::new(0L),
+  )
   let decoded : @Foundation.NSDictionary = need(
     @Objc2Runtime.cast(decoded_obj),
     "cast NSDictionary",
@@ -300,11 +310,11 @@ test "NSRegularExpression match count range and replacement" {
   assert_eq(first, @Foundation.NSRange::new(0UL, 6UL))
 
   let replaced = regex.string_by_replacing_matches_in_string(
-      input,
-      options=@Objc2Runtime.Bitflags::new(0L),
-      range=whole,
-      with_template=@Foundation.NSString::of("$1:$2"),
-    )
+    input,
+    options=@Objc2Runtime.Bitflags::new(0L),
+    range=whole,
+    with_template=@Foundation.NSString::of("$1:$2"),
+  )
   assert_eq(replaced, "foo:12 bar:345 baz:6")
 
   try
@@ -326,13 +336,13 @@ test "NSTimer block creation synchronous fire and invalidate" {
   let seen_valid = Ref(false)
   // Typed closure: the Block's `NSTimer *` argument arrives as `NSTimer`.
   let timer = @Foundation.NSTimer::timer_with_time_interval_repeats(
-      60.0,
-      true,
-      block=fn(t) {
+    60.0,
+    true,
+    block=fn(t) {
       fired.val = fired.val + 1
       seen_valid.val = t.is_valid()
     },
-)
+  )
   assert_true(timer.is_valid())
   assert_eq(timer.time_interval(), 60.0)
 
@@ -401,11 +411,10 @@ test "user_defaults_* KV helpers round-trip and remove" {
 
 ///|
 test "fetch_bytes_async data URL, invalid URL, and WebSocket helpers" {
-  assert_eq(
-    @Foundation.WsMessage::Text("hi").to_string(),
-    "Text(hi)",
+  assert_eq(@Foundation.WsMessage::Text("hi").to_string(), "Text(hi)")
+  assert_true(
+    @Foundation.WsMessage::Binary(b"ab") != @Foundation.WsMessage::Text("ab"),
   )
-  assert_true(@Foundation.WsMessage::Binary(b"ab") != @Foundation.WsMessage::Text("ab"))
 
   @Objc2Runtime.run_async(() => {
     let (status, _headers, body) = @Foundation.fetch_bytes_async(
@@ -535,7 +544,10 @@ test "darwin_sys sysctl, host_uuid, executable_path, rss, monotonic_nanos, atomi
   let exe = need(@Foundation.executable_path(), "executable_path")
   assert_true(exe.length() > 0)
 
-  let rss = need(@Foundation.process_memory_rss_bytes(), "process_memory_rss_bytes")
+  let rss = need(
+    @Foundation.process_memory_rss_bytes(),
+    "process_memory_rss_bytes",
+  )
   assert_true(rss > 0UL)
 
   let t1 = @Foundation.monotonic_nanos()
@@ -576,10 +588,7 @@ test "darwin_sys sysctl, host_uuid, executable_path, rss, monotonic_nanos, atomi
   assert_eq(read_b.to_bytes(), b"alpha")
 
   let missing_swap = try {
-    @Foundation.atomic_swap_files(
-      "/tmp/objc2-missing-swap-\{tag}",
-      path_b,
-    )
+    @Foundation.atomic_swap_files("/tmp/objc2-missing-swap-\{tag}", path_b)
     false
   } catch {
     @Objc2Runtime.Failed(_) => true

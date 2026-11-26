@@ -18,19 +18,21 @@ fn[T] need(value : T?, what : String) -> T {
 test "BCChatAction new" {
   let action = @BusinessChat.BCChatAction::new()
   assert_true(
-    action
-    .as_nsobject()
-    .is_kind_of_class(@BusinessChat.BCChatAction::class()),
+    action.as_nsobject().is_kind_of_class(@BusinessChat.BCChatAction::class()),
   )
-  assert_true(
-    @BusinessChat.BCChatAction::static_class() is Some(_),
-  )
+  assert_true(@BusinessChat.BCChatAction::static_class() is Some(_))
 }
 
 ///|
 test "BCParameterName runtime keys and BCChatButtonStyle values" {
-  assert_eq(need(@BusinessChat.bc_parameter_name_intent(), "intent"), "biz-intent-id")
-  assert_eq(need(@BusinessChat.bc_parameter_name_group(), "group"), "biz-group-id")
+  assert_eq(
+    need(@BusinessChat.bc_parameter_name_intent(), "intent"),
+    "biz-intent-id",
+  )
+  assert_eq(
+    need(@BusinessChat.bc_parameter_name_group(), "group"),
+    "biz-group-id",
+  )
   assert_eq(need(@BusinessChat.bc_parameter_name_body(), "body"), "body")
   assert_eq(@BusinessChat.BCChatButtonStyleLight, 0L)
   assert_eq(@BusinessChat.BCChatButtonStyleDark, 1L)

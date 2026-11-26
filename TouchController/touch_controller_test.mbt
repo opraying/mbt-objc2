@@ -20,7 +20,8 @@ fn[T] need(value : T?, what : String) -> T {
 ///|
 /// `NSAppleScript` is a macOS-only Foundation class.
 fn on_macos() -> Bool {
-  @Objc2Runtime.adopt_class(@Objc2Runtime.class_get(b"NSAppleScript")) is Some(_)
+  @Objc2Runtime.adopt_class(@Objc2Runtime.class_get(b"NSAppleScript"))
+  is Some(_)
 }
 
 ///|
@@ -35,12 +36,17 @@ test "TouchController Object wrap" {
 test "TouchController class presence matches the platform" {
   let present = @TouchController.TCControlLabel::static_class() is Some(_)
   assert_eq(present, !on_macos())
-  assert_eq(@TouchController.TCButtonDescriptor::static_class() is Some(_), present)
+  assert_eq(
+    @TouchController.TCButtonDescriptor::static_class() is Some(_),
+    present,
+  )
 }
 
 ///|
 test "TCControlLabel standard and custom labels (iOS)" {
-  guard @TouchController.TCControlLabel::static_class() is Some(_) else { return }
+  guard @TouchController.TCControlLabel::static_class() is Some(_) else {
+    return
+  }
   let a = @TouchController.TCControlLabel::button_a()
   assert_eq(a.name(), "Button A")
   assert_eq(a.role(), @TouchController.TCControlLabelRoleButton)
@@ -63,7 +69,9 @@ test "TCControlLabel standard and custom labels (iOS)" {
 
 ///|
 test "TCButtonDescriptor defaults and round-trip (iOS)" {
-  guard @TouchController.TCButtonDescriptor::static_class() is Some(_) else { return }
+  guard @TouchController.TCButtonDescriptor::static_class() is Some(_) else {
+    return
+  }
   let b = @TouchController.TCButtonDescriptor::new()
   assert_true(b.label() is None)
   assert_eq(b.anchor(), @TouchController.TCControlLayoutAnchorTopLeft)
@@ -71,7 +79,9 @@ test "TCButtonDescriptor defaults and round-trip (iOS)" {
   assert_true((b.highlight_duration() - 0.1).abs() < 1.0e-6)
   b.set_label(@TouchController.TCControlLabel::button_b())
   b.set_anchor(@TouchController.TCControlLayoutAnchorBottomRight)
-  b.set_anchor_coordinate_system(@TouchController.TCControlLayoutAnchorCoordinateSystemAbsolute)
+  b.set_anchor_coordinate_system(
+    @TouchController.TCControlLayoutAnchorCoordinateSystemAbsolute,
+  )
   b.set_offset(@CoreFoundation.CGPoint::new(-80.0, -120.0))
   b.set_size(@CoreFoundation.CGSize::new(64.0, 48.0))
   b.set_z_index(3L)

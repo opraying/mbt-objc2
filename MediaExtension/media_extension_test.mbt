@@ -35,11 +35,15 @@ test "MEFileInfo duration, fragments, sidecar, constituents" {
   assert_eq(need(info.sidecar_file_name(), "sidecar"), "clip.xmp")
   info.set_sidecar_file_name(None)
   assert_true(info.sidecar_file_name() is None)
-  info.set_constituent_file_names(@Foundation.NSArrayOf::from_array([s("a.mov"), s("b.wav")]))
+  info.set_constituent_file_names(
+    @Foundation.NSArrayOf::from_array([s("a.mov"), s("b.wav")]),
+  )
   let names = info.constituent_file_names()
   assert_eq(names.len(), 2)
   assert_eq(
-    @Foundation.NSString::from_object(need(names.get(1), "names[1]").as_object()).to_string(),
+    @Foundation.NSString::from_object(
+      need(names.get(1), "names[1]").as_object(),
+    ).to_string(),
     "b.wav",
   )
 }
@@ -54,7 +58,9 @@ test "METrackInfo requires format descriptions" {
   let track = @MediaExtension.METrackInfo::alloc().init_with_media_type(
     vide,
     track_id=7,
-    format_descriptions=@Foundation.NSArray::of(([] : Array[@Foundation.NSObject])),
+    format_descriptions=@Foundation.NSArray::of(
+      ([] : Array[@Foundation.NSObject]),
+    ),
   )
   assert_true(track is None)
 }
@@ -87,12 +93,12 @@ test "MEHEVCDependencyInfo and MEDecodeFrameOptions" {
 ///|
 test "MERAWProcessing boolean, integer, and list parameters" {
   let b = @MediaExtension.MERAWProcessingBooleanParameter::alloc().init_with_name_key_description_initial_value_neutral_value(
-      s("Denoise"),
-      s("denoise"),
-      s("Reduce noise"),
-      true,
-      false,
-    )
+    s("Denoise"),
+    s("denoise"),
+    s("Reduce noise"),
+    true,
+    false,
+  )
   assert_true(b.initial_value())
   b.set_current_value(false)
   assert_false(b.current_value())
@@ -106,13 +112,13 @@ test "MERAWProcessing boolean, integer, and list parameters" {
   assert_eq(base.key(), "denoise")
 
   let i = @MediaExtension.MERAWProcessingIntegerParameter::alloc().init_with_name(
-      s("Sharpness"),
-      key=s("sharp"),
-      description=s("Edge sharpness"),
-      initial_value=5L,
-      maximum=10L,
-      minimum=0L,
-    )
+    s("Sharpness"),
+    key=s("sharp"),
+    description=s("Edge sharpness"),
+    initial_value=5L,
+    maximum=10L,
+    minimum=0L,
+  )
   assert_eq(i.maximum_value(), 10L)
   assert_eq(i.minimum_value(), 0L)
   assert_eq(i.initial_value(), 5L)
@@ -120,10 +126,10 @@ test "MERAWProcessing boolean, integer, and list parameters" {
   assert_eq(i.current_value(), 8L)
 
   let el = @MediaExtension.MERAWProcessingListElementParameter::alloc().init_with_name(
-      s("Daylight"),
-      description=s("5500K"),
-      element_id=42L,
-    )
+    s("Daylight"),
+    description=s("5500K"),
+    element_id=42L,
+  )
   assert_eq(el.list_element_id(), 42L)
 }
 
@@ -132,7 +138,13 @@ test "MediaExtension error and enum values" {
   assert_eq(@MediaExtension.MEErrorUnsupportedFeature, -19320L)
   assert_eq(@MediaExtension.MEErrorEndOfStream, -19329L)
   assert_eq(@MediaExtension.MEErrorReferenceMissing, -19331L)
-  assert_eq(@MediaExtension.MEFileInfoCouldContainButDoesNotContainFragments, 2L)
-  assert_eq(@MediaExtension.MEFormatReaderParseAdditionalFragmentsStatus::fragments_complete().bits(), 4L)
+  assert_eq(
+    @MediaExtension.MEFileInfoCouldContainButDoesNotContainFragments,
+    2L,
+  )
+  assert_eq(
+    @MediaExtension.MEFormatReaderParseAdditionalFragmentsStatus::fragments_complete().bits(),
+    4L,
+  )
   assert_eq(@MediaExtension.MEDecodeFrameStatus::frame_dropped().bits(), 1L)
 }

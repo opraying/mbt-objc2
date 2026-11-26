@@ -41,7 +41,10 @@ test "MSMessage with session, URL, summary" {
   assert_true(
     need(msg.session(), "session").as_nsobject().is_equal(session.as_nsobject()),
   )
-  let url = need(@Foundation.NSURL::parse("https://example.com/game?move=e4"), "url")
+  let url = need(
+    @Foundation.NSURL::parse("https://example.com/game?move=e4"),
+    "url",
+  )
   msg.set_url(Some(url))
   assert_eq(
     need(need(msg.url(), "url").absolute_str(), "abs"),
@@ -77,12 +80,10 @@ test "MSMessageTemplateLayout and MSMessageLiveLayout" {
   assert_eq(need(back.caption(), "caption"), "Caption")
 
   let live = @Messages.MSMessageLiveLayout::alloc().init_with_alternate_layout(
-      layout,
-    )
+    layout,
+  )
   assert_true(
-    live.alternate_layout()
-    .as_nsobject()
-    .is_equal(layout.as_nsobject()),
+    live.alternate_layout().as_nsobject().is_equal(layout.as_nsobject()),
   )
 }
 
@@ -107,7 +108,10 @@ test "MSSticker file URL and description" {
 test "Messages constants" {
   assert_eq(@Messages.MSStickerSizeLarge, 2L)
   assert_eq(@Messages.MSMessagesAppPresentationStyleTranscript, 2UL)
-  assert_eq(@Messages.MSMessageErrorCodeAPIUnavailableInPresentationContext, 11L)
+  assert_eq(
+    @Messages.MSMessageErrorCodeAPIUnavailableInPresentationContext,
+    11L,
+  )
   guard ms_present() else { return }
   assert_eq(
     need(@Messages.ms_messages_error_domain(), "MSMessagesErrorDomain"),

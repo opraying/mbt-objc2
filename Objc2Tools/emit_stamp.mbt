@@ -11,10 +11,10 @@
 pub const EMIT_SCHEMA : String = "142"
 
 ///|
-let emit_stamp_skips : Array[Int] = [0]
+let emit_stamp_skips : Array[Int32] = [0]
 
 ///|
-pub fn emit_stamp_skip_count() -> Int {
+pub fn emit_stamp_skip_count() -> Int32 {
   emit_stamp_skips[0]
 }
 
@@ -421,7 +421,7 @@ pub fn emit_stamp_try_skip(
   )
   match read_utf8_file(emit_stamp_path(pkg)) {
     Err(_) => false
-    Ok(prev) => {
+    Ok(prev) =>
       if prev != digest {
         false
       } else if emit_classes_sidecar_load(pkg, known) {
@@ -443,7 +443,6 @@ pub fn emit_stamp_try_skip(
           }
         }
       }
-    }
   }
 }
 

@@ -65,16 +65,15 @@ pub fn JSValue::delete_prop(self : JSValue, prop : String) -> Bool {
 
 ///|
 /// Read an element by array index (`-[JSValue objectAtIndexedSubscript:]`).
-pub fn JSValue::at(self : JSValue, index : Int) -> JSValue? {
+pub fn JSValue::at(self : JSValue, index : Int32) -> JSValue? {
   self.object_at_indexed_subscript(index.to_int64().reinterpret_as_uint64())
 }
 
 ///|
 /// Write an element by array index (`-[JSValue setObject:atIndexedSubscript:]`).
-pub fn JSValue::set_at(
-  self : JSValue,
-  index : Int,
-  value : JSValue,
-) -> Unit {
-  self.set_object_at_indexed_subscript(value.as_nsobject(), index.to_int64().reinterpret_as_uint64())
+pub fn JSValue::set_at(self : JSValue, index : Int32, value : JSValue) -> Unit {
+  self.set_object_at_indexed_subscript(
+    value.as_nsobject(),
+    index.to_int64().reinterpret_as_uint64(),
+  )
 }

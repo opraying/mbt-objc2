@@ -17,6 +17,7 @@ test "GKARC4RandomSource new" {
   src.drop_values_with_count(2UL)
   ignore(src)
 }
+
 ///|
 test "GKQuadtree: SIMD-field struct GKQuad by value both ways" {
   let tree = @GameplayKit.GKQuadtree::quadtree_with_bounding_quad(
@@ -25,7 +26,10 @@ test "GKQuadtree: SIMD-field struct GKQuad by value both ways" {
   )
   let inside = @GameplayKit.GKEntity::new()
   let outside = @GameplayKit.GKEntity::new()
-  let node = tree.add_element_with_quad(inside.as_nsobject(), (10.0, 10.0, 20.0, 20.0))
+  let node = tree.add_element_with_quad(
+    inside.as_nsobject(),
+    (10.0, 10.0, 20.0, 20.0),
+  )
   ignore(tree.add_element_with_point(outside.as_nsobject(), (90.0, 90.0)))
   // Apple returns a zero quad for leaf nodes (checked against ObjC);
   // the call still exercises the record return path.

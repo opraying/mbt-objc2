@@ -11,9 +11,8 @@ test "MTKView class and vertex format" {
     None => abort("MTKView")
     Some(_) => ()
   }
-  match @Objc2Runtime.adopt_class(
-    @Objc2Runtime.class_get(b"MTKTextureLoader"),
-  ) {
+  match
+    @Objc2Runtime.adopt_class(@Objc2Runtime.class_get(b"MTKTextureLoader")) {
     None => abort("MTKTextureLoader")
     Some(_) => ()
   }
@@ -39,7 +38,10 @@ test "MTKView configuration with default Metal device" {
         @CoreFoundation.CGRect::new(0.0, 0.0, 256.0, 128.0),
         device=dev_ns,
       )
-      assert_eq(view.as_nsview().frame().size, @CoreFoundation.CGSize::new(256.0, 128.0))
+      assert_eq(
+        view.as_nsview().frame().size,
+        @CoreFoundation.CGSize::new(256.0, 128.0),
+      )
       assert_eq(view.color_pixel_format(), @Metal.MTL_PIXEL_FORMAT_BGRA8_UNORM)
       view.set_color_pixel_format(@Metal.MTL_PIXEL_FORMAT_RGBA8_UNORM)
       assert_eq(view.color_pixel_format(), @Metal.MTL_PIXEL_FORMAT_RGBA8_UNORM)

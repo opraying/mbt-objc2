@@ -73,7 +73,10 @@ test "SRSensorReader initWithSensor: and status read" {
 ///|
 test "SensorKit string constants" {
   let s = fn(o : String?, what : String) { need(o, what) }
-  assert_eq(s(@SensorKit.sr_sensor_ambient_light_sensor(), "als"), "com.apple.SensorKit.als")
+  assert_eq(
+    s(@SensorKit.sr_sensor_ambient_light_sensor(), "als"),
+    "com.apple.SensorKit.als",
+  )
   assert_eq(s(@SensorKit.sr_error_domain(), "SRErrorDomain"), "SRErrorDomain")
   assert_eq(
     s(@SensorKit.sr_device_usage_category_games(), "games"),

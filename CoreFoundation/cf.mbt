@@ -21,7 +21,7 @@ pub using @Objc2Runtime {
 
 ///|
 /// `kCFStringEncodingUTF8` (0x08000100).
-pub const CF_STRING_ENCODING_UTF8 : UInt = 134217984U
+pub const CF_STRING_ENCODING_UTF8 : UInt32 = 134217984U
 
 ///|
 #borrow(cf)
@@ -155,7 +155,7 @@ pub fn[S : AsCFString] cfstring_to_string(s : S) -> String {
 }
 
 ///|
-extern "C" fn objc2_cf_number_from_i32(v : Int) -> CFType = "objc2_cf_number_from_i32"
+extern "C" fn objc2_cf_number_from_i32(v : Int32) -> CFType = "objc2_cf_number_from_i32"
 
 ///|
 extern "C" fn objc2_cf_number_from_f64(v : Double) -> CFType = "objc2_cf_number_from_f64"
@@ -209,9 +209,7 @@ pub fn[A : AsCFArray] cf_array_get_retained(
 ///|
 /// Create a mutable `CFArray` configured with `kCFTypeArrayCallBacks`
 /// (objc2 `CFMutableArray::with_capacity`).
-pub fn cf_mutable_array(
-  capacity? : Int64 = 0L,
-) -> CFRetained[CFMutableArray]? {
+pub fn cf_mutable_array(capacity~ : Int64 = 0L) -> CFRetained[CFMutableArray]? {
   cf_array_create_mutable(
     objc2_cf_null(),
     capacity,
@@ -270,7 +268,7 @@ pub fn[D : AsCFDictionary, K : @Objc2Runtime.IsCFType] cf_dictionary_get_retaine
 /// `kCFTypeDictionaryKeyCallBacks` and `kCFTypeDictionaryValueCallBacks`
 /// (objc2 `CFMutableDictionary::with_capacity`).
 pub fn cf_mutable_dictionary(
-  capacity? : Int64 = 0L,
+  capacity~ : Int64 = 0L,
 ) -> CFRetained[CFMutableDictionary]? {
   cf_dictionary_create_mutable(
     objc2_cf_null(),
@@ -311,7 +309,7 @@ pub fn cf_number_i64(v : Int64) -> CFRetained[CFNumber]? {
 ///|
 /// GC-managed `CFNumber` from `Int` (`kCFNumberSInt32Type`, objc2
 /// `CFNumber::new_i32`).
-pub fn cf_number_i32(v : Int) -> CFRetained[CFNumber]? {
+pub fn cf_number_i32(v : Int32) -> CFRetained[CFNumber]? {
   CFRetained::adopt(CFNumber::from_cftype(objc2_cf_number_from_i32(v)))
 }
 
@@ -359,7 +357,7 @@ pub fn[D : AsCFData] cf_data_to_bytes(data : D) -> Bytes {
     b""
   } else {
     let buf = Bytes::make(n.to_int(), b'\x00')
-    cf_data_get_bytes(data, { location: 0L, length: n }, buf)
+    cf_data_get_bytes(data, { location: 0L, length: n, }, buf)
     buf
   }
 }
@@ -382,7 +380,7 @@ pub fn cf_url_from_string(s : String) -> CFRetained[CFURL]? {
 /// (`CFURLCreateFromFileSystemRepresentation`, objc2 `CFURL::from_file_path`).
 pub fn cf_url_from_file_path(
   path : Bytes,
-  is_directory? : Bool = false,
+  is_directory~ : Bool = false,
 ) -> CFRetained[CFURL]? {
   cfurl_create_from_file_system_representation(
     objc2_cf_null(),
@@ -397,7 +395,7 @@ pub fn cf_url_from_file_path(
 /// (`CFURLCreateWithFileSystemPath` + `kCFURLPOSIXPathStyle`).
 pub fn cf_url_from_path_str(
   path : String,
-  is_directory? : Bool = false,
+  is_directory~ : Bool = false,
 ) -> CFRetained[CFURL]? {
   match cfstring_from_string(path) {
     None => None
@@ -457,12 +455,12 @@ pub fn segment_utf16(
   text : String,
   unit~ : UInt64 = TOKENIZER_UNIT_WORD,
   locale? : String,
-) -> Array[(Int, Int, UInt64)] {
+) -> Array[(Int32, Int32, UInt64)] {
   let cf_text = match cfstring_from_string(text) {
     Some(s) => s
     None => return []
   }
-  let out : Array[(Int, Int, UInt64)] = []
+  let out : Array[(Int32, Int32, UInt64)] = []
   cf_text.with_raw(fn(raw_text) {
     let len = cf_string_get_length(raw_text)
     if len <= 0L {
@@ -485,7 +483,7 @@ pub fn segment_utf16(
           cf_string_tokenizer_create(
             objc2_cf_null(),
             raw_text,
-            { location: 0L, length: len },
+            { location: 0L, length: len, },
             unit,
             raw_loc,
           )
@@ -494,7 +492,7 @@ pub fn segment_utf16(
         cf_string_tokenizer_create(
           objc2_cf_null(),
           raw_text,
-          { location: 0L, length: len },
+          { location: 0L, length: len, },
           unit,
           null_cflocale(),
         )

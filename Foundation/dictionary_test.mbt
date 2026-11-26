@@ -35,9 +35,10 @@ test "dictionary: test_iter_keys and test_iter_objects" {
 ///|
 test "dictionary: new_different_lengths" {
   let keys = @Foundation.NSArray::of([port_ns("a"), port_ns("b"), port_ns("c")])
-  let objs = @Foundation.NSArray::of(
-    [@Foundation.NSObject::new(), @Foundation.NSObject::new()],
-  )
+  let objs = @Foundation.NSArray::of([
+    @Foundation.NSObject::new(),
+    @Foundation.NSObject::new(),
+  ])
   // `dictionaryWithObjects:forKeys:` is non-null: the count-mismatch
   // NSInvalidArgumentException would abort (Swift trap), so only the inputs
   // are checked here.
@@ -54,13 +55,20 @@ test "mutable_dictionary: dict_from_mutable" {
   dict.set_object_for_key(val.as_nsobject(), key.as_nsobject())
   // Keys are copied: mutating the original key does not disturb the entry.
   key.append_string(port_ns("zzz"))
-  assert_eq(port_str_of(dict.as_nsdictionary().object_for_key(port_ns("a").as_nsobject())), "b")
+  assert_eq(
+    port_str_of(
+      dict.as_nsdictionary().object_for_key(port_ns("a").as_nsobject()),
+    ),
+    "b",
+  )
   assert_true(dict.as_nsdictionary().object_for_key(key.as_nsobject()) is None)
 }
 
 ///|
 test "mutable_dictionary: test_new" {
-  assert_true(@Foundation.NSMutableDictionary::new().as_nsdictionary().is_empty())
+  assert_true(
+    @Foundation.NSMutableDictionary::new().as_nsdictionary().is_empty(),
+  )
 }
 
 ///|
@@ -94,7 +102,10 @@ test "panic mutable_dictionary: test_iter_mutation_detection" {
 ///|
 test "mutable_dictionary: keys_iter and objects_iter" {
   let dict = port_sample_mut_dict().as_nsdictionary()
-  let keys = dict.keys_iter().map(fn(k) { @Foundation.NSNumber::from_object(k.as_object()).as_i32() }).collect()
+  let keys = dict
+    .keys_iter()
+    .map(fn(k) { @Foundation.NSNumber::from_object(k.as_object()).as_i32() })
+    .collect()
   keys.sort()
   assert_eq(keys, [1, 2, 3])
   assert_eq(dict.objects_iter().count(), 3)
@@ -106,7 +117,7 @@ test "mutable_dictionary: keys_iter and objects_iter" {
     @Foundation.NSObject::new(),
     @Foundation.NSNumber::new_usize(1UL).as_nsobject(),
   )
-  let res = try Ok(e.try_next()) catch { err => Err(err) }
+  let res = Ok(e.try_next()) catch { err => Err(err) }
   assert_true(res is Err(@Objc2Runtime.MutationDetected))
 }
 
@@ -130,7 +141,9 @@ test "mutable_dictionary: test_remove" {
     dict.remove_object_for_key(port_i32(k).as_nsobject())
   }
   assert_eq(dict.as_nsdictionary().len(), 1L)
-  assert_true(dict.as_nsdictionary().object_for_key(port_i32(3).as_nsobject()) is Some(_))
+  assert_true(
+    dict.as_nsdictionary().object_for_key(port_i32(3).as_nsobject()) is Some(_),
+  )
 }
 
 ///|
@@ -153,9 +166,9 @@ test "ns_dictionary: empty" {
 test "ns_dictionary: duplicate_keys" {
   let foo = port_ns("foo")
   let dict = @Foundation.NSDictionary::from_objects(
-      [foo.as_nsobject(), foo.as_nsobject()],
-      [port_ns("bar1").as_nsobject(), port_ns("bar2").as_nsobject()],
-    )
+    [foo.as_nsobject(), foo.as_nsobject()],
+    [port_ns("bar1").as_nsobject(), port_ns("bar2").as_nsobject()],
+  )
   assert_eq(dict.len(), 1L)
   let v = @Foundation.NSString::from_object(
     need(dict.object_for_key(foo.as_nsobject()), "foo").as_object(),
@@ -170,10 +183,7 @@ test "NSDictionary from_objects get" {
   let key = need(@Foundation.NSString::from_utf8(b"abcd"), "key")
   let miss = need(@Foundation.NSString::from_utf8(b"abcde"), "miss")
   let obj = @Foundation.NSObject::new()
-  let dict = @Foundation.NSDictionary::from_objects(
-      [key.as_nsobject()],
-      [obj],
-    )
+  let dict = @Foundation.NSDictionary::from_objects([key.as_nsobject()], [obj])
   assert_eq(dict.len(), 1L)
   match dict.get(key.as_nsobject()) {
     None => abort("missing key")

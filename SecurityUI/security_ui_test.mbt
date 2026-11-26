@@ -51,10 +51,7 @@ fn ns(s : String) -> @Foundation.NSString {
 ///|
 test "SFCertificatePresentation title round-trip" {
   guard platform_has(["SFCertificatePresentation"]) else { return }
-  let sheet = need(
-    sheet_new(),
-    "SFCertificatePresentation",
-  )
+  let sheet = need(sheet_new(), "SFCertificatePresentation")
   let title = ns("objc2 cert")
   sheet.set_title(Some(title))
   let got = need(sheet.title(), "title")
@@ -66,10 +63,7 @@ test "SFCertificatePresentation title round-trip" {
 ///|
 test "SFCertificatePresentation message and helpURL round-trip" {
   guard platform_has(["SFCertificatePresentation"]) else { return }
-  let sheet = need(
-    sheet_new(),
-    "SFCertificatePresentation",
-  )
+  let sheet = need(sheet_new(), "SFCertificatePresentation")
   assert_true(sheet.message() is None)
   assert_true(sheet.help_url() is None)
   sheet.set_message(Some(ns("The certificate for example.com is not trusted.")))
@@ -77,7 +71,10 @@ test "SFCertificatePresentation message and helpURL round-trip" {
     need(sheet.message(), "message"),
     "The certificate for example.com is not trusted.",
   )
-  let help = need(@Foundation.NSURL::parse("https://support.example.com/certs"), "url")
+  let help = need(
+    @Foundation.NSURL::parse("https://support.example.com/certs"),
+    "url",
+  )
   sheet.set_help_url(Some(help))
   assert_eq(
     need(need(sheet.help_url(), "helpURL").absolute_string(), "absoluteString"),

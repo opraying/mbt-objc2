@@ -23,7 +23,10 @@ fn fn_releases_gil(name : String) -> Bool {
 /// Insert the lock-release scope at the top of every exported function body.
 fn release_gil_in_stubs(c : String) -> String {
   let scope = "  int32_t objc2_gil_tok_ __attribute__((cleanup(objc2_gil_restore_ptr), unused)) = objc2_gil_release();\n"
-  let parts = c.split("MOONBIT_FFI_EXPORT\n").map(fn(v) { v.to_owned() }).collect()
+  let parts = c
+    .split("MOONBIT_FFI_EXPORT\n")
+    .map(fn(v) { v.to_owned() })
+    .collect()
   let out = StringBuilder()
   for i, p in parts {
     if i > 0 {

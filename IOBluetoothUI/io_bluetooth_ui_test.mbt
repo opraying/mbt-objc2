@@ -54,7 +54,9 @@ test "IOBluetoothDeviceSelectorController text and options round-trip" {
   )
   assert_eq(ctrl.get_options(), 1)
   // Serial Port Profile 0x1101, Audio Sink 0x110B.
-  ctrl.add_allowed_uuid(need(@IOBluetooth.IOBluetoothSDPUUID::uuid16(0x1101), "SPP"))
+  ctrl.add_allowed_uuid(
+    need(@IOBluetooth.IOBluetoothSDPUUID::uuid16(0x1101), "SPP"),
+  )
   ctrl.add_allowed_uuid_array(
     @Foundation.NSArray::of([
       need(@IOBluetooth.IOBluetoothSDPUUID::uuid16(0x110B), "A2DP sink"),

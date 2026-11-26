@@ -72,8 +72,8 @@ fn pasteboard_tiff_type() -> String {
 /// encoding fails.
 pub fn NSPasteboard::set_rgba(
   self : NSPasteboard,
-  width : Int,
-  height : Int,
+  width : Int32,
+  height : Int32,
   rgba : Bytes,
 ) -> Bool {
   guard NSPasteboard::static_class() is Some(_) &&
@@ -121,7 +121,7 @@ pub fn NSPasteboard::set_rgba(
 /// Read image contents from `self` as straight-alpha 8-bpc RGBA pixels,
 /// returning `(width, height, rgba_bytes)` or `None` when no image is present
 /// or AppKit is unavailable.
-pub fn NSPasteboard::get_rgba(self : NSPasteboard) -> (Int, Int, Bytes)? {
+pub fn NSPasteboard::get_rgba(self : NSPasteboard) -> (Int32, Int32, Bytes)? {
   guard NSPasteboard::static_class() is Some(_) &&
     NSBitmapImageRep::static_class() is Some(_) else {
     return None

@@ -14,7 +14,8 @@ test "uuid: eq" {
 test "uuid: roundtrip" {
   let uuid = need(
     @CoreFoundation.cfuuid_create(@CoreFoundation.cf_null()),
-    "uuid")
+    "uuid",
+  )
   assert_true(uuid == uuid)
   let bytes = @CoreFoundation.cfuuid_get_uuid_bytes(uuid.raw())
   let same = need(
@@ -22,7 +23,8 @@ test "uuid: roundtrip" {
       @CoreFoundation.cf_null(),
       bytes,
     ),
-    "same")
+    "same",
+  )
   assert_true(uuid == same)
   assert_true(uuid != port_uuid_filled(0))
 }

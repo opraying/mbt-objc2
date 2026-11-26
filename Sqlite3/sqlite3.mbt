@@ -5,37 +5,37 @@
 
 ///|
 /// SQLite fundamental column type codes (`sqlite3_column_type`).
-pub const SQLITE_INTEGER : Int = 1
+pub const SQLITE_INTEGER : Int32 = 1
 
 ///|
-pub const SQLITE_FLOAT : Int = 2
+pub const SQLITE_FLOAT : Int32 = 2
 
 ///|
-pub const SQLITE_TEXT : Int = 3
+pub const SQLITE_TEXT : Int32 = 3
 
 ///|
-pub const SQLITE_BLOB : Int = 4
+pub const SQLITE_BLOB : Int32 = 4
 
 ///|
-pub const SQLITE_NULL : Int = 5
+pub const SQLITE_NULL : Int32 = 5
 
 ///|
-const SQLITE_OK : Int = 0
+const SQLITE_OK : Int32 = 0
 
 ///|
-const SQLITE_ROW : Int = 100
+const SQLITE_ROW : Int32 = 100
 
 ///|
-const SQLITE_DONE : Int = 101
+const SQLITE_DONE : Int32 = 101
 
 ///|
 /// Error raised by `Sqlite3` operations when SQLite returns a failure code.
 pub suberror SqliteError {
-  SqliteError(code~ : Int, message~ : String)
+  SqliteError(code~ : Int32, message~ : String)
 }
 
 ///|
-pub impl Show for SqliteError with output(self, logger) {
+pub impl Show for SqliteError with fn output(self, logger) {
   let SqliteError(code~, message~) = self
   logger.write_string("SqliteError(\{code}): \{message}")
 }
@@ -69,8 +69,8 @@ extern "C" fn objc2_sqlite3_version_ffi() -> Bytes = "objc2_sqlite3_version"
 #borrow(path_cstr, out_rc)
 extern "C" fn objc2_sqlite3_open_ffi(
   path_cstr : Bytes,
-  read_only : Int,
-  out_rc : FixedArray[Int],
+  read_only : Int32,
+  out_rc : FixedArray[Int32],
 ) -> RawDb = "objc2_sqlite3_open"
 
 ///|
@@ -79,19 +79,19 @@ extern "C" fn objc2_sqlite3_close_ffi(db : RawDb) -> Unit = "objc2_sqlite3_close
 
 ///|
 #borrow(db, sql_cstr)
-extern "C" fn objc2_sqlite3_exec_ffi(db : RawDb, sql_cstr : Bytes) -> Int = "objc2_sqlite3_exec"
+extern "C" fn objc2_sqlite3_exec_ffi(db : RawDb, sql_cstr : Bytes) -> Int32 = "objc2_sqlite3_exec"
 
 ///|
 #borrow(db, sql_cstr, out_rc)
 extern "C" fn objc2_sqlite3_prepare_ffi(
   db : RawDb,
   sql_cstr : Bytes,
-  out_rc : FixedArray[Int],
+  out_rc : FixedArray[Int32],
 ) -> RawStmt = "objc2_sqlite3_prepare"
 
 ///|
 #borrow(db)
-extern "C" fn objc2_sqlite3_changes_ffi(db : RawDb) -> Int = "objc2_sqlite3_changes"
+extern "C" fn objc2_sqlite3_changes_ffi(db : RawDb) -> Int32 = "objc2_sqlite3_changes"
 
 ///|
 #borrow(db)
@@ -107,47 +107,50 @@ extern "C" fn objc2_sqlite3_stmt_errmsg_ffi(stmt : RawStmt) -> Bytes = "objc2_sq
 
 ///|
 #borrow(stmt)
-extern "C" fn objc2_sqlite3_bind_null_ffi(stmt : RawStmt, index : Int) -> Int = "objc2_sqlite3_bind_null"
+extern "C" fn objc2_sqlite3_bind_null_ffi(
+  stmt : RawStmt,
+  index : Int32,
+) -> Int32 = "objc2_sqlite3_bind_null"
 
 ///|
 #borrow(stmt)
 extern "C" fn objc2_sqlite3_bind_int64_ffi(
   stmt : RawStmt,
-  index : Int,
+  index : Int32,
   value : Int64,
-) -> Int = "objc2_sqlite3_bind_int64"
+) -> Int32 = "objc2_sqlite3_bind_int64"
 
 ///|
 #borrow(stmt)
 extern "C" fn objc2_sqlite3_bind_double_ffi(
   stmt : RawStmt,
-  index : Int,
+  index : Int32,
   value : Double,
-) -> Int = "objc2_sqlite3_bind_double"
+) -> Int32 = "objc2_sqlite3_bind_double"
 
 ///|
 #borrow(stmt, utf8)
 extern "C" fn objc2_sqlite3_bind_text_ffi(
   stmt : RawStmt,
-  index : Int,
+  index : Int32,
   utf8 : Bytes,
-) -> Int = "objc2_sqlite3_bind_text"
+) -> Int32 = "objc2_sqlite3_bind_text"
 
 ///|
 #borrow(stmt, blob)
 extern "C" fn objc2_sqlite3_bind_blob_ffi(
   stmt : RawStmt,
-  index : Int,
+  index : Int32,
   blob : Bytes,
-) -> Int = "objc2_sqlite3_bind_blob"
+) -> Int32 = "objc2_sqlite3_bind_blob"
 
 ///|
 #borrow(stmt)
-extern "C" fn objc2_sqlite3_step_ffi(stmt : RawStmt) -> Int = "objc2_sqlite3_step"
+extern "C" fn objc2_sqlite3_step_ffi(stmt : RawStmt) -> Int32 = "objc2_sqlite3_step"
 
 ///|
 #borrow(stmt)
-extern "C" fn objc2_sqlite3_reset_ffi(stmt : RawStmt) -> Int = "objc2_sqlite3_reset"
+extern "C" fn objc2_sqlite3_reset_ffi(stmt : RawStmt) -> Int32 = "objc2_sqlite3_reset"
 
 ///|
 #borrow(stmt)
@@ -155,48 +158,48 @@ extern "C" fn objc2_sqlite3_finalize_ffi(stmt : RawStmt) -> Unit = "objc2_sqlite
 
 ///|
 #borrow(stmt)
-extern "C" fn objc2_sqlite3_column_count_ffi(stmt : RawStmt) -> Int = "objc2_sqlite3_column_count"
+extern "C" fn objc2_sqlite3_column_count_ffi(stmt : RawStmt) -> Int32 = "objc2_sqlite3_column_count"
 
 ///|
 #borrow(stmt)
 extern "C" fn objc2_sqlite3_column_name_ffi(
   stmt : RawStmt,
-  index : Int,
+  index : Int32,
 ) -> Bytes = "objc2_sqlite3_column_name"
 
 ///|
 #borrow(stmt)
 extern "C" fn objc2_sqlite3_column_type_ffi(
   stmt : RawStmt,
-  index : Int,
-) -> Int = "objc2_sqlite3_column_type"
+  index : Int32,
+) -> Int32 = "objc2_sqlite3_column_type"
 
 ///|
 #borrow(stmt)
 extern "C" fn objc2_sqlite3_column_int64_ffi(
   stmt : RawStmt,
-  index : Int,
+  index : Int32,
 ) -> Int64 = "objc2_sqlite3_column_int64"
 
 ///|
 #borrow(stmt)
 extern "C" fn objc2_sqlite3_column_double_ffi(
   stmt : RawStmt,
-  index : Int,
+  index : Int32,
 ) -> Double = "objc2_sqlite3_column_double"
 
 ///|
 #borrow(stmt)
 extern "C" fn objc2_sqlite3_column_text_ffi(
   stmt : RawStmt,
-  index : Int,
+  index : Int32,
 ) -> Bytes = "objc2_sqlite3_column_text"
 
 ///|
 #borrow(stmt)
 extern "C" fn objc2_sqlite3_column_blob_ffi(
   stmt : RawStmt,
-  index : Int,
+  index : Int32,
 ) -> Bytes = "objc2_sqlite3_column_blob"
 
 ///|
@@ -237,13 +240,13 @@ fn utf8_bytes_to_string(bytes : Bytes) -> String {
   while i < len {
     let b0 = bytes[i].to_int()
     if b0 < 0x80 {
-      sb.write_char(Int::unsafe_to_char(b0))
+      sb.write_char(Int32::unsafe_to_char(b0))
       i = i + 1
     } else if b0 >= 0xC2 && b0 <= 0xDF && i + 1 < len {
       let b1 = bytes[i + 1].to_int()
       if (b1 & 0xC0) == 0x80 {
         let cp = ((b0 & 0x1F) << 6) | (b1 & 0x3F)
-        sb.write_char(Int::unsafe_to_char(cp))
+        sb.write_char(Int32::unsafe_to_char(cp))
         i = i + 2
       } else {
         sb.write_char('\uFFFD')
@@ -257,7 +260,7 @@ fn utf8_bytes_to_string(bytes : Bytes) -> String {
         !(b0 == 0xE0 && b1 < 0xA0) &&
         !(b0 == 0xED && b1 >= 0xA0) {
         let cp = ((b0 & 0x0F) << 12) | ((b1 & 0x3F) << 6) | (b2 & 0x3F)
-        sb.write_char(Int::unsafe_to_char(cp))
+        sb.write_char(Int32::unsafe_to_char(cp))
         i = i + 3
       } else {
         sb.write_char('\uFFFD')
@@ -276,7 +279,7 @@ fn utf8_bytes_to_string(bytes : Bytes) -> String {
           ((b1 & 0x3F) << 12) |
           ((b2 & 0x3F) << 6) |
           (b3 & 0x3F)
-        sb.write_char(Int::unsafe_to_char(cp))
+        sb.write_char(Int32::unsafe_to_char(cp))
         i = i + 4
       } else {
         sb.write_char('\uFFFD')
@@ -297,7 +300,10 @@ pub fn sqlite_version() -> String {
 }
 
 ///|
-fn open_with_mode(path : String, read_only : Int) -> Database raise SqliteError {
+fn open_with_mode(
+  path : String,
+  read_only : Int32,
+) -> Database raise SqliteError {
   let out_rc = FixedArray::make(1, 0)
   let raw = objc2_sqlite3_open_ffi(
     string_to_utf8(path, nul_terminate=true),
@@ -364,12 +370,12 @@ pub fn Database::prepare(
   if rc != SQLITE_OK {
     raise SqliteError(code=rc, message=self.errmsg())
   }
-  { raw, db: self }
+  { raw, db: self, }
 }
 
 ///|
 /// Number of rows modified by the most recent `INSERT`/`UPDATE`/`DELETE`.
-pub fn Database::changes(self : Database) -> Int {
+pub fn Database::changes(self : Database) -> Int32 {
   objc2_sqlite3_changes_ffi(self.raw)
 }
 
@@ -386,10 +392,7 @@ pub fn Database::errmsg(self : Database) -> String {
 }
 
 ///|
-fn Statement::check_rc(
-  self : Statement,
-  rc : Int,
-) -> Unit raise SqliteError {
+fn Statement::check_rc(self : Statement, rc : Int32) -> Unit raise SqliteError {
   if rc != SQLITE_OK {
     let msg = utf8_bytes_to_string(objc2_sqlite3_stmt_errmsg_ffi(self.raw))
     raise SqliteError(code=rc, message=msg)
@@ -400,7 +403,7 @@ fn Statement::check_rc(
 /// Bind SQL `NULL` to 1-based parameter `index`.
 pub fn Statement::bind_null(
   self : Statement,
-  index : Int,
+  index : Int32,
 ) -> Unit raise SqliteError {
   self.check_rc(objc2_sqlite3_bind_null_ffi(self.raw, index))
 }
@@ -409,7 +412,7 @@ pub fn Statement::bind_null(
 /// Bind a 64-bit signed integer to 1-based parameter `index`.
 pub fn Statement::bind_int64(
   self : Statement,
-  index : Int,
+  index : Int32,
   value : Int64,
 ) -> Unit raise SqliteError {
   self.check_rc(objc2_sqlite3_bind_int64_ffi(self.raw, index, value))
@@ -419,7 +422,7 @@ pub fn Statement::bind_int64(
 /// Bind a 64-bit IEEE-754 float to 1-based parameter `index`.
 pub fn Statement::bind_double(
   self : Statement,
-  index : Int,
+  index : Int32,
   value : Double,
 ) -> Unit raise SqliteError {
   self.check_rc(objc2_sqlite3_bind_double_ffi(self.raw, index, value))
@@ -429,7 +432,7 @@ pub fn Statement::bind_double(
 /// Bind a UTF-8 string to 1-based parameter `index`.
 pub fn Statement::bind_text(
   self : Statement,
-  index : Int,
+  index : Int32,
   value : String,
 ) -> Unit raise SqliteError {
   let utf8 = string_to_utf8(value, nul_terminate=false)
@@ -440,7 +443,7 @@ pub fn Statement::bind_text(
 /// Bind a binary blob (`Bytes`) to 1-based parameter `index`.
 pub fn Statement::bind_blob(
   self : Statement,
-  index : Int,
+  index : Int32,
   value : Bytes,
 ) -> Unit raise SqliteError {
   self.check_rc(objc2_sqlite3_bind_blob_ffi(self.raw, index, value))
@@ -476,43 +479,43 @@ pub fn Statement::finalize(self : Statement) -> Unit {
 
 ///|
 /// Number of columns in the result set of `self`.
-pub fn Statement::column_count(self : Statement) -> Int {
+pub fn Statement::column_count(self : Statement) -> Int32 {
   objc2_sqlite3_column_count_ffi(self.raw)
 }
 
 ///|
 /// Name of 0-based result column `index`.
-pub fn Statement::column_name(self : Statement, index : Int) -> String {
+pub fn Statement::column_name(self : Statement, index : Int32) -> String {
   utf8_bytes_to_string(objc2_sqlite3_column_name_ffi(self.raw, index))
 }
 
 ///|
 /// SQLite datatype code of 0-based result column `index`
 /// (`SQLITE_INTEGER=1`, `SQLITE_FLOAT=2`, `SQLITE_TEXT=3`, `SQLITE_BLOB=4`, `SQLITE_NULL=5`).
-pub fn Statement::column_type(self : Statement, index : Int) -> Int {
+pub fn Statement::column_type(self : Statement, index : Int32) -> Int32 {
   objc2_sqlite3_column_type_ffi(self.raw, index)
 }
 
 ///|
 /// Read 0-based result column `index` as `Int64`.
-pub fn Statement::column_int64(self : Statement, index : Int) -> Int64 {
+pub fn Statement::column_int64(self : Statement, index : Int32) -> Int64 {
   objc2_sqlite3_column_int64_ffi(self.raw, index)
 }
 
 ///|
 /// Read 0-based result column `index` as `Double`.
-pub fn Statement::column_double(self : Statement, index : Int) -> Double {
+pub fn Statement::column_double(self : Statement, index : Int32) -> Double {
   objc2_sqlite3_column_double_ffi(self.raw, index)
 }
 
 ///|
 /// Read 0-based result column `index` as UTF-8 `String`.
-pub fn Statement::column_text(self : Statement, index : Int) -> String {
+pub fn Statement::column_text(self : Statement, index : Int32) -> String {
   utf8_bytes_to_string(objc2_sqlite3_column_text_ffi(self.raw, index))
 }
 
 ///|
 /// Read 0-based result column `index` as `Bytes`.
-pub fn Statement::column_blob(self : Statement, index : Int) -> Bytes {
+pub fn Statement::column_blob(self : Statement, index : Int32) -> Bytes {
   objc2_sqlite3_column_blob_ffi(self.raw, index)
 }

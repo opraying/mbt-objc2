@@ -73,7 +73,9 @@ test "RPSystemBroadcastPickerView properties (iOS)" {
   }
   let mtm = @Objc2Runtime.MainThreadMarker::assert_main()
   let picker = @ReplayKit.RPSystemBroadcastPickerView::new_on_main(mtm)
-  picker.set_preferred_extension(Some(@Foundation.NSString::of("com.example.upload")))
+  picker.set_preferred_extension(
+    Some(@Foundation.NSString::of("com.example.upload")),
+  )
   assert_eq(
     need(picker.preferred_extension(), "preferredExtension"),
     "com.example.upload",

@@ -18,7 +18,8 @@ fn[T] need(value : T?, what : String) -> T {
 ///|
 /// `NSAppleScript` is a macOS-only Foundation class.
 fn on_macos() -> Bool {
-  @Objc2Runtime.adopt_class(@Objc2Runtime.class_get(b"NSAppleScript")) is Some(_)
+  @Objc2Runtime.adopt_class(@Objc2Runtime.class_get(b"NSAppleScript"))
+  is Some(_)
 }
 
 ///|
@@ -63,8 +64,13 @@ test "PKPushRegistry delegate and desired push types" {
   assert_true(registry.desired_push_types() is None)
   assert_true(registry.delegate() is None)
   let delegate = @Foundation.NSObject::new()
-  registry.set_delegate(Some(@PushKit.PKPushRegistryDelegate::from_object(delegate.as_object())))
-  assert_true(need(registry.delegate(), "delegate back").as_object() == delegate.as_object())
+  registry.set_delegate(
+    Some(@PushKit.PKPushRegistryDelegate::from_object(delegate.as_object())),
+  )
+  assert_true(
+    need(registry.delegate(), "delegate back").as_object() ==
+    delegate.as_object(),
+  )
 
   let file_provider = @Foundation.NSString::of(
     need(@PushKit.pk_push_type_file_provider(), "FileProvider"),

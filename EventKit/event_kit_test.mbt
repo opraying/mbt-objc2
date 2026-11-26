@@ -40,7 +40,11 @@ test "EKRecurrenceEnd, EKRecurrenceDayOfWeek, and EKRecurrenceRule round-trip" {
 
   // EKRecurrenceRule (1 = Weekly, interval 2)
   let rule_alloc = @EventKit.EKRecurrenceRule::alloc()
-  let rule = rule_alloc.init_recurrence_with_frequency(1L, interval=2L, end=end_count)
+  let rule = rule_alloc.init_recurrence_with_frequency(
+    1L,
+    interval=2L,
+    end=end_count,
+  )
   assert_eq(rule.frequency(), 1L)
   assert_eq(rule.interval(), 2L)
   let got_end = need(rule.recurrence_end(), "rule.recurrence_end")
@@ -98,7 +102,7 @@ test "EKVirtualConferenceDescriptor, URLDescriptor, RoomTypeDescriptor, and auth
   let url_desc_alloc = @EventKit.EKVirtualConferenceURLDescriptor::alloc()
   let url_desc = url_desc_alloc.init_with_title(
     Some(@Foundation.NSString::of("Join Video Call")),
-    url=url,
+    url~,
   )
   assert_eq(need(url_desc.title(), "url_desc.title"), "Join Video Call")
   assert_eq(

@@ -16,7 +16,8 @@ fn apple_package(crate_name : String) -> String? {
     "objc2-ar-kit" => Some("ARKit")
     "objc2-audio-toolbox" => Some("AudioToolbox")
     "objc2-authentication-services" => Some("AuthenticationServices")
-    "objc2-automatic-assessment-configuration" => Some("AutomaticAssessmentConfiguration")
+    "objc2-automatic-assessment-configuration" =>
+      Some("AutomaticAssessmentConfiguration")
     "objc2-automator" => Some("Automator")
     "objc2-av-foundation" => Some("AVFoundation")
     "objc2-av-kit" => Some("AVKit")
@@ -109,7 +110,8 @@ fn apple_package(crate_name : String) -> String? {
     "objc2-link-presentation" => Some("LinkPresentation")
     "objc2-link-security" => Some("LinkSecurity")
     "objc2-local-authentication" => Some("LocalAuthentication")
-    "objc2-local-authentication-embedded-ui" => Some("LocalAuthenticationEmbeddedUI")
+    "objc2-local-authentication-embedded-ui" =>
+      Some("LocalAuthenticationEmbeddedUI")
     "objc2-mail-kit" => Some("MailKit")
     "objc2-map-kit" => Some("MapKit")
     "objc2-media-accessibility" => Some("MediaAccessibility")
@@ -123,7 +125,8 @@ fn apple_package(crate_name : String) -> String? {
     "objc2-metal-fx" => Some("MetalFX")
     "objc2-metal-kit" => Some("MetalKit")
     "objc2-metal-performance-shaders" => Some("MetalPerformanceShaders")
-    "objc2-metal-performance-shaders-graph" => Some("MetalPerformanceShadersGraph")
+    "objc2-metal-performance-shaders-graph" =>
+      Some("MetalPerformanceShadersGraph")
     "objc2-metric-kit" => Some("MetricKit")
     "objc2-ml-compute" => Some("MLCompute")
     "objc2-model-io" => Some("ModelIO")
@@ -201,4 +204,3 @@ fn apple_package(crate_name : String) -> String? {
     _ => None
   }
 }
-

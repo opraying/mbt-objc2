@@ -53,8 +53,13 @@ test "IMKServer and IMKCandidates panel settings" {
     cands.panel_type(),
     @InputMethodKit.kIMKSingleColumnScrollingCandidatePanel.to_uint64(),
   )
-  cands.set_panel_type(@InputMethodKit.kIMKScrollingGridCandidatePanel.to_uint64())
-  assert_eq(cands.panel_type(), @InputMethodKit.kIMKScrollingGridCandidatePanel.to_uint64())
+  cands.set_panel_type(
+    @InputMethodKit.kIMKScrollingGridCandidatePanel.to_uint64(),
+  )
+  assert_eq(
+    cands.panel_type(),
+    @InputMethodKit.kIMKScrollingGridCandidatePanel.to_uint64(),
+  )
   assert_true(!cands.is_visible())
   cands.set_dismisses_automatically(false)
   assert_true(!cands.dismisses_automatically())

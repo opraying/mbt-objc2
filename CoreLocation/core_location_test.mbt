@@ -18,7 +18,10 @@ fn approx_eq(a : Double, b : Double, eps : Double) -> Bool {
 }
 
 ///|
-fn coord(latitude : Double, longitude : Double) -> @CoreLocation.CLLocationCoordinate2D {
+fn coord(
+  latitude : Double,
+  longitude : Double,
+) -> @CoreLocation.CLLocationCoordinate2D {
   @CoreLocation.cl_location_coordinate2d_make(latitude, longitude)
 }
 
@@ -47,7 +50,9 @@ test "CLLocationCoordinate2D validity and constants" {
   let invalid_const = @CoreLocation.k_cl_location_coordinate2d_invalid()
   assert_false(valid(invalid_const))
   assert_false(invalid_const == sf)
-  assert_true(invalid_const == @CoreLocation.k_cl_location_coordinate2d_invalid())
+  assert_true(
+    invalid_const == @CoreLocation.k_cl_location_coordinate2d_invalid(),
+  )
 
   let out_of_range = coord(999.0, 999.0)
   assert_false(valid(out_of_range))
@@ -121,7 +126,9 @@ test "CLLocation detailed init and CLLocationSourceInformation round-trip" {
 ///|
 test "CLCircularRegion center, radius, and contains_coordinate" {
   let center = coord(37.3346, -122.0090)
-  let region = @CoreLocation.CLCircularRegion::from_center(center, 1000.0, "apple-park")
+  let region = @CoreLocation.CLCircularRegion::from_center(
+    center, 1000.0, "apple-park",
+  )
   let got_center = region.center()
   assert_true(approx_eq(got_center.latitude, 37.3346, 1.0e-7))
   assert_true(approx_eq(got_center.longitude, -122.0090, 1.0e-7))
@@ -132,14 +139,6 @@ test "CLCircularRegion center, radius, and contains_coordinate" {
 
   // Center and nearby point (~110m north) are inside; San Francisco is outside.
   assert_true(region.contains_coordinate(center))
-  assert_true(
-    region.contains_coordinate(
-      coord(37.3356, -122.0090),
-    ),
-  )
-  assert_false(
-    region.contains_coordinate(
-      coord(37.7749, -122.4194),
-    ),
-  )
+  assert_true(region.contains_coordinate(coord(37.3356, -122.0090)))
+  assert_false(region.contains_coordinate(coord(37.7749, -122.4194)))
 }

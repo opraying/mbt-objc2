@@ -64,19 +64,19 @@ pub const CG_BATCH_OP_CLEAR_RECT : Byte = b'\x13'
 ///|
 #borrow(bytes)
 extern "C" fn objc2_cg_image_create_rgba8_zero_copy(
-  width : Int,
-  height : Int,
+  width : Int32,
+  height : Int32,
   bytes : Bytes,
-  offset : Int,
-  bytes_per_row : Int,
+  offset : Int32,
+  bytes_per_row : Int32,
   premultiplied : Bool,
   use_srgb : Bool,
 ) -> CGImage = "objc2_cg_image_create_rgba8_zero_copy"
 
 ///|
 extern "C" fn objc2_cg_bitmap_context_rgba8_srgb(
-  width : Int,
-  height : Int,
+  width : Int32,
+  height : Int32,
   premultiplied : Bool,
 ) -> CGContext = "objc2_cg_bitmap_context_rgba8_srgb"
 
@@ -84,13 +84,13 @@ extern "C" fn objc2_cg_bitmap_context_rgba8_srgb(
 #borrow(bytes)
 extern "C" fn objc2_cg_bitmap_context_upload_rgba8(
   ctx : CGContext,
-  width : Int,
-  height : Int,
+  width : Int32,
+  height : Int32,
   bytes : Bytes,
-  offset : Int,
-  bytes_per_row : Int,
-  dst_x : Int,
-  dst_y : Int,
+  offset : Int32,
+  bytes_per_row : Int32,
+  dst_x : Int32,
+  dst_y : Int32,
 ) -> Bool = "objc2_cg_bitmap_context_upload_rgba8"
 
 ///|
@@ -102,8 +102,8 @@ extern "C" fn objc2_cg_replay_batch(
   ctx : CGContext,
   commands : Bytes,
   images : FixedArray[CGImage],
-  image_count : Int,
-) -> Int = "objc2_cg_replay_batch"
+  image_count : Int32,
+) -> Int32 = "objc2_cg_replay_batch"
 
 ///|
 extern "C" fn objc2_cg_image_from_iosurface(
@@ -125,13 +125,13 @@ extern "C" fn objc2_cg_context_copy_to_iosurface(
 /// The C `CGDataProvider` release callback holds a reference to `bytes` until
 /// CoreGraphics frees the provider.
 pub fn CGImage::create_rgba8_zero_copy(
-  width : Int,
-  height : Int,
+  width : Int32,
+  height : Int32,
   bytes : Bytes,
-  offset? : Int = 0,
-  bytes_per_row? : Int,
-  premultiplied? : Bool = true,
-  srgb? : Bool = true,
+  offset~ : Int32 = 0,
+  bytes_per_row? : Int32,
+  premultiplied~ : Bool = true,
+  srgb~ : Bool = true,
 ) -> @Objc2Runtime.CFRetained[CGImage]? {
   if width <= 0 || height <= 0 || offset < 0 {
     return None
@@ -154,9 +154,9 @@ pub fn CGImage::create_rgba8_zero_copy(
 /// when `false`, uses `kCGImageAlphaNoneSkipLast` (opaque RGBX, as CoreGraphics
 /// bitmap contexts do not support non-premultiplied `kCGImageAlphaLast`).
 pub fn cg_bitmap_context_rgba8_srgb(
-  width : Int,
-  height : Int,
-  premultiplied? : Bool = true,
+  width : Int32,
+  height : Int32,
+  premultiplied~ : Bool = true,
 ) -> @Objc2Runtime.CFRetained[CGContext]? {
   if width <= 0 || height <= 0 {
     return None
@@ -171,13 +171,13 @@ pub fn cg_bitmap_context_rgba8_srgb(
 /// `CGBitmapContext`'s backing store (`CGBitmapContextGetData`) via `memcpy`.
 pub fn CGContext::upload_rgba8(
   self : CGContext,
-  width : Int,
-  height : Int,
+  width : Int32,
+  height : Int32,
   bytes : Bytes,
-  offset? : Int = 0,
-  bytes_per_row? : Int,
-  dst_x? : Int = 0,
-  dst_y? : Int = 0,
+  offset~ : Int32 = 0,
+  bytes_per_row? : Int32,
+  dst_x~ : Int32 = 0,
+  dst_y~ : Int32 = 0,
 ) -> Bool {
   let bpr = match bytes_per_row {
     Some(v) => v
@@ -191,7 +191,7 @@ pub fn CGContext::upload_rgba8(
 ///|
 /// Read tight-row 8-bpc RGBA pixel bytes from a 32-bpp `CGBitmapContext`,
 /// returning `(width, height, rgba_bytes)` or `None` if unavailable.
-pub fn CGContext::read_rgba8(self : CGContext) -> (Int, Int, Bytes)? {
+pub fn CGContext::read_rgba8(self : CGContext) -> (Int32, Int32, Bytes)? {
   let w = cg_bitmap_context_get_width(Some(self)).to_int()
   let h = cg_bitmap_context_get_height(Some(self)).to_int()
   if w <= 0 || h <= 0 {
@@ -209,14 +209,14 @@ pub fn CGContext::read_rgba8(self : CGContext) -> (Int, Int, Bytes)? {
 ///
 /// Returns the number of executed commands (`>= 0`), or a negative error code
 /// (`-1` truncated/invalid payload, `-2` unknown opcode).
-pub fn cg_context_replay_batch(ctx : CGContext, commands : Bytes) -> Int {
+pub fn cg_context_replay_batch(ctx : CGContext, commands : Bytes) -> Int32 {
   let empty : FixedArray[CGImage] = []
   objc2_cg_replay_batch(ctx, commands, empty, 0)
 }
 
 ///|
 /// Replay a flat binary 2D draw command buffer onto `self` in a single C FFI call.
-pub fn CGContext::replay_batch(self : CGContext, commands : Bytes) -> Int {
+pub fn CGContext::replay_batch(self : CGContext, commands : Bytes) -> Int32 {
   cg_context_replay_batch(self, commands)
 }
 
@@ -227,7 +227,7 @@ pub fn cg_context_replay_batch_with_images(
   ctx : CGContext,
   commands : Bytes,
   images : Array[CGImage],
-) -> Int {
+) -> Int32 {
   let arr = FixedArray::from_array(images)
   objc2_cg_replay_batch(ctx, commands, arr, arr.length())
 }
@@ -239,7 +239,7 @@ pub fn CGContext::replay_batch_with_images(
   self : CGContext,
   commands : Bytes,
   images : Array[CGImage],
-) -> Int {
+) -> Int32 {
   cg_context_replay_batch_with_images(self, commands, images)
 }
 
@@ -251,14 +251,14 @@ pub fn CGContext::replay_batch_with_images(
 pub struct CGDrawBatch {
   priv buf : Array[Byte]
   priv images : Array[CGImage]
-  priv mut count : Int
+  priv mut count : Int32
 }
 
 ///|
 /// Create a new `CGDrawBatch` with optional initial byte capacity.
-pub fn CGDrawBatch::new(capacity? : Int = 256) -> CGDrawBatch {
+pub fn CGDrawBatch::new(capacity~ : Int32 = 256) -> CGDrawBatch {
   let cap = if capacity < 0 { 0 } else { capacity }
-  { buf: Array(capacity=cap), images: [], count: 0 }
+  { buf: Array(capacity=cap), images: [], count: 0, }
 }
 
 ///|
@@ -271,13 +271,13 @@ pub fn CGDrawBatch::clear(self : CGDrawBatch) -> Unit {
 
 ///|
 /// Number of draw commands currently recorded.
-pub fn CGDrawBatch::len(self : CGDrawBatch) -> Int {
+pub fn CGDrawBatch::len(self : CGDrawBatch) -> Int32 {
   self.count
 }
 
 ///|
 /// Encoded command buffer size in bytes.
-pub fn CGDrawBatch::byte_len(self : CGDrawBatch) -> Int {
+pub fn CGDrawBatch::byte_len(self : CGDrawBatch) -> Int32 {
   self.buf.length()
 }
 
@@ -289,7 +289,7 @@ pub fn CGDrawBatch::to_bytes(self : CGDrawBatch) -> Bytes {
 
 ///|
 /// Replay all recorded commands onto `ctx` in a single C FFI call.
-pub fn CGDrawBatch::replay(self : CGDrawBatch, ctx : CGContext) -> Int {
+pub fn CGDrawBatch::replay(self : CGDrawBatch, ctx : CGContext) -> Int32 {
   let cmds = self.to_bytes()
   if self.images.is_empty() {
     cg_context_replay_batch(ctx, cmds)
@@ -299,7 +299,7 @@ pub fn CGDrawBatch::replay(self : CGDrawBatch, ctx : CGContext) -> Int {
 }
 
 ///|
-fn CGDrawBatch::push_u32(self : CGDrawBatch, v : UInt) -> Unit {
+fn CGDrawBatch::push_u32(self : CGDrawBatch, v : UInt32) -> Unit {
   self.buf.push((v & 0xFFU).to_byte())
   self.buf.push(((v >> 8) & 0xFFU).to_byte())
   self.buf.push(((v >> 16) & 0xFFU).to_byte())
@@ -387,11 +387,7 @@ pub fn CGDrawBatch::translate(
 
 ///|
 /// Scale the context CTM (`CGContextScaleCTM`).
-pub fn CGDrawBatch::scale(
-  self : CGDrawBatch,
-  sx : Double,
-  sy : Double,
-) -> Unit {
+pub fn CGDrawBatch::scale(self : CGDrawBatch, sx : Double, sy : Double) -> Unit {
   self.buf.push(CG_BATCH_OP_SCALE)
   self.push_f32(sx)
   self.push_f32(sy)
@@ -627,7 +623,16 @@ pub fn CGDrawBatch::fill_circle(
   b : Double,
   a : Double,
 ) -> Unit {
-  self.fill_ellipse(cx - radius, cy - radius, radius * 2.0, radius * 2.0, r, g, b, a)
+  self.fill_ellipse(
+    cx - radius,
+    cy - radius,
+    radius * 2.0,
+    radius * 2.0,
+    r,
+    g,
+    b,
+    a,
+  )
 }
 
 ///|
@@ -671,8 +676,8 @@ pub fn CGDrawBatch::fill_linear_gradient(
   x1 : Double,
   y1 : Double,
   stops : Array[(Double, Double, Double, Double, Double)],
-  extends_before? : Bool = true,
-  extends_after? : Bool = true,
+  extends_before~ : Bool = true,
+  extends_after~ : Bool = true,
 ) -> Unit {
   let n = stops.length()
   if n < 2 || n > 256 {
@@ -710,12 +715,12 @@ pub fn CGDrawBatch::blit_rgba8(
   y : Double,
   w : Double,
   h : Double,
-  img_w : Int,
-  img_h : Int,
+  img_w : Int32,
+  img_h : Int32,
   pixels : Bytes,
-  bytes_per_row? : Int,
-  premultiplied? : Bool = true,
-  srgb? : Bool = true,
+  bytes_per_row? : Int32,
+  premultiplied~ : Bool = true,
+  srgb~ : Bool = true,
 ) -> Unit {
   if img_w <= 0 || img_h <= 0 {
     return
@@ -776,8 +781,8 @@ pub fn CGDrawBatch::draw_image(
 /// `CFRetained[CGImage]` (returns `None` on watchOS or incompatible surfaces).
 pub fn CGImage::from_iosurface(
   surface : @IOSurface.IOSurface,
-  premultiplied? : Bool = true,
-  srgb? : Bool = true,
+  premultiplied~ : Bool = true,
+  srgb~ : Bool = true,
 ) -> @Objc2Runtime.CFRetained[CGImage]? {
   @Objc2Runtime.CFRetained::adopt(
     objc2_cg_image_from_iosurface(surface, premultiplied, srgb),

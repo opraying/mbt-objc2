@@ -65,7 +65,7 @@ pub fn sel_name_str(sel : Sel) -> String {
 
 ///|
 /// The selector name (`"\{sel}"` / `sel.to_string()`); `""` for NULL.
-pub impl Show for Sel with output(self, logger) {
+pub impl Show for Sel with fn output(self, logger) {
   logger.write_string(sel_name_str(self))
 }
 

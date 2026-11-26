@@ -166,15 +166,15 @@ fn DispatchQoS::to_code(self : DispatchQoS) -> Int64 {
 }
 
 ///|
-pub impl Eq for DispatchQoS with equal(self, other) {
+pub impl Eq for DispatchQoS with fn equal(self, other) {
   self.to_code() == other.to_code()
 }
 
 ///|
-pub extend DispatchQoS with Eq::{ equal, not_equal }
+pub extend DispatchQoS with Eq::{equal, not_equal}
 
 ///|
-pub impl Show for DispatchQoS with output(self, logger) {
+pub impl Show for DispatchQoS with fn output(self, logger) {
   let name = match self {
     UserInteractive => "UserInteractive"
     UserInitiated => "UserInitiated"
@@ -186,24 +186,24 @@ pub impl Show for DispatchQoS with output(self, logger) {
 }
 
 ///|
-pub extend DispatchQoS with Show::{ output, to_string }
+pub extend DispatchQoS with Show::{output, to_string}
 
 ///|
 /// Grand Central Dispatch queue (`dispatch_queue_t` / `OS_dispatch_queue`).
 pub struct DispatchQueue(@Objc2Runtime.Object)
 
 ///|
-pub impl @Objc2Runtime.ObjCObject for DispatchQueue with as_object(self) {
+pub impl @Objc2Runtime.ObjCObject for DispatchQueue with fn as_object(self) {
   self.0
 }
 
 ///|
-pub impl @Objc2Runtime.ObjCObject for DispatchQueue with from_object(obj) {
+pub impl @Objc2Runtime.ObjCObject for DispatchQueue with fn from_object(obj) {
   DispatchQueue(obj)
 }
 
 ///|
-pub impl @Objc2Runtime.ObjCObject for DispatchQueue with static_class() {
+pub impl @Objc2Runtime.ObjCObject for DispatchQueue with fn static_class() {
   @Objc2Runtime.adopt_class(@Objc2Runtime.class_get(b"OS_dispatch_queue"))
 }
 
@@ -216,35 +216,33 @@ pub extend DispatchQueue with @Objc2Runtime.ObjCObject::{
 }
 
 ///|
-pub impl Eq for DispatchQueue with equal(self, other) {
+pub impl Eq for DispatchQueue with fn equal(self, other) {
   @Objc2Runtime.object_is_equal(self.0, other.0)
 }
 
 ///|
-pub extend DispatchQueue with Eq::{ equal, not_equal }
+pub extend DispatchQueue with Eq::{equal, not_equal}
 
 ///|
-pub impl Hash for DispatchQueue with hash_combine(self, hasher) {
+pub impl Hash for DispatchQueue with fn hash_combine(self, hasher) {
   hasher.combine_int(@Objc2Runtime.object_hash(self.0))
 }
 
 ///|
-pub extend DispatchQueue with Hash::{ hash_combine, hash }
+pub extend DispatchQueue with Hash::{hash_combine, hash}
 
 ///|
-pub impl Show for DispatchQueue with output(self, logger) {
+pub impl Show for DispatchQueue with fn output(self, logger) {
   logger.write_string(@Objc2Runtime.object_description_string(self.0))
 }
 
 ///|
-pub extend DispatchQueue with Show::{ output, to_string }
+pub extend DispatchQueue with Show::{output, to_string}
 
 ///|
 /// Adopt a `+1` (or autoreleased) `dispatch_queue_t` wrapper; `None` for NULL.
 /// Generated bindings return `dispatch_queue_t` through this.
-pub fn DispatchQueue::adopt(
-  p : @Objc2Runtime.NullableObject,
-) -> DispatchQueue? {
+pub fn DispatchQueue::adopt(p : @Objc2Runtime.NullableObject) -> DispatchQueue? {
   @Objc2Runtime.adopt_object(p).map(fn(obj) { DispatchQueue(obj) })
 }
 
@@ -259,7 +257,7 @@ pub fn DispatchQueue::main() -> DispatchQueue {
 
 ///|
 /// Return a system global concurrent queue for `qos` (`dispatch_get_global_queue`).
-pub fn DispatchQueue::global(qos? : DispatchQoS = Default) -> DispatchQueue {
+pub fn DispatchQueue::global(qos~ : DispatchQoS = Default) -> DispatchQueue {
   match
     @Objc2Runtime.adopt_object(objc2_dispatch_global_queue_ffi(qos.to_code())) {
     Some(o) => DispatchQueue(o)
@@ -271,7 +269,7 @@ pub fn DispatchQueue::global(qos? : DispatchQoS = Default) -> DispatchQueue {
 /// Create a new serial dispatch queue with `label` and `qos`.
 pub fn DispatchQueue::serial(
   label : String,
-  qos? : DispatchQoS = Default,
+  qos~ : DispatchQoS = Default,
 ) -> DispatchQueue {
   let raw = objc2_dispatch_queue_create_ffi(
     dispatch_string_to_utf8(label),
@@ -288,7 +286,7 @@ pub fn DispatchQueue::serial(
 /// Create a new concurrent dispatch queue with `label` and `qos`.
 pub fn DispatchQueue::concurrent(
   label : String,
-  qos? : DispatchQoS = Default,
+  qos~ : DispatchQoS = Default,
 ) -> DispatchQueue {
   let raw = objc2_dispatch_queue_create_ffi(
     dispatch_string_to_utf8(label),
@@ -458,7 +456,7 @@ pub fn DispatchQueue::exec_barrier_async(
 ///|
 /// Enqueue MoonBit closure `f` asynchronously on `DispatchQueue::global(qos~)`.
 pub fn DispatchQueue::async_global(
-  qos? : DispatchQoS = Default,
+  qos~ : DispatchQoS = Default,
   f : () -> Unit,
 ) -> Unit {
   DispatchQueue::global(qos~).exec_async(f)
@@ -544,7 +542,7 @@ pub async fn[T] DispatchQueue::submit_async(
 ) -> T {
   let box = @Objc2Runtime.AsyncBox::new()
   let done = box.block_void()
-  let out : Ref[T?] = { val: None }
+  let out : Ref[T?] = { val: None, }
   match
     @Objc2Runtime.block_void(fn() {
       out.val = Some(f())
@@ -562,9 +560,9 @@ pub async fn[T] DispatchQueue::submit_async(
 
 ///|
 fn apply_with_runner(
-  iterations : Int,
+  iterations : Int32,
   run : (@Objc2Runtime.Block) -> Unit,
-  f : (Int) -> Unit raise?,
+  f : (Int32) -> Unit raise?,
 ) -> Unit raise? {
   if iterations <= 0 {
     return
@@ -572,11 +570,8 @@ fn apply_with_runner(
   let err = Ref(None)
   match
     @Objc2Runtime.block_i64(fn(idx) {
-      try f(idx.to_int()) catch {
-        e =>
-          if err.val is None {
-            err.val = Some(e)
-          }
+      f(idx.to_int()) catch {
+        e => if err.val is None { err.val = Some(e) }
       }
     }) {
     Some(b) => run(b)
@@ -592,8 +587,8 @@ fn apply_with_runner(
 /// waiting until all iterations complete and propagating any raised error.
 pub fn DispatchQueue::apply(
   self : DispatchQueue,
-  iterations : Int,
-  f : (Int) -> Unit raise?,
+  iterations : Int32,
+  f : (Int32) -> Unit raise?,
 ) -> Unit raise? {
   apply_with_runner(
     iterations,
@@ -607,8 +602,8 @@ pub fn DispatchQueue::apply(
 /// letting GCD choose optimal thread concurrency for the current system and
 /// propagating any raised error.
 pub fn DispatchQueue::apply_auto(
-  iterations : Int,
-  f : (Int) -> Unit raise?,
+  iterations : Int32,
+  f : (Int32) -> Unit raise?,
 ) -> Unit raise? {
   apply_with_runner(
     iterations,
@@ -669,7 +664,7 @@ pub fn[T, E : Error] DispatchQueue::sync_main_try(
 /// Execute `f` synchronously on `DispatchQueue::global(qos~)` and return its
 /// typed result, propagating any raised error.
 pub fn[T] DispatchQueue::exec_sync_global(
-  qos? : DispatchQoS = Default,
+  qos~ : DispatchQoS = Default,
   f : () -> T raise?,
 ) -> T raise? {
   DispatchQueue::global(qos~).exec_sync(f)
@@ -690,17 +685,17 @@ pub fn[T, E : Error] DispatchQueue::exec_barrier_sync_try(
 pub struct DispatchGroup(@Objc2Runtime.Object)
 
 ///|
-pub impl @Objc2Runtime.ObjCObject for DispatchGroup with as_object(self) {
+pub impl @Objc2Runtime.ObjCObject for DispatchGroup with fn as_object(self) {
   self.0
 }
 
 ///|
-pub impl @Objc2Runtime.ObjCObject for DispatchGroup with from_object(obj) {
+pub impl @Objc2Runtime.ObjCObject for DispatchGroup with fn from_object(obj) {
   DispatchGroup(obj)
 }
 
 ///|
-pub impl @Objc2Runtime.ObjCObject for DispatchGroup with static_class() {
+pub impl @Objc2Runtime.ObjCObject for DispatchGroup with fn static_class() {
   @Objc2Runtime.adopt_class(@Objc2Runtime.class_get(b"OS_dispatch_group"))
 }
 
@@ -713,34 +708,32 @@ pub extend DispatchGroup with @Objc2Runtime.ObjCObject::{
 }
 
 ///|
-pub impl Eq for DispatchGroup with equal(self, other) {
+pub impl Eq for DispatchGroup with fn equal(self, other) {
   @Objc2Runtime.object_is_equal(self.0, other.0)
 }
 
 ///|
-pub extend DispatchGroup with Eq::{ equal, not_equal }
+pub extend DispatchGroup with Eq::{equal, not_equal}
 
 ///|
-pub impl Hash for DispatchGroup with hash_combine(self, hasher) {
+pub impl Hash for DispatchGroup with fn hash_combine(self, hasher) {
   hasher.combine_int(@Objc2Runtime.object_hash(self.0))
 }
 
 ///|
-pub extend DispatchGroup with Hash::{ hash_combine, hash }
+pub extend DispatchGroup with Hash::{hash_combine, hash}
 
 ///|
-pub impl Show for DispatchGroup with output(self, logger) {
+pub impl Show for DispatchGroup with fn output(self, logger) {
   logger.write_string(@Objc2Runtime.object_description_string(self.0))
 }
 
 ///|
-pub extend DispatchGroup with Show::{ output, to_string }
+pub extend DispatchGroup with Show::{output, to_string}
 
 ///|
 /// Adopt a `dispatch_group_t` wrapper; `None` for NULL.
-pub fn DispatchGroup::adopt(
-  p : @Objc2Runtime.NullableObject,
-) -> DispatchGroup? {
+pub fn DispatchGroup::adopt(p : @Objc2Runtime.NullableObject) -> DispatchGroup? {
   @Objc2Runtime.adopt_object(p).map(fn(obj) { DispatchGroup(obj) })
 }
 
@@ -789,7 +782,7 @@ pub fn DispatchGroup::notify_block(
 /// Suspend the current coroutine until all work associated with `self` completes.
 pub async fn DispatchGroup::wait_async(
   self : DispatchGroup,
-  queue? : DispatchQueue = DispatchQueue::global(),
+  queue~ : DispatchQueue = DispatchQueue::global(),
 ) -> Unit {
   let box = @Objc2Runtime.AsyncBox::new()
   self.notify_block(queue, box.block_void())

@@ -25,17 +25,17 @@ extern "C" fn objc2_dispatch_semaphore_wait_ffi(
 ) -> Int64 = "objc2_dispatch_semaphore_wait"
 
 ///|
-pub impl @Objc2Runtime.ObjCObject for DispatchSemaphore with as_object(self) {
+pub impl @Objc2Runtime.ObjCObject for DispatchSemaphore with fn as_object(self) {
   self.0
 }
 
 ///|
-pub impl @Objc2Runtime.ObjCObject for DispatchSemaphore with from_object(obj) {
+pub impl @Objc2Runtime.ObjCObject for DispatchSemaphore with fn from_object(obj) {
   DispatchSemaphore(obj)
 }
 
 ///|
-pub impl @Objc2Runtime.ObjCObject for DispatchSemaphore with static_class() {
+pub impl @Objc2Runtime.ObjCObject for DispatchSemaphore with fn static_class() {
   @Objc2Runtime.adopt_class(@Objc2Runtime.class_get(b"OS_dispatch_semaphore"))
 }
 
@@ -48,28 +48,28 @@ pub extend DispatchSemaphore with @Objc2Runtime.ObjCObject::{
 }
 
 ///|
-pub impl Eq for DispatchSemaphore with equal(self, other) {
+pub impl Eq for DispatchSemaphore with fn equal(self, other) {
   @Objc2Runtime.object_is_equal(self.0, other.0)
 }
 
 ///|
-pub extend DispatchSemaphore with Eq::{ equal, not_equal }
+pub extend DispatchSemaphore with Eq::{equal, not_equal}
 
 ///|
-pub impl Hash for DispatchSemaphore with hash_combine(self, hasher) {
+pub impl Hash for DispatchSemaphore with fn hash_combine(self, hasher) {
   hasher.combine_int(@Objc2Runtime.object_hash(self.0))
 }
 
 ///|
-pub extend DispatchSemaphore with Hash::{ hash_combine, hash }
+pub extend DispatchSemaphore with Hash::{hash_combine, hash}
 
 ///|
-pub impl Show for DispatchSemaphore with output(self, logger) {
+pub impl Show for DispatchSemaphore with fn output(self, logger) {
   logger.write_string(@Objc2Runtime.object_description_string(self.0))
 }
 
 ///|
-pub extend DispatchSemaphore with Show::{ output, to_string }
+pub extend DispatchSemaphore with Show::{output, to_string}
 
 ///|
 /// Adopt a `dispatch_semaphore_t`; `None` for NULL.
@@ -83,7 +83,7 @@ pub fn DispatchSemaphore::adopt(
 /// `dispatch_semaphore_create(value)`. `value` must be `>= 0` (libdispatch
 /// returns NULL otherwise, which aborts here). Do not drop a semaphore while
 /// its count is below the initial `value`: libdispatch traps on that.
-pub fn DispatchSemaphore::new(value? : Int64 = 0L) -> DispatchSemaphore {
+pub fn DispatchSemaphore::new(value~ : Int64 = 0L) -> DispatchSemaphore {
   match @Objc2Runtime.adopt_object(objc2_dispatch_semaphore_create_ffi(value)) {
     Some(obj) => DispatchSemaphore(obj)
     None => abort("dispatch_semaphore_create(\{value}) returned NULL")

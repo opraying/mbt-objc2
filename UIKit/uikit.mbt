@@ -569,10 +569,10 @@ pub fn UIControl::on_event(
 /// `UIApplicationMain(argc, argv, principalClassName, delegateClassName)`.
 /// Never returns during normal GUI runs.
 pub fn run_application_main(
-  args? : Array[String] = ["app"],
-  principal_class? : String? = None,
-  delegate_class? : String? = None,
-) -> Int raise @Objc2Runtime.CocoaError {
+  args~ : Array[String] = ["app"],
+  principal_class~ : String? = None,
+  delegate_class~ : String? = None,
+) -> Int32 raise @Objc2Runtime.CocoaError {
   let principal = principal_class.map(fn(s) { @Foundation.NSString::of(s) })
   let delegate = delegate_class.map(fn(s) { @Foundation.NSString::of(s) })
   @Objc2Runtime.with_c_argv(args, (argc, argv) => {
@@ -583,10 +583,10 @@ pub fn run_application_main(
 ///|
 /// Short ergonomic entry point forwarding to `run_application_main`.
 pub fn run_app(
-  args? : Array[String] = ["app"],
-  principal_class? : String? = None,
-  delegate_class? : String? = None,
-) -> Int raise @Objc2Runtime.CocoaError {
+  args~ : Array[String] = ["app"],
+  principal_class~ : String? = None,
+  delegate_class~ : String? = None,
+) -> Int32 raise @Objc2Runtime.CocoaError {
   run_application_main(args~, principal_class~, delegate_class~)
 }
 
@@ -787,7 +787,7 @@ pub fn UITextView::on_text_changed(
 /// `UITextInput` (`selectedTextRange` / `beginningOfDocument` / `offsetFromPosition:toPosition:`).
 /// Returns `None` when UIKit is unavailable, there is no active selection, or
 /// the document positions cannot be resolved.
-pub fn UITextField::selection_range(self : UITextField) -> (Int, Int)? {
+pub fn UITextField::selection_range(self : UITextField) -> (Int32, Int32)? {
   guard is_uikit_available() else { return None }
   let ti = self.as_uitextinput()
   let range = match ti.selected_text_range() {
@@ -818,8 +818,8 @@ pub fn UITextField::selection_range(self : UITextField) -> (Int, Int)? {
 /// No-op when UIKit is unavailable or the positions are out of bounds.
 pub fn UITextField::set_selection_range(
   self : UITextField,
-  start : Int,
-  len : Int,
+  start : Int32,
+  len : Int32,
 ) -> Unit {
   guard is_uikit_available() else { return () }
   let ti = self.as_uitextinput()
@@ -854,7 +854,7 @@ pub fn UITextField::set_selection_range(
 /// Read the current selection range `(start, length)` in UTF-16 code units from
 /// `self` (`-[UITextView selectedRange]`). Returns `None` when UIKit is
 /// unavailable or no valid selection is present (`NSNotFound`).
-pub fn UITextView::selection_range(self : UITextView) -> (Int, Int)? {
+pub fn UITextView::selection_range(self : UITextView) -> (Int32, Int32)? {
   guard is_uikit_available() else { return None }
   let r = self.selected_range()
   // NSNotFound on 64-bit Darwin is NSIntegerMax (0x7fffffffffffffff).
@@ -871,8 +871,8 @@ pub fn UITextView::selection_range(self : UITextView) -> (Int, Int)? {
 /// `[0, text.length()]`. No-op when UIKit is unavailable.
 pub fn UITextView::set_selection_range(
   self : UITextView,
-  start : Int,
-  len : Int,
+  start : Int32,
+  len : Int32,
 ) -> Unit {
   guard is_uikit_available() else { return () }
   let text_len = self.text().unwrap_or("").length()
@@ -920,7 +920,8 @@ pub fn UIView::on_display_frame(
     )
     .action("onDisplayLink:", fn(_me, sender) {
       let ts_ms = match sender {
-        Some(obj) => @QuartzCore.CADisplayLink::from_object(obj).timestamp() * 1000.0
+        Some(obj) =>
+          @QuartzCore.CADisplayLink::from_object(obj).timestamp() * 1000.0
         None => 0.0
       }
       handler(ts_ms)
@@ -936,8 +937,11 @@ pub fn UIView::on_display_frame(
       let mode = @Foundation.NSRunLoop::common_modes().unwrap_or(
         @Foundation.NSString::of("kCFRunLoopCommonModes"),
       )
-      link.add_to_run_loop(@Foundation.NSRunLoop::main_run_loop(), for_mode=mode)
-      let link_slot : Ref[@QuartzCore.CADisplayLink?] = { val: Some(link) }
+      link.add_to_run_loop(
+        @Foundation.NSRunLoop::main_run_loop(),
+        for_mode=mode,
+      )
+      let link_slot : Ref[@QuartzCore.CADisplayLink?] = { val: Some(link), }
       @Objc2Runtime.Subscription::new(fn() {
         match link_slot.val {
           Some(l) => {

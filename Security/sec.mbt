@@ -6,39 +6,39 @@
 /// `CFRetained` `SecPolicy` constructors.
 
 ///|
-pub using @Objc2Runtime { type CFRetained }
+pub using @Objc2Runtime {type CFRetained}
 
 ///|
 /// `errSecSuccess` (`0`).
-pub const ERR_SEC_SUCCESS : Int = 0
+pub const ERR_SEC_SUCCESS : Int32 = 0
 
 ///|
 /// `errSecUnimplemented` (`-4`).
-pub const ERR_SEC_UNIMPLEMENTED : Int = -4
+pub const ERR_SEC_UNIMPLEMENTED : Int32 = -4
 
 ///|
 /// `errSecParam` (`-50`).
-pub const ERR_SEC_PARAM : Int = -50
+pub const ERR_SEC_PARAM : Int32 = -50
 
 ///|
 /// `errSecUserCanceled` (`-128`).
-pub const ERR_SEC_USER_CANCELED : Int = -128
+pub const ERR_SEC_USER_CANCELED : Int32 = -128
 
 ///|
 /// `errSecAuthFailed` (`-25293`).
-pub const ERR_SEC_AUTH_FAILED : Int = -25293
+pub const ERR_SEC_AUTH_FAILED : Int32 = -25293
 
 ///|
 /// `errSecDuplicateItem` (`-25299`).
-pub const ERR_SEC_DUPLICATE_ITEM : Int = -25299
+pub const ERR_SEC_DUPLICATE_ITEM : Int32 = -25299
 
 ///|
 /// `errSecItemNotFound` (`-25300`).
-pub const ERR_SEC_ITEM_NOT_FOUND : Int = -25300
+pub const ERR_SEC_ITEM_NOT_FOUND : Int32 = -25300
 
 ///|
 /// `errSecDecode` (`-26275`).
-pub const ERR_SEC_DECODE : Int = -26275
+pub const ERR_SEC_DECODE : Int32 = -26275
 
 ///|
 #borrow(rnd, bytes)
@@ -46,13 +46,13 @@ extern "C" fn sec_random_copy_bytes_into(
   rnd : SecRandom,
   count : Int64,
   bytes : Bytes,
-) -> Int = "SecRandomCopyBytes"
+) -> Int32 = "SecRandomCopyBytes"
 
 ///|
 /// Generate `count` cryptographically secure random bytes via
 /// `SecRandomCopyBytes(kSecRandomDefault, count, buf)`.
 /// Returns `Ok(Bytes)` on `errSecSuccess` (`0`), or `Err(status)` on failure.
-pub fn sec_random_bytes(count : Int) -> Result[Bytes, Int] {
+pub fn sec_random_bytes(count : Int32) -> Result[Bytes, Int32] {
   if count < 0 {
     return Err(ERR_SEC_PARAM)
   }
@@ -75,9 +75,8 @@ pub fn sec_random_bytes(count : Int) -> Result[Bytes, Int] {
 ///|
 /// Human-readable message for a Security `OSStatus` code
 /// (`SecCopyErrorMessageString`).
-pub fn sec_error_message(status : Int) -> String? {
-  match
-    sec_copy_error_message_string(status, @Objc2Runtime.Ptr::null()) {
+pub fn sec_error_message(status : Int32) -> String? {
+  match sec_copy_error_message_string(status, @Objc2Runtime.Ptr::null()) {
     Some(cf_msg) => {
       let s = @CoreFoundation.cfstring_to_string(cf_msg.raw())
       cf_msg.release()
@@ -99,7 +98,7 @@ pub fn sec_policy_basic_x509() -> CFRetained[SecPolicy]? {
 /// (`""`) to pass `NULL`.
 pub fn sec_policy_ssl(
   server : Bool,
-  hostname? : String = "",
+  hostname~ : String = "",
 ) -> CFRetained[SecPolicy]? {
   if hostname == "" {
     sec_policy_create_ssl(server, None)
@@ -126,31 +125,19 @@ pub fn sec_policy_properties(
 
 ///|
 #borrow(data, out)
-extern "C" fn objc2_sec_sha1(
-  data : Bytes,
-  out : FixedArray[Byte],
-) -> Unit = "objc2_sec_sha1"
+extern "C" fn objc2_sec_sha1(data : Bytes, out : FixedArray[Byte]) -> Unit = "objc2_sec_sha1"
 
 ///|
 #borrow(data, out)
-extern "C" fn objc2_sec_sha256(
-  data : Bytes,
-  out : FixedArray[Byte],
-) -> Unit = "objc2_sec_sha256"
+extern "C" fn objc2_sec_sha256(data : Bytes, out : FixedArray[Byte]) -> Unit = "objc2_sec_sha256"
 
 ///|
 #borrow(data, out)
-extern "C" fn objc2_sec_sha384(
-  data : Bytes,
-  out : FixedArray[Byte],
-) -> Unit = "objc2_sec_sha384"
+extern "C" fn objc2_sec_sha384(data : Bytes, out : FixedArray[Byte]) -> Unit = "objc2_sec_sha384"
 
 ///|
 #borrow(data, out)
-extern "C" fn objc2_sec_sha512(
-  data : Bytes,
-  out : FixedArray[Byte],
-) -> Unit = "objc2_sec_sha512"
+extern "C" fn objc2_sec_sha512(data : Bytes, out : FixedArray[Byte]) -> Unit = "objc2_sec_sha512"
 
 ///|
 #borrow(key, data, out)
@@ -189,9 +176,9 @@ extern "C" fn objc2_sec_hmac_sha512(
 extern "C" fn objc2_sec_pbkdf2_hmac_sha256(
   password : Bytes,
   salt : Bytes,
-  iterations : Int,
+  iterations : Int32,
   out : FixedArray[Byte],
-) -> Int = "objc2_sec_pbkdf2_hmac_sha256"
+) -> Int32 = "objc2_sec_pbkdf2_hmac_sha256"
 
 ///|
 /// Compute the 20-byte SHA-1 digest of `data` via CommonCrypto (`CC_SHA1`).
@@ -259,7 +246,7 @@ pub fn hmac_sha512(key : Bytes, data : Bytes) -> Bytes {
 }
 
 ///|
-fn common_crypto_error(code : Int) -> @Objc2Runtime.CocoaError {
+fn common_crypto_error(code : Int32) -> @Objc2Runtime.CocoaError {
   let err_obj = @Objc2Runtime.msg_send_id_id_i64_id_class(
     @Objc2Runtime.class_get(b"NSError"),
     @Objc2Runtime.sel_register(b"errorWithDomain:code:userInfo:"),
@@ -279,8 +266,8 @@ fn common_crypto_error(code : Int) -> @Objc2Runtime.CocoaError {
 pub fn pbkdf2_hmac_sha256(
   password : Bytes,
   salt : Bytes,
-  iterations : Int,
-  key_len : Int,
+  iterations : Int32,
+  key_len : Int32,
 ) -> Bytes raise @Objc2Runtime.CocoaError {
   if iterations <= 0 || key_len < 0 {
     raise common_crypto_error(-4300)
@@ -297,7 +284,7 @@ pub fn pbkdf2_hmac_sha256(
 }
 
 ///|
-fn sec_cocoa_error(status : Int) -> @Objc2Runtime.CocoaError {
+fn sec_cocoa_error(status : Int32) -> @Objc2Runtime.CocoaError {
   let user_info = match sec_error_message(status) {
     Some(msg) =>
       @Objc2Runtime.object_or_none(
@@ -328,14 +315,14 @@ extern "C" fn objc2_sec_keychain_set(
   service : Bytes,
   account : Bytes,
   data : Bytes,
-) -> Int = "objc2_sec_keychain_set"
+) -> Int32 = "objc2_sec_keychain_set"
 
 ///|
 #borrow(service, account, status)
 extern "C" fn objc2_sec_keychain_get(
   service : Bytes,
   account : Bytes,
-  status : FixedArray[Int],
+  status : FixedArray[Int32],
 ) -> Bytes = "objc2_sec_keychain_get"
 
 ///|
@@ -343,7 +330,7 @@ extern "C" fn objc2_sec_keychain_get(
 extern "C" fn objc2_sec_keychain_delete(
   service : Bytes,
   account : Bytes,
-) -> Int = "objc2_sec_keychain_delete"
+) -> Int32 = "objc2_sec_keychain_delete"
 
 ///|
 /// Store or update a generic-password item (`kSecClassGenericPassword`) in

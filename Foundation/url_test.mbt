@@ -81,9 +81,10 @@ test "NSURLRequest NSMutableURLRequest and offline NSURLSession task properties"
 test "NSURLSession data_from_url_async data: URL" {
   @Objc2Runtime.run_async(() => {
     let session = @Foundation.NSURLSession::shared_session()
-    let url = match @Foundation.NSURL::parse(
-      "data:text/plain;charset=utf-8,Hello%20from%20objc2%20NSURLSession",
-    ) {
+    let url = match
+      @Foundation.NSURL::parse(
+        "data:text/plain;charset=utf-8,Hello%20from%20objc2%20NSURLSession",
+      ) {
       Some(u) => u
       None => abort("parse data url")
     }
@@ -111,8 +112,8 @@ test "NSURLSession data_with_request_async file: URL" {
     // Fetch via NSURLRequest + file URL
     let file_url = {
       let u = @Foundation.NSURL::file_path(
-      "/tmp/objc2_async_urlsession_test.txt",
-    )
+        "/tmp/objc2_async_urlsession_test.txt",
+      )
       u
     }
     let req = @Foundation.NSURLRequest::request_with_url(file_url)
@@ -121,7 +122,9 @@ test "NSURLSession data_with_request_async file: URL" {
     assert_eq(data.to_bytes(), content_bytes)
     // Clean up temp file
     let fm = @Foundation.NSFileManager::default()
-    fm.remove_item_at_path(path_str) catch { _ => () }
+    fm.remove_item_at_path(path_str) catch {
+      _ => ()
+    }
   })
 }
 
@@ -129,9 +132,8 @@ test "NSURLSession data_with_request_async file: URL" {
 test "NSURLSession data_from_url_async unsupported scheme returns NSError" {
   @Objc2Runtime.run_async(() => {
     let session = @Foundation.NSURLSession::shared_session()
-    let url = match @Foundation.NSURL::parse(
-      "objc2-invalid-scheme://example/path",
-    ) {
+    let url = match
+      @Foundation.NSURL::parse("objc2-invalid-scheme://example/path") {
       Some(u) => u
       None => abort("parse invalid url")
     }
@@ -178,7 +180,8 @@ test "all_async 8 concurrent data_from_url_async + NSOperationQueue barrier" {
     let counter = Ref(0)
     let mut m = 0
     while m < 4 {
-      let blk = match @Objc2Runtime.block_void(fn() { counter.val = counter.val + 1 }) {
+      let blk = match
+        @Objc2Runtime.block_void(fn() { counter.val = counter.val + 1 }) {
         Some(b) => b
         None => abort("block_void")
       }

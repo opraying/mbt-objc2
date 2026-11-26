@@ -23,21 +23,23 @@ test "PHFetchOptions predicate, sort, limits, flags" {
     @Photos.PHAsset::is_subclass_of_class(@Foundation.NSObject::class_cls()),
   )
   let pred = @Foundation.NSPredicate::predicate_with_format(
-      @Foundation.NSString::of("mediaType == 1"),
-    )
+    @Foundation.NSString::of("mediaType == 1"),
+  )
   opts.set_predicate(Some(pred))
   assert_eq(
     need(opts.predicate(), "predicate").predicate_format(),
     "mediaType == 1",
   )
   let sort = @Foundation.NSSortDescriptor::sort_descriptor_with_key(
-      Some(@Foundation.NSString::of("creationDate")),
-      ascending=false,
-    )
+    Some(@Foundation.NSString::of("creationDate")),
+    ascending=false,
+  )
   opts.set_sort_descriptors(Some(@Foundation.NSArrayOf::from_array([sort])))
   let sorts = need(opts.sort_descriptors(), "sortDescriptors")
   assert_eq(sorts.len(), 1)
-  let back = @Foundation.NSSortDescriptor::from_object(need(sorts.get(0), "s0").as_object())
+  let back = @Foundation.NSSortDescriptor::from_object(
+    need(sorts.get(0), "s0").as_object(),
+  )
   assert_eq(need(back.key(), "key"), "creationDate")
   assert_false(back.ascending())
 
@@ -56,7 +58,9 @@ test "PHFetchOptions predicate, sort, limits, flags" {
 ///|
 test "PHImageRequestOptions modes and normalized crop rect" {
   let o = @Photos.PHImageRequestOptions::new()
-  o.set_delivery_mode(@Photos.PHImageRequestOptionsDeliveryModeHighQualityFormat)
+  o.set_delivery_mode(
+    @Photos.PHImageRequestOptionsDeliveryModeHighQualityFormat,
+  )
   assert_eq(o.delivery_mode(), 1L)
   o.set_resize_mode(2L) // PHImageRequestOptionsResizeModeExact
   assert_eq(o.resize_mode(), 2L)
@@ -108,10 +112,10 @@ test "PHAssetResourceCreationOptions filename and UTType" {
 ///|
 test "PHAdjustmentData round-trip" {
   let adj = @Photos.PHAdjustmentData::alloc().init_with_format_identifier(
-      @Foundation.NSString::of("com.example.filter"),
-      format_version=@Foundation.NSString::of("1.2"),
-      data=@Foundation.NSData::from_bytes(b"{\"exposure\":0.5}"),
-    )
+    @Foundation.NSString::of("com.example.filter"),
+    format_version=@Foundation.NSString::of("1.2"),
+    data=@Foundation.NSData::from_bytes(b"{\"exposure\":0.5}"),
+  )
   assert_eq(adj.format_identifier(), "com.example.filter")
   assert_eq(adj.format_version(), "1.2")
   assert_eq(adj.data().to_bytes(), b"{\"exposure\":0.5}")

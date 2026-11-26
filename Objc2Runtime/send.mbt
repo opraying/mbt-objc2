@@ -481,7 +481,11 @@ extern "C" fn objc2_msg_send_bool_id_class(
 /// per-selector C stub when the ABI matches.
 /// Runs with the MoonBit lock released inside `@try`: an ObjC exception is
 /// stashed for `take_exception` and a zero / `None` result is returned.
-pub fn msg_send_bool_id_class(receiver : Class, sel : Sel, arg : Object) -> Bool {
+pub fn msg_send_bool_id_class(
+  receiver : Class,
+  sel : Sel,
+  arg : Object,
+) -> Bool {
   objc2_msg_send_bool_id_class(receiver, sel, arg)
 }
 
@@ -499,7 +503,11 @@ extern "C" fn objc2_msg_send_bool_cls_class(
 /// per-selector C stub when the ABI matches.
 /// Runs with the MoonBit lock released inside `@try`: an ObjC exception is
 /// stashed for `take_exception` and a zero / `None` result is returned.
-pub fn msg_send_bool_cls_class(receiver : Class, sel : Sel, arg : Class) -> Bool {
+pub fn msg_send_bool_cls_class(
+  receiver : Class,
+  sel : Sel,
+  arg : Class,
+) -> Bool {
   objc2_msg_send_bool_cls_class(receiver, sel, arg)
 }
 
@@ -517,7 +525,11 @@ extern "C" fn objc2_msg_send_void_id_class(
 /// per-selector C stub when the ABI matches.
 /// Runs with the MoonBit lock released inside `@try`: an ObjC exception is
 /// stashed for `take_exception` and a zero / `None` result is returned.
-pub fn msg_send_void_id_class(receiver : Class, sel : Sel, arg : Object) -> Unit {
+pub fn msg_send_void_id_class(
+  receiver : Class,
+  sel : Sel,
+  arg : Object,
+) -> Unit {
   objc2_msg_send_void_id_class(receiver, sel, arg)
 }
 
@@ -553,7 +565,11 @@ extern "C" fn objc2_msg_send_void_cls_class(
 /// per-selector C stub when the ABI matches.
 /// Runs with the MoonBit lock released inside `@try`: an ObjC exception is
 /// stashed for `take_exception` and a zero / `None` result is returned.
-pub fn msg_send_void_cls_class(receiver : Class, sel : Sel, arg : Class) -> Unit {
+pub fn msg_send_void_cls_class(
+  receiver : Class,
+  sel : Sel,
+  arg : Class,
+) -> Unit {
   objc2_msg_send_void_cls_class(receiver, sel, arg)
 }
 
@@ -684,7 +700,9 @@ pub fn msg_send_id_id_i64_id_class(
   b : Object,
   family : RetainFamily,
 ) -> Object? {
-  adopt_object(objc2_msg_send_id_id_i64_id_class(receiver, sel, a, x, b, family))
+  adopt_object(
+    objc2_msg_send_id_id_i64_id_class(receiver, sel, a, x, b, family),
+  )
 }
 
 ///|
@@ -1245,10 +1263,7 @@ extern "C" fn objc2_msg_send_q3_pack(receiver : Object, sel : Sel) -> Int64 = "o
 /// per-selector C stub when the ABI matches.
 /// Runs with the MoonBit lock released inside `@try`: an ObjC exception is
 /// stashed for `take_exception` and a zero / `None` result is returned.
-pub fn msg_send_q3_tuple(
-  receiver : Object,
-  sel : Sel,
-) -> (Int64, Int64, Int64) {
+pub fn msg_send_q3_tuple(receiver : Object, sel : Sel) -> (Int64, Int64, Int64) {
   let f0 = objc2_msg_send_q3_pack(receiver, sel)
   (f0, lane_i64(1), lane_i64(2))
 }
@@ -1497,7 +1512,9 @@ pub fn msg_send_id_i64_id_id_class(
   c : Object,
   family : RetainFamily,
 ) -> Object? {
-  adopt_object(objc2_msg_send_id_i64_id_id_class(receiver, sel, a, b, c, family))
+  adopt_object(
+    objc2_msg_send_id_i64_id_id_class(receiver, sel, a, b, c, family),
+  )
 }
 
 ///|
@@ -1738,7 +1755,9 @@ pub fn msg_send_id_id_id_i64_class(
   c : Int64,
   family : RetainFamily,
 ) -> Object? {
-  adopt_object(objc2_msg_send_id_id_id_i64_class(receiver, sel, a, b, c, family))
+  adopt_object(
+    objc2_msg_send_id_id_id_i64_class(receiver, sel, a, b, c, family),
+  )
 }
 
 ///|
@@ -1967,11 +1986,7 @@ extern "C" fn objc2_msg_send_void_sel(
 /// per-selector C stub when the ABI matches.
 /// Runs with the MoonBit lock released inside `@try`: an ObjC exception is
 /// stashed for `take_exception` and a zero / `None` result is returned.
-pub fn msg_send_void_sel(
-  receiver : Object,
-  sel : Sel,
-  a : Sel,
-) -> Unit {
+pub fn msg_send_void_sel(receiver : Object, sel : Sel, a : Sel) -> Unit {
   objc2_msg_send_void_sel(receiver, sel, a)
 }
 
@@ -2119,7 +2134,9 @@ pub fn msg_send_id_id_id_id_id_id(
   e : Object,
   family : RetainFamily,
 ) -> Object? {
-  adopt_object(objc2_msg_send_id_id_id_id_id_id(receiver, sel, a, b, c, d, e, family))
+  adopt_object(
+    objc2_msg_send_id_id_id_id_id_id(receiver, sel, a, b, c, d, e, family),
+  )
 }
 
 ///|
@@ -2193,11 +2210,7 @@ extern "C" fn objc2_msg_send_cls_id_class(
 /// per-selector C stub when the ABI matches.
 /// Runs with the MoonBit lock released inside `@try`: an ObjC exception is
 /// stashed for `take_exception` and a zero / `None` result is returned.
-pub fn msg_send_cls_id_class(
-  receiver : Class,
-  sel : Sel,
-  a : Object,
-) -> Class {
+pub fn msg_send_cls_id_class(receiver : Class, sel : Sel, a : Object) -> Class {
   objc2_msg_send_cls_id_class(receiver, sel, a)
 }
 
@@ -2321,11 +2334,7 @@ extern "C" fn objc2_msg_send_i64_id_class(
 /// per-selector C stub when the ABI matches.
 /// Runs with the MoonBit lock released inside `@try`: an ObjC exception is
 /// stashed for `take_exception` and a zero / `None` result is returned.
-pub fn msg_send_i64_id_class(
-  receiver : Class,
-  sel : Sel,
-  a : Object,
-) -> Int64 {
+pub fn msg_send_i64_id_class(receiver : Class, sel : Sel, a : Object) -> Int64 {
   objc2_msg_send_i64_id_class(receiver, sel, a)
 }
 
@@ -2379,10 +2388,7 @@ pub fn msg_send_i64_id_id(
 
 ///|
 #borrow(receiver, sel)
-extern "C" fn objc2_msg_send_sel(
-  receiver : Object,
-  sel : Sel,
-) -> Sel = "objc2_msg_send_sel"
+extern "C" fn objc2_msg_send_sel(receiver : Object, sel : Sel) -> Sel = "objc2_msg_send_sel"
 
 ///|
 /// Typed `objc_msgSend` `[receiver sel …]`:
@@ -2390,10 +2396,7 @@ extern "C" fn objc2_msg_send_sel(
 /// per-selector C stub when the ABI matches.
 /// Runs with the MoonBit lock released inside `@try`: an ObjC exception is
 /// stashed for `take_exception` and a zero / `None` result is returned.
-pub fn msg_send_sel(
-  receiver : Object,
-  sel : Sel,
-) -> Sel {
+pub fn msg_send_sel(receiver : Object, sel : Sel) -> Sel {
   objc2_msg_send_sel(receiver, sel)
 }
 
@@ -2452,7 +2455,9 @@ pub fn msg_send_id_id_id_id_id_class(
   d : Object,
   family : RetainFamily,
 ) -> Object? {
-  adopt_object(objc2_msg_send_id_id_id_id_id_class(receiver, sel, a, b, c, d, family))
+  adopt_object(
+    objc2_msg_send_id_id_id_id_id_class(receiver, sel, a, b, c, d, family),
+  )
 }
 
 ///|
@@ -2481,7 +2486,9 @@ pub fn msg_send_id_id_id_sel_class(
   c : Sel,
   family : RetainFamily,
 ) -> Object? {
-  adopt_object(objc2_msg_send_id_id_id_sel_class(receiver, sel, a, b, c, family))
+  adopt_object(
+    objc2_msg_send_id_id_id_sel_class(receiver, sel, a, b, c, family),
+  )
 }
 
 ///|
@@ -2522,11 +2529,7 @@ extern "C" fn objc2_msg_send_f64_id_class(
 /// per-selector C stub when the ABI matches.
 /// Runs with the MoonBit lock released inside `@try`: an ObjC exception is
 /// stashed for `take_exception` and a zero / `None` result is returned.
-pub fn msg_send_f64_id_class(
-  receiver : Class,
-  sel : Sel,
-  a : Object,
-) -> Double {
+pub fn msg_send_f64_id_class(receiver : Class, sel : Sel, a : Object) -> Double {
   objc2_msg_send_f64_id_class(receiver, sel, a)
 }
 
@@ -2744,7 +2747,9 @@ pub fn msg_send_id_id_id_id_id_id_id(
   f : Object,
   family : RetainFamily,
 ) -> Object? {
-  adopt_object(objc2_msg_send_id_id_id_id_id_id_id(receiver, sel, a, b, c, d, e, f, family))
+  adopt_object(
+    objc2_msg_send_id_id_id_id_id_id_id(receiver, sel, a, b, c, d, e, f, family),
+  )
 }
 
 ///|
@@ -2785,11 +2790,7 @@ extern "C" fn objc2_msg_send_f64_i64(
 /// per-selector C stub when the ABI matches.
 /// Runs with the MoonBit lock released inside `@try`: an ObjC exception is
 /// stashed for `take_exception` and a zero / `None` result is returned.
-pub fn msg_send_f64_i64(
-  receiver : Object,
-  sel : Sel,
-  a : Int64,
-) -> Double {
+pub fn msg_send_f64_i64(receiver : Object, sel : Sel, a : Int64) -> Double {
   objc2_msg_send_f64_i64(receiver, sel, a)
 }
 
@@ -2845,7 +2846,9 @@ pub fn msg_send_id_id_id_i64_id(
   d : Object,
   family : RetainFamily,
 ) -> Object? {
-  adopt_object(objc2_msg_send_id_id_id_i64_id(receiver, sel, a, b, c, d, family))
+  adopt_object(
+    objc2_msg_send_id_id_id_i64_id(receiver, sel, a, b, c, d, family),
+  )
 }
 
 ///|
@@ -2925,7 +2928,9 @@ pub fn msg_send_id_id_id_id_i64(
   d : Int64,
   family : RetainFamily,
 ) -> Object? {
-  adopt_object(objc2_msg_send_id_id_id_id_i64(receiver, sel, a, b, c, d, family))
+  adopt_object(
+    objc2_msg_send_id_id_id_id_i64(receiver, sel, a, b, c, d, family),
+  )
 }
 
 ///|
@@ -2982,7 +2987,9 @@ pub fn msg_send_id_f64_f64_f64_f64_class(
   d : Double,
   family : RetainFamily,
 ) -> Object? {
-  adopt_object(objc2_msg_send_id_f64_f64_f64_f64_class(receiver, sel, a, b, c, d, family))
+  adopt_object(
+    objc2_msg_send_id_f64_f64_f64_f64_class(receiver, sel, a, b, c, d, family),
+  )
 }
 
 ///|
@@ -3105,7 +3112,9 @@ pub fn msg_send_id_id_i64_i64_i64_i64(
   e : Int64,
   family : RetainFamily,
 ) -> Object? {
-  adopt_object(objc2_msg_send_id_id_i64_i64_i64_i64(receiver, sel, a, b, c, d, e, family))
+  adopt_object(
+    objc2_msg_send_id_id_i64_i64_i64_i64(receiver, sel, a, b, c, d, e, family),
+  )
 }
 
 ///|
@@ -3235,7 +3244,9 @@ pub fn msg_send_id_f64_f64_f64_class(
   c : Double,
   family : RetainFamily,
 ) -> Object? {
-  adopt_object(objc2_msg_send_id_f64_f64_f64_class(receiver, sel, a, b, c, family))
+  adopt_object(
+    objc2_msg_send_id_f64_f64_f64_class(receiver, sel, a, b, c, family),
+  )
 }
 
 ///|
@@ -3252,11 +3263,7 @@ extern "C" fn objc2_msg_send_f64_f64(
 /// per-selector C stub when the ABI matches.
 /// Runs with the MoonBit lock released inside `@try`: an ObjC exception is
 /// stashed for `take_exception` and a zero / `None` result is returned.
-pub fn msg_send_f64_f64(
-  receiver : Object,
-  sel : Sel,
-  a : Double,
-) -> Double {
+pub fn msg_send_f64_f64(receiver : Object, sel : Sel, a : Double) -> Double {
   objc2_msg_send_f64_f64(receiver, sel, a)
 }
 
@@ -3286,7 +3293,9 @@ pub fn msg_send_id_id_i64_i64_class(
   c : Int64,
   family : RetainFamily,
 ) -> Object? {
-  adopt_object(objc2_msg_send_id_id_i64_i64_class(receiver, sel, a, b, c, family))
+  adopt_object(
+    objc2_msg_send_id_id_i64_i64_class(receiver, sel, a, b, c, family),
+  )
 }
 
 ///|
@@ -3319,7 +3328,9 @@ pub fn msg_send_id_id_id_id_id_id_class(
   e : Object,
   family : RetainFamily,
 ) -> Object? {
-  adopt_object(objc2_msg_send_id_id_id_id_id_id_class(receiver, sel, a, b, c, d, e, family))
+  adopt_object(
+    objc2_msg_send_id_id_id_id_id_id_class(receiver, sel, a, b, c, d, e, family),
+  )
 }
 
 ///|
@@ -3360,11 +3371,7 @@ extern "C" fn objc2_msg_send_void_cls(
 /// per-selector C stub when the ABI matches.
 /// Runs with the MoonBit lock released inside `@try`: an ObjC exception is
 /// stashed for `take_exception` and a zero / `None` result is returned.
-pub fn msg_send_void_cls(
-  receiver : Object,
-  sel : Sel,
-  a : Class,
-) -> Unit {
+pub fn msg_send_void_cls(receiver : Object, sel : Sel, a : Class) -> Unit {
   objc2_msg_send_void_cls(receiver, sel, a)
 }
 
@@ -3400,7 +3407,11 @@ pub fn msg_send_id_id_id_id_id_i64_id(
   f : Object,
   family : RetainFamily,
 ) -> Object? {
-  adopt_object(objc2_msg_send_id_id_id_id_id_i64_id(receiver, sel, a, b, c, d, e, f, family))
+  adopt_object(
+    objc2_msg_send_id_id_id_id_id_i64_id(
+      receiver, sel, a, b, c, d, e, f, family,
+    ),
+  )
 }
 
 ///|
@@ -3519,7 +3530,9 @@ pub fn msg_send_id_i64_i64_i64_i64_class(
   d : Int64,
   family : RetainFamily,
 ) -> Object? {
-  adopt_object(objc2_msg_send_id_i64_i64_i64_i64_class(receiver, sel, a, b, c, d, family))
+  adopt_object(
+    objc2_msg_send_id_i64_i64_i64_i64_class(receiver, sel, a, b, c, d, family),
+  )
 }
 
 ///|
@@ -3588,11 +3601,7 @@ extern "C" fn objc2_msg_send_i32_i64(
 /// per-selector C stub when the ABI matches.
 /// Runs with the MoonBit lock released inside `@try`: an ObjC exception is
 /// stashed for `take_exception` and a zero / `None` result is returned.
-pub fn msg_send_i32_i64(
-  receiver : Object,
-  sel : Sel,
-  a : Int64,
-) -> Int32 {
+pub fn msg_send_i32_i64(receiver : Object, sel : Sel, a : Int64) -> Int32 {
   objc2_msg_send_i32_i64(receiver, sel, a)
 }
 
@@ -3648,7 +3657,9 @@ pub fn msg_send_id_id_id_id_sel_class(
   d : Sel,
   family : RetainFamily,
 ) -> Object? {
-  adopt_object(objc2_msg_send_id_id_id_id_sel_class(receiver, sel, a, b, c, d, family))
+  adopt_object(
+    objc2_msg_send_id_id_id_id_sel_class(receiver, sel, a, b, c, d, family),
+  )
 }
 
 ///|
@@ -3683,7 +3694,11 @@ pub fn msg_send_id_id_id_id_i64_i64_id(
   f : Object,
   family : RetainFamily,
 ) -> Object? {
-  adopt_object(objc2_msg_send_id_id_id_id_i64_i64_id(receiver, sel, a, b, c, d, e, f, family))
+  adopt_object(
+    objc2_msg_send_id_id_id_id_i64_i64_id(
+      receiver, sel, a, b, c, d, e, f, family,
+    ),
+  )
 }
 
 ///|
@@ -3892,7 +3907,9 @@ pub fn msg_send_id_id_i64_i64_i64(
   d : Int64,
   family : RetainFamily,
 ) -> Object? {
-  adopt_object(objc2_msg_send_id_id_i64_i64_i64(receiver, sel, a, b, c, d, family))
+  adopt_object(
+    objc2_msg_send_id_id_i64_i64_i64(receiver, sel, a, b, c, d, family),
+  )
 }
 
 ///|
@@ -3925,7 +3942,9 @@ pub fn msg_send_id_id_id_i64_i64_id(
   e : Object,
   family : RetainFamily,
 ) -> Object? {
-  adopt_object(objc2_msg_send_id_id_id_i64_i64_id(receiver, sel, a, b, c, d, e, family))
+  adopt_object(
+    objc2_msg_send_id_id_id_i64_i64_id(receiver, sel, a, b, c, d, e, family),
+  )
 }
 
 ///|
@@ -3954,7 +3973,9 @@ pub fn msg_send_id_i64_i64_id_class(
   c : Object,
   family : RetainFamily,
 ) -> Object? {
-  adopt_object(objc2_msg_send_id_i64_i64_id_class(receiver, sel, a, b, c, family))
+  adopt_object(
+    objc2_msg_send_id_i64_i64_id_class(receiver, sel, a, b, c, family),
+  )
 }
 
 ///|
@@ -4440,7 +4461,9 @@ pub fn msg_send_id_d4_id_class(
   e : Object,
   family : RetainFamily,
 ) -> Object? {
-  adopt_object(objc2_msg_send_id_d4_id_class(receiver, sel, a, b, c, d, e, family))
+  adopt_object(
+    objc2_msg_send_id_d4_id_class(receiver, sel, a, b, c, d, e, family),
+  )
 }
 
 ///|
@@ -4602,10 +4625,7 @@ pub fn msg_send_void_d4_class(
 
 ///|
 #borrow(receiver, sel)
-extern "C" fn objc2_msg_send_bool_error(
-  receiver : Object,
-  sel : Sel,
-) -> Bool = "objc2_msg_send_bool_error"
+extern "C" fn objc2_msg_send_bool_error(receiver : Object, sel : Sel) -> Bool = "objc2_msg_send_bool_error"
 
 ///|
 /// Typed `objc_msgSend` `[receiver sel …]`:
@@ -4613,10 +4633,7 @@ extern "C" fn objc2_msg_send_bool_error(
 /// per-selector C stub when the ABI matches.
 /// Runs with the MoonBit lock released inside `@try`: an ObjC exception is
 /// stashed for `take_exception` and a zero / `None` result is returned.
-pub fn msg_send_bool_error(
-  receiver : Object,
-  sel : Sel,
-) -> Bool {
+pub fn msg_send_bool_error(receiver : Object, sel : Sel) -> Bool {
   objc2_msg_send_bool_error(receiver, sel)
 }
 
@@ -4634,11 +4651,7 @@ extern "C" fn objc2_msg_send_bool_id_error(
 /// per-selector C stub when the ABI matches.
 /// Runs with the MoonBit lock released inside `@try`: an ObjC exception is
 /// stashed for `take_exception` and a zero / `None` result is returned.
-pub fn msg_send_bool_id_error(
-  receiver : Object,
-  sel : Sel,
-  a : Object,
-) -> Bool {
+pub fn msg_send_bool_id_error(receiver : Object, sel : Sel, a : Object) -> Bool {
   objc2_msg_send_bool_id_error(receiver, sel, a)
 }
 
@@ -4754,11 +4767,7 @@ extern "C" fn objc2_msg_send_bool_i64_error(
 /// per-selector C stub when the ABI matches.
 /// Runs with the MoonBit lock released inside `@try`: an ObjC exception is
 /// stashed for `take_exception` and a zero / `None` result is returned.
-pub fn msg_send_bool_i64_error(
-  receiver : Object,
-  sel : Sel,
-  a : Int64,
-) -> Bool {
+pub fn msg_send_bool_i64_error(receiver : Object, sel : Sel, a : Int64) -> Bool {
   objc2_msg_send_bool_i64_error(receiver, sel, a)
 }
 
@@ -4776,11 +4785,7 @@ extern "C" fn objc2_msg_send_bool_bool_error(
 /// per-selector C stub when the ABI matches.
 /// Runs with the MoonBit lock released inside `@try`: an ObjC exception is
 /// stashed for `take_exception` and a zero / `None` result is returned.
-pub fn msg_send_bool_bool_error(
-  receiver : Object,
-  sel : Sel,
-  a : Bool,
-) -> Bool {
+pub fn msg_send_bool_bool_error(receiver : Object, sel : Sel, a : Bool) -> Bool {
   objc2_msg_send_bool_bool_error(receiver, sel, a)
 }
 
@@ -4875,10 +4880,7 @@ extern "C" fn objc2_msg_send_bool_error_class(
 /// per-selector C stub when the ABI matches.
 /// Runs with the MoonBit lock released inside `@try`: an ObjC exception is
 /// stashed for `take_exception` and a zero / `None` result is returned.
-pub fn msg_send_bool_error_class(
-  receiver : Class,
-  sel : Sel,
-) -> Bool {
+pub fn msg_send_bool_error_class(receiver : Class, sel : Sel) -> Bool {
   objc2_msg_send_bool_error_class(receiver, sel)
 }
 
@@ -5137,7 +5139,9 @@ pub fn msg_send_id_id_id_i64_error(
   c : Int64,
   family : RetainFamily,
 ) -> Object? {
-  adopt_object(objc2_msg_send_id_id_id_i64_error(receiver, sel, a, b, c, family))
+  adopt_object(
+    objc2_msg_send_id_id_id_i64_error(receiver, sel, a, b, c, family),
+  )
 }
 
 ///|
@@ -5239,7 +5243,9 @@ pub fn msg_send_id_id_i64_error_class(
   b : Int64,
   family : RetainFamily,
 ) -> Object? {
-  adopt_object(objc2_msg_send_id_id_i64_error_class(receiver, sel, a, b, family))
+  adopt_object(
+    objc2_msg_send_id_id_i64_error_class(receiver, sel, a, b, family),
+  )
 }
 
 ///|
@@ -5268,7 +5274,9 @@ pub fn msg_send_id_i64_id_id_error(
   c : Object,
   family : RetainFamily,
 ) -> Object? {
-  adopt_object(objc2_msg_send_id_i64_id_id_error(receiver, sel, a, b, c, family))
+  adopt_object(
+    objc2_msg_send_id_i64_id_id_error(receiver, sel, a, b, c, family),
+  )
 }
 
 ///|
@@ -5464,7 +5472,9 @@ pub fn msg_send_id_id_bool_error_class(
   b : Bool,
   family : RetainFamily,
 ) -> Object? {
-  adopt_object(objc2_msg_send_id_id_bool_error_class(receiver, sel, a, b, family))
+  adopt_object(
+    objc2_msg_send_id_id_bool_error_class(receiver, sel, a, b, family),
+  )
 }
 
 ///|
@@ -5491,7 +5501,9 @@ pub fn msg_send_id_cls_id_error_class(
   b : Object,
   family : RetainFamily,
 ) -> Object? {
-  adopt_object(objc2_msg_send_id_cls_id_error_class(receiver, sel, a, b, family))
+  adopt_object(
+    objc2_msg_send_id_cls_id_error_class(receiver, sel, a, b, family),
+  )
 }
 
 ///|

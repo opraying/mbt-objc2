@@ -38,7 +38,10 @@ fn external_option_groups(config : TranslationConfig) -> Map[String, String] {
 /// `CVAttachmentMode * _Nullable` → `CVAttachmentMode`.
 fn pointee_spelling(spelling : String) -> String? {
   let mut s = spelling.trim().to_owned()
-  for q in ["_Nullable", "_Nonnull", "_Null_unspecified", "__restrict", "restrict"] {
+  for
+    q in [
+      "_Nullable", "_Nonnull", "_Null_unspecified", "__restrict", "restrict",
+    ] {
     if s.has_suffix(q) {
       s = s[:s.length() - q.length()].trim().to_owned()
     }
@@ -82,7 +85,7 @@ fn typed_scalar_of(encode : String, spelling : String) -> TypedScalar? {
     "i" | "I" | "s" | "S" => "Int32"
     _ => return None
   }
-  let ty : TypeIr = { encode, spelling, nullability: None }
+  let ty : TypeIr = { encode, spelling, nullability: None, }
   match options_type_name(ty) {
     Some(g) => Some(Options(g))
     None =>

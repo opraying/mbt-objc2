@@ -17,18 +17,22 @@ fn allocator_or_nil(
 /// `segments` (`simd_uint3`).
 pub fn MDLMesh::new_box(
   dimensions : (Double, Double, Double),
-  segments~ : (UInt, UInt, UInt) = (1, 1, 1),
+  segments~ : (UInt32, UInt32, UInt32) = (1, 1, 1),
   geometry_type~ : Int64 = MDLGeometryTypeTriangles,
   inward_normals~ : Bool = false,
   allocator~ : MDLMeshBufferDataAllocator? = None,
 ) -> MDLMesh? {
-  Some(MDLMesh::new_box_with_dimensions(
-    dimensions,
-    segments=segments,
-    geometry_type=geometry_type,
-    inward_normals=inward_normals,
-    allocator=MDLMeshBufferAllocator::from_object(allocator_or_nil(allocator).as_object()),
-  ))
+  Some(
+    MDLMesh::new_box_with_dimensions(
+      dimensions,
+      segments~,
+      geometry_type~,
+      inward_normals~,
+      allocator=MDLMeshBufferAllocator::from_object(
+        allocator_or_nil(allocator).as_object(),
+      ),
+    ),
+  )
 }
 
 ///|
@@ -42,15 +46,19 @@ pub fn MDLMesh::new_sphere(
   hemisphere~ : Bool = false,
   allocator~ : MDLMeshBufferDataAllocator? = None,
 ) -> MDLMesh? {
-  Some(MDLMesh::new_ellipsoid_with_radii(
-    radii,
-    radial_segments=radial_segments,
-    vertical_segments=vertical_segments,
-    geometry_type=geometry_type,
-    inward_normals=inward_normals,
-    hemisphere=hemisphere,
-    allocator=MDLMeshBufferAllocator::from_object(allocator_or_nil(allocator).as_object()),
-  ))
+  Some(
+    MDLMesh::new_ellipsoid_with_radii(
+      radii,
+      radial_segments~,
+      vertical_segments~,
+      geometry_type~,
+      inward_normals~,
+      hemisphere~,
+      allocator=MDLMeshBufferAllocator::from_object(
+        allocator_or_nil(allocator).as_object(),
+      ),
+    ),
+  )
 }
 
 ///|
@@ -58,5 +66,7 @@ pub fn MDLMesh::new_sphere(
 pub fn MDLAsset::new_with_allocator(
   allocator : MDLMeshBufferDataAllocator,
 ) -> MDLAsset {
-  MDLAsset::alloc().init_with_buffer_allocator(Some(MDLMeshBufferAllocator::from_object(allocator.as_object())))
+  MDLAsset::alloc().init_with_buffer_allocator(
+    Some(MDLMeshBufferAllocator::from_object(allocator.as_object())),
+  )
 }

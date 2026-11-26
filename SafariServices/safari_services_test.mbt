@@ -29,7 +29,10 @@ test "SafariServices constants" {
   assert_eq(@SafariServices.SFErrorMissingEntitlement, 5L)
   assert_eq(@SafariServices.SFErrorMaximumAttemptsExceeded, 6L)
   assert_eq(@SafariServices.SFSafariViewControllerDismissButtonStyleCancel, 2L)
-  assert_eq(need(@SafariServices.sf_error_domain(), "SFErrorDomain"), "SFErrorDomain")
+  assert_eq(
+    need(@SafariServices.sf_error_domain(), "SFErrorDomain"),
+    "SFErrorDomain",
+  )
   assert_eq(
     need(@SafariServices.sf_extension_message_key(), "SFExtensionMessageKey"),
     "message",
@@ -50,7 +53,10 @@ test "SFContentBlockerState / SFSafariPageProperties defaults" {
 ///|
 test "SSReadingList supportsURL and SFSafariViewControllerConfiguration (iOS)" {
   guard @UIKit.UIView::static_class() is Some(_) else { return }
-  let https = need(@Foundation.NSURL::parse("https://example.com/article"), "url")
+  let https = need(
+    @Foundation.NSURL::parse("https://example.com/article"),
+    "url",
+  )
   let ftp = need(@Foundation.NSURL::parse("ftp://example.com/file"), "url")
   assert_true(@SafariServices.SSReadingList::supports_url(https))
   assert_false(@SafariServices.SSReadingList::supports_url(ftp))
@@ -62,6 +68,7 @@ test "SSReadingList supportsURL and SFSafariViewControllerConfiguration (iOS)" {
   assert_true(config.enters_reader_if_available())
   assert_false(config.bar_collapsing_enabled())
 }
+
 ///|
 test "SFContentBlockerManager state completion arrives (no hang)" {
   // The completion Block is forwarded over NSXPCConnection, which requires an

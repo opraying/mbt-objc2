@@ -67,7 +67,7 @@ fn block_sig_ret_spelling(encode : String) -> String? {
 }
 
 ///|
-fn is_setter_one_arg(selector : String, nargs : Int) -> Bool {
+fn is_setter_one_arg(selector : String, nargs : Int32) -> Bool {
   if nargs != 1 || !selector.has_prefix("set") || selector.length() <= 4 {
     return false
   }
@@ -123,18 +123,53 @@ fn is_completion_shape(meth : MethodIr) -> Bool {
 ///|
 fn is_builtin_main_thread_root(name : String) -> Bool {
   match name {
-    "NSResponder" | "NSView" | "NSWindow" | "NSViewController" |
-    "NSWindowController" | "NSApplication" | "NSDocument" | "NSMenu" |
-    "NSMenuItem" | "NSCell" | "NSActionCell" | "NSControl" | "NSText" |
-    "NSTextView" | "NSTableView" | "NSOutlineView" | "NSClipView" |
-    "NSScrollView" | "NSSplitView" | "NSAlert" | "NSPanel" | "NSPopover" |
-    "NSToolbar" | "NSToolbarItem" | "NSStatusBar" | "NSStatusItem" |
-    "NSViewAnimation" | "UIResponder" | "UIView" | "UIViewController" |
-    "UIWindow" | "UIApplication" | "UIDocument" | "UIScene" | "UIControl" |
-    "UIScrollView" | "UITableView" | "UICollectionView" |
-    "UINavigationController" | "UITabBarController" | "UISplitViewController" |
-    "UIPageViewController" | "UIAlertController" | "UIPresentationController" |
-    "WKWebView" | "WKWebsiteDataStore" | "WKContentRuleListStore" => true
+    "NSResponder"
+    | "NSView"
+    | "NSWindow"
+    | "NSViewController"
+    | "NSWindowController"
+    | "NSApplication"
+    | "NSDocument"
+    | "NSMenu"
+    | "NSMenuItem"
+    | "NSCell"
+    | "NSActionCell"
+    | "NSControl"
+    | "NSText"
+    | "NSTextView"
+    | "NSTableView"
+    | "NSOutlineView"
+    | "NSClipView"
+    | "NSScrollView"
+    | "NSSplitView"
+    | "NSAlert"
+    | "NSPanel"
+    | "NSPopover"
+    | "NSToolbar"
+    | "NSToolbarItem"
+    | "NSStatusBar"
+    | "NSStatusItem"
+    | "NSViewAnimation"
+    | "UIResponder"
+    | "UIView"
+    | "UIViewController"
+    | "UIWindow"
+    | "UIApplication"
+    | "UIDocument"
+    | "UIScene"
+    | "UIControl"
+    | "UIScrollView"
+    | "UITableView"
+    | "UICollectionView"
+    | "UINavigationController"
+    | "UITabBarController"
+    | "UISplitViewController"
+    | "UIPageViewController"
+    | "UIAlertController"
+    | "UIPresentationController"
+    | "WKWebView"
+    | "WKWebsiteDataStore"
+    | "WKContentRuleListStore" => true
     _ => false
   }
 }
@@ -179,16 +214,9 @@ fn is_main_thread_class(
 ///|
 fn strip_completion_suffix(base : String) -> String {
   let suffixes = [
-    "_with_completion_handler",
-    "_completion_handler",
-    "_with_completion_block",
-    "_completion_block",
-    "_with_completion",
-    "_completion",
-    "_with_reply_handler",
-    "_reply_handler",
-    "_with_reply",
-    "_reply",
+    "_with_completion_handler", "_completion_handler", "_with_completion_block",
+    "_completion_block", "_with_completion", "_completion", "_with_reply_handler",
+    "_reply_handler", "_with_reply", "_reply",
   ]
   for suf in suffixes {
     if base.has_suffix(suf) && base.length() > suf.length() {
@@ -206,7 +234,9 @@ fn choose_async_method_name(
   used_meth : Map[String, Bool],
   config : TranslationConfig,
 ) -> String? {
-  let core = if cls_suffix && meth_name.has_suffix("_cls") && meth_name.length() > 4 {
+  let core = if cls_suffix &&
+    meth_name.has_suffix("_cls") &&
+    meth_name.length() > 4 {
     meth_name[:meth_name.length() - 4].to_owned()
   } else {
     meth_name
@@ -217,11 +247,7 @@ fn choose_async_method_name(
   } else {
     "\{stripped}_async"
   }
-  let fallback = if cls_suffix {
-    "\{core}_async_cls"
-  } else {
-    "\{core}_async"
-  }
+  let fallback = if cls_suffix { "\{core}_async_cls" } else { "\{core}_async" }
   if !used_meth.contains(primary) &&
     config.handwritten_methods.get("\{class_name}\t\{primary}") != Some(true) {
     used_meth.set(primary, true)
@@ -303,11 +329,7 @@ fn build_async_wait_and_ret(
     let k0 = encode_key(a0.encode)
     if is_nserror_block_arg(a0) {
       let w = wait_method_name("error", runloop)
-      return Some((
-        "block_error",
-        "Unit",
-        "  \{box_var}.\{w}()\n",
-      ))
+      return Some(("block_error", "Unit", "  \{box_var}.\{w}()\n"))
     }
     if k0 == "@" {
       let (t0, qc0) = resolve_block_obj_type(a0, names, config)
@@ -353,18 +375,18 @@ fn build_async_wait_and_ret(
     let k1 = encode_key(a1.encode)
     if is_bool_encode(k0) && is_nserror_block_arg(a1) {
       let w = wait_method_name("bool_error", runloop)
-      return Some((
-        "block_bool_error",
-        "Bool",
-        "  \{box_var}.\{w}()\n",
-      ))
+      return Some(("block_bool_error", "Bool", "  \{box_var}.\{w}()\n"))
     }
     if is_wide_int_encode(k0) && is_nserror_block_arg(a1) {
       let w = wait_method_name("i64_error", runloop)
       return Some(
         match unsigned_pub_ty(a0, "Int64") {
           Some(u) =>
-            ("block_i64_error", u, "  \{unsigned_from_ffi("\{box_var}.\{w}()", u)}\n")
+            (
+              "block_i64_error",
+              u,
+              "  \{unsigned_from_ffi("\{box_var}.\{w}()", u)}\n",
+            )
           None => ("block_i64_error", "Int64", "  \{box_var}.\{w}()\n")
         },
       )
@@ -377,11 +399,7 @@ fn build_async_wait_and_ret(
         Some(c0) =>
           "  match \{box_var}.\{w}() {\n    None => None\n    Some(o) => Some(\{c0}::from_object(o))\n  }\n"
       }
-      return Some((
-        "block_id_error",
-        "\{t0}",
-        body,
-      ))
+      return Some(("block_id_error", "\{t0}", body))
     }
     if k0 == "@" && !is_nserror_block_arg(a0) && is_bool_encode(k1) {
       let (t0, qc0) = resolve_block_obj_type(a0, names, config)
@@ -393,7 +411,9 @@ fn build_async_wait_and_ret(
       }
       return Some(("block_id_bool", "(\{t0}, Bool)", body))
     }
-    if k0 == "@" && k1 == "@" && !is_nserror_block_arg(a0) &&
+    if k0 == "@" &&
+      k1 == "@" &&
+      !is_nserror_block_arg(a0) &&
       !is_nserror_block_arg(a1) {
       let (t0, qc0) = resolve_block_obj_type(a0, names, config)
       let (t1, qc1) = resolve_block_obj_type(a1, names, config)
@@ -424,11 +444,7 @@ fn build_async_wait_and_ret(
       } else {
         "  let (raw0, raw1) = \{box_var}.\{w}()\n  let v0 = \{wrap_opt_obj_expr("raw0", qc0)}\n  let v1 = \{wrap_opt_obj_expr("raw1", qc1)}\n  (v0, v1)\n"
       }
-      return Some((
-        "block_id_id_error",
-        "(\{t0}, \{t1})",
-        body,
-      ))
+      return Some(("block_id_id_error", "(\{t0}, \{t1})", body))
     }
   }
   None
@@ -573,7 +589,8 @@ fn cancellable_return(
   if encode_key(meth.return_ty.encode) != "@" {
     return None
   }
-  let start = match named_objc_class(meth.return_ty, "", names, config.root_class_name()) {
+  let start = match
+    named_objc_class(meth.return_ty, "", names, config.root_class_name()) {
     Some(c) => c
     None => return None
   }

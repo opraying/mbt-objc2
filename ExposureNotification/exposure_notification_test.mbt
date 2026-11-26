@@ -24,7 +24,10 @@ test "ENManager class presence matches the platform" {
   // macOS has no ExposureNotification classes; the Simulator has them all.
   let manager = @ExposureNotification.ENManager::static_class() is Some(_)
   assert_eq(manager, present())
-  assert_eq(@ExposureNotification.ENTemporaryExposureKey::static_class() is Some(_), present())
+  assert_eq(
+    @ExposureNotification.ENTemporaryExposureKey::static_class() is Some(_),
+    present(),
+  )
 }
 
 ///|
@@ -74,8 +77,13 @@ test "ENTemporaryExposureKey round-trip" {
   assert_eq(key.rolling_period(), 144)
   key.set_rolling_start_number(2_650_000)
   assert_eq(key.rolling_start_number(), 2_650_000)
-  key.set_transmission_risk_level(@ExposureNotification.ENRiskLevelMax.reinterpret_as_int())
-  assert_eq(key.transmission_risk_level().reinterpret_as_uint(), @ExposureNotification.ENRiskLevelMax)
+  key.set_transmission_risk_level(
+    @ExposureNotification.ENRiskLevelMax.reinterpret_as_int(),
+  )
+  assert_eq(
+    key.transmission_risk_level().reinterpret_as_uint(),
+    @ExposureNotification.ENRiskLevelMax,
+  )
 }
 
 ///|

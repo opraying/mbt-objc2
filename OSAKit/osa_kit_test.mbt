@@ -138,5 +138,8 @@ test "OSAScript compiled data round-trip" {
     using_storage_options=@OSAKit.OSAStorageOptions::null(),
   )
   assert_true(back.is_compiled())
-  assert_eq(need(back.execute_and_return_error(err), "execute").int32_value(), 99)
+  assert_eq(
+    need(back.execute_and_return_error(err), "execute").int32_value(),
+    99,
+  )
 }

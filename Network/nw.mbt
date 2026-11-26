@@ -214,12 +214,12 @@ pub fn nw_path_monitor() -> Object {
 ///|
 /// Create an offline `nw_path_monitor_t` restricted to `interface_type`
 /// (`nw_path_monitor_create_with_type`).
-pub fn nw_path_monitor_for_interface(interface_type : Int) -> Object {
+pub fn nw_path_monitor_for_interface(interface_type : Int32) -> Object {
   nw_path_monitor_create_with_type(interface_type).as_object()
 }
 
 ///|
-extern "C" fn objc2_nw_cover_context(which : Int) -> NullableObject = "objc2_nw_cover_context"
+extern "C" fn objc2_nw_cover_context(which : Int32) -> NullableObject = "objc2_nw_cover_context"
 
 ///|
 /// The main dispatch queue, for `set_queue`: the typed handlers
@@ -234,19 +234,25 @@ pub fn main_queue() -> @Dispatch.DispatchQueue {
 ///|
 /// `NW_CONNECTION_DEFAULT_MESSAGE_CONTEXT`: one complete message per send.
 pub fn NWContentContext::default_message() -> NWContentContext {
-  NWContentContext(@Objc2Runtime.adopt_object(objc2_nw_cover_context(0)).unwrap())
+  NWContentContext(
+    @Objc2Runtime.adopt_object(objc2_nw_cover_context(0)).unwrap(),
+  )
 }
 
 ///|
 /// `NW_CONNECTION_FINAL_MESSAGE_CONTEXT`: the last message (closes the write side).
 pub fn NWContentContext::final_message() -> NWContentContext {
-  NWContentContext(@Objc2Runtime.adopt_object(objc2_nw_cover_context(1)).unwrap())
+  NWContentContext(
+    @Objc2Runtime.adopt_object(objc2_nw_cover_context(1)).unwrap(),
+  )
 }
 
 ///|
 /// `NW_CONNECTION_DEFAULT_STREAM_CONTEXT`: stream bytes without message boundaries.
 pub fn NWContentContext::default_stream() -> NWContentContext {
-  NWContentContext(@Objc2Runtime.adopt_object(objc2_nw_cover_context(2)).unwrap())
+  NWContentContext(
+    @Objc2Runtime.adopt_object(objc2_nw_cover_context(2)).unwrap(),
+  )
 }
 
 ///|

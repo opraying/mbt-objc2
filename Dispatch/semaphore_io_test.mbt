@@ -32,7 +32,9 @@ test "DispatchIO: with_path write then read round-trips bytes; cleanup handler r
   // O_WRONLY | O_CREAT | O_TRUNC (Darwin values).
   let cleaned = Ref(-1)
   let wr = match
-    @Dispatch.DispatchIO::with_path(path, 0x1 | 0x200 | 0x400, q, cleanup=fn(e) {
+    @Dispatch.DispatchIO::with_path(path, 0x1 | 0x200 | 0x400, q, cleanup=fn(
+      e,
+    ) {
       cleaned.val = e
       ignore(done.signal())
     }) {
@@ -40,7 +42,11 @@ test "DispatchIO: with_path write then read round-trips bytes; cleanup handler r
     None => fail("dispatch_io_create_with_path(write)")
   }
   let write_err = Ref(-1)
-  wr.write(0L, @Dispatch.DispatchData::of_bytes(payload), q, fn(fin, _rest, err) {
+  wr.write(0L, @Dispatch.DispatchData::of_bytes(payload), q, fn(
+    fin,
+    _rest,
+    err,
+  ) {
     if fin {
       write_err.val = err
       ignore(done.signal())

@@ -17,10 +17,13 @@ fn[T] need(value : T?, what : String) -> T {
 }
 
 ///|
-const AVC1 : UInt = 0x61766331 // kCMVideoCodecType_H264
+const AVC1 : UInt32 = 0x61766331 // kCMVideoCodecType_H264
 
 ///|
-fn key(k : @CoreFoundation.CFString?, what : String) -> @CoreFoundation.CFString {
+fn key(
+  k : @CoreFoundation.CFString?,
+  what : String,
+) -> @CoreFoundation.CFString {
   need(k, what)
 }
 
@@ -32,17 +35,32 @@ test "VTCopyVideoEncoderList" {
   )
   let n = @CoreFoundation.cf_array_get_count(list.raw())
   assert_true(n > 0L)
-  let codec_key = key(@VideoToolbox.k_vt_video_encoder_list_codec_type(), "CodecType")
-  let id_key = key(@VideoToolbox.k_vt_video_encoder_list_encoder_id(), "EncoderID")
+  let codec_key = key(
+    @VideoToolbox.k_vt_video_encoder_list_codec_type(),
+    "CodecType",
+  )
+  let id_key = key(
+    @VideoToolbox.k_vt_video_encoder_list_encoder_id(),
+    "EncoderID",
+  )
   let mut h264 = false
   for i in 0L..<n {
     let entry = @CoreFoundation.CFDictionary::from_cftype(
       need(@CoreFoundation.cf_array_get_value(list.raw(), i), "entry"),
     )
-    let codec = need(@CoreFoundation.cf_dictionary_get(entry, codec_key), "codec")
+    let codec = need(
+      @CoreFoundation.cf_dictionary_get(entry, codec_key),
+      "codec",
+    )
     let id = need(@CoreFoundation.cf_dictionary_get(entry, id_key), "id")
-    assert_true(@CoreFoundation.cfstring_length(@CoreFoundation.CFString::from_cftype(id)) > 0L)
-    if @CoreFoundation.cf_number_get_i64(@CoreFoundation.CFNumber::from_cftype(codec)) == AVC1.to_int64() {
+    assert_true(
+      @CoreFoundation.cfstring_length(@CoreFoundation.CFString::from_cftype(id)) >
+      0L,
+    )
+    if @CoreFoundation.cf_number_get_i64(
+        @CoreFoundation.CFNumber::from_cftype(codec),
+      ) ==
+      AVC1.to_int64() {
       h264 = true
     }
   }
@@ -64,7 +82,10 @@ test "VTCopySupportedPropertyDictionaryForEncoder returns both outs" {
   assert_true(
     @CoreFoundation.cf_dictionary_get(
       props.raw(),
-      key(@VideoToolbox.k_vt_compression_property_key_average_bit_rate(), "AverageBitRate"),
+      key(
+        @VideoToolbox.k_vt_compression_property_key_average_bit_rate(),
+        "AverageBitRate",
+      ),
     )
     is Some(_),
   )
@@ -108,15 +129,27 @@ test "VTCompressionSession configure and prepare" {
     @VideoToolbox.vt_session_copy_supported_property_dictionary(vt),
     "supported",
   )
-  let realtime = key(@VideoToolbox.k_vt_compression_property_key_real_time(), "RealTime")
-  assert_true(@CoreFoundation.cf_dictionary_get(supported.raw(), realtime) is Some(_))
+  let realtime = key(
+    @VideoToolbox.k_vt_compression_property_key_real_time(),
+    "RealTime",
+  )
+  assert_true(
+    @CoreFoundation.cf_dictionary_get(supported.raw(), realtime) is Some(_),
+  )
   supported.release()
 
-  @VideoToolbox.vt_session_set_property(vt, realtime, Some(@CoreFoundation.cf_boolean(true).as_cftype()))
+  @VideoToolbox.vt_session_set_property(
+    vt,
+    realtime,
+    Some(@CoreFoundation.cf_boolean(true).as_cftype()),
+  )
   let rate = need(@CoreFoundation.cf_number_i32(1_000_000), "rate")
   @VideoToolbox.vt_session_set_property(
     vt,
-    key(@VideoToolbox.k_vt_compression_property_key_average_bit_rate(), "AverageBitRate"),
+    key(
+      @VideoToolbox.k_vt_compression_property_key_average_bit_rate(),
+      "AverageBitRate",
+    ),
     Some(rate.raw().as_cftype()),
   )
   // A read-only / unknown key is rejected with a VT error code.
@@ -124,7 +157,11 @@ test "VTCompressionSession configure and prepare" {
     @VideoToolbox.k_vt_compression_property_key_number_of_pending_frames(),
     "NumberOfPendingFrames",
   )
-  let status = @VideoToolbox.vt_session_set_property_status(vt, pending, Some(rate.raw().as_cftype()))
+  let status = @VideoToolbox.vt_session_set_property_status(
+    vt,
+    pending,
+    Some(rate.raw().as_cftype()),
+  )
   assert_true(
     status == @VideoToolbox.kVTPropertyReadOnlyErr ||
     status == @VideoToolbox.kVTPropertyNotSupportedErr,
@@ -178,7 +215,9 @@ test "VTPixelRotationSession create" {
 ///|
 test "error codes and domain" {
   assert_eq(@VideoToolbox.kVTParameterErr, -12902)
-  assert_eq(@VideoToolbox.kVTPixelRotationNotSupportedErr, @VideoToolbox.kVTImageRotationNotSupportedErr)
+  assert_eq(
+    @VideoToolbox.kVTPixelRotationNotSupportedErr, @VideoToolbox.kVTImageRotationNotSupportedErr,
+  )
   assert_eq(@VideoToolbox.kVTUnlimitedFrameDelayCount, -1)
   match @VideoToolbox.vt_frame_processor_error_domain() {
     Some(d) => assert_eq(d, "VTFrameProcessorErrorDomain")

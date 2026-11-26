@@ -37,18 +37,18 @@ fn strs(arr : @Foundation.NSArrayOf[@Foundation.NSString]?) -> Array[String] {
 ///|
 test "NEIPv4Settings, NEIPv4Route, NEIPv6Settings" {
   let v4 = @NetworkExtension.NEIPv4Settings::alloc().init_with_addresses(
-      @Foundation.NSArrayOf::from_array([ns("10.8.0.2")]),
-      subnet_masks=@Foundation.NSArrayOf::from_array([ns("255.255.255.0")]),
-    )
+    @Foundation.NSArrayOf::from_array([ns("10.8.0.2")]),
+    subnet_masks=@Foundation.NSArrayOf::from_array([ns("255.255.255.0")]),
+  )
   assert_eq(strs(Some(v4.addresses())), ["10.8.0.2"])
   assert_eq(strs(Some(v4.subnet_masks())), ["255.255.255.0"])
   v4.set_router(Some(ns("10.8.0.1")))
   assert_eq(need(v4.router(), "router"), "10.8.0.1")
 
   let route = @NetworkExtension.NEIPv4Route::alloc().init_with_destination_address(
-      ns("192.168.0.0"),
-      subnet_mask=ns("255.255.0.0"),
-    )
+    ns("192.168.0.0"),
+    subnet_mask=ns("255.255.0.0"),
+  )
   route.set_gateway_address(Some(ns("10.8.0.1")))
   assert_eq(route.destination_address(), "192.168.0.0")
   assert_eq(route.destination_subnet_mask(), "255.255.0.0")
@@ -57,14 +57,18 @@ test "NEIPv4Settings, NEIPv4Route, NEIPv6Settings" {
   assert_eq(default_route.destination_address(), "0.0.0.0")
   assert_eq(default_route.destination_subnet_mask(), "0.0.0.0")
   v4.set_included_routes(Some(@Foundation.NSArrayOf::from_array([route])))
-  v4.set_excluded_routes(Some(@Foundation.NSArrayOf::from_array([default_route])))
+  v4.set_excluded_routes(
+    Some(@Foundation.NSArrayOf::from_array([default_route])),
+  )
   assert_eq(need(v4.included_routes(), "included").count(), 1UL)
   assert_eq(need(v4.excluded_routes(), "excluded").count(), 1UL)
 
   let v6 = @NetworkExtension.NEIPv6Settings::alloc().init_with_addresses(
-      @Foundation.NSArrayOf::from_array([ns("fd00::2")]),
-      network_prefix_lengths=@Foundation.NSArrayOf::from_array([@Foundation.NSNumber::new_i64(64L)]),
-    )
+    @Foundation.NSArrayOf::from_array([ns("fd00::2")]),
+    network_prefix_lengths=@Foundation.NSArrayOf::from_array([
+      @Foundation.NSNumber::new_i64(64L),
+    ]),
+  )
   assert_eq(strs(Some(v6.addresses())), ["fd00::2"])
   let prefix : @Foundation.NSNumber = need(
     @Objc2Runtime.cast(
@@ -78,11 +82,13 @@ test "NEIPv4Settings, NEIPv4Route, NEIPv6Settings" {
 ///|
 test "NEDNSSettings and NEPacketTunnelNetworkSettings compose" {
   let dns = @NetworkExtension.NEDNSSettings::alloc().init_with_servers(
-      @Foundation.NSArrayOf::from_array([ns("1.1.1.1"), ns("9.9.9.9")]),
-    )
+    @Foundation.NSArrayOf::from_array([ns("1.1.1.1"), ns("9.9.9.9")]),
+  )
   assert_eq(strs(Some(dns.servers())), ["1.1.1.1", "9.9.9.9"])
   assert_eq(dns.dns_protocol(), @NetworkExtension.NEDNSProtocolCleartext)
-  dns.set_search_domains(Some(@Foundation.NSArrayOf::from_array([ns("corp.example")])))
+  dns.set_search_domains(
+    Some(@Foundation.NSArrayOf::from_array([ns("corp.example")])),
+  )
   dns.set_match_domains(Some(@Foundation.NSArrayOf::from_array([ns("")])))
   dns.set_domain_name(Some(ns("corp.example")))
   dns.set_match_domains_no_search(true)
@@ -91,12 +97,14 @@ test "NEDNSSettings and NEPacketTunnelNetworkSettings compose" {
   assert_eq(need(dns.domain_name(), "domain"), "corp.example")
   assert_true(dns.match_domains_no_search())
 
-  let settings = @NetworkExtension.NEPacketTunnelNetworkSettings::alloc().as_netunnelnetworksettings().init_with_tunnel_remote_address(
-      ns("203.0.113.7"),
-    )
+  let settings = @NetworkExtension.NEPacketTunnelNetworkSettings::alloc()
+    .as_netunnelnetworksettings()
+    .init_with_tunnel_remote_address(ns("203.0.113.7"))
   assert_eq(settings.tunnel_remote_address(), "203.0.113.7")
   settings.set_dns_settings(Some(dns))
-  assert_eq(strs(Some(need(settings.dns_settings(), "dns").servers())), ["1.1.1.1", "9.9.9.9"])
+  assert_eq(strs(Some(need(settings.dns_settings(), "dns").servers())), [
+    "1.1.1.1", "9.9.9.9",
+  ])
   let packet : @NetworkExtension.NEPacketTunnelNetworkSettings = need(
     @Objc2Runtime.cast(settings.as_nsobject()),
     "cast NEPacketTunnelNetworkSettings",
@@ -105,10 +113,14 @@ test "NEDNSSettings and NEPacketTunnelNetworkSettings compose" {
   assert_eq(need(packet.mtu(), "mtu").as_i64(), 1400L)
   // +settingsWithAutomaticAddressing is API_UNAVAILABLE everywhere.
   packet.set_i_pv4_settings(
-    Some(@NetworkExtension.NEIPv4Settings::alloc().init_with_addresses(
-      @Foundation.NSArrayOf::from_array([@Foundation.NSString::of("10.0.0.2")]),
-      subnet_masks=@Foundation.NSArrayOf::from_array([@Foundation.NSString::of("255.255.255.0")]),
-    )),
+    Some(
+      @NetworkExtension.NEIPv4Settings::alloc().init_with_addresses(
+        @Foundation.NSArrayOf::from_array([@Foundation.NSString::of("10.0.0.2")]),
+        subnet_masks=@Foundation.NSArrayOf::from_array([
+          @Foundation.NSString::of("255.255.255.0"),
+        ]),
+      ),
+    ),
   )
   assert_true(packet.i_pv4_settings() is Some(_))
   assert_true(packet.i_pv6_settings() is None)
@@ -117,9 +129,9 @@ test "NEDNSSettings and NEPacketTunnelNetworkSettings compose" {
 ///|
 test "NEProxySettings with NEProxyServer" {
   let server = @NetworkExtension.NEProxyServer::alloc().init_with_address(
-      ns("proxy.example"),
-      port=3128L,
-    )
+    ns("proxy.example"),
+    port=3128L,
+  )
   server.set_authentication_required(true)
   server.set_username(Some(ns("ada")))
   assert_eq(server.address(), "proxy.example")
@@ -132,7 +144,9 @@ test "NEProxySettings with NEProxyServer" {
   proxy.set_http_enabled(true)
   proxy.set_http_server(Some(server))
   proxy.set_exclude_simple_hostnames(true)
-  proxy.set_exception_list(Some(@Foundation.NSArrayOf::from_array([ns("*.local")])))
+  proxy.set_exception_list(
+    Some(@Foundation.NSArrayOf::from_array([ns("*.local")])),
+  )
   assert_true(proxy.http_enabled())
   assert_eq(need(proxy.http_server(), "http_server").address(), "proxy.example")
   assert_true(proxy.exclude_simple_hostnames())
@@ -155,7 +169,9 @@ test "NEVPNProtocolIKEv2 configuration and on-demand rules" {
   assert_eq(need(base.server_address(), "server"), "vpn.example")
   assert_eq(need(base.username(), "user"), "ada")
   assert_true(base.disconnect_on_sleep())
-  ike.set_dead_peer_detection_rate(@NetworkExtension.NEVPNIKEv2DeadPeerDetectionRateHigh)
+  ike.set_dead_peer_detection_rate(
+    @NetworkExtension.NEVPNIKEv2DeadPeerDetectionRateHigh,
+  )
   ike.set_certificate_type(@NetworkExtension.NEVPNIKEv2CertificateTypeECDSA256)
   ike.set_server_certificate_common_name(Some(ns("vpn.example")))
   ike.set_enable_pfs(true)
@@ -176,9 +192,9 @@ test "NEVPNProtocolIKEv2 configuration and on-demand rules" {
   assert_eq(strs(r.ssid_match()), ["CafeWiFi"])
 
   let eval_rule = @NetworkExtension.NEEvaluateConnectionRule::alloc().init_with_match_domains(
-      @Foundation.NSArrayOf::from_array([ns("intranet.example")]),
-      and_action=@NetworkExtension.NEEvaluateConnectionRuleActionNeverConnect,
-    )
+    @Foundation.NSArrayOf::from_array([ns("intranet.example")]),
+    and_action=@NetworkExtension.NEEvaluateConnectionRuleActionNeverConnect,
+  )
   assert_eq(eval_rule.action(), 2L)
   assert_eq(strs(Some(eval_rule.match_domains())), ["intranet.example"])
 }

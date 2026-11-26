@@ -77,7 +77,7 @@ pub fn[T : @Objc2Runtime.ObjCObject] NSArray::of(
 /// Bounds-checked element lookup + dynamic `isKindOfClass:` cast into `T`.
 pub fn[T : @Objc2Runtime.ObjCObject] NSArray::get_as(
   self : NSArray,
-  i : Int,
+  i : Int32,
 ) -> T? {
   match self.get(i.to_int64()) {
     None => None
@@ -105,7 +105,7 @@ pub fn[T : @Objc2Runtime.ObjCObject] NSArray::to_array(
 
 ///|
 /// Calls `f(element, index)` for each element in order.
-pub fn NSArray::each(self : NSArray, f : (NSObject, Int) -> Unit) -> Unit {
+pub fn NSArray::each(self : NSArray, f : (NSObject, Int32) -> Unit) -> Unit {
   let n = self.len().to_int()
   let mut i = 0
   while i < n {
@@ -140,7 +140,7 @@ pub fn[T : @Objc2Runtime.ObjCObject] NSMutableArray::of(
 ///|
 /// Bounds-checked element lookup (`arr[index]`). Out-of-bounds → `None`.
 #alias("_[_]")
-pub fn NSMutableArray::get(self : NSMutableArray, index : Int) -> NSObject? {
+pub fn NSMutableArray::get(self : NSMutableArray, index : Int32) -> NSObject? {
   self.as_nsarray().get(index.to_int64())
 }
 
@@ -149,7 +149,7 @@ pub fn NSMutableArray::get(self : NSMutableArray, index : Int) -> NSObject? {
 #alias("_[_]=_")
 pub fn[T : @Objc2Runtime.ObjCObject] NSMutableArray::set(
   self : NSMutableArray,
-  index : Int,
+  index : Int32,
   value : T,
 ) -> Unit {
   self.replace_object_at_index(
@@ -198,17 +198,17 @@ pub fn[T] NSArrayOf::as_nsarray(self : NSArrayOf[T]) -> NSArray {
 }
 
 ///|
-pub impl[T] @Objc2Runtime.ObjCObject for NSArrayOf[T] with as_object(self) {
+pub impl[T] @Objc2Runtime.ObjCObject for NSArrayOf[T] with fn as_object(self) {
   self.0.as_object()
 }
 
 ///|
-pub impl[T] @Objc2Runtime.ObjCObject for NSArrayOf[T] with from_object(raw) {
+pub impl[T] @Objc2Runtime.ObjCObject for NSArrayOf[T] with fn from_object(raw) {
   NSArrayOf(NSArray::from_object(raw))
 }
 
 ///|
-pub impl[T] @Objc2Runtime.ObjCObject for NSArrayOf[T] with static_class() {
+pub impl[T] @Objc2Runtime.ObjCObject for NSArrayOf[T] with fn static_class() {
   NSArray::static_class()
 }
 
@@ -221,7 +221,7 @@ pub extend NSArrayOf with @Objc2Runtime.ObjCObject::{
 }
 
 ///|
-pub impl[T] Eq for NSArrayOf[T] with equal(self, other) {
+pub impl[T] Eq for NSArrayOf[T] with fn equal(self, other) {
   self.0 == other.0
 }
 
@@ -229,7 +229,7 @@ pub impl[T] Eq for NSArrayOf[T] with equal(self, other) {
 pub extend NSArrayOf with Eq::{equal, not_equal}
 
 ///|
-pub impl[T] Hash for NSArrayOf[T] with hash_combine(self, hasher) {
+pub impl[T] Hash for NSArrayOf[T] with fn hash_combine(self, hasher) {
   self.0.hash_combine(hasher)
 }
 
@@ -237,7 +237,7 @@ pub impl[T] Hash for NSArrayOf[T] with hash_combine(self, hasher) {
 pub extend NSArrayOf with Hash::{hash_combine, hash}
 
 ///|
-pub impl[T] Show for NSArrayOf[T] with output(self, logger) {
+pub impl[T] Show for NSArrayOf[T] with fn output(self, logger) {
   self.0.output(logger)
 }
 
@@ -260,7 +260,7 @@ pub fn[T : @Objc2Runtime.ObjCObject] NSArrayOf::from_array(
 
 ///|
 /// Number of elements in the array.
-pub fn[T] NSArrayOf::len(self : NSArrayOf[T]) -> Int {
+pub fn[T] NSArrayOf::len(self : NSArrayOf[T]) -> Int32 {
   self.0.len().to_int()
 }
 
@@ -275,7 +275,7 @@ pub fn[T] NSArrayOf::is_empty(self : NSArrayOf[T]) -> Bool {
 #alias("_[_]")
 pub fn[T : @Objc2Runtime.ObjCObject] NSArrayOf::get(
   self : NSArrayOf[T],
-  index : Int,
+  index : Int32,
 ) -> T? {
   match self.0.get(index.to_int64()) {
     None => None
@@ -296,9 +296,7 @@ pub fn[T : @Objc2Runtime.ObjCObject] NSArrayOf::first(
 
 ///|
 /// Last element of the array, if non-empty.
-pub fn[T : @Objc2Runtime.ObjCObject] NSArrayOf::last(
-  self : NSArrayOf[T],
-) -> T? {
+pub fn[T : @Objc2Runtime.ObjCObject] NSArrayOf::last(self : NSArrayOf[T]) -> T? {
   match self.0.last_object() {
     None => None
     Some(obj) => Some(T::from_object(obj.as_object()))
@@ -390,21 +388,21 @@ pub fn[T] NSMutableArrayOf::as_nsarray_of(
 }
 
 ///|
-pub impl[T] @Objc2Runtime.ObjCObject for NSMutableArrayOf[T] with as_object(
+pub impl[T] @Objc2Runtime.ObjCObject for NSMutableArrayOf[T] with fn as_object(
   self,
 ) {
   self.0.as_object()
 }
 
 ///|
-pub impl[T] @Objc2Runtime.ObjCObject for NSMutableArrayOf[T] with from_object(
+pub impl[T] @Objc2Runtime.ObjCObject for NSMutableArrayOf[T] with fn from_object(
   raw,
 ) {
   NSMutableArrayOf(NSMutableArray::from_object(raw))
 }
 
 ///|
-pub impl[T] @Objc2Runtime.ObjCObject for NSMutableArrayOf[T] with static_class() {
+pub impl[T] @Objc2Runtime.ObjCObject for NSMutableArrayOf[T] with fn static_class() {
   NSMutableArray::static_class()
 }
 
@@ -417,7 +415,7 @@ pub extend NSMutableArrayOf with @Objc2Runtime.ObjCObject::{
 }
 
 ///|
-pub impl[T] Eq for NSMutableArrayOf[T] with equal(self, other) {
+pub impl[T] Eq for NSMutableArrayOf[T] with fn equal(self, other) {
   self.0 == other.0
 }
 
@@ -425,7 +423,7 @@ pub impl[T] Eq for NSMutableArrayOf[T] with equal(self, other) {
 pub extend NSMutableArrayOf with Eq::{equal, not_equal}
 
 ///|
-pub impl[T] Hash for NSMutableArrayOf[T] with hash_combine(self, hasher) {
+pub impl[T] Hash for NSMutableArrayOf[T] with fn hash_combine(self, hasher) {
   self.0.hash_combine(hasher)
 }
 
@@ -433,7 +431,7 @@ pub impl[T] Hash for NSMutableArrayOf[T] with hash_combine(self, hasher) {
 pub extend NSMutableArrayOf with Hash::{hash_combine, hash}
 
 ///|
-pub impl[T] Show for NSMutableArrayOf[T] with output(self, logger) {
+pub impl[T] Show for NSMutableArrayOf[T] with fn output(self, logger) {
   self.0.output(logger)
 }
 
@@ -456,7 +454,7 @@ pub fn[T : @Objc2Runtime.ObjCObject] NSMutableArrayOf::from_array(
 
 ///|
 /// Number of elements (`count`).
-pub fn[T] NSMutableArrayOf::len(self : NSMutableArrayOf[T]) -> Int {
+pub fn[T] NSMutableArrayOf::len(self : NSMutableArrayOf[T]) -> Int32 {
   self.0.as_nsarray().len().to_int()
 }
 
@@ -471,7 +469,7 @@ pub fn[T] NSMutableArrayOf::is_empty(self : NSMutableArrayOf[T]) -> Bool {
 /// Element at `index`, or `None` when `index` is out of range.
 pub fn[T : @Objc2Runtime.ObjCObject] NSMutableArrayOf::get(
   self : NSMutableArrayOf[T],
-  index : Int,
+  index : Int32,
 ) -> T? {
   self.as_nsarray_of().get(index)
 }
@@ -481,7 +479,7 @@ pub fn[T : @Objc2Runtime.ObjCObject] NSMutableArrayOf::get(
 /// Replaces the element at `index` (`replaceObjectAtIndex:withObject:`).
 pub fn[T : @Objc2Runtime.ObjCObject] NSMutableArrayOf::set(
   self : NSMutableArrayOf[T],
-  index : Int,
+  index : Int32,
   value : T,
 ) -> Unit {
   self.0.replace_object_at_index(
@@ -594,7 +592,7 @@ pub fn[T : @Objc2Runtime.ObjCObject] NSArrayOf::index_of_object(
 /// Checked cast of element `i` to another class (`NSArray::get_as`).
 pub fn[T, U : @Objc2Runtime.ObjCObject] NSArrayOf::get_as(
   self : NSArrayOf[T],
-  i : Int,
+  i : Int32,
 ) -> U? {
   self.0.get_as(i)
 }

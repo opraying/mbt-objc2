@@ -25,7 +25,8 @@ fn text_of(
   )
   for w in words {
     let cf = need(@CoreFoundation.cfstring_from_string(w), "word")
-    guard @LatentSemanticMapping.lsm_text_add_word_status(text.raw(), cf.raw()) == 0 else {
+    guard @LatentSemanticMapping.lsm_text_add_word_status(text.raw(), cf.raw()) ==
+      0 else {
       abort("LSMTextAddWord")
     }
     cf.release()
@@ -45,7 +46,11 @@ let cars : Array[String] = [
 
 ///|
 /// Returns (map, fruit category, car category), compiled.
-fn trained_map() -> (@Objc2Runtime.CFRetained[@LatentSemanticMapping.LSMMap], UInt, UInt) raise {
+fn trained_map() -> (
+  @Objc2Runtime.CFRetained[@LatentSemanticMapping.LSMMap],
+  UInt32,
+  UInt32,
+) raise {
   let map = need(
     @LatentSemanticMapping.lsm_map_create(@CoreFoundation.cf_null(), 0UL),
     "LSMMapCreate",
@@ -58,22 +63,29 @@ fn trained_map() -> (@Objc2Runtime.CFRetained[@LatentSemanticMapping.LSMMap], UI
   let c_cars = @LatentSemanticMapping.lsm_map_add_category(m)
   for _ in 0..<3 {
     let t1 = text_of(m, fruit)
-    guard @LatentSemanticMapping.lsm_map_add_text_status(m, t1.raw(), c_fruit) == 0 else {
+    guard @LatentSemanticMapping.lsm_map_add_text_status(m, t1.raw(), c_fruit) ==
+      0 else {
       abort("add fruit")
     }
     t1.release()
     let t2 = text_of(m, cars)
-    guard @LatentSemanticMapping.lsm_map_add_text_status(m, t2.raw(), c_cars) == 0 else {
+    guard @LatentSemanticMapping.lsm_map_add_text_status(m, t2.raw(), c_cars) ==
+      0 else {
       abort("add cars")
     }
     t2.release()
   }
-  guard @LatentSemanticMapping.lsm_map_compile_status(m) == 0 else { abort("compile") }
+  guard @LatentSemanticMapping.lsm_map_compile_status(m) == 0 else {
+    abort("compile")
+  }
   (map, c_fruit, c_cars)
 }
 
 ///|
-fn best_category(m : @LatentSemanticMapping.LSMMap, words : Array[String]) -> (UInt, Double) raise {
+fn best_category(
+  m : @LatentSemanticMapping.LSMMap,
+  words : Array[String],
+) -> (UInt32, Double) raise {
   let t = text_of(m, words)
   let r = need(
     @LatentSemanticMapping.lsm_result_create(
@@ -102,7 +114,9 @@ test "LSMMap category and text" {
     "LSMMapCreate",
   )
   assert_eq(
-    @CoreFoundation.cf_get_type_id(@LatentSemanticMapping.lsmmap_as_cftype(map.raw())),
+    @CoreFoundation.cf_get_type_id(
+      @LatentSemanticMapping.lsmmap_as_cftype(map.raw()),
+    ),
     @LatentSemanticMapping.lsm_map_get_type_id(),
   )
   @LatentSemanticMapping.lsm_map_start_training(map.raw())

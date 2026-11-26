@@ -45,7 +45,10 @@ test "WCSession default session before activation" {
   ])
   try session.update_application_context(ctx) catch {
     @Objc2Runtime.Failed(_) as e => {
-      assert_eq(e.domain(), need(@WatchConnectivity.wc_error_domain(), "domain"))
+      assert_eq(
+        e.domain(),
+        need(@WatchConnectivity.wc_error_domain(), "domain"),
+      )
       assert_eq(e.code(), @WatchConnectivity.WCErrorCodeSessionNotActivated)
     }
     e => fail("unexpected \{e}")

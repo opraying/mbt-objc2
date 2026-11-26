@@ -16,7 +16,9 @@ fn[T] need(value : T?, what : String) -> T {
 
 ///|
 fn request(url : String) -> @Foundation.NSURLRequest {
-  @Foundation.NSURLRequest::request_with_url(need(@Foundation.NSURL::parse(url), "NSURL"))
+  @Foundation.NSURLRequest::request_with_url(
+    need(@Foundation.NSURL::parse(url), "NSURL"),
+  )
 }
 
 ///|
@@ -71,7 +73,9 @@ test "BAAssetPackManifest initFromData reports NSError without a bundle ID" {
   try
     @BackgroundAssets.BAAssetPackManifest::alloc().init_from_data(
       data,
-      application_group_identifier=@Foundation.NSString::of("group.dev.objc2.test"),
+      application_group_identifier=@Foundation.NSString::of(
+        "group.dev.objc2.test",
+      ),
     )
   catch {
     @Objc2Runtime.Failed(raw) => {

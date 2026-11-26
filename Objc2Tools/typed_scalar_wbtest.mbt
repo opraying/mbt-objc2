@@ -6,12 +6,18 @@
 test "option groups from another package resolve to the declaring package" {
   let decl = te_out()
   // Phantom `pub enum DemoMask {}` → `options:DemoMask` in the known map.
-  inspect(generated_owned_classes(decl.mbt).contains("options:DemoMask"), content="true")
-  inspect(generated_owned_classes(decl.mbt).contains("DemoMask"), content="false")
+  inspect(
+    generated_owned_classes(decl.mbt).contains("options:DemoMask"),
+    content="true",
+  )
+  inspect(
+    generated_owned_classes(decl.mbt).contains("DemoMask"),
+    content="false",
+  )
   let ir = te_ir()
   let owned = TranslationConfig::empty().own_emitted_classes(ir)
   inspect(owned.contains("options:DemoMask"), content="true")
-  let user : HeaderIr = { ..ir, constants: [] }
+  let user : HeaderIr = { ..ir, constants: [], }
   let cfg = TranslationConfig::empty()
   cfg.add_external("options:DemoMask", "Foundation")
   let out = emit_with_config(user, "u.generated.m", cfg).unwrap()
@@ -23,7 +29,9 @@ test "option groups from another package resolve to the declaring package" {
     content="true",
   )
   inspect(
-    out.mbt.contains("handler : (@Objc2Runtime.Bitflags[@Foundation.DemoMask]) -> Unit"),
+    out.mbt.contains(
+      "handler : (@Objc2Runtime.Bitflags[@Foundation.DemoMask]) -> Unit",
+    ),
     content="true",
   )
   inspect(
@@ -34,7 +42,10 @@ test "option groups from another package resolve to the declaring package" {
   inspect(out.mbt.contains("@Foundation.options:"), content="false")
   // Without the owner: a plain integer.
   let bare = emit_with_config(user, "u.generated.m", TranslationConfig::empty()).unwrap()
-  inspect(bare.mbt.contains("mask_with(self : NSApp, mask : UInt64)"), content="true")
+  inspect(
+    bare.mbt.contains("mask_with(self : NSApp, mask : UInt64)"),
+    content="true",
+  )
 }
 
 ///|

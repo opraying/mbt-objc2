@@ -54,13 +54,13 @@ test "MEEncodedOutgoingMessage fields and secure coding" {
   assert_true(msg.is_signed())
   assert_true(!msg.is_encrypted())
   let archived = @Foundation.NSKeyedArchiver::archived_data_with_root_object_requiring_secure_coding(
-      msg.as_nsobject(),
-      true,
-    )
+    msg.as_nsobject(),
+    true,
+  )
   let obj = @Foundation.NSKeyedUnarchiver::unarchived_object_of_class(
-      @MailKit.MEEncodedOutgoingMessage::class(),
-      from_data=archived,
-    )
+    @MailKit.MEEncodedOutgoingMessage::class(),
+    from_data=archived,
+  )
   let back : @MailKit.MEEncodedOutgoingMessage = need(
     @Objc2Runtime.cast(obj),
     "cast",
@@ -121,7 +121,7 @@ test "MEMessageSigner, MEMessageSecurityInformation, MEDecodedMessage" {
   let decoded = @MailKit.MEDecodedMessage::alloc().init_with_data(
     Some(data(b"plain")),
     security_information=info,
-    banner=banner,
+    banner~,
   )
   assert_eq(need(decoded.raw_data(), "rawData").to_bytes(), b"plain")
   assert_true(decoded.security_information().is_encrypted())

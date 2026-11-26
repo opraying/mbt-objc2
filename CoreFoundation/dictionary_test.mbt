@@ -12,8 +12,16 @@ test "cf_dictionary: duplicate_keys" {
     "dict",
   )
   assert_eq(@CoreFoundation.cf_dictionary_count(dict.raw()), 1L)
-  let got = need(@CoreFoundation.cf_dictionary_get(dict.raw(), foo.raw()), "foo")
-  assert_true(@CoreFoundation.cf_string_has_prefix(@CoreFoundation.CFString::from_cftype(got), port_str("bar").raw()))
+  let got = need(
+    @CoreFoundation.cf_dictionary_get(dict.raw(), foo.raw()),
+    "foo",
+  )
+  assert_true(
+    @CoreFoundation.cf_string_has_prefix(
+      @CoreFoundation.CFString::from_cftype(got),
+      port_str("bar").raw(),
+    ),
+  )
   dict.release()
 }
 
@@ -24,14 +32,22 @@ test "dictionary: empty" {
   let alloc = @CoreFoundation.cf_null()
   let null_p = @Objc2Runtime.Ptr::null()
   let dict1 = need(
-    @CoreFoundation.cf_dictionary_create(alloc, null_p, null_p, 0L, null_p, null_p),
-    "dict1")
+    @CoreFoundation.cf_dictionary_create(
+      alloc, null_p, null_p, 0L, null_p, null_p,
+    ),
+    "dict1",
+  )
   let dict2 = need(
-    @CoreFoundation.cf_dictionary_create(alloc, null_p, null_p, 0L, null_p, null_p),
-    "dict2")
+    @CoreFoundation.cf_dictionary_create(
+      alloc, null_p, null_p, 0L, null_p, null_p,
+    ),
+    "dict2",
+  )
   assert_true(dict1 == dict2)
   assert_eq(@CoreFoundation.cf_dictionary_count(dict1.raw()), 0L)
-  assert_true(@CoreFoundation.cf_dictionary_get(dict1.raw(), dict1.raw()) is None)
+  assert_true(
+    @CoreFoundation.cf_dictionary_get(dict1.raw(), dict1.raw()) is None,
+  )
   assert_false(
     @CoreFoundation.cf_dictionary_contains_key(dict1.raw(), dict1.raw()),
   )
@@ -95,8 +111,12 @@ test "dictionary: contains" {
     "dict",
   )
   let d = dict.raw()
-  assert_true(@CoreFoundation.cf_dictionary_contains_key(d, port_str("key").raw()))
-  assert_true(@CoreFoundation.cf_dictionary_get(d, port_str("key").raw()) is Some(_))
+  assert_true(
+    @CoreFoundation.cf_dictionary_contains_key(d, port_str("key").raw()),
+  )
+  assert_true(
+    @CoreFoundation.cf_dictionary_get(d, port_str("key").raw()) is Some(_),
+  )
   assert_false(
     @CoreFoundation.cf_dictionary_contains_key(d, port_str("invalid key").raw()),
   )
@@ -122,7 +142,10 @@ test "dictionary: heterogenous" {
   let f = @CoreFoundation.cf_boolean(false)
   let dict = need(
     @CoreFoundation.cf_dictionary_from_pairs([
-      (port_str("string key").raw().as_cftype(), port_str("a string value").raw().as_cftype()),
+      (
+        port_str("string key").raw().as_cftype(),
+        port_str("a string value").raw().as_cftype(),
+      ),
       (num(4L).raw().as_cftype(), num(2L).raw().as_cftype()),
       (t.as_cftype(), f.as_cftype()),
     ]),
@@ -130,8 +153,14 @@ test "dictionary: heterogenous" {
   )
   let d = dict.raw()
   assert_eq(@CoreFoundation.cf_dictionary_count(d), 3L)
-  let s = need(@CoreFoundation.cf_dictionary_get(d, port_str("string key").raw()), "s")
-  assert_eq(port_to_string(@CoreFoundation.CFString::from_cftype(s)), "a string value")
+  let s = need(
+    @CoreFoundation.cf_dictionary_get(d, port_str("string key").raw()),
+    "s",
+  )
+  assert_eq(
+    port_to_string(@CoreFoundation.CFString::from_cftype(s)),
+    "a string value",
+  )
   let n = need(@CoreFoundation.cf_dictionary_get(d, num(4L).raw()), "n")
   assert_true(@CoreFoundation.cf_equal(n, num(2L).raw()))
   let b = need(@CoreFoundation.cf_dictionary_get(d, t), "b")

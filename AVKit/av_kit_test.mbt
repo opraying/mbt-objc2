@@ -43,7 +43,10 @@ test "AVKit constants match AVKitDefines.h / AVPlayerView.h" {
   assert_eq(@AVKit.AVPlayerViewControlsStyleFloating, 2L)
   assert_eq(@AVKit.AVPlayerViewControlsStyleMinimal, 3L)
   assert_eq(@AVKit.AVRoutePickerViewButtonStateActiveHighlighted, 3L)
-  assert_eq(@AVKit.AVVideoFrameAnalysisType::machine_readable_code().bits(), 16L)
+  assert_eq(
+    @AVKit.AVVideoFrameAnalysisType::machine_readable_code().bits(),
+    16L,
+  )
   // `AVKitErrorDomain` is exported by the iOS slice only; the macOS SDK
   // declares it nowhere, so the lazy dlsym accessor yields None there.
   match @AVKit.av_kit_error_domain() {
@@ -56,9 +59,9 @@ test "AVKit constants match AVKitDefines.h / AVPlayerView.h" {
 test "AVPlaybackSpeed init and systemDefaultSpeeds" {
   guard platform_has(["AVPlaybackSpeed"]) else { return }
   let speed = @AVKit.AVPlaybackSpeed::alloc().init_with_rate(
-      1.5,
-      localized_name=@Foundation.NSString::of("One and a half"),
-    )
+    1.5,
+    localized_name=@Foundation.NSString::of("One and a half"),
+  )
   assert_eq(speed.rate(), 1.5)
   assert_eq(speed.localized_name(), "One and a half")
   let defaults = @AVKit.AVPlaybackSpeed::system_default_speeds()
@@ -108,9 +111,9 @@ test "AVPlayerView properties round-trip (macOS)" {
   assert_eq(view.video_gravity(), fill)
 
   let speed = @AVKit.AVPlaybackSpeed::alloc().init_with_rate(
-      2.0,
-      localized_name=@Foundation.NSString::of("Double"),
-    )
+    2.0,
+    localized_name=@Foundation.NSString::of("Double"),
+  )
   view.set_speeds(@Foundation.NSArrayOf::from_array([speed]))
   assert_eq(view.speeds().count(), 1UL)
 }
@@ -129,6 +132,7 @@ test "AVRoutePickerView style round-trip (macOS)" {
   picker.set_player(Some(player))
   assert_true(need(picker.player(), "player").as_object() == player.as_object())
 }
+
 ///|
 test "AVPlayerViewController properties round-trip (iOS)" {
   guard @UIKit.UIViewController::static_class() is Some(_) else { return }
@@ -137,7 +141,9 @@ test "AVPlayerViewController properties round-trip (iOS)" {
   assert_true(controller.player() is None)
   let player = @AVFoundation.AVPlayer::new()
   controller.set_player(Some(player))
-  assert_true(need(controller.player(), "player").as_object() == player.as_object())
+  assert_true(
+    need(controller.player(), "player").as_object() == player.as_object(),
+  )
 
   controller.set_shows_playback_controls(false)
   assert_false(controller.shows_playback_controls())

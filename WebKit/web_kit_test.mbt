@@ -35,7 +35,10 @@ test "WKUserContentController and WKUserScript round-trip" {
     @WebKit.WKUserScript::at_document_start("window.__objc2 = 1;"),
     "WKUserScript::at_document_start",
   )
-  assert_eq(script.injection_time(), @WebKit.WKUserScriptInjectionTimeAtDocumentStart)
+  assert_eq(
+    script.injection_time(),
+    @WebKit.WKUserScriptInjectionTimeAtDocumentStart,
+  )
   assert_true(script.is_for_main_frame_only())
   controller.add_user_script(script)
   cfg.set_user_content_controller(controller)
@@ -55,7 +58,10 @@ test "WKUserContentController and WKUserScript round-trip" {
     ),
     "WKUserScript::at_document_end",
   )
-  assert_eq(end_script.injection_time(), @WebKit.WKUserScriptInjectionTimeAtDocumentEnd)
+  assert_eq(
+    end_script.injection_time(),
+    @WebKit.WKUserScriptInjectionTimeAtDocumentEnd,
+  )
   assert_true(!end_script.is_for_main_frame_only())
   attached.add_user_script(end_script)
   assert_eq(attached.scripts().length(), 2)
@@ -135,7 +141,9 @@ test "WKWebView with_frame and evaluate_javascript_async" {
     assert_true(view.evaluate_javascript_async("undefined") is None)
 
     // 4. JavaScript exception handling -> Failed(NSError) in WKErrorDomain (code 4)
-    try view.evaluate_javascript_async("throw new TypeError('objc2-js-boom')") catch {
+    try
+      view.evaluate_javascript_async("throw new TypeError('objc2-js-boom')")
+    catch {
       @Objc2Runtime.Failed(_) as e => {
         assert_eq(e.domain(), "WKErrorDomain")
         assert_eq(e.code(), @WebKit.WKErrorJavaScriptExceptionOccurred)
@@ -217,8 +225,15 @@ test "WKWebViewConfiguration::non_persistent, WKPreferences::configure, and scri
   assert_true(prefs.tab_focuses_links())
 
   let s1 = cfg.add_user_script("window.__a = 1;")
-  let s2 = cfg.add_user_script("window.__b = 2;", at_end=true, main_frame_only=false)
-  assert_eq(s1.injection_time(), @WebKit.WKUserScriptInjectionTimeAtDocumentStart)
+  let s2 = cfg.add_user_script(
+    "window.__b = 2;",
+    at_end=true,
+    main_frame_only=false,
+  )
+  assert_eq(
+    s1.injection_time(),
+    @WebKit.WKUserScriptInjectionTimeAtDocumentStart,
+  )
   assert_eq(s2.injection_time(), @WebKit.WKUserScriptInjectionTimeAtDocumentEnd)
   assert_true(!s2.is_for_main_frame_only())
   assert_eq(cfg.user_content_controller().scripts().length(), 2)
@@ -231,13 +246,15 @@ test "WKWebView load_html, user_agent, on_script_message, and typed JS eval" {
   @Objc2Runtime.run_async(() => {
     let cfg = @WebKit.WKWebViewConfiguration::non_persistent()
     let received : Array[(String, String)] = []
-    let sub = cfg.user_content_controller().on_script_message("ping", fn(msg) {
-      let body = match @Foundation.NSString::cast(msg.body()) {
-        Some(s) => s.to_string()
-        None => "<non-string>"
-      }
-      received.push((msg.name(), body))
-    })
+    let sub = cfg
+      .user_content_controller()
+      .on_script_message("ping", fn(msg) {
+        let body = match @Foundation.NSString::cast(msg.body()) {
+          Some(s) => s.to_string()
+          None => "<non-string>"
+        }
+        received.push((msg.name(), body))
+      })
     assert_true(sub.is_active())
 
     let view = need(

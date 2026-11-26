@@ -25,7 +25,7 @@ pub extend NSDirectionalEdgeInsets with Default::{default}
 pub extend NSDirectionalEdgeInsets with @debug.Debug::{to_repr}
 
 ///|
-pub impl Show for NSDirectionalEdgeInsets with output(self, logger) {
+pub impl Show for NSDirectionalEdgeInsets with fn output(self, logger) {
   logger.write_string("NSDirectionalEdgeInsets { ")
   logger.write_string("top: ")
   logger.write_string(self.top.to_string())
@@ -48,5 +48,5 @@ pub fn NSDirectionalEdgeInsets::new(
   bottom : Double,
   trailing : Double,
 ) -> NSDirectionalEdgeInsets {
-  { top, leading, bottom, trailing }
+  { top, leading, bottom, trailing, }
 }

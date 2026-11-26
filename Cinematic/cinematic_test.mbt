@@ -58,16 +58,19 @@ test "CNDetection, CNDecision, and capability class methods" {
   let det_alloc = @Cinematic.CNDetection::alloc()
   // CMTimeFlags: 1 = kCMTimeFlags_Valid; CNDetectionTypeHumanFace = 1
   let det = det_alloc.init_with_time(
-      @CoreMedia.CMTime::new(120L, 60),
-      detection_type=1L,
-      normalized_rect=@CoreFoundation.CGRect::new(0.1, 0.2, 0.3, 0.4),
-      focus_disparity=2.5,
-    )
+    @CoreMedia.CMTime::new(120L, 60),
+    detection_type=1L,
+    normalized_rect=@CoreFoundation.CGRect::new(0.1, 0.2, 0.3, 0.4),
+    focus_disparity=2.5,
+  )
   let t = det.time()
   assert_eq(t, @CoreMedia.CMTime::new(120L, 60))
   assert_true(t.flags.contains(@CoreMedia.CMTimeFlags::valid()))
   assert_eq(det.detection_type(), 1L)
-  assert_eq(det.normalized_rect(), @CoreFoundation.CGRect::new(0.1, 0.2, 0.3, 0.4))
+  assert_eq(
+    det.normalized_rect(),
+    @CoreFoundation.CGRect::new(0.1, 0.2, 0.3, 0.4),
+  )
   assert_eq(det.focus_disparity(), 2.5)
 
   let label = @Cinematic.CNDetection::accessibility_label_for_detection_type(1L)
@@ -75,10 +78,10 @@ test "CNDetection, CNDecision, and capability class methods" {
 
   let dec_alloc = @Cinematic.CNDecision::alloc()
   let dec = dec_alloc.init_with_time_detection_id(
-      @CoreMedia.CMTime::new(240L, 60),
-      7L,
-      strong=true,
-    )
+    @CoreMedia.CMTime::new(240L, 60),
+    7L,
+    strong=true,
+  )
   let dt = dec.time()
   assert_eq(dt.value, 240L)
   assert_eq(dt.timescale, 60)
@@ -90,11 +93,12 @@ test "CNDetection, CNDecision, and capability class methods" {
   ignore(@Cinematic.CNAssetSpatialAudioInfo::is_supported())
   ignore(@Cinematic.CNObjectTracker::is_supported())
 }
+
 ///|
 test "CNFixedDetectionTrack, CNCustomDetectionTrack, and detection lookup by time" {
   let fixed = @Cinematic.CNFixedDetectionTrack::alloc().init_with_focus_disparity(
-      1.5,
-    )
+    1.5,
+  )
   assert_eq(fixed.focus_disparity(), 1.5)
   let fixed_track = fixed.as_cndetectiontrack()
   assert_eq(fixed_track.detection_type(), @Cinematic.CNDetectionTypeFixedFocus)
@@ -102,23 +106,26 @@ test "CNFixedDetectionTrack, CNCustomDetectionTrack, and detection lookup by tim
 
   let make = fn(value : Int64, x : Double) {
     @Cinematic.CNDetection::alloc().init_with_time(
-        @CoreMedia.CMTime::new(value, 600),
-        detection_type=@Cinematic.CNDetectionTypeHumanFace,
-        normalized_rect=@CoreFoundation.CGRect::new(x, 0.25, 0.2, 0.2),
-        focus_disparity=0.5,
-      )
+      @CoreMedia.CMTime::new(value, 600),
+      detection_type=@Cinematic.CNDetectionTypeHumanFace,
+      normalized_rect=@CoreFoundation.CGRect::new(x, 0.25, 0.2, 0.2),
+      focus_disparity=0.5,
+    )
   }
   let d0 = make(0L, 0.1)
   let d1 = make(600L, 0.4)
   let d2 = make(1200L, 0.7)
   let custom = @Cinematic.CNCustomDetectionTrack::alloc().init_with_detections(
-      @Foundation.NSArrayOf::from_array([d0, d1, d2]),
-      smooth=false,
-    )
+    @Foundation.NSArrayOf::from_array([d0, d1, d2]),
+    smooth=false,
+  )
   assert_eq(custom.all_detections().count(), 3UL)
   let track = custom.as_cndetectiontrack()
   // 1.1 s at timescale 600 is nearest to the 1 s detection.
-  let near = need(track.detection_nearest_time(@CoreMedia.CMTime::new(660L, 600)), "nearest")
+  let near = need(
+    track.detection_nearest_time(@CoreMedia.CMTime::new(660L, 600)),
+    "nearest",
+  )
   assert_eq(near.time(), @CoreMedia.CMTime::new(600L, 600))
   assert_eq(near.normalized_rect().origin.x, 0.4)
   let before = need(
@@ -127,8 +134,8 @@ test "CNFixedDetectionTrack, CNCustomDetectionTrack, and detection lookup by tim
   )
   assert_eq(before.time().value, 600L)
   let fixed_from_detection = @Cinematic.CNFixedDetectionTrack::alloc().init_with_original_detection(
-      d2,
-    )
+    d2,
+  )
   assert_eq(
     need(fixed_from_detection.original_detection(), "originalDetection").time().value,
     1200L,
@@ -144,13 +151,15 @@ test "CNDetection ID validity and Cinematic enum values" {
   assert_true(@Cinematic.CNDetection::is_valid_detection_group_id(0L))
   assert_false(@Cinematic.CNDetection::is_valid_detection_group_id(-1L))
   let fresh = @Cinematic.CNDetection::alloc().init_with_time(
-      @CoreMedia.CMTime::new(0L, 600),
-      detection_type=@Cinematic.CNDetectionTypeCatHead,
-      normalized_rect=@CoreFoundation.CGRect::new(0.0, 0.0, 1.0, 1.0),
-      focus_disparity=0.0,
-    )
+    @CoreMedia.CMTime::new(0L, 600),
+    detection_type=@Cinematic.CNDetectionTypeCatHead,
+    normalized_rect=@CoreFoundation.CGRect::new(0.0, 0.0, 1.0, 1.0),
+    focus_disparity=0.0,
+  )
   // Not added to a script yet: no valid ID.
-  assert_false(@Cinematic.CNDetection::is_valid_detection_id(fresh.detection_id()))
+  assert_false(
+    @Cinematic.CNDetection::is_valid_detection_id(fresh.detection_id()),
+  )
   assert_eq(@Cinematic.CNDetectionTypeHumanFace, 1L)
   assert_eq(@Cinematic.CNDetectionTypeCatHead, 9L)
   assert_eq(@Cinematic.CNDetectionTypeAutoFocus, 100L)

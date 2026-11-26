@@ -11,15 +11,12 @@
 /// TypeIr: spelling, encode, nullability (empty = None)
 /// Method: u8 class_method, selector, return TypeIr, u32 n_args, args…
 /// Arg / Fn / Const: as in `ir.mbt`
-
 #borrow(path)
 extern "C" fn objc2_read_bytes_file(path : String) -> Bytes = "objc2_read_bytes_file"
 
+///|
 #borrow(path, contents)
-extern "C" fn objc2_write_bytes_file(
-  path : String,
-  contents : Bytes,
-) -> Int32 = "objc2_write_bytes_file"
+extern "C" fn objc2_write_bytes_file(path : String, contents : Bytes) -> Int32 = "objc2_write_bytes_file"
 
 ///|
 pub fn read_bytes_file(path : String) -> Bytes? {
@@ -30,7 +27,10 @@ pub fn read_bytes_file(path : String) -> Bytes? {
 }
 
 ///|
-pub fn write_bytes_file(path : String, contents : Bytes) -> Result[Unit, String] {
+pub fn write_bytes_file(
+  path : String,
+  contents : Bytes,
+) -> Result[Unit, String] {
   if objc2_write_bytes_file(path, contents) != 0 {
     Err("write_bytes_file failed: \{path}")
   } else {
@@ -45,16 +45,16 @@ struct HirBuf {
 
 ///|
 fn HirBuf::new() -> HirBuf {
-  { bytes: [] }
+  { bytes: [], }
 }
 
 ///|
-fn HirBuf::put_u8(self : HirBuf, v : Int) -> Unit {
+fn HirBuf::put_u8(self : HirBuf, v : Int32) -> Unit {
   self.bytes.push((v & 0xff).to_byte())
 }
 
 ///|
-fn HirBuf::put_u32(self : HirBuf, v : Int) -> Unit {
+fn HirBuf::put_u32(self : HirBuf, v : Int32) -> Unit {
   let x = v.reinterpret_as_uint()
   self.put_u8((x & 255U).reinterpret_as_int())
   self.put_u8(((x >> 8) & 255U).reinterpret_as_int())
@@ -177,11 +177,11 @@ pub fn HeaderIr::to_hir_bytes(self : HeaderIr) -> Bytes {
 ///|
 struct HirReader {
   data : Bytes
-  mut i : Int
+  mut i : Int32
 }
 
 ///|
-fn HirReader::u8(self : HirReader) -> Result[Int, String] {
+fn HirReader::u8(self : HirReader) -> Result[Int32, String] {
   if self.i + 1 > self.data.length() {
     return Err("hir truncated at \{self.i}")
   }
@@ -191,7 +191,7 @@ fn HirReader::u8(self : HirReader) -> Result[Int, String] {
 }
 
 ///|
-fn HirReader::u32(self : HirReader) -> Result[Int, String] {
+fn HirReader::u32(self : HirReader) -> Result[Int32, String] {
   if self.i + 4 > self.data.length() {
     return Err("hir truncated at \{self.i}")
   }
@@ -253,7 +253,7 @@ fn HirReader::ty(self : HirReader) -> Result[TypeIr, String] {
               } else {
                 Some(null_s)
               }
-              Ok({ spelling, encode, nullability })
+              Ok({ spelling, encode, nullability, })
             }
           }
       }
@@ -267,7 +267,7 @@ fn HirReader::arg(self : HirReader) -> Result[ArgIr, String] {
     Ok(name) =>
       match self.ty() {
         Err(e) => Err(e)
-        Ok(ty) => Ok({ name, ty })
+        Ok(ty) => Ok({ name, ty, })
       }
   }
 }
@@ -295,14 +295,7 @@ fn HirReader::read_method(self : HirReader) -> Result[MethodIr, String] {
                     }
                     k = k + 1
                   }
-                  Ok(
-                    {
-                      class_method: cm != 0,
-                      selector,
-                      return_ty,
-                      args,
-                    },
-                  )
+                  Ok({ class_method: cm != 0, selector, return_ty, args, })
                 }
               }
           }
@@ -333,18 +326,16 @@ fn HirReader::class_(self : HirReader) -> Result[ClassIr, String] {
                     }
                     k = k + 1
                   }
-                  Ok(
-                    {
-                      name,
-                      super_name: if super_s.is_empty() {
-                        None
-                      } else {
-                        Some(super_s)
-                      },
-                      framework,
-                      methods,
+                  Ok({
+                    name,
+                    super_name: if super_s.is_empty() {
+                      None
+                    } else {
+                      Some(super_s)
                     },
-                  )
+                    framework,
+                    methods,
+                  })
                 }
               }
           }
@@ -375,7 +366,7 @@ fn HirReader::fn_(self : HirReader) -> Result[FnIr, String] {
                     }
                     k = k + 1
                   }
-                  Ok({ name, framework, return_ty, args })
+                  Ok({ name, framework, return_ty, args, })
                 }
               }
           }
@@ -426,7 +417,7 @@ fn HirReader::const_(self : HirReader) -> Result[ConstIr, String] {
 
 ///|
 pub fn HeaderIr::from_hir_bytes(data : Bytes) -> Result[HeaderIr, String] {
-  let r : HirReader = { data, i: 0 }
+  let r : HirReader = { data, i: 0, }
   match r.u8() {
     Err(e) => return Err(e)
     Ok(b0) =>
@@ -438,14 +429,13 @@ pub fn HeaderIr::from_hir_bytes(data : Bytes) -> Result[HeaderIr, String] {
             Ok(b2) =>
               match r.u8() {
                 Err(e) => return Err(e)
-                Ok(b3) => {
+                Ok(b3) =>
                   if !(b0 == 'H'.to_int() &&
                     b1 == 'I'.to_int() &&
                     b2 == 'R'.to_int() &&
                     b3 == '3'.to_int()) {
                     return Err("bad hir magic")
                   }
-                }
               }
           }
       }
@@ -511,5 +501,5 @@ pub fn HeaderIr::from_hir_bytes(data : Bytes) -> Result[HeaderIr, String] {
       }
     }
   }
-  Ok({ classes, functions, constants, docs })
+  Ok({ classes, functions, constants, docs, })
 }

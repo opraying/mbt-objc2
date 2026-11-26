@@ -40,7 +40,7 @@ pub fn MLMultiArray::with_shape(
   shape : Array[Int64],
   data_type : Int64,
 ) -> MLMultiArray raise @Objc2Runtime.CocoaError {
-        MLMultiArray::alloc().init_with_shape(ml_i64_nsarray(shape), data_type=data_type)
+  MLMultiArray::alloc().init_with_shape(ml_i64_nsarray(shape), data_type~)
 }
 
 ///|
@@ -68,7 +68,10 @@ pub fn MLMultiArray::set_f64(
   index : Int64,
   value : Double,
 ) -> Unit {
-  self.set_object_at_indexed_subscript(@Foundation.NSNumber::new_f64(value), index)
+  self.set_object_at_indexed_subscript(
+    @Foundation.NSNumber::new_f64(value),
+    index,
+  )
 }
 
 ///|
@@ -89,7 +92,10 @@ pub fn MLMultiArray::set_at(
   coords : Array[Int64],
   value : Double,
 ) -> Unit {
-  self.set_object_for_keyed_subscript(@Foundation.NSNumber::new_f64(value), ml_i64_nsarray(coords))
+  self.set_object_for_keyed_subscript(
+    @Foundation.NSNumber::new_f64(value),
+    ml_i64_nsarray(coords),
+  )
 }
 
 ///|

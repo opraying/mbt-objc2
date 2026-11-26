@@ -33,9 +33,7 @@ test "FIFinderSyncController directoryURLs round-trip" {
   let c = @FinderSync.FIFinderSyncController::new()
   let tmp = @Foundation.NSURL::dir_path("/tmp/objc2-findersync")
   let home = @Foundation.NSURL::dir_path("/Users/Shared")
-  c.set_directory_urls(
-    @Foundation.NSSetOf::from_array([tmp, home]),
-  )
+  c.set_directory_urls(@Foundation.NSSetOf::from_array([tmp, home]))
   let got = need(c.directory_urls(), "directoryURLs")
   assert_eq(got.count(), 2UL)
   assert_true(got.contains_object(tmp))
@@ -52,12 +50,16 @@ test "FIFinderSync base class and FIMenuKind values" {
   )
   // The optional FIFinderSyncProtocol hooks are left to subclasses.
   assert_false(
-    sync.as_nsobject().responds_to_selector(
+    sync
+    .as_nsobject()
+    .responds_to_selector(
       @Objc2Runtime.sel_register(b"beginObservingDirectoryAtURL:"),
     ),
   )
   assert_true(
-    @FinderSync.FIFinderSync::is_subclass_of_class(@Foundation.NSObject::class_cls()),
+    @FinderSync.FIFinderSync::is_subclass_of_class(
+      @Foundation.NSObject::class_cls(),
+    ),
   )
   assert_eq(@FinderSync.FIMenuKindContextualMenuForItems, 0UL)
   assert_eq(@FinderSync.FIMenuKindContextualMenuForContainer, 1UL)

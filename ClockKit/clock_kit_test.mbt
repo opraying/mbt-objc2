@@ -40,8 +40,8 @@ test "CLKWatchFaceLibrary availability and error domain" {
         "CLKWatchFaceLibraryErrorDomain",
       )
       // A non-file URL is rejected through the completion handler.
-      let done : Ref[Bool] = { val: false }
-      let code : Ref[Int64] = { val: -1L }
+      let done : Ref[Bool] = { val: false, }
+      let code : Ref[Int64] = { val: -1L, }
       let handler = need(
         @Objc2Runtime.block_id(fn(err) {
           match err {
@@ -53,7 +53,10 @@ test "CLKWatchFaceLibrary availability and error domain" {
         "block",
       )
       lib.add_watch_face_at_url_raw(
-        need(@Foundation.NSURL::parse("https://example.com/face.watchface"), "url"),
+        need(
+          @Foundation.NSURL::parse("https://example.com/face.watchface"),
+          "url",
+        ),
         handler,
       )
       for i = 0; i < 100 && !done.val; i = i + 1 {
@@ -73,16 +76,18 @@ test "watchOS providers present in the iOS runtime round-trip" {
     return
   }
   let text = @ClockKit.CLKSimpleTextProvider::text_provider_with_text_short_text(
-      @Foundation.NSString::of("Wednesday"),
-      short_text=@Foundation.NSString::of("Wed"),
-    )
+    @Foundation.NSString::of("Wednesday"),
+    short_text=@Foundation.NSString::of("Wed"),
+  )
   assert_eq(text.text(), "Wednesday")
   assert_eq(need(text.short_text(), "shortText"), "Wed")
   text.set_text("Thursday")
   text.set_short_text(None)
   assert_eq(text.text(), "Thursday")
   assert_true(text.short_text() is None)
-  text.as_clktextprovider().set_accessibility_label(Some(@Foundation.NSString::of("Day")))
+  text
+  .as_clktextprovider()
+  .set_accessibility_label(Some(@Foundation.NSString::of("Day")))
   assert_eq(
     need(text.as_clktextprovider().accessibility_label(), "label"),
     "Day",
@@ -90,9 +95,9 @@ test "watchOS providers present in the iOS runtime round-trip" {
 
   let date = @Foundation.NSDate::date_with_time_interval_since1970(86400.0)
   let dtp = @ClockKit.CLKDateTextProvider::text_provider_with_date_units(
-      date,
-      calendar_units=@Foundation.NSCalendarUnit::day(),
-    )
+    date,
+    calendar_units=@Foundation.NSCalendarUnit::day(),
+  )
   assert_eq(dtp.calendar_units(), @Foundation.NSCalendarUnit::day())
   assert_eq(dtp.date().time_interval_since1970(), 86400.0)
   dtp.set_uppercase(true)
@@ -103,10 +108,10 @@ test "watchOS providers present in the iOS runtime round-trip" {
     @Foundation.NSNumber::new_i64(@ClockKit.CLKComplicationFamilyCircularSmall),
   ])
   let desc = @ClockKit.CLKComplicationDescriptor::alloc().init_with_identifier(
-      @Foundation.NSString::of("steps"),
-      display_name=@Foundation.NSString::of("Steps"),
-      supported_families=families,
-    )
+    @Foundation.NSString::of("steps"),
+    display_name=@Foundation.NSString::of("Steps"),
+    supported_families=families,
+  )
   assert_eq(desc.identifier(), "steps")
   assert_eq(desc.display_name(), "Steps")
   assert_eq(desc.supported_families().len(), 2)

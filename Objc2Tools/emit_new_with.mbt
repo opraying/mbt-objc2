@@ -8,8 +8,7 @@ fn raw_void_ptr_mbt(a : ArgIr) -> String? {
   }
   let n = a.name.to_lower()
   let buffer = [
-    "ptr", "buf", "data", "bytes", "value", "out", "dest", "result", "storage",
-    "mem",
+    "ptr", "buf", "data", "bytes", "value", "out", "dest", "result", "storage", "mem",
   ]
   let context = ["context", "refcon", "userdata", "clientdata", "info"]
   if context.iter().any(fn(w) { n.contains(w) }) {

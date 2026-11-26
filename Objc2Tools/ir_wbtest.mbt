@@ -111,7 +111,10 @@ test "Enum.h IR has NS_OPTIONS and anonymous enum constants" {
   inspect(ir.constant("kCFCompareLessThan").unwrap().value, content="-1")
   inspect(ir.constant("kCFCompareEqualTo").unwrap().value, content="0")
   inspect(ir.constant("kCFCompareGreaterThan").unwrap().value, content="1")
-  inspect(ir.constant("NSWindowStyleMaskBorderless").unwrap().value, content="0")
+  inspect(
+    ir.constant("NSWindowStyleMaskBorderless").unwrap().value,
+    content="0",
+  )
   inspect(ir.constant("NSWindowStyleMaskTitled").unwrap().value, content="1")
   inspect(ir.constant("NSWindowStyleMaskClosable").unwrap().value, content="2")
   let demo = ir.constant("DemoOptA").unwrap()
@@ -124,21 +127,33 @@ test "Enum.h IR has NS_OPTIONS and anonymous enum constants" {
 test "Define.h IR has integer object-like macros" {
   let ir = parse_header_file("Objc2Tools/testdata/Define.h").unwrap()
   inspect(ir.constant("kCFStringEncodingMacRoman").unwrap().value, content="0")
-  inspect(ir.constant("kCFStringEncodingUTF8").unwrap().value, content="134217984")
-  inspect(ir.constant("NSWindowStyleMaskFullScreen").unwrap().value, content="16384")
+  inspect(
+    ir.constant("kCFStringEncodingUTF8").unwrap().value,
+    content="134217984",
+  )
+  inspect(
+    ir.constant("NSWindowStyleMaskFullScreen").unwrap().value,
+    content="16384",
+  )
   inspect(ir.constant("kParenthesized").unwrap().value, content="4")
-  assert_true(match ir.constant("kAliasMacro") {
-    None => true
-    Some(_) => false
-  })
-  assert_true(match ir.constant("PLUS") {
-    None => true
-    Some(_) => false
-  })
-  assert_true(match ir.constant("kCFCoreFoundationVersionNumber10_0") {
-    None => true
-    Some(_) => false
-  })
+  assert_true(
+    match ir.constant("kAliasMacro") {
+      None => true
+      Some(_) => false
+    },
+  )
+  assert_true(
+    match ir.constant("PLUS") {
+      None => true
+      Some(_) => false
+    },
+  )
+  assert_true(
+    match ir.constant("kCFCoreFoundationVersionNumber10_0") {
+      None => true
+      Some(_) => false
+    },
+  )
 }
 
 ///|

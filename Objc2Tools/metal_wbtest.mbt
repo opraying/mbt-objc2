@@ -23,7 +23,10 @@ test "Metal sdk-stubs parse MTLDevice/MTLTexture/MTLCreateSystemDefaultDevice" {
     ir.function("MTLCreateSystemDefaultDevice").unwrap().name,
     content="MTLCreateSystemDefaultDevice",
   )
-  inspect(ir.function("MTLNotAllowlisted").unwrap().name, content="MTLNotAllowlisted")
+  inspect(
+    ir.function("MTLNotAllowlisted").unwrap().name,
+    content="MTLNotAllowlisted",
+  )
 }
 
 ///|
@@ -54,7 +57,10 @@ test "Metal skiplist default emits stub symbols" {
   inspect(applied.class("MTLDevice").unwrap().methods.length(), content="3")
   inspect(applied.class("MTLTexture").unwrap().methods.length(), content="3")
   inspect(applied.functions.length(), content="2")
-  inspect(applied.function("MTLNotAllowlisted").unwrap().name, content="MTLNotAllowlisted")
+  inspect(
+    applied.function("MTLNotAllowlisted").unwrap().name,
+    content="MTLNotAllowlisted",
+  )
   let out = metal_out()
   inspect(out.mbt.contains("notAllowlisted"), content="true")
   inspect(out.mbt.contains("= \"MTLNotAllowlisted\""), content="true")

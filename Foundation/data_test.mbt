@@ -57,11 +57,23 @@ test "mutable_data: test_append" {
 ///|
 test "mutable_data: test_replace" {
   let data = port_mdata(b"\x07\x10")
-  data.replace_bytes_in_range_with_bytes_length(@Foundation.NSRange::new(0UL, 0UL), b"\x03", 1UL)
+  data.replace_bytes_in_range_with_bytes_length(
+    @Foundation.NSRange::new(0UL, 0UL),
+    b"\x03",
+    1UL,
+  )
   assert_eq(data.as_nsdata().to_bytes(), b"\x03\x07\x10")
-  data.replace_bytes_in_range_with_bytes_length(@Foundation.NSRange::new(1UL, 1UL), b"\x34\x0d", 2UL)
+  data.replace_bytes_in_range_with_bytes_length(
+    @Foundation.NSRange::new(1UL, 1UL),
+    b"\x34\x0d",
+    2UL,
+  )
   assert_eq(data.as_nsdata().to_bytes(), b"\x03\x34\x0d\x10")
-  data.replace_bytes_in_range_with_bytes_length(@Foundation.NSRange::new(2UL, 2UL), b"\x06", 1UL)
+  data.replace_bytes_in_range_with_bytes_length(
+    @Foundation.NSRange::new(2UL, 2UL),
+    b"\x06",
+    1UL,
+  )
   assert_eq(data.as_nsdata().to_bytes(), b"\x03\x34\x06")
   data.set_data(@Foundation.NSData::from_bytes(b"\x08\x11"))
   assert_eq(data.as_nsdata().to_bytes(), b"\x08\x11")

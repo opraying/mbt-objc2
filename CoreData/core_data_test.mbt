@@ -35,19 +35,24 @@ test "in-memory CoreData stack: model, store, insert, save, and fetch round-trip
   )
 
   let name_attr = @CoreData.NSAttributeDescription::new_attribute(
-      "name",
-      @CoreData.NSStringAttributeType,
-      optional=false,
-    )
+    "name",
+    @CoreData.NSStringAttributeType,
+    optional=false,
+  )
   let age_attr = @CoreData.NSAttributeDescription::new_attribute(
-      "age",
-      @CoreData.NSInteger64AttributeType,
-      optional=false,
-    )
+    "age",
+    @CoreData.NSInteger64AttributeType,
+    optional=false,
+  )
   assert_eq(name_attr.attribute_type(), @CoreData.NSStringAttributeType)
   assert_eq(age_attr.attribute_type(), @CoreData.NSInteger64AttributeType)
 
-  person_entity.set_properties(@Foundation.NSArrayOf::from_array([name_attr.as_nspropertydescription(), age_attr.as_nspropertydescription()]))
+  person_entity.set_properties(
+    @Foundation.NSArrayOf::from_array([
+      name_attr.as_nspropertydescription(),
+      age_attr.as_nspropertydescription(),
+    ]),
+  )
 
   let model = @CoreData.NSManagedObjectModel::new()
   model.set_entities(@Foundation.NSArrayOf::from_array([person_entity]))
@@ -69,15 +74,15 @@ test "in-memory CoreData stack: model, store, insert, save, and fetch round-trip
 
   // 3. Create NSManagedObjectContext, insert two Person records, and save
   let ctx = @CoreData.NSManagedObjectContext::new_with_concurrency_type(
-      @CoreData.NSMainQueueConcurrencyType,
-    )
+    @CoreData.NSMainQueueConcurrencyType,
+  )
   ctx.set_persistent_store_coordinator(Some(psc))
   assert_eq(ctx.concurrency_type(), @CoreData.NSMainQueueConcurrencyType)
 
   let alice = @CoreData.NSEntityDescription::insert_new_object_for_entity_for_name(
-      @Foundation.NSString::of("Person"),
-      in_managed_object_context=ctx,
-    )
+    @Foundation.NSString::of("Person"),
+    in_managed_object_context=ctx,
+  )
   alice.set_value(
     Some(@Foundation.NSString::of("Alice").as_nsobject()),
     for_key=@Foundation.NSString::of("name"),
@@ -96,13 +101,13 @@ test "in-memory CoreData stack: model, store, insert, save, and fetch round-trip
   // 4. Reset context and also query from a fresh context sharing the coordinator
   ctx.reset()
   let reader_ctx = @CoreData.NSManagedObjectContext::new_with_concurrency_type(
-      @CoreData.NSMainQueueConcurrencyType,
-    )
+    @CoreData.NSMainQueueConcurrencyType,
+  )
   reader_ctx.set_persistent_store_coordinator(Some(psc))
 
   let req = @CoreData.NSFetchRequest::fetch_request_with_entity_name(
-      @Foundation.NSString::of("Person"),
-    )
+    @Foundation.NSString::of("Person"),
+  )
   let results = reader_ctx.execute_fetch_request(req)
   assert_eq(results.count(), 2UL)
 

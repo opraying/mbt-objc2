@@ -64,7 +64,9 @@ test "rewrite_error_methods: null_result, _error suffix, callers follow" {
   assert_true(out.contains("then `Doc::init_with_url`"))
   assert_true(!out.contains("init_with_url_error"))
   // A hand-written method of the same name blocks the rename.
-  let kept = rewrite_error_methods(src, "pub fn Doc::names(self : Doc) -> Int {\n}\n")
+  let kept = rewrite_error_methods(
+    src, "pub fn Doc::names(self : Doc) -> Int {\n}\n",
+  )
   assert_true(kept.contains("pub fn Doc::names_and_return_error(self : Doc)"))
 }
 
@@ -96,8 +98,16 @@ test "rewrite_trailing_optionals: nullable and option-set tails, callers labelle
     ),
   )
   // Setters, lone option sets and free (C) functions stay positional.
-  assert_true(out.contains("pub fn Win::set_delegate(self : Win, delegate : WinDelegate?)"))
-  assert_true(out.contains("pub fn Attrs::is_valid(self : Attrs, attribute : @Objc2Runtime.Bitflags[Attr])"))
+  assert_true(
+    out.contains(
+      "pub fn Win::set_delegate(self : Win, delegate : WinDelegate?)",
+    ),
+  )
+  assert_true(
+    out.contains(
+      "pub fn Attrs::is_valid(self : Attrs, attribute : @Objc2Runtime.Bitflags[Attr])",
+    ),
+  )
   assert_true(out.contains("pub fn cg_draw(c : CGContext?, img : CGImage?)"))
   assert_true(
     out.contains(
@@ -105,14 +115,23 @@ test "rewrite_trailing_optionals: nullable and option-set tails, callers labelle
     ),
   )
   // A closure returning an Option is not a nullable closure.
-  assert_true(out.contains("pub fn Box::run(self : Box, a : Int, handler : ((Int) -> Unit)?, done : (Int) -> Bool?)"))
   assert_true(
-    out.contains("pub fn Box::open(self : Box, url : NSURL, cfg? : Cfg, handler? : (Int) -> Unit) -> Unit {"),
+    out.contains(
+      "pub fn Box::run(self : Box, a : Int, handler : ((Int) -> Unit)?, done : (Int) -> Bool?)",
+    ),
   )
   assert_true(
-    out.contains("  Box::open(self, url, cfg?=None, handler?=Some(fn(i) { ignore(i) }))"),
+    out.contains(
+      "pub fn Box::open(self : Box, url : NSURL, cfg? : Cfg, handler? : (Int) -> Unit) -> Unit {",
+    ),
+  )
+  assert_true(
+    out.contains(
+      "  Box::open(self, url, cfg?=None, handler?=Some(fn(i) { ignore(i) }))",
+    ),
   )
 }
+
 ///|
 test "rewrite_completion_names: closure forms drop the completion suffix" {
   let src =
@@ -129,10 +148,18 @@ test "rewrite_completion_names: closure forms drop the completion suffix" {
     #|}
   let out = rewrite_completion_names(src, "")
   assert_true(
-    out.contains("pub fn Ws::open_url_configuration(self : Ws, url : NSURL, handler : (App?"),
+    out.contains(
+      "pub fn Ws::open_url_configuration(self : Ws, url : NSURL, handler : (App?",
+    ),
   )
-  assert_true(out.contains("  Ws::open_url_configuration_raw(self, url, blk(handler).unwrap())"))
+  assert_true(
+    out.contains(
+      "  Ws::open_url_configuration_raw(self, url, blk(handler).unwrap())",
+    ),
+  )
   assert_true(out.contains("pub fn Ws::open_url_configuration_raw(self : Ws"))
   // Taken by the closure-less overload.
-  assert_true(out.contains("pub fn Player::seek_to_time_completion_handler(self : Player"))
+  assert_true(
+    out.contains("pub fn Player::seek_to_time_completion_handler(self : Player"),
+  )
 }

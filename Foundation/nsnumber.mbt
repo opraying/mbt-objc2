@@ -79,31 +79,31 @@ pub fn NSNumber::as_f32(self : NSNumber) -> Double {
 
 ///|
 /// `numberWithChar:` (objc2 `new_i8`). `val` is truncated to `-128..=127`.
-pub fn NSNumber::new_i8(val : Int) -> NSNumber {
+pub fn NSNumber::new_i8(val : Int32) -> NSNumber {
   NSNumber::number_with_char(val)
 }
 
 ///|
 /// `numberWithUnsignedChar:` (objc2 `new_u8`). `val` is truncated to `0..=255`.
-pub fn NSNumber::new_u8(val : Int) -> NSNumber {
+pub fn NSNumber::new_u8(val : Int32) -> NSNumber {
   NSNumber::number_with_unsigned_char(val)
 }
 
 ///|
 /// `charValue` (objc2 `as_i8`), sign-extended.
-pub fn NSNumber::as_i8(self : NSNumber) -> Int {
+pub fn NSNumber::as_i8(self : NSNumber) -> Int32 {
   self.char_value()
 }
 
 ///|
 /// `unsignedCharValue` (objc2 `as_u8`), zero-extended.
-pub fn NSNumber::as_u8(self : NSNumber) -> Int {
+pub fn NSNumber::as_u8(self : NSNumber) -> Int32 {
   self.unsigned_char_value()
 }
 
 ///|
 /// Boxed `short` (`numberWithShort:`; `val` is truncated to 16 bits).
-pub fn NSNumber::new_i16(val : Int) -> NSNumber {
+pub fn NSNumber::new_i16(val : Int32) -> NSNumber {
   NSNumber::number_with_short(val)
 }
 
@@ -115,7 +115,7 @@ pub fn NSNumber::new_u16(val : UInt16) -> NSNumber {
 
 ///|
 /// Boxed `unsigned int` (`numberWithUnsignedInt:`).
-pub fn NSNumber::new_u32(val : UInt) -> NSNumber {
+pub fn NSNumber::new_u32(val : UInt32) -> NSNumber {
   NSNumber::number_with_unsigned_int(val)
 }
 
@@ -139,7 +139,7 @@ pub fn NSNumber::new_cgfloat(val : Double) -> NSNumber {
 
 ///|
 /// `shortValue`.
-pub fn NSNumber::as_i16(self : NSNumber) -> Int {
+pub fn NSNumber::as_i16(self : NSNumber) -> Int32 {
   self.short_value()
 }
 
@@ -151,7 +151,7 @@ pub fn NSNumber::as_u16(self : NSNumber) -> UInt16 {
 
 ///|
 /// `unsignedIntValue`.
-pub fn NSNumber::as_u32(self : NSNumber) -> UInt {
+pub fn NSNumber::as_u32(self : NSNumber) -> UInt32 {
   self.unsigned_int_value()
 }
 

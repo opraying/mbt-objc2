@@ -11,7 +11,7 @@ test "WKNavigationDelegate hooks drive a real navigation" {
       _me,
       _web_view,
       _action,
-      decide
+      decide,
     ) {
       events.push("policy")
       decide(@WebKit.WKNavigationActionPolicy::allow())
@@ -19,7 +19,7 @@ test "WKNavigationDelegate hooks drive a real navigation" {
     |> @WebKit.WKNavigationDelegate::on_did_finish_navigation(fn(
       _me,
       web_view,
-      _navigation
+      _navigation,
     ) {
       events.push("finish:\{web_view.is_loading()}")
     })

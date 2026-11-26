@@ -45,7 +45,8 @@ test "MACaptionAppearance read-only queries and behavior out-param" {
   let b = behavior.val
   assert_true(
     b == @MediaAccessibility.MACaptionAppearanceBehavior::use_value() ||
-    b == @MediaAccessibility.MACaptionAppearanceBehavior::use_content_if_available(),
+    b ==
+    @MediaAccessibility.MACaptionAppearanceBehavior::use_content_if_available(),
   )
   let bg = @MediaAccessibility.ma_caption_appearance_get_background_opacity(
     user,
@@ -79,8 +80,8 @@ test "MACaptionAppearance read-only queries and behavior out-param" {
 test "MACaptionAppearance languages and profiles" {
   let langs = need(
     @MediaAccessibility.ma_caption_appearance_copy_selected_languages(
-        @MediaAccessibility.kMACaptionAppearanceDomainUser,
-      ),
+      @MediaAccessibility.kMACaptionAppearanceDomainUser,
+    ),
     "MACaptionAppearanceCopySelectedLanguages",
   )
   assert_true(@CoreFoundation.cf_array_count(langs.raw()) >= 0L)
@@ -95,7 +96,10 @@ test "MACaptionAppearance languages and profiles" {
     "MACaptionAppearanceCopyActiveProfileID",
   )
   assert_true(@CoreFoundation.cfstring_length(active.raw()) > 0L)
-  let first = need(@CoreFoundation.cf_array_get_value(ids.raw(), 0L), "profile 0")
+  let first = need(
+    @CoreFoundation.cf_array_get_value(ids.raw(), 0L),
+    "profile 0",
+  )
   let name = need(
     @MediaAccessibility.ma_caption_appearance_copy_profile_name(
       @CoreFoundation.CFString::from_cftype(first),
@@ -109,15 +113,26 @@ test "MACaptionAppearance languages and profiles" {
 test "MAImageCaptioning set / copy caption on a PNG file" {
   let path = "/tmp/objc2-media-accessibility-caption.png"
   let png = @Foundation.NSData::from_bytes(
-      b"\x89\x50\x4e\x47\x0d\x0a\x1a\x0a\x00\x00\x00\x0d\x49\x48\x44\x52\x00\x00\x00\x01\x00\x00\x00\x01\x08\x02\x00\x00\x00\x90\x77\x53\xde\x00\x00\x00\x0c\x49\x44\x41\x54\x78\x9c\x63\xf8\xcf\xc0\x00\x00\x03\x01\x01\x00\xc9\xfe\x92\xef\x00\x00\x00\x00\x49\x45\x4e\x44\xae\x42\x60\x82",
-    )
+    b"\x89\x50\x4e\x47\x0d\x0a\x1a\x0a\x00\x00\x00\x0d\x49\x48\x44\x52\x00\x00\x00\x01\x00\x00\x00\x01\x08\x02\x00\x00\x00\x90\x77\x53\xde\x00\x00\x00\x0c\x49\x44\x41\x54\x78\x9c\x63\xf8\xcf\xc0\x00\x00\x03\x01\x01\x00\xc9\xfe\x92\xef\x00\x00\x00\x00\x49\x45\x4e\x44\xae\x42\x60\x82",
+  )
   assert_true(png.write_to_file_atomically(path, true))
   let url = need(
-    @CoreFoundation.cf_url_from_file_path(@Foundation.NSString::of(path).to_bytes(), is_directory=false),
+    @CoreFoundation.cf_url_from_file_path(
+      @Foundation.NSString::of(path).to_bytes(),
+      is_directory=false,
+    ),
     "CFURL",
   )
-  let caption = need(@CoreFoundation.cf_string_from_utf8(b"A single red pixel"), "caption")
-  assert_true(@MediaAccessibility.ma_image_captioning_set_caption(url.raw(), Some(caption.raw())))
+  let caption = need(
+    @CoreFoundation.cf_string_from_utf8(b"A single red pixel"),
+    "caption",
+  )
+  assert_true(
+    @MediaAccessibility.ma_image_captioning_set_caption(
+      url.raw(),
+      Some(caption.raw()),
+    ),
+  )
   let got = need(
     @MediaAccessibility.ma_image_captioning_copy_caption(url.raw()),
     "MAImageCaptioningCopyCaption",

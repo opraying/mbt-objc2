@@ -41,7 +41,8 @@ fn sample_contact() -> @Contacts.CNContact {
 /// `NSAppleScript` is a macOS-only Foundation class. Several ContactsUI
 /// classes resolve on both platforms but are only live on one of them.
 fn on_macos() -> Bool {
-  @Objc2Runtime.adopt_class(@Objc2Runtime.class_get(b"NSAppleScript")) is Some(_)
+  @Objc2Runtime.adopt_class(@Objc2Runtime.class_get(b"NSAppleScript"))
+  is Some(_)
 }
 
 ///|
@@ -60,8 +61,12 @@ test "CNContactPicker displayed keys and delegate (macOS)" {
   assert_eq(key_at(back.as_nsarray(), 1L), "familyName")
   assert_true(picker.delegate() is None)
   let delegate = @Foundation.NSObject::new()
-  picker.set_delegate(Some(@ContactsUI.CNContactPickerDelegate::from_object(delegate.as_object())))
-  assert_true(need(picker.delegate(), "delegate back").as_object() == delegate.as_object())
+  picker.set_delegate(
+    Some(@ContactsUI.CNContactPickerDelegate::from_object(delegate.as_object())),
+  )
+  assert_true(
+    need(picker.delegate(), "delegate back").as_object() == delegate.as_object(),
+  )
   picker.set_delegate(None)
   assert_true(picker.delegate() is None)
 }
@@ -91,17 +96,16 @@ test "CNContactViewController iOS flags and message" {
   vc.set_allows_actions(true)
   assert_true(vc.allows_actions())
   vc.set_alternate_name(Some(@Foundation.NSString::of("The Enchantress")))
-  assert_eq(
-    need(vc.alternate_name(), "alternateName"),
-    "The Enchantress",
+  assert_eq(need(vc.alternate_name(), "alternateName"), "The Enchantress")
+  vc.set_message(
+    Some(@Foundation.NSString::of("Met at the Analytical Society")),
   )
-  vc.set_message(Some(@Foundation.NSString::of("Met at the Analytical Society")))
-  assert_eq(
-    need(vc.message(), "message"),
-    "Met at the Analytical Society",
-  )
+  assert_eq(need(vc.message(), "message"), "Met at the Analytical Society")
   vc.set_displayed_property_keys(Some(keys().as_nsarray()))
-  assert_eq(need(vc.displayed_property_keys(), "displayedPropertyKeys").len(), 2L)
+  assert_eq(
+    need(vc.displayed_property_keys(), "displayedPropertyKeys").len(),
+    2L,
+  )
 }
 
 ///|

@@ -31,16 +31,14 @@ test "VSAccountMetadataRequest channel identifier" {
   let got = need(req.channel_identifier(), "channelIdentifier")
   assert_eq(got, "objc2.channel")
 }
+
 ///|
 test "VSAccountMetadataRequest knobs" {
   let req = @VideoSubscriberAccount.VSAccountMetadataRequest::new()
   req.set_supported_account_provider_identifiers(
     @Foundation.NSArrayOf::from_array([ns(b"prov.a"), ns(b"prov.b")]),
   )
-  assert_eq(
-    req.supported_account_provider_identifiers().count(),
-    2UL,
-  )
+  assert_eq(req.supported_account_provider_identifiers().count(), 2UL)
   req.set_verification_token(Some(ns(b"tok")))
   assert_eq(need(req.verification_token(), "token"), "tok")
   req.set_include_account_provider_identifier(true)
@@ -69,13 +67,15 @@ test "VSAccountMetadataRequest knobs" {
 ///|
 test "VSAccountApplicationProvider" {
   let p = @VideoSubscriberAccount.VSAccountApplicationProvider::alloc().init_with_localized_display_name(
-      ns(b"Example TV"),
-      identifier=ns(b"com.example.tv"),
-    )
+    ns(b"Example TV"),
+    identifier=ns(b"com.example.tv"),
+  )
   assert_eq(p.localized_display_name(), "Example TV")
   assert_eq(p.identifier(), "com.example.tv")
   let req = @VideoSubscriberAccount.VSAccountMetadataRequest::new()
-  req.set_application_account_providers(Some(@Foundation.NSArrayOf::from_array([p])))
+  req.set_application_account_providers(
+    Some(@Foundation.NSArrayOf::from_array([p])),
+  )
   assert_eq(need(req.application_account_providers(), "providers").count(), 1UL)
 }
 
@@ -88,7 +88,9 @@ test "VSSubscription fields" {
   assert_eq(need(sub.tier_identifiers(), "tiers").count(), 1UL)
   sub.set_billing_identifier(Some(ns(b"bill-1")))
   assert_eq(need(sub.billing_identifier(), "billing"), "bill-1")
-  let when = @Foundation.NSDate::date_with_time_interval_since_reference_date(1.0e9)
+  let when = @Foundation.NSDate::date_with_time_interval_since_reference_date(
+    1.0e9,
+  )
   sub.set_expiration_date(when)
   assert_eq(
     need(sub.expiration_date(), "expirationDate").time_interval_since_reference_date(),
@@ -102,9 +104,9 @@ test "VSUserAccount and VSAppleSubscription" {
     return
   }
   let apple = @VideoSubscriberAccount.VSAppleSubscription::alloc().init_with_customer_id(
-      ns(b"cust-1"),
-      product_codes=@Foundation.NSArrayOf::from_array([ns(b"p1"), ns(b"p2")]),
-    )
+    ns(b"cust-1"),
+    product_codes=@Foundation.NSArrayOf::from_array([ns(b"p1"), ns(b"p2")]),
+  )
   assert_eq(apple.customer_id(), "cust-1")
   assert_eq(apple.product_codes().count(), 2UL)
   // -[VSUserAccount initWithAccountType:updateURL:] throws

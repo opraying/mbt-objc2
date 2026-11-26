@@ -19,7 +19,7 @@
 // port-status: accepted
 
 ///|
-let main_port : UInt = 0
+let main_port : UInt32 = 0
 
 ///|
 fn cstr(s : String) -> Bytes {
@@ -107,7 +107,10 @@ test "IORegistryEntryFromPath / GetPath round-trip" {
   assert_eq(until_nul(out), path)
   @IOKit.io_object_release(obj)
   // entry_path_too_long
-  let bad = @IOKit.io_registry_entry_from_path(main_port, cstr(String::make(1000, 'x')))
+  let bad = @IOKit.io_registry_entry_from_path(
+    main_port,
+    cstr(String::make(1000, 'x')),
+  )
   assert_eq(bad, 0)
 }
 
@@ -115,7 +118,9 @@ test "IORegistryEntryFromPath / GetPath round-trip" {
 test "IOServiceMatching builds a matching dictionary" {
   // IOServiceMatching follows the Create rule: the dictionary is +1.
   match
-    @Objc2Runtime.CFRetained::adopt(@IOKit.io_service_matching("IOEthernetInterface")) {
+    @Objc2Runtime.CFRetained::adopt(
+      @IOKit.io_service_matching("IOEthernetInterface"),
+    ) {
     None => assert_false(is_macos())
     Some(dict) =>
       assert_eq(
@@ -142,19 +147,20 @@ test "OC-09: IOKit safe helpers and K_IO_RETURN_* constants" {
     })
     if svc != 0U {
       match @IOKit.io_registry_entry_cf_property(svc, "IOClass") {
-        Some(cf) => {
+        Some(cf) =>
           assert_true(
-            cf.with_raw(fn(raw) {
-              @Objc2Runtime.cfstring_to_string(raw)
-            }).length() >
+            cf
+            .with_raw(fn(raw) { @Objc2Runtime.cfstring_to_string(raw) })
+            .length() >
             0,
           )
-        }
         None => ()
       }
       assert_eq(@IOKit.io_object_release_code(svc), @IOKit.K_IO_RETURN_SUCCESS)
     }
   } else {
-    assert_true(@IOKit.io_service_matching_dict("IOPlatformExpertDevice") is None)
+    assert_true(
+      @IOKit.io_service_matching_dict("IOPlatformExpertDevice") is None,
+    )
   }
 }

@@ -22,7 +22,8 @@ test "array: array_with_invalid_pointers" {
       1L,
       @Objc2Runtime.Ptr::null(),
     ),
-    "array")
+    "array",
+  )
   assert_eq(@CoreFoundation.cf_array_get_count(array.raw()), 1L)
   let value = @CoreFoundation.cf_array_get_value_at_index(array.raw(), 0L)
   assert_true(@Objc2Runtime.cftype_is_null(value))
@@ -47,7 +48,9 @@ test "array: correct_retain_count" {
   let arr = array.raw()
   let arr_base = @CoreFoundation.cf_get_retain_count(arr)
   let count = fn(i : Int64) {
-    @CoreFoundation.cf_get_retain_count(need(@CoreFoundation.cf_array_get_value(arr, i), "elem"))
+    @CoreFoundation.cf_get_retain_count(
+      need(@CoreFoundation.cf_array_get_value(arr, i), "elem"),
+    )
   }
   // Creating array retains elements.
   assert_eq(count(0L), base0 + 1L)
@@ -139,7 +142,9 @@ test "array: mutate" {
   for i in 0L..<3L {
     got.push(
       port_to_string(
-        @CoreFoundation.CFString::from_cftype(need(@CoreFoundation.cf_array_get_value(array.raw(), i), "v")),
+        @CoreFoundation.CFString::from_cftype(
+          need(@CoreFoundation.cf_array_get_value(array.raw(), i), "v"),
+        ),
       ),
     )
   }
@@ -152,7 +157,10 @@ test "array: cf_array_from_values loop with_raw no autorelease buildup" {
   let s1 = port_str("k1")
   let s2 = port_str("k2")
   for _ in 0..<200 {
-    let arr = need(@CoreFoundation.cf_array_from_values([s1.raw(), s2.raw()]), "arr")
+    let arr = need(
+      @CoreFoundation.cf_array_from_values([s1.raw(), s2.raw()]),
+      "arr",
+    )
     assert_eq(@CoreFoundation.cf_array_count(arr.raw()), 2L)
     arr.release()
   }

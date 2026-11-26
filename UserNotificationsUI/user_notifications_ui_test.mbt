@@ -20,11 +20,26 @@ fn[T] need(value : T?, what : String) -> T {
 
 ///|
 test "UNNotificationContentExtension enum values match the SDK header" {
-  assert_eq(@UserNotificationsUI.UNNotificationContentExtensionMediaPlayPauseButtonTypeNone, 0UL)
-  assert_eq(@UserNotificationsUI.UNNotificationContentExtensionMediaPlayPauseButtonTypeDefault, 1UL)
-  assert_eq(@UserNotificationsUI.UNNotificationContentExtensionMediaPlayPauseButtonTypeOverlay, 2UL)
-  assert_eq(@UserNotificationsUI.UNNotificationContentExtensionResponseOptionDoNotDismiss, 0UL)
-  assert_eq(@UserNotificationsUI.UNNotificationContentExtensionResponseOptionDismiss, 1UL)
+  assert_eq(
+    @UserNotificationsUI.UNNotificationContentExtensionMediaPlayPauseButtonTypeNone,
+    0UL,
+  )
+  assert_eq(
+    @UserNotificationsUI.UNNotificationContentExtensionMediaPlayPauseButtonTypeDefault,
+    1UL,
+  )
+  assert_eq(
+    @UserNotificationsUI.UNNotificationContentExtensionMediaPlayPauseButtonTypeOverlay,
+    2UL,
+  )
+  assert_eq(
+    @UserNotificationsUI.UNNotificationContentExtensionResponseOptionDoNotDismiss,
+    0UL,
+  )
+  assert_eq(
+    @UserNotificationsUI.UNNotificationContentExtensionResponseOptionDismiss,
+    1UL,
+  )
   assert_eq(
     @UserNotificationsUI.UNNotificationContentExtensionResponseOptionDismissAndForwardAction,
     2UL,
@@ -46,23 +61,26 @@ test "UNNotificationContentExtension wrapper drives a runtime implementation" {
   let plays = Ref(0)
   let pauses = Ref(0)
   let overlay = @UserNotificationsUI.UNNotificationContentExtensionMediaPlayPauseButtonTypeOverlay.reinterpret_as_int64()
-  let methods = match @Objc2Runtime.Methods::new().add_protocol_i64(
-    proto,
-    "mediaPlayPauseButtonType",
-    fn(_me) { overlay },
-  ) {
+  let methods = match
+    @Objc2Runtime.Methods::new().add_protocol_i64(
+      proto,
+      "mediaPlayPauseButtonType",
+      fn(_me) { overlay },
+    ) {
     Ok(m) => m
     Err(why) => abort(why)
   }
-  let methods = match methods.add_protocol_void(proto, "mediaPlay", fn(_me) {
-    plays.val = plays.val + 1
-  }) {
+  let methods = match
+    methods.add_protocol_void(proto, "mediaPlay", fn(_me) {
+      plays.val = plays.val + 1
+    }) {
     Ok(m) => m
     Err(why) => abort(why)
   }
-  let methods = match methods.add_protocol_void(proto, "mediaPause", fn(_me) {
-    pauses.val = pauses.val + 1
-  }) {
+  let methods = match
+    methods.add_protocol_void(proto, "mediaPause", fn(_me) {
+      pauses.val = pauses.val + 1
+    }) {
     Ok(m) => m
     Err(why) => abort(why)
   }
@@ -70,7 +88,9 @@ test "UNNotificationContentExtension wrapper drives a runtime implementation" {
   @Objc2Runtime.register_class_pair(cls)
   assert_true(@Objc2Runtime.class_conforms_to_protocol(cls, proto))
   let inst = need(@Objc2Runtime.class_new(cls, methods.host()), "instance")
-  let ext = @UserNotificationsUI.UNNotificationContentExtension::from_object(inst)
+  let ext = @UserNotificationsUI.UNNotificationContentExtension::from_object(
+    inst,
+  )
   assert_eq(
     ext.media_play_pause_button_type(),
     @UserNotificationsUI.UNNotificationContentExtensionMediaPlayPauseButtonTypeOverlay,

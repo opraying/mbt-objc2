@@ -111,7 +111,7 @@ fn[C : @Objc2Runtime.IsCFType] cf_is_null(cf : C) -> Bool {
 /// macros, which the bindings do not emit (FINDINGS).
 fn power_info() -> String {
   // Copy rule: `CFRetained[CFType]?`, released when dropped.
-  let blob = match (try @IOKit.iops_copy_power_sources_info() catch { _ => None }) {
+  let blob = match (@IOKit.iops_copy_power_sources_info() catch { _ => None }) {
     Some(b) => b.raw()
     None => return "unavailable"
   }
@@ -122,7 +122,8 @@ fn power_info() -> String {
     @CoreFoundation.cfstring_to_string(providing)
   }
   let parts = []
-  if (try @IOKit.iops_copy_power_sources_list(blob) catch { _ => None }) is Some(owned_list) {
+  if (@IOKit.iops_copy_power_sources_list(blob) catch { _ => None })
+    is Some(owned_list) {
     let list = owned_list.raw()
     let n = @CoreFoundation.cf_array_get_count(list)
     for i = 0L; i < n; i = i + 1L {
@@ -161,11 +162,7 @@ fn power_info() -> String {
     "\{source} (no battery)"
   } else {
     let est = @IOKit.iops_get_time_remaining_estimate()
-    let remain = if est > 0.0 {
-      ", \{format_uptime(est)} left"
-    } else {
-      ""
-    }
+    let remain = if est > 0.0 { ", \{format_uptime(est)} left" } else { "" }
     "\{source}: \{parts.join(", ")}\{remain}"
   }
 }
@@ -181,23 +178,27 @@ fn collect_info() -> Array[InfoRow] {
   let info = process_info()
   let version = info.operating_system_version()
   [
-    { label: "Host", value: info.host_name() },
+    { label: "Host", value: info.host_name(), },
     {
       label: "macOS",
       value: "\{version} (\{info.operating_system_version_string()})",
     },
-    { label: "Uptime", value: format_uptime(info.system_uptime()) },
-    { label: "Memory", value: format_bytes(info.physical_memory()) },
+    { label: "Uptime", value: format_uptime(info.system_uptime()), },
+    { label: "Memory", value: format_bytes(info.physical_memory()), },
     {
       label: "CPU",
       value: "\{info.active_processor_count()}/\{info.processor_count()} cores active",
     },
-    { label: "Thermal", value: thermal_text(info.thermal_state()) },
+    { label: "Thermal", value: thermal_text(info.thermal_state()), },
     {
       label: "Low power",
-      value: if info.is_low_power_mode_enabled() { "on" } else { "off" },
+      value: if info.is_low_power_mode_enabled() {
+        "on"
+      } else {
+        "off"
+      },
     },
-    { label: "Power", value: power_info() },
+    { label: "Power", value: power_info(), },
   ]
 }
 
@@ -220,7 +221,7 @@ struct App {
   known : Map[String, Bool]
   detected : Array[String]
   tick_timer : Ref[@Foundation.NSTimer?]
-  ticks : Ref[Int]
+  ticks : Ref[Int32]
   last_copy : Ref[String]
   pasteboard : Ref[@AppKit.NSPasteboard?]
   notifications : Array[String]
@@ -298,7 +299,10 @@ fn copy_info(app : App) -> Unit {
       pb
     }
   }
-  let kind = expect(@AppKit.ns_pasteboard_type_string(), "NSPasteboardTypeString")
+  let kind = expect(
+    @AppKit.ns_pasteboard_type_string(),
+    "NSPasteboardTypeString",
+  )
   ignore(pb.clear_contents())
   let ok = pb.set_string(text, for_type=kind)
   let back = ns_opt(pb.string_for_type(kind), "")
@@ -332,7 +336,9 @@ fn make_request(
   let content = @UserNotifications.UNMutableNotificationContent::new()
   content.set_title(title)
   content.set_body(body)
-  content.set_sound(Some(@UserNotifications.UNNotificationSound::default_sound()))
+  content.set_sound(
+    Some(@UserNotifications.UNNotificationSound::default_sound()),
+  )
   Some(
     @UserNotifications.UNNotificationRequest::request_with_identifier(
       ns("objc2.menubar.\{process_info().system_uptime()}"),
@@ -352,29 +358,23 @@ fn post_notification(app : App, title : String, body : String) -> Unit {
         @UserNotifications.UNAuthorizationOptions::sound()
       // Typed completion closures: (Bool, CocoaError?) and (CocoaError?).
       // Completion handlers land on the main queue.
-      center.request_authorization_with_options(
-        opts,
-        fn(granted, err) {
-          if !granted || err is Some(_) {
-            log(app, "notify: permission denied; \{title}: \{body}")
-            return
-          }
-          match make_request(title, body) {
-            None => log(app, "notify: could not build request")
-            Some(req) =>
-              center.add_notification_request(
-                req,
-                fn(err) {
-                  let status = match err {
-                    Some(e) => "failed (\{e})"
-                    None => "posted"
-                  }
-                  log(app, "notify: \{status}: \{title}")
-                },
-              )
-          }
-        },
-      )
+      center.request_authorization_with_options(opts, fn(granted, err) {
+        if !granted || err is Some(_) {
+          log(app, "notify: permission denied; \{title}: \{body}")
+          return
+        }
+        match make_request(title, body) {
+          None => log(app, "notify: could not build request")
+          Some(req) =>
+            center.add_notification_request(req, fn(err) {
+              let status = match err {
+                Some(e) => "failed (\{e})"
+                None => "posted"
+              }
+              log(app, "notify: \{status}: \{title}")
+            })
+        }
+      })
     }
   }
 }
@@ -383,7 +383,8 @@ fn post_notification(app : App, title : String, body : String) -> Unit {
 /// Smoke path: the generated async companions.
 async fn smoke_notification(app : App) -> Unit {
   match notification_center() {
-    None => log(app, "notify: skipped (unbundled executable, no bundle identifier)")
+    None =>
+      log(app, "notify: skipped (unbundled executable, no bundle identifier)")
     Some(center) => {
       let opts = @UserNotifications.UNAuthorizationOptions::alert() |
         @UserNotifications.UNAuthorizationOptions::sound()
@@ -439,7 +440,7 @@ async fn smoke_notification(app : App) -> Unit {
 ///|
 fn list_dir(path : String) -> Result[Array[String], String] {
   let fm = @Foundation.NSFileManager::default_manager()
-  let arr = try fm.contents_of_directory_at_path(path) catch {
+  let arr = fm.contents_of_directory_at_path(path) catch {
     e => return Err(e.message())
   }
   Ok(
@@ -487,7 +488,10 @@ fn start_watch(app : App) -> Unit {
       log(app, "watch: cannot list \{app.watch_dir.val}: \{why}")
       return
     }
-    Ok(names) => for name in names { app.known.set(name, true) }
+    Ok(names) =>
+      for name in names {
+        app.known.set(name, true)
+      }
   }
   // A vnode source on the directory fires (on the main queue) when an entry
   // is added, removed or renamed; the handler re-lists and diffs.
@@ -510,7 +514,10 @@ fn start_watch(app : App) -> Unit {
   app.watch_source.val = Some(source)
   app.watch_item.set_state(1L)
   app.watch_item.set_title("Watching \{app.watch_dir.val}")
-  log(app, "watch: started on \{app.watch_dir.val} (\{app.known.length()} existing entries)")
+  log(
+    app,
+    "watch: started on \{app.watch_dir.val} (\{app.known.length()} existing entries)",
+  )
 }
 
 ///|
@@ -560,28 +567,27 @@ fn open_activity_monitor(app : App) -> Unit {
       )
       let was_running = list.count() > 0UL
       // Typed completion: (NSRunningApplication?, CocoaError?), on main.
-      ws.open_application_at_url(
-        url,
-        configuration=config,
-        completion_handler=fn(running, err) {
-          let pid = match running {
-            Some(ra) => {
-              if app.smoke && !was_running {
-                // Smoke launched it in the background; close it again.
-                ignore(ra.terminate())
-              }
-              "pid \{ra.process_identifier()}"
+      ws.open_application_at_url(url, configuration=config, completion_handler=fn(
+        running,
+        err,
+      ) {
+        let pid = match running {
+          Some(ra) => {
+            if app.smoke && !was_running {
+              // Smoke launched it in the background; close it again.
+              ignore(ra.terminate())
             }
-            None => "no app"
+            "pid \{ra.process_identifier()}"
           }
-          let e = match err {
-            Some(e) => " (\{e})"
-            None => ""
-          }
-          app.opened.val = true
-          log(app, "activity monitor: opened \{pid}\{e}")
-        },
-      )
+          None => "no app"
+        }
+        let e = match err {
+          Some(e) => " (\{e})"
+          None => ""
+        }
+        app.opened.val = true
+        log(app, "activity monitor: opened \{pid}\{e}")
+      })
       log(app, "activity monitor: launching \{path}")
     }
     _ => log(app, "activity monitor: not found")
@@ -705,10 +711,14 @@ fn build(smoke : Bool) -> (App, @Foundation.NSObject) {
   menu.add_item(menu_item("Copy info", "copyInfo:", "c", target))
   watch_item.set_target(target)
   menu.add_item(watch_item)
-  menu.add_item(menu_item("Open Activity Monitor", "openActivityMonitor:", "a", target))
+  menu.add_item(
+    menu_item("Open Activity Monitor", "openActivityMonitor:", "a", target),
+  )
   menu.add_item(@AppKit.NSMenuItem::separator_item())
   menu.add_item(menu_item("Quit", "quit:", "q", target))
-  menu.set_delegate(Some(@AppKit.NSMenuDelegate::from_object(controller.as_object())))
+  menu.set_delegate(
+    Some(@AppKit.NSMenuDelegate::from_object(controller.as_object())),
+  )
   match status_item {
     Some(item) => {
       item.set_menu(Some(menu))
@@ -722,11 +732,11 @@ fn build(smoke : Bool) -> (App, @Foundation.NSObject) {
   }
   set_status_title(app, "objc2")
   app.tick_timer.val = Some(
-    @Foundation.NSTimer::scheduled_timer_with_time_interval_repeats(
-      1.0,
-      true,
-      block=fn(_timer) { on_tick(app) },
-    ),
+    @Foundation.NSTimer::scheduled_timer_with_time_interval_repeats(1.0, true, block=fn(
+      _timer,
+    ) {
+      on_tick(app)
+    }),
   )
   (app, controller)
 }
@@ -736,10 +746,7 @@ fn find_item(app : App, title : String) -> Int64 {
   let n = app.menu.number_of_items()
   for i = 0L; i < n; i = i + 1L {
     match app.menu.item_at_index(i) {
-      Some(item) =>
-        if item.title() == title {
-          return i
-        }
+      Some(item) => if item.title() == title { return i }
       None => ()
     }
   }
@@ -760,7 +767,7 @@ fn perform(app : App, title : String) -> Bool {
 // ---------------------------------------------------------------- smoke
 
 ///|
-fn check(failures : Ref[Int], what : String, ok : Bool) -> Unit {
+fn check(failures : Ref[Int32], what : String, ok : Bool) -> Unit {
   println("[\{if ok { "ok" } else { "FAIL" }}] \{what}")
   if !ok {
     failures.val = failures.val + 1
@@ -768,7 +775,7 @@ fn check(failures : Ref[Int], what : String, ok : Bool) -> Unit {
 }
 
 ///|
-async fn smoke_run(app : App, controller : @Foundation.NSObject) -> Int {
+async fn smoke_run(app : App, controller : @Foundation.NSObject) -> Int32 {
   let failures = Ref(0)
   println("== ui")
   // Soft: a session without WindowServer access gets no status item, but
@@ -793,7 +800,9 @@ async fn smoke_run(app : App, controller : @Foundation.NSObject) -> Int {
             Some(obj) => obj == controller
             None => false
           }
-          println("  \{t}  [action=\{action} target=\{wired} enabled=\{item.is_enabled()}]")
+          println(
+            "  \{t}  [action=\{action} target=\{wired} enabled=\{item.is_enabled()}]",
+          )
         }
       }
     }
@@ -804,7 +813,11 @@ async fn smoke_run(app : App, controller : @Foundation.NSObject) -> Int {
   println(info_text(collect_info()))
   println("== copy (private pasteboard)")
   check(failures, "perform Copy info", perform(app, "Copy info"))
-  check(failures, "pasteboard roundtrip", app.last_copy.val.has_prefix("Host: "))
+  check(
+    failures,
+    "pasteboard roundtrip",
+    app.last_copy.val.has_prefix("Host: "),
+  )
   match app.pasteboard.val {
     // FINDINGS: -releaseGlobally is skipped in AppKit/translation-config.toml.
     Some(pb) =>
@@ -829,10 +842,8 @@ async fn smoke_run(app : App, controller : @Foundation.NSObject) -> Int {
   )
   let fm = @Foundation.NSFileManager::default_manager()
   let made = try
-    fm.create_directory_at_path_with_intermediate_directories(
-      ns(dir),
-      true,
-    ) catch {
+    fm.create_directory_at_path_with_intermediate_directories(ns(dir), true)
+  catch {
     e => {
       println("mkdir failed: \{e.message()}")
       false
@@ -850,7 +861,8 @@ async fn smoke_run(app : App, controller : @Foundation.NSObject) -> Int {
       ns(file),
       true,
       @Foundation.NSUTF8StringEncoding,
-    ) catch {
+    )
+  catch {
     e => {
       println("write failed: \{e.message()}")
       false
@@ -868,14 +880,22 @@ async fn smoke_run(app : App, controller : @Foundation.NSObject) -> Int {
   let title = "Watching \{dir}"
   check(failures, "perform stop watch", perform(app, title))
   check(failures, "watch source cancelled", app.watch_source.val is None)
-  try fm.remove_item_at_path(dir) catch {
+  fm.remove_item_at_path(dir) catch {
     e => println("cleanup failed: \{e.message()}")
   }
   println("== notifications")
   smoke_notification(app)
   println("== workspace")
-  check(failures, "Activity Monitor resolvable", activity_monitor_url() is Some(_))
-  check(failures, "perform Open Activity Monitor", perform(app, "Open Activity Monitor"))
+  check(
+    failures,
+    "Activity Monitor resolvable",
+    activity_monitor_url() is Some(_),
+  )
+  check(
+    failures,
+    "perform Open Activity Monitor",
+    perform(app, "Open Activity Monitor"),
+  )
   if env_flag("OBJC2_MENUBAR_OPEN") {
     for i = 0; i < 30 && !app.opened.val; i = i + 1 {
       @Objc2Runtime.sleep_ms(100)
@@ -888,7 +908,7 @@ async fn smoke_run(app : App, controller : @Foundation.NSObject) -> Int {
 ///|
 /// Second phase: the real NSApplication event loop (what interactive mode
 /// runs), driven from the main dispatch queue.
-fn smoke_app_run(app : App, failures : Ref[Int]) -> Unit {
+fn smoke_app_run(app : App, failures : Ref[Int32]) -> Unit {
   println("== NSApplication.run")
   let nsapp = @AppKit.ns_app()
   let before = app.ticks.val
@@ -896,9 +916,7 @@ fn smoke_app_run(app : App, failures : Ref[Int]) -> Unit {
   @Dispatch.DispatchQueue::async_main(fn() {
     refreshed.val = perform(app, "Refresh")
   })
-  @Dispatch.DispatchQueue::after_ms_main(1500, fn() {
-    nsapp.stop_and_wake()
-  })
+  @Dispatch.DispatchQueue::after_ms_main(1500, fn() { nsapp.stop_and_wake() })
   nsapp.run()
   check(failures, "main-queue action inside -run", refreshed.val)
   check(
@@ -917,12 +935,14 @@ fn main {
   let smoke = smoke_requested()
   let (app, controller) = build(smoke)
   if !smoke {
-    println("objc2 menubar: look for 'objc2' in the menu bar (Quit from its menu)")
+    println(
+      "objc2 menubar: look for 'objc2' in the menu bar (Quit from its menu)",
+    )
     @AppKit.ns_app().run()
     return
   }
   println("objc2 menubar --smoke")
-  let result : Ref[Int?] = Ref(None)
+  let result : Ref[Int32?] = Ref(None)
   @Objc2Runtime.run_async_with_runloop(async fn() {
     result.val = @Objc2Runtime.with_timeout_ms(10000, async fn() {
       smoke_run(app, controller)

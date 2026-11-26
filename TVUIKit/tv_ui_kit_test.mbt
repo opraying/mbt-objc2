@@ -59,9 +59,14 @@ test "TVCaptionButtonView, TVPosterView, TVCardView properties" {
   guard tv_mtm() is Some(mtm) else { return }
   let cap = @TVUIKit.TVCaptionButtonView::new_on_main(mtm)
   cap.set_content_text(Some(ns("Play")))
-  cap.set_motion_direction(@TVUIKit.TVCaptionButtonViewMotionDirectionHorizontal)
+  cap.set_motion_direction(
+    @TVUIKit.TVCaptionButtonViewMotionDirectionHorizontal,
+  )
   assert_eq(need(cap.content_text(), "contentText"), "Play")
-  assert_eq(cap.motion_direction(), @TVUIKit.TVCaptionButtonViewMotionDirectionHorizontal)
+  assert_eq(
+    cap.motion_direction(),
+    @TVUIKit.TVCaptionButtonViewMotionDirectionHorizontal,
+  )
 
   let poster = @TVUIKit.TVPosterView::alloc_on_main(mtm).init_with_image(None)
   poster.set_title(Some(ns("Moon")))
@@ -121,7 +126,9 @@ test "TVCollectionViewFullScreenLayout and layout attributes" {
   )
 
   let path = @UIKit.ns_index_path_index_path_for_item_in_section(3L, 1L)
-  let attrs = @TVUIKit.TVCollectionViewFullScreenLayoutAttributes::layout_attributes_for_cell_with_index_path(path)
+  let attrs = @TVUIKit.TVCollectionViewFullScreenLayoutAttributes::layout_attributes_for_cell_with_index_path(
+    path,
+  )
   attrs.set_normalized_position(-0.5)
   attrs.set_mask_amount(0.25)
   attrs.set_corner_radius(8.0)
@@ -131,8 +138,5 @@ test "TVCollectionViewFullScreenLayout and layout attributes" {
   assert_eq(attrs.mask_amount(), 0.25)
   assert_eq(attrs.corner_radius(), 8.0)
   assert_eq(attrs.parallax_offset(), 16.0)
-  assert_eq(
-    attrs.content_bleed(),
-    @UIKit.UIEdgeInsets::new(1.0, 2.0, 3.0, 4.0),
-  )
+  assert_eq(attrs.content_bleed(), @UIKit.UIEdgeInsets::new(1.0, 2.0, 3.0, 4.0))
 }

@@ -22,11 +22,12 @@ test "SMAppService mainAppService status" {
   let status = svc.status()
   assert_true(status.0 >= 0L && status.0 <= 3L)
 }
+
 ///|
 test "SMAppService agent with missing plist" {
   let svc = @ServiceManagement.SMAppService::agent_service_with_plist_name(
-      @Foundation.NSString::of("objc2.port.missing.plist"),
-    )
+    @Foundation.NSString::of("objc2.port.missing.plist"),
+  )
   let status = svc.status()
   assert_true(
     status == @ServiceManagement.SMAppServiceStatusNotFound ||
@@ -46,11 +47,11 @@ test "SMAppService agent with missing plist" {
 ///|
 test "SMAppService login item and daemon factories" {
   let login = @ServiceManagement.SMAppService::login_item_service_with_identifier(
-      @Foundation.NSString::of("objc2.port.missing.helper"),
-    )
+    @Foundation.NSString::of("objc2.port.missing.helper"),
+  )
   let daemon = @ServiceManagement.SMAppService::daemon_service_with_plist_name(
-      @Foundation.NSString::of("objc2.port.missing.daemon.plist"),
-    )
+    @Foundation.NSString::of("objc2.port.missing.daemon.plist"),
+  )
   assert_true(login.status() != @ServiceManagement.SMAppServiceStatusEnabled)
   assert_true(daemon.status() != @ServiceManagement.SMAppServiceStatusEnabled)
   assert_true(login != daemon)
@@ -63,12 +64,9 @@ test "SMCopyAllJobDictionaries user domain" {
     "kSMDomainUserLaunchd",
   )
   assert_eq(@CoreFoundation.cfstring_to_string(domain), "kSMDomainUserLaunchd")
-  match
-    @ServiceManagement.sm_copy_all_job_dictionaries(domain) {
+  match @ServiceManagement.sm_copy_all_job_dictionaries(domain) {
     None => ()
-    Some(jobs) => {
-      assert_true(@CoreFoundation.cf_array_count(jobs.raw()) >= 0L)
-    }
+    Some(jobs) => assert_true(@CoreFoundation.cf_array_count(jobs.raw()) >= 0L)
   }
 }
 

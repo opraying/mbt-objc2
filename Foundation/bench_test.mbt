@@ -13,7 +13,12 @@ extern "C" fn bench_clock_ns(clock : Int32) -> UInt64 = "clock_gettime_nsec_np"
 extern "C" fn bench_getenv(name : Bytes) -> @Objc2Runtime.Ptr = "getenv"
 
 ///|
-fn bench_case(verbose : Bool, label : String, n : Int, f : () -> Unit) -> Unit {
+fn bench_case(
+  verbose : Bool,
+  label : String,
+  n : Int32,
+  f : () -> Unit,
+) -> Unit {
   let t0 = bench_clock_ns(8) // CLOCK_UPTIME_RAW
   for _ in 0..<n {
     f()

@@ -21,7 +21,10 @@ fn data(b : Bytes) -> @Foundation.NSData {
 }
 
 ///|
-fn partial_ip(addr : Bytes, mask : Bytes) -> @AVRouting.AVCustomRoutingPartialIP {
+fn partial_ip(
+  addr : Bytes,
+  mask : Bytes,
+) -> @AVRouting.AVCustomRoutingPartialIP {
   let alloc = @AVRouting.AVCustomRoutingPartialIP::alloc()
   alloc.init_with_address(data(addr), mask=data(mask))
 }
@@ -44,14 +47,8 @@ test "AVCustomRoutingActionItem type and override title round-trip" {
   )
   item.set_type(ut)
   item.set_override_title(Some(@Foundation.NSString::of("Play on Speaker")))
-  assert_eq(
-    item.type_().identifier(),
-    "public.audio",
-  )
-  assert_eq(
-    need(item.override_title(), "overrideTitle"),
-    "Play on Speaker",
-  )
+  assert_eq(item.type_().identifier(), "public.audio")
+  assert_eq(need(item.override_title(), "overrideTitle"), "Play on Speaker")
   item.set_override_title(None)
   assert_true(item.override_title() is None)
 }
@@ -65,8 +62,16 @@ test "AVCustomRoutingController fresh state and delegate" {
   assert_eq(ctl.authorized_routes().len(), 0)
   assert_true(ctl.delegate() is None)
   let delegate = @Foundation.NSObject::new()
-  ctl.set_delegate(Some(@AVRouting.AVCustomRoutingControllerDelegate::from_object(delegate.as_object())))
-  assert_true(need(ctl.delegate(), "delegate back").as_object() == delegate.as_object())
+  ctl.set_delegate(
+    Some(
+      @AVRouting.AVCustomRoutingControllerDelegate::from_object(
+        delegate.as_object(),
+      ),
+    ),
+  )
+  assert_true(
+    need(ctl.delegate(), "delegate back").as_object() == delegate.as_object(),
+  )
   ctl.set_delegate(None)
   assert_true(ctl.delegate() is None)
 }
@@ -82,8 +87,7 @@ test "AVCustomRoutingEvent reasons and notification name" {
     "AVCustomRoutingControllerAuthorizedRoutesDidChangeNotification",
   )
   assert_eq(
-    name,
-    "AVCustomRoutingControllerAuthorizedRoutesDidChangeNotification",
+    name, "AVCustomRoutingControllerAuthorizedRoutesDidChangeNotification",
   )
   assert_true(@AVRouting.AVCustomDeviceRoute::static_class() is Some(_))
   assert_true(@AVRouting.AVCustomRoutingEvent::static_class() is Some(_))

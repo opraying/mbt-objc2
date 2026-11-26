@@ -30,10 +30,22 @@ pub(all) struct CATransform3D {
 /// `CATransform3DIdentity`.
 pub fn CATransform3D::identity() -> CATransform3D {
   {
-    m11: 1.0, m12: 0.0, m13: 0.0, m14: 0.0,
-    m21: 0.0, m22: 1.0, m23: 0.0, m24: 0.0,
-    m31: 0.0, m32: 0.0, m33: 1.0, m34: 0.0,
-    m41: 0.0, m42: 0.0, m43: 0.0, m44: 1.0,
+    m11: 1.0,
+    m12: 0.0,
+    m13: 0.0,
+    m14: 0.0,
+    m21: 0.0,
+    m22: 1.0,
+    m23: 0.0,
+    m24: 0.0,
+    m31: 0.0,
+    m32: 0.0,
+    m33: 1.0,
+    m34: 0.0,
+    m41: 0.0,
+    m42: 0.0,
+    m43: 0.0,
+    m44: 1.0,
   }
 }
 
@@ -47,7 +59,7 @@ pub extend CATransform3D with Default::{default}
 pub extend CATransform3D with @debug.Debug::{to_repr}
 
 ///|
-pub impl Show for CATransform3D with output(self, logger) {
+pub impl Show for CATransform3D with fn output(self, logger) {
   logger.write_string("CATransform3D { ")
   logger.write_string("m11: ")
   logger.write_string(self.m11.to_string())
@@ -102,7 +114,7 @@ pub fn CAFrameRateRange::new(
   maximum : Double,
   preferred : Double,
 ) -> CAFrameRateRange {
-  { minimum, maximum, preferred }
+  { minimum, maximum, preferred, }
 }
 
 ///|
@@ -116,7 +128,7 @@ pub fn CAFrameRateRange::to_tuple(
 pub fn CAFrameRateRange::from_tuple(
   t : (Double, Double, Double),
 ) -> CAFrameRateRange {
-  { minimum: t.0, maximum: t.1, preferred: t.2 }
+  { minimum: t.0, maximum: t.1, preferred: t.2, }
 }
 
 ///|
@@ -129,7 +141,7 @@ pub extend CAFrameRateRange with Default::{default}
 pub extend CAFrameRateRange with @debug.Debug::{to_repr}
 
 ///|
-pub impl Show for CAFrameRateRange with output(self, logger) {
+pub impl Show for CAFrameRateRange with fn output(self, logger) {
   logger.write_string("CAFrameRateRange { ")
   logger.write_string("minimum: ")
   logger.write_string(self.minimum.to_string())

@@ -18,9 +18,10 @@ test "Ref in/out slots round-trip through the C width" {
   let t = Ref(true)
   @Objc2Runtime.ref_bool_back(@Objc2Runtime.ref_bool_buf(t), t)
   inspect(t.val, content="true")
-  let none : Ref[UInt]? = None
+  let none : Ref[UInt32]? = None
   inspect(@Objc2Runtime.ref_opt_u32_buf(none).length(), content="0")
 }
+
 ///|
 test "Ptr addresses and pointer-to-pointer slots" {
   let p = @Objc2Runtime.Ptr::from_addr(0x1000L)
@@ -33,6 +34,6 @@ test "Ptr addresses and pointer-to-pointer slots" {
   r.val = @Objc2Runtime.Ptr::null()
   @Objc2Runtime.ref_ptr_back(b, r)
   inspect(r.val.addr(), content="4096")
-  let empty : @Objc2Runtime.Bitflags[Int] = @Objc2Runtime.Bitflags::default()
+  let empty : @Objc2Runtime.Bitflags[Int32] = @Objc2Runtime.Bitflags::default()
   inspect(empty.bits(), content="0")
 }

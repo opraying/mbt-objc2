@@ -31,7 +31,8 @@ fn archive_round_trip(
 ///|
 /// `NSAppleScript` is a macOS-only Foundation class.
 fn on_macos() -> Bool {
-  @Objc2Runtime.adopt_class(@Objc2Runtime.class_get(b"NSAppleScript")) is Some(_)
+  @Objc2Runtime.adopt_class(@Objc2Runtime.class_get(b"NSAppleScript"))
+  is Some(_)
 }
 
 ///|
@@ -47,31 +48,49 @@ test "CTTelephonyNetworkInfo class" {
 
 ///|
 test "radio access technology constants" {
-  guard @CoreTelephony.CTCellularPlanProvisioningRequest::static_class() is Some(_) else {
+  guard @CoreTelephony.CTCellularPlanProvisioningRequest::static_class()
+    is Some(_) else {
     return
   }
   let s = fn(o : String?, what : String) { need(o, what) }
-  assert_eq(s(@CoreTelephony.ct_radio_access_technology_lte(), "LTE"), "CTRadioAccessTechnologyLTE")
-  assert_eq(s(@CoreTelephony.ct_radio_access_technology_nr(), "NR"), "CTRadioAccessTechnologyNR")
-  assert_eq(s(@CoreTelephony.ct_radio_access_technology_edge(), "Edge"), "CTRadioAccessTechnologyEdge")
-  assert_eq(s(@CoreTelephony.ct_call_state_dialing(), "dialing"), "CTCallStateDialing")
+  assert_eq(
+    s(@CoreTelephony.ct_radio_access_technology_lte(), "LTE"),
+    "CTRadioAccessTechnologyLTE",
+  )
+  assert_eq(
+    s(@CoreTelephony.ct_radio_access_technology_nr(), "NR"),
+    "CTRadioAccessTechnologyNR",
+  )
+  assert_eq(
+    s(@CoreTelephony.ct_radio_access_technology_edge(), "Edge"),
+    "CTRadioAccessTechnologyEdge",
+  )
+  assert_eq(
+    s(@CoreTelephony.ct_call_state_dialing(), "dialing"),
+    "CTCallStateDialing",
+  )
   assert_eq(@CoreTelephony.kCTCellularDataRestrictedStateUnknown, 0UL)
   assert_eq(@CoreTelephony.kCTCellularDataNotRestricted, 2UL)
 }
 
 ///|
 test "CTCellularPlanProvisioningRequest fields and secure-coding round-trip" {
-  guard @CoreTelephony.CTCellularPlanProvisioningRequest::static_class() is Some(cls) else {
+  guard @CoreTelephony.CTCellularPlanProvisioningRequest::static_class()
+    is Some(cls) else {
     return
   }
   let req = @CoreTelephony.CTCellularPlanProvisioningRequest::new()
-  assert_true(@CoreTelephony.CTCellularPlanProvisioningRequest::supports_secure_coding())
+  assert_true(
+    @CoreTelephony.CTCellularPlanProvisioningRequest::supports_secure_coding(),
+  )
   req.set_address("smdp.example.com")
   req.set_matching_id(Some(@Foundation.NSString::of("MATCH-1234")))
   req.set_oid(Some(@Foundation.NSString::of("1.2.3.4")))
   req.set_confirmation_code(Some(@Foundation.NSString::of("0000")))
   req.set_iccid(Some(@Foundation.NSString::of("8901000000000000001")))
-  req.set_eid(Some(@Foundation.NSString::of("89049032000000000000000000000001")))
+  req.set_eid(
+    Some(@Foundation.NSString::of("89049032000000000000000000000001")),
+  )
   assert_eq(req.address(), "smdp.example.com")
   assert_eq(need(req.matching_id(), "matchingID"), "MATCH-1234")
   assert_eq(need(req.oid(), "OID"), "1.2.3.4")
@@ -99,7 +118,9 @@ test "CTCellularPlanProperties and lifecycle round-trip" {
     return
   }
   let props = @CoreTelephony.CTCellularPlanProperties::new()
-  props.set_associated_iccid(Some(@Foundation.NSString::of("8901000000000000002")))
+  props.set_associated_iccid(
+    Some(@Foundation.NSString::of("8901000000000000002")),
+  )
   props.set_sim_capability(@CoreTelephony.CTCellularPlanCapabilityDataOnly)
   props.set_supported_region_codes(
     @Foundation.NSArrayOf::from_array([
@@ -116,7 +137,10 @@ test "CTCellularPlanProperties and lifecycle round-trip" {
   props.set_lifecycle_properties(Some(life))
 
   assert_eq(need(props.associated_iccid(), "ICCID"), "8901000000000000002")
-  assert_eq(props.sim_capability(), @CoreTelephony.CTCellularPlanCapabilityDataOnly)
+  assert_eq(
+    props.sim_capability(),
+    @CoreTelephony.CTCellularPlanCapabilityDataOnly,
+  )
   let regions = props.supported_region_codes()
   assert_eq(regions.len(), 2)
   let exp = need(props.lifecycle_properties(), "lifecycle").expiration_date()
@@ -127,7 +151,10 @@ test "CTCellularPlanProperties and lifecycle round-trip" {
     archive_round_trip(props.as_nsobject(), cls),
   )
   assert_eq(need(back.associated_iccid(), "ICCID"), "8901000000000000002")
-  assert_eq(back.sim_capability(), @CoreTelephony.CTCellularPlanCapabilityDataOnly)
+  assert_eq(
+    back.sim_capability(),
+    @CoreTelephony.CTCellularPlanCapabilityDataOnly,
+  )
   assert_eq(back.supported_region_codes().len(), 2)
 }
 

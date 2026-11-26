@@ -49,7 +49,10 @@ pub fn set_opaque_renames(m : Map[String, String]) -> Unit {
 pub const OPAQUE_OWNERS_PATH : String = "Objc2Tools/opaque-owners.tsv"
 
 ///|
-pub fn set_opaque_table(def : Map[String, String], decl : Map[String, String]) -> Unit {
+pub fn set_opaque_table(
+  def : Map[String, String],
+  decl : Map[String, String],
+) -> Unit {
   opaque_table.val = def
   opaque_decl_table.val = decl
 }
@@ -138,8 +141,8 @@ pub fn parse_opaque_table(
 pub fn render_opaque_table(
   def : Map[String, String],
   decl : Map[String, String],
-  blocked? : Map[String, String] = Map([]),
-  rename? : Map[String, String] = Map([]),
+  blocked~ : Map[String, String] = Map([]),
+  rename~ : Map[String, String] = Map([]),
 ) -> String {
   let buf = StringBuilder()
   buf.write_string(
@@ -197,7 +200,11 @@ pub fn opaque_typedef_frameworks(irs : Array[HeaderIr]) -> Map[String, String] {
         continue
       }
       let td = f.name["@opaque:".length():].to_owned()
-      let ty : TypeIr = { spelling: td, encode: f.return_ty.encode, nullability: None }
+      let ty : TypeIr = {
+        spelling: td,
+        encode: f.return_ty.encode,
+        nullability: None,
+      }
       match named_opaque_bare(ty) {
         Some(n) => note_decl_fw(out, n, f.framework)
         None => ()
@@ -234,7 +241,7 @@ priv struct OpaqueRefs {
 }
 
 ///|
-let opaque_refs : OpaqueRefs = { owner_fw: Map([]), users: Map([]) }
+let opaque_refs : OpaqueRefs = { owner_fw: Map([]), users: Map([]), }
 
 ///|
 /// Record the declaring framework of every named opaque in a unit's
@@ -285,7 +292,12 @@ pub fn note_opaque_users_from_text(pkg : String, text : String) -> Unit {
     }
     let start = j + 1
     let mut k = start
-    while k < n && (chars[k].is_ascii_alphabetic() || chars[k].is_ascii_digit() || chars[k] == '_') {
+    while k < n &&
+          (
+            chars[k].is_ascii_alphabetic() ||
+            chars[k].is_ascii_digit() ||
+            chars[k] == '_'
+          ) {
       k = k + 1
     }
     if k > start && chars[start].is_ascii_uppercase() {
@@ -308,7 +320,7 @@ pub fn compute_opaque_table(
   names : Map[String, Bool],
   has_pkg : (String) -> Bool,
   can_import : (String, String) -> Bool,
-  taken? : (String, String) -> Bool = fn(_, _) { false },
+  taken~ : (String, String) -> Bool = fn(_, _) { false },
 ) -> (
   Map[String, String],
   Map[String, String],
@@ -373,7 +385,10 @@ pub fn compute_opaque_table(
       let bad = match users.get(n) {
         None => []
         Some(m) =>
-          m.keys().filter(fn(u) { u != owner && !can_import(u, owner) }).collect()
+          m
+          .keys()
+          .filter(fn(u) { u != owner && !can_import(u, owner) })
+          .collect()
       }
       if !bad.is_empty() {
         drop.push(n)
@@ -387,6 +402,7 @@ pub fn compute_opaque_table(
   }
   (table, decl, blocked, rename)
 }
+
 ///|
 pub fn opaques_path(pkg : String) -> String {
   "\{pkg}/opaques.generated.mbt"
@@ -394,7 +410,9 @@ pub fn opaques_path(pkg : String) -> String {
 
 ///|
 /// `Objc2Runtime` plus every SDK package (sorted).
-fn opaque_file_pkgs(pkg_configs : Map[String, TranslationConfig]) -> Array[String] {
+fn opaque_file_pkgs(
+  pkg_configs : Map[String, TranslationConfig],
+) -> Array[String] {
   let out = ["Objc2Runtime"]
   for p in sorted_strings(pkg_configs.keys().collect()) {
     out.push(p)
@@ -422,7 +440,8 @@ fn write_opaque_files(
       continue
     }
     match opaque_decl_pkg(n) {
-      Some(d) if d != "Objc2Runtime" && pkg_configs.contains(d) &&
+      Some(d) if d != "Objc2Runtime" &&
+        pkg_configs.contains(d) &&
         pkg_has_moon_pkg(d) =>
         match reexports.get(d) {
           Some(a) => a.push(opaque_ident(n))
@@ -474,7 +493,7 @@ fn write_opaque_files(
 fn update_opaque_table(
   opaques : Map[String, Bool],
   pkg_configs : Map[String, TranslationConfig],
-  wave_of : Map[String, Int],
+  wave_of : Map[String, Int32],
 ) -> Unit {
   let types : Map[String, Bool] = Map([])
   for u in translate_units() {
@@ -496,7 +515,10 @@ fn update_opaque_table(
     note_opaque_users_from_text(pkg, hw)
     note_declared_types(pkg, hw, types)
   }
-  note_opaque_users_from_text("Objc2Runtime", read_pkg_handwritten_mbt("Objc2Runtime"))
+  note_opaque_users_from_text(
+    "Objc2Runtime",
+    read_pkg_handwritten_mbt("Objc2Runtime"),
+  )
   let closures : Map[String, Map[String, Bool]] = Map([])
   let (def, decl, blocked, rename) = compute_opaque_table(
     opaques,
@@ -514,12 +536,10 @@ fn update_opaque_table(
         }
       }
       c.contains(owner) ||
-      (
-        match (wave_of.get(owner), wave_of.get(user)) {
-          (Some(wo), Some(wu)) => wo < wu
-          _ => false
-        }
-      )
+      (match (wave_of.get(owner), wave_of.get(user)) {
+        (Some(wo), Some(wu)) => wo < wu
+        _ => false
+      })
     },
     taken=fn(n, p) { types.contains("\{p}\t\{n}") },
   )
@@ -539,11 +559,16 @@ fn update_opaque_table(
     )
   }
 }
+
 ///|
 /// `Pkg<TAB>T` for every type `text` declares (`pub struct T`, `pub type T`,
 /// `pub enum T`, `pub(all) struct T`, `pub trait T`, …) — not counting the
 /// named opaques this translator writes to `opaques.generated.mbt`.
-fn note_declared_types(pkg : String, text : String, into : Map[String, Bool]) -> Unit {
+fn note_declared_types(
+  pkg : String,
+  text : String,
+  into : Map[String, Bool],
+) -> Unit {
   for raw in text.split("\n") {
     // Top-level declarations only: indented `type T,` lines are items of a
     // `pub using @Pkg { … }` block, not declarations.

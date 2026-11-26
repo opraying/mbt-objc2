@@ -71,7 +71,9 @@ test "QLPreviewView preview item and flags" {
   assert_false(view.autostarts())
   view.set_should_close_with_window(false)
   assert_false(view.should_close_with_window())
-  view.set_preview_item(@QuickLookUI.QLPreviewItem::from_object(url.as_object()))
+  view.set_preview_item(
+    @QuickLookUI.QLPreviewItem::from_object(url.as_object()),
+  )
   let item = need(view.preview_item(), "previewItem")
   assert_true(item.as_object() == url.as_nsobject().as_object())
   view.close()

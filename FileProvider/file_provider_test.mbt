@@ -29,9 +29,9 @@ fn data(b : Bytes) -> @Foundation.NSData {
 ///|
 test "NSFileProviderItemVersion content and metadata versions" {
   let ver = @FileProvider.NSFileProviderItemVersion::alloc().init_with_content_version(
-      data(b"c-1"),
-      metadata_version=data(b"m-7"),
-    )
+    data(b"c-1"),
+    metadata_version=data(b"m-7"),
+  )
   assert_eq(ver.content_version().to_bytes(), b"c-1")
   assert_eq(ver.metadata_version().to_bytes(), b"m-7")
   // Class-level sentinel used before the first sync.
@@ -46,9 +46,9 @@ test "NSFileProviderItemVersion content and metadata versions" {
 ///|
 test "NSFileProviderDomain properties" {
   let domain = @FileProvider.NSFileProviderDomain::alloc().init_with_identifier(
-      ns("com.example.objc2.domain"),
-      display_name=ns("Objc2 Test Domain"),
-    )
+    ns("com.example.objc2.domain"),
+    display_name=ns("Objc2 Test Domain"),
+  )
   assert_eq(domain.identifier(), "com.example.objc2.domain")
   assert_eq(domain.display_name(), "Objc2 Test Domain")
   assert_true(!domain.is_hidden())
@@ -70,12 +70,12 @@ test "NSFileProviderDomain properties" {
 test "NSFileProviderDomain macOS-only knobs" {
   // testingModes / supportsSyncingTrash are macOS API; probe the selector.
   let domain = @FileProvider.NSFileProviderDomain::alloc().init_with_identifier(
-      ns("com.example.objc2.knobs"),
-      display_name=ns("Knobs"),
-    )
-  if domain.as_nsobject().responds_to_selector(
-      @Objc2Runtime.sel_register(b"setTestingModes:"),
-    ) {
+    ns("com.example.objc2.knobs"),
+    display_name=ns("Knobs"),
+  )
+  if domain
+    .as_nsobject()
+    .responds_to_selector(@Objc2Runtime.sel_register(b"setTestingModes:")) {
     domain.set_testing_modes(
       @FileProvider.NSFileProviderDomainTestingModes::interactive(),
     )
@@ -84,7 +84,9 @@ test "NSFileProviderDomain macOS-only knobs" {
       @FileProvider.NSFileProviderDomainTestingModes::interactive(),
     )
   }
-  if domain.as_nsobject().responds_to_selector(
+  if domain
+    .as_nsobject()
+    .responds_to_selector(
       @Objc2Runtime.sel_register(b"setSupportsSyncingTrash:"),
     ) {
     domain.set_supports_syncing_trash(true)
@@ -103,9 +105,9 @@ test "NSFileProviderKnownFolderLocations" {
     "root id",
   )
   let desktop = @FileProvider.NSFileProviderKnownFolderLocation::alloc().init_with_parent_item_identifier(
-      root,
-      filename=ns("Desktop"),
-    )
+    root,
+    filename=ns("Desktop"),
+  )
   let locs = @FileProvider.NSFileProviderKnownFolderLocations::new()
   assert_true(locs.desktop_location() is None)
   locs.set_desktop_location(Some(desktop))
@@ -131,7 +133,10 @@ test "FileProvider constants" {
     need(@FileProvider.ns_file_provider_error_domain(), "domain"),
     "NSFileProviderErrorDomain",
   )
-  assert_eq(@FileProvider.NSFileProviderItemCapabilities::allows_all().bits(), 63L)
+  assert_eq(
+    @FileProvider.NSFileProviderItemCapabilities::allows_all().bits(),
+    63L,
+  )
   assert_eq(
     @FileProvider.NSFileProviderItemCapabilities::allows_all(),
     @FileProvider.NSFileProviderItemCapabilities::allows_reading() |
@@ -142,5 +147,8 @@ test "FileProvider constants" {
     @FileProvider.NSFileProviderItemCapabilities::allows_deleting(),
   )
   assert_eq(@FileProvider.NSFileProviderErrorNoSuchItem, -1005L)
-  assert_eq(@FileProvider.NSFileProviderTestingOperationTypeCollisionResolution, 7L)
+  assert_eq(
+    @FileProvider.NSFileProviderTestingOperationTypeCollisionResolution,
+    7L,
+  )
 }

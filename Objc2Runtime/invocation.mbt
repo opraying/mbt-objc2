@@ -10,35 +10,35 @@ extern "C" fn objc2_inv_selector(inv : Object) -> Sel = "objc2_inv_selector"
 
 ///|
 #borrow(inv)
-extern "C" fn objc2_inv_arg_count(inv : Object) -> Int = "objc2_inv_arg_count"
+extern "C" fn objc2_inv_arg_count(inv : Object) -> Int32 = "objc2_inv_arg_count"
 
 ///|
 #borrow(inv)
-extern "C" fn objc2_inv_arg_int(inv : Object, i : Int) -> Int64 = "objc2_inv_arg_int"
+extern "C" fn objc2_inv_arg_int(inv : Object, i : Int32) -> Int64 = "objc2_inv_arg_int"
 
 ///|
 #borrow(inv)
-extern "C" fn objc2_inv_arg_double(inv : Object, i : Int) -> Double = "objc2_inv_arg_double"
+extern "C" fn objc2_inv_arg_double(inv : Object, i : Int32) -> Double = "objc2_inv_arg_double"
 
 ///|
 #borrow(inv)
-extern "C" fn objc2_inv_arg_object(inv : Object, i : Int) -> NullableObject = "objc2_inv_arg_object"
+extern "C" fn objc2_inv_arg_object(inv : Object, i : Int32) -> NullableObject = "objc2_inv_arg_object"
 
 ///|
 #borrow(inv)
-extern "C" fn objc2_inv_arg_block(inv : Object, i : Int) -> Block = "objc2_inv_arg_object"
+extern "C" fn objc2_inv_arg_block(inv : Object, i : Int32) -> Block = "objc2_inv_arg_object"
 
 ///|
 #borrow(inv)
-extern "C" fn objc2_inv_arg_sel(inv : Object, i : Int) -> Sel = "objc2_inv_arg_sel"
+extern "C" fn objc2_inv_arg_sel(inv : Object, i : Int32) -> Sel = "objc2_inv_arg_sel"
 
 ///|
 #borrow(inv, out)
 extern "C" fn objc2_inv_arg_doubles(
   inv : Object,
-  i : Int,
+  i : Int32,
   out : FixedArray[Double],
-  n : Int,
+  n : Int32,
 ) -> Unit = "objc2_inv_arg_doubles"
 
 ///|
@@ -55,15 +55,15 @@ extern "C" fn objc2_inv_ret_object(inv : Object, obj : Object) -> Unit = "objc2_
 
 ///|
 #borrow(inv)
-extern "C" fn objc2_inv_arg_ptr(inv : Object, i : Int) -> Ptr = "objc2_inv_arg_ptr"
+extern "C" fn objc2_inv_arg_ptr(inv : Object, i : Int32) -> Ptr = "objc2_inv_arg_ptr"
 
 ///|
 #borrow(inv, out)
 extern "C" fn objc2_inv_arg_u64s(
   inv : Object,
-  i : Int,
+  i : Int32,
   out : FixedArray[Int64],
-  n : Int,
+  n : Int32,
 ) -> Unit = "objc2_inv_arg_u64s"
 
 ///|
@@ -71,7 +71,7 @@ extern "C" fn objc2_inv_arg_u64s(
 extern "C" fn objc2_inv_ret_doubles(
   inv : Object,
   vals : FixedArray[Double],
-  n : Int,
+  n : Int32,
 ) -> Unit = "objc2_inv_ret_doubles"
 
 ///|
@@ -79,7 +79,7 @@ extern "C" fn objc2_inv_ret_doubles(
 extern "C" fn objc2_inv_ret_u64s(
   inv : Object,
   vals : FixedArray[Int64],
-  n : Int,
+  n : Int32,
 ) -> Unit = "objc2_inv_ret_u64s"
 
 ///|
@@ -105,43 +105,43 @@ pub fn Invocation::selector(self : Invocation) -> Sel {
 
 ///|
 /// Number of arguments after `self` and `_cmd`.
-pub fn Invocation::arg_count(self : Invocation) -> Int {
+pub fn Invocation::arg_count(self : Invocation) -> Int32 {
   objc2_inv_arg_count(self.0)
 }
 
 ///|
 /// Integer argument `i` (`char` … `long long`, `BOOL`), sign- or
 /// zero-extended by its declared type.
-pub fn Invocation::arg_int(self : Invocation, i : Int) -> Int64 {
+pub fn Invocation::arg_int(self : Invocation, i : Int32) -> Int64 {
   objc2_inv_arg_int(self.0, i)
 }
 
 ///|
-pub fn Invocation::arg_uint(self : Invocation, i : Int) -> UInt64 {
+pub fn Invocation::arg_uint(self : Invocation, i : Int32) -> UInt64 {
   objc2_inv_arg_int(self.0, i).reinterpret_as_uint64()
 }
 
 ///|
-pub fn Invocation::arg_bool(self : Invocation, i : Int) -> Bool {
+pub fn Invocation::arg_bool(self : Invocation, i : Int32) -> Bool {
   objc2_inv_arg_int(self.0, i) != 0L
 }
 
 ///|
 /// `double` / `float` argument `i`.
-pub fn Invocation::arg_double(self : Invocation, i : Int) -> Double {
+pub fn Invocation::arg_double(self : Invocation, i : Int32) -> Double {
   objc2_inv_arg_double(self.0, i)
 }
 
 ///|
 /// Object (or Block / Class) argument `i`, retained; `None` for `nil`.
-pub fn Invocation::arg_object(self : Invocation, i : Int) -> Object? {
+pub fn Invocation::arg_object(self : Invocation, i : Int32) -> Object? {
   adopt_object(objc2_inv_arg_object(self.0, i))
 }
 
 ///|
 /// Block argument `i`, copied to the heap and retained (call it later,
 /// e.g. a completion handler, with `block_call_*`); `None` for `nil`.
-pub fn Invocation::arg_block(self : Invocation, i : Int) -> Block? {
+pub fn Invocation::arg_block(self : Invocation, i : Int32) -> Block? {
   match self.arg_object(i) {
     None => None
     Some(_) => Some(objc2_inv_arg_block(self.0, i))
@@ -150,14 +150,18 @@ pub fn Invocation::arg_block(self : Invocation, i : Int) -> Block? {
 
 ///|
 /// Selector argument `i`.
-pub fn Invocation::arg_sel(self : Invocation, i : Int) -> Sel {
+pub fn Invocation::arg_sel(self : Invocation, i : Int32) -> Sel {
   objc2_inv_arg_sel(self.0, i)
 }
 
 ///|
 /// The first `n` doubles of struct argument `i` (`CGRect` 4, `CGPoint` /
 /// `CGSize` 2).
-pub fn Invocation::arg_doubles(self : Invocation, i : Int, n : Int) -> FixedArray[Double] {
+pub fn Invocation::arg_doubles(
+  self : Invocation,
+  i : Int32,
+  n : Int32,
+) -> FixedArray[Double] {
   let out = FixedArray::make(n, 0.0)
   objc2_inv_arg_doubles(self.0, i, out, n)
   out
@@ -187,7 +191,7 @@ pub fn Invocation::set_return_object(self : Invocation, v : Object?) -> Unit {
 
 ///|
 /// Pointer (`^...` / `*`) argument `i` (`Ptr::null()` when mismatched or NULL).
-pub fn Invocation::arg_ptr(self : Invocation, i : Int) -> Ptr {
+pub fn Invocation::arg_ptr(self : Invocation, i : Int32) -> Ptr {
   objc2_inv_arg_ptr(self.0, i)
 }
 
@@ -195,8 +199,8 @@ pub fn Invocation::arg_ptr(self : Invocation, i : Int) -> Ptr {
 /// First `n` 64-bit integer words of struct argument `i` (`NSRange` / `CFRange` = 2).
 pub fn Invocation::arg_u64s(
   self : Invocation,
-  i : Int,
-  n : Int,
+  i : Int32,
+  n : Int32,
 ) -> FixedArray[Int64] {
   let out = FixedArray::make(n, 0L)
   objc2_inv_arg_u64s(self.0, i, out, n)

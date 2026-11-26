@@ -35,10 +35,7 @@ test "PKContact new" {
   let name = @Foundation.NSPersonNameComponents::new()
   name.set_given_name(Some(ns("Ada")))
   contact.set_name(Some(name))
-  assert_eq(
-    need(need(contact.name(), "name").given_name(), "given"),
-    "Ada",
-  )
+  assert_eq(need(need(contact.name(), "name").given_name(), "given"), "Ada")
   contact.set_email_address(None)
   assert_true(contact.email_address() is None)
 }
@@ -58,19 +55,28 @@ test "PKPaymentSummaryItem, PKShippingMethod and recurring items" {
   assert_eq(item.type_(), @PassKit.PKPaymentSummaryItemTypeFinal)
   assert_eq(item.amount().double_value(), 5.25)
 
-  let ship = @PassKit.PKShippingMethod::summary_item_with_label(ns("Express"), amount=dec("9.99"))
+  let ship = @PassKit.PKShippingMethod::summary_item_with_label(
+    ns("Express"),
+    amount=dec("9.99"),
+  )
   ship.set_identifier(Some(ns("express")))
   ship.set_detail(Some(ns("Next day")))
   assert_eq(need(ship.identifier(), "identifier"), "express")
   assert_eq(need(ship.detail(), "detail"), "Next day")
   assert_eq(ship.as_pkpaymentsummaryitem().label(), "Express")
 
-  let sub = @PassKit.PKRecurringPaymentSummaryItem::summary_item_with_label(ns("Monthly"), amount=dec("3"))
+  let sub = @PassKit.PKRecurringPaymentSummaryItem::summary_item_with_label(
+    ns("Monthly"),
+    amount=dec("3"),
+  )
   sub.set_interval_count(2L)
   assert_eq(sub.interval_count(), 2L)
   let start = @Foundation.NSDate::date_with_time_interval_since1970(1.7e9)
   sub.set_start_date(Some(start))
-  assert_eq(need(sub.start_date(), "startDate").time_interval_since1970(), 1.7e9)
+  assert_eq(
+    need(sub.start_date(), "startDate").time_interval_since1970(),
+    1.7e9,
+  )
 }
 
 ///|
@@ -81,15 +87,21 @@ test "PKPaymentRequest configuration round-trip" {
   req.set_currency_code(ns("USD"))
   let visa = need(@PassKit.pk_payment_network_visa(), "PKPaymentNetworkVisa")
   let amex = need(@PassKit.pk_payment_network_amex(), "PKPaymentNetworkAmex")
-  req.set_supported_networks(@Foundation.NSArrayOf::from_array([ns(visa), ns(amex)]))
+  req.set_supported_networks(
+    @Foundation.NSArrayOf::from_array([ns(visa), ns(amex)]),
+  )
   req.set_merchant_capabilities(
-    @PassKit.PKMerchantCapability::capability3_ds() | @PassKit.PKMerchantCapability::debit(),
+    @PassKit.PKMerchantCapability::capability3_ds() |
+    @PassKit.PKMerchantCapability::debit(),
   )
   req.set_shipping_type(@PassKit.PKShippingTypeStorePickup)
   req.set_supports_coupon_code(true)
   req.set_coupon_code(Some(ns("SAVE10")))
   req.set_merchant_category_code(5812)
-  let total = @PassKit.PKPaymentSummaryItem::summary_item_with_label(ns("Example Inc."), amount=dec("12.00"))
+  let total = @PassKit.PKPaymentSummaryItem::summary_item_with_label(
+    ns("Example Inc."),
+    amount=dec("12.00"),
+  )
   req.set_payment_summary_items(@Foundation.NSArrayOf::from_array([total]))
 
   assert_eq(req.merchant_identifier(), "merchant.com.example")
@@ -116,7 +128,9 @@ test "PKPaymentRequest error factories use PKPaymentErrorDomain" {
   )
   assert_eq(err.domain_str(), domain)
   assert_eq(err.localized_description_str(), "bad email")
-  let coupon = @PassKit.PKPaymentRequest::payment_coupon_code_expired_error_with_localized_description(None)
+  let coupon = @PassKit.PKPaymentRequest::payment_coupon_code_expired_error_with_localized_description(
+    None,
+  )
   assert_eq(coupon.domain_str(), domain)
   assert_true(coupon.code() != err.code())
 }

@@ -15,7 +15,7 @@ pub(all) struct CMTime {
 ///|
 /// `CMTimeMake(value, timescale)`: a valid time (`kCMTimeFlags_Valid`).
 pub fn CMTime::new(value : Int64, timescale : Int32) -> CMTime {
-  { value, timescale, flags: CMTimeFlags::valid(), epoch: 0 }
+  { value, timescale, flags: CMTimeFlags::valid(), epoch: 0, }
 }
 
 ///|
@@ -37,7 +37,7 @@ pub extend CMTime with Default::{default}
 pub extend CMTime with @debug.Debug::{to_repr}
 
 ///|
-pub impl Show for CMTime with output(self, logger) {
+pub impl Show for CMTime with fn output(self, logger) {
   logger.write_string("CMTime { ")
   logger.write_string("value: ")
   logger.write_string(self.value.to_string())
@@ -63,7 +63,7 @@ pub(all) struct CMTimeRange {
 
 ///|
 pub fn CMTimeRange::new(start : CMTime, duration : CMTime) -> CMTimeRange {
-  { start, duration }
+  { start, duration, }
 }
 
 ///|
@@ -76,7 +76,7 @@ pub extend CMTimeRange with Default::{default}
 pub extend CMTimeRange with @debug.Debug::{to_repr}
 
 ///|
-pub impl Show for CMTimeRange with output(self, logger) {
+pub impl Show for CMTimeRange with fn output(self, logger) {
   logger.write_string("CMTimeRange { ")
   logger.write_string("start: ")
   logger.write_string(self.start.to_string())
@@ -97,8 +97,11 @@ pub(all) struct CMVideoDimensions {
 }
 
 ///|
-pub fn CMVideoDimensions::new(width : Int32, height : Int32) -> CMVideoDimensions {
-  { width, height }
+pub fn CMVideoDimensions::new(
+  width : Int32,
+  height : Int32,
+) -> CMVideoDimensions {
+  { width, height, }
 }
 
 ///|
@@ -108,7 +111,7 @@ pub fn CMVideoDimensions::to_tuple(self : CMVideoDimensions) -> (Int32, Int32) {
 
 ///|
 pub fn CMVideoDimensions::from_tuple(t : (Int32, Int32)) -> CMVideoDimensions {
-  { width: t.0, height: t.1 }
+  { width: t.0, height: t.1, }
 }
 
 ///|
@@ -121,7 +124,7 @@ pub extend CMVideoDimensions with Default::{default}
 pub extend CMVideoDimensions with @debug.Debug::{to_repr}
 
 ///|
-pub impl Show for CMVideoDimensions with output(self, logger) {
+pub impl Show for CMVideoDimensions with fn output(self, logger) {
   logger.write_string("CMVideoDimensions { ")
   logger.write_string("width: ")
   logger.write_string(self.width.to_string())

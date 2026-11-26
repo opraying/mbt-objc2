@@ -22,8 +22,8 @@ test "SFSpeechRecognizer supportedLocales, initWithLocale, and properties" {
   assert_true(status.0 >= 0L && status.0 <= 3L)
 
   let en_us = @Foundation.NSLocale::locale_with_locale_identifier(
-      @Foundation.NSString::of("en-US"),
-    )
+    @Foundation.NSString::of("en-US"),
+  )
   let rec_alloc = @Speech.SFSpeechRecognizer::alloc()
   let rec = need(rec_alloc.init_with_locale(en_us), "init_with_locale")
   let got_loc = rec.locale()
@@ -40,19 +40,19 @@ test "SFSpeechRecognizer supportedLocales, initWithLocale, and properties" {
 ///|
 test "SFSpeechLanguageModelConfiguration and SFSpeechURLRecognitionRequest round-trip" {
   let lm_url = @Foundation.NSURL::file_url_with_path(
-      @Foundation.NSString::of("/tmp/objc2_speech_lm.bin"),
-    )
+    @Foundation.NSString::of("/tmp/objc2_speech_lm.bin"),
+  )
   let vocab_url = @Foundation.NSURL::file_url_with_path(
-      @Foundation.NSString::of("/tmp/objc2_speech_vocab.bin"),
-    )
+    @Foundation.NSString::of("/tmp/objc2_speech_vocab.bin"),
+  )
   let weight = @Foundation.NSNumber::new_f64(0.75)
 
   let cfg_alloc = @Speech.SFSpeechLanguageModelConfiguration::alloc()
   let cfg = cfg_alloc.init_with_language_model_vocabulary_weight(
-      lm_url,
-      vocabulary=vocab_url,
-      weight=weight,
-    )
+    lm_url,
+    vocabulary=vocab_url,
+    weight~,
+  )
   assert_eq(
     need(cfg.language_model().path(), "lm.path"),
     "/tmp/objc2_speech_lm.bin",
@@ -64,14 +64,11 @@ test "SFSpeechLanguageModelConfiguration and SFSpeechURLRecognitionRequest round
   assert_eq(need(cfg.weight(), "cfg.weight").as_f64(), 0.75)
 
   let audio_url = @Foundation.NSURL::file_url_with_path(
-      @Foundation.NSString::of("/tmp/objc2_sample.wav"),
-    )
+    @Foundation.NSString::of("/tmp/objc2_sample.wav"),
+  )
   let req_alloc = @Speech.SFSpeechURLRecognitionRequest::alloc()
   let url_req = req_alloc.init_with_url(audio_url)
-  assert_eq(
-    need(url_req.url().path(), "url.path"),
-    "/tmp/objc2_sample.wav",
-  )
+  assert_eq(need(url_req.url().path(), "url.path"), "/tmp/objc2_sample.wav")
 
   let base = url_req.as_sfspeechrecognitionrequest()
   base.set_task_hint(2L) // SFSpeechRecognitionTaskHintSearch

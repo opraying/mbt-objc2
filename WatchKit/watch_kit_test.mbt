@@ -63,11 +63,15 @@ test "WKInterfaceDevice current device" {
   assert_eq(dev.battery_state(), @WatchKit.WKInterfaceDeviceBatteryStateUnknown)
   // UISemanticContentAttributeForceRightToLeft = 4, ForceLeftToRight = 3.
   assert_eq(
-    @WatchKit.WKInterfaceDevice::interface_layout_direction_for_semantic_content_attribute(4L),
+    @WatchKit.WKInterfaceDevice::interface_layout_direction_for_semantic_content_attribute(
+      4L,
+    ),
     @WatchKit.WKInterfaceLayoutDirectionRightToLeft,
   )
   assert_eq(
-    @WatchKit.WKInterfaceDevice::interface_layout_direction_for_semantic_content_attribute(3L),
+    @WatchKit.WKInterfaceDevice::interface_layout_direction_for_semantic_content_attribute(
+      3L,
+    ),
     @WatchKit.WKInterfaceLayoutDirectionLeftToRight,
   )
 }
@@ -98,7 +102,10 @@ test "WKPickerItem and WKImage secure-coding round-trip" {
   assert_eq(need(back.title(), "title"), "Espresso")
   assert_eq(need(back.caption(), "caption"), "Coffee")
   assert_eq(
-    need(need(back.accessory_image(), "accessoryImage").image_name(), "imageName"),
+    need(
+      need(back.accessory_image(), "accessoryImage").image_name(),
+      "imageName",
+    ),
     "cup",
   )
 }
@@ -116,7 +123,7 @@ test "WKAccessibilityImageRegion frame and WKAlertAction" {
   let action = @WatchKit.WKAlertAction::action_with_title_raw(
     ns("Delete"),
     style=@WatchKit.WKAlertActionStyleDestructive,
-    handler=handler,
+    handler~,
   )
   ignore(action)
 }

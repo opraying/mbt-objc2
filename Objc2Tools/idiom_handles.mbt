@@ -51,7 +51,10 @@ fn object_handle_types(
     for a in f.args {
       note(a.ty)
       match parse_block_sig(a.ty.encode) {
-        Some((_, bargs)) => for b in bargs { note(b) }
+        Some((_, bargs)) =>
+          for b in bargs {
+            note(b)
+          }
         None => ()
       }
     }
@@ -147,7 +150,8 @@ pub fn add_object_handles(
   // typedef → (type, C prefix `nw_connection_`)
   let types : Map[String, (String, String)] = Map([])
   for td, name in handles {
-    if defines_type(handwritten, name) || defines_type(text, name) ||
+    if defines_type(handwritten, name) ||
+      defines_type(text, name) ||
       !td.has_suffix("_t") {
       continue
     }
@@ -190,7 +194,9 @@ pub fn add_object_handles(
       continue
     }
     let h = match parse_fn_header(line) {
-      Some(h) if h.kw == "pub fn" && !h.name.contains("::") && h.tparams.is_empty() => h
+      Some(h) if h.kw == "pub fn" &&
+        !h.name.contains("::") &&
+        h.tparams.is_empty() => h
       _ => continue
     }
     if h.name.has_suffix("_raw") {
@@ -215,11 +221,9 @@ pub fn add_object_handles(
           } else {
             rest
           }
-          let pick = [mbt_safe_ident(short), mbt_safe_ident(rest)].iter().find_first(fn(
-            m
-          ) {
-            !taken.contains("\{ty}::\{m}")
-          })
+          let pick = [mbt_safe_ident(short), mbt_safe_ident(rest)]
+            .iter()
+            .find_first(fn(m) { !taken.contains("\{ty}::\{m}") })
           match pick {
             Some(m) => recv = Some((ty, m))
             None => continue
@@ -286,7 +290,8 @@ pub fn add_object_handles(
         _ => ()
       }
       match (split_closure_type(pty), parse_block_sig(a.ty.encode)) {
-        (Some((cargs, cret)), Some((_, bargs))) if cargs.length() == bargs.length() => {
+        (Some((cargs, cret)), Some((_, bargs))) if cargs.length() ==
+          bargs.length() => {
           let nargs : Array[String] = []
           let conv : Array[String] = []
           let vars : Array[String] = []
@@ -339,7 +344,8 @@ pub fn add_object_handles(
     let (ret2, body) = match handle_of(ir.return_ty) {
       Some(hty) if ret == "@Foundation.NSObject?" || ret == "NSObject?" =>
         ("\{hty}?", "\{call}.map(fn(o) { \{hty}(o.as_object()) })")
-      Some(hty) if ret == "Object?" => ("\{hty}?", "\{call}.map(fn(o) { \{hty}(o) })")
+      Some(hty) if ret == "Object?" =>
+        ("\{hty}?", "\{call}.map(fn(o) { \{hty}(o) })")
       Some(hty) if ret == "Object" => (hty, "\{hty}(\{call})")
       // A `nonnull` handle result is the bare class.
       Some(hty) if ret == "@Foundation.NSObject" || ret == "NSObject" =>

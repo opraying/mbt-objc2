@@ -8,7 +8,7 @@ pub const IO_SURFACE_PLANE_0 : Int64 = 0
 
 ///|
 /// `'BGRA'` FourCC for `kIOSurfacePixelFormat`.
-pub const IO_SURFACE_PIXEL_FORMAT_BGRA : UInt = 1111970369U
+pub const IO_SURFACE_PIXEL_FORMAT_BGRA : UInt32 = 1111970369U
 
 ///|
 /// `IOSurfaceRef` is a CF type. MoonBit keeps them distinct.

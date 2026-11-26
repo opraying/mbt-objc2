@@ -86,9 +86,9 @@ test "ASPropertyCompareString and Wi-Fi Aware matchers" {
   guard has_kit() else { return }
   let alloc = @AccessorySetupKit.ASPropertyCompareString::alloc()
   let cmp = alloc.init_with_string(
-      @Foundation.NSString::of("Acme"),
-      compare_options=@Foundation.NSStringCompareOptions::case_insensitive_search(),
-    )
+    @Foundation.NSString::of("Acme"),
+    compare_options=@Foundation.NSStringCompareOptions::case_insensitive_search(),
+  )
   assert_eq(cmp.string(), "Acme")
   assert_eq(
     cmp.compare_options(),
@@ -120,7 +120,9 @@ test "ASAccessorySettings, ASPickerDisplaySettings, ASMigrationDisplayItem" {
     b"\xaa\xbb",
   )
   let p = @AccessorySetupKit.ASPickerDisplaySettings::default_settings()
-  p.set_discovery_timeout(@AccessorySetupKit.as_picker_display_settings_discovery_timeout_long())
+  p.set_discovery_timeout(
+    @AccessorySetupKit.as_picker_display_settings_discovery_timeout_long(),
+  )
   assert_eq(
     p.discovery_timeout(),
     @AccessorySetupKit.as_picker_display_settings_discovery_timeout_long(),
@@ -139,7 +141,9 @@ test "ASAccessorySettings, ASPickerDisplaySettings, ASMigrationDisplayItem" {
   assert_eq(need(m.peripheral_identifier(), "peripheral").to_str(), id.to_str())
   m.set_hotspot_ssid(Some(@Foundation.NSString::of("Cam-AP")))
   assert_eq(need(m.hotspot_ssid(), "hotspot"), "Cam-AP")
-  m.as_aspickerdisplayitem().set_setup_options(
+  m
+  .as_aspickerdisplayitem()
+  .set_setup_options(
     @AccessorySetupKit.ASPickerDisplayItemSetupOptions::rename(),
   )
   assert_eq(m.as_aspickerdisplayitem().setup_options().bits(), 1L)
@@ -152,7 +156,10 @@ test "ASErrorDomain and enum values match AccessorySetupKit headers" {
   assert_eq(@AccessorySetupKit.ASAccessoryStateAuthorized, 20L)
   assert_eq(@AccessorySetupKit.ASAccessoryEventTypeActivated, 10L)
   assert_eq(@AccessorySetupKit.ASAccessoryEventTypePickerDidDismiss, 50L)
-  assert_eq(@AccessorySetupKit.ASAccessorySupportOptions::bluetooth_transport_bridging().bits(), 4L)
+  assert_eq(
+    @AccessorySetupKit.ASAccessorySupportOptions::bluetooth_transport_bridging().bits(),
+    4L,
+  )
   guard has_kit() else { return }
   assert_eq(
     need(@AccessorySetupKit.as_error_domain(), "ASErrorDomain"),

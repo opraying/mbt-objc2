@@ -6,120 +6,120 @@
 
 ///|
 /// Carbon `cmdKey` modifier bit (`1 << 8 = 256`).
-pub const HOTKEY_MOD_CMD : UInt = 256U
+pub const HOTKEY_MOD_CMD : UInt32 = 256U
 
 ///|
 /// Carbon `shiftKey` modifier bit (`1 << 9 = 512`).
-pub const HOTKEY_MOD_SHIFT : UInt = 512U
+pub const HOTKEY_MOD_SHIFT : UInt32 = 512U
 
 ///|
 /// Carbon `alphaLock` (Caps Lock) modifier bit (`1 << 10 = 1024`).
-pub const HOTKEY_MOD_CAPS_LOCK : UInt = 1024U
+pub const HOTKEY_MOD_CAPS_LOCK : UInt32 = 1024U
 
 ///|
 /// Carbon `optionKey` modifier bit (`1 << 11 = 2048`).
-pub const HOTKEY_MOD_OPTION : UInt = 2048U
+pub const HOTKEY_MOD_OPTION : UInt32 = 2048U
 
 ///|
 /// Carbon `controlKey` modifier bit (`1 << 12 = 4096`).
-pub const HOTKEY_MOD_CONTROL : UInt = 4096U
+pub const HOTKEY_MOD_CONTROL : UInt32 = 4096U
 
 ///|
 /// Common macOS ANSI virtual keycodes (`kVK_*`).
-pub const HOTKEY_KEY_A : UInt = 0x00U
+pub const HOTKEY_KEY_A : UInt32 = 0x00U
 
 ///|
-pub const HOTKEY_KEY_S : UInt = 0x01U
+pub const HOTKEY_KEY_S : UInt32 = 0x01U
 
 ///|
-pub const HOTKEY_KEY_D : UInt = 0x02U
+pub const HOTKEY_KEY_D : UInt32 = 0x02U
 
 ///|
-pub const HOTKEY_KEY_F : UInt = 0x03U
+pub const HOTKEY_KEY_F : UInt32 = 0x03U
 
 ///|
-pub const HOTKEY_KEY_H : UInt = 0x04U
+pub const HOTKEY_KEY_H : UInt32 = 0x04U
 
 ///|
-pub const HOTKEY_KEY_G : UInt = 0x05U
+pub const HOTKEY_KEY_G : UInt32 = 0x05U
 
 ///|
-pub const HOTKEY_KEY_Z : UInt = 0x06U
+pub const HOTKEY_KEY_Z : UInt32 = 0x06U
 
 ///|
-pub const HOTKEY_KEY_X : UInt = 0x07U
+pub const HOTKEY_KEY_X : UInt32 = 0x07U
 
 ///|
-pub const HOTKEY_KEY_C : UInt = 0x08U
+pub const HOTKEY_KEY_C : UInt32 = 0x08U
 
 ///|
-pub const HOTKEY_KEY_V : UInt = 0x09U
+pub const HOTKEY_KEY_V : UInt32 = 0x09U
 
 ///|
-pub const HOTKEY_KEY_K : UInt = 0x28U
+pub const HOTKEY_KEY_K : UInt32 = 0x28U
 
 ///|
-pub const HOTKEY_KEY_P : UInt = 0x23U
+pub const HOTKEY_KEY_P : UInt32 = 0x23U
 
 ///|
-pub const HOTKEY_KEY_RETURN : UInt = 0x24U
+pub const HOTKEY_KEY_RETURN : UInt32 = 0x24U
 
 ///|
-pub const HOTKEY_KEY_TAB : UInt = 0x30U
+pub const HOTKEY_KEY_TAB : UInt32 = 0x30U
 
 ///|
-pub const HOTKEY_KEY_SPACE : UInt = 0x31U
+pub const HOTKEY_KEY_SPACE : UInt32 = 0x31U
 
 ///|
-pub const HOTKEY_KEY_DELETE : UInt = 0x33U
+pub const HOTKEY_KEY_DELETE : UInt32 = 0x33U
 
 ///|
-pub const HOTKEY_KEY_ESCAPE : UInt = 0x35U
+pub const HOTKEY_KEY_ESCAPE : UInt32 = 0x35U
 
 ///|
-pub const HOTKEY_KEY_F1 : UInt = 0x7AU
+pub const HOTKEY_KEY_F1 : UInt32 = 0x7AU
 
 ///|
-pub const HOTKEY_KEY_F2 : UInt = 0x78U
+pub const HOTKEY_KEY_F2 : UInt32 = 0x78U
 
 ///|
-pub const HOTKEY_KEY_F3 : UInt = 0x63U
+pub const HOTKEY_KEY_F3 : UInt32 = 0x63U
 
 ///|
-pub const HOTKEY_KEY_F4 : UInt = 0x76U
+pub const HOTKEY_KEY_F4 : UInt32 = 0x76U
 
 ///|
-pub const HOTKEY_KEY_F5 : UInt = 0x60U
+pub const HOTKEY_KEY_F5 : UInt32 = 0x60U
 
 ///|
-pub const HOTKEY_KEY_F6 : UInt = 0x61U
+pub const HOTKEY_KEY_F6 : UInt32 = 0x61U
 
 ///|
-pub const HOTKEY_KEY_F7 : UInt = 0x62U
+pub const HOTKEY_KEY_F7 : UInt32 = 0x62U
 
 ///|
-pub const HOTKEY_KEY_F8 : UInt = 0x64U
+pub const HOTKEY_KEY_F8 : UInt32 = 0x64U
 
 ///|
-pub const HOTKEY_KEY_F9 : UInt = 0x65U
+pub const HOTKEY_KEY_F9 : UInt32 = 0x65U
 
 ///|
-pub const HOTKEY_KEY_F10 : UInt = 0x6DU
+pub const HOTKEY_KEY_F10 : UInt32 = 0x6DU
 
 ///|
-pub const HOTKEY_KEY_F11 : UInt = 0x67U
+pub const HOTKEY_KEY_F11 : UInt32 = 0x67U
 
 ///|
-pub const HOTKEY_KEY_F12 : UInt = 0x6FU
+pub const HOTKEY_KEY_F12 : UInt32 = 0x6FU
 
 ///|
 /// Build a Carbon hotkey modifier mask from individual modifier booleans.
 pub fn hotkey_modifiers(
-  cmd? : Bool = false,
-  shift? : Bool = false,
-  option? : Bool = false,
-  control? : Bool = false,
-) -> UInt {
+  cmd~ : Bool = false,
+  shift~ : Bool = false,
+  option~ : Bool = false,
+  control~ : Bool = false,
+) -> UInt32 {
   let mut mask = 0U
   if cmd {
     mask = mask | HOTKEY_MOD_CMD
@@ -155,15 +155,15 @@ extern "C" fn objc2_assume_hotkey(h : NullableObject) -> RawHotKeyHandle = "objc
 ///|
 #borrow(box)
 extern "C" fn objc2_appkit_hotkey_register(
-  keycode : UInt,
-  modifiers : UInt,
+  keycode : UInt32,
+  modifiers : UInt32,
   box : HotKeyBox,
-  invoke : FuncRef[(HotKeyBox, UInt) -> Unit],
+  invoke : FuncRef[(HotKeyBox, UInt32) -> Unit],
 ) -> NullableObject = "objc2_appkit_hotkey_register"
 
 ///|
 #borrow(handle)
-extern "C" fn objc2_appkit_hotkey_id(handle : RawHotKeyHandle) -> UInt = "objc2_appkit_hotkey_id"
+extern "C" fn objc2_appkit_hotkey_id(handle : RawHotKeyHandle) -> UInt32 = "objc2_appkit_hotkey_id"
 
 ///|
 #borrow(handle)
@@ -179,8 +179,8 @@ extern "C" fn objc2_appkit_hotkey_unregister(handle : RawHotKeyHandle) -> Unit =
 /// called.
 pub struct GlobalHotKey {
   priv handle : RawHotKeyHandle
-  priv keycode_ : UInt
-  priv modifiers_ : UInt
+  priv keycode_ : UInt32
+  priv modifiers_ : UInt32
 }
 
 ///|
@@ -188,8 +188,8 @@ pub struct GlobalHotKey {
 /// `on_press` whenever pressed. Returns `None` if registration fails or on
 /// non-macOS platforms.
 pub fn GlobalHotKey::register(
-  keycode : UInt,
-  modifiers : UInt,
+  keycode : UInt32,
+  modifiers : UInt32,
   on_press : () -> Unit,
 ) -> GlobalHotKey? {
   let box : HotKeyBox = { on_press, }
@@ -210,19 +210,19 @@ pub fn GlobalHotKey::register(
 ///|
 /// Unique non-zero hotkey ID assigned by `GlobalHotKey::register` (0 if
 /// unregistered).
-pub fn GlobalHotKey::id(self : GlobalHotKey) -> UInt {
+pub fn GlobalHotKey::id(self : GlobalHotKey) -> UInt32 {
   objc2_appkit_hotkey_id(self.handle)
 }
 
 ///|
 /// Virtual keycode passed at registration.
-pub fn GlobalHotKey::keycode(self : GlobalHotKey) -> UInt {
+pub fn GlobalHotKey::keycode(self : GlobalHotKey) -> UInt32 {
   self.keycode_
 }
 
 ///|
 /// Carbon modifier mask passed at registration.
-pub fn GlobalHotKey::modifiers(self : GlobalHotKey) -> UInt {
+pub fn GlobalHotKey::modifiers(self : GlobalHotKey) -> UInt32 {
   self.modifiers_
 }
 
@@ -245,18 +245,17 @@ pub fn GlobalHotKey::unregister(self : GlobalHotKey) -> Unit {
 pub fn GlobalHotKey::as_subscription(
   self : GlobalHotKey,
 ) -> @Objc2Runtime.Subscription {
-  @Objc2Runtime.Subscription::with_active(
-    fn() { self.unregister() },
-    fn() { self.is_active() },
-  )
+  @Objc2Runtime.Subscription::with_active(fn() { self.unregister() }, fn() {
+    self.is_active()
+  })
 }
 
 ///|
 /// Register a global hotkey and return its lifecycle `Subscription`, or `None`
 /// if registration failed.
 pub fn register_global_hotkey(
-  keycode : UInt,
-  modifiers : UInt,
+  keycode : UInt32,
+  modifiers : UInt32,
   on_press : () -> Unit,
 ) -> @Objc2Runtime.Subscription? {
   GlobalHotKey::register(keycode, modifiers, on_press).map(fn(hk) {

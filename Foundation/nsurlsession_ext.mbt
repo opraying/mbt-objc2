@@ -21,9 +21,10 @@ fn parse_url_or_raise(url : String) -> NSURL raise @Objc2Runtime.CocoaError {
   }
 }
 
+///|
 fn extract_response_info(
   resp_opt : @Objc2Runtime.Object?,
-) -> (Int, String?, Array[(String, String)]) {
+) -> (Int32, String?, Array[(String, String)]) {
   match resp_opt {
     Some(resp_obj) => {
       let mime = match NSURLResponse::cast(resp_obj) {
@@ -59,10 +60,10 @@ fn extract_response_info(
 /// Raises `@Objc2Runtime.CocoaError` on invalid URL or transport failure.
 pub async fn fetch_bytes_async(
   url : String,
-  method_? : String = "GET",
-  headers? : Array[(String, String)] = [],
-  body? : Bytes? = None,
-) -> (Int, Array[(String, String)], Bytes) raise @Objc2Runtime.CocoaError {
+  method_~ : String = "GET",
+  headers~ : Array[(String, String)] = [],
+  body~ : Bytes? = None,
+) -> (Int32, Array[(String, String)], Bytes) raise @Objc2Runtime.CocoaError {
   let ns_url = parse_url_or_raise(url)
   let req = NSMutableURLRequest::request_with_url(ns_url)
   req.set_http_method(method_)
@@ -111,7 +112,7 @@ pub fn is_sse_mime_type(mime_type : String?) -> Bool {
 
 ///|
 priv enum HttpStreamEvent {
-  Response(Int, String?, Array[(String, String)])
+  Response(Int32, String?, Array[(String, String)])
   Chunk(Bytes)
   Complete(@Objc2Runtime.CocoaError?)
 }
@@ -124,10 +125,10 @@ pub struct HttpStream {
   priv session : NSURLSession
   priv task : NSURLSessionDataTask
   priv queue : @Objc2Runtime.AsyncQueue[HttpStreamEvent]
-  priv status : Int
+  priv status : Int32
   priv mime : String?
   priv resp_headers : Array[(String, String)]
-  priv pending_chunks : Ref[Int]
+  priv pending_chunks : Ref[Int32]
   priv auto_paused : Ref[Bool]
   priv user_paused : Ref[Bool]
   priv closed : Ref[Bool]
@@ -140,11 +141,11 @@ pub struct HttpStream {
 /// `reload_ignoring_local_cache_data`) and await the initial response headers.
 pub async fn open_http_stream(
   url : String,
-  method_? : String = "GET",
-  headers? : Array[(String, String)] = [],
-  body? : Bytes? = None,
-  request_timeout_sec? : Double = 30.0,
-  resource_timeout_sec? : Double = 86400.0,
+  method_~ : String = "GET",
+  headers~ : Array[(String, String)] = [],
+  body~ : Bytes? = None,
+  request_timeout_sec~ : Double = 30.0,
+  resource_timeout_sec~ : Double = 86400.0,
 ) -> HttpStream raise @Objc2Runtime.CocoaError {
   let ns_url = parse_url_or_raise(url)
   let req = NSMutableURLRequest::request_with_url(ns_url)
@@ -187,7 +188,7 @@ pub async fn open_http_stream(
       _sess,
       _data_task,
       response,
-      complete
+      complete,
     ) => {
       if closed.val {
         complete(NSURLSessionResponseDisposition::cancel())
@@ -196,7 +197,9 @@ pub async fn open_http_stream(
       let (status, mime, resp_headers) = extract_response_info(
         Some(response.as_object()),
       )
-      try queue.try_put(HttpStreamEvent::Response(status, mime, resp_headers)) catch {
+      try
+        queue.try_put(HttpStreamEvent::Response(status, mime, resp_headers))
+      catch {
         _ => ()
       } noraise {
         _ => ()
@@ -207,7 +210,7 @@ pub async fn open_http_stream(
       _me,
       _sess,
       data_task,
-      data
+      data,
     ) => {
       if closed.val || data.len() <= 0L {
         return
@@ -230,7 +233,7 @@ pub async fn open_http_stream(
       _me,
       sess,
       _task,
-      err_opt
+      err_opt,
     ) => {
       let cocoa_err = match err_opt {
         Some(e) => @Objc2Runtime.CocoaError::from_object(Some(e.as_object()))
@@ -310,7 +313,7 @@ pub async fn open_http_stream(
 
 ///|
 /// HTTP status code received for this stream (`200` for non-HTTP responses).
-pub fn HttpStream::status_code(self : HttpStream) -> Int {
+pub fn HttpStream::status_code(self : HttpStream) -> Int32 {
   self.status
 }
 
@@ -439,7 +442,7 @@ pub extend WsMessage with Eq::{equal, not_equal}
 pub extend WsMessage with @debug.Debug::{to_repr}
 
 ///|
-pub impl Show for WsMessage with output(self, logger) {
+pub impl Show for WsMessage with fn output(self, logger) {
   match self {
     Text(s) => logger.write_string("Text(\{s})")
     Binary(b) => logger.write_string("Binary(\{b.length()} bytes)")
@@ -454,8 +457,8 @@ pub extend WsMessage with Show::{output, to_string}
 /// on `NSURLSession.sharedSession`.
 pub fn connect_websocket(
   url : String,
-  protocols? : Array[String] = [],
-  headers? : Array[(String, String)] = [],
+  protocols~ : Array[String] = [],
+  headers~ : Array[(String, String)] = [],
 ) -> NSURLSessionWebSocketTask raise @Objc2Runtime.CocoaError {
   let ns_url = parse_url_or_raise(url)
   let scheme = ns_url.scheme().unwrap_or("").to_lower()
@@ -527,14 +530,12 @@ pub async fn ws_receive_async(
 }
 
 ///|
-fn truncate_utf8_bytes(bytes : Bytes, max_len : Int) -> Bytes {
+fn truncate_utf8_bytes(bytes : Bytes, max_len : Int32) -> Bytes {
   if bytes.length() <= max_len {
     return bytes
   }
   let mut end = max_len
-  while end > 0 &&
-        (bytes[end].to_int() & 0xC0) == 0x80 &&
-        max_len - end < 4 {
+  while end > 0 && (bytes[end].to_int() & 0xC0) == 0x80 && max_len - end < 4 {
     end = end - 1
   }
   bytes[:end].to_owned()
@@ -546,8 +547,8 @@ fn truncate_utf8_bytes(bytes : Bytes, max_len : Int) -> Bytes {
 /// and optional `reason` bytes (truncated on a UTF-8 boundary to `<= 123` bytes).
 pub fn ws_close(
   task : NSURLSessionWebSocketTask,
-  code? : Int = 1000,
-  reason? : Bytes = b"",
+  code~ : Int32 = 1000,
+  reason~ : Bytes = b"",
 ) -> Unit {
   let mapped = if code == 1005 { 1000 } else { code }
   let close_code = NSURLSessionWebSocketCloseCode::from_raw(mapped.to_int64())

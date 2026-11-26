@@ -4,41 +4,77 @@
 
 ///|
 fn pty(spelling : String, encode : String) -> TypeIr {
-  { spelling, encode, nullability: None }
+  { spelling, encode, nullability: None, }
 }
 
 ///|
 fn cfn(name : String, ret : TypeIr, args : Array[ArgIr]) -> FnIr {
-  { name, framework: "", return_ty: ret, args }
+  { name, framework: "", return_ty: ret, args, }
 }
 
 ///|
 test "partial_functions: absent from a parsed slice or an unparsed slice" {
   let both = cfn("Shared", pty("int32_t", "i"), [])
-  let mac_only = cfn("SCDynamicStoreCopyConsoleUser", pty("CFStringRef", "^{__CFString=}"), [])
+  let mac_only = cfn(
+    "SCDynamicStoreCopyConsoleUser",
+    pty("CFStringRef", "^{__CFString=}"),
+    [],
+  )
   let sym = cfn("@sym:kMacOnly", pty("CFStringRef", "^{__CFString=}"), [])
-  let mac : HeaderIr = { classes: [], functions: [both, mac_only, sym], constants: [], docs: Map([]) }
-  let ios : HeaderIr = { classes: [], functions: [both], constants: [], docs: Map([]) }
-  let slices : Array[SliceIr] = [{ target: MacOS, ir: mac }, { target: IOSSim, ir: ios }]
+  let mac : HeaderIr = {
+    classes: [],
+    functions: [both, mac_only, sym],
+    constants: [],
+    docs: Map([]),
+  }
+  let ios : HeaderIr = {
+    classes: [],
+    functions: [both],
+    constants: [],
+    docs: Map([]),
+  }
+  let slices : Array[SliceIr] = [
+    { target: MacOS, ir: mac, },
+    { target: IOSSim, ir: ios, },
+  ]
   let primary : Array[PlatformTarget] = [MacOS, IOSSim]
-  inspect(joined(partial_functions(slices, primary)), content="SCDynamicStoreCopyConsoleUser")
+  inspect(
+    joined(partial_functions(slices, primary)),
+    content="SCDynamicStoreCopyConsoleUser",
+  )
   // Absent from a secondary slice it did not parse on (Metal on watchOS):
   // not partial; the package is unsupported there.
-  inspect(joined(partial_functions(slices, primary)), content="SCDynamicStoreCopyConsoleUser")
-  // Present on a secondary slice but missing from a parsed one: partial.
-  let tv : HeaderIr = { classes: [], functions: [both, mac_only], constants: [], docs: Map([]) }
   inspect(
-    joined(partial_functions([{ target: MacOS, ir: mac }, { target: TvOSSim, ir: tv }], primary)),
+    joined(partial_functions(slices, primary)),
+    content="SCDynamicStoreCopyConsoleUser",
+  )
+  // Present on a secondary slice but missing from a parsed one: partial.
+  let tv : HeaderIr = {
+    classes: [],
+    functions: [both, mac_only],
+    constants: [],
+    docs: Map([]),
+  }
+  inspect(
+    joined(
+      partial_functions(
+        [{ target: MacOS, ir: mac, }, { target: TvOSSim, ir: tv, }],
+        primary,
+      ),
+    ),
     content="Shared | SCDynamicStoreCopyConsoleUser",
   )
   // The unit did not parse on a primary slice (CarPlay has no macOS
   // framework): everything is partial.
   inspect(
-    joined(partial_functions([{ target: IOSSim, ir: mac }], primary)),
+    joined(partial_functions([{ target: IOSSim, ir: mac, }], primary)),
     content="Shared | SCDynamicStoreCopyConsoleUser",
   )
   // Single-slice debugging run: nothing is partial.
-  inspect(partial_functions([{ target: MacOS, ir: mac }], [MacOS]).length(), content="0")
+  inspect(
+    partial_functions([{ target: MacOS, ir: mac, }], [MacOS]).length(),
+    content="0",
+  )
 }
 
 ///|
@@ -46,14 +82,18 @@ test "weak C function: dlsym-resolved stub, never bound to the Apple symbol" {
   let ir : HeaderIr = {
     classes: [],
     functions: [
-      cfn("Shared", pty("int32_t", "i"), [{ name: "x", ty: pty("int32_t", "i") }]),
-      cfn("PlatformOnly", pty("int32_t", "i"), [{ name: "x", ty: pty("int32_t", "i") }]),
+      cfn("Shared", pty("int32_t", "i"), [
+        { name: "x", ty: pty("int32_t", "i"), },
+      ]),
+      cfn("PlatformOnly", pty("int32_t", "i"), [
+        { name: "x", ty: pty("int32_t", "i"), },
+      ]),
       cfn("PlatformVoid", pty("void", "v"), []),
       cfn("PlatformCF", pty("CFStringRef", "^{__CFString=}"), [
-        { name: "s", ty: pty("CFStringRef", "^{__CFString=}") },
+        { name: "s", ty: pty("CFStringRef", "^{__CFString=}"), },
       ]),
       cfn("NSStringFromPlatformThing", pty("NSString *", "@"), [
-        { name: "v", ty: pty("NSInteger", "q") },
+        { name: "v", ty: pty("NSInteger", "q"), },
       ]),
     ],
     constants: [],
@@ -85,13 +125,21 @@ test "weak C function: dlsym-resolved stub, never bound to the Apple symbol" {
     ),
     content="true",
   )
-  inspect(out.c.contains("static void objc2_na_PlatformVoid(void) {}"), content="true")
-  inspect(out.c.contains("static void *objc2_na_PlatformCF(void *s)"), content="true")
+  inspect(
+    out.c.contains("static void objc2_na_PlatformVoid(void) {}"),
+    content="true",
+  )
+  inspect(
+    out.c.contains("static void *objc2_na_PlatformCF(void *s)"),
+    content="true",
+  )
   // No extern prototype for a weak function (it would be an undefined
   // symbol on the platform that lacks it).
   inspect(out.c.contains("int32_t PlatformOnly(int32_t x);"), content="false")
   inspect(
-    out.c.contains("void *objc2_weak_symbol(void **cache, const char *name, void *fallback);"),
+    out.c.contains(
+      "void *objc2_weak_symbol(void **cache, const char *name, void *fallback);",
+    ),
     content="true",
   )
   // id-returning wrappers keep their shape (wrap of NULL → None).
@@ -109,9 +157,12 @@ test "merge_union over 3+ slices keeps macOS-vs-rest float variants" {
     class_method: false,
     selector: "setPosition:",
     return_ty: pty("void", "v"),
-    args: [{ name: "position", ty: v3d }],
+    args: [{ name: "position", ty: v3d, }],
   }
-  let set_ios : MethodIr = { ..set_mac, args: [{ name: "position", ty: v3f }] }
+  let set_ios : MethodIr = {
+    ..set_mac,
+    args: [{ name: "position", ty: v3f, }],
+  }
   let tv_only : MethodIr = {
     class_method: false,
     selector: "focusThing",
@@ -120,7 +171,14 @@ test "merge_union over 3+ slices keeps macOS-vs-rest float variants" {
   }
   let node = fn(ms : Array[MethodIr]) -> HeaderIr {
     {
-      classes: [{ name: "SCNNode", super_name: Some("NSObject"), framework: "SceneKit", methods: ms }],
+      classes: [
+        {
+          name: "SCNNode",
+          super_name: Some("NSObject"),
+          framework: "SceneKit",
+          methods: ms,
+        },
+      ],
       functions: [],
       constants: [],
       docs: Map([]),
@@ -128,10 +186,10 @@ test "merge_union over 3+ slices keeps macOS-vs-rest float variants" {
   }
   let un = merge_union(
     [
-      { target: MacOS, ir: node([set_mac]) },
-      { target: IOSSim, ir: node([set_ios]) },
-      { target: TvOSSim, ir: node([set_ios, tv_only]) },
-      { target: VisionOSSim, ir: node([set_ios]) },
+      { target: MacOS, ir: node([set_mac]), },
+      { target: IOSSim, ir: node([set_ios]), },
+      { target: TvOSSim, ir: node([set_ios, tv_only]), },
+      { target: VisionOSSim, ir: node([set_ios]), },
     ],
     "SceneKit",
   )
@@ -151,7 +209,12 @@ test "C-only (alt slice) emit keeps long-tail struct stubs the trampolines do no
         super_name: Some("NSObject"),
         framework: "GLKit",
         methods: [
-          { selector: "position", class_method: false, return_ty: v4, args: [] },
+          {
+            selector: "position",
+            class_method: false,
+            return_ty: v4,
+            args: [],
+          },
         ],
       },
     ],
@@ -161,10 +224,16 @@ test "C-only (alt slice) emit keeps long-tail struct stubs the trampolines do no
   }
   let cfg = TranslationConfig::empty()
   let full = emit_with_config(ir, "x.generated.m", cfg).unwrap()
-  inspect(full.c.contains("objc2_GLKEffectPropertyLight_position_pack("), content="true")
+  inspect(
+    full.c.contains("objc2_GLKEffectPropertyLight_position_pack("),
+    content="true",
+  )
   cfg.emit_mbt = false
   let c_only = emit_with_config(ir, "x.generated.m", cfg).unwrap()
-  inspect(c_only.c.contains("objc2_GLKEffectPropertyLight_position_pack("), content="true")
+  inspect(
+    c_only.c.contains("objc2_GLKEffectPropertyLight_position_pack("),
+    content="true",
+  )
   inspect(c_only.mbt, content="")
 }
 
@@ -177,9 +246,9 @@ test "plain-C prelude declares every runtime helper a stub uses" {
     classes: [],
     functions: [
       cfn("CFStreamCreatePairWithSocketToCFHost", pty("void", "v"), [
-        { name: "alloc", ty: pty("CFAllocatorRef", "^{__CFAllocator=}") },
-        { name: "readStream", ty: rs },
-        { name: "writeStream", ty: ws },
+        { name: "alloc", ty: pty("CFAllocatorRef", "^{__CFAllocator=}"), },
+        { name: "readStream", ty: rs, },
+        { name: "writeStream", ty: ws, },
       ]),
     ],
     constants: [],
@@ -193,10 +262,13 @@ test "plain-C prelude declares every runtime helper a stub uses" {
     content="true",
   )
   // Declared before the first use.
-  let decl = out.c.find("void objc2_set_lane_i64(int32_t idx, int64_t v);").unwrap()
+  let decl = out.c
+    .find("void objc2_set_lane_i64(int32_t idx, int64_t v);")
+    .unwrap()
   let used = out.c.find("  objc2_set_lane_i64(").unwrap()
   inspect(decl < used, content="true")
 }
+
 ///|
 test "framework without umbrella: import every header minus skipped modules" {
   let cfg = parse_config(
@@ -217,19 +289,32 @@ test "framework without umbrella: import every header minus skipped modules" {
     ),
   )
   // A unit with a custom `import` keeps it.
-  let u = sdk_unit("IOKit", "IOKit.m", "<IOKit/IOKitLib.h>", "IOKit/translation-config.toml", "io-kit.generated", "")
-  inspect(unit_slice_source(u, cfg, "IOKit", "/nonexistent", false), content="#import <IOKit/IOKitLib.h>\n")
+  let u = sdk_unit(
+    "IOKit", "IOKit.m", "<IOKit/IOKitLib.h>", "IOKit/translation-config.toml", "io-kit.generated",
+    "",
+  )
+  inspect(
+    unit_slice_source(u, cfg, "IOKit", "/nonexistent", false),
+    content="#import <IOKit/IOKitLib.h>\n",
+  )
   // Default umbrella import with no SDK headers found: unchanged.
-  let d = sdk_unit("IOKit", "IOKit.m", "<IOKit/IOKit.h>", "IOKit/translation-config.toml", "io-kit.generated", "")
-  inspect(unit_slice_source(d, cfg, "IOKit", "/nonexistent", false), content="#import <IOKit/IOKit.h>\n")
+  let d = sdk_unit(
+    "IOKit", "IOKit.m", "<IOKit/IOKit.h>", "IOKit/translation-config.toml", "io-kit.generated",
+    "",
+  )
+  inspect(
+    unit_slice_source(d, cfg, "IOKit", "/nonexistent", false),
+    content="#import <IOKit/IOKit.h>\n",
+  )
 }
+
 ///|
 test "generate -j: a package's own classes in the known map stay local" {
   let known : Map[String, String] = Map([])
   known.set("NSObject", "Foundation")
   known.set("CALayer", "QuartzCore")
   known.set("NSManagedObjectModel", "CoreData")
-  let wave : Map[String, Int] = Map([])
+  let wave : Map[String, Int32] = Map([])
   wave.set("Foundation", 0)
   wave.set("QuartzCore", 1)
   wave.set("AppKit", 2)
@@ -250,51 +335,87 @@ test "generate -j: a package's own classes in the known map stay local" {
   inspect(app.get("NSManagedObjectModel") is None, content="true")
   inspect(app.get("CALayer") == Some("QuartzCore"), content="true")
 }
+
 ///|
 test "union: struct pointers differing in float width are variants, not one word" {
-  let pd : TypeIr = { spelling: "SCNVector3 *", encode: "^{SCNVector3=ddd}", nullability: None }
-  let pf : TypeIr = { spelling: "SCNVector3 *", encode: "^{SCNVector3=fff}", nullability: None }
+  let pd : TypeIr = {
+    spelling: "SCNVector3 *",
+    encode: "^{SCNVector3=ddd}",
+    nullability: None,
+  }
+  let pf : TypeIr = {
+    spelling: "SCNVector3 *",
+    encode: "^{SCNVector3=fff}",
+    nullability: None,
+  }
   inspect(widen_type(pd, Map([]), pf, Map([])) is None, content="true")
   let get_mac : MethodIr = {
     class_method: false,
     selector: "getBoundingSphereCenter:radius:",
     return_ty: pty("BOOL", "B"),
-    args: [{ name: "center", ty: pd }, { name: "radius", ty: pty("CGFloat *", "^d") }],
+    args: [
+      { name: "center", ty: pd, },
+      { name: "radius", ty: pty("CGFloat *", "^d"), },
+    ],
   }
   let get_ios : MethodIr = {
     ..get_mac,
-    args: [{ name: "center", ty: pf }, { name: "radius", ty: pty("CGFloat *", "^f") }],
+    args: [
+      { name: "center", ty: pf, },
+      { name: "radius", ty: pty("CGFloat *", "^f"), },
+    ],
   }
   let node = fn(m : MethodIr) -> HeaderIr {
     {
-      classes: [{ name: "SCNNode", super_name: Some("NSObject"), framework: "SceneKit", methods: [m] }],
+      classes: [
+        {
+          name: "SCNNode",
+          super_name: Some("NSObject"),
+          framework: "SceneKit",
+          methods: [m],
+        },
+      ],
       functions: [],
       constants: [],
       docs: Map([]),
     }
   }
   let un = merge_union(
-    [{ target: MacOS, ir: node(get_mac) }, { target: IOSSim, ir: node(get_ios) }],
+    [
+      { target: MacOS, ir: node(get_mac), },
+      { target: IOSSim, ir: node(get_ios), },
+    ],
     "SceneKit",
   )
-  inspect(joined(un.long_tail), content="SCNNode.getBoundingSphereCenter:radius:")
+  inspect(
+    joined(un.long_tail),
+    content="SCNNode.getBoundingSphereCenter:radius:",
+  )
 }
+
 ///|
 test "symbol constants: CamelCase keeps the snake name over a native snake symbol" {
   let ns = pty("NSString *", "@")
   let ir : HeaderIr = {
     classes: [],
-    functions: [cfn("@sym:ar_error_domain", ns, []), cfn("@sym:ARErrorDomain", ns, [])],
+    functions: [
+      cfn("@sym:ar_error_domain", ns, []),
+      cfn("@sym:ARErrorDomain", ns, []),
+    ],
     constants: [],
     docs: Map([]),
   }
   let out = emit(ir, "x.generated.m").unwrap()
   inspect(
-    out.mbt.contains("pub fn ar_error_domain() -> Object? {\n  @Objc2Runtime.symbol_id(b\"ARErrorDomain\")"),
+    out.mbt.contains(
+      "pub fn ar_error_domain() -> Object? {\n  @Objc2Runtime.symbol_id(b\"ARErrorDomain\")",
+    ),
     content="true",
   )
   inspect(
-    out.mbt.contains("pub fn ar_error_domain_2() -> Object? {\n  @Objc2Runtime.symbol_id(b\"ar_error_domain\")"),
+    out.mbt.contains(
+      "pub fn ar_error_domain_2() -> Object? {\n  @Objc2Runtime.symbol_id(b\"ar_error_domain\")",
+    ),
     content="true",
   )
 }

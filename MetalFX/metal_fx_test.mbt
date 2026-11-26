@@ -36,7 +36,9 @@ fn spatial_desc() -> @MetalFX.MTLFXSpatialScalerDescriptor {
   desc.set_output_height(64UL)
   desc.set_color_texture_format(@Metal.MTLPixelFormatBGRA8Unorm)
   desc.set_output_texture_format(@Metal.MTLPixelFormatBGRA8Unorm)
-  desc.set_color_processing_mode(@MetalFX.MTLFXSpatialScalerColorProcessingModePerceptual)
+  desc.set_color_processing_mode(
+    @MetalFX.MTLFXSpatialScalerColorProcessingModePerceptual,
+  )
   desc
 }
 
@@ -50,8 +52,13 @@ test "MTLFXSpatialScalerDescriptor size round-trip" {
   assert_eq(desc.output_height(), 64UL)
   assert_eq(desc.color_texture_format(), @Metal.MTLPixelFormatBGRA8Unorm)
   assert_eq(desc.output_texture_format(), @Metal.MTLPixelFormatBGRA8Unorm)
-  desc.set_color_processing_mode(@MetalFX.MTLFXSpatialScalerColorProcessingModeHDR)
-  assert_eq(desc.color_processing_mode(), @MetalFX.MTLFXSpatialScalerColorProcessingModeHDR)
+  desc.set_color_processing_mode(
+    @MetalFX.MTLFXSpatialScalerColorProcessingModeHDR,
+  )
+  assert_eq(
+    desc.color_processing_mode(),
+    @MetalFX.MTLFXSpatialScalerColorProcessingModeHDR,
+  )
   assert_eq(@MetalFX.MTLFXSpatialScalerColorProcessingModeLinear, 1L)
 }
 
@@ -59,17 +66,29 @@ test "MTLFXSpatialScalerDescriptor size round-trip" {
 test "MTLFXSpatialScaler built from the descriptor mirrors it" {
   guard metalfx_present() else { return }
   let device = system_ns_device()
-  guard @MetalFX.MTLFXSpatialScalerDescriptor::supports_device(@Metal.MTLDevice::from_object(device.as_object())) else {
+  guard @MetalFX.MTLFXSpatialScalerDescriptor::supports_device(
+    @Metal.MTLDevice::from_object(device.as_object()),
+  ) else {
     return
   }
-  let scaler_obj = need(spatial_desc().new_spatial_scaler_with_device(@Metal.MTLDevice::from_object(device.as_object())), "newSpatialScalerWithDevice:")
-  let scaler = @MetalFX.MTLFXSpatialScalerBase::from_object(scaler_obj.as_object())
+  let scaler_obj = need(
+    spatial_desc().new_spatial_scaler_with_device(
+      @Metal.MTLDevice::from_object(device.as_object()),
+    ),
+    "newSpatialScalerWithDevice:",
+  )
+  let scaler = @MetalFX.MTLFXSpatialScalerBase::from_object(
+    scaler_obj.as_object(),
+  )
   assert_eq(scaler.input_width(), 64UL)
   assert_eq(scaler.input_height(), 32UL)
   assert_eq(scaler.output_width(), 128UL)
   assert_eq(scaler.output_height(), 64UL)
   assert_eq(scaler.color_texture_format(), @Metal.MTLPixelFormatBGRA8Unorm)
-  assert_eq(scaler.color_processing_mode(), @MetalFX.MTLFXSpatialScalerColorProcessingModePerceptual)
+  assert_eq(
+    scaler.color_processing_mode(),
+    @MetalFX.MTLFXSpatialScalerColorProcessingModePerceptual,
+  )
   assert_true(!scaler.color_texture_usage().is_empty())
   scaler.set_input_content_width(48UL)
   scaler.set_input_content_height(24UL)
@@ -102,15 +121,26 @@ test "MTLFXTemporalScalerDescriptor round-trip and temporal scaler" {
   assert_eq(desc.input_content_max_scale(), 2.5)
 
   let device = system_ns_device()
-  guard @MetalFX.MTLFXTemporalScalerDescriptor::supports_device(@Metal.MTLDevice::from_object(device.as_object())) else {
+  guard @MetalFX.MTLFXTemporalScalerDescriptor::supports_device(
+    @Metal.MTLDevice::from_object(device.as_object()),
+  ) else {
     return
   }
-  let lo = @MetalFX.MTLFXTemporalScalerDescriptor::supported_input_content_min_scale_for_device(@Metal.MTLDevice::from_object(device.as_object()))
-  let hi = @MetalFX.MTLFXTemporalScalerDescriptor::supported_input_content_max_scale_for_device(@Metal.MTLDevice::from_object(device.as_object()))
+  let lo = @MetalFX.MTLFXTemporalScalerDescriptor::supported_input_content_min_scale_for_device(
+    @Metal.MTLDevice::from_object(device.as_object()),
+  )
+  let hi = @MetalFX.MTLFXTemporalScalerDescriptor::supported_input_content_max_scale_for_device(
+    @Metal.MTLDevice::from_object(device.as_object()),
+  )
   assert_true(lo >= 1.0 && hi >= lo)
   desc.set_input_content_properties_enabled(false)
   let scaler = @MetalFX.MTLFXTemporalScalerBase::from_object(
-    need(desc.new_temporal_scaler_with_device(@Metal.MTLDevice::from_object(device.as_object())), "newTemporalScalerWithDevice:").as_object(),
+    need(
+      desc.new_temporal_scaler_with_device(
+        @Metal.MTLDevice::from_object(device.as_object()),
+      ),
+      "newTemporalScalerWithDevice:",
+    ).as_object(),
   )
   assert_eq(scaler.color_texture_format(), @Metal.MTLPixelFormatRGBA16Float)
   assert_eq(scaler.depth_texture_format(), @Metal.MTLPixelFormatDepth32Float)

@@ -32,7 +32,11 @@ test "QLThumbnailGenerator shared" {
   let again = @QuickLookThumbnailing.QLThumbnailGenerator::shared_generator()
   assert_true(gen.as_object() == again.as_object())
   assert_true(
-    need(@QuickLookThumbnailing.QLThumbnailGenerator::description(), "description").length() > 0,
+    need(
+      @QuickLookThumbnailing.QLThumbnailGenerator::description(),
+      "description",
+    ).length() >
+    0,
   )
 }
 
@@ -53,7 +57,9 @@ test "QLThumbnailGenerationRequest properties round-trip" {
   assert_false(req.icon_mode())
   req.set_icon_mode(true)
   assert_true(req.icon_mode())
-  let reply = @QuickLookThumbnailing.QLThumbnailReply::reply_with_image_file_url(url)
+  let reply = @QuickLookThumbnailing.QLThumbnailReply::reply_with_image_file_url(
+    url,
+  )
   reply.set_extension_badge("PNG")
   assert_eq(reply.extension_badge(), "PNG")
 }
@@ -66,12 +72,14 @@ test "QLThumbnailGenerator renders and saves a thumbnail for a PNG" {
   let fm = @Foundation.NSFileManager::default_manager()
   @Objc2Runtime.run_async(() => {
     let gen = @QuickLookThumbnailing.QLThumbnailGenerator::shared_generator()
-    let request = () => @QuickLookThumbnailing.QLThumbnailGenerationRequest::alloc().init_with_file_at_url(
-      url,
-      size=@CoreFoundation.CGSize::new(32.0, 32.0),
-      scale=1.0,
-      representation_types=@QuickLookThumbnailing.QLThumbnailGenerationRequestRepresentationTypes::all(),
-    )
+    let request = () => {
+      @QuickLookThumbnailing.QLThumbnailGenerationRequest::alloc().init_with_file_at_url(
+        url,
+        size=@CoreFoundation.CGSize::new(32.0, 32.0),
+        scale=1.0,
+        representation_types=@QuickLookThumbnailing.QLThumbnailGenerationRequestRepresentationTypes::all(),
+      )
+    }
     let rep = need(
       gen.generate_best_representation_for_request_async(request()),
       "no representation",
@@ -96,7 +104,7 @@ test "QLThumbnailGenerator renders and saves a thumbnail for a PNG" {
     )
   })
   assert_true(fm.file_exists_at_path(out_path))
-  try ignore(fm.remove_item_at_path(out_path)) catch {
+  ignore(fm.remove_item_at_path(out_path)) catch {
     _ => ()
   }
 }
@@ -110,5 +118,8 @@ test "QLThumbnailErrorDomain and enum values match the headers" {
   assert_eq(@QuickLookThumbnailing.QLThumbnailErrorRequestCancelled, 5L)
   assert_eq(@QuickLookThumbnailing.QLThumbnailErrorNoCachedThumbnail, 2L)
   assert_eq(@QuickLookThumbnailing.QLThumbnailRepresentationTypeThumbnail, 2L)
-  assert_eq(@QuickLookThumbnailing.QLThumbnailGenerationRequestRepresentationTypes::all().bits(), -1L)
+  assert_eq(
+    @QuickLookThumbnailing.QLThumbnailGenerationRequestRepresentationTypes::all().bits(),
+    -1L,
+  )
 }

@@ -35,7 +35,9 @@ test "SFCertificatePanel shared" {
     @SecurityInterface.SFCertificatePanel::shared_certificate_panel(),
     "again",
   )
-  assert_true(again.as_nspanel().as_nsobject().is_equal(panel.as_nspanel().as_nsobject()))
+  assert_true(
+    again.as_nspanel().as_nsobject().is_equal(panel.as_nspanel().as_nsobject()),
+  )
 }
 
 ///|

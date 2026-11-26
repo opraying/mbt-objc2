@@ -52,7 +52,9 @@ test "SCNScene graph, SCNBox geometry, and 3D transforms" {
   assert_eq(box.length(), 6.0)
   assert_eq(box.chamfer_radius(), 0.25)
 
-  let box_node = @SceneKit.SCNNode::node_with_geometry(Some(box.as_scngeometry()))
+  let box_node = @SceneKit.SCNNode::node_with_geometry(
+    Some(box.as_scngeometry()),
+  )
   box_node.set_name(Some(@Foundation.NSString::of("crate")))
   @SceneKit.SCNTransaction::with_disabled_actions(fn() {
     box_node.set_position((3.0, 4.0, 5.0))

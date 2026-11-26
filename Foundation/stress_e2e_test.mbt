@@ -20,7 +20,9 @@ extern "C" fn stress_getenv(name : Bytes) -> @Objc2Runtime.Ptr = "getenv"
 
 ///|
 fn stress_high_load() -> Bool {
-  !@Objc2Runtime.ptr_is_null(stress_getenv(@Objc2Runtime.cstring("OBJC2_STRESS")))
+  !@Objc2Runtime.ptr_is_null(
+    stress_getenv(@Objc2Runtime.cstring("OBJC2_STRESS")),
+  )
 }
 
 ///|
@@ -56,11 +58,11 @@ test "stress: Scoped GIL multi-threaded contention and 0->N->0 transitions" {
     // Phase B: create a MoonBit Block (sources > base), hammer concurrently
     // from `threads` GCD workers AND the main thread simultaneously.
     let counter = Ref(0)
-    let blk = @Objc2Runtime.block_void(fn() {
-      counter.val = counter.val + 1
-    }).unwrap()
+    let blk = @Objc2Runtime.block_void(fn() { counter.val = counter.val + 1 }).unwrap()
     assert_true(@Objc2Runtime.gil_source_count() > base_sources)
-    let group = @Objc2Runtime.stress_dispatch_start(blk, threads, iters_per_thread)
+    let group = @Objc2Runtime.stress_dispatch_start(
+      blk, threads, iters_per_thread,
+    )
     // Concurrently hammer ObjC calls & object churn from the main thread!
     @Objc2Runtime.autoreleasepool(fn() {
       for _ in 0..<main_iters {
@@ -118,13 +120,19 @@ test "stress: >=1M Object + CFRetained + Block ref churn and RSS curve" {
             // 1. ObjC Object churn (NSObject + NSString + NSData)
             let obj = @Foundation.NSObject::new()
             let s = @Foundation.NSString::of("stress-payload-0123456789")
-            let d = s.data_using_encoding(@Foundation.NSStringEncoding(@Foundation.NSUTF8StringEncoding)).unwrap()
+            let d = s
+              .data_using_encoding(
+                @Foundation.NSStringEncoding(@Foundation.NSUTF8StringEncoding),
+              )
+              .unwrap()
             if d.length() == 0UL {
               abort("empty data")
             }
             ignore(obj)
             // 2. CFRetained churn (CFString adopt + drop)
-            let retained = @Objc2Runtime.cfstring_from_string("cf-stress-payload").unwrap()
+            let retained = @Objc2Runtime.cfstring_from_string(
+              "cf-stress-payload",
+            ).unwrap()
             retained.release()
             // 3. Block create + drop churn (every 10th iter to mix in block RC)
             if j % 10 == 0 {
@@ -175,7 +183,9 @@ test "stress: real NSURLSession data + file download + NSOperationQueue async" {
   @Objc2Runtime.run_async(() => {
     let session = @Foundation.NSURLSession::shared_session()
     let url = @Foundation.NSURL::url_with_string(
-      @Foundation.NSString::of("data:text/plain;base64,b2JqYzItd2F2ZTMtc3RyZXNz"),
+      @Foundation.NSString::of(
+        "data:text/plain;base64,b2JqYzItd2F2ZTMtc3RyZXNz",
+      ),
     ).unwrap()
     for _ in 0..<n_tasks {
       let (data, _resp) = session.data_from_url_async(url)
@@ -205,31 +215,34 @@ test "stress: real NSURLSession data + file download + NSOperationQueue async" {
     )
     let session = @Foundation.NSURLSession::shared_session()
     let dl_ok = Ref(false)
-    let task = session.download_task_with_url_completion_handler(
-      file_url,
-      fn(loc_opt, _resp_opt, err_opt) {
-        if err_opt is None {
-          match loc_opt {
-            Some(loc) =>
-              match @Foundation.NSData::data_with_contents_of_url(loc) {
-                Some(d) =>
-                  if d.length() == 27UL {
-                    dl_ok.val = true
-                  }
-                None => ()
-              }
-            None => ()
-          }
+    let task = session.download_task_with_url_completion_handler(file_url, fn(
+      loc_opt,
+      _resp_opt,
+      err_opt,
+    ) {
+      if err_opt is None {
+        match loc_opt {
+          Some(loc) =>
+            match @Foundation.NSData::data_with_contents_of_url(loc) {
+              Some(d) => if d.length() == 27UL { dl_ok.val = true }
+              None => ()
+            }
+          None => ()
         }
-      },
-    )
+      }
+    })
     task.as_nsurlsessiontask().resume_()
     // Pump runloop briefly until download callback finishes (up to 3s).
     let start = stress_now_ns()
     while !dl_ok.val && stress_now_ns() - start < 3_000_000_000UL {
       let rl = @Foundation.NSRunLoop::current_run_loop()
       let until = @Foundation.NSDate::date_with_time_interval_since_now(0.01)
-      ignore(rl.run_mode(@Foundation.NSRunLoop::default_mode().unwrap(), before_date=until))
+      ignore(
+        rl.run_mode(
+          @Foundation.NSRunLoop::default_mode().unwrap(),
+          before_date=until,
+        ),
+      )
     }
     assert_true(dl_ok.val)
   }
@@ -243,6 +256,8 @@ test "stress: real NSURLSession data + file download + NSOperationQueue async" {
   })
   assert_true(barrier_ok.val)
   if heavy {
-    println("stress[async] DONE data_tasks=\{n_tasks} download_ok=true barrier_ok=true")
+    println(
+      "stress[async] DONE data_tasks=\{n_tasks} download_ok=true barrier_ok=true",
+    )
   }
 }

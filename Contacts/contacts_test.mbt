@@ -31,28 +31,22 @@ test "CNMutableContact, CNLabeledValue, CNPhoneNumber, CNMutablePostalAddress, a
     ),
     "CNPhoneNumber",
   )
-  assert_eq(
-    phone.string_value(),
-    "+44 20 7946 0999",
-  )
+  assert_eq(phone.string_value(), "+44 20 7946 0999")
   let labeled_phone = @Contacts.CNLabeledValue::labeled_value_with_label(
-      Some(@Foundation.NSString::of("_$!<Mobile>!$_")),
-      value=phone.as_nsobject(),
-    )
+    Some(@Foundation.NSString::of("_$!<Mobile>!$_")),
+    value=phone.as_nsobject(),
+  )
   contact.set_phone_numbers(@Foundation.NSArray::of([labeled_phone]))
 
   let email_val = @Foundation.NSString::of("ada@analytical.org")
   let labeled_email = @Contacts.CNLabeledValue::labeled_value_with_label(
-      Some(@Foundation.NSString::of("_$!<Work>!$_")),
-      value=email_val.as_nsobject(),
-    )
-  let relabeled_email = labeled_email.labeled_value_by_setting_label(
-      Some(@Foundation.NSString::of("_$!<Home>!$_")),
-    )
-  assert_eq(
-    need(relabeled_email.label(), "relabeled.label"),
-    "_$!<Home>!$_",
+    Some(@Foundation.NSString::of("_$!<Work>!$_")),
+    value=email_val.as_nsobject(),
   )
+  let relabeled_email = labeled_email.labeled_value_by_setting_label(
+    Some(@Foundation.NSString::of("_$!<Home>!$_")),
+  )
+  assert_eq(need(relabeled_email.label(), "relabeled.label"), "_$!<Home>!$_")
   contact.set_email_addresses(@Foundation.NSArray::of([labeled_email]))
 
   let addr = @Contacts.CNMutablePostalAddress::new()
@@ -68,15 +62,15 @@ test "CNMutableContact, CNLabeledValue, CNPhoneNumber, CNMutablePostalAddress, a
   assert_eq(addr.iso_country_code(), "GB")
 
   let formatted_addr = @Contacts.CNPostalAddressFormatter::string_from_postal_address_style(
-      addr.as_cnpostaladdress(),
-      0L,
-    )
+    addr.as_cnpostaladdress(),
+    0L,
+  )
   assert_true(formatted_addr.contains("London"))
 
   let labeled_addr = @Contacts.CNLabeledValue::labeled_value_with_label(
-      Some(@Foundation.NSString::of("_$!<Work>!$_")),
-      value=addr.as_nsobject(),
-    )
+    Some(@Foundation.NSString::of("_$!<Work>!$_")),
+    value=addr.as_nsobject(),
+  )
   contact.set_postal_addresses(@Foundation.NSArray::of([labeled_addr]))
 
   // Format full name via CNContactFormatter
@@ -103,7 +97,9 @@ test "CNContactVCardSerialization round-trip (dataWithContacts and contactsWithD
   )
   assert_true(vcard_data.length() > 20UL)
 
-  let parsed = @Contacts.CNContactVCardSerialization::contacts_with_data(vcard_data)
+  let parsed = @Contacts.CNContactVCardSerialization::contacts_with_data(
+    vcard_data,
+  )
   assert_eq(parsed.count(), 1UL)
   let first_obj = need(parsed.object_at_index(0UL), "parsed[0]")
   let first_contact : @Contacts.CNContact = need(
@@ -112,40 +108,34 @@ test "CNContactVCardSerialization round-trip (dataWithContacts and contactsWithD
   )
   assert_eq(first_contact.given_name(), "Grace")
   assert_eq(first_contact.family_name(), "Hopper")
-  assert_eq(
-    first_contact.organization_name(),
-    "US Navy",
-  )
+  assert_eq(first_contact.organization_name(), "US Navy")
 }
 
 ///|
 test "CNSocialProfile, CNInstantMessageAddress, CNContactRelation, CNMutableGroup, and predicates" {
   let sp_alloc = @Contacts.CNSocialProfile::alloc()
   let sp = sp_alloc.init_with_url_string(
-      url_string=@Foundation.NSString::of("https://github.com/moonbitlang"),
-      username=@Foundation.NSString::of("moonbitlang"),
-      user_identifier=@Foundation.NSString::of("uid-1"),
-      service=@Foundation.NSString::of("GitHub"),
-    )
-  assert_eq(
-    sp.url_string(),
-    "https://github.com/moonbitlang",
+    url_string=@Foundation.NSString::of("https://github.com/moonbitlang"),
+    username=@Foundation.NSString::of("moonbitlang"),
+    user_identifier=@Foundation.NSString::of("uid-1"),
+    service=@Foundation.NSString::of("GitHub"),
   )
+  assert_eq(sp.url_string(), "https://github.com/moonbitlang")
   assert_eq(sp.username(), "moonbitlang")
   assert_eq(sp.user_identifier(), "uid-1")
   assert_eq(sp.service(), "GitHub")
 
   let im_alloc = @Contacts.CNInstantMessageAddress::alloc()
   let im = im_alloc.init_with_username(
-      @Foundation.NSString::of("ada_l"),
-      service=@Foundation.NSString::of("Jabber"),
-    )
+    @Foundation.NSString::of("ada_l"),
+    service=@Foundation.NSString::of("Jabber"),
+  )
   assert_eq(im.username(), "ada_l")
   assert_eq(im.service(), "Jabber")
 
   let rel = @Contacts.CNContactRelation::contact_relation_with_name(
-      @Foundation.NSString::of("Charles Babbage"),
-    )
+    @Foundation.NSString::of("Charles Babbage"),
+  )
   assert_eq(rel.name(), "Charles Babbage")
 
   let grp = @Contacts.CNMutableGroup::new()
@@ -154,12 +144,14 @@ test "CNSocialProfile, CNInstantMessageAddress, CNContactRelation, CNMutableGrou
   assert_true(grp.as_cngroup().identifier().length() > 0)
 
   let pred = @Contacts.CNContact::predicate_for_contacts_matching_name(
-      @Foundation.NSString::of("Ada Lovelace"),
-    )
+    @Foundation.NSString::of("Ada Lovelace"),
+  )
   // CNPredicate throws an ObjC exception on -predicateFormat, a non-null
   // result: calling it would abort, so only the predicate object is checked.
   ignore(pred)
 
-  let status = @Contacts.CNContactStore::authorization_status_for_entity_type(0L)
+  let status = @Contacts.CNContactStore::authorization_status_for_entity_type(
+    0L,
+  )
   assert_true(status.0 >= 0L && status.0 <= 4L)
 }

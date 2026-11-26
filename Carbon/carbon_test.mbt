@@ -18,7 +18,11 @@ fn[T] need(value : T?, what : String) -> T {
 }
 
 ///|
-fn new_event(class_ : UInt, kind : UInt, when : Double) -> @Carbon.Event raise {
+fn new_event(
+  class_ : UInt32,
+  kind : UInt32,
+  when : Double,
+) -> @Carbon.Event raise {
   need(
     @Carbon.adopt_event(
       @Carbon.create_event(
@@ -41,10 +45,7 @@ test "CreateEvent copy class kind" {
   let ev = new_event(@Carbon.kEventClassMouse, @Carbon.kEventMouseDown, 0.0)
   assert_eq(@Carbon.get_event_class(ev), 1836021107)
   assert_eq(@Carbon.get_event_kind(ev), 1)
-  let copy = need(
-    @Carbon.adopt_event(@Carbon.copy_event(ev)),
-    "CopyEvent",
-  )
+  let copy = need(@Carbon.adopt_event(@Carbon.copy_event(ev)), "CopyEvent")
   assert_eq(@Carbon.get_event_class(copy), 1836021107)
   assert_eq(@Carbon.get_event_kind(copy), 1)
   @Carbon.release_event(copy)
@@ -131,7 +132,10 @@ test "TISCopyCurrentKeyboardInputSource input source id" {
     @CoreFoundation.cf_get_type_id(src.as_cftype()),
     @Carbon.tis_input_source_get_type_id(),
   )
-  let key = need(@Carbon.k_tis_property_input_source_id(), "kTISPropertyInputSourceID")
+  let key = need(
+    @Carbon.k_tis_property_input_source_id(),
+    "kTISPropertyInputSourceID",
+  )
   // Get rule: the property is owned by the input source.
   let id = need(
     @CoreFoundation.adopt_cftype(

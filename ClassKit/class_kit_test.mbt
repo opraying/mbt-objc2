@@ -23,10 +23,10 @@ fn ns(s : String) -> @Foundation.NSString {
 ///|
 fn context(type_ : Int64, id : String, title : String) -> @ClassKit.CLSContext {
   @ClassKit.CLSContext::alloc().init_with_type(
-      type_,
-      identifier=ns(id),
-      title=ns(title),
-    )
+    type_,
+    identifier=ns(id),
+    title=ns(title),
+  )
 }
 
 ///|
@@ -49,17 +49,17 @@ test "CLSContext properties round-trip" {
   ctx.set_assignable(true)
   assert_true(ctx.is_assignable())
   ctx.set_summary(Some(ns("Adding and subtracting fractions")))
-  assert_eq(
-    need(ctx.summary(), "summary"),
-    "Adding and subtracting fractions",
-  )
+  assert_eq(need(ctx.summary(), "summary"), "Adding and subtracting fractions")
   let math = need(@ClassKit.cls_context_topic_math(), "CLSContextTopicMath")
   ctx.set_topic(Some(@Foundation.NSString::of(math)))
   assert_eq(need(ctx.topic(), "topic"), math)
   ctx.set_suggested_age(@Foundation.NSRange::new(8UL, 3UL))
   assert_eq(ctx.suggested_age(), @Foundation.NSRange::new(8UL, 3UL))
   ctx.set_suggested_completion_time(@Foundation.NSRange::new(10UL, 20UL))
-  assert_eq(ctx.suggested_completion_time(), @Foundation.NSRange::new(10UL, 20UL))
+  assert_eq(
+    ctx.suggested_completion_time(),
+    @Foundation.NSRange::new(10UL, 20UL),
+  )
   let url = need(@Foundation.NSURL::parse("https://example.com/quiz/1"), "url")
   ctx.set_universal_link_url(Some(url))
   assert_eq(
@@ -89,9 +89,9 @@ test "CLSContext activity and progress capabilities" {
   // asserted here.
 
   let cap = @ClassKit.CLSProgressReportingCapability::alloc().init_with_kind(
-      @ClassKit.CLSProgressReportingCapabilityKindScore,
-      details=ns("out of 10"),
-    )
+    @ClassKit.CLSProgressReportingCapabilityKindScore,
+    details=ns("out of 10"),
+  )
   assert_eq(cap.kind(), @ClassKit.CLSProgressReportingCapabilityKindScore)
   assert_eq(need(cap.details(), "details"), "out of 10")
   book.add_progress_reporting_capabilities(
@@ -104,34 +104,31 @@ test "CLSContext activity and progress capabilities" {
 ///|
 test "CLSScoreItem, CLSBinaryItem, CLSQuantityItem" {
   let score = @ClassKit.CLSScoreItem::alloc().init_with_identifier(
-      ns("score"),
-      title=ns("Total"),
-      score=7.0,
-      max_score=10.0,
-    )
+    ns("score"),
+    title=ns("Total"),
+    score=7.0,
+    max_score=10.0,
+  )
   assert_eq(score.score(), 7.0)
   assert_eq(score.max_score(), 10.0)
   score.set_score(9.5)
   assert_eq(score.score(), 9.5)
-  assert_eq(
-    score.as_clsactivityitem().identifier(),
-    "score",
-  )
+  assert_eq(score.as_clsactivityitem().identifier(), "score")
   assert_eq(score.as_clsactivityitem().title(), "Total")
 
   let bin = @ClassKit.CLSBinaryItem::alloc().init_with_identifier(
-      ns("passed"),
-      title=ns("Passed"),
-      type_=@ClassKit.CLSBinaryValueTypePassFail,
-    )
+    ns("passed"),
+    title=ns("Passed"),
+    type_=@ClassKit.CLSBinaryValueTypePassFail,
+  )
   assert_eq(bin.value_type(), @ClassKit.CLSBinaryValueTypePassFail)
   bin.set_value(true)
   assert_true(bin.value())
 
   let qty = @ClassKit.CLSQuantityItem::alloc().init_with_identifier(
-      ns("hints"),
-      title=ns("Hints used"),
-    )
+    ns("hints"),
+    title=ns("Hints used"),
+  )
   qty.set_quantity(3.0)
   assert_eq(qty.quantity(), 3.0)
   qty.as_clsactivityitem().set_title(ns("Hints"))
@@ -151,8 +148,5 @@ test "ClassKit constants" {
   let math = need(@ClassKit.cls_context_topic_math(), "math")
   let sci = need(@ClassKit.cls_context_topic_science(), "science")
   assert_true(math != sci)
-  assert_eq(
-    need(@ClassKit.cls_predicate_key_path_title(), "title"),
-    "title",
-  )
+  assert_eq(need(@ClassKit.cls_predicate_key_path_title(), "title"), "title")
 }

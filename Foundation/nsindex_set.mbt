@@ -9,7 +9,7 @@ const NS_NOT_FOUND_U64 : UInt64 = 0x7FFF_FFFF_FFFF_FFFFUL
 /// `indexGreaterThanIndex:`). Yields nothing when `self` is empty.
 pub fn NSIndexSet::iter(self : NSIndexSet) -> Iter[UInt64] {
   let first = self.first_index()
-  let cur : Ref[UInt64] = { val: first }
+  let cur : Ref[UInt64] = { val: first, }
   Iter(fn() {
     let idx = cur.val
     if idx == NS_NOT_FOUND_U64 {

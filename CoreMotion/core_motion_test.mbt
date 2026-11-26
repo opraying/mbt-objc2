@@ -57,7 +57,9 @@ test "authorization status reads are in CMAuthorizationStatus range" {
     s <= @CoreMotion.CMAuthorizationStatus::authorized()
   }
   assert_true(in_range(@CoreMotion.CMMotionManager::authorization_status()))
-  assert_true(in_range(@CoreMotion.CMMotionActivityManager::authorization_status()))
+  assert_true(
+    in_range(@CoreMotion.CMMotionActivityManager::authorization_status()),
+  )
   assert_true(in_range(@CoreMotion.CMPedometer::authorization_status()))
   assert_true(in_range(@CoreMotion.CMAltimeter::authorization_status()))
   assert_true(in_range(@CoreMotion.CMSensorRecorder::authorization_status()))
@@ -70,10 +72,22 @@ test "authorization status reads are in CMAuthorizationStatus range" {
 test "CoreMotion enum values match CMAttitude.h / CMError.h / CMAuthorization.h" {
   assert_eq(@CoreMotion.CMAuthorizationStatusNotDetermined, 0L)
   assert_eq(@CoreMotion.CMAuthorizationStatusAuthorized, 3L)
-  assert_eq(@CoreMotion.CMAttitudeReferenceFrame::x_arbitrary_z_vertical().bits(), 1L)
-  assert_eq(@CoreMotion.CMAttitudeReferenceFrame::x_arbitrary_corrected_z_vertical().bits(), 2L)
-  assert_eq(@CoreMotion.CMAttitudeReferenceFrame::x_magnetic_north_z_vertical().bits(), 4L)
-  assert_eq(@CoreMotion.CMAttitudeReferenceFrame::x_true_north_z_vertical().bits(), 8L)
+  assert_eq(
+    @CoreMotion.CMAttitudeReferenceFrame::x_arbitrary_z_vertical().bits(),
+    1L,
+  )
+  assert_eq(
+    @CoreMotion.CMAttitudeReferenceFrame::x_arbitrary_corrected_z_vertical().bits(),
+    2L,
+  )
+  assert_eq(
+    @CoreMotion.CMAttitudeReferenceFrame::x_magnetic_north_z_vertical().bits(),
+    4L,
+  )
+  assert_eq(
+    @CoreMotion.CMAttitudeReferenceFrame::x_true_north_z_vertical().bits(),
+    8L,
+  )
   assert_eq(@CoreMotion.CMMagneticFieldCalibrationAccuracyUncalibrated, -1)
   assert_eq(@CoreMotion.CMErrorNULL, 100U)
   assert_eq(@CoreMotion.CMErrorNotAuthorized, 111U)

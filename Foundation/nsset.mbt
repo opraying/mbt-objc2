@@ -56,17 +56,17 @@ pub fn[T] NSSetOf::as_nsset(self : NSSetOf[T]) -> NSSet {
 }
 
 ///|
-pub impl[T] @Objc2Runtime.ObjCObject for NSSetOf[T] with as_object(self) {
+pub impl[T] @Objc2Runtime.ObjCObject for NSSetOf[T] with fn as_object(self) {
   self.0.as_object()
 }
 
 ///|
-pub impl[T] @Objc2Runtime.ObjCObject for NSSetOf[T] with from_object(raw) {
+pub impl[T] @Objc2Runtime.ObjCObject for NSSetOf[T] with fn from_object(raw) {
   NSSetOf(NSSet::from_object(raw))
 }
 
 ///|
-pub impl[T] @Objc2Runtime.ObjCObject for NSSetOf[T] with static_class() {
+pub impl[T] @Objc2Runtime.ObjCObject for NSSetOf[T] with fn static_class() {
   NSSet::static_class()
 }
 
@@ -79,7 +79,7 @@ pub extend NSSetOf with @Objc2Runtime.ObjCObject::{
 }
 
 ///|
-pub impl[T] Eq for NSSetOf[T] with equal(self, other) {
+pub impl[T] Eq for NSSetOf[T] with fn equal(self, other) {
   self.0 == other.0
 }
 
@@ -87,7 +87,7 @@ pub impl[T] Eq for NSSetOf[T] with equal(self, other) {
 pub extend NSSetOf with Eq::{equal, not_equal}
 
 ///|
-pub impl[T] Hash for NSSetOf[T] with hash_combine(self, hasher) {
+pub impl[T] Hash for NSSetOf[T] with fn hash_combine(self, hasher) {
   self.0.hash_combine(hasher)
 }
 
@@ -95,7 +95,7 @@ pub impl[T] Hash for NSSetOf[T] with hash_combine(self, hasher) {
 pub extend NSSetOf with Hash::{hash_combine, hash}
 
 ///|
-pub impl[T] Show for NSSetOf[T] with output(self, logger) {
+pub impl[T] Show for NSSetOf[T] with fn output(self, logger) {
   self.0.output(logger)
 }
 
@@ -119,7 +119,7 @@ pub fn[T : @Objc2Runtime.ObjCObject] NSSetOf::from_array(
 
 ///|
 /// Number of elements (`count`).
-pub fn[T] NSSetOf::len(self : NSSetOf[T]) -> Int {
+pub fn[T] NSSetOf::len(self : NSSetOf[T]) -> Int32 {
   self.0.len().to_int()
 }
 
@@ -186,7 +186,9 @@ pub fn[T : @Objc2Runtime.ObjCObject] NSSetOf::member_(
 
 ///|
 /// Fast enumeration over the typed elements (unordered).
-pub fn[T : @Objc2Runtime.ObjCObject] NSSetOf::iter(self : NSSetOf[T]) -> Iter[T] {
+pub fn[T : @Objc2Runtime.ObjCObject] NSSetOf::iter(
+  self : NSSetOf[T],
+) -> Iter[T] {
   self.0.iter().map(fn(o) { T::from_object(o.as_object()) })
 }
 
@@ -246,17 +248,21 @@ pub fn[T] NSMutableSetOf::as_nsset_of(self : NSMutableSetOf[T]) -> NSSetOf[T] {
 }
 
 ///|
-pub impl[T] @Objc2Runtime.ObjCObject for NSMutableSetOf[T] with as_object(self) {
+pub impl[T] @Objc2Runtime.ObjCObject for NSMutableSetOf[T] with fn as_object(
+  self,
+) {
   self.0.as_object()
 }
 
 ///|
-pub impl[T] @Objc2Runtime.ObjCObject for NSMutableSetOf[T] with from_object(raw) {
+pub impl[T] @Objc2Runtime.ObjCObject for NSMutableSetOf[T] with fn from_object(
+  raw,
+) {
   NSMutableSetOf(NSMutableSet::from_object(raw))
 }
 
 ///|
-pub impl[T] @Objc2Runtime.ObjCObject for NSMutableSetOf[T] with static_class() {
+pub impl[T] @Objc2Runtime.ObjCObject for NSMutableSetOf[T] with fn static_class() {
   NSMutableSet::static_class()
 }
 
@@ -269,7 +275,7 @@ pub extend NSMutableSetOf with @Objc2Runtime.ObjCObject::{
 }
 
 ///|
-pub impl[T] Eq for NSMutableSetOf[T] with equal(self, other) {
+pub impl[T] Eq for NSMutableSetOf[T] with fn equal(self, other) {
   self.0 == other.0
 }
 
@@ -277,7 +283,7 @@ pub impl[T] Eq for NSMutableSetOf[T] with equal(self, other) {
 pub extend NSMutableSetOf with Eq::{equal, not_equal}
 
 ///|
-pub impl[T] Hash for NSMutableSetOf[T] with hash_combine(self, hasher) {
+pub impl[T] Hash for NSMutableSetOf[T] with fn hash_combine(self, hasher) {
   self.0.hash_combine(hasher)
 }
 
@@ -285,7 +291,7 @@ pub impl[T] Hash for NSMutableSetOf[T] with hash_combine(self, hasher) {
 pub extend NSMutableSetOf with Hash::{hash_combine, hash}
 
 ///|
-pub impl[T] Show for NSMutableSetOf[T] with output(self, logger) {
+pub impl[T] Show for NSMutableSetOf[T] with fn output(self, logger) {
   self.0.output(logger)
 }
 
@@ -312,7 +318,7 @@ pub fn[T : @Objc2Runtime.ObjCObject] NSMutableSetOf::from_array(
 
 ///|
 /// Number of elements (`count`).
-pub fn[T] NSMutableSetOf::len(self : NSMutableSetOf[T]) -> Int {
+pub fn[T] NSMutableSetOf::len(self : NSMutableSetOf[T]) -> Int32 {
   self.0.as_nsset().len().to_int()
 }
 

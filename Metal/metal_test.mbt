@@ -62,11 +62,11 @@ test "MTLDevice buffer and texture" {
   let buf = @Metal.MTLBuffer::from_object(buf_obj.as_object())
   assert_eq(buf.length(), 1024UL)
   let desc = @Metal.MTLTextureDescriptor::texture2_d_descriptor_with_pixel_format(
-      @Metal.MTL_PIXEL_FORMAT_RGBA8_UNORM,
-      width=64UL,
-      height=32UL,
-      mipmapped=false,
-    )
+    @Metal.MTL_PIXEL_FORMAT_RGBA8_UNORM,
+    width=64UL,
+    height=32UL,
+    mipmapped=false,
+  )
   let tex_obj = need(device.new_texture_with_descriptor(desc), "MTLTexture")
   let tex = @Metal.MTLTexture::from_object(tex_obj.as_object())
   assert_eq(tex.width(), 64UL)
@@ -105,7 +105,6 @@ test "MTLBinaryArchive serializeToURL error" {
   }
 }
 
-
 ///|
 test "MTL resource option mode constants" {
   assert_eq(@Metal.MTL_RESOURCE_CPU_CACHE_MODE_DEFAULT_CACHE, 0UL)
@@ -123,11 +122,9 @@ test "MTL resource option mode constants" {
     device.new_buffer_with_length(
       256UL,
       options=@Objc2Runtime.Bitflags::new(
-        (
-          @Metal.MTL_RESOURCE_STORAGE_MODE_SHARED |
-          @Metal.MTL_RESOURCE_CPU_CACHE_MODE_DEFAULT_CACHE |
-          @Metal.MTL_RESOURCE_HAZARD_TRACKING_MODE_DEFAULT
-        ).reinterpret_as_int64(),
+        (@Metal.MTL_RESOURCE_STORAGE_MODE_SHARED |
+        @Metal.MTL_RESOURCE_CPU_CACHE_MODE_DEFAULT_CACHE |
+        @Metal.MTL_RESOURCE_HAZARD_TRACKING_MODE_DEFAULT).reinterpret_as_int64(),
       ),
     ),
     "shared MTLBuffer",

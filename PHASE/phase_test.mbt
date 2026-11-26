@@ -26,9 +26,9 @@ fn fourcc(s : String) -> Int64 {
 ///|
 test "PHASENumericPair initWithFirstValue:secondValue: and setters" {
   let p = @PHASE.PHASENumericPair::alloc().init_with_first_value(
-      1.5,
-      second_value=-2.25,
-    )
+    1.5,
+    second_value=-2.25,
+  )
   assert_eq(p.first(), 1.5)
   assert_eq(p.second(), -2.25)
   p.set_first(10.0)
@@ -40,9 +40,9 @@ test "PHASENumericPair initWithFirstValue:secondValue: and setters" {
 ///|
 test "PHASEEnvelope over PHASEEnvelopeSegment evaluates linearly" {
   let seg = @PHASE.PHASEEnvelopeSegment::alloc().init_with_end_point(
-      (10.0, 1.0),
-      curve_type=@PHASE.PHASECurveTypeLinear,
-    )
+    (10.0, 1.0),
+    curve_type=@PHASE.PHASECurveTypeLinear,
+  )
   assert_eq(seg.end_point(), (10.0, 1.0))
   assert_eq(seg.curve_type(), @PHASE.PHASECurveTypeLinear)
   seg.set_end_point((8.0, 4.0))
@@ -72,17 +72,14 @@ test "PHASEEnvelope over PHASEEnvelopeSegment evaluates linearly" {
 ///|
 test "PHASE meta-parameter definitions and PHASEGroup" {
   let num = @PHASE.PHASENumberMetaParameterDefinition::alloc().init_with_value_minimum_maximum_identifier(
-      0.5,
-      0.0,
-      2.0,
-      @Foundation.NSString::of("gain_param"),
-    )
+    0.5,
+    0.0,
+    2.0,
+    @Foundation.NSString::of("gain_param"),
+  )
   assert_eq(num.minimum(), 0.0)
   assert_eq(num.maximum(), 2.0)
-  assert_eq(
-    num.as_phasedefinition().identifier(),
-    "gain_param",
-  )
+  assert_eq(num.as_phasedefinition().identifier(), "gain_param")
   let v : @Foundation.NSNumber = need(
     @Objc2Runtime.cast(num.as_phasemetaparameterdefinition().value()),
     "cast NSNumber",
@@ -90,9 +87,9 @@ test "PHASE meta-parameter definitions and PHASEGroup" {
   assert_eq(v.as_f64(), 0.5)
 
   let str = @PHASE.PHASEStringMetaParameterDefinition::alloc().init_with_value_identifier(
-      @Foundation.NSString::of("grass"),
-      @Foundation.NSString::of("terrain"),
-    )
+    @Foundation.NSString::of("grass"),
+    @Foundation.NSString::of("terrain"),
+  )
   let sv : @Foundation.NSString = need(
     @Objc2Runtime.cast(str.as_phasemetaparameterdefinition().value()),
     "cast NSString",
@@ -101,8 +98,8 @@ test "PHASE meta-parameter definitions and PHASEGroup" {
   assert_eq(str.as_phasedefinition().identifier(), "terrain")
 
   let group = @PHASE.PHASEGroup::alloc().init_with_identifier(
-      @Foundation.NSString::of("music"),
-    )
+    @Foundation.NSString::of("music"),
+  )
   assert_eq(group.identifier(), "music")
   // Unity gain / rate until the group is registered with an engine.
   assert_eq(group.gain(), 1.0)
@@ -114,12 +111,14 @@ test "PHASE meta-parameter definitions and PHASEGroup" {
 ///|
 test "PHASE distance model, directivity, and spatial pipeline" {
   let fade = @PHASE.PHASEDistanceModelFadeOutParameters::alloc().init_with_cull_distance(
-      50.0,
-    )
+    50.0,
+  )
   assert_eq(fade.cull_distance(), 50.0)
   // `+new` is NS_UNAVAILABLE on PHASEDistanceModelParameters (it throws, and
   // the binding returns None), while the subclass re-declares `-init`.
-  assert_true(@PHASE.PHASEGeometricSpreadingDistanceModelParameters::new() is None)
+  assert_true(
+    @PHASE.PHASEGeometricSpreadingDistanceModelParameters::new() is None,
+  )
   let geo = @PHASE.PHASEGeometricSpreadingDistanceModelParameters::alloc().init()
   geo.set_rolloff_factor(2.0)
   assert_eq(geo.rolloff_factor(), 2.0)

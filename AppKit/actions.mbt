@@ -214,7 +214,7 @@ pub fn NSTextView::on_text_changed(
 }
 
 ///|
-fn ns_range_to_pair(r : @Foundation.NSRange) -> (Int, Int)? {
+fn ns_range_to_pair(r : @Foundation.NSRange) -> (Int32, Int32)? {
   // NSNotFound on 64-bit Darwin is NSIntegerMax (0x7fffffffffffffff).
   if r.location >= 0x7fffffffffffffffUL {
     None
@@ -225,9 +225,9 @@ fn ns_range_to_pair(r : @Foundation.NSRange) -> (Int, Int)? {
 
 ///|
 fn clamp_selection_nsrange(
-  start : Int,
-  len : Int,
-  text_len : Int,
+  start : Int32,
+  len : Int32,
+  text_len : Int32,
 ) -> @Foundation.NSRange {
   let max_len = if text_len < 0 { 0 } else { text_len }
   let clamped_start = if start < 0 {
@@ -253,7 +253,7 @@ fn clamp_selection_nsrange(
 /// `self`'s field editor (`-[NSControl currentEditor]`). Returns `None` when
 /// the text field is not actively being edited (no active field editor) or if
 /// no valid selection is reported.
-pub fn NSTextField::selection_range(self : NSTextField) -> (Int, Int)? {
+pub fn NSTextField::selection_range(self : NSTextField) -> (Int32, Int32)? {
   match self.as_nscontrol().current_editor() {
     Some(editor) => ns_range_to_pair(editor.selected_range())
     None => None
@@ -266,8 +266,8 @@ pub fn NSTextField::selection_range(self : NSTextField) -> (Int, Int)? {
 /// indices to `[0, text.length()]`. No-op when `self` has no active field editor.
 pub fn NSTextField::set_selection_range(
   self : NSTextField,
-  start : Int,
-  len : Int,
+  start : Int32,
+  len : Int32,
 ) -> Unit {
   match self.as_nscontrol().current_editor() {
     Some(editor) => {
@@ -281,7 +281,7 @@ pub fn NSTextField::set_selection_range(
 ///|
 /// Read the primary selection range `(start, length)` in UTF-16 code units from
 /// `self` (`-[NSText selectedRange]`).
-pub fn NSTextView::selection_range(self : NSTextView) -> (Int, Int) {
+pub fn NSTextView::selection_range(self : NSTextView) -> (Int32, Int32) {
   match ns_range_to_pair(self.as_nstext().selected_range()) {
     Some(pair) => pair
     None => (0, 0)
@@ -294,8 +294,8 @@ pub fn NSTextView::selection_range(self : NSTextView) -> (Int, Int) {
 /// `[0, text.length()]`.
 pub fn NSTextView::set_selection_range(
   self : NSTextView,
-  start : Int,
-  len : Int,
+  start : Int32,
+  len : Int32,
 ) -> Unit {
   let text_len = self.as_nstext().string().length()
   self.set_selected_range(clamp_selection_nsrange(start, len, text_len))

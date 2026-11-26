@@ -69,7 +69,9 @@ test "SBApplication from bundle id: settings round-trip without sending events" 
   assert_eq(flags.bits(), 0x00100200L)
   assert_true(app.delegate() is None)
   let d = @Foundation.NSObject::new()
-  app.set_delegate(Some(@ScriptingBridge.SBApplicationDelegate::from_object(d.as_object())))
+  app.set_delegate(
+    Some(@ScriptingBridge.SBApplicationDelegate::from_object(d.as_object())),
+  )
   assert_true(need(app.delegate(), "delegate").as_object() == d.as_object())
   app.set_delegate(None)
   assert_true(app.delegate() is None)
@@ -90,10 +92,12 @@ test "SBApplication scripting classes and unknown bundle ids" {
     println("skip: TextEdit scripting definition unavailable in this session")
     return
   }
-  assert_true(@Objc2Runtime.class_name(app.class_for_scripting_class(
-    @Foundation.NSString::of("application"),
-  )).length() >
-  0)
+  assert_true(
+    @Objc2Runtime.class_name(
+      app.class_for_scripting_class(@Foundation.NSString::of("application")),
+    ).length() >
+    0,
+  )
   assert_true(
     @ScriptingBridge.SBApplication::application_with_bundle_identifier(
       @Foundation.NSString::of("dev.objc2.scripting-bridge.does-not-exist"),

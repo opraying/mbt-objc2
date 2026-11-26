@@ -44,11 +44,14 @@ test "LPMetadataProvider timeout" {
   p.set_timeout(5.0)
   assert_eq(p.timeout(), 5.0)
 }
+
 ///|
 fn sample_metadata() -> @LinkPresentation.LPLinkMetadata {
   let meta = @LinkPresentation.LPLinkMetadata::new()
   meta.set_title(Some(@Foundation.NSString::of("MoonBit objc2")))
-  meta.set_url(Some(need(@Foundation.NSURL::parse("https://example.com/page"), "url")))
+  meta.set_url(
+    Some(need(@Foundation.NSURL::parse("https://example.com/page"), "url")),
+  )
   meta.set_original_url(
     Some(need(@Foundation.NSURL::parse("https://example.com/p?ref=1"), "orig")),
   )
@@ -61,7 +64,10 @@ fn sample_metadata() -> @LinkPresentation.LPLinkMetadata {
 ///|
 fn check_sample(meta : @LinkPresentation.LPLinkMetadata) -> Unit raise {
   assert_eq(need(meta.title(), "title"), "MoonBit objc2")
-  assert_eq(need(meta.url(), "url").absolute_str(), Some("https://example.com/page"))
+  assert_eq(
+    need(meta.url(), "url").absolute_str(),
+    Some("https://example.com/page"),
+  )
   assert_eq(
     need(meta.original_url(), "originalURL").absolute_str(),
     Some("https://example.com/p?ref=1"),
@@ -87,13 +93,13 @@ test "LPLinkMetadata copy keeps every field" {
 test "LPLinkMetadata NSSecureCoding round-trip" {
   let meta = sample_metadata()
   let data = @Foundation.NSKeyedArchiver::archived_data_with_root_object_requiring_secure_coding(
-      meta.as_nsobject(),
-      true,
-    )
+    meta.as_nsobject(),
+    true,
+  )
   let obj = @Foundation.NSKeyedUnarchiver::unarchived_object_of_class(
-      @LinkPresentation.LPLinkMetadata::class(),
-      from_data=data,
-    )
+    @LinkPresentation.LPLinkMetadata::class(),
+    from_data=data,
+  )
   let back : @LinkPresentation.LPLinkMetadata = need(
     @Objc2Runtime.cast(obj),
     "cast LPLinkMetadata",

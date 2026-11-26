@@ -46,7 +46,10 @@ test "CVPixelBuffer lock, base address write/read, bytes per row" {
   let named = @CoreVideo.cftype_as_cvpixelbuffer(pb.raw())
   assert_false(@CoreVideo.cv_pixel_buffer_is_planar(named))
   assert_eq(@CoreVideo.cv_pixel_buffer_get_plane_count(named), 0UL)
-  @CoreVideo.cv_pixel_buffer_lock_base_address(named, @Objc2Runtime.Bitflags::new(0L))
+  @CoreVideo.cv_pixel_buffer_lock_base_address(
+    named,
+    @Objc2Runtime.Bitflags::new(0L),
+  )
   let bpr = @CoreVideo.cv_pixel_buffer_get_bytes_per_row(named)
   assert_true(bpr >= 16UL)
   assert_true(@CoreVideo.cv_pixel_buffer_get_data_size(named) >= bpr * 2UL)
@@ -54,8 +57,12 @@ test "CVPixelBuffer lock, base address write/read, bytes per row" {
   assert_false(@Objc2Runtime.ptr_is_null(base))
   @Objc2Runtime.ptr_write_bytes(base, b"\x01\x02\x03\xFF")
   assert_eq(@Objc2Runtime.ptr_read_bytes(base, 4), b"\x01\x02\x03\xFF")
-  @CoreVideo.cv_pixel_buffer_unlock_base_address(named, @Objc2Runtime.Bitflags::new(0L))
+  @CoreVideo.cv_pixel_buffer_unlock_base_address(
+    named,
+    @Objc2Runtime.Bitflags::new(0L),
+  )
 }
+
 ///|
 fn cf_key(k : @CoreFoundation.CFString?) -> @CoreFoundation.CFString {
   need(k, "CoreVideo key")
@@ -72,11 +79,17 @@ fn cf_num(v : Int64) -> @Objc2Runtime.CFRetained[@CoreFoundation.CFNumber] {
 fn pb_attrs(
   width : Int64,
   height : Int64,
-  format : UInt,
+  format : UInt32,
 ) -> @Objc2Runtime.CFRetained[@CoreFoundation.CFDictionary] {
   let pairs : Array[(@CoreFoundation.CFString, @Objc2Runtime.CFType)] = [
-    (cf_key(@CoreVideo.k_cv_pixel_buffer_width_key()), cf_num(width).raw().as_cftype()),
-    (cf_key(@CoreVideo.k_cv_pixel_buffer_height_key()), cf_num(height).raw().as_cftype()),
+    (
+      cf_key(@CoreVideo.k_cv_pixel_buffer_width_key()),
+      cf_num(width).raw().as_cftype(),
+    ),
+    (
+      cf_key(@CoreVideo.k_cv_pixel_buffer_height_key()),
+      cf_num(height).raw().as_cftype(),
+    ),
     (
       cf_key(@CoreVideo.k_cv_pixel_buffer_pixel_format_type_key()),
       cf_num(format.to_int64()).raw().as_cftype(),
@@ -101,7 +114,7 @@ fn pb_attrs(
 fn make_pb(
   width : Int64,
   height : Int64,
-  format : UInt,
+  format : UInt32,
 ) -> @Objc2Runtime.CFRetained[@CoreVideo.CVPixelBuffer] raise {
   let attrs = pb_attrs(width, height, format)
   need(
@@ -154,13 +167,26 @@ test "CVPixelBuffer getters (generated create)" {
   } else {
     let surf = @CoreVideo.cv_pixel_buffer_get_io_surface(Some(pb))
     assert_false(@Objc2Runtime.ptr_is_null(surf.as_ptr()))
-    assert_eq(@CoreVideo.cv_iosurface_plane_size(surf.as_cftype(), 0L), (48L, 20L))
+    assert_eq(
+      @CoreVideo.cv_iosurface_plane_size(surf.as_cftype(), 0L),
+      (48L, 20L),
+    )
   }
   // Mismatched width is not compatible; our own attributes are.
   let same = pb_attrs(48L, 20L, @CoreVideo.kCVPixelFormatType_32BGRA)
-  assert_true(@CoreVideo.cv_pixel_buffer_is_compatible_with_attributes(pb, Some(same.raw())))
+  assert_true(
+    @CoreVideo.cv_pixel_buffer_is_compatible_with_attributes(
+      pb,
+      Some(same.raw()),
+    ),
+  )
   let other = pb_attrs(64L, 20L, @CoreVideo.kCVPixelFormatType_32BGRA)
-  assert_false(@CoreVideo.cv_pixel_buffer_is_compatible_with_attributes(pb, Some(other.raw())))
+  assert_false(
+    @CoreVideo.cv_pixel_buffer_is_compatible_with_attributes(
+      pb,
+      Some(other.raw()),
+    ),
+  )
   // Invalid size fails: the generated create raises the CVReturn, and the
   // `_status` form returns it with `None`.
   let (code, bad) = @CoreVideo.cv_pixel_buffer_create_status(
@@ -202,10 +228,17 @@ test "CVPixelBuffer 420YpCbCr8BiPlanarFullRange planes" {
   assert_eq(@CoreVideo.cv_pixel_buffer_get_height_of_plane(pb, 0UL), 32UL)
   assert_eq(@CoreVideo.cv_pixel_buffer_get_width_of_plane(pb, 1UL), 32UL)
   assert_eq(@CoreVideo.cv_pixel_buffer_get_height_of_plane(pb, 1UL), 16UL)
-  assert_true(@CoreVideo.cv_pixel_buffer_get_bytes_per_row_of_plane(pb, 0UL) >= 64UL)
+  assert_true(
+    @CoreVideo.cv_pixel_buffer_get_bytes_per_row_of_plane(pb, 0UL) >= 64UL,
+  )
   // CbCr plane: 32 two-byte samples per row.
-  assert_true(@CoreVideo.cv_pixel_buffer_get_bytes_per_row_of_plane(pb, 1UL) >= 64UL)
-  @CoreVideo.cv_pixel_buffer_lock_base_address(pb, @Objc2Runtime.Bitflags::new(0L))
+  assert_true(
+    @CoreVideo.cv_pixel_buffer_get_bytes_per_row_of_plane(pb, 1UL) >= 64UL,
+  )
+  @CoreVideo.cv_pixel_buffer_lock_base_address(
+    pb,
+    @Objc2Runtime.Bitflags::new(0L),
+  )
   let y = @CoreVideo.cv_pixel_buffer_get_base_address_of_plane(pb, 0UL)
   let uv = @CoreVideo.cv_pixel_buffer_get_base_address_of_plane(pb, 1UL)
   assert_false(@Objc2Runtime.ptr_is_null(y))
@@ -215,7 +248,10 @@ test "CVPixelBuffer 420YpCbCr8BiPlanarFullRange planes" {
   @Objc2Runtime.ptr_write_bytes(uv, b"\x80\x81")
   assert_eq(@Objc2Runtime.ptr_read_bytes(y, 2), b"\x10\x20")
   assert_eq(@Objc2Runtime.ptr_read_bytes(uv, 2), b"\x80\x81")
-  @CoreVideo.cv_pixel_buffer_unlock_base_address(pb, @Objc2Runtime.Bitflags::new(0L))
+  @CoreVideo.cv_pixel_buffer_unlock_base_address(
+    pb,
+    @Objc2Runtime.Bitflags::new(0L),
+  )
   if @Objc2Runtime.target_os() is @Objc2Runtime.WatchOS {
     ()
   } else {
@@ -251,26 +287,39 @@ test "CVBuffer attachments set / get / propagate / remove" {
   // `CVAttachmentMode *` is `Ref[CVAttachmentMode]?` (`None` passes NULL).
   let mode = Ref(@CoreVideo.CVAttachmentMode(0xFFFFFFFFU))
   let got = @CoreVideo.cv_buffer_get_attachment(buf, key_p.raw(), Some(mode)).unwrap()
-  assert_eq(@CoreFoundation.cf_number_get_i64(@CoreFoundation.CFNumber::from_cftype(got)), 42L)
+  assert_eq(
+    @CoreFoundation.cf_number_get_i64(
+      @CoreFoundation.CFNumber::from_cftype(got),
+    ),
+    42L,
+  )
   assert_eq(mode.val, @CoreVideo.CVAttachmentMode::should_propagate())
   let got7 = @CoreVideo.cv_buffer_get_attachment(buf, key_n.raw(), Some(mode)).unwrap()
-  assert_eq(@CoreFoundation.cf_number_get_i64(@CoreFoundation.CFNumber::from_cftype(got7)), 7L)
+  assert_eq(
+    @CoreFoundation.cf_number_get_i64(
+      @CoreFoundation.CFNumber::from_cftype(got7),
+    ),
+    7L,
+  )
   assert_eq(mode.val, @CoreVideo.CVAttachmentMode::should_not_propagate())
   // Mode dictionaries split by propagation.
   let prop = @CoreVideo.cv_buffer_get_attachments(
-    buf,
-    @CoreVideo.kCVAttachmentMode_ShouldPropagate,
+    buf, @CoreVideo.kCVAttachmentMode_ShouldPropagate,
   ).unwrap()
   assert_true(@CoreFoundation.cf_dictionary_get(prop, key_p.raw()) is Some(_))
   assert_true(@CoreFoundation.cf_dictionary_get(prop, key_n.raw()) is None)
   let noprop = @CoreVideo.cv_buffer_get_attachments(
-    buf,
-    @CoreVideo.kCVAttachmentMode_ShouldNotPropagate,
+    buf, @CoreVideo.kCVAttachmentMode_ShouldNotPropagate,
   ).unwrap()
   assert_true(@CoreFoundation.cf_dictionary_get(noprop, key_n.raw()) is Some(_))
   // Copy variant is +1.
   let copied = @CoreVideo.cv_buffer_copy_attachment(buf, key_p.raw(), None).unwrap()
-  assert_eq(@CoreFoundation.cf_number_get_i64(@CoreFoundation.CFNumber::from_cftype(copied.raw())), 42L)
+  assert_eq(
+    @CoreFoundation.cf_number_get_i64(
+      @CoreFoundation.CFNumber::from_cftype(copied.raw()),
+    ),
+    42L,
+  )
   // Only ShouldPropagate attachments travel.
   let dbuf = dst.raw().as_cvbuffer()
   @CoreVideo.cv_buffer_propagate_attachments(buf, dbuf)
@@ -311,7 +360,10 @@ test "CVPixelBufferPool create and vend pixel buffers" {
     ),
     "width attr",
   )
-  assert_eq(@CoreFoundation.cf_number_get_i64(@CoreFoundation.CFNumber::from_cftype(w)), 32L)
+  assert_eq(
+    @CoreFoundation.cf_number_get_i64(@CoreFoundation.CFNumber::from_cftype(w)),
+    32L,
+  )
   let a = need(
     @CoreVideo.cv_pixel_buffer_pool_create_pixel_buffer(
       @Objc2Runtime.null_cftype(),
@@ -334,7 +386,12 @@ test "CVPixelBufferPool create and vend pixel buffers" {
   )
   // Two live buffers from one pool are distinct.
   assert_false(a.raw().as_ptr() == b.raw().as_ptr())
-  assert_true(@CoreVideo.cv_pixel_buffer_is_compatible_with_attributes(a.raw(), Some(attrs.raw())))
+  assert_true(
+    @CoreVideo.cv_pixel_buffer_is_compatible_with_attributes(
+      a.raw(),
+      Some(attrs.raw()),
+    ),
+  )
   a.release()
   b.release()
   @CoreVideo.cv_pixel_buffer_pool_flush(
@@ -396,7 +453,9 @@ test "CVMetalTextureCache texture from pixel buffer" {
     @CoreVideo.cv_metal_texture_get_type_id(),
   )
   let tex = need(
-    @CoreVideo.cv_metal_texture_get_texture(cvtex.raw()).map(fn(o) { o.as_object() }),
+    @CoreVideo.cv_metal_texture_get_texture(cvtex.raw()).map(fn(o) {
+      o.as_object()
+    }),
     "MTLTexture",
   )
   assert_eq(texture_size(tex), (40L, 24L))
@@ -405,12 +464,24 @@ test "CVMetalTextureCache texture from pixel buffer" {
     80L,
   )
   // Hand-written helper path agrees.
-  let hcache = need(@CoreVideo.cv_cache_from_device(device.as_object()), "helper cache")
+  let hcache = need(
+    @CoreVideo.cv_cache_from_device(device.as_object()),
+    "helper cache",
+  )
   let htex = need(
-    @CoreVideo.cv_texture_from_image(hcache.raw(), pb.raw().as_cftype(), 80UL, 40L, 24L),
+    @CoreVideo.cv_texture_from_image(
+      hcache.raw(),
+      pb.raw().as_cftype(),
+      80UL,
+      40L,
+      24L,
+    ),
     "helper texture",
   )
-  assert_eq(texture_size(need(@CoreVideo.cv_metal_texture(htex.raw()), "tex")), (40L, 24L))
+  assert_eq(
+    texture_size(need(@CoreVideo.cv_metal_texture(htex.raw()), "tex")),
+    (40L, 24L),
+  )
   @CoreVideo.cv_metal_texture_cache_flush(cache.raw(), 0UL)
 }
 
@@ -429,7 +500,9 @@ test "CVMetalTextureCache bi-planar luma / chroma textures" {
     ),
     "cache",
   )
-  let pb = make_pb(64L, 32L, @CoreVideo.kCVPixelFormatType_420YpCbCr8BiPlanarFullRange)
+  let pb = make_pb(
+    64L, 32L, @CoreVideo.kCVPixelFormatType_420YpCbCr8BiPlanarFullRange,
+  )
   let image = pb.raw().as_cvimagebuffer()
   // R8Unorm = 10 (Y), RG8Unorm = 30 (CbCr).
   let y = need(
@@ -458,8 +531,16 @@ test "CVMetalTextureCache bi-planar luma / chroma textures" {
     ),
     "CbCr texture",
   )
-  let ytex = need(@CoreVideo.cv_metal_texture_get_texture(y.raw()).map(fn(o) { o.as_object() }), "Y")
-  let uvtex = need(@CoreVideo.cv_metal_texture_get_texture(uv.raw()).map(fn(o) { o.as_object() }), "UV")
+  let ytex = need(
+    @CoreVideo.cv_metal_texture_get_texture(y.raw()).map(fn(o) { o.as_object() }),
+    "Y",
+  )
+  let uvtex = need(
+    @CoreVideo.cv_metal_texture_get_texture(uv.raw()).map(fn(o) {
+      o.as_object()
+    }),
+    "UV",
+  )
   assert_eq(texture_size(ytex), (64L, 32L))
   assert_eq(texture_size(uvtex), (32L, 16L))
 }

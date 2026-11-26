@@ -23,6 +23,9 @@ pub fn NSDateFormatter::format(self : NSDateFormatter, date : NSDate) -> String 
 
 ///|
 /// Parse a MoonBit `String` into an `NSDate` (`-[NSDateFormatter dateFromString:]`).
-pub fn NSDateFormatter::parse(self : NSDateFormatter, string : String) -> NSDate? {
+pub fn NSDateFormatter::parse(
+  self : NSDateFormatter,
+  string : String,
+) -> NSDate? {
   self.date_from_string(string)
 }

@@ -27,7 +27,9 @@ test "NSString from utf8: length and equality" {
   let eq = @Objc2Runtime.sel_register(b"isEqual:")
   assert_true(@Objc2Runtime.msg_send_bool_id(a, eq, b))
   assert_false(@Objc2Runtime.msg_send_bool_id(a, eq, c))
-  assert_false(@Objc2Runtime.msg_send_bool_id(a, eq, @Objc2Runtime.object_or_none(None)))
+  assert_false(
+    @Objc2Runtime.msg_send_bool_id(a, eq, @Objc2Runtime.object_or_none(None)),
+  )
 }
 
 ///|
@@ -99,7 +101,11 @@ test "addOperationWithBlock runs a void Block" {
   )
   let cls = @Objc2Runtime.class_get(b"NSOperationQueue")
   let q = need(
-    @Objc2Runtime.msg_send_id(cls, @Objc2Runtime.sel_register(b"new"), @Objc2Runtime.New),
+    @Objc2Runtime.msg_send_id(
+      cls,
+      @Objc2Runtime.sel_register(b"new"),
+      @Objc2Runtime.New,
+    ),
     "queue",
   )
   @Objc2Runtime.msg_send_void_block(
@@ -133,11 +139,11 @@ test "define_class IMP returns true" {
   let ok = @Objc2Runtime.sel_register(b"ok")
   assert_true(@Objc2Runtime.class_add_method(cls, ok, b"B@:"))
   @Objc2Runtime.register_class_pair(cls)
-  let host = @Objc2Runtime.class_host(
-    fn(_sel) { () },
-    fn(_sel) { None },
-    fn(_sel) { true },
-  )
+  let host = @Objc2Runtime.class_host(fn(_sel) { () }, fn(_sel) { None }, fn(
+    _sel,
+  ) {
+    true
+  })
   let obj = need(@Objc2Runtime.class_new(cls, host), "instance")
   assert_true(@Objc2Runtime.msg_send_bool(obj, ok))
 }
@@ -154,7 +160,9 @@ test "NSObject class-receiver trampolines" {
   let class_sel = @Objc2Runtime.sel_register(b"class")
   let version = @Objc2Runtime.sel_register(b"version")
   let set_version = @Objc2Runtime.sel_register(b"setVersion:")
-  let cancel = @Objc2Runtime.sel_register(b"cancelPreviousPerformRequestsWithTarget:")
+  let cancel = @Objc2Runtime.sel_register(
+    b"cancelPreviousPerformRequestsWithTarget:",
+  )
   let sig = @Objc2Runtime.sel_register(b"instanceMethodSignatureForSelector:")
   assert_true(@Objc2Runtime.msg_send_bool_cls_class(nss, is_sub, nso))
   assert_true(@Objc2Runtime.msg_send_bool_sel_class(nss, responds, length))
@@ -166,12 +174,7 @@ test "NSObject class-receiver trampolines" {
   let target = @Objc2Runtime.nsstring_from_utf8(b"x")
   @Objc2Runtime.msg_send_void_id_class(nso, cancel, target)
   ignore(
-    @Objc2Runtime.msg_send_id_sel_class(
-      nss,
-      sig,
-      length,
-      @Objc2Runtime.Other,
-    ),
+    @Objc2Runtime.msg_send_id_sel_class(nss, sig, length, @Objc2Runtime.Other),
   )
 }
 
@@ -242,11 +245,7 @@ test "object_or_none repeated None does not free null sentinel" {
   let mut i = 0
   while i < 64 {
     assert_false(
-      @Objc2Runtime.msg_send_bool_id(
-        a,
-        eq,
-        @Objc2Runtime.object_or_none(None),
-      ),
+      @Objc2Runtime.msg_send_bool_id(a, eq, @Objc2Runtime.object_or_none(None)),
     )
     i = i + 1
   }
@@ -280,7 +279,10 @@ test "msg_send_id_u64 catches NSRangeException into TLS" {
 ///|
 test "Ptr read and write on NSMutableData" {
   assert_true(@Objc2Runtime.ptr_is_null(@Objc2Runtime.null_ptr()))
-  assert_eq(@Objc2Runtime.ptr_read_bytes(@Objc2Runtime.null_ptr(), 4).length(), 0)
+  assert_eq(
+    @Objc2Runtime.ptr_read_bytes(@Objc2Runtime.null_ptr(), 4).length(),
+    0,
+  )
   let cls = @Objc2Runtime.class_get(b"NSMutableData")
   let data = need(
     @Objc2Runtime.msg_send_id_i64_class(
@@ -406,7 +408,9 @@ test "define_class supports protocols, super sends, id returns, and 1/2-arg dele
   let super_desc_sel = @Objc2Runtime.sel_register(b"superDescription")
 
   assert_true(@Objc2Runtime.class_add_method(cls, label_sel, b"@@:"))
-  assert_true(@Objc2Runtime.class_add_method(cls, copy_zone_sel, b"@@:^{_NSZone=}"))
+  assert_true(
+    @Objc2Runtime.class_add_method(cls, copy_zone_sel, b"@@:^{_NSZone=}"),
+  )
   assert_true(@Objc2Runtime.class_add_method(cls, super_desc_sel, b"@@:"))
   assert_true(@Objc2Runtime.class_add_method(cls, echo_sel, b"@@:@"))
   assert_true(@Objc2Runtime.class_add_method(cls, notify_sel, b"v@:@"))
@@ -512,7 +516,9 @@ test "define_class supports protocols, super sends, id returns, and 1/2-arg dele
 
 ///|
 test "UTF-16 MoonBit String <-> NSString and CFString roundtrip with CJK, Emoji, and interior NUL" {
-  let cases = ["", "hello, objc2", "你好，世界", "🚀🎉✨", "a\u{0000}b\u{0000}🚀"]
+  let cases = [
+    "", "hello, objc2", "你好，世界", "🚀🎉✨", "a\u{0000}b\u{0000}🚀",
+  ]
   for s in cases {
     let ns = @Objc2Runtime.nsstring_from_string(s)
     assert_eq(@Objc2Runtime.nsstring_to_string(ns), s)
@@ -537,7 +543,7 @@ test "Object Eq, Hash in Map, Show, and CFRetained::retain" {
   assert_true(a1 != b)
   assert_eq(a1.to_string(), "apple")
 
-  let map : Map[@Objc2Runtime.Object, Int] = Map([])
+  let map : Map[@Objc2Runtime.Object, Int32] = Map([])
   map.set(a1, 99)
   assert_eq(map.get(a2), Some(99))
   assert_eq(map.get(b), None)
@@ -565,7 +571,6 @@ test "block_as_object increments MoonBit handle RC without double-free" {
   }
   assert_eq(count.val, 16)
 }
-
 
 ///|
 test "block_bool, block_i64, block_id_id_id, block_predicate, and block_id_bool invoke and pass arguments" {
@@ -681,9 +686,18 @@ test "block_comparator sorts NSArray via sortedArrayUsingComparator: and block_i
     }),
     "block_comparator",
   )
-  assert_eq(@Objc2Runtime.block_call_comparator(cmp, Some(s_a), Some(s_pear)), -1L)
-  assert_eq(@Objc2Runtime.block_call_comparator(cmp, Some(s_banana), Some(s_pear)), 1L)
-  assert_eq(@Objc2Runtime.block_call_comparator(cmp, Some(s_pear), Some(s_pear)), 0L)
+  assert_eq(
+    @Objc2Runtime.block_call_comparator(cmp, Some(s_a), Some(s_pear)),
+    -1L,
+  )
+  assert_eq(
+    @Objc2Runtime.block_call_comparator(cmp, Some(s_banana), Some(s_pear)),
+    1L,
+  )
+  assert_eq(
+    @Objc2Runtime.block_call_comparator(cmp, Some(s_pear), Some(s_pear)),
+    0L,
+  )
 
   let sorted = need(
     @Objc2Runtime.msg_send_id_id(
@@ -750,7 +764,6 @@ test "block_comparator sorts NSArray via sortedArrayUsingComparator: and block_i
   assert_true(@Objc2Runtime.block_call_id_id_stop(stop_after_one, None, None))
 }
 
-
 ///|
 test "define_class 3-arg void IMP (v@:@@@) and CGRect / scalar delegate IMPs" {
   let nso = @Objc2Runtime.class_get(b"NSObject")
@@ -772,16 +785,12 @@ test "define_class 3-arg void IMP (v@:@@@) and CGRect / scalar delegate IMPs" {
   assert_true(@Objc2Runtime.class_add_method(cls, progress_sel, b"v@:@d"))
   assert_true(
     @Objc2Runtime.class_add_method(
-      cls,
-      draw_rect_sel,
-      b"v@:{CGRect={CGPoint=dd}{CGSize=dd}}",
+      cls, draw_rect_sel, b"v@:{CGRect={CGPoint=dd}{CGSize=dd}}",
     ),
   )
   assert_true(
     @Objc2Runtime.class_add_method(
-      cls,
-      view_rect_sel,
-      b"v@:@{CGRect={CGPoint=dd}{CGSize=dd}}",
+      cls, view_rect_sel, b"v@:@{CGRect={CGPoint=dd}{CGSize=dd}}",
     ),
   )
   assert_true(@Objc2Runtime.class_add_method(cls, view_d4_sel, b"v@:@dddd"))
@@ -874,7 +883,9 @@ test "define_class 3-arg void IMP (v@:@@@) and CGRect / scalar delegate IMPs" {
   @Objc2Runtime.msg_send_void_d4(inst, draw_rect_sel, 1.0, 2.0, 3.0, 4.0)
   assert_eq(draw_rect_sum.val, 1234.0)
 
-  @Objc2Runtime.msg_send_void_id_d4(inst, view_rect_sel, s3, 10.0, 20.0, 30.0, 40.0)
+  @Objc2Runtime.msg_send_void_id_d4(
+    inst, view_rect_sel, s3, 10.0, 20.0, 30.0, 40.0,
+  )
   assert_eq(view_rect_log.val, "gamma:10,20,30,40")
 
   @Objc2Runtime.msg_send_void_id_d4(inst, view_d4_sel, s1, 5.0, 6.0, 7.0, 8.0)
@@ -996,7 +1007,9 @@ test "define_class dataSource IMPs (@@:@q, @@:@@q, @@:@@, B@:@@)" {
   assert_eq(@Objc2Runtime.nsstring_to_string(combined), "rows+title")
 
   assert_true(@Objc2Runtime.msg_send_bool_id_id(inst, check_pair_sel, src, src))
-  assert_false(@Objc2Runtime.msg_send_bool_id_id(inst, check_pair_sel, src, col))
+  assert_false(
+    @Objc2Runtime.msg_send_bool_id_id(inst, check_pair_sel, src, col),
+  )
 }
 
 ///|
@@ -1057,7 +1070,7 @@ test "AsyncBox + run_async suspends across background NSOperationQueue, all_asyn
     let add_sel = @Objc2Runtime.sel_register(b"addOperationWithBlock:")
 
     // 1. Concurrent background operations via AsyncBox + all_async
-    let tasks : Array[async () -> Int] = []
+    let tasks : Array[async () -> Int32] = []
     let mut k = 0
     while k < 8 {
       let idx = k
@@ -1183,7 +1196,7 @@ test "MainThreadMarker and AsyncStream stream multi-event background notificatio
 
   // 2. AsyncStream receives ordered burst of objects from background thread and terminates on close()
   @Objc2Runtime.run_async(() => {
-    let v = @Objc2Runtime.MainThreadMarker::run_on_main_async((_mtm) => {
+    let v = @Objc2Runtime.MainThreadMarker::run_on_main_async(_mtm => {
       assert_true(@Objc2Runtime.is_main_thread())
       777
     })
@@ -1224,9 +1237,15 @@ type TestStyleTag = Int64
 test "Bitflags[T] typed bitmask operations and concurrent background block_void serialization" {
   let empty : @Objc2Runtime.Bitflags[TestStyleTag] = @Objc2Runtime.Bitflags::empty()
   assert_true(empty.is_empty())
-  let f1 : @Objc2Runtime.Bitflags[TestStyleTag] = @Objc2Runtime.Bitflags::new(1L)
-  let f2 : @Objc2Runtime.Bitflags[TestStyleTag] = @Objc2Runtime.Bitflags::new(2L)
-  let f4 : @Objc2Runtime.Bitflags[TestStyleTag] = @Objc2Runtime.Bitflags::new(4L)
+  let f1 : @Objc2Runtime.Bitflags[TestStyleTag] = @Objc2Runtime.Bitflags::new(
+    1L,
+  )
+  let f2 : @Objc2Runtime.Bitflags[TestStyleTag] = @Objc2Runtime.Bitflags::new(
+    2L,
+  )
+  let f4 : @Objc2Runtime.Bitflags[TestStyleTag] = @Objc2Runtime.Bitflags::new(
+    4L,
+  )
   let combined = f1 | f2 | f4
   assert_eq(combined.bits(), 7L)
   assert_true(combined.contains(f1 | f2))
@@ -1237,8 +1256,9 @@ test "Bitflags[T] typed bitmask operations and concurrent background block_void 
   assert_true(!diff.contains(f2))
   assert_eq((diff ^ f1).bits(), 4L)
   let arr_flags : @Objc2Runtime.Bitflags[TestStyleTag] = @Objc2Runtime.Bitflags::from_array([
-    1L, 8L, 16L,
-  ])
+      1L, 8L, 16L,
+    ],
+  )
   assert_eq(arr_flags.bits(), 25L)
 
   // Concurrent background NSOperationQueue workers invoking a shared block_void closure
@@ -1266,6 +1286,7 @@ test "Bitflags[T] typed bitmask operations and concurrent background block_void 
   )
   assert_eq(count.val, 16)
 }
+
 ///|
 test "MoonBit lock: background block_void closures and main-thread MoonBit share an Array" {
   // Without the MoonBit lock, worker closures pushing into `log` race the
@@ -1281,7 +1302,7 @@ test "MoonBit lock: background block_void closures and main-thread MoonBit share
   )
   let add_sel = @Objc2Runtime.sel_register(b"addOperationWithBlock:")
   let count_sel = @Objc2Runtime.sel_register(b"operationCount")
-  let log : Array[Int] = []
+  let log : Array[Int32] = []
   let workers = 400
   for i in 0..<workers {
     let b = need(
@@ -1371,7 +1392,7 @@ test "fast_enumerate NSArray in order; try_next detects mutation and exceptions"
     @Objc2Runtime.sel_register(b"removeObject:"),
     first,
   )
-  let mutated = try Ok(e.try_next()) catch { err => Err(err) }
+  let mutated = Ok(e.try_next()) catch { err => Err(err) }
   assert_true(mutated is Err(@Objc2Runtime.MutationDetected))
 
   // A plain NSObject does not conform: the send throws inside @try.
@@ -1383,7 +1404,7 @@ test "fast_enumerate NSArray in order; try_next detects mutation and exceptions"
     ),
     "NSObject",
   )
-  let raised = try Ok(@Objc2Runtime.FastEnumerator::new(plain).try_next()) catch {
+  let raised = Ok(@Objc2Runtime.FastEnumerator::new(plain).try_next()) catch {
     err => Err(err)
   }
   match raised {
@@ -1420,7 +1441,11 @@ test "define_root_class: stock IMPs on a class without NSObject" {
 
   let a = need(@Objc2Runtime.class_create_instance(cls), "a")
   let b = need(
-    @Objc2Runtime.msg_send_id(cls, @Objc2Runtime.sel_register(b"new"), @Objc2Runtime.New),
+    @Objc2Runtime.msg_send_id(
+      cls,
+      @Objc2Runtime.sel_register(b"new"),
+      @Objc2Runtime.New,
+    ),
     "+new",
   )
   let hash_sel = @Objc2Runtime.sel_register(b"hash")
@@ -1433,7 +1458,10 @@ test "define_root_class: stock IMPs on a class without NSObject" {
   assert_true(@Objc2Runtime.msg_send_bool_id(a, eq_sel, a))
   assert_false(@Objc2Runtime.msg_send_bool_id(a, eq_sel, b))
   let exc = need(
-    @Objc2Runtime.try_msg_send_void(a, @Objc2Runtime.sel_register(b"objc2Missing")),
+    @Objc2Runtime.try_msg_send_void(
+      a,
+      @Objc2Runtime.sel_register(b"objc2Missing"),
+    ),
     "unrecognized selector throws",
   )
   let text = rt_exc_text(exc)
@@ -1457,7 +1485,10 @@ test "runtime Blocks carry extended type signatures" {
     "block_id_idx_stop",
   )
   assert_eq(@Objc2Runtime.block_signature_nargs(st), 4)
-  let cmp = need(@Objc2Runtime.block_comparator(fn(_a, _b) { 0L }), "comparator")
+  let cmp = need(
+    @Objc2Runtime.block_comparator(fn(_a, _b) { 0L }),
+    "comparator",
+  )
   inspect(@Objc2Runtime.block_signature(cmp), content="b\"q24@?0@8@16\"")
   let m = need(@Objc2Runtime.block_main_id_id(fn(_a, _b) {  }), "main")
   assert_eq(@Objc2Runtime.block_signature_nargs(m), 3)
@@ -1477,22 +1508,30 @@ test "runtime Blocks carry extended type signatures" {
 
 ///|
 test "value-returning and exact-width Blocks round-trip" {
-  let got_u : Ref[UInt] = { val: 0 }
+  let got_u : Ref[UInt32] = { val: 0, }
   let u = need(@Objc2Runtime.block_u32(fn(v) { got_u.val = v }), "u32")
   @Objc2Runtime.block_call_u32(u, 0xFFFF_FFFEU)
   assert_eq(got_u.val, 0xFFFF_FFFEU)
-  let got_i : Ref[Int] = { val: 0 }
+  let got_i : Ref[Int32] = { val: 0, }
   let i = need(@Objc2Runtime.block_i32(fn(v) { got_i.val = v }), "i32")
   @Objc2Runtime.block_call_i32(i, -7)
   assert_eq(got_i.val, -7)
-  let got_d : Ref[Double] = { val: 0.0 }
+  let got_d : Ref[Double] = { val: 0.0, }
   let d = need(@Objc2Runtime.block_f64(fn(v) { got_d.val = v }), "f64")
   @Objc2Runtime.block_call_f64(d, 2.5)
   assert_eq(got_d.val, 2.5)
   // NSString *(^)(double)
   let desc = need(
     @Objc2Runtime.block_f64_ret_id(fn(v) {
-      Some(@Objc2Runtime.nsstring_from_utf8(if v > 1.0 { b"big" } else { b"small" }))
+      Some(
+        @Objc2Runtime.nsstring_from_utf8(
+          if v > 1.0 {
+            b"big"
+          } else {
+            b"small"
+          },
+        ),
+      )
     }),
     "f64_ret_id",
   )
@@ -1531,11 +1570,14 @@ test "value-returning and exact-width Blocks round-trip" {
   assert_eq(@Objc2Runtime.block_call_id_ret_i64(len, None), -1L)
   let pi = need(@Objc2Runtime.block_ret_f64(fn() { 3.25 }), "ret_f64")
   assert_eq(@Objc2Runtime.block_call_ret_f64(pi), 3.25)
-  let half = need(@Objc2Runtime.block_f64_ret_f64(fn(v) { v / 2.0 }), "f64_ret_f64")
+  let half = need(
+    @Objc2Runtime.block_f64_ret_f64(fn(v) { v / 2.0 }),
+    "f64_ret_f64",
+  )
   assert_eq(@Objc2Runtime.block_call_f64_ret_f64(half, 9.0), 4.5)
   let idd = need(@Objc2Runtime.block_id_ret_f64(fn(_x) { 1.5 }), "id_ret_f64")
   assert_eq(@Objc2Runtime.block_call_id_ret_f64(idd, None), 1.5)
-  let got_pair : Ref[Double] = { val: 0.0 }
+  let got_pair : Ref[Double] = { val: 0.0, }
   let pair = need(
     @Objc2Runtime.block_id_f64(fn(x, v) { if x is Some(_) { got_pair.val = v } }),
     "id_f64",
@@ -1589,7 +1631,7 @@ test "NSError ** convention: return value decides, error only on failure" {
 
 ///|
 test "async send that throws raises CocoaError::Thrown instead of hanging" {
-  let raised : Ref[Bool] = { val: false }
+  let raised : Ref[Bool] = { val: false, }
   @Objc2Runtime.run_async(() => {
     let box = @Objc2Runtime.AsyncBox::new()
     // The completion-taking send raises (unrecognized selector), so the
@@ -1612,6 +1654,7 @@ test "async send that throws raises CocoaError::Thrown instead of hanging" {
   })
   assert_true(raised.val)
 }
+
 ///|
 test "cstring: UTF-8 with NUL terminator" {
   inspect(@Objc2Runtime.cstring("ab") == b"ab\x00", content="true")
@@ -1619,6 +1662,7 @@ test "cstring: UTF-8 with NUL terminator" {
   inspect(@Objc2Runtime.cstring("€😀").length(), content="8")
   inspect(@Objc2Runtime.cstring("") == b"\x00", content="true")
 }
+
 ///|
 test "block_u64 passes NSUInteger values unsigned" {
   let got : Ref[UInt64] = Ref(0UL)
@@ -1669,10 +1713,7 @@ test "Methods dispatches two void_id selectors without a hand-written switch" {
 ///|
 test "define_class accepts a CGSize argument the way MTKViewDelegate does" {
   let nso = @Objc2Runtime.class_get(b"NSObject")
-  let cls = need(
-    @Objc2Runtime.define_class(b"Obc2SizeDelegate", nso),
-    "class",
-  )
+  let cls = need(@Objc2Runtime.define_class(b"Obc2SizeDelegate", nso), "class")
   let got_w = Ref(0.0)
   let got_h = Ref(0.0)
   let methods = @Objc2Runtime.Methods::new().add_void_id_size(
@@ -1733,7 +1774,7 @@ test "all_async and any_async respect max_concurrent" {
   @Objc2Runtime.run_async(() => {
     let active = Ref(0)
     let max_seen = Ref(0)
-    let tasks : Array[async () -> Int] = Array::makei(8, fn(i) {
+    let tasks : Array[async () -> Int32] = Array::makei(8, fn(i) {
       async fn() {
         active.val = active.val + 1
         if active.val > max_seen.val {
@@ -1888,7 +1929,10 @@ test "CocoaError: failure_reason, recovery_suggestion, help_anchor, user_info, u
     "NSException",
   )
   let thrown = match
-    @Objc2Runtime.try_msg_send_void(exc_obj, @Objc2Runtime.sel_register(b"raise")) {
+    @Objc2Runtime.try_msg_send_void(
+      exc_obj,
+      @Objc2Runtime.sel_register(b"raise"),
+    ) {
     Some(e) => @Objc2Runtime.Thrown(e)
     None => fail("expected raised NSException")
   }
@@ -1909,19 +1953,23 @@ suberror GilTestBoom {
 test "with_gil_released returns value, restores on error, and Bitflags::without/^" {
   let v = @Objc2Runtime.with_gil_released(fn() { 21 * 2 })
   assert_eq(v, 42)
-  let err_res : Result[Int, GilTestBoom] = try
-    Ok(@Objc2Runtime.with_gil_released(fn() -> Int raise GilTestBoom {
+  let err_res : Result[Int32, GilTestBoom] = Ok(
+    @Objc2Runtime.with_gil_released(fn() -> Int32 raise GilTestBoom {
       raise GilTestBoom("gil-err")
-    }))
-  catch {
+    }),
+  ) catch {
     e => Err(e)
   }
   match err_res {
     Err(GilTestBoom(msg)) => assert_eq(msg, "gil-err")
     Ok(_) => fail("expected GilTestBoom")
   }
-  let a : @Objc2Runtime.Bitflags[TestStyleTag] = @Objc2Runtime.Bitflags::new(0b1101L)
-  let b : @Objc2Runtime.Bitflags[TestStyleTag] = @Objc2Runtime.Bitflags::new(0b0101L)
+  let a : @Objc2Runtime.Bitflags[TestStyleTag] = @Objc2Runtime.Bitflags::new(
+    0b1101L,
+  )
+  let b : @Objc2Runtime.Bitflags[TestStyleTag] = @Objc2Runtime.Bitflags::new(
+    0b0101L,
+  )
   assert_eq((a ^ b).bits(), 0b1000L)
   assert_eq(a.without(b).bits(), 0b1000L)
 }
@@ -1937,11 +1985,11 @@ test "with_gil_acquired and GilReleaseToken::{none, release, is_active, restore}
   let got = @Objc2Runtime.with_gil_acquired(fn() { 99 })
   assert_eq(got, 99)
 
-  let err_res : Result[Int, GilTestBoom] = try
-    Ok(@Objc2Runtime.with_gil_acquired(fn() -> Int raise GilTestBoom {
+  let err_res : Result[Int32, GilTestBoom] = Ok(
+    @Objc2Runtime.with_gil_acquired(fn() -> Int32 raise GilTestBoom {
       raise GilTestBoom("acq-err")
-    }))
-  catch {
+    }),
+  ) catch {
     e => Err(e)
   }
   match err_res {
