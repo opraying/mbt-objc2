@@ -423,6 +423,12 @@ case "${CMD}" in
     [[ "${PACK_CHECK}" -eq 1 ]] && args+=(--check)
     exec ./scripts/pack-sdk.sh "${args[@]+"${args[@]}"}"
     ;;
+  fmt)
+    ./scripts/check-fmt.sh write
+    ;;
+  fmt-check)
+    ./scripts/check-fmt.sh check
+    ;;
   *)
     echo "error: unknown command '${CMD}'" >&2
     usage
